@@ -2,6 +2,7 @@
 //!
 //! Menu labels and structure come from `spec/menus.json`, extracted from the
 //! reference templates. Nothing here is hand-written where a spec exists.
+use figtree_reports::Column;
 use figtree_ui::Dialog;
 use serde::Deserialize;
 
@@ -61,9 +62,14 @@ const SCREENS: [(&str, &str); 6] = [
     ("Payroll Entry...", "sppeachw.dll:143"),
 ];
 
+enum Body {
+    Dialog(Dialog),
+    Report(Vec<String>),
+}
+
 struct OpenWindow {
     title: String,
-    dialog: Dialog,
+    body: Body,
     open: bool,
 }
 
@@ -72,6 +78,7 @@ struct Shell {
     centre: usize,
     windows: Vec<OpenWindow>,
     status: String,
+    db: figtree_store::CompanyDb,
 }
 
 impl Default for Shell {
@@ -81,6 +88,7 @@ impl Default for Shell {
             centre: 0,
             windows: Vec::new(),
             status: "Ready".into(),
+            db: demo_company(),
         }
     }
 }
@@ -176,7 +184,14 @@ impl eframe::App for Shell {
             egui::Window::new(&w.title)
                 .open(&mut open)
                 .resizable(false)
-                .show(ctx, |ui| figtree_ui::render_dialog(ui, &w.dialog, 1.0));
+                .show(ctx, |ui| match &w.body {
+                    Body::Dialog(d) => figtree_ui::render_dialog(ui, d, 1.0),
+                    Body::Report(lines) => {
+                        for line in lines {
+                            ui.monospace(line);
+                        }
+                    }
+                });
             w.open = open;
         }
     }
@@ -185,8 +200,12 @@ impl eframe::App for Shell {
 impl Shell {
     fn open_screen(&mut self, label: &str) {
         let plain = label.trim();
+        if plain.contains("Trial Balance") {
+            self.open_trial_balance();
+            return;
+        }
         if let Some((_, id)) = SCREENS.iter().find(|(l, _)| plain.starts_with(l.trim_end_matches("...")) || plain == *l) {
-            if self.windows.iter().any(|w| w.dialog.title == title_of(id)) {
+            if self.windows.iter().any(|w| w.title == title_of(id)) {
                 return;
             }
             match Dialog::from_spec("spec/dialogs.json", id) {
@@ -194,7 +213,7 @@ impl Shell {
                     self.status = format!("Opened {label}");
                     self.windows.push(OpenWindow {
                         title: dialog.title.clone(),
-                        dialog,
+                        body: Body::Dialog(dialog),
                         open: true,
                     });
                 }
@@ -204,6 +223,74 @@ impl Shell {
             self.status = format!("{label} is not wired to a window yet");
         }
     }
+}
+
+impl Shell {
+    fn open_trial_balance(&mut self) {
+        let cols = vec![
+            Column { title: "ID".into(), width: 10, align: figtree_reports::Align::Left, money: false },
+            Column { title: "Description".into(), width: 30, align: figtree_reports::Align::Left, money: false },
+            Column { title: "Debit".into(), width: 14, align: figtree_reports::Align::Right, money: true },
+            Column { title: "Credit".into(), width: 14, align: figtree_reports::Align::Right, money: true },
+        ];
+        let chart = self.db.chart().unwrap_or_default();
+        let entries = self.db.journals().unwrap_or_default();
+        let rows = figtree_reports::trial_balance_rows(&chart, &entries);
+        let page = figtree_reports::render_text(
+            "SYNTHETIC PARITY FIXTURE",
+            "General Ledger Trial Balance",
+            "As of Dec 31, 2026",
+            &cols,
+            &rows,
+        );
+        self.windows.retain(|w| w.title != "General Ledger Trial Balance");
+        self.windows.push(OpenWindow {
+            title: "General Ledger Trial Balance".into(),
+            body: Body::Report(page.lines),
+            open: true,
+        });
+        self.status = "Trial balance from the posted journal".into();
+    }
+}
+
+/// A synthetic company so the shell has real numbers before a company file is
+/// opened. Mirrors the reference fixture: 1,250.00 funding.
+fn demo_company() -> figtree_store::CompanyDb {
+    use figtree_core::account::{AccountType, Chart};
+    use figtree_core::journal::{JournalEntry, JournalRow};
+    use figtree_core::money::Cents;
+    use figtree_core::period::{Period, PeriodSettings};
+
+    let mut db = figtree_store::CompanyDb::open_memory().expect("in-memory company");
+    db.create_company(
+        "SYNTHETIC PARITY FIXTURE",
+        &PeriodSettings::new(1, Period::new(2026, 12)),
+        true,
+        true,
+    )
+    .expect("company");
+    for (n, d, k) in [
+        ("1000", "Synthetic Cash", AccountType::Cash),
+        ("3000", "Synthetic Capital", AccountType::EquityDoesntClose),
+        ("3100", "Synthetic Retained Earnings", AccountType::EquityRetainedEarnings),
+    ] {
+        db.add_account(&Chart::new_account(n, d, k)).expect("account");
+    }
+    let entry = JournalEntry {
+        id: uuid::Uuid::new_v4(),
+        date: "12/05/26".into(),
+        period: Period::new(2026, 12),
+        reference: String::new(),
+        description: "Synthetic funding".into(),
+        reversing: false,
+        rows: vec![
+            JournalRow::debit("1000", "Synthetic funding", Cents::from_str_amount("1250.00").unwrap()),
+            JournalRow::credit("3000", "Synthetic funding", Cents::from_str_amount("1250.00").unwrap()),
+        ],
+        posted: true,
+    };
+    db.save_journal(&entry).expect("journal");
+    db
 }
 
 fn title_of(id: &str) -> String {

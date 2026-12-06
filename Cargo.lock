@@ -776,9 +776,12 @@ dependencies = [
  "eframe",
  "egui",
  "figtree-core",
+ "figtree-reports",
+ "figtree-store",
  "figtree-ui",
  "serde",
  "serde_json",
+ "uuid",
 ]
 
 [[package]]
