@@ -46,7 +46,7 @@ dlg:pawlegacy.dll:141,dialog,pawlegacy.dll,141,Purchases/Receive Inventory,spec,
 dlg:pawlegacy.dll:142,dialog,pawlegacy.dll,142,Sales/Invoicing,spec,"623x291, 109 controls"
 dlg:pawlegacy.dll:143,dialog,pawlegacy.dll,143,Payroll Entry,spec,"613x295, 58 controls"
 dlg:pawlegacy.dll:144,dialog,pawlegacy.dll,144,Terms Information,spec,"173x64, 10 controls"
-dlg:pawlegacy.dll:145,dialog,pawlegacy.dll,145,Inventory Adjustments,spec,"330x180, 36 controls"
+dlg:pawlegacy.dll:145,dialog,pawlegacy.dll,145,Inventory Adjustments,built,crates/figtree-app/src/inventory_adjust.rs from captures p-215 and p-45; one balanced journal with the stock account
 dlg:pawlegacy.dll:147,dialog,pawlegacy.dll,147,Void Existing Checks,spec,"354x158, 8 controls"
 dlg:pawlegacy.dll:148,dialog,pawlegacy.dll,148,Purchase Orders,spec,"560x275, 73 controls"
 dlg:pawlegacy.dll:149,dialog,pawlegacy.dll,149,Sales Orders,spec,"560x275, 81 controls"
@@ -398,7 +398,7 @@ dlg:sppeachw.dll:141,dialog,sppeachw.dll,141,Purchases/Receive Inventory,spec,"6
 dlg:sppeachw.dll:142,dialog,sppeachw.dll,142,Sales/Invoicing,spec,"623x291, 109 controls"
 dlg:sppeachw.dll:143,dialog,sppeachw.dll,143,Payroll Entry,spec,"613x295, 58 controls"
 dlg:sppeachw.dll:144,dialog,sppeachw.dll,144,Terms Information,spec,"173x64, 10 controls"
-dlg:sppeachw.dll:145,dialog,sppeachw.dll,145,Inventory Adjustments,spec,"330x180, 36 controls"
+dlg:sppeachw.dll:145,dialog,sppeachw.dll,145,Inventory Adjustments,built,crates/figtree-app/src/inventory_adjust.rs from captures p-215 and p-45; one balanced journal with the stock account
 dlg:sppeachw.dll:147,dialog,sppeachw.dll,147,Void Existing Checks,spec,"354x158, 8 controls"
 dlg:sppeachw.dll:148,dialog,sppeachw.dll,148,Purchase Orders,spec,"560x275, 73 controls"
 dlg:sppeachw.dll:149,dialog,sppeachw.dll,149,Sales Orders,spec,"560x275, 81 controls"

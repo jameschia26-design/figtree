@@ -11,6 +11,7 @@ pub mod customer;
 pub mod deposit;
 pub mod employee;
 pub mod entry;
+pub mod inventory_adjust;
 pub mod inventory_item;
 pub mod invoice;
 pub mod item_prices;
@@ -195,6 +196,7 @@ enum Body {
     Deposit(Box<deposit::DepositWindow>),
     ItemPrices(Box<item_prices::ItemPricesWindow>),
     ChangePeriod(Box<change_period::ChangePeriodWindow>),
+    Adjust(Box<inventory_adjust::AdjustForm>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -756,6 +758,7 @@ impl Shell {
                     Body::Deposit(window) => deposit::draw_deposit(ui, window),
                     Body::ItemPrices(window) => item_prices::draw_item_prices(ui, window),
                     Body::ChangePeriod(window) => change_period::draw_change_period(ui, window),
+                    Body::Adjust(form) => inventory_adjust::draw_adjust(ui, form),
                 });
             w.open = open;
         }
@@ -1543,6 +1546,17 @@ impl Shell {
             self.save_customer(index);
         }
         self.handle_selector_display();
+        let mut save_adjust: Option<usize> = None;
+        for (index, window) in self.windows.iter().enumerate() {
+            if let Body::Adjust(form) = &window.body {
+                if form.save_requested {
+                    save_adjust = Some(index);
+                }
+            }
+        }
+        if let Some(index) = save_adjust {
+            self.save_adjust(index);
+        }
         let mut save_register: Option<usize> = None;
         for (index, window) in self.windows.iter().enumerate() {
             if let Body::Register(view) = &window.body {
@@ -1682,6 +1696,87 @@ impl Shell {
         let types = self.forms.type_names();
         let forms = types.iter().map(|name| self.forms.forms(name).len()).sum();
         (types.len(), forms)
+    }
+
+    /// Posts the inventory adjustment window, for the shell and for tests.
+    pub fn save_adjust(&mut self, index: usize) {
+        let Body::Adjust(open) = &self.windows[index].body else {
+            return;
+        };
+        let mut form = (**open).clone();
+        form.save_requested = false;
+        let chart = self.db.chart().unwrap_or_default();
+        let outcome = match inventory_adjust::AdjustForm::inventory_account(&chart) {
+            None => Err("The chart of accounts holds no inventory account.".to_string()),
+            Some(inventory) => {
+                let date = figtree_core::arap::Date::parse(form.date.trim());
+                match date {
+                    Err(_) => Err("Invalid date".to_string()),
+                    Ok(date) => match self.db.period_for(date) {
+                        Err(error) => Err(error.to_string()),
+                        Ok(period) => form.entry(&inventory, period).and_then(|entry| {
+                            if chart.get(&form.gl_source).is_none() {
+                                return Err(format!(
+                                    "Account {} does not exist in the chart of accounts.",
+                                    form.gl_source.trim()
+                                ));
+                            }
+                            self.db
+                                .save_journal(&entry)
+                                .map_err(|error| error.to_string())
+                        }),
+                    },
+                }
+            }
+        };
+        match outcome {
+            Ok(()) => {
+                form.error = None;
+                if let Body::Adjust(slot) = &mut self.windows[index].body {
+                    **slot = form;
+                }
+                self.status.message = "Inventory adjustment posted".to_string();
+                self.windows[index].open = false;
+            }
+            Err(message) => {
+                form.error = Some(message);
+                if let Body::Adjust(slot) = &mut self.windows[index].body {
+                    **slot = form;
+                }
+            }
+        }
+    }
+
+    /// Types an adjustment into the window and saves it, for tests.
+    pub fn adjust_for_test(
+        &mut self,
+        item: &str,
+        gl_source: &str,
+        cost: &str,
+        quantity_on_hand: &str,
+        adjust_by: &str,
+    ) -> String {
+        let mut index = None;
+        for (position, window) in self.windows.iter_mut().enumerate() {
+            if let Body::Adjust(form) = &mut window.body {
+                form.item = item.into();
+                form.reference = "ADJ-1".into();
+                form.gl_source = gl_source.into();
+                form.unit_cost = cost.into();
+                form.quantity_on_hand = quantity_on_hand.into();
+                form.adjust_by = adjust_by.into();
+                form.save_requested = true;
+                index = Some(position);
+            }
+        }
+        let Some(index) = index else {
+            return "no adjustment window".to_string();
+        };
+        self.save_adjust(index);
+        match &self.windows[index].body {
+            Body::Adjust(form) => form.error.clone().unwrap_or_default(),
+            _ => String::new(),
+        }
     }
 
     /// Chooses a period and presses OK, for tests. Returns the refusal, if any.
@@ -2768,6 +2863,15 @@ impl Shell {
         }
         if let Some(kind) = ReportKind::from_label(plain) {
             self.open_report(kind);
+            return;
+        }
+        if plain == "Inventory Adjustments" {
+            self.windows.push(OpenWindow {
+                title: "Inventory Adjustments".to_string(),
+                body: Body::Adjust(Box::default()),
+                open: true,
+            });
+            self.status.message = "Inventory Adjustments".to_string();
             return;
         }
         if plain == "Change Accounting Period" {

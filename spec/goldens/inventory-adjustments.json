@@ -1,0 +1,46 @@
+{
+ "source": "Inventory Adjustments in the offline reference",
+ "captures": [
+  "p-215-inventory-adjustments.png",
+  "p-45-inventory-adjustments.png"
+ ],
+ "toolbar": [
+  "Close",
+  "New",
+  "List",
+  "Save",
+  "Delete",
+  "Serial No",
+  "Help"
+ ],
+ "fields": [
+  "Item ID",
+  "Reference",
+  "Name",
+  "Date",
+  "Job",
+  "GL source acct",
+  "(Account from which adjustment is taken)",
+  "Unit cost",
+  "Quantity on-hand",
+  "Adjust quantity by",
+  "Reason to adjust",
+  "New quantity"
+ ],
+ "defaults": {
+  "Date": "the system date, long form (Dec 6, 2026)",
+  "Unit cost": "0.00",
+  "Quantity on-hand": "0.00 and greyed: it comes from the item",
+  "Adjust quantity by": "0.00",
+  "New quantity": "0.00 and greyed: Quantity on-hand plus the adjustment",
+  "GL source acct": "blank and required"
+ },
+ "validation": {
+  "item": "You must enter a value in the Item ID field before continuing.",
+  "source account": "You must enter a value in the GL source acct field before continuing.",
+  "zero": "You must adjust the quantity by a value other than zero.",
+  "cost": "The unit cost must be more than zero.",
+  "date": "Invalid date"
+ },
+ "posting": "a rise debits the inventory account and credits the GL source account; a reduction reverses that, so stock value and the ledger move together"
+}

@@ -190,5 +190,13 @@
  "dlg:sppeachw.dll:431": {
   "status": "built",
   "notes": "crates/figtree-app/src/selector.rs: Reports tab lists the captured catalogue, Forms tab groups the install CD's 38 FRM files by form type"
+ },
+ "dlg:pawlegacy.dll:145": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/inventory_adjust.rs from captures p-215 and p-45; one balanced journal with the stock account"
+ },
+ "dlg:sppeachw.dll:145": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/inventory_adjust.rs from captures p-215 and p-45; one balanced journal with the stock account"
  }
 }
