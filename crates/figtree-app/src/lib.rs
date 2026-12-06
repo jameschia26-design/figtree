@@ -159,6 +159,7 @@ enum Body {
     VendorDefaults(Box<party_defaults::VendorDefaults>, usize),
     Selector(Box<selector::SelectorState>),
     Settlement(Box<settlement::SettlementForm>),
+    CashPrompt(Box<settlement::CashPrompt>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -699,8 +700,24 @@ impl Shell {
                         selector::draw(ui, &catalogue, state);
                     }
                     Body::Settlement(form) => settlement::draw_settlement(ui, form),
+                    Body::CashPrompt(prompt) => settlement::draw_cash_prompt(ui, prompt),
                 });
             w.open = open;
+        }
+        // The cash account prompt hands over to the entry window on OK.
+        let prompted: Option<(settlement::Kind, String, String)> =
+            self.windows.iter().find_map(|window| match &window.body {
+                Body::CashPrompt(prompt) if prompt.ok_requested => {
+                    prompt.selected().map(|(number, description)| {
+                        (prompt.kind, number.clone(), description.clone())
+                    })
+                }
+                _ => None,
+            });
+        if let Some((kind, number, description)) = prompted {
+            self.windows
+                .retain(|window| !matches!(&window.body, Body::CashPrompt(_)));
+            self.open_settlement_with(kind, number, description);
         }
         // A settlement window lists the party's open documents once a party is
         // typed, the way the reference fills its Apply to Invoices grid.
@@ -1068,20 +1085,41 @@ impl Shell {
             .unwrap_or(0)
     }
 
-    /// Opens the Receipts or Payments window with the party's open documents.
+    /// Opens the Receipts or Payments window. When the company keeps more than
+    /// one cash account the reference asks which one first (capture p-255).
     pub fn open_settlement(&mut self, kind: settlement::Kind) {
-        let (number, description) = self
+        let cash: Vec<(String, String)> = self
             .db
             .chart()
-            .ok()
-            .and_then(|chart| {
+            .map(|chart| {
                 chart
                     .accounts()
                     .iter()
-                    .find(|a| a.kind == figtree_core::account::AccountType::Cash)
+                    .filter(|a| a.kind == figtree_core::account::AccountType::Cash)
                     .map(|a| (a.number.clone(), a.description.clone()))
+                    .collect()
             })
             .unwrap_or_default();
+        if cash.len() > 1 {
+            self.windows.push(OpenWindow {
+                title: "Select a Cash Account".to_string(),
+                body: Body::CashPrompt(Box::new(settlement::CashPrompt::new(kind, cash))),
+                open: true,
+            });
+            self.status.message = "Select a Cash Account".to_string();
+            return;
+        }
+        let (number, description) = cash.first().cloned().unwrap_or_default();
+        self.open_settlement_with(kind, number, description);
+    }
+
+    /// Opens the entry window once the cash account is known.
+    pub fn open_settlement_with(
+        &mut self,
+        kind: settlement::Kind,
+        number: String,
+        description: String,
+    ) {
         let mut form = settlement::SettlementForm::new(kind, description);
         form.cash_account_number = number;
         self.windows.push(OpenWindow {
@@ -1130,6 +1168,36 @@ impl Shell {
             .collect();
         if let Body::Settlement(form) = &mut self.windows[index].body {
             form.open = open;
+        }
+    }
+
+    /// Answers OK on the cash account prompt, choosing the account by number.
+    pub fn choose_cash_account_for_test(&mut self, number: &str) {
+        for window in &mut self.windows {
+            if let Body::CashPrompt(prompt) = &mut window.body {
+                if let Some(index) = prompt
+                    .accounts
+                    .iter()
+                    .position(|(account, _)| account == number)
+                {
+                    prompt.chosen = index;
+                    prompt.ok_requested = true;
+                }
+            }
+        }
+        let prompted: Option<(settlement::Kind, String, String)> =
+            self.windows.iter().find_map(|window| match &window.body {
+                Body::CashPrompt(prompt) if prompt.ok_requested => {
+                    prompt.selected().map(|(number, description)| {
+                        (prompt.kind, number.clone(), description.clone())
+                    })
+                }
+                _ => None,
+            });
+        if let Some((kind, number, description)) = prompted {
+            self.windows
+                .retain(|window| !matches!(&window.body, Body::CashPrompt(_)));
+            self.open_settlement_with(kind, number, description);
         }
     }
 

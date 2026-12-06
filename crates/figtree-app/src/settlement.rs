@@ -166,6 +166,75 @@ pub fn draw_settlement(ui: &mut egui::Ui, form: &mut SettlementForm) {
     });
 }
 
+/// The "Select a Cash Account" prompt the reference raises before Receipts and
+/// Payments (capture p-255).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CashPrompt {
+    pub kind: Kind,
+    pub accounts: Vec<(String, String)>,
+    pub chosen: usize,
+    pub ok_requested: bool,
+    pub cancel_requested: bool,
+}
+
+impl CashPrompt {
+    pub fn new(kind: Kind, accounts: Vec<(String, String)>) -> Self {
+        Self {
+            kind,
+            accounts,
+            chosen: 0,
+            ok_requested: false,
+            cancel_requested: false,
+        }
+    }
+
+    pub fn selected(&self) -> Option<&(String, String)> {
+        self.accounts.get(self.chosen)
+    }
+
+    /// The reference's own sentence, word for word.
+    pub fn instruction() -> &'static str {
+        "Please select a cash account to use for this transaction."
+    }
+}
+
+pub fn draw_cash_prompt(ui: &mut egui::Ui, prompt: &mut CashPrompt) {
+    ui.label(CashPrompt::instruction());
+    let names: Vec<String> = prompt
+        .accounts
+        .iter()
+        .map(|(_, description)| description.clone())
+        .collect();
+    let current = prompt
+        .accounts
+        .get(prompt.chosen)
+        .map(|(_, description)| description.clone())
+        .unwrap_or_default();
+    egui::ComboBox::from_id_salt("cash-account")
+        .selected_text(current)
+        .show_ui(ui, |ui| {
+            for (index, name) in names.iter().enumerate() {
+                if ui
+                    .selectable_label(prompt.chosen == index, name.as_str())
+                    .clicked()
+                {
+                    prompt.chosen = index;
+                }
+            }
+        });
+    ui.horizontal(|ui| {
+        if ui.button("OK").clicked() {
+            prompt.ok_requested = true;
+        }
+        if ui.button("Cancel").clicked() {
+            prompt.cancel_requested = true;
+        }
+        if ui.button("Help").clicked() {
+            // The reference opens its help file; ours has none to open.
+        }
+    });
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -208,6 +277,22 @@ mod tests {
             form.parsed_amount(),
             Err("You must enter a value in the Amount field before continuing.".into())
         );
+    }
+
+    #[test]
+    fn the_cash_prompt_words_match_the_reference() {
+        let prompt = CashPrompt::new(
+            Kind::Receipt,
+            vec![
+                ("1010".into(), "Cash on Hand".into()),
+                ("1020".into(), "Checking Account".into()),
+            ],
+        );
+        assert_eq!(
+            CashPrompt::instruction(),
+            "Please select a cash account to use for this transaction."
+        );
+        assert_eq!(prompt.selected().map(|(n, _)| n.as_str()), Some("1010"));
     }
 
     #[test]

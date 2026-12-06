@@ -98,5 +98,9 @@
  "dlg:sppeachw.dll:139": {
   "status": "built",
   "notes": "crates/figtree-app/src/settlement.rs; posts a payment and applies the oldest bill"
+ },
+ "dlg:sppeachw.dll:191": {
+  "status": "built",
+  "notes": "Select a Cash Account prompt raised before Receipts/Payments when the company keeps more than one cash account; wording from capture p-255"
  }
 }

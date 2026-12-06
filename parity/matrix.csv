@@ -415,7 +415,7 @@ dlg:sppeachw.dll:176,dialog,sppeachw.dll,176,Maintain Inventory Items,spec,"464x
 dlg:sppeachw.dll:179,dialog,sppeachw.dll,179,Purchase Order Transactions Found,spec,"220x155, 5 controls"
 dlg:sppeachw.dll:180,dialog,sppeachw.dll,180,Report Styles,spec,"376x228, 16 controls"
 dlg:sppeachw.dll:188,dialog,sppeachw.dll,188,About to Print Checks,spec,"175x44, 6 controls"
-dlg:sppeachw.dll:191,dialog,sppeachw.dll,191,Select a Cash Account,spec,"185x62, 5 controls"
+dlg:sppeachw.dll:191,dialog,sppeachw.dll,191,Select a Cash Account,built,Select a Cash Account prompt raised before Receipts/Payments when the company keeps more than one cash account; wording from capture p-255
 dlg:sppeachw.dll:193,dialog,sppeachw.dll,193,Maintain Global Options,spec,"443x260, 93 controls"
 dlg:sppeachw.dll:199,dialog,sppeachw.dll,199,About to Print Invoices,spec,"200x80, 4 controls"
 dlg:sppeachw.dll:2008,dialog,sppeachw.dll,2008,Create a New Company - Subsidiary Company Passwords,spec,"409x160, 4 controls"
