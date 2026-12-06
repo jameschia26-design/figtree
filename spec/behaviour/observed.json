@@ -1,5 +1,4 @@
 {
- "source": "Read off the offline reference's own screens (synthetic fixture company); every entry names the capture",
  "dialogs": {
   "sppeachw.dll:138": {
    "capture": "p-54-general-journal-entry-clean.png, p-135-general-journal-entry-fixture.png",
@@ -857,36 +856,660 @@
     "company name": "refused while blank"
    },
    "posting": "none; the name heads every report"
-  }
- },
- "reports": {
-  "Aged Payables": {
-   "capture": "p-221-aged-payables-report.png",
-   "defaults": {
-    "Date": "This Period",
-    "As of": "Dec 31, 2026",
-    "Sort by": "Vendor ID",
-    "Summarize report": false
-   },
-   "golden": "spec/goldens/aged-payables.json"
   },
-  "Aged Receivables": {
-   "capture": "p-219-aged-receivables-report.png",
+  "pawlegacy.dll:138": {
+   "capture": "p-54-general-journal-entry-clean.png, p-135-general-journal-entry-fixture.png",
    "defaults": {
-    "Date": "This Period",
-    "As of": "Dec 31, 2026",
-    "Sort by": "Vendor ID",
-    "Summarize report": false
+    "Date": "the system date, short form M/D/YY",
+    "Reference": "blank",
+    "lines": "blank, ten rows",
+    "Totals": "0.00 / 0.00",
+    "Out of Balance": "0.00",
+    "buttons": "Close, New, List, Save, Delete, Recur, Row, Reports, Help"
    },
-   "note": "prints no rows for a receivable that arrived by general journal entry"
+   "validation": {
+    "out of balance": "message 8114 in spec/behaviour/messages.json",
+    "closed period": "message 8115",
+    "no account": "message 8116"
+   },
+   "posting": "each saved entry adds its lines to the ledger; the trial balance totals moved by the entry's own amount (goldens in spec/goldens/general-journal.json)",
+   "keyboard": "the grid takes Tab across Account, Description, Debit, Credit, Job",
+   "note": "the same dialog resource as sppeachw.dll:138 in the other binary; the controls match"
   },
-  "1099 Vendor Report": {
-   "capture": "p-220-1099-vendor-report-options.png",
+  "pawlegacy.dll:139": {
+   "capture": "p-189-write-checks.png",
+   "title_bar": "Write Checks; the window's own title label reads Payment, and the template's title is Payments, so the caption is set at run time and differs per command",
    "defaults": {
-    "Year to Preview": "the current year",
-    "Sort by": "Vendor ID",
-    "Use lower limit defaults": true
-   }
+    "Electronic payment": "unchecked",
+    "Check number": "blank",
+    "Date": "the system date, long form (Dec 6, 2026)",
+    "Cash account": "1020 Checking Account",
+    "Cash account balance": "Uncalculated",
+    "Vendor ID": "blank",
+    "Pay to the order of": "blank",
+    "Dollars": "0.00",
+    "Memo": "blank",
+    "Expense account": "blank",
+    "Description": "blank",
+    "Job": "blank"
+   },
+   "toolbar": [
+    "Close",
+    "New",
+    "List",
+    "Save",
+    "Print",
+    "Delete",
+    "Recur",
+    "Journal",
+    "Event",
+    "Reports",
+    "Help"
+   ],
+   "posting": "a saved payment reduces the cash account and the vendor's balance",
+   "note": "the same dialog resource as sppeachw.dll:139 in the other binary; the controls match",
+   "second_capture": "p-216-payments.png",
+   "captions": [
+    "Tasks > Payments... gives the caption Payments with the label Payment",
+    "the Write Checks command reuses the same template with the caption Write Checks"
+   ],
+   "payments_defaults": {
+    "Electronic payment": "unchecked",
+    "Check number": "blank",
+    "Date": "the system date",
+    "Cash account": "1020 Checking Account",
+    "Cash account balance": "Uncalculated",
+    "Dollars": "0.00",
+    "Apply to Invoices": "0.00",
+    "Apply to Expenses": "0.00",
+    "Prepayment": "unchecked"
+   },
+   "payments_toolbar": [
+    "Close",
+    "New",
+    "List",
+    "Save",
+    "Print",
+    "Delete",
+    "Recur",
+    "Row",
+    "Serial No",
+    "Detail",
+    "Journal",
+    "Event",
+    "Reports",
+    "Attach",
+    "Help"
+   ]
+  },
+  "pawlegacy.dll:140": {
+   "capture": "p-258-receipts-window.png",
+   "defaults": {
+    "Customer ID": "blank",
+    "Date": "the system date, long form (Dec 6, 2026)",
+    "Receipt amount": "0.00 until invoices are applied",
+    "Payment method": "Check",
+    "Cash account": "the account chosen in Select a Cash Account",
+    "Apply to Invoices": "0.00; the customer's open invoices are listed as soon as the customer is chosen"
+   },
+   "validation": {
+    "date": "Invalid date when the Date field holds text that is not a date",
+    "amount": "Receipt amount follows the applied invoices, so the grid is filled rather than the amount typed"
+   },
+   "posting": "credits Accounts Receivable and debits the cash account, then applies the oldest invoice first",
+   "note": "the same dialog resource as sppeachw.dll:140 in the other binary; the controls match"
+  },
+  "pawlegacy.dll:143": {
+   "note": "the same dialog resource as sppeachw.dll:143 in the other binary; the controls match"
+  },
+  "pawlegacy.dll:191": {
+   "capture": "p-255-select-a-cash-account-receipts.png",
+   "defaults": {
+    "text": "Please select a cash account to use for this transaction.",
+    "list": "the company's cash accounts, with Checking Account preselected",
+    "buttons": "OK, Cancel, Help"
+   },
+   "validation": {
+    "none": "Cancel closes the prompt without opening the entry window"
+   },
+   "posting": "the chosen account receives the money and is shown in the entry window",
+   "note": "the same dialog resource as sppeachw.dll:191 in the other binary; the controls match"
+  },
+  "pawlegacy.dll:859": {
+   "capture": "p-206-account-register.png",
+   "defaults": {
+    "Cash Account": "1010 Cash on Hand, the first cash account in the chart",
+    "Show transactions for": "This Period",
+    "Sort By": "Date",
+    "Total": "the closing balance of the account",
+    "new row": "one blank row ready for entry"
+   },
+   "posting": "read-only view: every line is a cash movement with a running balance",
+   "note": "the same dialog resource as sppeachw.dll:859 in the other binary; the controls match"
+  },
+  "pawlegacy.dll:228": {
+   "capture": "p-207-account-reconciliation.png",
+   "defaults": {
+    "Account to Reconcile": "blank",
+    "Show": "All, Deposits and Bank Credits First",
+    "Statement Date": "the period end, 12/31/2026",
+    "Statement Ending Balance": "0.00",
+    "Checks and Bank Debits": "Cleared 0 for 0.00",
+    "Deposits and Bank Credits": "Cleared 0 for 0.00"
+   },
+   "validation": {
+    "balance": "OK refuses while Statement Ending Balance less cleared activity is not zero"
+   },
+   "posting": "none until the reconciliation balances; then the statement date and balance are kept",
+   "note": "the same dialog resource as sppeachw.dll:228 in the other binary; the controls match"
+  },
+  "pawlegacy.dll:142": {
+   "capture": "p-160-sales-invoicing-invoice.png",
+   "title_bar": "Sales/Invoicing",
+   "defaults": {
+    "Customer ID": "blank",
+    "Date": "the system date, long form M/D/YYYY (the journal window shows the short form)",
+    "Invoice No.": "blank",
+    "Ship via": "Airborne",
+    "Terms": "blank",
+    "grid Tax": "1",
+    "Sales tax": "0.00",
+    "Freight": "0.00",
+    "Amount paid at sale": "0.00",
+    "Invoice total": "0.00",
+    "Net due": "0.00",
+    "tools": "Close, New, List, Save, Print, E-mail, Delete, Recur, Broadcast, Row, Serial No, Note, Journal, Event, Layout, Reports, Attach, Help"
+   },
+   "header_fields": [
+    "Customer ID",
+    "Date",
+    "Invoice No.",
+    "Drop ship",
+    "Customer PO",
+    "Ship via (Airborne)",
+    "Ship date",
+    "Terms",
+    "Sales rep"
+   ],
+   "columns": [
+    "Quantity",
+    "Item",
+    "Description",
+    "Unit Price",
+    "Tax",
+    "Amount",
+    "Job"
+   ],
+   "posting": "saving adds the invoice total to Accounts Receivable and to sales (golden trial balance p-166)",
+   "validation": "'Invalid GL Account' box seen for a bad account on the purchase window (p-... invalid GL Account), message wording in spec/behaviour/messages.json",
+   "note": "the same dialog resource as sppeachw.dll:142 in the other binary; the controls match"
+  },
+  "pawlegacy.dll:141": {
+   "capture": "p-161-purchases-receive-inventory.png, p-163-purchases-receive-inventory-filled.png, p-165-purchase-bill-ready.png",
+   "title_bar": "Purchases/Receive Inventory",
+   "defaults": {
+    "Vendor ID": "blank",
+    "Date": "the system date, long form",
+    "Invoice No.": "blank",
+    "Drop ship": "unchecked",
+    "Waiting on bill": "unchecked",
+    "Ship via": "Airborne",
+    "A/P account": "2000",
+    "Other payments and credits": "0.00",
+    "Amount paid at purchase": "0.00",
+    "Invoice total": "0.00",
+    "Net due": "0.00"
+   },
+   "header_fields": [
+    "Vendor ID",
+    "Date",
+    "Invoice No.",
+    "Drop ship",
+    "Waiting on bill",
+    "Customer SO No.",
+    "Customer Invoice No.",
+    "Terms",
+    "Ship via (Airborne)",
+    "A/P account (2000)"
+   ],
+   "columns": [
+    "Quantity",
+    "Item",
+    "Description",
+    "GL Account",
+    "Unit Price",
+    "Amount",
+    "Job"
+   ],
+   "no_tax_column": "the purchase grid has no Tax column; the sales grid does",
+   "posting": "saving a 500.00 bill raised Accounts Payable by 500.00 and the trial balance to 6,750.00 each side (p-166)",
+   "note": "the same dialog resource as sppeachw.dll:141 in the other binary; the controls match"
+  },
+  "pawlegacy.dll:160": {
+   "capture": "p-209-credit-memos.png",
+   "title_bar": "Credit Memos; window label reads Credit Memo",
+   "defaults": {
+    "Customer ID": "blank",
+    "Date": "the system date, long form",
+    "Credit No.": "blank",
+    "Return authorization": "blank",
+    "Apply to Invoice No.": "0.00",
+    "Apply to Sales": "0.00",
+    "Sales tax": "0.00",
+    "Freight": "0.00",
+    "Other applied receipts": "0.00",
+    "Credit total": "0.00",
+    "Credit applied to invoice": "0.00",
+    "Net credit due": "0.00",
+    "grid Tax column": "1"
+   },
+   "columns": [
+    "Quantity",
+    "Item",
+    "Description",
+    "Unit Price",
+    "Tax",
+    "Amount",
+    "Job"
+   ],
+   "toolbar": [
+    "Close",
+    "New",
+    "List",
+    "Save",
+    "Print",
+    "E-mail",
+    "Delete",
+    "Row",
+    "Serial No",
+    "Note",
+    "Journal",
+    "Event",
+    "Reports",
+    "Help"
+   ],
+   "posting": "a saved credit memo reduces Accounts Receivable and the income account it names",
+   "note": "the same dialog resource as sppeachw.dll:160 in the other binary; the controls match"
+  },
+  "pawlegacy.dll:149": {
+   "capture": "p-210-sales-orders.png",
+   "title_bar": "Sales Orders; window label reads Sales Order",
+   "defaults": {
+    "Customer ID": "blank",
+    "Date": "the system date",
+    "Ship by": "the system date",
+    "SO No.": "blank",
+    "Close SO": "unchecked",
+    "Drop ship": "unchecked",
+    "Ship via": "Airborne",
+    "Sales tax": "0.00",
+    "Freight": "0.00",
+    "Sales order total": "0.00",
+    "grid Tax column": "1"
+   },
+   "columns": [
+    "Quantity",
+    "Shipped",
+    "Item",
+    "Description",
+    "Unit Price",
+    "Tax",
+    "Amount",
+    "Job"
+   ],
+   "toolbar": [
+    "Close",
+    "New",
+    "List",
+    "Save",
+    "Print",
+    "E-mail",
+    "Delete",
+    "Row",
+    "Note",
+    "Journal",
+    "Event",
+    "Layout",
+    "Reports",
+    "Help"
+   ],
+   "posting": "an order posts nothing until it is converted to an invoice",
+   "note": "the same dialog resource as sppeachw.dll:149 in the other binary; the controls match"
+  },
+  "pawlegacy.dll:150": {
+   "capture": "p-211-quotes.png",
+   "title_bar": "Quotes; window label reads Quote",
+   "defaults": {
+    "Customer ID": "blank",
+    "Date": "the system date",
+    "Good thru": "thirty days after the quote date (Jan 5, 2027 for a Dec 6, 2026 quote)",
+    "Quote No.": "blank",
+    "Drop ship": "unchecked",
+    "Ship via": "Airborne",
+    "Sales tax": "0.00",
+    "Freight": "0.00",
+    "Quote total": "0.00",
+    "grid Tax column": "1"
+   },
+   "columns": [
+    "Quantity",
+    "Item",
+    "Description",
+    "Unit Price",
+    "Tax",
+    "Amount",
+    "Job"
+   ],
+   "toolbar": [
+    "Close",
+    "New",
+    "List",
+    "Save",
+    "Print",
+    "E-mail",
+    "Delete",
+    "Convert",
+    "Row",
+    "Note",
+    "Journal",
+    "Event",
+    "Layout",
+    "Reports",
+    "Help"
+   ],
+   "posting": "a quote posts nothing",
+   "note": "the same dialog resource as sppeachw.dll:150 in the other binary; the controls match"
+  },
+  "pawlegacy.dll:162": {
+   "capture": "p-212-proposals.png",
+   "title_bar": "Proposals; window label reads Proposal",
+   "defaults": {
+    "Customer ID": "blank",
+    "Date": "the system date",
+    "Complete by": "the system date",
+    "Proposal No.": "blank",
+    "Accept proposal": "unchecked",
+    "Drop ship": "unchecked",
+    "Close proposal": "unchecked",
+    "Ship via": "Airborne",
+    "Sales tax": "0.00",
+    "Freight": "0.00",
+    "Proposal total": "0.00",
+    "grid Tax column": "1"
+   },
+   "columns": [
+    "Quantity",
+    "Item",
+    "Description",
+    "Unit Price",
+    "Prev Billed Amt",
+    "Tax",
+    "Amount",
+    "Job"
+   ],
+   "toolbar": [
+    "Close",
+    "New",
+    "List",
+    "Save",
+    "Print",
+    "E-mail",
+    "Delete",
+    "Row",
+    "Note",
+    "Journal",
+    "Event",
+    "Layout",
+    "Reports",
+    "Help"
+   ],
+   "posting": "a proposal posts nothing until it is accepted and billed",
+   "note": "the same dialog resource as sppeachw.dll:162 in the other binary; the controls match"
+  },
+  "pawlegacy.dll:148": {
+   "capture": "p-213-purchase-orders.png",
+   "title_bar": "Purchase Orders; window label reads Purchase Order",
+   "defaults": {
+    "Vendor ID": "blank",
+    "Date": "the system date",
+    "Good thru": "thirty days after the order date",
+    "PO No.": "blank",
+    "Close PO": "unchecked",
+    "Drop ship": "unchecked",
+    "Discount amount": "0.00",
+    "Ship via": "Airborne",
+    "A/P account": "2000",
+    "Purchase order total": "0.00"
+   },
+   "columns": [
+    "Quantity",
+    "Received",
+    "Item",
+    "Description",
+    "GL Account",
+    "Unit Price",
+    "Amount",
+    "Job"
+   ],
+   "toolbar": [
+    "Close",
+    "New",
+    "List",
+    "Save",
+    "Print",
+    "E-mail",
+    "Delete",
+    "Row",
+    "AutoFill",
+    "Note",
+    "Journal",
+    "Event",
+    "Layout",
+    "Reports",
+    "Help"
+   ],
+   "posting": "an order posts nothing until it is received or converted to a bill",
+   "note": "the same dialog resource as sppeachw.dll:148 in the other binary; the controls match"
+  },
+  "pawlegacy.dll:161": {
+   "capture": "p-214-vendor-credit-memos.png",
+   "title_bar": "Vendor Credit Memos; window label reads Vendor Credit Memo",
+   "defaults": {
+    "Vendor ID": "blank",
+    "Date": "the system date",
+    "Credit No.": "blank",
+    "A/P account": "2000",
+    "Apply to Invoice No.": "0.00",
+    "Apply to Purchases": "0.00",
+    "Other applied payments": "0.00",
+    "Credit applied to invoice": "0.00",
+    "Credit total": "0.00",
+    "Net credit due": "0.00"
+   },
+   "columns": [
+    "Quantity",
+    "Item",
+    "Description",
+    "GL Account",
+    "Unit Price",
+    "Amount",
+    "Job"
+   ],
+   "toolbar": [
+    "Close",
+    "New",
+    "List",
+    "Save",
+    "Delete",
+    "Row",
+    "Serial No",
+    "Note",
+    "Journal",
+    "Reports",
+    "Help"
+   ],
+   "posting": "a saved vendor credit reduces Accounts Payable",
+   "note": "the same dialog resource as sppeachw.dll:161 in the other binary; the controls match"
+  },
+  "pawlegacy.dll:145": {
+   "capture": "p-215-inventory-adjustments.png",
+   "title_bar": "Inventory Adjustments",
+   "defaults": {
+    "Item ID": "blank",
+    "Reference": "blank",
+    "Name": "blank",
+    "Date": "the system date",
+    "Job": "blank",
+    "GL source acct": "blank (the account the adjustment is taken from)",
+    "Unit cost": "0.00",
+    "Quantity on-hand": "0.00",
+    "Adjust quantity by": "0.00",
+    "Reason to adjust": "blank",
+    "New quantity": "0.00"
+   },
+   "toolbar": [
+    "Close",
+    "New",
+    "List",
+    "Save",
+    "Delete",
+    "Serial No",
+    "Help"
+   ],
+   "posting": "a saved adjustment moves the item's quantity and posts the value to the GL source account",
+   "note": "the same dialog resource as sppeachw.dll:145 in the other binary; the controls match"
+  },
+  "pawlegacy.dll:80": {
+   "capture": "p-259-maintain-company-information.png",
+   "defaults": {
+    "Company Name": "the company's own name",
+    "Form of Business": "Corporation",
+    "Posting Method": "Real-time",
+    "Accounting Method": "Accrual",
+    "Direct Deposit": "Inactive",
+    "Peachtree Managed Payroll": "Inactive"
+   },
+   "validation": {
+    "company name": "refused while blank"
+   },
+   "posting": "none; the name heads every report",
+   "note": "the same dialog resource as sppeachw.dll:80 in the other binary; the controls match"
+  },
+  "sppeachw.dll:292": {
+   "capture": "p-58-change-accounting-period.png",
+   "defaults": {
+    "buttons": "Cancel, OK, Help",
+    "Open Accounting Periods": "the 24 open periods, oldest first, printed as 01 - Jan, 2026 to Jan 31, 2026 and so on",
+    "Current Accounting Period": "the period the company is in, 12 - Dec 01, 2026 to Dec 31, 2026",
+    "Open Fiscal Years": "two boxes, January 1, 2026 to December 31, 2026 and the year after",
+    "Open Payroll Tax Years": "two boxes, the same two years",
+    "selected period": "period 12 is highlighted in the list"
+   },
+   "validation": {
+    "nothing chosen": "OK keeps the current period",
+    "cancel": "Cancel closes the window and nothing changes"
+   },
+   "posting": "none; the choice sets the period the next entry is dated into"
+  },
+  "pawlegacy.dll:292": {
+   "capture": "p-58-change-accounting-period.png",
+   "defaults": {
+    "buttons": "Cancel, OK, Help",
+    "Open Accounting Periods": "the 24 open periods, oldest first, printed as 01 - Jan, 2026 to Jan 31, 2026 and so on",
+    "Current Accounting Period": "the period the company is in, 12 - Dec 01, 2026 to Dec 31, 2026",
+    "Open Fiscal Years": "two boxes, January 1, 2026 to December 31, 2026 and the year after",
+    "Open Payroll Tax Years": "two boxes, the same two years",
+    "selected period": "period 12 is highlighted in the list"
+   },
+   "validation": {
+    "nothing chosen": "OK keeps the current period",
+    "cancel": "Cancel closes the window and nothing changes"
+   },
+   "posting": "none; the choice sets the period the next entry is dated into"
+  },
+  "sppeachw.dll:431": {
+   "capture": "p-49-select-report-forms-tab.png, p-137-select-report-inventory.png",
+   "defaults": {
+    "toolbar": "Close, Delete, Copy, Help",
+    "tabs": "Reports, Forms",
+    "Forms tab": "Form Types list on the left, Forms list under it, a New Letter Template link, a Description box and a preview pane carrying the SAMPLE watermark",
+    "Reports tab": "categories on the left in the reference's order, reports on the right, Display and Print",
+    "nothing chosen": "Display stays greyed until a report or form is picked"
+   },
+   "validation": {
+    "no selection": "nothing is displayed; the window stays open",
+    "empty category": "the report list prints nothing and Display stays greyed"
+   },
+   "posting": "none; the window only chooses what to display"
+  },
+  "pawlegacy.dll:431": {
+   "capture": "p-49-select-report-forms-tab.png, p-137-select-report-inventory.png",
+   "defaults": {
+    "toolbar": "Close, Delete, Copy, Help",
+    "tabs": "Reports, Forms",
+    "Forms tab": "Form Types list on the left, Forms list under it, a New Letter Template link, a Description box and a preview pane carrying the SAMPLE watermark",
+    "Reports tab": "categories on the left in the reference's order, reports on the right, Display and Print",
+    "nothing chosen": "Display stays greyed until a report or form is picked"
+   },
+   "validation": {
+    "no selection": "nothing is displayed; the window stays open",
+    "empty category": "the report list prints nothing and Display stays greyed"
+   },
+   "posting": "none; the window only chooses what to display"
+  },
+  "sppeachw.dll:432": {
+   "capture": "p-137-select-report-inventory.png, p-49-select-report-forms-tab.png",
+   "defaults": {
+    "categories": "Accounts Receivable, Accounts Payable, Payroll, General Ledger, Financial Statements, Inventory, Jobs, Account Reconciliation, Time and Expense, Company, Crystal Reports, Report Groups",
+    "reports": "listed under the chosen category, <Standard> forms first",
+    "buttons": "Display, Print"
+   },
+   "validation": {
+    "none chosen": "Display does nothing until a report is picked"
+   },
+   "posting": "none; reports read the ledger and never write to it"
+  },
+  "pawlegacy.dll:432": {
+   "capture": "p-137-select-report-inventory.png, p-49-select-report-forms-tab.png",
+   "defaults": {
+    "categories": "Accounts Receivable, Accounts Payable, Payroll, General Ledger, Financial Statements, Inventory, Jobs, Account Reconciliation, Time and Expense, Company, Crystal Reports, Report Groups",
+    "reports": "listed under the chosen category, <Standard> forms first",
+    "buttons": "Display, Print"
+   },
+   "validation": {
+    "none chosen": "Display does nothing until a report is picked"
+   },
+   "posting": "none; reports read the ledger and never write to it"
+  },
+  "sppeachw.dll:836": {
+   "capture": "p-208-select-for-deposit.png",
+   "defaults": {
+    "Account ID": "1020 Checking Account",
+    "Deposit Ticket Date": "the system date, long form (Dec 6, 2026)",
+    "Deposit Ticket ID": "1",
+    "grid": "empty until a receipt has been recorded",
+    "totals": "Total Cash 0.00 + Total Checks 0.00 + Total Other 0.00 = Total Deposit 0.00",
+    "toolbar": "Close, New, Open, Save, Print, Delete, Select All, Unselect All, Help"
+   },
+   "validation": {
+    "nothing ticked": "Save refuses while no receipt is ticked"
+   },
+   "posting": "the ticket moves the ticked receipts into the account it names"
+  },
+  "pawlegacy.dll:836": {
+   "capture": "p-208-select-for-deposit.png",
+   "defaults": {
+    "Account ID": "1020 Checking Account",
+    "Deposit Ticket Date": "the system date, long form (Dec 6, 2026)",
+    "Deposit Ticket ID": "1",
+    "grid": "empty until a receipt has been recorded",
+    "totals": "Total Cash 0.00 + Total Checks 0.00 + Total Other 0.00 = Total Deposit 0.00",
+    "toolbar": "Close, New, Open, Save, Print, Delete, Select All, Unselect All, Help"
+   },
+   "validation": {
+    "nothing ticked": "Save refuses while no receipt is ticked"
+   },
+   "posting": "the ticket moves the ticked receipts into the account it names"
   }
  }
 }

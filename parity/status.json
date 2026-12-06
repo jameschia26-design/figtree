@@ -174,5 +174,13 @@
  "menu:Maintain/Item Prices...": {
   "status": "built",
   "notes": "crates/figtree-app/src/item_prices.rs; refuses with the captured words when the company holds no items, otherwise lists the five price levels from item settings"
+ },
+ "dlg:pawlegacy.dll:292": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/change_period.rs from capture p-58; choosing a period moves the company into it, a closed year is refused"
+ },
+ "dlg:sppeachw.dll:292": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/change_period.rs from capture p-58; choosing a period moves the company into it, a closed year is refused"
  }
 }

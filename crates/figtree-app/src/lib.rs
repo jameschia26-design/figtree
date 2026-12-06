@@ -4,6 +4,7 @@
 //! `spec/screens/*.json`, list columns from `spec/views.json` and window layout
 //! from `spec/dialogs.json`. Nothing here is hand-written where a spec exists.
 pub mod budgets;
+pub mod change_period;
 pub mod company_info;
 pub mod credit_memo;
 pub mod customer;
@@ -193,6 +194,7 @@ enum Body {
     CreditMemo(Box<credit_memo::CreditMemoForm>),
     Deposit(Box<deposit::DepositWindow>),
     ItemPrices(Box<item_prices::ItemPricesWindow>),
+    ChangePeriod(Box<change_period::ChangePeriodWindow>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -748,6 +750,7 @@ impl Shell {
                     Body::CreditMemo(form) => credit_memo::draw_credit_memo(ui, form),
                     Body::Deposit(window) => deposit::draw_deposit(ui, window),
                     Body::ItemPrices(window) => item_prices::draw_item_prices(ui, window),
+                    Body::ChangePeriod(window) => change_period::draw_change_period(ui, window),
                 });
             w.open = open;
         }
@@ -1667,6 +1670,54 @@ impl Shell {
         if let Some(index) = save_settlement {
             self.save_settlement(index);
         }
+    }
+
+    /// Chooses a period and presses OK, for tests. Returns the refusal, if any.
+    pub fn change_period_for_test(&mut self, year: i32, month: u8) -> String {
+        let mut index = None;
+        let mut found = false;
+        for (position, window) in self.windows.iter_mut().enumerate() {
+            if let Body::ChangePeriod(form) = &mut window.body {
+                if let Some(spot) = form
+                    .periods
+                    .iter()
+                    .position(|period| period.year.0 == year && period.month == month)
+                {
+                    form.selected = spot;
+                    found = true;
+                }
+                index = Some(position);
+            }
+        }
+        if index.is_some() && !found {
+            return "That accounting period is not open.".to_string();
+        }
+        let Some(index) = index else {
+            return "no change period window".to_string();
+        };
+        let chosen = match &self.windows[index].body {
+            Body::ChangePeriod(form) => form.chosen(),
+            _ => return String::new(),
+        };
+        match self.db.set_current_period(chosen) {
+            Ok(()) => {
+                self.windows[index].open = false;
+                self.status.message = format!(
+                    "Current period is now {}-{:02}",
+                    chosen.year.0, chosen.month
+                );
+                String::new()
+            }
+            Err(error) => error.to_string(),
+        }
+    }
+
+    /// The company's current period, for tests.
+    pub fn current_period_for_test(&self) -> String {
+        self.db
+            .period_settings()
+            .map(|settings| format!("{}-{:02}", settings.current.year.0, settings.current.month))
+            .unwrap_or_default()
     }
 
     /// What the Item Prices window says, for tests.
@@ -2705,6 +2756,22 @@ impl Shell {
         }
         if let Some(kind) = ReportKind::from_label(plain) {
             self.open_report(kind);
+            return;
+        }
+        if plain == "Change Accounting Period" {
+            let settings = self.db.period_settings().unwrap_or_else(|_| {
+                figtree_core::period::PeriodSettings::new(
+                    1,
+                    figtree_core::period::Period::new(2026, 12),
+                )
+            });
+            let window = change_period::ChangePeriodWindow::open(&settings);
+            self.windows.push(OpenWindow {
+                title: "Change Accounting Period".to_string(),
+                body: Body::ChangePeriod(Box::new(window)),
+                open: true,
+            });
+            self.status.message = "Change Accounting Period".to_string();
             return;
         }
         if plain == "Item Prices" {

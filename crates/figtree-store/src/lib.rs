@@ -407,6 +407,28 @@ impl CompanyDb {
         Ok(())
     }
 
+    /// Moves the company into another open period, as Change Accounting
+    /// Period does. A period that is not open is refused.
+    pub fn set_current_period(
+        &mut self,
+        period: figtree_core::period::Period,
+    ) -> Result<(), StoreError> {
+        let settings = self.period_settings()?;
+        if !settings.open_years.contains(&period.year) || !(1..=12).contains(&period.month) {
+            return Err(StoreError::BadValue(
+                "company.current_period",
+                format!("{}-{:02}", period.year.0, period.month),
+            ));
+        }
+        let tx = self.conn.transaction()?;
+        tx.execute(
+            "UPDATE company SET current_year=?1, current_month=?2",
+            params![period.year.0, period.month],
+        )?;
+        tx.commit()?;
+        Ok(())
+    }
+
     pub fn info(&self) -> Result<CompanyInfo, StoreError> {
         let row = self.conn.query_row(
             "SELECT id,name,fiscal_start_month,current_year,current_month,accrual,posting_method

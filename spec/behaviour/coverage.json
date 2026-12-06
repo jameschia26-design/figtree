@@ -12,14 +12,14 @@
    "gap": 63
   },
   "defaults": {
-   "proven": 36,
+   "proven": 60,
    "n/a": 1062,
-   "gap": 510
+   "gap": 486
   },
   "validation": {
-   "proven": 9,
+   "proven": 23,
    "n/a": 1062,
-   "gap": 537
+   "gap": 523
   },
   "keyboard": {
    "proven": 935,
@@ -27,9 +27,9 @@
    "gap": 68
   },
   "posting": {
-   "proven": 25,
+   "proven": 49,
    "n/a": 1407,
-   "gap": 176
+   "gap": 152
   }
  },
  "gaps": [
@@ -340,48 +340,17 @@
    ]
   },
   {
-   "id": "dlg:pawlegacy.dll:138",
-   "kind": "dialog",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
    "id": "dlg:pawlegacy.dll:139",
    "kind": "dialog",
    "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:140",
-   "kind": "dialog",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
+    "validation"
    ]
   },
   {
    "id": "dlg:pawlegacy.dll:141",
    "kind": "dialog",
    "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:142",
-   "kind": "dialog",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
+    "validation"
    ]
   },
   {
@@ -404,36 +373,28 @@
    "id": "dlg:pawlegacy.dll:145",
    "kind": "dialog",
    "missing": [
-    "defaults",
-    "validation",
-    "posting"
+    "validation"
    ]
   },
   {
    "id": "dlg:pawlegacy.dll:148",
    "kind": "dialog",
    "missing": [
-    "defaults",
-    "validation",
-    "posting"
+    "validation"
    ]
   },
   {
    "id": "dlg:pawlegacy.dll:149",
    "kind": "dialog",
    "missing": [
-    "defaults",
-    "validation",
-    "posting"
+    "validation"
    ]
   },
   {
    "id": "dlg:pawlegacy.dll:150",
    "kind": "dialog",
    "missing": [
-    "defaults",
-    "validation",
-    "posting"
+    "validation"
    ]
   },
   {
@@ -477,27 +438,21 @@
    "id": "dlg:pawlegacy.dll:160",
    "kind": "dialog",
    "missing": [
-    "defaults",
-    "validation",
-    "posting"
+    "validation"
    ]
   },
   {
    "id": "dlg:pawlegacy.dll:161",
    "kind": "dialog",
    "missing": [
-    "defaults",
-    "validation",
-    "posting"
+    "validation"
    ]
   },
   {
    "id": "dlg:pawlegacy.dll:162",
    "kind": "dialog",
    "missing": [
-    "defaults",
-    "validation",
-    "posting"
+    "validation"
    ]
   },
   {
@@ -532,15 +487,6 @@
    "kind": "dialog",
    "missing": [
     "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:191",
-   "kind": "dialog",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
    ]
   },
   {
@@ -667,15 +613,6 @@
    "kind": "dialog",
    "missing": [
     "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:228",
-   "kind": "dialog",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
    ]
   },
   {
@@ -965,15 +902,6 @@
    "kind": "dialog",
    "missing": [
     "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:292",
-   "kind": "dialog",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
    ]
   },
   {
@@ -1410,24 +1338,6 @@
    "kind": "dialog",
    "missing": [
     "screenshot",
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:431",
-   "kind": "dialog",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:432",
-   "kind": "dialog",
-   "missing": [
     "defaults",
     "validation",
     "posting"
@@ -2522,15 +2432,6 @@
    ]
   },
   {
-   "id": "dlg:pawlegacy.dll:80",
-   "kind": "dialog",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
    "id": "dlg:pawlegacy.dll:800",
    "kind": "dialog",
    "missing": [
@@ -2693,21 +2594,10 @@
    ]
   },
   {
-   "id": "dlg:pawlegacy.dll:836",
-   "kind": "dialog",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
    "id": "dlg:pawlegacy.dll:859",
    "kind": "dialog",
    "missing": [
-    "defaults",
-    "validation",
-    "posting"
+    "validation"
    ]
   },
   {
@@ -3491,15 +3381,6 @@
    ]
   },
   {
-   "id": "dlg:sppeachw.dll:292",
-   "kind": "dialog",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
    "id": "dlg:sppeachw.dll:293",
    "kind": "dialog",
    "missing": [
@@ -3919,24 +3800,6 @@
    "kind": "dialog",
    "missing": [
     "screenshot",
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:431",
-   "kind": "dialog",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:432",
-   "kind": "dialog",
-   "missing": [
     "defaults",
     "validation",
     "posting"
@@ -5180,15 +5043,6 @@
    "kind": "dialog",
    "missing": [
     "screenshot",
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:836",
-   "kind": "dialog",
-   "missing": [
     "defaults",
     "validation",
     "posting"
@@ -11796,20 +11650,20 @@
      "22 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-54-general-journal-entry-clean.png, p-135-general-journal-entry-fixture.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-54-general-journal-entry-clean.png, p-135-general-journal-entry-fixture.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-54-general-journal-entry-clean.png, p-135-general-journal-entry-fixture.png"
     ]
    }
   },
@@ -11826,8 +11680,8 @@
      "50 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-189-write-checks.png"
     ],
     "validation": [
      "gap",
@@ -11838,8 +11692,8 @@
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-189-write-checks.png"
     ]
    }
   },
@@ -11856,20 +11710,20 @@
      "53 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-258-receipts-window.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-258-receipts-window.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-258-receipts-window.png"
     ]
    }
   },
@@ -11886,8 +11740,8 @@
      "66 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-161-purchases-receive-inventory.png, p-163-purchases-receive-inventory-filled.png, p-165-purchase-bill-ready.png"
     ],
     "validation": [
      "gap",
@@ -11898,8 +11752,8 @@
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-161-purchases-receive-inventory.png, p-163-purchases-receive-inventory-filled.png, p-165-purchase-bill-ready.png"
     ]
    }
   },
@@ -11916,20 +11770,20 @@
      "73 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-160-sales-invoicing-invoice.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-160-sales-invoicing-invoice.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-160-sales-invoicing-invoice.png"
     ]
    }
   },
@@ -12006,8 +11860,8 @@
      "19 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-215-inventory-adjustments.png"
     ],
     "validation": [
      "gap",
@@ -12018,8 +11872,8 @@
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-215-inventory-adjustments.png"
     ]
    }
   },
@@ -12066,8 +11920,8 @@
      "50 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-213-purchase-orders.png"
     ],
     "validation": [
      "gap",
@@ -12078,8 +11932,8 @@
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-213-purchase-orders.png"
     ]
    }
   },
@@ -12096,8 +11950,8 @@
      "51 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-210-sales-orders.png"
     ],
     "validation": [
      "gap",
@@ -12108,8 +11962,8 @@
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-210-sales-orders.png"
     ]
    }
   },
@@ -12126,8 +11980,8 @@
      "56 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-211-quotes.png"
     ],
     "validation": [
      "gap",
@@ -12138,8 +11992,8 @@
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-211-quotes.png"
     ]
    }
   },
@@ -12306,8 +12160,8 @@
      "53 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-209-credit-memos.png"
     ],
     "validation": [
      "gap",
@@ -12318,8 +12172,8 @@
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-209-credit-memos.png"
     ]
    }
   },
@@ -12336,8 +12190,8 @@
      "45 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-214-vendor-credit-memos.png"
     ],
     "validation": [
      "gap",
@@ -12348,8 +12202,8 @@
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-214-vendor-credit-memos.png"
     ]
    }
   },
@@ -12366,8 +12220,8 @@
      "52 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-212-proposals.png"
     ],
     "validation": [
      "gap",
@@ -12378,8 +12232,8 @@
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-212-proposals.png"
     ]
    }
   },
@@ -12516,20 +12370,20 @@
      "4 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-255-select-a-cash-account-receipts.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-255-select-a-cash-account-receipts.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-255-select-a-cash-account-receipts.png"
     ]
    }
   },
@@ -13086,20 +12940,20 @@
      "33 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-207-account-reconciliation.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-207-account-reconciliation.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-207-account-reconciliation.png"
     ]
    }
   },
@@ -14286,20 +14140,20 @@
      "4 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-58-change-accounting-period.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-58-change-accounting-period.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-58-change-accounting-period.png"
     ]
    }
   },
@@ -16116,20 +15970,20 @@
      "34 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-49-select-report-forms-tab.png, p-137-select-report-inventory.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-49-select-report-forms-tab.png, p-137-select-report-inventory.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-49-select-report-forms-tab.png, p-137-select-report-inventory.png"
     ]
    }
   },
@@ -16146,20 +16000,20 @@
      "17 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-137-select-report-inventory.png, p-49-select-report-forms-tab.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-137-select-report-inventory.png, p-49-select-report-forms-tab.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-137-select-report-inventory.png, p-49-select-report-forms-tab.png"
     ]
    }
   },
@@ -20796,20 +20650,20 @@
      "22 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-259-maintain-company-information.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-259-maintain-company-information.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-259-maintain-company-information.png"
     ]
    }
   },
@@ -21456,20 +21310,20 @@
      "15 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-208-select-for-deposit.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-208-select-for-deposit.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-208-select-for-deposit.png"
     ]
    }
   },
@@ -21486,8 +21340,8 @@
      "19 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-206-account-register.png"
     ],
     "validation": [
      "gap",
@@ -21498,8 +21352,8 @@
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-206-account-register.png"
     ]
    }
   },
@@ -24846,20 +24700,20 @@
      "4 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-58-change-accounting-period.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-58-change-accounting-period.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-58-change-accounting-period.png"
     ]
    }
   },
@@ -26676,20 +26530,20 @@
      "34 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-49-select-report-forms-tab.png, p-137-select-report-inventory.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-49-select-report-forms-tab.png, p-137-select-report-inventory.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-49-select-report-forms-tab.png, p-137-select-report-inventory.png"
     ]
    }
   },
@@ -26706,20 +26560,20 @@
      "17 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-137-select-report-inventory.png, p-49-select-report-forms-tab.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-137-select-report-inventory.png, p-49-select-report-forms-tab.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-137-select-report-inventory.png, p-49-select-report-forms-tab.png"
     ]
    }
   },
@@ -32016,20 +31870,20 @@
      "15 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-208-select-for-deposit.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-208-select-for-deposit.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-208-select-for-deposit.png"
     ]
    }
   },

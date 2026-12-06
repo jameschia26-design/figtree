@@ -1,0 +1,27 @@
+{
+ "source": "Change Accounting Period in the offline reference",
+ "capture": "p-58-change-accounting-period.png",
+ "buttons": [
+  "Cancel",
+  "OK",
+  "Help"
+ ],
+ "lists": [
+  "Open Accounting Periods: the 24 open periods",
+  "Current Accounting Period",
+  "Open Fiscal Years",
+  "Open Payroll Tax Years"
+ ],
+ "lines": {
+  "period": "01 - Jan, 2026 to Jan 31, 2026",
+  "current": "12 - Dec 01, 2026 to Dec 31, 2026",
+  "fiscal year": "January 1, 2026 to December 31, 2026"
+ },
+ "defaults": {
+  "selected": "the current period is highlighted"
+ },
+ "validation": {
+  "closed year": "That accounting period is not open."
+ },
+ "posting": "none; the choice only sets where the next entry is dated"
+}
