@@ -964,7 +964,7 @@ menu:Lists/Time/Expense...,menu,capture,Lists/Time/Expense...,Time/Expense...,ca
 menu:Maintain,menu,capture,Maintain,Maintain,captured,20 items
 menu:Maintain/Customers/Prospects...,menu,capture,Maintain/Customers/Prospects...,Customers/Prospects...,captured,item
 menu:Maintain/Vendors...,menu,capture,Maintain/Vendors...,Vendors...,captured,item
-menu:Maintain/Employees/Sales Reps...,menu,capture,Maintain/Employees/Sales Reps...,Employees/Sales Reps...,captured,item
+menu:Maintain/Employees/Sales Reps...,menu,capture,Maintain/Employees/Sales Reps...,Employees/Sales Reps...,built,"crates/figtree-app/src/employee.rs from capture p-40; General and Pay Info tabs built, other tabs say so plainly"
 menu:Maintain/Payroll,menu,capture,Maintain/Payroll,Payroll,captured,submenu
 menu:Maintain/Chart of Accounts...,menu,capture,Maintain/Chart of Accounts...,Chart of Accounts...,captured,item
 menu:Maintain/Budgets...,menu,capture,Maintain/Budgets...,Budgets...,built,crates/figtree-app/src/budgets.rs; the Maintain Budgets window opens from this item

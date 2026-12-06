@@ -134,5 +134,9 @@
  "menu:Maintain/Users": {
   "status": "built",
   "notes": "crates/figtree-app/src/users.rs; users kept in settings with an audit row, duplicate names refused"
+ },
+ "menu:Maintain/Employees/Sales Reps...": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/employee.rs from capture p-40; General and Pay Info tabs built, other tabs say so plainly"
  }
 }

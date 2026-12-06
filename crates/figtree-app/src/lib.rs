@@ -6,6 +6,7 @@
 pub mod budgets;
 pub mod company_info;
 pub mod customer;
+pub mod employee;
 pub mod entry;
 pub mod inventory_item;
 pub mod invoice;
@@ -181,6 +182,7 @@ enum Body {
     SalesTax(Box<sales_tax_wizard::TaxWizard>),
     Users(Box<users::UsersWindow>),
     WriteCheck(Box<write_checks::CheckForm>),
+    Employee(Box<employee::EmployeeForm>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -732,6 +734,7 @@ impl Shell {
                     Body::SalesTax(wizard) => sales_tax_wizard::draw_tax_wizard(ui, wizard),
                     Body::Users(window) => users::draw_users(ui, window),
                     Body::WriteCheck(form) => write_checks::draw_write_check(ui, form),
+                    Body::Employee(form) => employee::draw_employee(ui, form),
                 });
             w.open = open;
         }
@@ -1519,6 +1522,17 @@ impl Shell {
             self.save_customer(index);
         }
         self.handle_selector_display();
+        let mut save_employee: Option<usize> = None;
+        for (index, window) in self.windows.iter().enumerate() {
+            if let Body::Employee(form) = &window.body {
+                if form.save_requested {
+                    save_employee = Some(index);
+                }
+            }
+        }
+        if let Some(index) = save_employee {
+            self.save_employee_form(index);
+        }
         let mut save_check: Option<usize> = None;
         for (index, window) in self.windows.iter().enumerate() {
             if let Body::WriteCheck(form) = &window.body {
@@ -1598,6 +1612,68 @@ impl Shell {
         if let Some(index) = save_settlement {
             self.save_settlement(index);
         }
+    }
+
+    /// Saves the employee window.
+    pub fn save_employee_form(&mut self, index: usize) {
+        let Some(Body::Employee(form)) = self.windows.get(index).map(|w| &w.body) else {
+            return;
+        };
+        let outcome = form.store(&mut self.db);
+        if let Body::Employee(form) = &mut self.windows[index].body {
+            form.save_requested = false;
+            match outcome {
+                Ok(()) => {
+                    form.message = None;
+                    self.status.message = "Employee saved".to_string();
+                }
+                Err(message) => form.message = Some(message),
+            }
+        }
+    }
+
+    /// Types into the employee window and saves it, for tests.
+    pub fn save_employee_for_test(
+        &mut self,
+        code: &str,
+        first: &str,
+        last: &str,
+        wage: &str,
+    ) -> String {
+        for window in &mut self.windows {
+            if let Body::Employee(form) = &mut window.body {
+                form.code = code.into();
+                form.first = first.into();
+                form.last = last.into();
+                form.base_wage = wage.into();
+                form.save_requested = true;
+            }
+        }
+        let mut index = None;
+        for (position, window) in self.windows.iter().enumerate() {
+            if matches!(&window.body, Body::Employee(_)) {
+                index = Some(position);
+            }
+        }
+        let Some(index) = index else {
+            return String::new();
+        };
+        self.save_employee_form(index);
+        match &self.windows[index].body {
+            Body::Employee(form) => form.message.clone().unwrap_or_default(),
+            _ => String::new(),
+        }
+    }
+
+    /// One saved employee's name and wage, for tests.
+    pub fn employee_for_test(&self, code: &str) -> (String, String) {
+        self.db
+            .employees()
+            .unwrap_or_default()
+            .into_iter()
+            .find(|employee| employee.code == code)
+            .map(|employee| (employee.name, employee.base_wage.display()))
+            .unwrap_or_default()
     }
 
     /// The first cash account's number and description.
@@ -2283,6 +2359,22 @@ impl Shell {
         }
         if let Some(kind) = ReportKind::from_label(plain) {
             self.open_report(kind);
+            return;
+        }
+        if plain == "Employees/Sales Reps" {
+            let form = employee::EmployeeForm::new();
+            if !self
+                .windows
+                .iter()
+                .any(|w| w.title == "Maintain Employees & Sales Reps" && w.open)
+            {
+                self.windows.push(OpenWindow {
+                    title: "Maintain Employees & Sales Reps".to_string(),
+                    body: Body::Employee(Box::new(form)),
+                    open: true,
+                });
+            }
+            self.status.message = "Maintain Employees & Sales Reps".to_string();
             return;
         }
         if plain == "Write Checks" {

@@ -1,0 +1,48 @@
+{
+ "source": "Maintain Employees & Sales Reps, General tab, in the offline reference",
+ "capture": "p-40-maintain-employee-general.png",
+ "toolbar": [
+  "Close",
+  "New",
+  "List",
+  "Save",
+  "Save & New",
+  "Delete",
+  "Change ID",
+  "Event",
+  "Log",
+  "Letters",
+  "Reports",
+  "Attachments",
+  "Help"
+ ],
+ "tabs": [
+  "General",
+  "Additional Info",
+  "Pay Info",
+  "Withholding Info",
+  "Vacation/Sick Time",
+  "Employee Fields",
+  "Company Fields"
+ ],
+ "fields": [
+  "Employee ID",
+  "Name: First MI Last Suffix Nickname",
+  "Employee/Sales Rep/Both",
+  "Inactive",
+  "Address",
+  "City ST Zip",
+  "Country",
+  "E-mail",
+  "E-mail 2",
+  "Home phone",
+  "Work phone",
+  "Mobile phone",
+  "Social Security No.",
+  "Type",
+  "Add Photo",
+  "Employee Beginning Balances",
+  "Customizable Fields 1-5"
+ ],
+ "notes": "the Social Security No. box is not reproduced: Figtree payroll is Singapore's and the identifier it needs is the NRIC or FIN kept with the pay details"
+}
