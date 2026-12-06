@@ -148,3 +148,228 @@ fn posting_through_the_window_moves_the_ledger() {
     assert_eq!(after.0 - before.0, Cents::from_cents(125_000));
     assert_eq!(after.1 - before.1, Cents::from_cents(125_000));
 }
+
+#[test]
+fn a_posted_bill_credits_payables_and_debits_purchases() {
+    use figtree_core::account::{AccountType, Chart};
+    let mut db = CompanyDb::open_memory().unwrap();
+    db.create_company(
+        "SYNTHETIC PARITY FIXTURE",
+        &figtree_core::period::PeriodSettings::new(1, figtree_core::period::Period::new(2026, 12)),
+        true,
+        true,
+    )
+    .unwrap();
+    for (number, description, kind) in [
+        ("1010", "Cash on Hand", AccountType::Cash),
+        (
+            "1100",
+            "Accounts Receivable",
+            AccountType::AccountsReceivable,
+        ),
+        ("1200", "Inventory", AccountType::Inventory),
+        ("2000", "Accounts Payable", AccountType::AccountsPayable),
+        (
+            "2310",
+            "Sales Tax Payable",
+            AccountType::OtherCurrentLiabilities,
+        ),
+        ("4000", "Professional Fees", AccountType::Income),
+        ("5000", "Cost of Sales", AccountType::CostOfSales),
+    ] {
+        db.add_account(&Chart::new_account(number, description, kind))
+            .unwrap();
+    }
+    let vendor = Party::new("Synthetic Vendor", Terms::net(15));
+    db.save_party(&PartyRecord {
+        party: vendor.clone(),
+        kind: PartyKind::Vendor,
+        inactive: false,
+    })
+    .unwrap();
+
+    let mut form = InvoiceForm::new(Kind::Purchase);
+    form.party = "SYNTHETIC VENDOR".into();
+    form.date = "12/12/26".into();
+    form.lines[0] = Line {
+        quantity: "4".into(),
+        item: "SYN-2".into(),
+        description: "Synthetic supplies".into(),
+        unit_price: "125.00".into(),
+        third: "5000".into(),
+    };
+    assert_eq!(form.invoice_total(), cents(50_000));
+    let accounts = invoice::posting_accounts(&db.chart().unwrap()).unwrap();
+    let record = form.to_document(vendor.id, &Terms::net(15)).unwrap();
+    db.post_vendor_bill(
+        &record,
+        &accounts,
+        form.net_for_posting(),
+        &form.tax_breakdown(),
+        false,
+    )
+    .unwrap();
+
+    let page = figtree_reports::trial_balance_report(
+        "SYNTHETIC PARITY FIXTURE",
+        "As of Dec 31, 2026",
+        &db.chart().unwrap(),
+        &db.journals().unwrap(),
+    )
+    .unwrap()
+    .render_text();
+    let payables = page
+        .lines
+        .iter()
+        .find(|l| l.trim_start().starts_with("2000"))
+        .expect("payables row");
+    assert!(payables.contains("500.00"), "{payables}");
+    let purchases = page
+        .lines
+        .iter()
+        .find(|l| l.trim_start().starts_with("5000"))
+        .expect("purchases row");
+    assert!(purchases.contains("500.00"), "{purchases}");
+}
+
+#[test]
+fn the_whole_fixture_reproduces_the_captured_trial_balance() {
+    // spec/goldens/trial-balance.json: three journal entries then one bill.
+    use figtree_core::account::{AccountType, Chart};
+    use figtree_core::arap::{Date, Document};
+    use figtree_core::journal::{JournalEntry, JournalRow};
+    use figtree_core::period::Period;
+    use figtree_store::subledger::DocumentRecord;
+
+    let mut db = CompanyDb::open_memory().unwrap();
+    db.create_company(
+        "SYNTHETIC PARITY FIXTURE",
+        &figtree_core::period::PeriodSettings::new(1, Period::new(2026, 12)),
+        true,
+        true,
+    )
+    .unwrap();
+    for (number, description, kind) in [
+        ("1010", "Cash on Hand", AccountType::Cash),
+        (
+            "1100",
+            "Accounts Receivable",
+            AccountType::AccountsReceivable,
+        ),
+        ("1200", "Inventory", AccountType::Inventory),
+        ("1500", "Property and Equipment", AccountType::FixedAssets),
+        ("2000", "Accounts Payable", AccountType::AccountsPayable),
+        (
+            "2310",
+            "Sales Tax Payable",
+            AccountType::OtherCurrentLiabilities,
+        ),
+        (
+            "3910",
+            "Retained Earnings",
+            AccountType::EquityRetainedEarnings,
+        ),
+        ("3920", "Paid-In Capital", AccountType::EquityDoesntClose),
+        ("4000", "Professional Fees", AccountType::Income),
+        ("5000", "Cost of Sales", AccountType::CostOfSales),
+    ] {
+        db.add_account(&Chart::new_account(number, description, kind))
+            .unwrap();
+    }
+    let entry = |date: &str, rows: Vec<JournalRow>| JournalEntry {
+        id: uuid::Uuid::new_v4(),
+        date: date.into(),
+        period: Period::new(2026, 12),
+        reference: String::new(),
+        description: String::new(),
+        reversing: false,
+        rows,
+        posted: true,
+    };
+    for posting in [
+        entry(
+            "12/05/26",
+            vec![
+                JournalRow::debit("1010", "", cents(500_000)),
+                JournalRow::credit("3920", "", cents(500_000)),
+            ],
+        ),
+        entry(
+            "12/10/26",
+            vec![
+                JournalRow::debit("1100", "", cents(125_000)),
+                JournalRow::credit("4000", "", cents(125_000)),
+            ],
+        ),
+        entry(
+            "12/15/26",
+            vec![
+                JournalRow::debit("1500", "", cents(200_000)),
+                JournalRow::credit("1010", "", cents(200_000)),
+            ],
+        ),
+    ] {
+        db.save_journal(&posting).unwrap();
+    }
+    let vendor = Party::new("Synthetic Vendor One", Terms::net(30));
+    db.save_party(&PartyRecord {
+        party: vendor.clone(),
+        kind: PartyKind::Vendor,
+        inactive: false,
+    })
+    .unwrap();
+    let accounts = invoice::posting_accounts(&db.chart().unwrap()).unwrap();
+    db.post_vendor_bill(
+        &DocumentRecord {
+            document: Document::new(
+                vendor.id,
+                Date::parse("2026-12-12").unwrap(),
+                &Terms::net(30),
+                cents(50_000),
+            ),
+            kind: figtree_store::subledger::DocumentKind::Bill,
+            terms: Terms::net(30),
+        },
+        &accounts,
+        cents(50_000),
+        &figtree_core::sales_tax::TaxBreakdown {
+            taxable: Cents::ZERO,
+            exempt: cents(50_000),
+            by_jurisdiction: Vec::new(),
+            total: Cents::ZERO,
+        },
+        false,
+    )
+    .unwrap();
+
+    let page = figtree_reports::trial_balance_report(
+        "SYNTHETIC PARITY FIXTURE",
+        "As of Dec 31, 2026",
+        &db.chart().unwrap(),
+        &db.journals().unwrap(),
+    )
+    .unwrap()
+    .render_text();
+    for (account, figure) in [
+        ("1010", "3,000.00"),
+        ("1100", "1,250.00"),
+        ("1500", "2,000.00"),
+        ("2000", "500.00"),
+        ("3920", "5,000.00"),
+        ("4000", "1,250.00"),
+        ("5000", "500.00"),
+    ] {
+        let line = page
+            .lines
+            .iter()
+            .find(|l| l.trim_start().starts_with(account))
+            .unwrap_or_else(|| panic!("no row {account}"));
+        assert!(line.contains(figure), "{account} reads {line:?}");
+    }
+    let total = page
+        .lines
+        .iter()
+        .find(|l| l.contains("Total:"))
+        .expect("total");
+    assert_eq!(total.matches("6,750.00").count(), 2, "{total}");
+}

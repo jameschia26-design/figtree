@@ -83,7 +83,74 @@
   "the account id sorts as a string, so 3920 follows 1500",
   "Total: carries a colon and sits one column right of the description",
   "each column header shows a sort arrow; the report is ordered by id by default",
-  "the report is drawn on a ruler with 1-8 column markers above it"
+  "the report is drawn on a ruler with 1-8 column markers above it",
+  "a bill debits Cost of Sales and credits Accounts Payable; the trial balance then reads 6,750.00 on each side"
  ],
- "unverified": "the footer and page numbering were not reached"
+ "unverified": "the footer and page numbering were not reached",
+ "capture_with_bill": "p-166-golden-trial-balance-with-bill.png",
+ "fixture_bill": {
+  "vendor": "SYN-V1 Synthetic Vendor One",
+  "date": "12/12/26",
+  "invoice_no": "B-1",
+  "lines": [
+   [
+    "4",
+    "Synthetic supplies",
+    "5000",
+    "125.00",
+    "500.00"
+   ]
+  ],
+  "invoice_total": "500.00"
+ },
+ "rows_with_bill": [
+  [
+   "1010",
+   "Cash on Hand",
+   "3,000.00",
+   ""
+  ],
+  [
+   "1100",
+   "Accounts Receivable",
+   "1,250.00",
+   ""
+  ],
+  [
+   "1500",
+   "Property and Equipment",
+   "2,000.00",
+   ""
+  ],
+  [
+   "2000",
+   "Accounts Payable",
+   "",
+   "500.00"
+  ],
+  [
+   "3920",
+   "Paid-In Capital",
+   "",
+   "5,000.00"
+  ],
+  [
+   "4000",
+   "Professional Fees",
+   "",
+   "1,250.00"
+  ],
+  [
+   "5000",
+   "Cost of Sales",
+   "500.00",
+   ""
+  ],
+  [
+   "Total:",
+   "",
+   "6,750.00",
+   "6,750.00"
+  ]
+ ]
 }

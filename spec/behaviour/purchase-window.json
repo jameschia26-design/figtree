@@ -1,0 +1,19 @@
+{
+ "captures": [
+  "p-163-purchases-receive-inventory-filled.png",
+  "p-164-invalid-gl-account-message.png",
+  "p-165-purchase-bill-ready.png"
+ ],
+ "window": "Purchases/Receive Inventory",
+ "source": "observed in the offline reference while entering one synthetic bill",
+ "observed": [
+  "choosing a vendor fills Remit to, Terms (Net 30 Days), A/P account 2000 and a vendor balance line at the foot of the window",
+  "the GL Account column starts filled from the vendor's expense account",
+  "Amount stays 0.00 until focus leaves Unit Price, then shows Quantity x Unit Price",
+  "the banner reads Apply to Purchases: <invoice total> once a line has an amount",
+  "typing an unknown account in the GL Account column is refused with an Invalid ID box: The GL Account ID [<value>] does not exist. Select Set Up to create this GL account record. The box offers Set Up, Cancel and Help",
+  "Save posts the bill, clears the grid, keeps the date and leaves the vendor blank"
+ ],
+ "refusal_text": "The GL Account ID [%s] does not exist. Select Set Up to create this GL account record.",
+ "unverified": "the Set Up path that creates an account on the spot was not followed"
+}
