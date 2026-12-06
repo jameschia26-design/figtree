@@ -1,0 +1,392 @@
+//! Company file persistence: one SQLite database per company.
+//!
+//! Every write runs inside a transaction and appends to the audit trail and the
+//! change log. The change log is the hook for the later Tidal Ledger sync.
+use figtree_core::account::{Account, AccountType, Chart};
+use figtree_core::journal::{JournalEntry, JournalRow};
+use figtree_core::money::Cents;
+use figtree_core::period::{Period, PeriodSettings};
+use rusqlite::{params, Connection};
+use uuid::Uuid;
+
+const SCHEMA_VERSION: i64 = 1;
+
+pub const MIGRATIONS: &[&str] = &[
+    // v1
+    "CREATE TABLE company (
+       id TEXT PRIMARY KEY,
+       name TEXT NOT NULL,
+       fiscal_start_month INTEGER NOT NULL,
+       current_year INTEGER NOT NULL,
+       current_month INTEGER NOT NULL,
+       accrual INTEGER NOT NULL,
+       posting_method TEXT NOT NULL
+     );
+     CREATE TABLE account (
+       id TEXT PRIMARY KEY,
+       number TEXT NOT NULL UNIQUE,
+       description TEXT NOT NULL,
+       kind INTEGER NOT NULL,
+       inactive INTEGER NOT NULL DEFAULT 0
+     );
+     CREATE TABLE journal (
+       id TEXT PRIMARY KEY,
+       date TEXT NOT NULL,
+       year INTEGER NOT NULL,
+       month INTEGER NOT NULL,
+       reference TEXT NOT NULL,
+       description TEXT NOT NULL,
+       reversing INTEGER NOT NULL DEFAULT 0,
+       posted INTEGER NOT NULL DEFAULT 0
+     );
+     CREATE TABLE journal_row (
+       journal_id TEXT NOT NULL REFERENCES journal(id) ON DELETE CASCADE,
+       line INTEGER NOT NULL,
+       account TEXT NOT NULL,
+       description TEXT NOT NULL,
+       debit INTEGER NOT NULL,
+       credit INTEGER NOT NULL,
+       job TEXT,
+       PRIMARY KEY (journal_id, line)
+     );
+     CREATE TABLE audit (
+       id INTEGER PRIMARY KEY AUTOINCREMENT,
+       at TEXT NOT NULL DEFAULT (datetime('now')),
+       action TEXT NOT NULL,
+       subject TEXT NOT NULL,
+       detail TEXT
+     );
+     CREATE TABLE change_log (
+       seq INTEGER PRIMARY KEY AUTOINCREMENT,
+       entity TEXT NOT NULL,
+       entity_id TEXT NOT NULL,
+       op TEXT NOT NULL,
+       at TEXT NOT NULL DEFAULT (datetime('now'))
+     );
+     CREATE INDEX change_log_entity ON change_log(entity, entity_id);",
+];
+
+#[derive(Debug, thiserror::Error)]
+pub enum StoreError {
+    #[error(transparent)]
+    Sql(#[from] rusqlite::Error),
+    #[error("unknown account type {0}")]
+    AccountType(i64),
+    #[error("account {0} not found")]
+    NoAccount(String),
+    #[error("schema version {found} is newer than this build ({expected})")]
+    SchemaTooNew { found: i64, expected: i64 },
+}
+
+/// One company file.
+pub struct CompanyDb {
+    conn: Connection,
+}
+
+impl CompanyDb {
+    pub fn open(path: impl AsRef<std::path::Path>) -> Result<Self, StoreError> {
+        let conn = Connection::open(path)?;
+        conn.pragma_update(None, "foreign_keys", "ON")?;
+        let db = Self { conn };
+        db.migrate()?;
+        Ok(db)
+    }
+
+    pub fn open_memory() -> Result<Self, StoreError> {
+        let conn = Connection::open_in_memory()?;
+        conn.pragma_update(None, "foreign_keys", "ON")?;
+        let db = Self { conn };
+        db.migrate()?;
+        Ok(db)
+    }
+
+    fn migrate(&self) -> Result<(), StoreError> {
+        self.conn.execute_batch(
+            "CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);",
+        )?;
+        let found: i64 = self
+            .conn
+            .query_row("SELECT value FROM meta WHERE key='schema_version'", [], |r| {
+                r.get::<_, String>(0)
+            })
+            .ok()
+            .and_then(|v| v.parse().ok())
+            .unwrap_or(0);
+        if found > SCHEMA_VERSION {
+            return Err(StoreError::SchemaTooNew { found, expected: SCHEMA_VERSION });
+        }
+        if found < SCHEMA_VERSION {
+            let tx = self.conn.unchecked_transaction()?;
+            for (i, sql) in MIGRATIONS.iter().enumerate() {
+                if i as i64 >= found {
+                    tx.execute_batch(sql)?;
+                }
+            }
+            tx.execute(
+                "INSERT INTO meta(key,value) VALUES('schema_version',?1)
+                 ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                params![SCHEMA_VERSION.to_string()],
+            )?;
+            tx.commit()?;
+        }
+        Ok(())
+    }
+
+    pub fn create_company(
+        &mut self,
+        name: &str,
+        periods: &PeriodSettings,
+        accrual: bool,
+        realtime_posting: bool,
+    ) -> Result<Uuid, StoreError> {
+        let id = Uuid::new_v4();
+        let tx = self.conn.transaction()?;
+        tx.execute(
+            "INSERT INTO company(id,name,fiscal_start_month,current_year,current_month,accrual,posting_method)
+             VALUES(?1,?2,?3,?4,?5,?6,?7)",
+            params![
+                id.to_string(),
+                name,
+                periods.fiscal_start_month,
+                periods.current.year.0,
+                periods.current.month,
+                accrual as i64,
+                if realtime_posting { "real-time" } else { "batch" }
+            ],
+        )?;
+        tx.execute(
+            "INSERT INTO audit(action,subject,detail) VALUES('create','company',?1)",
+            params![name],
+        )?;
+        tx.execute(
+            "INSERT INTO change_log(entity,entity_id,op) VALUES('company',?1,'create')",
+            params![id.to_string()],
+        )?;
+        tx.commit()?;
+        Ok(id)
+    }
+
+    pub fn company_name(&self) -> Result<String, StoreError> {
+        Ok(self.conn.query_row("SELECT name FROM company LIMIT 1", [], |r| r.get(0))?)
+    }
+
+    pub fn add_account(&mut self, account: &Account) -> Result<(), StoreError> {
+        let tx = self.conn.transaction()?;
+        tx.execute(
+            "INSERT INTO account(id,number,description,kind,inactive) VALUES(?1,?2,?3,?4,?5)",
+            params![
+                account.id.to_string(),
+                account.number,
+                account.description,
+                account.kind as i64,
+                account.inactive as i64
+            ],
+        )?;
+        audit(&tx, "create", "account", &account.number)?;
+        tx.execute(
+            "INSERT INTO change_log(entity,entity_id,op) VALUES('account',?1,'create')",
+            params![account.id.to_string()],
+        )?;
+        tx.commit()?;
+        Ok(())
+    }
+
+    pub fn chart(&self) -> Result<Chart, StoreError> {
+        let mut stmt = self
+            .conn
+            .prepare("SELECT id,number,description,kind,inactive FROM account ORDER BY number")?;
+        let rows = stmt.query_map([], |r| {
+            Ok((
+                r.get::<_, String>(0)?,
+                r.get::<_, String>(1)?,
+                r.get::<_, String>(2)?,
+                r.get::<_, i64>(3)?,
+                r.get::<_, i64>(4)?,
+            ))
+        })?;
+        let mut chart = Chart::default();
+        for row in rows {
+            let (id, number, description, kind, inactive) = row?;
+            let kind = AccountType::ALL
+                .get(kind as usize)
+                .copied()
+                .ok_or(StoreError::AccountType(kind))?;
+            chart
+                .add(Account {
+                    id: Uuid::parse_str(&id).unwrap_or_else(|_| Uuid::new_v4()),
+                    number,
+                    description,
+                    kind,
+                    inactive: inactive != 0,
+                })
+                .map_err(|_e| StoreError::NoAccount(id))?;
+        }
+        Ok(chart)
+    }
+
+    pub fn save_journal(&mut self, entry: &JournalEntry) -> Result<(), StoreError> {
+        let tx = self.conn.transaction()?;
+        tx.execute(
+            "INSERT INTO journal(id,date,year,month,reference,description,reversing,posted)
+             VALUES(?1,?2,?3,?4,?5,?6,?7,?8)",
+            params![
+                entry.id.to_string(),
+                entry.date,
+                entry.period.year.0,
+                entry.period.month,
+                entry.reference,
+                entry.description,
+                entry.reversing as i64,
+                entry.posted as i64
+            ],
+        )?;
+        for (line, row) in entry.rows.iter().enumerate() {
+            tx.execute(
+                "INSERT INTO journal_row(journal_id,line,account,description,debit,credit,job)
+                 VALUES(?1,?2,?3,?4,?5,?6,?7)",
+                params![
+                    entry.id.to_string(),
+                    line as i64,
+                    row.account,
+                    row.description,
+                    row.debit.cents(),
+                    row.credit.cents(),
+                    row.job
+                ],
+            )?;
+        }
+        audit(&tx, "create", "journal", &entry.id.to_string())?;
+        tx.execute(
+            "INSERT INTO change_log(entity,entity_id,op) VALUES('journal',?1,'create')",
+            params![entry.id.to_string()],
+        )?;
+        tx.commit()?;
+        Ok(())
+    }
+
+    pub fn journals(&self) -> Result<Vec<JournalEntry>, StoreError> {
+        let mut stmt = self.conn.prepare(
+            "SELECT id,date,year,month,reference,description,reversing,posted FROM journal ORDER BY date, id",
+        )?;
+        let heads: Vec<(String, String, i32, u8, String, String, bool, bool)> = stmt
+            .query_map([], |r| {
+                Ok((
+                    r.get(0)?,
+                    r.get(1)?,
+                    r.get(2)?,
+                    r.get(3)?,
+                    r.get(4)?,
+                    r.get(5)?,
+                    r.get::<_, i64>(6)? != 0,
+                    r.get::<_, i64>(7)? != 0,
+                ))
+            })?
+            .collect::<Result<_, _>>()?;
+        let mut out = Vec::new();
+        let mut rstmt = self.conn.prepare(
+            "SELECT account,description,debit,credit,job FROM journal_row
+             WHERE journal_id=?1 ORDER BY line",
+        )?;
+        for (id, date, year, month, reference, description, reversing, posted) in heads {
+            let rows = rstmt
+                .query_map(params![id], |r| {
+                    Ok(JournalRow {
+                        account: r.get(0)?,
+                        description: r.get(1)?,
+                        debit: Cents::from_cents(r.get(2)?),
+                        credit: Cents::from_cents(r.get(3)?),
+                        job: r.get(4)?,
+                    })
+                })?
+                .collect::<Result<Vec<_>, _>>()?;
+            out.push(JournalEntry {
+                id: Uuid::parse_str(&id).unwrap_or_else(|_| Uuid::new_v4()),
+                date,
+                period: Period::new(year, month),
+                reference,
+                description,
+                reversing,
+                rows,
+                posted,
+            });
+        }
+        Ok(out)
+    }
+
+    pub fn audit_count(&self) -> Result<i64, StoreError> {
+        Ok(self.conn.query_row("SELECT count(*) FROM audit", [], |r| r.get(0))?)
+    }
+
+    pub fn change_count(&self) -> Result<i64, StoreError> {
+        Ok(self.conn.query_row("SELECT count(*) FROM change_log", [], |r| r.get(0))?)
+    }
+}
+
+fn audit(tx: &rusqlite::Transaction<'_>, action: &str, subject: &str, detail: &str) -> Result<(), StoreError> {
+    tx.execute(
+        "INSERT INTO audit(action,subject,detail) VALUES(?1,?2,?3)",
+        params![action, subject, detail],
+    )?;
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use figtree_core::journal::{validate, JournalRow};
+
+    fn company() -> CompanyDb {
+        let mut db = CompanyDb::open_memory().unwrap();
+        db.create_company("SYNTHETIC PARITY FIXTURE", &PeriodSettings::new(1, Period::new(2026, 12)), true, true)
+            .unwrap();
+        for (n, d, k) in [
+            ("1000", "Synthetic Cash", AccountType::Cash),
+            ("3000", "Synthetic Capital", AccountType::EquityDoesntClose),
+            ("3100", "Synthetic Retained Earnings", AccountType::EquityRetainedEarnings),
+        ] {
+            db.add_account(&Chart::new_account(n, d, k)).unwrap();
+        }
+        db
+    }
+
+    #[test]
+    fn round_trips_a_journal_and_keeps_the_audit_trail() {
+        let mut db = company();
+        let entry = JournalEntry {
+            id: Uuid::new_v4(),
+            date: "12/05/26".into(),
+            period: Period::new(2026, 12),
+            reference: String::new(),
+            description: "Synthetic funding".into(),
+            reversing: false,
+            rows: vec![
+                JournalRow::debit("1000", "Synthetic funding", Cents::from_str_amount("1250.00").unwrap()),
+                JournalRow::credit("3000", "Synthetic funding", Cents::from_str_amount("1250.00").unwrap()),
+            ],
+            posted: true,
+        };
+        validate(&entry, &db.chart().unwrap(), &PeriodSettings::new(1, Period::new(2026, 12))).unwrap();
+        db.save_journal(&entry).unwrap();
+        let loaded = db.journals().unwrap();
+        assert_eq!(loaded.len(), 1);
+        assert_eq!(loaded[0].rows, entry.rows);
+        assert!(db.audit_count().unwrap() >= 2);
+        assert!(db.change_count().unwrap() >= 2);
+    }
+
+    #[test]
+    fn a_too_new_schema_is_refused() {
+        let db = CompanyDb::open_memory().unwrap();
+        db.conn
+            .execute(
+                "INSERT INTO meta(key,value) VALUES('schema_version','99')
+                 ON CONFLICT(key) DO UPDATE SET value='99'",
+                [],
+            )
+            .unwrap();
+        match db.migrate() {
+            Err(StoreError::SchemaTooNew { found, .. }) => assert_eq!(found, 99),
+            other => panic!("expected SchemaTooNew, got {other:?}"),
+        }
+    }
+}
