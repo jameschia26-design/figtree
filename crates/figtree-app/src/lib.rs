@@ -22,6 +22,11 @@ pub struct MenuItem {
     pub kind: String,
     #[serde(default)]
     pub items: Vec<MenuItem>,
+    /// True when the entry came from a capture rather than the fallback bar.
+    #[serde(default)]
+    pub captured: bool,
+    #[serde(default)]
+    pub source: String,
 }
 
 /// The seven navigation centres, in the order the reference shell shows them.
@@ -290,6 +295,8 @@ pub fn load_menus() -> Vec<MenuItem> {
             popup: true,
             kind: "submenu".into(),
             items: Vec::new(),
+            captured: false,
+            source: String::new(),
         })
         .collect()
 }

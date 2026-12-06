@@ -35,11 +35,20 @@ fn the_menu_tree_matches_app_json() {
         tasks.items.iter().filter(|i| i.kind == "separator").count(),
         7
     );
-    // Submenus that were not captured still carry their label and kind.
+    // A captured submenu carries its transcribed items.
     let quotes = &tasks.items[0];
     assert_eq!(quotes.text, "Quotes/Sales Orders/Proposals");
+    assert!(quotes.captured || !quotes.items.is_empty());
+    let all = load_menus();
+    let captured: Vec<&str> = all
+        .iter()
+        .filter(|m| m.captured)
+        .map(|m| m.text.as_str())
+        .collect();
+    assert!(captured.contains(&"Tasks"));
+    assert!(captured.contains(&"Maintain"));
     assert_eq!(quotes.kind, "submenu");
-    assert!(quotes.items.is_empty());
+    assert!(quotes.items.iter().any(|i| i.text == "Quotes..."));
     let bills = tasks
         .items
         .iter()
@@ -158,6 +167,8 @@ fn opening_a_report_creates_its_window_from_the_posted_journal() {
         popup: false,
         kind: "item".into(),
         items: Vec::new(),
+        captured: false,
+        source: String::new(),
     };
     assert!(shell.open_menu_item(&item));
     assert_eq!(shell.window_count(), before + 1);
@@ -174,6 +185,8 @@ fn a_label_with_no_window_does_not_open_one() {
         popup: false,
         kind: "item".into(),
         items: Vec::new(),
+        captured: false,
+        source: String::new(),
     };
     shell.open_menu_item(&item);
     assert_eq!(shell.window_count(), before);
