@@ -27,7 +27,7 @@ fn aged_report_puts_each_document_in_the_right_bucket() {
             cents(20_000),
         ),
     ];
-    let report = aging(&docs, &[customer.clone()], as_of);
+    let report = aging(&docs, std::slice::from_ref(&customer), as_of);
     let out = aged_report("Synthetic Co", "Aged Receivables", "12/31/26", &report);
     assert_eq!(out.titles[1], "Aged Receivables");
     assert_eq!(out.lines.len(), 2); // one party row plus the total
