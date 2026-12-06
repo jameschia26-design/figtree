@@ -4,28 +4,306 @@
   {
    "text": "File",
    "kind": "submenu",
-   "captured": false,
+   "captured": true,
    "items": [
+    {
+     "text": "Open Company...",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-110-file-menu-company.png",
+     "items": []
+    },
+    {
+     "text": "Open Previous Company",
+     "kind": "submenu",
+     "captured": true,
+     "source": "capture p-110-file-menu-company.png",
+     "items": []
+    },
+    {
+     "text": "Open Company As...",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-110-file-menu-company.png",
+     "items": []
+    },
+    {
+     "text": "New Company...",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-110-file-menu-company.png",
+     "items": []
+    },
+    {
+     "text": "Close Company",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-110-file-menu-company.png",
+     "items": []
+    },
+    {
+     "text": "",
+     "kind": "separator",
+     "captured": true,
+     "source": "capture",
+     "items": []
+    },
+    {
+     "text": "Setup Guide",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-110-file-menu-company.png",
+     "items": []
+    },
+    {
+     "text": "",
+     "kind": "separator",
+     "captured": true,
+     "source": "capture",
+     "items": []
+    },
+    {
+     "text": "Print Preview...",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-110-file-menu-company.png",
+     "disabled": true,
+     "items": []
+    },
+    {
+     "text": "Print...",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-110-file-menu-company.png",
+     "disabled": true,
+     "items": []
+    },
+    {
+     "text": "Create PDF",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-110-file-menu-company.png",
+     "disabled": true,
+     "items": []
+    },
+    {
+     "text": "",
+     "kind": "separator",
+     "captured": true,
+     "source": "capture",
+     "items": []
+    },
+    {
+     "text": "User Login Manager",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-110-file-menu-company.png",
+     "disabled": true,
+     "items": []
+    },
+    {
+     "text": "",
+     "kind": "separator",
+     "captured": true,
+     "source": "capture",
+     "items": []
+    },
+    {
+     "text": "Back Up...",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-110-file-menu-company.png",
+     "items": []
+    },
     {
      "text": "Restore...",
      "kind": "item",
-     "captured": false,
-     "source": "help-derived: the reference's File menu holds Restore; not yet transcribed from a capture",
+     "captured": true,
+     "source": "capture p-110-file-menu-company.png",
+     "items": []
+    },
+    {
+     "text": "Automatic Backup...",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-110-file-menu-company.png",
+     "items": []
+    },
+    {
+     "text": "Online Backup/Restore...",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-110-file-menu-company.png",
+     "disabled": true,
+     "items": []
+    },
+    {
+     "text": "Select Import/Export...",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-110-file-menu-company.png",
+     "disabled": true,
+     "items": []
+    },
+    {
+     "text": "Sync with Outlook...",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-110-file-menu-company.png",
+     "disabled": true,
+     "items": []
+    },
+    {
+     "text": "",
+     "kind": "separator",
+     "captured": true,
+     "source": "capture",
+     "items": []
+    },
+    {
+     "text": "Archive Company...",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-110-file-menu-company.png",
+     "items": []
+    },
+    {
+     "text": "Open Archived Company...",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-110-file-menu-company.png",
+     "items": []
+    },
+    {
+     "text": "Restore Archive",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-110-file-menu-company.png",
+     "items": []
+    },
+    {
+     "text": "",
+     "kind": "separator",
+     "captured": true,
+     "source": "capture",
+     "items": []
+    },
+    {
+     "text": "Data Verification...",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-110-file-menu-company.png",
+     "items": []
+    },
+    {
+     "text": "",
+     "kind": "separator",
+     "captured": true,
+     "source": "capture",
+     "items": []
+    },
+    {
+     "text": "Payroll Formulas",
+     "kind": "submenu",
+     "captured": true,
+     "source": "capture p-110-file-menu-company.png",
+     "items": []
+    },
+    {
+     "text": "",
+     "kind": "separator",
+     "captured": true,
+     "source": "capture",
+     "items": []
+    },
+    {
+     "text": "Exit",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-110-file-menu-company.png",
      "items": []
     }
-   ]
+   ],
+   "source": "capture p-110-file-menu-company.png"
   },
   {
    "text": "Edit",
    "kind": "submenu",
-   "captured": false,
-   "items": []
+   "captured": true,
+   "items": [
+    {
+     "text": "Find Transactions...",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-111-edit-menu.png",
+     "items": []
+    }
+   ],
+   "source": "capture p-111-edit-menu.png"
   },
   {
    "text": "Lists",
    "kind": "submenu",
-   "captured": false,
-   "items": []
+   "captured": true,
+   "items": [
+    {
+     "text": "Customers & Sales",
+     "kind": "submenu",
+     "captured": true,
+     "source": "capture p-112-lists-menu.png",
+     "items": []
+    },
+    {
+     "text": "Vendors & Purchases",
+     "kind": "submenu",
+     "captured": true,
+     "source": "capture p-112-lists-menu.png",
+     "items": []
+    },
+    {
+     "text": "Employees & Payroll",
+     "kind": "submenu",
+     "captured": true,
+     "source": "capture p-112-lists-menu.png",
+     "items": []
+    },
+    {
+     "text": "Chart of Accounts",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-112-lists-menu.png",
+     "items": []
+    },
+    {
+     "text": "General Journal Entries",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-112-lists-menu.png",
+     "items": []
+    },
+    {
+     "text": "Inventory & Services",
+     "kind": "submenu",
+     "captured": true,
+     "source": "capture p-112-lists-menu.png",
+     "items": []
+    },
+    {
+     "text": "Jobs",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-112-lists-menu.png",
+     "items": []
+    },
+    {
+     "text": "Time/Expense...",
+     "kind": "submenu",
+     "captured": true,
+     "source": "capture p-112-lists-menu.png",
+     "items": []
+    }
+   ],
+   "source": "capture p-112-lists-menu.png"
   },
   {
    "text": "Maintain",
@@ -936,14 +1214,144 @@
   {
    "text": "Window",
    "kind": "submenu",
-   "captured": false,
-   "items": []
+   "captured": true,
+   "items": [
+    {
+     "text": "Close All",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-113-window-menu.png",
+     "items": []
+    }
+   ],
+   "source": "capture p-113-window-menu.png"
   },
   {
    "text": "Help",
    "kind": "submenu",
-   "captured": false,
-   "items": []
+   "captured": true,
+   "items": [
+    {
+     "text": "Peachtree Accounting Help",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-114-help-menu.png",
+     "items": []
+    },
+    {
+     "text": "What's New in Peachtree",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-114-help-menu.png",
+     "items": []
+    },
+    {
+     "text": "",
+     "kind": "separator",
+     "captured": true,
+     "source": "capture",
+     "items": []
+    },
+    {
+     "text": "Setup Guide",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-114-help-menu.png",
+     "items": []
+    },
+    {
+     "text": "User Manuals",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-114-help-menu.png",
+     "items": []
+    },
+    {
+     "text": "Show Me How To",
+     "kind": "submenu",
+     "captured": true,
+     "source": "capture p-114-help-menu.png",
+     "items": []
+    },
+    {
+     "text": "User Assistance",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-114-help-menu.png",
+     "items": []
+    },
+    {
+     "text": "Advisor History",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-114-help-menu.png",
+     "items": []
+    },
+    {
+     "text": "",
+     "kind": "separator",
+     "captured": true,
+     "source": "capture",
+     "items": []
+    },
+    {
+     "text": "Customer Support and Service",
+     "kind": "submenu",
+     "captured": true,
+     "source": "capture p-114-help-menu.png",
+     "items": []
+    },
+    {
+     "text": "Peachtree on the Web",
+     "kind": "submenu",
+     "captured": true,
+     "source": "capture p-114-help-menu.png",
+     "items": []
+    },
+    {
+     "text": "",
+     "kind": "separator",
+     "captured": true,
+     "source": "capture",
+     "items": []
+    },
+    {
+     "text": "Peachtree Registration",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-114-help-menu.png",
+     "items": []
+    },
+    {
+     "text": "Tax Service Registration",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-114-help-menu.png",
+     "items": []
+    },
+    {
+     "text": "",
+     "kind": "separator",
+     "captured": true,
+     "source": "capture",
+     "items": []
+    },
+    {
+     "text": "License Agreement",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-114-help-menu.png",
+     "items": []
+    },
+    {
+     "text": "About Peachtree Accounting",
+     "kind": "item",
+     "captured": true,
+     "source": "capture p-114-help-menu.png",
+     "items": []
+    }
+   ],
+   "source": "capture p-114-help-menu.png"
   }
  ]
 }

@@ -124,9 +124,11 @@ fn every_centre_has_task_entries() {
 fn no_vendor_name_survives() {
     let menus = load_menus();
     let mut all = String::new();
+    // Labels reach the screen through the rebrand table, so check what the
+    // user sees, not the reference wording the spec keeps.
     fn walk(items: &[MenuItem], out: &mut String) {
         for i in items {
-            out.push_str(&i.text);
+            out.push_str(&figtree_app::clean(&i.text));
             walk(&i.items, out);
         }
     }
@@ -217,4 +219,20 @@ fn the_demo_company_fills_the_subledger_lists() {
         assert!(shell.open_menu_item(&item), "{label} should open");
         assert!(shell.window_count() > before, "{label} opened no window");
     }
+}
+
+#[test]
+fn menu_labels_pass_through_the_rebrand_table() {
+    assert_eq!(
+        figtree_app::clean("What's New in Peachtree"),
+        "What's New in Figtree"
+    );
+    assert_eq!(
+        figtree_app::clean("Peachtree Accounting Help\tF1"),
+        "Figtree Help    F1"
+    );
+    assert_eq!(
+        figtree_app::clean("&General Journal Entry"),
+        "General Journal Entry"
+    );
 }

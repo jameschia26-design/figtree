@@ -927,10 +927,40 @@ form:STM01032.FRM,form,Data1.cab,STM01032.FRM,Use to print Statements with plain
 form:VLB01000.FRM,form,Data1.cab,VLB01000.FRM,Prints labels for your vendor's billing address.,spec,10 items
 form:VLB01002.FRM,form,Data1.cab,VLB01002.FRM,Prints vendor address labels in a standard 3 x 10 label form,spec,30 items
 form:VLB01030.FRM,form,Data1.cab,VLB01030.FRM,"Use this with continuous feed labels (1"")",spec,1 items
-menu:File,menu,capture,File,File,spec,1 items
-menu:File/Restore...,menu,capture,File/Restore...,Restore...,spec,item
-menu:Edit,menu,capture,Edit,Edit,spec,not transcribed
-menu:Lists,menu,capture,Lists,Lists,spec,not transcribed
+menu:File,menu,capture,File,File,captured,30 items
+menu:File/Open Company...,menu,capture,File/Open Company...,Open Company...,captured,item
+menu:File/Open Previous Company,menu,capture,File/Open Previous Company,Open Previous Company,captured,submenu
+menu:File/Open Company As...,menu,capture,File/Open Company As...,Open Company As...,captured,item
+menu:File/New Company...,menu,capture,File/New Company...,New Company...,captured,item
+menu:File/Close Company,menu,capture,File/Close Company,Close Company,captured,item
+menu:File/Setup Guide,menu,capture,File/Setup Guide,Setup Guide,captured,item
+menu:File/Print Preview...,menu,capture,File/Print Preview...,Print Preview...,captured,"item, disabled"
+menu:File/Print...,menu,capture,File/Print...,Print...,captured,"item, disabled"
+menu:File/Create PDF,menu,capture,File/Create PDF,Create PDF,captured,"item, disabled"
+menu:File/User Login Manager,menu,capture,File/User Login Manager,User Login Manager,captured,"item, disabled"
+menu:File/Back Up...,menu,capture,File/Back Up...,Back Up...,captured,item
+menu:File/Restore...,menu,capture,File/Restore...,Restore...,captured,item
+menu:File/Automatic Backup...,menu,capture,File/Automatic Backup...,Automatic Backup...,captured,item
+menu:File/Online Backup/Restore...,menu,capture,File/Online Backup/Restore...,Online Backup/Restore...,captured,"item, disabled"
+menu:File/Select Import/Export...,menu,capture,File/Select Import/Export...,Select Import/Export...,captured,"item, disabled"
+menu:File/Sync with Outlook...,menu,capture,File/Sync with Outlook...,Sync with Outlook...,captured,"item, disabled"
+menu:File/Archive Company...,menu,capture,File/Archive Company...,Archive Company...,captured,item
+menu:File/Open Archived Company...,menu,capture,File/Open Archived Company...,Open Archived Company...,captured,item
+menu:File/Restore Archive,menu,capture,File/Restore Archive,Restore Archive,captured,item
+menu:File/Data Verification...,menu,capture,File/Data Verification...,Data Verification...,captured,item
+menu:File/Payroll Formulas,menu,capture,File/Payroll Formulas,Payroll Formulas,captured,submenu
+menu:File/Exit,menu,capture,File/Exit,Exit,captured,item
+menu:Edit,menu,capture,Edit,Edit,captured,1 items
+menu:Edit/Find Transactions...,menu,capture,Edit/Find Transactions...,Find Transactions...,captured,item
+menu:Lists,menu,capture,Lists,Lists,captured,8 items
+menu:Lists/Customers & Sales,menu,capture,Lists/Customers & Sales,Customers & Sales,captured,submenu
+menu:Lists/Vendors & Purchases,menu,capture,Lists/Vendors & Purchases,Vendors & Purchases,captured,submenu
+menu:Lists/Employees & Payroll,menu,capture,Lists/Employees & Payroll,Employees & Payroll,captured,submenu
+menu:Lists/Chart of Accounts,menu,capture,Lists/Chart of Accounts,Chart of Accounts,captured,item
+menu:Lists/General Journal Entries,menu,capture,Lists/General Journal Entries,General Journal Entries,captured,item
+menu:Lists/Inventory & Services,menu,capture,Lists/Inventory & Services,Inventory & Services,captured,submenu
+menu:Lists/Jobs,menu,capture,Lists/Jobs,Jobs,captured,item
+menu:Lists/Time/Expense...,menu,capture,Lists/Time/Expense...,Time/Expense...,captured,submenu
 menu:Maintain,menu,capture,Maintain,Maintain,captured,20 items
 menu:Maintain/Customers/Prospects...,menu,capture,Maintain/Customers/Prospects...,Customers/Prospects...,captured,item
 menu:Maintain/Vendors...,menu,capture,Maintain/Vendors...,Vendors...,captured,item
@@ -1076,8 +1106,22 @@ menu:Services/Obsolescence Information...,menu,capture,Services/Obsolescence Inf
 menu:Services/Figtree Web Transaction Center...,menu,capture,Services/Figtree Web Transaction Center...,Figtree Web Transaction Center...,captured,"item, disabled"
 menu:Services/PeachSync Wizard...,menu,capture,Services/PeachSync Wizard...,PeachSync Wizard...,captured,"item, disabled"
 menu:Services/Figtree Resource Center...,menu,capture,Services/Figtree Resource Center...,Figtree Resource Center...,captured,"item, disabled"
-menu:Window,menu,capture,Window,Window,spec,not transcribed
-menu:Help,menu,capture,Help,Help,spec,not transcribed
+menu:Window,menu,capture,Window,Window,captured,1 items
+menu:Window/Close All,menu,capture,Window/Close All,Close All,captured,item
+menu:Help,menu,capture,Help,Help,captured,17 items
+menu:Help/Peachtree Accounting Help,menu,capture,Help/Peachtree Accounting Help,Peachtree Accounting Help,captured,item
+menu:Help/What's New in Peachtree,menu,capture,Help/What's New in Peachtree,What's New in Peachtree,captured,item
+menu:Help/Setup Guide,menu,capture,Help/Setup Guide,Setup Guide,captured,item
+menu:Help/User Manuals,menu,capture,Help/User Manuals,User Manuals,captured,item
+menu:Help/Show Me How To,menu,capture,Help/Show Me How To,Show Me How To,captured,submenu
+menu:Help/User Assistance,menu,capture,Help/User Assistance,User Assistance,captured,item
+menu:Help/Advisor History,menu,capture,Help/Advisor History,Advisor History,captured,item
+menu:Help/Customer Support and Service,menu,capture,Help/Customer Support and Service,Customer Support and Service,captured,submenu
+menu:Help/Peachtree on the Web,menu,capture,Help/Peachtree on the Web,Peachtree on the Web,captured,submenu
+menu:Help/Peachtree Registration,menu,capture,Help/Peachtree Registration,Peachtree Registration,captured,item
+menu:Help/Tax Service Registration,menu,capture,Help/Tax Service Registration,Tax Service Registration,captured,item
+menu:Help/License Agreement,menu,capture,Help/License Agreement,License Agreement,captured,item
+menu:Help/About Peachtree Accounting,menu,capture,Help/About Peachtree Accounting,About Peachtree Accounting,captured,item
 screen:account-reconciliation,screen,capture,p-24-account-reconciliation.png,Account Reconciliation,captured,"23 fields, 12 buttons"
 screen:account-register,screen,capture,p-38-account-register.png,Account Register,captured,"8 fields, 11 buttons"
 screen:accounts-list,screen,capture,p-17-chart-of-accounts.png,Account List,captured,"21 fields, 8 buttons"
@@ -1123,8 +1167,29 @@ cap:p-07-maintain-customer-salesinfo.png,capture,vm,p-07-maintain-customer-sales
 cap:p-08-maintain-customer-paymentcredit.png,capture,vm,p-08-maintain-customer-paymentcredit.png,maintain customer paymentcredit,captured,
 cap:p-09-vendor-list.png,capture,vm,p-09-vendor-list.png,vendor list,captured,
 cap:p-10-maintain-vendor-general.png,capture,vm,p-10-maintain-vendor-general.png,maintain vendor general,captured,
+cap:p-100-new-company-periods.png,capture,vm,p-100-new-company-periods.png,new company periods,captured,
+cap:p-101-new-company-fiscal.png,capture,vm,p-101-new-company-fiscal.png,new company fiscal,captured,
+cap:p-102-new-company-chart.png,capture,vm,p-102-new-company-chart.png,new company chart,captured,
+cap:p-103-new-company-year.png,capture,vm,p-103-new-company-year.png,new company year,captured,
+cap:p-104-new-company-finish.png,capture,vm,p-104-new-company-finish.png,new company finish,captured,
+cap:p-105-company-created.png,capture,vm,p-105-company-created.png,company created,captured,
+cap:p-106-edit-menu.png,capture,vm,p-106-edit-menu.png,edit menu,captured,
+cap:p-107-lists-menu.png,capture,vm,p-107-lists-menu.png,lists menu,captured,
+cap:p-108-window-menu.png,capture,vm,p-108-window-menu.png,window menu,captured,
+cap:p-109-help-menu.png,capture,vm,p-109-help-menu.png,help menu,captured,
 cap:p-11-maintain-vendor-addresses.png,capture,vm,p-11-maintain-vendor-addresses.png,maintain vendor addresses,captured,
+cap:p-110-file-menu-company.png,capture,vm,p-110-file-menu-company.png,file menu company,captured,
+cap:p-111-edit-menu.png,capture,vm,p-111-edit-menu.png,edit menu,captured,
+cap:p-112-lists-menu.png,capture,vm,p-112-lists-menu.png,lists menu,captured,
+cap:p-113-window-menu.png,capture,vm,p-113-window-menu.png,window menu,captured,
+cap:p-114-help-menu.png,capture,vm,p-114-help-menu.png,help menu,captured,
+cap:p-115-hub-business-status.png,capture,vm,p-115-hub-business-status.png,hub business status,captured,
+cap:p-116-hub-vendors-purchases.png,capture,vm,p-116-hub-vendors-purchases.png,hub vendors purchases,captured,
+cap:p-117-hub-inventory-services.png,capture,vm,p-117-hub-inventory-services.png,hub inventory services,captured,
+cap:p-118-hub-employees-payroll.png,capture,vm,p-118-hub-employees-payroll.png,hub employees payroll,captured,
+cap:p-119-hub-banking.png,capture,vm,p-119-hub-banking.png,hub banking,captured,
 cap:p-12-maintain-vendor-history.png,capture,vm,p-12-maintain-vendor-history.png,maintain vendor history,captured,
+cap:p-120-hub-company.png,capture,vm,p-120-hub-company.png,hub company,captured,
 cap:p-13-maintain-vendor-purchaseinfo.png,capture,vm,p-13-maintain-vendor-purchaseinfo.png,maintain vendor purchaseinfo,captured,
 cap:p-14-maintain-item.png,capture,vm,p-14-maintain-item.png,maintain item,captured,
 cap:p-15-company-home.png,capture,vm,p-15-company-home.png,company home,captured,
@@ -1206,3 +1271,9 @@ cap:p-90-income-statement-output.png,capture,vm,p-90-income-statement-output.png
 cap:p-91-balance-sheet-output.png,capture,vm,p-91-balance-sheet-output.png,balance sheet output,captured,
 cap:p-92-forms-tab-credit-memos.png,capture,vm,p-92-forms-tab-credit-memos.png,forms tab credit memos,captured,
 cap:p-93-forms-tab-invoices.png,capture,vm,p-93-forms-tab-invoices.png,forms tab invoices,captured,
+cap:p-94-file-menu.png,capture,vm,p-94-file-menu.png,file menu,captured,
+cap:p-95-new-company-wizard.png,capture,vm,p-95-new-company-wizard.png,new company wizard,captured,
+cap:p-96-new-company-name.png,capture,vm,p-96-new-company-name.png,new company name,captured,
+cap:p-97-new-company-info.png,capture,vm,p-97-new-company-info.png,new company info,captured,
+cap:p-98-new-company-accounting.png,capture,vm,p-98-new-company-accounting.png,new company accounting,captured,
+cap:p-99-new-company-business-type.png,capture,vm,p-99-new-company-business-type.png,new company business type,captured,

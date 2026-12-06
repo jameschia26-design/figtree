@@ -1087,12 +1087,24 @@ fn draw_menu(ui: &mut egui::Ui, items: &[MenuItem]) -> Option<String> {
 }
 
 /// Menu text carries an ampersand mnemonic and a tab-separated shortcut.
-fn clean(text: &str) -> String {
+/// Every label goes through the one rewrite table before it is shown.
+pub fn clean(text: &str) -> String {
     let text = text.replace('&', "");
-    match text.split_once('\t') {
+    let text = match text.split_once('\t') {
         Some((label, key)) => format!("{label}    {key}"),
         None => text,
-    }
+    };
+    rebrand().apply(&text)
+}
+
+/// The single rebrand table, compiled once.
+fn rebrand() -> &'static figtree_forms::rebrand::Rebrand {
+    static TABLE: std::sync::OnceLock<figtree_forms::rebrand::Rebrand> = std::sync::OnceLock::new();
+    TABLE.get_or_init(|| {
+        let raw = std::fs::read_to_string(spec_path("spec/rebrand.json")).unwrap_or_default();
+        figtree_forms::rebrand::Rebrand::from_json(&raw)
+            .unwrap_or_else(|_| figtree_forms::rebrand::Rebrand::from_pairs(std::iter::empty()))
+    })
 }
 
 /// Keyboard mnemonic: the first letter of the menu label, as `Alt+F` opens File.

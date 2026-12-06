@@ -1094,6 +1094,7 @@ dependencies = [
  "eframe",
  "egui",
  "figtree-core",
+ "figtree-forms",
  "figtree-ptb",
  "figtree-reports",
  "figtree-store",
