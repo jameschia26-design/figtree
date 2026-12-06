@@ -721,3 +721,129 @@ mod tests {
         assert_eq!(rows[1][3], "1,250.00");
     }
 }
+
+/// Aged receivables or payables, one row per party plus the bucket totals.
+/// The same layout serves both sides; only the title changes.
+pub fn aged_report(
+    company: &str,
+    title: &str,
+    as_of: &str,
+    report: &figtree_core::arap::AgingReport,
+) -> Report {
+    let columns = vec![
+        money_column("Name", 34, Align::Left, false),
+        money_column("Current", 14, Align::Right, true),
+        money_column("31-60", 14, Align::Right, true),
+        money_column("61-90", 14, Align::Right, true),
+        money_column("91-120", 14, Align::Right, true),
+        money_column("Over 120", 14, Align::Right, true),
+        money_column("Total", 14, Align::Right, true),
+    ];
+    let mut out = Report::new(
+        vec![
+            company.to_string(),
+            title.to_string(),
+            format!("As of {as_of}"),
+        ],
+        columns,
+    );
+    for row in &report.rows {
+        out.row(vec![
+            Cell::text(row.name.clone()),
+            Cell::amount(row.buckets.current),
+            Cell::amount(row.buckets.days_31_60),
+            Cell::amount(row.buckets.days_61_90),
+            Cell::amount(row.buckets.days_91_120),
+            Cell::amount(row.buckets.over_120),
+            Cell::amount(row.total),
+        ]);
+    }
+    out.total(vec![
+        Cell::text("Total"),
+        Cell::amount(report.totals.current),
+        Cell::amount(report.totals.days_31_60),
+        Cell::amount(report.totals.days_61_90),
+        Cell::amount(report.totals.days_91_120),
+        Cell::amount(report.totals.over_120),
+        Cell::amount(report.total),
+    ]);
+    out
+}
+
+/// One payslip row for the payroll register.
+pub struct RegisterRow {
+    pub code: String,
+    pub name: String,
+    pub gross: Cents,
+    pub employee_cpf: Cents,
+    pub employer_cpf: Cents,
+    pub sdl: Cents,
+    pub other_deductions: Cents,
+    pub net_pay: Cents,
+}
+
+/// Payroll register: one row per employee, totals at the foot.
+pub fn payroll_register(company: &str, run_date: &str, rows: &[RegisterRow]) -> Report {
+    let columns = vec![
+        money_column("ID", 8, Align::Left, false),
+        money_column("Employee", 28, Align::Left, false),
+        money_column("Gross", 13, Align::Right, true),
+        money_column("Employee CPF", 13, Align::Right, true),
+        money_column("Employer CPF", 13, Align::Right, true),
+        money_column("SDL", 10, Align::Right, true),
+        money_column("Deductions", 12, Align::Right, true),
+        money_column("Net Pay", 13, Align::Right, true),
+    ];
+    let mut out = Report::new(
+        vec![
+            company.to_string(),
+            "Payroll Register".to_string(),
+            format!("Pay run {run_date}"),
+        ],
+        columns,
+    );
+    let mut totals = [Cents::ZERO; 6];
+    for row in rows {
+        out.row(vec![
+            Cell::text(row.code.clone()),
+            Cell::text(row.name.clone()),
+            Cell::amount(row.gross),
+            Cell::amount(row.employee_cpf),
+            Cell::amount(row.employer_cpf),
+            Cell::amount(row.sdl),
+            Cell::amount(row.other_deductions),
+            Cell::amount(row.net_pay),
+        ]);
+        for (slot, value) in totals.iter_mut().zip([
+            row.gross,
+            row.employee_cpf,
+            row.employer_cpf,
+            row.sdl,
+            row.other_deductions,
+            row.net_pay,
+        ]) {
+            *slot += value;
+        }
+    }
+    out.total(vec![
+        Cell::text("Total"),
+        Cell::text(format!("{} employees", rows.len())),
+        Cell::amount(totals[0]),
+        Cell::amount(totals[1]),
+        Cell::amount(totals[2]),
+        Cell::amount(totals[3]),
+        Cell::amount(totals[4]),
+        Cell::amount(totals[5]),
+    ]);
+    out
+}
+
+/// Column helper: money columns right-align by default.
+fn money_column(title: &str, width: usize, align: Align, money: bool) -> Column {
+    Column {
+        title: title.to_string(),
+        width,
+        align,
+        money,
+    }
+}
