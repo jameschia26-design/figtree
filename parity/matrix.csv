@@ -1144,6 +1144,7 @@ screen:maintain-chart-of-accounts,screen,capture,p-22-maintain-chart-of-accounts
 screen:maintain-company-information,screen,capture,p-52-maintain-company-information.png,Maintain Company Information,captured,"19 fields, 3 buttons"
 screen:maintain-customers-general,screen,capture,p-03-maintain-customer-general.png,Maintain Customers/Prospects,captured,"31 fields, 13 buttons"
 screen:maintain-customers-payment-credit,screen,capture,p-08-maintain-customer-paymentcredit.png,Maintain Customers/Prospects,captured,"22 fields, 13 buttons"
+screen:maintain-customers,screen,capture,,,captured,"6 fields, 0 buttons"
 screen:maintain-employees-general,screen,capture,p-40-maintain-employee-general.png,Maintain Employees & Sales Reps,captured,"29 fields, 13 buttons"
 screen:maintain-inventory-items-general,screen,capture,p-14-maintain-item.png,Maintain Inventory Items,captured,"29 fields, 11 buttons"
 screen:maintain-vendors-general,screen,capture,p-10-maintain-vendor-general.png,Maintain Vendors,captured,"24 fields, 13 buttons"
@@ -1224,7 +1225,14 @@ cap:p-143-golden-general-journal.png,capture,vm,p-143-golden-general-journal.png
 cap:p-144-golden-general-ledger.png,capture,vm,p-144-golden-general-ledger.png,golden general ledger,captured,
 cap:p-145-golden-trial-balance.png,capture,vm,p-145-golden-trial-balance.png,golden trial balance,captured,
 cap:p-146-modify-report-trial-balance.png,capture,vm,p-146-modify-report-trial-balance.png,modify report trial balance,captured,
+cap:p-147-maintain-menu-company.png,capture,vm,p-147-maintain-menu-company.png,maintain menu company,captured,
+cap:p-148-maintain-customers-general.png,capture,vm,p-148-maintain-customers-general.png,maintain customers general,captured,
+cap:p-149-maintain-customers-contacts.png,capture,vm,p-149-maintain-customers-contacts.png,maintain customers contacts,captured,
 cap:p-15-company-home.png,capture,vm,p-15-company-home.png,company home,captured,
+cap:p-150-maintain-customers-addresses.png,capture,vm,p-150-maintain-customers-addresses.png,maintain customers addresses,captured,
+cap:p-151-maintain-customers-history.png,capture,vm,p-151-maintain-customers-history.png,maintain customers history,captured,
+cap:p-152-maintain-customers-sales-info.png,capture,vm,p-152-maintain-customers-sales-info.png,maintain customers sales info,captured,
+cap:p-153-maintain-customers-payment-credit.png,capture,vm,p-153-maintain-customers-payment-credit.png,maintain customers payment credit,captured,
 cap:p-16-general-journal-list.png,capture,vm,p-16-general-journal-list.png,general journal list,captured,
 cap:p-17-chart-of-accounts.png,capture,vm,p-17-chart-of-accounts.png,chart of accounts,captured,
 cap:p-18-tasks-menu.png,capture,vm,p-18-tasks-menu.png,tasks menu,captured,

@@ -1,0 +1,183 @@
+{
+ "captures": {
+  "General": "p-148-maintain-customers-general.png",
+  "Contacts": "p-149-maintain-customers-contacts.png",
+  "Addresses": "p-150-maintain-customers-addresses.png",
+  "History": "p-151-maintain-customers-history.png",
+  "Sales Info": "p-152-maintain-customers-sales-info.png",
+  "Payment & Credit": "p-153-maintain-customers-payment-credit.png"
+ },
+ "window": "Maintain Customers/Prospects",
+ "title_right": "Maintain Customers",
+ "source": "captured in the offline reference against the synthetic fixture company",
+ "toolbar": [
+  "Close",
+  "New",
+  "List",
+  "Save",
+  "Save & New",
+  "Delete",
+  "Change ID (disabled until an ID is typed)",
+  "Event",
+  "Log",
+  "Letters",
+  "Reports",
+  "Attachments"
+ ],
+ "header": [
+  "*Customer ID combo with back and forward buttons",
+  "Name",
+  "Prospect",
+  "Inactive"
+ ],
+ "tabs": [
+  "General",
+  "Contacts",
+  "Addresses",
+  "History",
+  "Sales Info",
+  "Payment & Credit"
+ ],
+ "fields": {
+  "General": {
+   "Bill to contact": "text",
+   "Account number": "text",
+   "Billing address": "text",
+   "City, ST, Zip": "text, text, text",
+   "Country": "combo",
+   "Sales tax": "combo",
+   "Customer type": "combo",
+   "Telephone 1": "text",
+   "Telephone 2": "text",
+   "Fax": "text",
+   "E-mail": "text with lookup button",
+   "Web site": "text with lookup button",
+   "Copy to Ship Address": "button",
+   "Customizable Fields": [
+    "1. Second Contact",
+    "2. Reference",
+    "3. Mailing List?",
+    "4. Multiple Sites?",
+    "5. (disabled)"
+   ],
+   "link": "Customize these fields for your business"
+  },
+  "Contacts": {
+   "Contact Selection": [
+    "Select a contact: combo",
+    "New Contact",
+    "Save Contact",
+    "Delete Contact"
+   ],
+   "Contact Information": [
+    "Contact name: Title, First, MI, Last, Suffix",
+    "Company name",
+    "Job title",
+    "Telephone 1",
+    "Telephone 2",
+    "Fax",
+    "E-mail with lookup",
+    "Gender combo"
+   ],
+   "Address Information": [
+    "Address: combo (Bill To)",
+    "New Address",
+    "Edit Address"
+   ],
+   "Notes": "multiline; hint reads Use Ctrl+Enter to move to the next line.",
+   "checks": [
+    "This is the default ship-to contact for this customer.",
+    "Use <Company Name combo> in the ship-to address."
+   ],
+   "hint": "This is the bill to contact for this customer."
+  },
+  "Addresses": {
+   "header": [
+    "Billing address:",
+    "Billing sales tax:"
+   ],
+   "Copy billing address to": "combo (Ship to Address 1) plus Copy button",
+   "grid": [
+    "Ship to",
+    "Address Line 1",
+    "Address Line 2",
+    "City",
+    "ST",
+    "Zip Code",
+    "Country",
+    "Sales Tax"
+   ],
+   "grid_rows": "eleven visible numbered rows, 1 through 11"
+  },
+  "History": {
+   "fields": [
+    "Customer since: date combo (Dec 6, 2026)",
+    "Last invoice date: date combo",
+    "Last invoice amount: 0.00",
+    "Last payment date: date combo",
+    "Last payment amount: 0.00",
+    "Avg days to pay invoices:",
+    "Last statement date: date combo"
+   ],
+   "grid": [
+    "Period",
+    "Sales",
+    "Receipts"
+   ],
+   "periods": "thirteen rows, Dec 31, 2026 back to Jan 31, 2026, newest first",
+   "button": "Customer Beginning Balances"
+  },
+  "Sales Info": {
+   "Sales Defaults": [
+    "Sales rep combo",
+    "*GL sales account combo (4000)",
+    "Open PO number",
+    "Ship via combo (Airborne)",
+    "Resale number",
+    "Pricing level combo (Price Level 1)"
+   ],
+   "links": [
+    "Customize the ship methods",
+    "Customize the price levels"
+   ],
+   "Form Options": [
+    "Batch delivery method: Paper form / E-mail",
+    "E-mail sales rep when using batch processing to send forms (check)",
+    "Replace item ID with: U/PC/SKU (disabled) / Part number (disabled)"
+   ]
+  },
+  "Payment & Credit": {
+   "Credit Card Information": [
+    "Cardholder's name",
+    "Address",
+    "City, ST, Zip",
+    "Country",
+    "Credit card number",
+    "Expiration date (MM/YY)"
+   ],
+   "Terms and Credit": [
+    "Use default terms combo",
+    "terms summary block"
+   ],
+   "terms_summary_example": [
+    "Net due in 30 days",
+    "Discount: 0 days",
+    "Discount percent: 0.00%",
+    "Credit limit: $2,500.00",
+    "Credit status: Notify over limit"
+   ],
+   "Receipt Settings": [
+    "Use payment method and cash account from last saved receipt (check)",
+    "Payment method combo (Check, disabled)",
+    "Cash account combo (1020, disabled)"
+   ]
+  }
+ },
+ "behaviour": [
+  "Customer ID is marked required with a leading asterisk; the ID combo carries back and forward arrows for stepping through saved customers",
+  "the Payment & Credit tab's terms summary is generated text inside the tab, not a field",
+  "the Receipt Settings combos stay disabled while the check box is ticked",
+  "Change ID is greyed until an ID exists"
+ ],
+ "unverified": "no customer has been saved yet in the fixture, so the save and delete refusals are not captured"
+}
