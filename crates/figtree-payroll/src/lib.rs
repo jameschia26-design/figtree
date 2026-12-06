@@ -9,6 +9,7 @@ pub mod cpf;
 pub mod dates;
 pub mod deductions;
 pub mod ir8a;
+pub mod journal;
 pub mod overtime;
 pub mod proration;
 pub mod rates;

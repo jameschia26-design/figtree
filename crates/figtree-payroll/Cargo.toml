@@ -7,3 +7,5 @@ license.workspace = true
 [dependencies]
 figtree-core = { path = "../figtree-core" }
 thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+uuid = { version = "1", features = ["v4"] }
