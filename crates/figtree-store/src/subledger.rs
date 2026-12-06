@@ -514,6 +514,21 @@ impl CompanyDb {
         Ok(())
     }
 
+    /// Every stocked item, by id.
+    pub fn items(&self) -> Result<Vec<Item>, StoreError> {
+        let mut stmt = self.conn.prepare("SELECT id FROM item ORDER BY id")?;
+        let mut rows = stmt.query([])?;
+        let mut ids = Vec::new();
+        while let Some(row) = rows.next()? {
+            ids.push(text(row, 0)?);
+        }
+        let mut items = Vec::new();
+        for id in ids {
+            items.push(self.item(&id)?);
+        }
+        Ok(items)
+    }
+
     pub fn item(&self, id: &str) -> Result<Item, StoreError> {
         let (description, method) =
             item_row(&self.conn, id)?.ok_or_else(|| StoreError::NoItem(id.into()))?;

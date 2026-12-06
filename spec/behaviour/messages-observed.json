@@ -29,6 +29,15 @@
    "kind": "warning",
    "source": "capture p-260-payroll-setup-refusal.png",
    "note": "Pay Employees refuses to open and sends the user to the wizard"
+  },
+  {
+   "text": "No items exist for this company.",
+   "kind": "information",
+   "captures": [
+    "p-201-item-prices-no-items.png",
+    "p-50-item-prices-no-items.png"
+   ],
+   "note": "shown instead of the Item Prices window when the company holds no items"
   }
  ]
 }

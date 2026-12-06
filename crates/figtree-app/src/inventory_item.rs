@@ -165,6 +165,8 @@ impl ItemForm {
             (&self.gl_cost_of_sales_account, "gl_cost_of_sales"),
             (&self.preferred_vendor, "preferred_vendor"),
             (&self.buyer_id, "buyer_id"),
+            (&self.price_level_1, "price_level_1"),
+            (&self.last_unit_cost, "last_unit_cost"),
         ] {
             db.set_setting(&format!("item.{}.{name}", self.id.trim()), value)
                 .map_err(|error| error.to_string())?;

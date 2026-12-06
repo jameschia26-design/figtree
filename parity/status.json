@@ -170,5 +170,9 @@
  "menu:Tasks/Select for Deposit...": {
   "status": "built",
   "notes": "crates/figtree-app/src/deposit.rs from capture p-208; the menu entry is greyed in the reference until a receipt exists, Figtree opens the window and lists what is waiting"
+ },
+ "menu:Maintain/Item Prices...": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/item_prices.rs; refuses with the captured words when the company holds no items, otherwise lists the five price levels from item settings"
  }
 }

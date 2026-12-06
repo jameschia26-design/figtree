@@ -1,0 +1,18 @@
+{
+ "source": "Item Prices in the offline reference",
+ "captures": [
+  "p-201-item-prices-no-items.png",
+  "p-50-item-prices-no-items.png"
+ ],
+ "refusal": "No items exist for this company.",
+ "columns": [
+  "Item ID",
+  "Description",
+  "Price Level 1",
+  "Price Level 2",
+  "Price Level 3",
+  "Price Level 4",
+  "Price Level 5"
+ ],
+ "notes": "the two captures show the refusal; the column set is the window's own five price levels, so the price rows are help-derived rather than captured"
+}

@@ -12,6 +12,7 @@ pub mod employee;
 pub mod entry;
 pub mod inventory_item;
 pub mod invoice;
+pub mod item_prices;
 pub mod jobs;
 pub mod orders;
 pub mod party_defaults;
@@ -191,6 +192,7 @@ enum Body {
     Orders(Box<orders::OrdersWindow>),
     CreditMemo(Box<credit_memo::CreditMemoForm>),
     Deposit(Box<deposit::DepositWindow>),
+    ItemPrices(Box<item_prices::ItemPricesWindow>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -747,6 +749,7 @@ impl Shell {
                     Body::Orders(window) => orders::draw_orders(ui, window),
                     Body::CreditMemo(form) => credit_memo::draw_credit_memo(ui, form),
                     Body::Deposit(window) => deposit::draw_deposit(ui, window),
+                    Body::ItemPrices(window) => item_prices::draw_item_prices(ui, window),
                 });
             w.open = open;
         }
@@ -1655,6 +1658,16 @@ impl Shell {
         if let Some(index) = save_settlement {
             self.save_settlement(index);
         }
+    }
+
+    /// What the Item Prices window says, for tests.
+    pub fn item_prices_message_for_test(&self) -> String {
+        for window in &self.windows {
+            if let Body::ItemPrices(form) = &window.body {
+                return form.message.clone().unwrap_or_default();
+            }
+        }
+        String::new()
     }
 
     /// The deposit window's account and the total it has ticked, for tests.
@@ -2585,6 +2598,16 @@ impl Shell {
         }
         if let Some(kind) = ReportKind::from_label(plain) {
             self.open_report(kind);
+            return;
+        }
+        if plain == "Item Prices" {
+            let window = item_prices::ItemPricesWindow::load(&self.db);
+            self.windows.push(OpenWindow {
+                title: "Item Prices".to_string(),
+                body: Body::ItemPrices(Box::new(window)),
+                open: true,
+            });
+            self.status.message = "Item Prices".to_string();
             return;
         }
         if plain == "Select for Deposit" {
