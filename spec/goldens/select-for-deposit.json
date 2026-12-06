@@ -1,0 +1,47 @@
+{
+ "source": "Select for Deposit window in the offline reference",
+ "capture": "p-208-select-for-deposit.png",
+ "toolbar": [
+  "Close",
+  "New",
+  "Open",
+  "Save",
+  "Print",
+  "Delete",
+  "Select All",
+  "Unselect All",
+  "Help"
+ ],
+ "fields": [
+  "Account ID",
+  "Deposit Ticket Date",
+  "Deposit Ticket ID",
+  "grid"
+ ],
+ "grid": [
+  "Date",
+  "Received From",
+  "Payment Method",
+  "Check/Ref No.",
+  "Amount",
+  "Deposit"
+ ],
+ "totals": [
+  "Total Cash",
+  "Total Checks",
+  "Total Other",
+  "Total Deposit"
+ ],
+ "defaults": {
+  "Account ID": "1020 Checking Account, the first cash account",
+  "Deposit Ticket Date": "the system date, long form (Dec 6, 2026)",
+  "Deposit Ticket ID": "1, the next ticket number",
+  "grid": "empty until a receipt has been recorded",
+  "totals": "0.00 + 0.00 + 0.00 = 0.00"
+ },
+ "validation": {
+  "account": "You must enter a value in the Account ID field before continuing.",
+  "nothing ticked": "You must select at least one receipt to deposit."
+ },
+ "posting": "the ticket debits the account it names and credits the cash account each receipt sits in; when a receipt is already in that account nothing moves, and the ticket is only recorded"
+}

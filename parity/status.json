@@ -166,5 +166,9 @@
  "menu:Tasks/Vendor Credit Memos...": {
   "status": "built",
   "notes": "crates/figtree-app/src/credit_memo.rs with vendor = true, from capture p-214; posts posting::ap_credit_memo"
+ },
+ "menu:Tasks/Select for Deposit...": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/deposit.rs from capture p-208; the menu entry is greyed in the reference until a receipt exists, Figtree opens the window and lists what is waiting"
  }
 }

@@ -7,6 +7,7 @@ pub mod budgets;
 pub mod company_info;
 pub mod credit_memo;
 pub mod customer;
+pub mod deposit;
 pub mod employee;
 pub mod entry;
 pub mod inventory_item;
@@ -189,6 +190,7 @@ enum Body {
     Jobs(Box<jobs::JobsWindow>),
     Orders(Box<orders::OrdersWindow>),
     CreditMemo(Box<credit_memo::CreditMemoForm>),
+    Deposit(Box<deposit::DepositWindow>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -744,6 +746,7 @@ impl Shell {
                     Body::Jobs(window) => jobs::draw_jobs(ui, window),
                     Body::Orders(window) => orders::draw_orders(ui, window),
                     Body::CreditMemo(form) => credit_memo::draw_credit_memo(ui, form),
+                    Body::Deposit(window) => deposit::draw_deposit(ui, window),
                 });
             w.open = open;
         }
@@ -1531,6 +1534,17 @@ impl Shell {
             self.save_customer(index);
         }
         self.handle_selector_display();
+        let mut save_deposit: Option<usize> = None;
+        for (index, window) in self.windows.iter().enumerate() {
+            if let Body::Deposit(form) = &window.body {
+                if form.save_requested {
+                    save_deposit = Some(index);
+                }
+            }
+        }
+        if let Some(index) = save_deposit {
+            self.save_deposit(index);
+        }
         let mut save_credit_memo: Option<usize> = None;
         for (index, window) in self.windows.iter().enumerate() {
             if let Body::CreditMemo(form) = &window.body {
@@ -1640,6 +1654,79 @@ impl Shell {
         }
         if let Some(index) = save_settlement {
             self.save_settlement(index);
+        }
+    }
+
+    /// The deposit window's account and the total it has ticked, for tests.
+    pub fn deposit_text_for_test(&self) -> String {
+        for window in &self.windows {
+            if let Body::Deposit(form) = &window.body {
+                let (_, _, _, total) = form.totals();
+                return format!("{}|{}", form.account, total.display());
+            }
+        }
+        String::new()
+    }
+
+    /// How many receipts are waiting to be deposited, for tests.
+    pub fn deposit_rows_for_test(&self) -> usize {
+        for window in &self.windows {
+            if let Body::Deposit(form) = &window.body {
+                return form.rows.len();
+            }
+        }
+        0
+    }
+
+    /// How many tickets have been saved, for tests.
+    pub fn deposit_tickets_for_test(&self) -> usize {
+        self.db
+            .setting("deposits")
+            .ok()
+            .flatten()
+            .and_then(|text| serde_json::from_str::<deposit::DepositWindow>(&text).ok())
+            .map(|window| window.tickets.len())
+            .unwrap_or(0)
+    }
+
+    /// Saves the deposit ticket the window holds.
+    pub fn save_deposit(&mut self, index: usize) {
+        let Body::Deposit(open) = &self.windows[index].body else {
+            return;
+        };
+        let mut window = (**open).clone();
+        window.save_requested = false;
+        let outcome = window.save(&mut self.db);
+        let saved = outcome.is_ok();
+        if let Err(message) = outcome {
+            window.message = Some(message);
+        }
+        let ticket = window.ticket_id.clone();
+        if let Body::Deposit(slot) = &mut self.windows[index].body {
+            **slot = window;
+        }
+        if saved {
+            self.status.message = format!("Deposit ticket {ticket} saved");
+        }
+    }
+
+    /// Ticks every undeposited receipt and saves, for tests.
+    pub fn deposit_all_for_test(&mut self) -> String {
+        let mut index = None;
+        for (position, window) in self.windows.iter_mut().enumerate() {
+            if let Body::Deposit(form) = &mut window.body {
+                form.select_all(true);
+                form.save_requested = true;
+                index = Some(position);
+            }
+        }
+        let Some(index) = index else {
+            return "no deposit window".to_string();
+        };
+        self.save_deposit(index);
+        match &self.windows[index].body {
+            Body::Deposit(form) => form.message.clone().unwrap_or_default(),
+            _ => String::new(),
         }
     }
 
@@ -2498,6 +2585,17 @@ impl Shell {
         }
         if let Some(kind) = ReportKind::from_label(plain) {
             self.open_report(kind);
+            return;
+        }
+        if plain == "Select for Deposit" {
+            let (account, _) = self.cash_account_labels();
+            let window = deposit::DepositWindow::load(&self.db, &account);
+            self.windows.push(OpenWindow {
+                title: "Select for Deposit".to_string(),
+                body: Body::Deposit(Box::new(window)),
+                open: true,
+            });
+            self.status.message = "Select for Deposit".to_string();
             return;
         }
         if plain == "Credit Memos" || plain == "Vendor Credit Memos" {
