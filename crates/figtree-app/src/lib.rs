@@ -151,6 +151,7 @@ enum Body {
     Customer(Box<customer::CustomerForm>),
     Invoice(Box<invoice::InvoiceForm>),
     PayrollSetup(Box<payroll_setup::Wizard>),
+    PayRun(Box<payroll_run::PayRunForm>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -616,6 +617,7 @@ impl Shell {
                     Body::Customer(form) => customer::draw_customer(ui, form),
                     Body::Invoice(form) => invoice::draw_invoice(ui, form),
                     Body::PayrollSetup(wizard) => payroll_setup::draw_wizard(ui, wizard),
+                    Body::PayRun(form) => payroll_run::draw_pay_run(ui, form),
                 });
             w.open = open;
         }
@@ -647,6 +649,17 @@ impl Shell {
         }
         if let Some(index) = save_invoice {
             self.save_invoice(index);
+        }
+        let mut run_payroll: Option<usize> = None;
+        for (index, w) in self.windows.iter().enumerate() {
+            if let Body::PayRun(form) = &w.body {
+                if form.run_requested {
+                    run_payroll = Some(index);
+                }
+            }
+        }
+        if let Some(index) = run_payroll {
+            self.run_payroll(index);
         }
         let mut save_payroll: Option<usize> = None;
         for (index, w) in self.windows.iter().enumerate() {
@@ -693,6 +706,60 @@ impl Shell {
         let today = figtree_core::arap::Date::parse("2026-12-31")
             .unwrap_or_else(|_| figtree_core::arap::Date::parse("2026-01-01").expect("a date"));
         status::build(&chart, &entries, &documents, &parties, today)
+    }
+
+    /// Pays every ticked employee for the window's date and posts the run.
+    fn run_payroll(&mut self, index: usize) {
+        let Body::PayRun(form) = &mut self.windows[index].body else {
+            return;
+        };
+        form.run_requested = false;
+        let chosen = form.chosen();
+        if chosen.is_empty() {
+            form.error = Some("Tick at least one employee before paying.".to_string());
+            return;
+        }
+        let date = match figtree_app_date(&form.date) {
+            Some(date) => date,
+            None => {
+                form.error = Some("You must enter a valid M/D/YY date.".to_string());
+                return;
+            }
+        };
+        let period = figtree_core::period::Period::new(date.year, date.month);
+        let employees: Vec<figtree_store::payroll::Employee> = self
+            .db
+            .employees()
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|e| chosen.contains(&e.id))
+            .collect();
+        let accounts = payroll_run::payroll_accounts(&self.db.chart().unwrap_or_default());
+        let reference = if form.reference.trim().is_empty() {
+            format!("PR-{}-{:02}", date.year, date.month)
+        } else {
+            form.reference.trim().to_string()
+        };
+        match payroll_run::run_period(
+            &mut self.db,
+            &employees,
+            &accounts,
+            &form.date.trim().to_string(),
+            period,
+            &reference,
+        ) {
+            Ok(run) => {
+                form.message = Some(format!(
+                    "Paid {} employees: gross {}, net {}",
+                    run.payslips.len(),
+                    run.gross.display(),
+                    run.net_pay.display()
+                ));
+                form.error = None;
+                self.status.message = form.message.clone().unwrap_or_default();
+            }
+            Err(message) => form.error = Some(message),
+        }
     }
 
     /// Stores every payroll setting the wizard collected.
@@ -825,6 +892,51 @@ impl Shell {
         self.status.message.clone()
     }
 
+    /// Types the pay-through date into the open Pay Employees window.
+    pub fn set_pay_run_date_for_test(&mut self, date: &str) {
+        for w in &mut self.windows {
+            if let Body::PayRun(form) = &mut w.body {
+                form.date = date.into();
+            }
+        }
+    }
+
+    /// Clicks Pay Employees and returns the window's message.
+    pub fn run_payroll_for_test(&mut self) -> String {
+        for w in &mut self.windows {
+            if let Body::PayRun(form) = &mut w.body {
+                form.run_requested = true;
+            }
+        }
+        let index = self
+            .windows
+            .iter()
+            .position(|w| matches!(w.body, Body::PayRun(_)));
+        if let Some(index) = index {
+            self.run_payroll(index);
+        }
+        self.windows
+            .iter()
+            .find_map(|w| match &w.body {
+                Body::PayRun(form) => form.message.clone().or_else(|| form.error.clone()),
+                _ => None,
+            })
+            .unwrap_or_default()
+    }
+
+    /// How many payslips the company file holds for a run date.
+    pub fn payslips_for_test(&self, run_date: &str) -> usize {
+        self.db.payslips(run_date).map(|s| s.len()).unwrap_or(0)
+    }
+
+    /// Gross paid through the last run, for tests.
+    pub fn pay_run_totals_for_test(&self) -> i64 {
+        self.db
+            .payroll_run_total("12/31/26")
+            .map(|t| t.gross.cents())
+            .unwrap_or(0)
+    }
+
     /// Types the UEN into the open payroll wizard.
     pub fn set_payroll_uen_for_test(&mut self, uen: &str) {
         for w in &mut self.windows {
@@ -926,6 +1038,17 @@ impl Shell {
         }
         if let Some(index) = save_invoice {
             self.save_invoice(index);
+        }
+        let mut run_payroll: Option<usize> = None;
+        for (index, w) in self.windows.iter().enumerate() {
+            if let Body::PayRun(form) = &w.body {
+                if form.run_requested {
+                    run_payroll = Some(index);
+                }
+            }
+        }
+        if let Some(index) = run_payroll {
+            self.run_payroll(index);
         }
         let mut save_payroll: Option<usize> = None;
         for (index, w) in self.windows.iter().enumerate() {
@@ -1115,6 +1238,23 @@ impl Shell {
         }
         if let Some(kind) = ReportKind::from_label(plain) {
             self.open_report(kind);
+            return;
+        }
+        if plain == "Pay Employees" || plain == "Payroll Entry" {
+            if self
+                .windows
+                .iter()
+                .any(|w| w.title == "Pay Employees" && w.open)
+            {
+                return;
+            }
+            let form = payroll_run::PayRunForm::load(&self.db);
+            self.windows.push(OpenWindow {
+                title: "Pay Employees".to_string(),
+                body: Body::PayRun(Box::new(form)),
+                open: true,
+            });
+            self.status.message = "Pay Employees".to_string();
             return;
         }
         if plain == "Payroll Setup" || plain == "Payroll" || plain == "Set Up Payroll" {
@@ -1546,6 +1686,11 @@ fn sort_rows(rows: &mut [Vec<String>], column: usize, ascending: bool, money: bo
 
 /// A synthetic company so the shell has real numbers before a company file is
 /// opened. Mirrors the reference fixture: 1,250.00 funding.
+/// Reads a date the way the windows show it (`M/D/YY`).
+fn figtree_app_date(text: &str) -> Option<figtree_core::arap::Date> {
+    invoice::parse_window_date(text)
+}
+
 fn demo_company() -> figtree_store::CompanyDb {
     use figtree_core::account::{AccountType, Chart};
     use figtree_core::journal::{JournalEntry, JournalRow};

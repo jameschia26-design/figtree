@@ -183,3 +183,25 @@ fn the_register_lists_every_payslip_and_totals_them() {
         .expect("total line");
     assert!(total_line.contains("1,100.00"), "{total_line}");
 }
+
+#[test]
+fn the_pay_employees_window_pays_the_ticked_employees() {
+    let mut shell = figtree_app::Shell::default();
+    let item = figtree_app::MenuItem {
+        text: "Pay Employees...".into(),
+        greyed: false,
+        popup: false,
+        kind: "item".into(),
+        items: Vec::new(),
+        captured: true,
+        source: String::new(),
+    };
+    assert!(shell.open_menu_item(&item));
+    assert_eq!(shell.window_titles(), vec!["Pay Employees".to_string()]);
+    shell.set_pay_run_date_for_test("12/31/26");
+    let message = shell.run_payroll_for_test();
+    assert!(message.contains("Paid"), "message reads {message:?}");
+    assert_eq!(shell.payslips_for_test("12/31/26"), 2);
+    let totals = shell.pay_run_totals_for_test();
+    assert!(totals > 0, "the run moved money");
+}

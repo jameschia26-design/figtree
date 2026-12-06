@@ -275,6 +275,136 @@ pub fn run_period(
     })
 }
 
+/// The Pay Employees window: a date, a reference, the employees to pay and the
+/// figures the run will produce before anything is posted.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct PayRunForm {
+    pub date: String,
+    pub reference: String,
+    pub employees: Vec<(Uuid, String, String, i32, Cents, bool)>,
+    pub error: Option<String>,
+    pub message: Option<String>,
+    pub run_requested: bool,
+    pub close_requested: bool,
+}
+
+impl PayRunForm {
+    /// Fills the window from the company's employee list.
+    pub fn load(db: &CompanyDb) -> Self {
+        let mut form = Self::default();
+        for employee in db.employees().unwrap_or_default() {
+            form.employees.push((
+                employee.id,
+                employee.code,
+                employee.name,
+                employee.birth_year,
+                employee.base_wage,
+                employee.active,
+            ));
+        }
+        form
+    }
+
+    /// What the run will pay, before it is posted.
+    pub fn preview(&self) -> PayslipTotals {
+        let mut total = PayslipTotals {
+            gross: Cents::ZERO,
+            employee_cpf: Cents::ZERO,
+            employer_cpf: Cents::ZERO,
+            sdl: Cents::ZERO,
+            shg_employee: Cents::ZERO,
+            shg_employer: Cents::ZERO,
+            net_pay: Cents::ZERO,
+        };
+        for (_, _, _, birth_year, wage, _active) in self.employees.iter().filter(|e| e.5) {
+            let pay = run_pay(
+                &EmployeePay {
+                    residency: Residency::Citizen,
+                    birth_year: *birth_year,
+                    race: String::new(),
+                    religion: String::new(),
+                    shg: ShgOverride::Auto,
+                    ow_wages: *wage,
+                    aw_wages: Cents::ZERO,
+                    ytd_ow_subject: Cents::ZERO,
+                    ytd_aw_paid: Cents::ZERO,
+                },
+                2026,
+                12,
+            );
+            total.gross += pay.gross;
+            total.employee_cpf += pay.employee_cpf;
+            total.employer_cpf += pay.employer_cpf;
+            total.sdl += pay.sdl;
+            total.shg_employee += pay.shg_employee;
+            total.net_pay += pay.net_pay;
+        }
+        total
+    }
+
+    /// Employees the operator left ticked, by id.
+    pub fn chosen(&self) -> Vec<Uuid> {
+        self.employees.iter().filter(|e| e.5).map(|e| e.0).collect()
+    }
+}
+
+/// Draws the Pay Employees window.
+pub fn draw_pay_run(ui: &mut egui::Ui, form: &mut PayRunForm) {
+    ui.horizontal(|ui| {
+        ui.label("Pay through date:");
+        ui.add(egui::TextEdit::singleline(&mut form.date).desired_width(90.0));
+        ui.label("Reference:");
+        ui.add(egui::TextEdit::singleline(&mut form.reference).desired_width(100.0));
+    });
+    ui.separator();
+    egui::Grid::new("pay-employees")
+        .striped(true)
+        .show(ui, |ui| {
+            ui.strong("Pay");
+            ui.strong("ID");
+            ui.strong("Employee");
+            ui.strong("Gross");
+            ui.end_row();
+            for (_, code, name, _, wage, pay) in form.employees.iter_mut() {
+                ui.checkbox(pay, "");
+                ui.label(code.as_str());
+                ui.label(name.as_str());
+                ui.label(wage.display());
+                ui.end_row();
+            }
+        });
+    ui.separator();
+    let preview = form.preview();
+    egui::Grid::new("pay-preview").show(ui, |ui| {
+        for (label, amount) in [
+            ("Gross", preview.gross),
+            ("Employee CPF", preview.employee_cpf),
+            ("Employer CPF", preview.employer_cpf),
+            ("SDL", preview.sdl),
+            ("SHG", preview.shg_employee),
+            ("Net pay", preview.net_pay),
+        ] {
+            ui.label(label);
+            ui.label(amount.display());
+            ui.end_row();
+        }
+    });
+    if let Some(message) = &form.message {
+        ui.colored_label(egui::Color32::from_rgb(0x1c, 0x6b, 0x2f), message);
+    }
+    if let Some(error) = &form.error {
+        ui.colored_label(egui::Color32::from_rgb(0x9b, 0x1c, 0x1c), error);
+    }
+    ui.horizontal(|ui| {
+        if ui.button("Pay Employees").clicked() {
+            form.run_requested = true;
+        }
+        if ui.button("Close").clicked() {
+            form.close_requested = true;
+        }
+    });
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
