@@ -21,5 +21,20 @@
   "Refresh"
  ],
  "notes": "Transcribed from capture p-119 of the synthetic fixture company.",
- "unverified": "Online Banking is an external service: Figtree shows the panel but disables the import button"
+ "unverified": "Online Banking is an external service: Figtree shows the panel but disables the import button",
+ "tiles": [
+  "Write Checks",
+  "Account Register",
+  "Analysis Tools",
+  "Chart of Accounts",
+  "Receive Money",
+  "Bank Deposits",
+  "Enter Bills",
+  "Pay Bills",
+  "Electronic Bill Pay",
+  "Void Checks",
+  "Reconcile Accounts",
+  "General Journal Entry",
+  "Reports"
+ ]
 }

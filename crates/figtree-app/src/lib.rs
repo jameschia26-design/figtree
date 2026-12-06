@@ -403,6 +403,39 @@ pub fn period_label(period: figtree_core::period::Period) -> String {
 }
 
 /// Task entries for a navigation centre.
+/// Screens behind each navigation centre, in `spec/screens`.
+pub const HUB_SCREENS: [&str; 7] = [
+    "hub-business-status",
+    "hub-customers-sales",
+    "hub-vendors-purchases",
+    "hub-inventory-services",
+    "hub-employees-payroll",
+    "hub-banking",
+    "hub-company",
+];
+
+/// Tile captions for a navigation centre, in the reference's order.
+pub fn hub_tiles(centre: usize) -> Vec<String> {
+    let Some(slug) = HUB_SCREENS.get(centre) else {
+        return Vec::new();
+    };
+    let Some(raw) = spec_text(&format!("spec/screens/{slug}.json")) else {
+        return Vec::new();
+    };
+    let Ok(doc) = serde_json::from_str::<serde_json::Value>(&raw) else {
+        return Vec::new();
+    };
+    doc.get("tiles")
+        .and_then(|t| t.as_array())
+        .map(|tiles| {
+            tiles
+                .iter()
+                .filter_map(|t| t.as_str().map(str::to_string))
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
 pub fn centre_entries(menus: &[MenuItem], centre: usize) -> Vec<Entry> {
     match centre {
         4 => screen_entries("employees-payroll-home"),
@@ -500,8 +533,27 @@ impl eframe::App for Shell {
             if self.centre == 0 {
                 draw_business_status(ui, &self.status_page());
             }
-            let entries = centre_entries(&self.menus, self.centre);
+            let tiles = hub_tiles(self.centre);
             let mut open = None;
+            if !tiles.is_empty() {
+                ui.horizontal_wrapped(|ui| {
+                    for tile in &tiles {
+                        if ui
+                            .add(
+                                egui::Button::new(tile)
+                                    .min_size(egui::vec2(112.0, 44.0))
+                                    .fill(egui::Color32::from_rgb(0xEF, 0xED, 0xE1)),
+                            )
+                            .clicked()
+                        {
+                            open = Some(tile.clone());
+                        }
+                    }
+                });
+                ui.separator();
+                ui.label(format!("{} Tasks", NAV[self.centre]));
+            }
+            let entries = centre_entries(&self.menus, self.centre);
             for entry in &entries {
                 if ui
                     .add_enabled(entry.enabled, egui::Button::new(&entry.label).frame(false))

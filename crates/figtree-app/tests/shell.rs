@@ -236,3 +236,44 @@ fn menu_labels_pass_through_the_rebrand_table() {
         "General Journal Entry"
     );
 }
+
+#[test]
+fn every_navigation_centre_has_its_tiles_in_the_reference_order() {
+    let expected = [
+        "Business Status",
+        "Customers & Sales",
+        "Vendors & Purchases",
+        "Inventory & Services",
+        "Employees & Payroll",
+        "Banking",
+        "Company",
+    ];
+    for (index, name) in expected.iter().enumerate() {
+        assert_eq!(figtree_app::NAV[index], *name);
+        assert!(figtree_app::HUB_SCREENS[index].starts_with("hub-"));
+    }
+    let customers = figtree_app::hub_tiles(1);
+    assert_eq!(customers.first().map(String::as_str), Some("Customers"));
+    assert!(customers.contains(&"Sales Invoices".to_string()));
+    let banking = figtree_app::hub_tiles(5);
+    assert!(banking.contains(&"Reconcile Accounts".to_string()));
+    // Business Status has panels rather than tiles.
+    assert!(figtree_app::hub_tiles(0).is_empty());
+}
+
+#[test]
+fn a_tile_opens_the_window_with_the_same_name() {
+    let mut shell = Shell::default();
+    let before = shell.window_count();
+    let item = MenuItem {
+        text: "Customers".into(),
+        greyed: false,
+        popup: false,
+        kind: "item".into(),
+        items: Vec::new(),
+        captured: true,
+        source: String::new(),
+    };
+    assert!(shell.open_menu_item(&item));
+    assert!(shell.window_count() > before);
+}

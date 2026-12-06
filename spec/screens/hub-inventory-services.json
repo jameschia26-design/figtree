@@ -21,5 +21,18 @@
   "Refresh"
  ],
  "notes": "Transcribed from capture p-122 of the synthetic fixture company. Tile artwork is redrawn, never copied.",
- "unverified": "none: every panel above was read off the capture"
+ "unverified": "none: every panel above was read off the capture",
+ "tiles": [
+  "Inventory Items",
+  "Company Services",
+  "Assemblies",
+  "Prices",
+  "Purchase Orders",
+  "Receive Inventory",
+  "Ship Packages",
+  "Track Packages",
+  "Inventory Count",
+  "Inventory Adjustments",
+  "Reports"
+ ]
 }

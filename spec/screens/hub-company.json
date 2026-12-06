@@ -22,5 +22,11 @@
   "Print"
  ],
  "notes": "Transcribed from capture p-121 of the synthetic fixture company.",
- "unverified": "the check-for-updates and web-sync entries are online services, which Figtree shows but disables"
+ "unverified": "the check-for-updates and web-sync entries are online services, which Figtree shows but disables",
+ "tiles": [
+  "Setup Guide",
+  "Users",
+  "Chart of Accounts",
+  "Analysis Tools"
+ ]
 }

@@ -21,5 +21,18 @@
   "Refresh"
  ],
  "notes": "Transcribed from capture p-118 of the synthetic fixture company. The payroll reports here are replaced by the Singapore statutory reports in Figtree.",
- "unverified": "the Full-Service Payroll entry is an online service, shown but disabled in Figtree"
+ "unverified": "the Full-Service Payroll entry is an online service, shown but disabled in Figtree",
+ "tiles": [
+  "Employees",
+  "Users",
+  "1099s",
+  "Payroll Setup",
+  "Time and Expense Tickets",
+  "Pay Employees",
+  "Direct Deposit",
+  "Print Payroll Checks",
+  "Reports",
+  "Forms",
+  "Void Checks"
+ ]
 }

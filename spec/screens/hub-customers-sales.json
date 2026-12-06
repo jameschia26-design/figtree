@@ -20,5 +20,20 @@
   "Print"
  ],
  "notes": "Transcribed from capture p-117 of the synthetic fixture company. Tile artwork is redrawn, never copied.",
- "unverified": "right-hand panels of this page are below the fold in the capture"
+ "unverified": "right-hand panels of this page are below the fold in the capture",
+ "tiles": [
+  "Customers",
+  "Jobs",
+  "Sales Taxes",
+  "Quotes and Proposals",
+  "Time and Expense Tickets",
+  "Sales Orders",
+  "Sales Invoices",
+  "Finance Charges",
+  "Receive Money",
+  "Bank Deposits",
+  "Customer Statements",
+  "Credits and Returns",
+  "Reports"
+ ]
 }
