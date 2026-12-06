@@ -70,6 +70,13 @@ def load_report_categories():
 def workflows():
     """Behaviour documents: each one is a workflow a user performs."""
     path = os.path.join(SPEC, "behaviour")
+    listing = os.path.join(path, "workflows.json")
+    if os.path.exists(listing):
+        for entry in json.load(open(listing)).get("workflows", []):
+            yield (entry["name"].lower().replace(" ", "-"), entry.get("capture", ""),
+                   f"{len(entry.get('steps', []))} steps, {len(entry.get('checks', []))} checks",
+                   entry.get("status", "spec"))
+        return
     if not os.path.isdir(path):
         return
     for name in sorted(os.listdir(path)):
@@ -78,7 +85,7 @@ def workflows():
         doc = json.load(open(os.path.join(path, name)))
         source = doc.get("capture") or doc.get("source") or ""
         note = doc.get("title") or doc.get("summary") or ""
-        yield name[:-5], source, str(note)[:80]
+        yield name[:-5], source, str(note)[:80], "spec"
 
 
 def rows():
@@ -125,9 +132,9 @@ def rows():
         yield row
     for name, source, note in LISTS:
         yield [f"list:{name}", "list", "capture", source, name, "built", note]
-    for name, source, note in workflows():
+    for name, source, note, status in workflows():
         yield [f"workflow:{name}", "workflow", f"spec/behaviour/{name}.json", source,
-               name, "spec", note]
+               name, status, note]
     screen_dir = os.path.join(SPEC, "screens")
     if os.path.isdir(screen_dir):
         for name in sorted(os.listdir(screen_dir)):

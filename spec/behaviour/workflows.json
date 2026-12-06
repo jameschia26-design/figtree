@@ -1,0 +1,320 @@
+{
+ "source": "Observed in the offline reference (synthetic fixture company) and, where only the help text describes it, marked help-derived",
+ "workflows": [
+  {
+   "name": "Post a general journal entry",
+   "capture": "p-54-general-journal-entry-clean.png",
+   "steps": [
+    "Tasks > General Journal Entry",
+    "Enter the Reference",
+    "Enter the date",
+    "Enter the first line's Account ID, Description, Debit",
+    "Tab to the next line and enter the offsetting credit",
+    "Click Save"
+   ],
+   "checks": [
+    "An out-of-balance entry is refused with the reference's wording",
+    "A line with no account is refused",
+    "The entry posts to the ledger and the trial balance"
+   ],
+   "status": "captured"
+  },
+  {
+   "name": "Enter a sales invoice",
+   "capture": "p-131..p-134 sales invoice series",
+   "steps": [
+    "Customers & Sales > Sales/Invoicing",
+    "Pick the customer ID",
+    "Enter the invoice number, date and terms",
+    "Enter the line item, quantity, unit price and account",
+    "Click Save"
+   ],
+   "checks": [
+    "Invoice number must not be blank",
+    "The customer's balance and the ledger both move by the invoice total"
+   ],
+   "status": "captured"
+  },
+  {
+   "name": "Enter a vendor bill",
+   "capture": "p-135..p-140 purchase series",
+   "steps": [
+    "Vendors & Purchases > Purchases/Receive Inventory",
+    "Pick the vendor ID",
+    "Enter the vendor's invoice number and date",
+    "Enter the line, quantity, unit cost and account",
+    "Click Save"
+   ],
+   "checks": [
+    "An unknown GL account is refused with the reference's Invalid GL Account message",
+    "The bill adds to Accounts Payable and to the expense or inventory account"
+   ],
+   "status": "captured"
+  },
+  {
+   "name": "Pay a bill",
+   "capture": "Banking hub p-119 shows the Pay Bills tile",
+   "steps": [
+    "Banking > Pay Bills",
+    "Tick the bills to pay",
+    "Choose the cash account",
+    "Enter the payment date",
+    "Click Pay"
+   ],
+   "checks": [
+    "The payment reduces Accounts Payable and the cash account"
+   ],
+   "status": "spec"
+  },
+  {
+   "name": "Receive money from a customer",
+   "capture": "Customers & Sales hub p-117",
+   "steps": [
+    "Customers & Sales > Receipts",
+    "Pick the customer ID",
+    "Enter the amount, date and reference",
+    "Choose the deposit account",
+    "Click Save"
+   ],
+   "checks": [
+    "The customer balance and Accounts Receivable both fall"
+   ],
+   "status": "spec"
+  },
+  {
+   "name": "Run a payroll",
+   "capture": "p-173 payroll setup wizard pages; pay run not executable in the reference",
+   "steps": [
+    "Employees & Payroll > Payroll Entry",
+    "Set the pay-through date",
+    "Tick the employees",
+    "Review the computed CPF, SDL and SHG",
+    "Click Pay Employees"
+   ],
+   "checks": [
+    "Each employee gets one payslip",
+    "One balanced journal posts the whole run",
+    "Singapore tables decide the amounts, not typed rates"
+   ],
+   "status": "built"
+  },
+  {
+   "name": "Set up payroll",
+   "capture": "p-173-payroll-setup-wizard.png",
+   "steps": [
+    "Employees & Payroll > Payroll Setup",
+    "Home",
+    "Payroll Options",
+    "Company Information",
+    "Pay Types",
+    "Benefits",
+    "Taxes",
+    "Setup Complete"
+   ],
+   "checks": [
+    "The company UEN is required before the wizard finishes",
+    "Rates typed by the operator are checked against the effective-dated tables and the table wins"
+   ],
+   "status": "captured"
+  },
+  {
+   "name": "Maintain a customer",
+   "capture": "p-157..p-163 customer tabs",
+   "steps": [
+    "Maintain > Customers",
+    "General tab: ID, name, address, phone",
+    "Payment & Credit tab: terms, credit limit, account",
+    "Sales Info tab",
+    "History tab",
+    "Contacts tab",
+    "Click Save"
+   ],
+   "checks": [
+    "Customer ID and name are required",
+    "The credit limit refuses a non-number in the reference's wording"
+   ],
+   "status": "captured"
+  },
+  {
+   "name": "Maintain a vendor",
+   "capture": "p-171 vendor tabs",
+   "steps": [
+    "Maintain > Vendors",
+    "General tab",
+    "Payment & Credit tab: terms wording differs from the customer window",
+    "History tab",
+    "Contacts tab",
+    "Click Save"
+   ],
+   "checks": [
+    "Terms show 'Discount in 0 days' for a vendor with no discount",
+    "Default credit limit is 5,000.00"
+   ],
+   "status": "captured"
+  },
+  {
+   "name": "Maintain a chart of accounts record",
+   "capture": "p-172 accounts list; spec/screens/maintain-chart-of-accounts.json",
+   "steps": [
+    "Maintain > Chart of Accounts",
+    "Click Add",
+    "Enter the Account ID and Description",
+    "Pick the Account Type",
+    "Click Save"
+   ],
+   "checks": [
+    "An account ID already used is refused",
+    "The account type decides the normal balance side"
+   ],
+   "status": "captured"
+  },
+  {
+   "name": "Print the general ledger trial balance",
+   "capture": "p-166 golden trial balance with the bill posted",
+   "steps": [
+    "Reports & Forms",
+    "General Ledger > <Standard> General Ledger Trial Balance",
+    "Click Display",
+    "Check the date range in the report options",
+    "Click Print"
+   ],
+   "checks": [
+    "Debit total equals credit total to the cent",
+    "Figures match the capture apart from the rebrand"
+   ],
+   "status": "captured"
+  },
+  {
+   "name": "Print the balance sheet",
+   "capture": "p-157..p-159 balance sheet options and golden",
+   "steps": [
+    "Reports & Forms",
+    "Financial Statements > <Standard> Balance Sheet",
+    "Click Display",
+    "Choose the report date",
+    "Click Print"
+   ],
+   "checks": [
+    "Headings match the reference: ASSETS / Current Assets / Property and Equipment / Other Assets / Total Assets / LIABILITIES AND CAPITAL / ...",
+    "Total assets equal total liabilities and capital"
+   ],
+   "status": "captured"
+  },
+  {
+   "name": "Change the accounting period",
+   "capture": "spec/screens/change-accounting-period.json",
+   "steps": [
+    "Maintain > Change Accounting Period",
+    "Pick the period and year",
+    "Click OK"
+   ],
+   "checks": [
+    "A closed period refuses new entries with the reference's wording"
+   ],
+   "status": "captured"
+  },
+  {
+   "name": "Back up a company",
+   "capture": "p-54 company home, Back Up your company data",
+   "steps": [
+    "File > Back Up",
+    "Choose the destination",
+    "Click OK"
+   ],
+   "checks": [
+    "The backup copy opens through the Restore Wizard"
+   ],
+   "status": "spec"
+  },
+  {
+   "name": "Restore a backup",
+   "capture": "spec/screens/year-end-wizard-welcome.json series, Restore Wizard dialogs 8000-8003",
+   "steps": [
+    "File > Restore",
+    "Choose the backup file",
+    "Confirm the replacement",
+    "Click OK"
+   ],
+   "checks": [
+    "A .ptb backup opens read-only",
+    "An unknown structure is refused, never guessed"
+   ],
+   "status": "built"
+  },
+  {
+   "name": "Close a fiscal year",
+   "capture": "p-... Year-End Wizard welcome",
+   "steps": [
+    "Tasks > Year-End Wizard",
+    "Welcome",
+    "Confirm the year to close",
+    "Review the checklist",
+    "Click Finish"
+   ],
+   "checks": [
+    "Revenue and expense accounts are zeroed into retained earnings",
+    "Balances carry forward to the next year"
+   ],
+   "status": "captured"
+  },
+  {
+   "name": "Reconcile a bank account",
+   "capture": "p-119 Banking hub, Reconcile Accounts tile",
+   "steps": [
+    "Banking > Reconcile Accounts",
+    "Pick the account",
+    "Enter the statement date and ending balance",
+    "Tick the cleared items",
+    "Click OK"
+   ],
+   "checks": [
+    "Cleared balance plus uncleared items equals the statement balance"
+   ],
+   "status": "spec"
+  },
+  {
+   "name": "Choose a report and change its options",
+   "capture": "p-175..p-186 Select a Report or Form and report option windows",
+   "steps": [
+    "Reports & Forms",
+    "Pick the category on the left",
+    "Pick the report",
+    "Click Display",
+    "Set the date range or period in the options box",
+    "Click Print"
+   ],
+   "checks": [
+    "The category's own header link and toolbar buttons are shown",
+    "Report groups saved by the operator appear under Report Groups"
+   ],
+   "status": "captured"
+  },
+  {
+   "name": "Open a window from a navigation centre",
+   "capture": "p-115..p-122 hub captures",
+   "steps": [
+    "Click a navigation centre tile on the left",
+    "The hub redraws with its tiles",
+    "Click a hub tile or a link",
+    "The window opens"
+   ],
+   "checks": [
+    "Every hub tile name matches the reference",
+    "A tile opens the window with the same name"
+   ],
+   "status": "captured"
+  },
+  {
+   "name": "Use an online service",
+   "capture": "p-148-service-unavailable.png",
+   "steps": [
+    "Services menu",
+    "Pick the service"
+   ],
+   "checks": [
+    "Figtree answers that the service is not available, with no upgrade path"
+   ],
+   "status": "captured"
+  }
+ ]
+}
