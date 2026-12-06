@@ -177,15 +177,23 @@ pub struct Shell {
 impl Default for Shell {
     fn default() -> Self {
         let db = demo_company();
-        let company = db.company_name().unwrap_or_default();
+        let info = db.info().expect("company row");
         Self {
             menus: load_menus(),
             centre: 0,
             windows: Vec::new(),
             status: Status {
-                company,
-                period: period_label(figtree_core::period::Period::new(2026, 12)),
-                mode: "Accounting".into(),
+                company: info.name,
+                period: period_label(figtree_core::period::Period::new(
+                    info.current_year,
+                    info.current_month,
+                )),
+                mode: if info.accrual {
+                    "Accounting"
+                } else {
+                    "Cash basis"
+                }
+                .into(),
                 message: "Ready".into(),
             },
             db,
