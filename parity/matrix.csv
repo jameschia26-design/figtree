@@ -1305,6 +1305,7 @@ screen:accounts-list,screen,capture,p-17-chart-of-accounts.png,Account List,capt
 screen:action-items,screen,capture,p-34-action-items.png,Action Items,captured,"8 fields, 9 buttons"
 screen:change-accounting-period,screen,capture,p-58-change-accounting-period.png,Change Accounting Period,captured,"7 fields, 3 buttons"
 screen:company-home,screen,capture,p-15-company-home.png,Synthetic Parity Fixture - Figtree Accounting (Figtree Premium Accounting),captured,"64 fields, 6 buttons"
+screen:customer-defaults,screen,capture,p-192-customer-defaults-terms.png,Customer Defaults,built,window built from the capture with the same tabs and starting values; see spec/behaviour/observed.json
 screen:customers-list,screen,capture,p-01-customers-list.png,Customer List,captured,"23 fields, 11 buttons"
 screen:employees-payroll-home,screen,capture,p-02-employees-payroll-home.png,Employees & Payroll,captured,"40 fields, 6 buttons"
 screen:general-journal-entry,screen,capture,p-54-general-journal-entry-clean.png,General Journal Entry,captured,"11 fields, 9 buttons"
@@ -1343,6 +1344,7 @@ screen:select-report-or-form-letters,screen,capture,p-49-select-report-forms-tab
 screen:select-report-or-form-reports,screen,capture,p-47-select-report-or-form-clean.png,Select a Report or Form,captured,"5 fields, 12 buttons"
 screen:set-up-sales-taxes,screen,capture,p-74-sales-tax-wizard.png,Set Up Sales Taxes,captured,"7 fields, 4 buttons"
 screen:time-tickets,screen,capture,p-42-time-tickets.png,Time Tickets,captured,"32 fields, 10 buttons"
+screen:vendor-defaults,screen,capture,p-197-vendor-defaults-terms.png,Vendor Defaults,built,window built from the capture with the same tabs and starting values; see spec/behaviour/observed.json
 screen:vendors-list,screen,capture,p-09-vendor-list.png,Vendor List,captured,"23 fields, 9 buttons"
 screen:year-end-wizard-welcome,screen,capture,p-60-year-end-wizard-welcome.png,Figtree Year-End Wizard - Welcome,captured,"9 fields, 4 buttons"
 cap:p-01-customers-list.png,capture,vm,p-01-customers-list.png,customers list,captured,
@@ -1450,8 +1452,26 @@ cap:p-183-select-report-financial-statements.png,capture,vm,p-183-select-report-
 cap:p-184-select-report-crystal-reports.png,capture,vm,p-184-select-report-crystal-reports.png,select report crystal reports,captured,
 cap:p-185-select-report-crystal-reports-list.png,capture,vm,p-185-select-report-crystal-reports-list.png,select report crystal reports list,captured,
 cap:p-186-select-report-report-groups.png,capture,vm,p-186-select-report-report-groups.png,select report report groups,captured,
+cap:p-187-service-unavailable-electronic-payments.png,capture,vm,p-187-service-unavailable-electronic-payments.png,service unavailable electronic payments,captured,
+cap:p-188-select-a-cash-account.png,capture,vm,p-188-select-a-cash-account.png,select a cash account,captured,
+cap:p-189-write-checks.png,capture,vm,p-189-write-checks.png,write checks,captured,
 cap:p-19-general-journal-entry.png,capture,vm,p-19-general-journal-entry.png,general journal entry,captured,
+cap:p-190-maintain-menu-default-information.png,capture,vm,p-190-maintain-menu-default-information.png,maintain menu default information,captured,
+cap:p-191-default-information-submenu.png,capture,vm,p-191-default-information-submenu.png,default information submenu,captured,
+cap:p-192-customer-defaults-terms.png,capture,vm,p-192-customer-defaults-terms.png,customer defaults terms,captured,
+cap:p-193-customer-defaults-aging.png,capture,vm,p-193-customer-defaults-aging.png,customer defaults aging,captured,
+cap:p-194-customer-defaults-custom-fields.png,capture,vm,p-194-customer-defaults-custom-fields.png,customer defaults custom fields,captured,
+cap:p-195-customer-defaults-finance.png,capture,vm,p-195-customer-defaults-finance.png,customer defaults finance,captured,
+cap:p-196-customer-defaults-pay-methods.png,capture,vm,p-196-customer-defaults-pay-methods.png,customer defaults pay methods,captured,
+cap:p-197-vendor-defaults-terms.png,capture,vm,p-197-vendor-defaults-terms.png,vendor defaults terms,captured,
+cap:p-198-vendor-defaults-aging.png,capture,vm,p-198-vendor-defaults-aging.png,vendor defaults aging,captured,
+cap:p-199-vendor-defaults-custom-fields.png,capture,vm,p-199-vendor-defaults-custom-fields.png,vendor defaults custom fields,captured,
 cap:p-20-maintain-menu.png,capture,vm,p-20-maintain-menu.png,maintain menu,captured,
+cap:p-200-vendor-defaults-1099.png,capture,vm,p-200-vendor-defaults-1099.png,vendor defaults 1099,captured,
+cap:p-201-item-prices-no-items.png,capture,vm,p-201-item-prices-no-items.png,item prices no items,captured,
+cap:p-202-inventory-items-window-open.png,capture,vm,p-202-inventory-items-window-open.png,inventory items window open,captured,
+cap:p-203-maintain-chart-of-accounts.png,capture,vm,p-203-maintain-chart-of-accounts.png,maintain chart of accounts,captured,
+cap:p-204-set-up-sales-taxes-wizard.png,capture,vm,p-204-set-up-sales-taxes-wizard.png,set up sales taxes wizard,captured,
 cap:p-21-sales-requires-ar-account.png,capture,vm,p-21-sales-requires-ar-account.png,sales requires ar account,captured,
 cap:p-22-maintain-chart-of-accounts.png,capture,vm,p-22-maintain-chart-of-accounts.png,maintain chart of accounts,captured,
 cap:p-23-account-types.png,capture,vm,p-23-account-types.png,account types,captured,

@@ -1,0 +1,30 @@
+{
+ "capture": "p-197-vendor-defaults-terms.png",
+ "title": "Vendor Defaults",
+ "window": "Maintain > Default Information > Vendors...",
+ "kind": "tabbed dialog, 4 tabs",
+ "fields": [
+  "Due in number of days",
+  "Net due in 30",
+  "Discount in 0 days",
+  "Discount % 0.00",
+  "Credit Limit 5,000.00",
+  "Expense Account undefined",
+  "Discount GL Account 6300",
+  "1099 Settings: every account INT Box 7 or MISC Box 7",
+  "Reset Default button"
+ ],
+ "tabs": [
+  "Payment Terms",
+  "Account Aging",
+  "Custom Fields",
+  "1099 Settings"
+ ],
+ "buttons": [
+  "OK",
+  "Cancel",
+  "Help"
+ ],
+ "source": "captures p-197..p-200",
+ "unverified": "the 1099 account list is cut off below row 2000"
+}

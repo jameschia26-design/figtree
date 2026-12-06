@@ -1,0 +1,34 @@
+{
+ "capture": "p-192-customer-defaults-terms.png",
+ "title": "Customer Defaults",
+ "window": "Maintain > Default Information > Customers...",
+ "kind": "tabbed dialog, 5 tabs",
+ "fields": [
+  "*Default Terms radio group",
+  "Net due in 30 days",
+  "Discount in 10 days",
+  "Discount Percent 0.00",
+  "Credit Limit 2,500.00",
+  "Credit Status Notify Over Limit",
+  "GL Sales Account 4000",
+  "Discount GL Account 4900",
+  "Ageing 30/60/90 by due date",
+  "Custom Fields 1-4 enabled",
+  "Finance charge GL 4200, Late Charge",
+  "Pay Methods Cash/Check/VISA/MasterCard/AMEX/Discover"
+ ],
+ "tabs": [
+  "Terms and Credit",
+  "Account Aging",
+  "Custom Fields",
+  "Finance Charges",
+  "Pay Methods"
+ ],
+ "buttons": [
+  "OK",
+  "Cancel",
+  "Help"
+ ],
+ "source": "captures p-192..p-196",
+ "unverified": "the account pickers behind the buttons are not captured"
+}
