@@ -703,26 +703,7 @@ pub fn aged_report(
     as_of: &str,
     report: &figtree_core::arap::AgingReport,
 ) -> Report {
-    let columns = vec![
-        money_column("Name", 30, Align::Left, false),
-        money_column("Invoice/CM #", 12, Align::Left, false),
-        money_column("0 - 30", 13, Align::Right, true),
-        money_column("31 - 60", 13, Align::Right, true),
-        money_column("61 - 90", 13, Align::Right, true),
-        money_column("Over 90 days", 14, Align::Right, true),
-        money_column("Amount Due", 13, Align::Right, true),
-    ];
-    let mut out = Report::new(
-        vec![
-            company.to_string(),
-            title.to_string(),
-            format!("As of {as_of}"),
-            "Filter Criteria includes: 1) Includes Drop Shipments. Report order is by ID. \
-             Report is printed in Detail Format."
-                .to_string(),
-        ],
-        columns,
-    );
+    let mut out = Report::new(aged_titles(company, title, as_of), aged_columns());
     for row in &report.rows {
         out.row(vec![
             Cell::text(row.name.clone()),
@@ -744,6 +725,113 @@ pub fn aged_report(
         Cell::amount(report.total),
     ]);
     out
+}
+
+/// One open document on an aged report, as the reference prints it.
+pub struct AgedDetailRow {
+    pub id: String,
+    pub name: String,
+    pub number: String,
+    pub buckets: figtree_core::arap::AgingBuckets,
+    pub total: Cents,
+}
+
+/// Aged receivables or payables in the reference's detail format: one line per
+/// open document, the party's name underneath, then the party's subtotal.
+pub fn aged_report_detail(
+    company: &str,
+    title: &str,
+    as_of: &str,
+    rows: &[AgedDetailRow],
+) -> Report {
+    let columns = aged_columns();
+    let mut out = Report::new(aged_titles(company, title, as_of), columns);
+    let mut index = 0;
+    while index < rows.len() {
+        let id = rows[index].id.clone();
+        let mut subtotal = figtree_core::arap::AgingBuckets::default();
+        let mut party_total = Cents::ZERO;
+        while index < rows.len() && rows[index].id == id {
+            let row = &rows[index];
+            out.row(vec![
+                Cell::text(row.id.clone()),
+                Cell::text(row.number.clone()),
+                Cell::amount(row.buckets.current),
+                Cell::amount(row.buckets.days_31_60),
+                Cell::amount(row.buckets.days_61_90),
+                Cell::amount(row.buckets.days_91_120 + row.buckets.over_120),
+                Cell::amount(row.total),
+            ]);
+            out.row(vec![
+                Cell::text(row.name.clone()),
+                Cell::text(""),
+                Cell::text(""),
+                Cell::text(""),
+                Cell::text(""),
+                Cell::text(""),
+                Cell::text(""),
+            ]);
+            subtotal.current += row.buckets.current;
+            subtotal.days_31_60 += row.buckets.days_31_60;
+            subtotal.days_61_90 += row.buckets.days_61_90;
+            subtotal.days_91_120 += row.buckets.days_91_120;
+            subtotal.over_120 += row.buckets.over_120;
+            party_total += row.total;
+            index += 1;
+        }
+        out.row(vec![
+            Cell::text(id),
+            Cell::text(""),
+            Cell::amount(subtotal.current),
+            Cell::amount(subtotal.days_31_60),
+            Cell::amount(subtotal.days_61_90),
+            Cell::amount(subtotal.days_91_120 + subtotal.over_120),
+            Cell::amount(party_total),
+        ]);
+    }
+    let mut totals = figtree_core::arap::AgingBuckets::default();
+    let mut grand = Cents::ZERO;
+    for row in rows {
+        totals.current += row.buckets.current;
+        totals.days_31_60 += row.buckets.days_31_60;
+        totals.days_61_90 += row.buckets.days_61_90;
+        totals.days_91_120 += row.buckets.days_91_120;
+        totals.over_120 += row.buckets.over_120;
+        grand += row.total;
+    }
+    out.total(vec![
+        Cell::text("Report Total"),
+        Cell::text(""),
+        Cell::amount(totals.current),
+        Cell::amount(totals.days_31_60),
+        Cell::amount(totals.days_61_90),
+        Cell::amount(totals.days_91_120 + totals.over_120),
+        Cell::amount(grand),
+    ]);
+    out
+}
+
+fn aged_columns() -> Vec<Column> {
+    vec![
+        money_column("Name", 30, Align::Left, false),
+        money_column("Invoice/CM #", 12, Align::Left, false),
+        money_column("0 - 30", 13, Align::Right, true),
+        money_column("31 - 60", 13, Align::Right, true),
+        money_column("61 - 90", 13, Align::Right, true),
+        money_column("Over 90 days", 14, Align::Right, true),
+        money_column("Amount Due", 13, Align::Right, true),
+    ]
+}
+
+fn aged_titles(company: &str, title: &str, as_of: &str) -> Vec<String> {
+    vec![
+        company.to_string(),
+        title.to_string(),
+        format!("As of {as_of}"),
+        "Filter Criteria includes: 1) Includes Drop Shipments. Report order is by ID. \
+         Report is printed in Detail Format."
+            .to_string(),
+    ]
 }
 
 /// One payslip row for the payroll register.

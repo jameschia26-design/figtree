@@ -36,6 +36,7 @@ fn document_record(party: &Party, amount: &str) -> DocumentRecord {
         ),
         kind: DocumentKind::Invoice,
         terms: terms(),
+        number: "B-1".into(),
     }
 }
 
@@ -325,6 +326,7 @@ fn posting_an_invoice_writes_the_document_and_the_journal_together() {
     );
     let record = DocumentRecord {
         document: document.clone(),
+        number: "B-1".into(),
         kind: DocumentKind::Invoice,
         terms: Terms::net(30),
     };
@@ -391,6 +393,7 @@ fn a_failed_posting_writes_nothing() {
     );
     let record = DocumentRecord {
         document,
+        number: "B-1".into(),
         kind: DocumentKind::Invoice,
         terms: Terms::net(30),
     };

@@ -13,7 +13,7 @@ pub mod payroll;
 pub mod subledger;
 pub use subledger::{DocumentKind, DocumentRecord, ItemMove, MoveKind, PartyKind, PartyRecord};
 
-const SCHEMA_VERSION: i64 = 4;
+const SCHEMA_VERSION: i64 = 5;
 
 pub const MIGRATIONS: &[&str] = &[
     // v1
@@ -152,6 +152,8 @@ pub const MIGRATIONS: &[&str] = &[
        value TEXT NOT NULL,
        PRIMARY KEY (party_id, label)
      );",
+    // v5: the reference prints an invoice or bill number on its aged reports
+    "ALTER TABLE party_document ADD COLUMN number TEXT NOT NULL DEFAULT ''",
 ];
 
 #[derive(Debug, thiserror::Error)]

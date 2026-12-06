@@ -1,7 +1,9 @@
 //! Aged receivables and the payroll register.
 use figtree_core::arap::{aging, Date, Document, Party, Terms};
 use figtree_core::money::Cents;
-use figtree_reports::{aged_report, payroll_register, RegisterRow};
+use figtree_reports::{
+    aged_report, aged_report_detail, payroll_register, AgedDetailRow, RegisterRow,
+};
 
 fn cents(n: i64) -> Cents {
     Cents::from_cents(n)
@@ -116,4 +118,38 @@ fn the_aged_report_uses_the_reference_wording_and_columns() {
     let text = out.render_text().lines.join("\n");
     assert!(text.contains("Report Total"), "{text}");
     assert!(text.contains("500.00"), "{text}");
+}
+
+#[test]
+fn the_detail_format_prints_the_bill_number_and_the_party_subtotal() {
+    let vendor = Party::new("Synthetic Vendor One", Terms::net(30));
+    let as_of = Date::parse("2026-12-31").unwrap();
+    let docs = vec![Document::new(
+        vendor.id,
+        Date::parse("2026-12-06").unwrap(),
+        &Terms::net(30),
+        cents(50_000),
+    )];
+    let report = aging(&docs, std::slice::from_ref(&vendor), as_of);
+    let row = AgedDetailRow {
+        id: "SYN-V1".into(),
+        name: "Synthetic Vendor One".into(),
+        number: "B-1".into(),
+        buckets: report.rows[0].buckets,
+        total: report.rows[0].total,
+    };
+    let out = aged_report_detail(
+        "SYNTHETIC PARITY FIXTURE",
+        "Aged Payables",
+        "Dec 31, 2026",
+        &[row],
+    );
+    let text = out.render_text().lines.join("\n");
+    assert!(text.contains("SYN-V1"), "{text}");
+    assert!(text.contains("B-1"), "{text}");
+    assert!(text.contains("Synthetic Vendor One"), "{text}");
+    assert!(text.contains("500.00"), "{text}");
+    assert!(text.contains("Report Total"), "{text}");
+    // detail line, name line, party subtotal, report total
+    assert_eq!(out.lines.len(), 4);
 }

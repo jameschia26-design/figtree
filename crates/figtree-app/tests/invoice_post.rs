@@ -329,6 +329,7 @@ fn the_whole_fixture_reproduces_the_captured_trial_balance() {
             ),
             kind: figtree_store::subledger::DocumentKind::Bill,
             terms: Terms::net(30),
+            number: "B-1".into(),
         },
         &accounts,
         cents(50_000),

@@ -67,6 +67,8 @@ pub struct DocumentRecord {
     pub document: Document,
     pub kind: DocumentKind,
     pub terms: Terms,
+    /// The invoice or bill number the reference prints on its reports.
+    pub number: String,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -244,7 +246,7 @@ impl CompanyDb {
     pub fn documents(&self) -> Result<Vec<DocumentRecord>, StoreError> {
         let mut stmt = self.conn.prepare(
             "SELECT id,party_id,kind,date,due_date,amount,paid,
-                    net_days,discount_days,discount_percent
+                    net_days,discount_days,discount_percent,number
              FROM party_document ORDER BY date, id",
         )?;
         let mut rows = stmt.query([])?;
@@ -273,7 +275,9 @@ impl CompanyDb {
                     })
                 })?
                 .collect::<Result<Vec<_>, _>>()?;
+            let number: String = row.get(10)?;
             out.push(DocumentRecord {
+                number,
                 document: Document {
                     id,
                     party,
@@ -547,13 +551,13 @@ fn save_document_in(tx: &Connection, record: &DocumentRecord) -> Result<(), Stor
     let document = &record.document;
     tx.execute(
         "INSERT INTO party_document(id,party_id,kind,date,due_date,amount,paid,
-                                    net_days,discount_days,discount_percent)
-         VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)
+                                    net_days,discount_days,discount_percent,number)
+         VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)
          ON CONFLICT(id) DO UPDATE SET
            party_id=excluded.party_id, kind=excluded.kind, date=excluded.date,
            due_date=excluded.due_date, amount=excluded.amount, paid=excluded.paid,
            net_days=excluded.net_days, discount_days=excluded.discount_days,
-           discount_percent=excluded.discount_percent",
+           discount_percent=excluded.discount_percent, number=excluded.number",
         params![
             document.id.to_string(),
             document.party.to_string(),
@@ -564,7 +568,8 @@ fn save_document_in(tx: &Connection, record: &DocumentRecord) -> Result<(), Stor
             document.paid.cents(),
             record.terms.net_days,
             record.terms.discount_days,
-            record.terms.discount_percent
+            record.terms.discount_percent,
+            record.number
         ],
     )?;
     tx.execute(

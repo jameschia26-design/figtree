@@ -442,6 +442,7 @@ impl InvoiceForm {
             Kind::Purchase => DocumentKind::Bill,
         };
         Ok(DocumentRecord {
+            number: self.number.trim().to_string(),
             document: Document::new(party, date, terms, self.invoice_total()),
             kind,
             terms: *terms,
