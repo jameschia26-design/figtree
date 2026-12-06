@@ -13,4 +13,5 @@ pub mod journal;
 pub mod money;
 pub mod period;
 pub mod posting;
+pub mod recurring;
 pub mod sales_tax;
