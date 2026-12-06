@@ -36,11 +36,66 @@ impl ReportCatalogue {
     }
 }
 
+/// The Forms tab's list, read from `spec/forms.json` (the FRM files on the
+/// install CD). The reference groups these by form type; so does this list.
+#[derive(Debug, Clone, Default)]
+pub struct FormCatalogue {
+    pub types: std::collections::BTreeMap<String, Vec<FormEntry>>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FormEntry {
+    pub file: String,
+    pub description: String,
+}
+
+impl FormCatalogue {
+    /// Reads the extracted forms; anything unreadable leaves the list empty
+    /// rather than inventing a form.
+    pub fn from_json(text: &str) -> Self {
+        let raw: std::collections::BTreeMap<String, serde_json::Value> =
+            serde_json::from_str(text).unwrap_or_default();
+        let mut types: std::collections::BTreeMap<String, Vec<FormEntry>> =
+            std::collections::BTreeMap::new();
+        for (file, value) in raw {
+            let form_type = value
+                .get("form_type")
+                .and_then(|v| v.as_str())
+                .unwrap_or("Other Forms")
+                .to_string();
+            let description = value
+                .get("description")
+                .and_then(|v| v.as_str())
+                .unwrap_or("")
+                .to_string();
+            types
+                .entry(form_type)
+                .or_default()
+                .push(FormEntry { file, description });
+        }
+        for entries in types.values_mut() {
+            entries.sort_by(|a, b| a.file.cmp(&b.file));
+        }
+        Self { types }
+    }
+
+    pub fn type_names(&self) -> Vec<&String> {
+        self.types.keys().collect()
+    }
+
+    pub fn forms(&self, form_type: &str) -> Vec<FormEntry> {
+        self.types.get(form_type).cloned().unwrap_or_default()
+    }
+}
+
 /// The window's own state: which category and which report are chosen.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct SelectorState {
     pub category: usize,
     pub report: usize,
+    /// The Forms tab keeps its own two choices.
+    pub form_type: usize,
+    pub form: usize,
     pub message: Option<String>,
     pub display_requested: bool,
     pub forms_tab: bool,
@@ -67,12 +122,73 @@ impl SelectorState {
 
 /// Draws the window: tabs, the category list down the left and the reports with
 /// their one-line descriptions down the right.
-pub fn draw(ui: &mut egui::Ui, catalogue: &ReportCatalogue, state: &mut SelectorState) {
+pub fn draw_forms(ui: &mut egui::Ui, forms: &FormCatalogue, state: &mut SelectorState) {
+    let types = forms.type_names();
+    if types.is_empty() {
+        ui.horizontal(|ui| {
+            ui.label("Form Types:");
+            ui.label("No forms are installed for this company.");
+        });
+        return;
+    }
+    let type_name = types[state.form_type.min(types.len() - 1)].clone();
+    ui.horizontal_top(|ui| {
+        ui.vertical(|ui| {
+            ui.label("Form Types:");
+            for (index, name) in types.iter().enumerate() {
+                if ui
+                    .selectable_label(state.form_type == index, name.as_str())
+                    .clicked()
+                {
+                    state.form_type = index;
+                    state.form = 0;
+                }
+            }
+        });
+        ui.vertical(|ui| {
+            ui.label("Forms:");
+            for (index, entry) in forms.forms(&type_name).iter().enumerate() {
+                if ui
+                    .selectable_label(state.form == index, entry.file.as_str())
+                    .clicked()
+                {
+                    state.form = index;
+                }
+            }
+        });
+        ui.vertical(|ui| {
+            ui.label("Description:");
+            let chosen = forms.forms(&type_name);
+            if let Some(entry) = chosen.get(state.form.min(chosen.len().saturating_sub(1))) {
+                ui.label(entry.description.clone());
+            }
+            ui.separator();
+            ui.label("The form is laid out when it is printed.");
+        });
+    });
+}
+
+pub fn draw(
+    ui: &mut egui::Ui,
+    catalogue: &ReportCatalogue,
+    forms: &FormCatalogue,
+    state: &mut SelectorState,
+) {
     ui.horizontal(|ui| {
         ui.selectable_value(&mut state.forms_tab, false, "Reports");
         ui.selectable_value(&mut state.forms_tab, true, "Forms");
     });
     ui.separator();
+    if state.forms_tab {
+        draw_forms(ui, forms, state);
+        ui.horizontal(|ui| {
+            let _ = ui.button("Display");
+            if ui.button("Close").clicked() {
+                state.message = None;
+            }
+        });
+        return;
+    }
     let categories = catalogue.categories();
     if categories.is_empty() {
         ui.label("The report list is not available.");
@@ -160,5 +276,35 @@ mod tests {
         assert_eq!(state.report, 2);
         state.step(false, 0);
         assert_eq!(state.report, 0);
+    }
+}
+
+#[cfg(test)]
+mod form_tests {
+    use super::*;
+
+    const FORMS: &str = r#"{
+      "AAA.FRM": {"form_type": "Vendor Labels and Letters", "description": "Vendor label"},
+      "BBB.FRM": {"form_type": "Vendor Labels and Letters", "description": "Vendor letter"},
+      "CCC.FRM": {"form_type": "Tax Forms", "description": "Tax form"}
+    }"#;
+
+    #[test]
+    fn the_forms_tab_groups_by_the_form_type_the_cd_records() {
+        let forms = FormCatalogue::from_json(FORMS);
+        assert_eq!(
+            forms.type_names(),
+            vec!["Tax Forms", "Vendor Labels and Letters"]
+        );
+        let letters = forms.forms("Vendor Labels and Letters");
+        assert_eq!(letters.len(), 2);
+        assert_eq!(letters[0].file, "AAA.FRM");
+        assert_eq!(letters[1].description, "Vendor letter");
+    }
+
+    #[test]
+    fn an_unreadable_forms_list_leaves_no_forms_rather_than_inventing_one() {
+        let forms = FormCatalogue::from_json("not json");
+        assert!(forms.type_names().is_empty());
     }
 }

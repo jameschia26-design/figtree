@@ -1,0 +1,27 @@
+{
+ "source": "Select a Report or Form, Forms tab, in the offline reference",
+ "capture": "p-49-select-report-forms-tab.png",
+ "toolbar": [
+  "Close",
+  "Delete",
+  "Copy",
+  "Help"
+ ],
+ "tabs": [
+  "Reports",
+  "Forms"
+ ],
+ "blocks": [
+  "Form Types list",
+  "Forms list",
+  "New Letter Template link",
+  "Description box",
+  "preview pane with the SAMPLE watermark"
+ ],
+ "defaults": {
+  "tab": "Reports",
+  "preview": "a SAMPLE form is shown as soon as a form is chosen"
+ },
+ "notes": "the captured Form Types are Customer Statements, Employee Labels and Letters, Purchase Orders, Receipts and Deposits, Sales Orders, Proposals and Quotes, Tax Forms, Vendor Labels and Letters; Figtree groups the 38 forms extracted from the install CD by the form type each FRM records, so the exact grouping is CD-derived rather than captured",
+ "posting": "none; the window only chooses what to display or print"
+}

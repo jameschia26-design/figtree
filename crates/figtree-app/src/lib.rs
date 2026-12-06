@@ -385,6 +385,7 @@ pub struct Shell {
     /// A defaults window's unsaved state, kept so a test can drive it.
     pending_defaults: Option<party_defaults::CustomerDefaults>,
     catalogue: selector::ReportCatalogue,
+    forms: selector::FormCatalogue,
     menus: Vec<MenuItem>,
     centre: usize,
     windows: Vec<OpenWindow>,
@@ -400,6 +401,9 @@ impl Default for Shell {
             pending_defaults: None,
             catalogue: selector::ReportCatalogue::from_json(
                 &std::fs::read_to_string(spec_path("spec/reports.json")).unwrap_or_default(),
+            ),
+            forms: selector::FormCatalogue::from_json(
+                &std::fs::read_to_string(spec_path("spec/forms.json")).unwrap_or_default(),
             ),
             menus: load_menus(),
             centre: 0,
@@ -732,7 +736,8 @@ impl Shell {
                     }
                     Body::Selector(state) => {
                         let catalogue = self.catalogue.clone();
-                        selector::draw(ui, &catalogue, state);
+                        let forms = self.forms.clone();
+                        selector::draw(ui, &catalogue, &forms, state);
                     }
                     Body::Settlement(form) => settlement::draw_settlement(ui, form),
                     Body::CashPrompt(prompt) => settlement::draw_cash_prompt(ui, prompt),
@@ -1670,6 +1675,13 @@ impl Shell {
         if let Some(index) = save_settlement {
             self.save_settlement(index);
         }
+    }
+
+    /// How many form types and forms the Forms tab holds, for tests.
+    pub fn forms_for_test(&self) -> (usize, usize) {
+        let types = self.forms.type_names();
+        let forms = types.iter().map(|name| self.forms.forms(name).len()).sum();
+        (types.len(), forms)
     }
 
     /// Chooses a period and presses OK, for tests. Returns the refusal, if any.

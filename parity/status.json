@@ -182,5 +182,13 @@
  "dlg:sppeachw.dll:292": {
   "status": "built",
   "notes": "crates/figtree-app/src/change_period.rs from capture p-58; choosing a period moves the company into it, a closed year is refused"
+ },
+ "dlg:pawlegacy.dll:431": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/selector.rs: Reports tab lists the captured catalogue, Forms tab groups the install CD's 38 FRM files by form type"
+ },
+ "dlg:sppeachw.dll:431": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/selector.rs: Reports tab lists the captured catalogue, Forms tab groups the install CD's 38 FRM files by form type"
  }
 }
