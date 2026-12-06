@@ -1,0 +1,134 @@
+{
+ "source": "Purchase Orders, Sales Orders, Quotes and Proposals in the offline reference",
+ "captures": [
+  "p-213-purchase-orders.png",
+  "p-210-sales-orders.png",
+  "p-211-quotes.png",
+  "p-212-proposals.png"
+ ],
+ "shared": {
+  "toolbar": [
+   "Close",
+   "New",
+   "List",
+   "Save",
+   "Print",
+   "E-mail",
+   "Delete",
+   "Row",
+   "Note",
+   "Journal",
+   "Event",
+   "Layout",
+   "Reports",
+   "Help"
+  ],
+  "blocks": [
+   "party id",
+   "Mail To / Bill to",
+   "Ship to",
+   "Customer PO",
+   "Ship via",
+   "Terms",
+   "grid",
+   "totals"
+  ],
+  "defaults": {
+   "Ship via": "Airborne",
+   "A/P account on a purchase order": "2000 Accounts Payable",
+   "Discount amount": "0.00",
+   "Sales tax": "0.00",
+   "Freight": "0.00",
+   "Date": "the system date, long form",
+   "Total": "0.00"
+  }
+ },
+ "per_kind": {
+  "PurchaseOrder": {
+   "caption": "Purchase Order",
+   "party": "Vendor ID",
+   "second date": "Good thru",
+   "number": "PO No.",
+   "flags": [
+    "Close PO",
+    "Drop ship"
+   ],
+   "grid": [
+    "Quantity",
+    "Received",
+    "Item",
+    "Description",
+    "GL Account",
+    "Unit Price",
+    "Amount",
+    "Job"
+   ],
+   "total": "Purchase order total:",
+   "toolbar extra": "AutoFill"
+  },
+  "SalesOrder": {
+   "caption": "Sales Order",
+   "party": "Customer ID",
+   "second date": "Ship by",
+   "number": "SO No.",
+   "flags": [
+    "Close SO",
+    "Drop ship"
+   ],
+   "grid": [
+    "Quantity",
+    "Shipped",
+    "Item",
+    "Description",
+    "Unit Price",
+    "Tax",
+    "Amount",
+    "Job"
+   ],
+   "total": "Sales order total:"
+  },
+  "Quote": {
+   "caption": "Quote",
+   "party": "Customer ID",
+   "second date": "Good thru",
+   "number": "Quote No.",
+   "flags": [
+    "Drop ship"
+   ],
+   "grid": [
+    "Quantity",
+    "Item",
+    "Description",
+    "Unit Price",
+    "Tax",
+    "Amount",
+    "Job"
+   ],
+   "total": "Quote total:",
+   "toolbar extra": "Convert"
+  },
+  "Proposal": {
+   "caption": "Proposal",
+   "party": "Customer ID",
+   "second date": "Complete by",
+   "number": "Proposal No.",
+   "flags": [
+    "Accept proposal",
+    "Drop ship",
+    "Close proposal"
+   ],
+   "grid": [
+    "Quantity",
+    "Item",
+    "Description",
+    "Unit Price",
+    "Prev Billed Amt",
+    "Tax",
+    "Amount",
+    "Job"
+   ],
+   "total": "Proposal total:"
+  }
+ },
+ "posting": "none: an order or quote is a document, not a journal, until it is turned into an invoice or a bill"
+}

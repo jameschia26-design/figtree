@@ -11,6 +11,7 @@ pub mod entry;
 pub mod inventory_item;
 pub mod invoice;
 pub mod jobs;
+pub mod orders;
 pub mod party_defaults;
 pub mod payroll_run;
 
@@ -185,6 +186,7 @@ enum Body {
     WriteCheck(Box<write_checks::CheckForm>),
     Employee(Box<employee::EmployeeForm>),
     Jobs(Box<jobs::JobsWindow>),
+    Orders(Box<orders::OrdersWindow>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -738,6 +740,7 @@ impl Shell {
                     Body::WriteCheck(form) => write_checks::draw_write_check(ui, form),
                     Body::Employee(form) => employee::draw_employee(ui, form),
                     Body::Jobs(window) => jobs::draw_jobs(ui, window),
+                    Body::Orders(window) => orders::draw_orders(ui, window),
                 });
             w.open = open;
         }
@@ -1525,6 +1528,15 @@ impl Shell {
             self.save_customer(index);
         }
         self.handle_selector_display();
+        let db = &mut self.db;
+        for window in self.windows.iter_mut() {
+            if let Body::Orders(orders) = &mut window.body {
+                if orders.save_requested {
+                    orders.save_requested = false;
+                    orders.save_open(db);
+                }
+            }
+        }
         let mut save_employee: Option<usize> = None;
         for (index, window) in self.windows.iter().enumerate() {
             if let Body::Employee(form) = &window.body {
@@ -2363,6 +2375,25 @@ impl Shell {
         if let Some(kind) = ReportKind::from_label(plain) {
             self.open_report(kind);
             return;
+        }
+        for (word, kind) in [
+            ("Purchase Orders", orders::OrderKind::PurchaseOrder),
+            ("Sales Orders", orders::OrderKind::SalesOrder),
+            ("Quotes", orders::OrderKind::Quote),
+            ("Proposals", orders::OrderKind::Proposal),
+        ] {
+            if plain == word {
+                let title = kind.caption().to_string();
+                let mut window = orders::OrdersWindow::load(&self.db);
+                window.start(kind);
+                self.windows.push(OpenWindow {
+                    title,
+                    body: Body::Orders(Box::new(window)),
+                    open: true,
+                });
+                self.status.message = kind.caption().to_string();
+                return;
+            }
         }
         if plain == "Job Costs" || plain == "Jobs" {
             if !self

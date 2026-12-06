@@ -49,6 +49,11 @@ impl Cents {
         self.0
     }
 
+    /// Whole units of something priced at this amount, e.g. two of a $100 item.
+    pub fn times(self, count: i64) -> Self {
+        Cents(self.0.saturating_mul(count))
+    }
+
     pub fn is_zero(self) -> bool {
         self.0 == 0
     }

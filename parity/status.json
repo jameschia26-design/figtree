@@ -142,5 +142,21 @@
  "menu:Maintain/Job Costs": {
   "status": "built",
   "notes": "crates/figtree-app/src/jobs.rs from capture p-43; jobs kept in settings as a list, replaced by code"
+ },
+ "menu:Tasks/Purchase Orders...": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/orders.rs (purchase) from captures p-213, p-210, p-211, p-212; saved as a document, no posting"
+ },
+ "menu:Tasks/Sales Orders...": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/orders.rs (sales) from captures p-213, p-210, p-211, p-212; saved as a document, no posting"
+ },
+ "menu:Tasks/Quotes...": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/orders.rs (quote) from captures p-213, p-210, p-211, p-212; saved as a document, no posting"
+ },
+ "menu:Tasks/Proposals...": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/orders.rs (proposal) from captures p-213, p-210, p-211, p-212; saved as a document, no posting"
  }
 }

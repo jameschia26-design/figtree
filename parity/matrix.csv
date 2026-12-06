@@ -1003,7 +1003,7 @@ menu:Tasks/Finance Charge...,menu,capture,Tasks/Finance Charge...,Finance Charge
 menu:Tasks/Select for Deposit...,menu,capture,Tasks/Select for Deposit...,Select for Deposit...,captured,"item, disabled"
 menu:Tasks/Credit Memos...,menu,capture,Tasks/Credit Memos...,Credit Memos...,captured,item
 menu:Tasks/Select for Purchase Orders...,menu,capture,Tasks/Select for Purchase Orders...,Select for Purchase Orders...,captured,item
-menu:Tasks/Purchase Orders...,menu,capture,Tasks/Purchase Orders...,Purchase Orders...,captured,item
+menu:Tasks/Purchase Orders...,menu,capture,Tasks/Purchase Orders...,Purchase Orders...,built,"crates/figtree-app/src/orders.rs (purchase) from captures p-213, p-210, p-211, p-212; saved as a document, no posting"
 menu:Tasks/Purchases/Receive Inventory...,menu,capture,Tasks/Purchases/Receive Inventory...,Purchases/Receive Inventory...,captured,item
 menu:Tasks/Bills,menu,capture,Tasks/Bills,Bills,captured,submenu
 menu:Tasks/Select for Payment,menu,capture,Tasks/Select for Payment,Select for Payment,captured,submenu
