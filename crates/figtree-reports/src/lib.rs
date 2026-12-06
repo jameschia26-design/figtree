@@ -727,6 +727,82 @@ pub fn aged_report(
     out
 }
 
+/// One double-entry line of a journal-format report, as the reference prints it.
+pub struct JournalLineRow {
+    pub date: String,
+    pub account_id: String,
+    pub account_description: String,
+    pub number: String,
+    pub line_description: String,
+    pub debit: Cents,
+    pub credit: Cents,
+}
+
+/// A journal-format report: the purchase journal, the cash receipts journal and
+/// their siblings. The account number sits on the line, its description beneath,
+/// and the two money columns total at the foot (capture p-224-purchase-journal.png).
+pub fn journal_report(company: &str, title: &str, period: &str, rows: &[JournalLineRow]) -> Report {
+    let columns = vec![
+        money_column("Date", 10, Align::Left, false),
+        money_column("Account ID", 22, Align::Left, false),
+        money_column("Invoice/CM #", 14, Align::Left, false),
+        money_column("Line Description", 26, Align::Left, false),
+        money_column("Debit Amount", 14, Align::Right, true),
+        money_column("Credit Amount", 14, Align::Right, true),
+    ];
+    let mut out = Report::new(
+        vec![
+            company.to_string(),
+            title.to_string(),
+            period.to_string(),
+            "Filter Criteria includes: 1) Includes Drop Shipments. Report order is by Date. \
+             Report is printed in Detail Format."
+                .to_string(),
+        ],
+        columns,
+    );
+    let mut debit = Cents::ZERO;
+    let mut credit = Cents::ZERO;
+    for row in rows {
+        out.row(vec![
+            Cell::text(row.date.clone()),
+            Cell::text(row.account_id.clone()),
+            Cell::text(row.number.clone()),
+            Cell::text(row.line_description.clone()),
+            money_cell(row.debit),
+            money_cell(row.credit),
+        ]);
+        out.row(vec![
+            Cell::text(""),
+            Cell::text(row.account_description.clone()),
+            Cell::text(""),
+            Cell::text(""),
+            Cell::text(""),
+            Cell::text(""),
+        ]);
+        debit += row.debit;
+        credit += row.credit;
+    }
+    out.subtotal(vec![
+        Cell::text(""),
+        Cell::text(""),
+        Cell::text(""),
+        Cell::text(""),
+        money_cell(debit),
+        money_cell(credit),
+    ]);
+    out
+}
+
+/// A money cell that stays blank at zero, as the reference's journal columns do.
+fn money_cell(amount: Cents) -> Cell {
+    if amount.is_zero() {
+        Cell::text("")
+    } else {
+        Cell::amount(amount)
+    }
+}
+
 /// One open document on an aged report, as the reference prints it.
 pub struct AgedDetailRow {
     pub id: String,

@@ -1,0 +1,70 @@
+{
+ "source": "Purchase Journal displayed in the offline reference, synthetic fixture company",
+ "captures": {
+  "report": "p-224-purchase-journal.png",
+  "options": "p-225-purchase-journal-options.png"
+ },
+ "header": [
+  "SYNTHETIC PARITY FIXTURE",
+  "Purchase Journal",
+  "For the Period From Dec 1, 2026 to Dec 31, 2026"
+ ],
+ "filter_line": "Filter Criteria includes: 1) Includes Drop Shipments. Report order is by Date. Report is printed in Detail Format.",
+ "columns": [
+  "Date",
+  "Account ID",
+  "Invoice/CM #",
+  "Line Description",
+  "Debit Amount",
+  "Credit Amount"
+ ],
+ "rows": [
+  [
+   "12/12/26",
+   "5000",
+   "B-1",
+   "Synthetic supplies",
+   "500.00",
+   ""
+  ],
+  [
+   "",
+   "Cost of Sales",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "",
+   "2000",
+   "",
+   "Synthetic Vendor One",
+   "",
+   "500.00"
+  ],
+  [
+   "",
+   "Accounts Payable",
+   "",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "totals": {
+  "debit": "500.00",
+  "credit": "500.00"
+ },
+ "rules": [
+  "the account description prints on the line beneath the account number and spans past its column",
+  "an empty money side stays blank rather than printing 0.00",
+  "the vendor's name prints in the Line Description of the Accounts Payable line"
+ ],
+ "options_defaults": {
+  "Date": "This Period",
+  "From": "Dec 1, 2026",
+  "To": "Dec 31, 2026",
+  "Sort by": "Date"
+ }
+}
