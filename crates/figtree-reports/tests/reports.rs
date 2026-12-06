@@ -1,0 +1,355 @@
+//! Report engine tests: layout, GL detail, trial balance and statements.
+use figtree_core::account::{AccountType, Chart};
+use figtree_core::journal::{JournalEntry, JournalRow};
+use figtree_core::money::Cents;
+use figtree_core::period::Period;
+use figtree_reports::{
+    balance_sheet, general_ledger, income_statement, trial_balance_report, Align, Cell, Column,
+    Report, ReportError,
+};
+use uuid::Uuid;
+
+fn amount(s: &str) -> Cents {
+    Cents::from_str_amount(s).expect("amount")
+}
+
+fn post(mut entry: JournalEntry) -> JournalEntry {
+    entry.posted = true;
+    entry
+}
+
+fn entry(
+    date: &str,
+    period: Period,
+    reference: &str,
+    description: &str,
+    rows: Vec<JournalRow>,
+) -> JournalEntry {
+    JournalEntry {
+        id: Uuid::new_v4(),
+        date: date.into(),
+        period,
+        reference: reference.into(),
+        description: description.into(),
+        reversing: false,
+        rows,
+        posted: false,
+    }
+}
+
+fn line_with<'a>(lines: &'a [String], needle: &str) -> &'a str {
+    lines
+        .iter()
+        .find(|l| l.contains(needle))
+        .unwrap_or_else(|| panic!("no line containing {needle:?}:\n{}", lines.join("\n")))
+}
+
+fn company() -> Chart {
+    let mut chart = Chart::default();
+    for (number, description, kind) in [
+        ("1000", "Synthetic Cash", AccountType::Cash),
+        (
+            "1200",
+            "Synthetic Receivables",
+            AccountType::AccountsReceivable,
+        ),
+        ("2000", "Synthetic Payables", AccountType::AccountsPayable),
+        ("3000", "Synthetic Capital", AccountType::EquityDoesntClose),
+        (
+            "3100",
+            "Synthetic Retained Earnings",
+            AccountType::EquityRetainedEarnings,
+        ),
+        ("4000", "Synthetic Sales", AccountType::Income),
+        ("5000", "Synthetic Cost of Sales", AccountType::CostOfSales),
+        ("6000", "Synthetic Rent", AccountType::Expenses),
+    ] {
+        chart
+            .add(Chart::new_account(number, description, kind))
+            .expect("account");
+    }
+    chart
+}
+
+fn period() -> Period {
+    Period::new(2026, 12)
+}
+
+fn trading_entries() -> Vec<JournalEntry> {
+    let p = period();
+    vec![
+        post(entry(
+            "12/01/26",
+            p,
+            "J1",
+            "Owner funding",
+            vec![
+                JournalRow::debit("1000", "Owner funding", amount("10000.00")),
+                JournalRow::credit("3000", "Owner funding", amount("10000.00")),
+            ],
+        )),
+        post(entry(
+            "12/10/26",
+            p,
+            "J2",
+            "Credit sale",
+            vec![
+                JournalRow::debit("1200", "Credit sale", amount("1250.00")),
+                JournalRow::credit("4000", "Credit sale", amount("1250.00")),
+            ],
+        )),
+        post(entry(
+            "12/15/26",
+            p,
+            "J3",
+            "Cost of goods sold",
+            vec![
+                JournalRow::debit("5000", "Cost of goods sold", amount("500.00")),
+                JournalRow::credit("1000", "Cost of goods sold", amount("500.00")),
+            ],
+        )),
+        post(entry(
+            "12/20/26",
+            p,
+            "J4",
+            "Rent",
+            vec![
+                JournalRow::debit("6000", "Rent", amount("300.00")),
+                JournalRow::credit("1000", "Rent", amount("300.00")),
+            ],
+        )),
+    ]
+}
+
+#[test]
+fn money_column_pads_to_fixed_width() {
+    let columns = vec![Column {
+        title: "Amount".into(),
+        width: 12,
+        align: Align::Right,
+        money: true,
+    }];
+    let mut report = Report::new(vec!["SYNTHETIC PARITY FIXTURE".into()], columns);
+    for value in ["5.00", "1250.00", "1234567.89"] {
+        report.row(vec![Cell::amount(amount(value))]);
+    }
+    let page = report.render_text();
+    let body: Vec<&String> = page.lines[page.lines.len() - 3..].iter().collect();
+    assert!(body[0].ends_with("5.00"), "{:?}", body[0]);
+    assert_eq!(body[0].chars().count(), 12);
+    assert!(body[1].ends_with("1,250.00"), "{:?}", body[1]);
+    assert_eq!(body[1].chars().count(), 12);
+    assert!(body[2].ends_with("1,234,567.89"), "{:?}", body[2]);
+    assert_eq!(body[2].chars().count(), 12);
+}
+
+#[test]
+fn general_ledger_runs_the_balance_from_the_opening_figure() {
+    let chart = company();
+    let entries = vec![
+        post(entry(
+            "11/05/26",
+            Period::new(2026, 11),
+            "N1",
+            "Prior funding",
+            vec![
+                JournalRow::debit("1000", "Prior funding", amount("4000.00")),
+                JournalRow::credit("3000", "Prior funding", amount("4000.00")),
+            ],
+        )),
+        post(entry(
+            "12/01/26",
+            period(),
+            "J2",
+            "December funding",
+            vec![
+                JournalRow::debit("1000", "December funding", amount("6000.00")),
+                JournalRow::credit("3000", "December funding", amount("6000.00")),
+            ],
+        )),
+        post(entry(
+            "12/12/26",
+            period(),
+            "J3",
+            "Cash sale",
+            vec![
+                JournalRow::debit("1000", "Cash sale", amount("1000.00")),
+                JournalRow::credit("4000", "Cash sale", amount("1000.00")),
+            ],
+        )),
+    ];
+    let report = general_ledger(
+        "SYNTHETIC PARITY FIXTURE",
+        "For the Period Dec 2026",
+        &chart,
+        &entries,
+        period(),
+        false,
+    );
+    let lines = report.render_text().lines;
+    assert!(line_with(&lines, "Opening Balance").ends_with("4,000.00"));
+    assert!(line_with(&lines, "December funding").ends_with("10,000.00"));
+    assert!(line_with(&lines, "Cash sale").ends_with("11,000.00"));
+    assert!(line_with(&lines, "Closing Balance").ends_with("11,000.00"));
+}
+
+#[test]
+fn general_ledger_omits_accounts_without_activity() {
+    let chart = company();
+    let entries = trading_entries();
+    let quiet = general_ledger(
+        "SYNTHETIC PARITY FIXTURE",
+        "For the Period Dec 2026",
+        &chart,
+        &entries,
+        period(),
+        false,
+    );
+    assert!(!quiet.render_text().lines.iter().any(|l| l.contains("3100")));
+    let verbose = general_ledger(
+        "SYNTHETIC PARITY FIXTURE",
+        "For the Period Dec 2026",
+        &chart,
+        &entries,
+        period(),
+        true,
+    );
+    assert!(verbose
+        .render_text()
+        .lines
+        .iter()
+        .any(|l| l.contains("3100")));
+}
+
+#[test]
+fn trial_balance_refuses_unbalanced_journals() {
+    let chart = company();
+    let bad = vec![post(entry(
+        "12/31/26",
+        period(),
+        "BAD",
+        "Out of balance",
+        vec![
+            JournalRow::debit("1000", "Out of balance", amount("100.00")),
+            JournalRow::credit("4000", "Out of balance", amount("90.00")),
+        ],
+    ))];
+    assert_eq!(
+        trial_balance_report(
+            "SYNTHETIC PARITY FIXTURE",
+            "As of Dec 31, 2026",
+            &chart,
+            &bad
+        )
+        .unwrap_err(),
+        ReportError::Unbalanced(amount("10.00"))
+    );
+}
+
+#[test]
+fn trial_balance_totals_each_side() {
+    let chart = company();
+    let report = trial_balance_report(
+        "SYNTHETIC PARITY FIXTURE",
+        "As of Dec 31, 2026",
+        &chart,
+        &trading_entries(),
+    )
+    .expect("balanced");
+    let lines = report.render_text().lines;
+    let totals = line_with(&lines, "Totals");
+    assert!(totals.contains("12,050.00"), "{totals}");
+    assert_eq!(totals.matches("12,050.00").count(), 2, "{totals}");
+}
+
+#[test]
+fn balance_sheet_carries_earnings_and_balances() {
+    let chart = company();
+    let report = balance_sheet(
+        "SYNTHETIC PARITY FIXTURE",
+        "As of Dec 31, 2026",
+        &chart,
+        &trading_entries(),
+    )
+    .expect("balanced sheet");
+    let lines = report.render_text().lines;
+    let assets = line_with(&lines, "Total Assets");
+    assert!(assets.ends_with("10,450.00"), "{assets}");
+    assert!(line_with(&lines, "Current Period Earnings").ends_with("450.00"));
+    assert!(line_with(&lines, "Total Equity").ends_with("10,450.00"));
+    let total = line_with(&lines, "Total Liabilities & Equity");
+    assert!(total.ends_with("10,450.00"), "{total}");
+    assert_eq!(assets.len(), total.len());
+}
+
+#[test]
+fn income_statement_reports_net_income() {
+    let chart = company();
+    let report = income_statement(
+        "SYNTHETIC PARITY FIXTURE",
+        "For the Year Ended Dec 31, 2026",
+        &chart,
+        &trading_entries(),
+    );
+    let lines = report.render_text().lines;
+    assert!(line_with(&lines, "Total Income").ends_with("1,250.00"));
+    assert!(line_with(&lines, "Total Cost of Sales").ends_with("500.00"));
+    assert!(line_with(&lines, "Total Expenses").ends_with("300.00"));
+    assert!(line_with(&lines, "Net Income").ends_with("450.00"));
+}
+
+#[test]
+fn a_loss_drives_retained_earnings_negative() {
+    let chart = company();
+    let entries = vec![
+        post(entry(
+            "01/10/26",
+            Period::new(2026, 1),
+            "L0",
+            "Prior year loss",
+            vec![
+                JournalRow::debit("3100", "Prior year loss", amount("200.00")),
+                JournalRow::credit("1000", "Prior year loss", amount("200.00")),
+            ],
+        )),
+        post(entry(
+            "12/01/26",
+            period(),
+            "L1",
+            "Owner funding",
+            vec![
+                JournalRow::debit("1000", "Owner funding", amount("1000.00")),
+                JournalRow::credit("3000", "Owner funding", amount("1000.00")),
+            ],
+        )),
+        post(entry(
+            "12/20/26",
+            period(),
+            "L2",
+            "Loss-making expense",
+            vec![
+                JournalRow::debit("6000", "Loss-making expense", amount("1500.00")),
+                JournalRow::credit("1000", "Loss-making expense", amount("1500.00")),
+            ],
+        )),
+    ];
+    let report = balance_sheet(
+        "SYNTHETIC PARITY FIXTURE",
+        "As of Dec 31, 2026",
+        &chart,
+        &entries,
+    )
+    .expect("balanced sheet");
+    let lines = report.render_text().lines;
+    assert!(line_with(&lines, "3100").ends_with("-200.00"));
+    assert!(line_with(&lines, "Current Period Earnings").ends_with("-1,500.00"));
+    assert!(line_with(&lines, "Total Equity").ends_with("-700.00"));
+    assert!(line_with(&lines, "Total Assets").ends_with("-700.00"));
+    let statement = income_statement(
+        "SYNTHETIC PARITY FIXTURE",
+        "For the Year Ended Dec 31, 2026",
+        &chart,
+        &entries,
+    );
+    assert!(line_with(&statement.render_text().lines, "Net Income").ends_with("-1,500.00"));
+}

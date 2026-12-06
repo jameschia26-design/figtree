@@ -3,9 +3,10 @@
 //! A VIEW gives each report its columns, widths, alignment and titles; the
 //! engine adds the reference page furniture (company name, report title,
 //! period line) and renders rows.
-use figtree_core::account::Chart;
-use figtree_core::journal::{trial_balance, JournalEntry, TrialRow};
+use figtree_core::account::{AccountType, Chart};
+use figtree_core::journal::{net, trial_balance, JournalEntry, TrialRow};
 use figtree_core::money::Cents;
+use figtree_core::period::Period;
 use serde::Deserialize;
 
 #[derive(Debug, Clone, Deserialize)]
@@ -73,6 +74,98 @@ pub struct ReportPage {
     pub lines: Vec<String>,
 }
 
+/// One cell: text stays text, amounts stay exact cents until rendering.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Cell {
+    Text(String),
+    Amount(Cents),
+}
+
+impl Cell {
+    pub fn text(s: impl Into<String>) -> Self {
+        Cell::Text(s.into())
+    }
+
+    pub fn amount(c: Cents) -> Self {
+        Cell::Amount(c)
+    }
+}
+
+/// A body line. `Total` draws a rule above itself, as the reference does.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Line {
+    Row(Vec<Cell>),
+    Subtotal(Vec<Cell>),
+    Total(Vec<Cell>),
+}
+
+/// Report model: heading lines, fixed-width columns and body lines.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct Report {
+    pub titles: Vec<String>,
+    pub columns: Vec<Column>,
+    pub lines: Vec<Line>,
+}
+
+impl Report {
+    pub fn new(titles: Vec<String>, columns: Vec<Column>) -> Self {
+        Self {
+            titles,
+            columns,
+            lines: Vec::new(),
+        }
+    }
+
+    pub fn width(&self) -> usize {
+        self.columns
+            .iter()
+            .map(|c| c.width + 1)
+            .sum::<usize>()
+            .saturating_sub(1)
+    }
+
+    pub fn row(&mut self, cells: Vec<Cell>) {
+        self.lines.push(Line::Row(cells));
+    }
+
+    pub fn subtotal(&mut self, cells: Vec<Cell>) {
+        self.lines.push(Line::Subtotal(cells));
+    }
+
+    pub fn total(&mut self, cells: Vec<Cell>) {
+        self.lines.push(Line::Total(cells));
+    }
+
+    pub fn render_text(&self) -> ReportPage {
+        let width = self.width();
+        let centre = |text: &str| {
+            let pad = width.saturating_sub(text.chars().count()) / 2;
+            format!("{}{}", " ".repeat(pad), text)
+        };
+        let mut lines: Vec<String> = self.titles.iter().map(|t| centre(t)).collect();
+        lines.push(String::new());
+        let header: Vec<Cell> = self
+            .columns
+            .iter()
+            .map(|c| Cell::text(c.title.clone()))
+            .collect();
+        lines.push(join_row(&self.columns, &header));
+        lines.push("-".repeat(width));
+        for line in &self.lines {
+            let (cells, rule) = match line {
+                Line::Row(c) => (c, false),
+                Line::Subtotal(c) => (c, false),
+                Line::Total(c) => (c, true),
+            };
+            if rule {
+                lines.push("-".repeat(width));
+            }
+            lines.push(join_row(&self.columns, cells));
+        }
+        ReportPage { lines }
+    }
+}
+
 /// Text rendering used for tests and for the parity diff of report bodies.
 pub fn render_text(
     company: &str,
@@ -81,41 +174,31 @@ pub fn render_text(
     columns: &[Column],
     rows: &[Vec<String>],
 ) -> ReportPage {
-    let mut lines = Vec::new();
-    let width: usize = columns
+    let mut report = Report::new(
+        vec![company.to_string(), title.to_string(), period.to_string()],
+        columns.to_vec(),
+    );
+    report.lines = rows
         .iter()
-        .map(|c| c.width + 1)
-        .sum::<usize>()
-        .saturating_sub(1);
-    let centre = |text: &str| {
-        let pad = width.saturating_sub(text.chars().count()) / 2;
-        format!("{}{}", " ".repeat(pad), text)
-    };
-    lines.push(centre(company));
-    lines.push(centre(title));
-    lines.push(centre(period));
-    lines.push(String::new());
-    lines.push(join_row(
-        columns,
-        &columns.iter().map(|c| c.title.clone()).collect::<Vec<_>>(),
-    ));
-    lines.push("-".repeat(width));
-    for row in rows {
-        lines.push(join_row(columns, row));
-    }
-    ReportPage { lines }
+        .map(|r| Line::Row(r.iter().map(Cell::text).collect()))
+        .collect();
+    report.render_text()
 }
 
-fn join_row(columns: &[Column], cells: &[String]) -> String {
+fn join_row(columns: &[Column], cells: &[Cell]) -> String {
     let mut out = String::new();
     for (i, col) in columns.iter().enumerate() {
-        let cell = cells.get(i).cloned().unwrap_or_default();
-        let text = if col.money {
-            Cents::from_str_amount(&cell)
+        let raw = match cells.get(i) {
+            None => String::new(),
+            Some(Cell::Amount(c)) => c.display(),
+            Some(Cell::Text(t)) => t.clone(),
+        };
+        let text = if col.money && matches!(cells.get(i), Some(Cell::Text(_))) {
+            Cents::from_str_amount(&raw)
                 .map(|c| c.display())
-                .unwrap_or_else(|_| cell.clone())
+                .unwrap_or(raw)
         } else {
-            cell
+            raw
         };
         let fit: String = text.chars().take(col.width).collect();
         let pad = col.width.saturating_sub(fit.chars().count());
@@ -149,6 +232,397 @@ pub fn trial_balance_rows(chart: &Chart, entries: &[JournalEntry]) -> Vec<Vec<St
             ]
         })
         .collect()
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum ReportError {
+    Unbalanced(Cents),
+    BalanceSheetOutOfBalance(Cents),
+}
+
+impl std::fmt::Display for ReportError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Unbalanced(diff) => write!(f, "trial balance is out of balance by {diff}"),
+            Self::BalanceSheetOutOfBalance(diff) => {
+                write!(f, "balance sheet is out of balance by {diff}")
+            }
+        }
+    }
+}
+
+impl std::error::Error for ReportError {}
+
+/// Where a type is reported. Mirrors the reference statements' sections.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Section {
+    Assets,
+    Liabilities,
+    Equity,
+    Income,
+    CostOfSales,
+    Expenses,
+}
+
+fn section(kind: AccountType) -> Section {
+    use AccountType::*;
+    match kind {
+        Cash
+        | AccountsReceivable
+        | ReceivableRetainage
+        | Inventory
+        | OtherCurrentAssets
+        | FixedAssets
+        | AccumulatedDepreciation
+        | OtherAssets => Section::Assets,
+        AccountsPayable | PayableRetainage | OtherCurrentLiabilities | LongTermLiabilities => {
+            Section::Liabilities
+        }
+        EquityDoesntClose | EquityRetainedEarnings | EquityGetsClosed => Section::Equity,
+        Income => Section::Income,
+        CostOfSales => Section::CostOfSales,
+        Expenses => Section::Expenses,
+    }
+}
+
+/// Signed balance per chart account: debits positive, credits negative.
+// ponytail: statements total every posted entry given; the caller filters the
+// period. Add date filters when the report options window needs them.
+fn chart_nets(
+    chart: &Chart,
+    entries: &[JournalEntry],
+) -> Vec<(String, String, AccountType, Cents)> {
+    chart
+        .accounts()
+        .iter()
+        .map(|account| {
+            let mut balance = Cents::ZERO;
+            for entry in entries.iter().filter(|e| e.posted) {
+                for row in entry.rows.iter().filter(|r| r.account == account.number) {
+                    balance += net(row);
+                }
+            }
+            (
+                account.number.clone(),
+                account.description.clone(),
+                account.kind,
+                balance,
+            )
+        })
+        .collect()
+}
+
+/// Income less cost of sales less expenses; a loss is negative.
+fn net_income(nets: &[(String, String, AccountType, Cents)]) -> Cents {
+    let mut total = Cents::ZERO;
+    for (_, _, kind, balance) in nets {
+        if !kind.is_balance_sheet() {
+            total -= *balance;
+        }
+    }
+    total
+}
+
+/// Accounts in one section with amounts on the section's normal side.
+fn section_rows(
+    nets: &[(String, String, AccountType, Cents)],
+    want: Section,
+    credit_side: bool,
+) -> (Vec<(String, Cents)>, Cents) {
+    let mut rows = Vec::new();
+    let mut total = Cents::ZERO;
+    for (number, description, kind, balance) in nets {
+        if section(*kind) != want {
+            continue;
+        }
+        let amount = if credit_side { -*balance } else { *balance };
+        if amount.is_zero() {
+            continue;
+        }
+        total += amount;
+        rows.push((format!("    {number}  {description}"), amount));
+    }
+    (rows, total)
+}
+
+fn push_section(report: &mut Report, label: &str, rows: &[(String, Cents)], total: Cents) {
+    report.row(vec![Cell::text(label)]);
+    for (text, amount) in rows {
+        report.row(vec![Cell::text(text.clone()), Cell::amount(*amount)]);
+    }
+    report.subtotal(vec![
+        Cell::text(format!("Total {label}")),
+        Cell::amount(total),
+    ]);
+    report.row(Vec::new());
+}
+
+fn statement_columns() -> Vec<Column> {
+    vec![
+        Column {
+            title: "Account".into(),
+            width: 40,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Amount".into(),
+            width: 16,
+            align: Align::Right,
+            money: true,
+        },
+    ]
+}
+
+/// Trial balance with totals; refuses to render when the journals do not balance.
+pub fn trial_balance_report(
+    company: &str,
+    as_of: &str,
+    chart: &Chart,
+    entries: &[JournalEntry],
+) -> Result<Report, ReportError> {
+    let mut debit = Cents::ZERO;
+    let mut credit = Cents::ZERO;
+    for entry in entries.iter().filter(|e| e.posted) {
+        let (dr, cr) = entry.totals();
+        debit += dr;
+        credit += cr;
+    }
+    if debit != credit {
+        return Err(ReportError::Unbalanced(debit - credit));
+    }
+    let columns = vec![
+        Column {
+            title: "Account".into(),
+            width: 15,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Description".into(),
+            width: 30,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Debit".into(),
+            width: 15,
+            align: Align::Right,
+            money: true,
+        },
+        Column {
+            title: "Credit".into(),
+            width: 15,
+            align: Align::Right,
+            money: true,
+        },
+    ];
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Trial Balance".into(),
+            as_of.to_string(),
+        ],
+        columns,
+    );
+    for row in trial_balance(chart, entries) {
+        report.row(vec![
+            Cell::text(row.account),
+            Cell::text(row.description),
+            Cell::amount(row.debit),
+            Cell::amount(row.credit),
+        ]);
+    }
+    report.total(vec![
+        Cell::text("Totals"),
+        Cell::text(""),
+        Cell::amount(debit),
+        Cell::amount(credit),
+    ]);
+    Ok(report)
+}
+
+fn gl_balance_line(label: &str, amount: Cents) -> Vec<Cell> {
+    vec![
+        Cell::text(""),
+        Cell::text(""),
+        Cell::text(label),
+        Cell::text(""),
+        Cell::text(""),
+        Cell::amount(amount),
+    ]
+}
+
+/// General Ledger detail for `period`, one block per account with postings.
+pub fn general_ledger(
+    company: &str,
+    period_label: &str,
+    chart: &Chart,
+    entries: &[JournalEntry],
+    period: Period,
+    include_zero: bool,
+) -> Report {
+    let columns = vec![
+        Column {
+            title: "Date".into(),
+            width: 10,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Reference".into(),
+            width: 20,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Description".into(),
+            width: 40,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Debit".into(),
+            width: 15,
+            align: Align::Right,
+            money: true,
+        },
+        Column {
+            title: "Credit".into(),
+            width: 15,
+            align: Align::Right,
+            money: true,
+        },
+        Column {
+            title: "Balance".into(),
+            width: 15,
+            align: Align::Right,
+            money: true,
+        },
+    ];
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "General Ledger".into(),
+            period_label.to_string(),
+        ],
+        columns,
+    );
+    for account in chart.accounts() {
+        let mut opening = Cents::ZERO;
+        let mut postings: Vec<(&JournalEntry, &figtree_core::journal::JournalRow)> = Vec::new();
+        for entry in entries.iter().filter(|e| e.posted) {
+            for row in entry.rows.iter().filter(|r| r.account == account.number) {
+                if entry.period < period {
+                    opening += net(row);
+                } else if entry.period == period {
+                    postings.push((entry, row));
+                }
+            }
+        }
+        if opening.is_zero() && postings.is_empty() && !include_zero {
+            continue;
+        }
+        postings
+            .sort_by(|a, b| (a.0.period, a.0.date.as_str()).cmp(&(b.0.period, b.0.date.as_str())));
+        report.row(vec![Cell::text(format!(
+            "{}  {}",
+            account.number, account.description
+        ))]);
+        report.row(gl_balance_line("Opening Balance", opening));
+        let mut balance = opening;
+        for (entry, row) in postings {
+            balance += net(row);
+            let description = if row.description.is_empty() {
+                entry.description.clone()
+            } else {
+                row.description.clone()
+            };
+            report.row(vec![
+                Cell::text(entry.date.clone()),
+                Cell::text(entry.reference.clone()),
+                Cell::text(description),
+                Cell::amount(row.debit),
+                Cell::amount(row.credit),
+                Cell::amount(balance),
+            ]);
+        }
+        report.total(gl_balance_line("Closing Balance", balance));
+        report.row(Vec::new());
+    }
+    report
+}
+
+/// Balance sheet; current-period earnings sit in equity so it balances.
+pub fn balance_sheet(
+    company: &str,
+    as_of: &str,
+    chart: &Chart,
+    entries: &[JournalEntry],
+) -> Result<Report, ReportError> {
+    let nets = chart_nets(chart, entries);
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Balance Sheet".into(),
+            as_of.to_string(),
+        ],
+        statement_columns(),
+    );
+    let (asset_rows, total_assets) = section_rows(&nets, Section::Assets, false);
+    push_section(&mut report, "Assets", &asset_rows, total_assets);
+    let (liability_rows, total_liabilities) = section_rows(&nets, Section::Liabilities, true);
+    push_section(
+        &mut report,
+        "Liabilities",
+        &liability_rows,
+        total_liabilities,
+    );
+    let (mut equity_rows, mut total_equity) = section_rows(&nets, Section::Equity, true);
+    let earnings = net_income(&nets);
+    equity_rows.push(("    Current Period Earnings".to_string(), earnings));
+    total_equity += earnings;
+    push_section(&mut report, "Equity", &equity_rows, total_equity);
+    let liab_and_equity = total_liabilities + total_equity;
+    if liab_and_equity != total_assets {
+        return Err(ReportError::BalanceSheetOutOfBalance(
+            total_assets - liab_and_equity,
+        ));
+    }
+    report.total(vec![
+        Cell::text("Total Liabilities & Equity"),
+        Cell::amount(liab_and_equity),
+    ]);
+    Ok(report)
+}
+
+/// Income statement: income, cost of sales, expenses and net income.
+pub fn income_statement(
+    company: &str,
+    period_label: &str,
+    chart: &Chart,
+    entries: &[JournalEntry],
+) -> Report {
+    let nets = chart_nets(chart, entries);
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Income Statement".into(),
+            period_label.to_string(),
+        ],
+        statement_columns(),
+    );
+    let (income_rows, total_income) = section_rows(&nets, Section::Income, true);
+    push_section(&mut report, "Income", &income_rows, total_income);
+    let (cos_rows, total_cos) = section_rows(&nets, Section::CostOfSales, false);
+    push_section(&mut report, "Cost of Sales", &cos_rows, total_cos);
+    let (expense_rows, total_expenses) = section_rows(&nets, Section::Expenses, false);
+    push_section(&mut report, "Expenses", &expense_rows, total_expenses);
+    report.total(vec![
+        Cell::text("Net Income"),
+        Cell::amount(net_income(&nets)),
+    ]);
+    report
 }
 
 #[cfg(test)]
