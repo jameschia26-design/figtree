@@ -110,5 +110,9 @@
  "dlg:sppeachw.dll:228": {
   "status": "built",
   "notes": "crates/figtree-app/src/reconcile.rs from capture p-207; cleared counts, Range, difference and the reference refusal"
+ },
+ "view:budgets": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/budgets.rs; Type filter, Show Inactive, monthly grid, saved per budget name in settings"
  }
 }

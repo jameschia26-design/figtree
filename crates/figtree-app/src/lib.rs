@@ -3,6 +3,7 @@
 //! Menu labels and structure come from `spec/menus/app.json`, screen tasks from
 //! `spec/screens/*.json`, list columns from `spec/views.json` and window layout
 //! from `spec/dialogs.json`. Nothing here is hand-written where a spec exists.
+pub mod budgets;
 pub mod customer;
 pub mod entry;
 pub mod invoice;
@@ -164,6 +165,7 @@ enum Body {
     CashPrompt(Box<settlement::CashPrompt>),
     Register(Box<register::RegisterView>),
     Reconcile(Box<reconcile::ReconcileView>),
+    Budget(Box<budgets::BudgetWindow>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -709,6 +711,7 @@ impl Shell {
                         register::draw_register(ui, &view.account, &view.description, &view.rows)
                     }
                     Body::Reconcile(view) => reconcile::draw_reconcile(ui, view),
+                    Body::Budget(window) => budgets::draw_budget(ui, window),
                 });
             w.open = open;
         }
@@ -1491,6 +1494,17 @@ impl Shell {
             self.save_customer(index);
         }
         self.handle_selector_display();
+        let mut save_budget: Option<usize> = None;
+        for (index, window) in self.windows.iter().enumerate() {
+            if let Body::Budget(budget) = &window.body {
+                if budget.save_requested {
+                    save_budget = Some(index);
+                }
+            }
+        }
+        if let Some(index) = save_budget {
+            self.save_budget(index);
+        }
         let mut save_settlement: Option<usize> = None;
         for (index, window) in self.windows.iter().enumerate() {
             if let Body::Settlement(form) = &window.body {
@@ -1501,6 +1515,88 @@ impl Shell {
         }
         if let Some(index) = save_settlement {
             self.save_settlement(index);
+        }
+    }
+
+    /// Saves the open budget under its name.
+    pub fn save_budget(&mut self, index: usize) {
+        let Some(Body::Budget(window)) = self.windows.get(index).map(|w| &w.body) else {
+            return;
+        };
+        let outcome = window.store(&mut self.db);
+        if let Body::Budget(window) = &mut self.windows[index].body {
+            window.save_requested = false;
+            match outcome {
+                Ok(()) => {
+                    window.message = None;
+                    self.status.message = "Budget saved".to_string();
+                }
+                Err(message) => window.message = Some(message),
+            }
+        }
+    }
+
+    /// The budget window's rows, for tests.
+    pub fn budget_text_for_test(&self) -> String {
+        self.windows
+            .iter()
+            .find_map(|window| match &window.body {
+                Body::Budget(budget) => Some(
+                    budget
+                        .rows
+                        .iter()
+                        .map(|row| format!("{} {}", row.account, row.description))
+                        .collect::<Vec<_>>()
+                        .join("\n"),
+                ),
+                _ => None,
+            })
+            .unwrap_or_default()
+    }
+
+    /// The budget window's grand total, for tests.
+    pub fn budget_total_for_test(&self) -> String {
+        self.windows
+            .iter()
+            .find_map(|window| match &window.body {
+                Body::Budget(budget) => Some(budget.total().display()),
+                _ => None,
+            })
+            .unwrap_or_default()
+    }
+
+    /// Fills the budget window's rows from the chart, for tests.
+    pub fn fill_budget_for_test(&mut self, name: &str, account: &str, month: usize, amount: &str) {
+        for window in &mut self.windows {
+            if let Body::Budget(budget) = &mut window.body {
+                budget.name = name.into();
+                if budget.rows.is_empty() {
+                    if let Ok(chart) = self.db.chart() {
+                        budget.fill_from_chart(&chart);
+                    }
+                }
+                if let Some(row) = budget.rows.iter_mut().find(|row| row.account == account) {
+                    row.months[month.saturating_sub(1)] = amount.into();
+                }
+            }
+        }
+    }
+
+    /// Activates Save in the budget window and returns its message.
+    pub fn save_budget_for_test(&mut self) -> String {
+        let mut index = None;
+        for (position, window) in self.windows.iter().enumerate() {
+            if matches!(&window.body, Body::Budget(_)) {
+                index = Some(position);
+            }
+        }
+        let Some(index) = index else {
+            return String::new();
+        };
+        self.save_budget(index);
+        match &self.windows[index].body {
+            Body::Budget(window) => window.message.clone().unwrap_or_default(),
+            _ => String::new(),
         }
     }
 
@@ -1800,6 +1896,25 @@ impl Shell {
         }
         if let Some(kind) = ReportKind::from_label(plain) {
             self.open_report(kind);
+            return;
+        }
+        if plain == "Budgets" {
+            let mut window = budgets::BudgetWindow::new();
+            if let Ok(chart) = self.db.chart() {
+                window.fill_from_chart(&chart);
+            }
+            if !self
+                .windows
+                .iter()
+                .any(|w| w.title == "Maintain Budgets" && w.open)
+            {
+                self.windows.push(OpenWindow {
+                    title: "Maintain Budgets".to_string(),
+                    body: Body::Budget(Box::new(window)),
+                    open: true,
+                });
+            }
+            self.status.message = "Maintain Budgets".to_string();
             return;
         }
         if plain == "Account Reconciliation" {
@@ -2829,8 +2944,26 @@ fn demo_company() -> figtree_store::CompanyDb {
         ("4100", "Interest Income", AccountType::Income),
         ("4200", "Finance Charge Income", AccountType::Income),
         ("4300", "Other Income", AccountType::Income),
+        ("4900", "Sales/Fees Discounts", AccountType::Income),
         ("5000", "Cost of Sales", AccountType::CostOfSales),
-        ("6000", "Payroll Expense", AccountType::Expenses),
+        (
+            "5400",
+            "Cost of Sales-Salary & Wages",
+            AccountType::CostOfSales,
+        ),
+        ("5900", "Inventory Adjustments", AccountType::CostOfSales),
+        ("6000", "Wages Expense", AccountType::Expenses),
+        ("6050", "Employee Benefit Programs", AccountType::Expenses),
+        ("6100", "Payroll Tax Expense", AccountType::Expenses),
+        ("6150", "Bad Debt Expense", AccountType::Expenses),
+        ("6200", "Income Tax Expense", AccountType::Expenses),
+        ("6250", "Other Taxes Expense", AccountType::Expenses),
+        ("6300", "Rent or Lease Expense", AccountType::Expenses),
+        (
+            "6350",
+            "Maintenance & Repairs Expense",
+            AccountType::Expenses,
+        ),
     ] {
         db.add_account(&Chart::new_account(n, d, k))
             .expect("account");

@@ -1,0 +1,53 @@
+{
+ "source": "Maintain Budgets window in the offline reference",
+ "capture": "p-217-maintain-budgets.png",
+ "toolbar": [
+  "Close",
+  "New",
+  "Save",
+  "Save As",
+  "Print",
+  "Delete",
+  "Rename",
+  "Import",
+  "Autofill",
+  "Excel",
+  "Note",
+  "Calc",
+  "Reports",
+  "Attachments",
+  "Help"
+ ],
+ "fields": [
+  "Budget Name",
+  "Description"
+ ],
+ "filters": [
+  "Type: Income Statement Accounts",
+  "Department Mask",
+  "Show Inactive",
+  "View: All Accounts"
+ ],
+ "columns": [
+  "Account",
+  "Total",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "11",
+  "12"
+ ],
+ "account_types_in_the_type_box": [
+  "Income Statement Accounts",
+  "Balance Sheet Accounts",
+  "All Accounts"
+ ],
+ "notes": "the month columns carry the fiscal year's month end dates, e.g. 1/31/26 through 12/31/26"
+}
