@@ -1,0 +1,84 @@
+{
+ "source": "Aged Payables displayed in the offline reference, synthetic fixture company, bill B-1 entered by hand",
+ "captures": {
+  "report": "p-221-aged-payables-report.png",
+  "options": "p-222-aged-payables-options.png"
+ },
+ "header": [
+  "SYNTHETIC PARITY FIXTURE",
+  "Aged Payables",
+  "As of Dec 31, 2026"
+ ],
+ "filter_line": "Filter Criteria includes: 1) Includes Drop Shipments. Report order is by ID. Report is printed in Detail Format.",
+ "columns": [
+  "Vendor ID",
+  "Invoice/CM #",
+  "0 - 30",
+  "31 - 60",
+  "61 - 90",
+  "Over 90 days",
+  "Amount Due"
+ ],
+ "second_line": [
+  "Vendor",
+  "Contact",
+  "Telephone 1"
+ ],
+ "rows": [
+  [
+   "SYN-V1",
+   "B-1",
+   "500.00",
+   "",
+   "",
+   "",
+   "500.00"
+  ]
+ ],
+ "second_row_detail": [
+  "",
+  "Synthetic Vendor One",
+  "",
+  "",
+  "",
+  "",
+  ""
+ ],
+ "vendor_subtotal": {
+  "id": "SYN-V1",
+  "0-30": "500.00",
+  "amount_due": "500.00"
+ },
+ "report_total": {
+  "0-30": "500.00",
+  "31-60": "",
+  "61-90": "",
+  "over_90": "",
+  "amount_due": "500.00"
+ },
+ "options_defaults": {
+  "Date": "This Period",
+  "As of": "Dec 31, 2026",
+  "Sort by": "Vendor ID",
+  "Summarize report": false
+ },
+ "rule": "the aged reports are driven by invoices and bills, not by ledger balances: the fixture's 1,250.00 receivable came from a general journal entry, so Aged Receivables printed a Report Total with no rows",
+ "aged_receivables_layout": {
+  "capture": "p-219-aged-receivables-report.png",
+  "columns": [
+   "Customer ID",
+   "Invoice/CM #",
+   "0-30",
+   "31-60",
+   "61-90",
+   "Over 90 days",
+   "Amount Due"
+  ],
+  "second_line": [
+   "Customer",
+   "Bill To Contact",
+   "Telephone 1"
+  ]
+ },
+ "unverified": "the invoice detail behind a customer is not shown here because the fixture has no sales invoice yet"
+}

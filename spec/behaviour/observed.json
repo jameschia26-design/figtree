@@ -931,5 +931,35 @@
    ],
    "posting": "a budget is planning only and never posts to the ledger"
   }
+ },
+ "reports": {
+  "Aged Payables": {
+   "capture": "p-221-aged-payables-report.png",
+   "defaults": {
+    "Date": "This Period",
+    "As of": "Dec 31, 2026",
+    "Sort by": "Vendor ID",
+    "Summarize report": false
+   },
+   "golden": "spec/goldens/aged-payables.json"
+  },
+  "Aged Receivables": {
+   "capture": "p-219-aged-receivables-report.png",
+   "defaults": {
+    "Date": "This Period",
+    "As of": "Dec 31, 2026",
+    "Sort by": "Vendor ID",
+    "Summarize report": false
+   },
+   "note": "prints no rows for a receivable that arrived by general journal entry"
+  },
+  "1099 Vendor Report": {
+   "capture": "p-220-1099-vendor-report-options.png",
+   "defaults": {
+    "Year to Preview": "the current year",
+    "Sort by": "Vendor ID",
+    "Use lower limit defaults": true
+   }
+  }
  }
 }
