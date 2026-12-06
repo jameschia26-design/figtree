@@ -1153,10 +1153,12 @@ screen:menu-maintain,screen,capture,p-20-maintain-menu.png,Maintain menu (main m
 screen:menu-reports-forms,screen,capture,p-55-reports-and-forms-menu.png,Reports & Forms menu - Forms submenu,captured,"17 fields, 0 buttons"
 screen:menu-tasks,screen,capture,p-18-tasks-menu.png,Tasks menu (main menu bar),captured,"29 fields, 0 buttons"
 screen:payroll-setup-wizard,screen,capture,p-35-payroll-setup-wizard.png,Payroll Setup Wizard,captured,"7 fields, 5 buttons"
+screen:purchase-invoice,screen,capture,p-161-purchases-receive-inventory.png,,captured,"0 fields, 0 buttons"
 screen:purchase-orders-entry,screen,capture,p-63-purchase-order-entry.png,Purchase Orders,captured,"23 fields, 15 buttons"
 screen:purchases-receive-inventory,screen,capture,p-33-purchases-receive-inventory.png,Purchases/Receive Inventory,captured,"19 fields, 14 buttons"
 screen:report-balance-sheet,screen,capture,p-91-balance-sheet-output.png,<Standard> Balance Sheet,captured,"20 fields, 13 buttons"
 screen:report-income-statement,screen,capture,p-90-income-statement-output.png,<Standard> Income Stmt,captured,"13 fields, 13 buttons"
+screen:sales-invoice,screen,capture,p-160-sales-invoicing-invoice.png,,captured,"0 fields, 0 buttons"
 screen:select-cash-account,screen,capture,p-30-receipts-select-cash-account.png,Select a Cash Account,captured,"2 fields, 3 buttons"
 screen:select-for-deposit,screen,capture,p-31-select-for-deposit.png,Select for Deposit,captured,"14 fields, 9 buttons"
 screen:select-report-or-form-invoices,screen,capture,p-93-forms-tab-invoices.png,Select a Report or Form,captured,"7 fields, 6 buttons"
@@ -1241,6 +1243,8 @@ cap:p-157-maintain-vendors-addresses.png,capture,vm,p-157-maintain-vendors-addre
 cap:p-158-maintain-vendors-history.png,capture,vm,p-158-maintain-vendors-history.png,maintain vendors history,captured,
 cap:p-159-maintain-vendors-purchase-info.png,capture,vm,p-159-maintain-vendors-purchase-info.png,maintain vendors purchase info,captured,
 cap:p-16-general-journal-list.png,capture,vm,p-16-general-journal-list.png,general journal list,captured,
+cap:p-160-sales-invoicing-invoice.png,capture,vm,p-160-sales-invoicing-invoice.png,sales invoicing invoice,captured,
+cap:p-161-purchases-receive-inventory.png,capture,vm,p-161-purchases-receive-inventory.png,purchases receive inventory,captured,
 cap:p-17-chart-of-accounts.png,capture,vm,p-17-chart-of-accounts.png,chart of accounts,captured,
 cap:p-18-tasks-menu.png,capture,vm,p-18-tasks-menu.png,tasks menu,captured,
 cap:p-19-general-journal-entry.png,capture,vm,p-19-general-journal-entry.png,general journal entry,captured,

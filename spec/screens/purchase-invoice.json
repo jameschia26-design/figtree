@@ -1,0 +1,62 @@
+{
+ "capture": "p-161-purchases-receive-inventory.png",
+ "window": "Purchases/Receive Inventory (Purchase mode)",
+ "title_right": "Purchase",
+ "source": "captured in the offline reference against the synthetic fixture company",
+ "toolbar": [
+  "Close",
+  "New",
+  "List",
+  "Save",
+  "Delete",
+  "Recur",
+  "Row",
+  "Serial No",
+  "Note",
+  "Journal",
+  "Event",
+  "Layout",
+  "Reports",
+  "Attach",
+  "Help"
+ ],
+ "header": [
+  "Vendor ID combo with list button",
+  "Remit to: block",
+  "Ship to: combo with Name, Address Line 1, Address Line 2, City, St, Zip, Country",
+  "Date",
+  "Invoice No.",
+  "Drop ship",
+  "Waiting on bill"
+ ],
+ "second_row": [
+  "Customer SO No.",
+  "Customer Invoice No.",
+  "Terms",
+  "Ship via combo (Airborne)",
+  "A/P account (2000)"
+ ],
+ "grid": [
+  "Quantity",
+  "Item",
+  "Description",
+  "GL Account",
+  "Unit Price",
+  "Amount",
+  "Job"
+ ],
+ "footer": [
+  "Other payments and credits",
+  "Invoice total",
+  "Amount paid at purchase",
+  "Net due"
+ ],
+ "banner": "Apply to Purchases: 0.00",
+ "differences_from_invoice": [
+  "the purchase window has no Print, E-mail or Broadcast buttons",
+  "its grid carries a GL Account column in place of the invoice's Tax column",
+  "its header adds Waiting on bill and drops Customer PO and Sales rep",
+  "it shows an A/P account field where the invoice shows a Sales rep"
+ ],
+ "unverified": "the Options and Journal dialogs behind this window are not captured"
+}

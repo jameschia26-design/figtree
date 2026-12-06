@@ -1,0 +1,66 @@
+{
+ "capture": "p-160-sales-invoicing-invoice.png",
+ "window": "Sales/Invoicing (Invoice mode)",
+ "title_right": "Invoice",
+ "source": "captured in the offline reference against the synthetic fixture company",
+ "toolbar": [
+  "Close",
+  "New",
+  "List",
+  "Save",
+  "Print",
+  "E-mail",
+  "Delete",
+  "Recur",
+  "Broadcast",
+  "Row",
+  "Serial No",
+  "Note",
+  "Journal",
+  "Event",
+  "Layout",
+  "Reports",
+  "Attach",
+  "Help"
+ ],
+ "header": [
+  "Customer ID combo with list button",
+  "Bill to: block with a Copy > button",
+  "Ship to: combo with Name, Address Line 1, Address Line 2, City, St, Zip, Country",
+  "Date",
+  "Invoice No.",
+  "Drop ship"
+ ],
+ "second_row": [
+  "Customer PO",
+  "Ship via combo (Airborne)",
+  "Ship date",
+  "Terms",
+  "Sales rep"
+ ],
+ "grid": [
+  "Quantity",
+  "Item",
+  "Description",
+  "Unit Price",
+  "Tax",
+  "Amount",
+  "Job"
+ ],
+ "footer": [
+  "Apply tickets/expenses (check)",
+  "Sales tax",
+  "Freight",
+  "Other applied credits",
+  "Invoice total",
+  "Amount paid at sale",
+  "Net due"
+ ],
+ "banner": "Apply to Sales: 0.00",
+ "notes": [
+  "the title bar reads Sales/Invoicing while the panel caption inside reads Invoice",
+  "the Ship to: block stays blank until a ship-to is chosen",
+  "Amount paid at sale carries a check box of the same name"
+ ],
+ "unverified": "the Options, Layout and Journal dialogs behind this window are not captured"
+}
