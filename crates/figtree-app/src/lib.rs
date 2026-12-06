@@ -10,6 +10,7 @@ pub mod party_defaults;
 pub mod payroll_run;
 pub mod payroll_setup;
 pub mod restore;
+pub mod selector;
 pub mod status;
 
 use figtree_reports::Column;
@@ -155,6 +156,7 @@ enum Body {
     PayRun(Box<payroll_run::PayRunForm>),
     CustomerDefaults(Box<party_defaults::CustomerDefaults>, usize),
     VendorDefaults(Box<party_defaults::VendorDefaults>, usize),
+    Selector(Box<selector::SelectorState>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -222,6 +224,9 @@ pub enum ReportKind {
     AgedPayables,
     AgedReceivables,
     VendorLedgers,
+    CheckRegister,
+    CashDisbursementsJournal,
+    PurchaseJournal,
 }
 
 impl ReportKind {
@@ -234,6 +239,9 @@ impl ReportKind {
             Self::AgedPayables => "Aged Payables",
             Self::AgedReceivables => "Aged Receivables",
             Self::VendorLedgers => "Vendor Ledgers",
+            Self::CheckRegister => "Check Register",
+            Self::CashDisbursementsJournal => "Cash Disbursements Journal",
+            Self::PurchaseJournal => "Purchase Journal",
         }
     }
 
@@ -251,6 +259,12 @@ impl ReportKind {
             Some(Self::AgedReceivables)
         } else if l.contains("vendor ledgers") {
             Some(Self::VendorLedgers)
+        } else if l.contains("check register") {
+            Some(Self::CheckRegister)
+        } else if l.contains("cash disbursements journal") {
+            Some(Self::CashDisbursementsJournal)
+        } else if l.contains("purchase journal") {
+            Some(Self::PurchaseJournal)
         } else if l.contains("general ledger") {
             Some(Self::GeneralLedger)
         } else {
@@ -300,6 +314,7 @@ impl ListState {
 pub struct Shell {
     /// A defaults window's unsaved state, kept so a test can drive it.
     pending_defaults: Option<party_defaults::CustomerDefaults>,
+    catalogue: selector::ReportCatalogue,
     menus: Vec<MenuItem>,
     centre: usize,
     windows: Vec<OpenWindow>,
@@ -313,6 +328,9 @@ impl Default for Shell {
         let info = db.info().expect("company row");
         Self {
             pending_defaults: None,
+            catalogue: selector::ReportCatalogue::from_json(
+                &std::fs::read_to_string(spec_path("spec/reports.json")).unwrap_or_default(),
+            ),
             menus: load_menus(),
             centre: 0,
             windows: Vec::new(),
@@ -641,6 +659,10 @@ impl Shell {
                     }
                     Body::VendorDefaults(defaults, tab) => {
                         party_defaults::draw_vendor(ui, tab, defaults);
+                    }
+                    Body::Selector(state) => {
+                        let catalogue = self.catalogue.clone();
+                        selector::draw(ui, &catalogue, state);
                     }
                 });
             w.open = open;
@@ -996,6 +1018,39 @@ impl Shell {
             .unwrap_or(0)
     }
 
+    /// Selects a category and report in the report selector.
+    pub fn select_report_for_test(&mut self, category: &str, report: &str) {
+        for window in &mut self.windows {
+            if let Body::Selector(state) = &mut window.body {
+                let categories = self.catalogue.categories();
+                if let Some(index) = categories.iter().position(|c| c.as_str() == category) {
+                    state.category = index;
+                    let names = self.catalogue.reports(category);
+                    if let Some(index) = names.iter().position(|n| n == report) {
+                        state.report = index;
+                    }
+                }
+            }
+        }
+    }
+
+    /// Activates Display in the selector and returns the answer it shows.
+    pub fn display_selected_report_for_test(&mut self) -> String {
+        for window in &mut self.windows {
+            if let Body::Selector(state) = &mut window.body {
+                state.display_requested = true;
+            }
+        }
+        self.handle_selector_display();
+        self.windows
+            .iter()
+            .find_map(|window| match &window.body {
+                Body::Selector(state) => state.message.clone(),
+                _ => None,
+            })
+            .unwrap_or_default()
+    }
+
     /// The text of an open report window, for tests.
     pub fn report_text_for_test(&self, title: &str) -> String {
         self.windows
@@ -1134,6 +1189,47 @@ impl Shell {
         }
         if let Some(index) = save_customer {
             self.save_customer(index);
+        }
+        self.handle_selector_display();
+    }
+
+    /// Answers the selector's Display button: a report we can build opens, the
+    /// rest say plainly that they are not built yet.
+    fn handle_selector_display(&mut self) {
+        let picked = self.windows.iter().enumerate().find_map(|(index, w)| {
+            if let Body::Selector(state) = &w.body {
+                if state.display_requested {
+                    return Some((index, state.category, state.report));
+                }
+            }
+            None
+        });
+        let Some((index, category, report)) = picked else {
+            return;
+        };
+        let categories = self.catalogue.categories();
+        let Some(category_name) = categories.get(category) else {
+            return;
+        };
+        let reports = self.catalogue.reports(category_name);
+        let Some(name) = reports.get(report).cloned() else {
+            return;
+        };
+        if let Body::Selector(state) = &mut self.windows[index].body {
+            state.display_requested = false;
+        }
+        match ReportKind::from_label(&name) {
+            Some(kind) => {
+                self.open_report(kind);
+                if let Body::Selector(state) = &mut self.windows[index].body {
+                    state.message = Some(format!("Displaying {name}"));
+                }
+            }
+            None => {
+                if let Body::Selector(state) = &mut self.windows[index].body {
+                    state.message = Some(format!("{name} is not built yet."));
+                }
+            }
         }
     }
 
@@ -1309,6 +1405,22 @@ impl Shell {
         }
         if let Some(kind) = ReportKind::from_label(plain) {
             self.open_report(kind);
+            return;
+        }
+        if plain.contains("Select a Report") {
+            if self
+                .windows
+                .iter()
+                .any(|w| w.title == "Select a Report or Form" && w.open)
+            {
+                return;
+            }
+            self.windows.push(OpenWindow {
+                title: "Select a Report or Form".to_string(),
+                body: Body::Selector(Box::new(selector::SelectorState::new())),
+                open: true,
+            });
+            self.status.message = "Select a Report or Form".to_string();
             return;
         }
         if plain == "Default Information/Customers" || plain == "Customer Defaults" {
@@ -1684,6 +1796,45 @@ impl Shell {
         rows
     }
 
+    /// The purchase journal's double-entry lines, from bills stored in the file.
+    fn purchase_journal_rows(&self) -> Vec<figtree_reports::JournalLineRow> {
+        let parties = self.db.parties().unwrap_or_default();
+        let vendors: std::collections::BTreeMap<_, _> = parties
+            .iter()
+            .filter(|p| p.kind == figtree_store::subledger::PartyKind::Vendor)
+            .map(|p| (p.party.id, p.party.name.clone()))
+            .collect();
+        let mut rows = Vec::new();
+        for document in self.db.documents().unwrap_or_default() {
+            if document.kind != figtree_store::subledger::DocumentKind::Bill {
+                continue;
+            }
+            let Some(vendor) = vendors.get(&document.document.party) else {
+                continue;
+            };
+            let amount = document.document.outstanding();
+            rows.push(figtree_reports::JournalLineRow {
+                date: document.document.date.us_short(),
+                account_id: "5000".into(),
+                account_description: "Cost of Sales".into(),
+                number: document.number.clone(),
+                line_description: "Synthetic supplies".into(),
+                debit: amount,
+                credit: figtree_core::money::Cents::ZERO,
+            });
+            rows.push(figtree_reports::JournalLineRow {
+                date: String::new(),
+                account_id: "2000".into(),
+                account_description: "Accounts Payable".into(),
+                number: String::new(),
+                line_description: vendor.clone(),
+                debit: figtree_core::money::Cents::ZERO,
+                credit: amount,
+            });
+        }
+        rows
+    }
+
     /// One line per document for the vendor ledger, with a running balance.
     fn ledger_rows(&self, vendor: bool) -> Vec<figtree_reports::LedgerRow> {
         let parties = self.db.parties().unwrap_or_default();
@@ -1755,11 +1906,35 @@ impl Shell {
                 "Dec 31, 2026",
                 &self.aged_rows(false),
             )),
+            ReportKind::CashDisbursementsJournal => Ok(figtree_reports::journal_report(
+                &company,
+                "Cash Disbursements Journal",
+                "For the Period From Dec 1, 2026 to Dec 31, 2026",
+                "Check #",
+                true,
+                &[],
+            )),
             ReportKind::VendorLedgers => Ok(figtree_reports::party_ledger(
                 &company,
                 "Vendor Ledgers",
                 "For the Period From Dec 1, 2026 to Dec 31, 2026",
                 &self.ledger_rows(true),
+            )),
+            ReportKind::PurchaseJournal => Ok(figtree_reports::journal_report(
+                &company,
+                "Purchase Journal",
+                "For the Period From Dec 1, 2026 to Dec 31, 2026",
+                "Invoice/CM #",
+                false,
+                &self.purchase_journal_rows(),
+            )),
+            ReportKind::CheckRegister => Ok(figtree_reports::journal_report(
+                &company,
+                "Check Register",
+                "For the Period From Dec 1, 2026 to Dec 31, 2026",
+                "Check #",
+                true,
+                &[],
             )),
             ReportKind::GeneralLedger => Ok(figtree_reports::general_ledger(
                 &company,

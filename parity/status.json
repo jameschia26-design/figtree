@@ -22,5 +22,21 @@
  "report:Accounts Payable/Vendor Ledgers": {
   "status": "built",
   "notes": "window opens from the company's own documents; golden in spec/goldens"
+ },
+ "report:Accounts Payable/Purchase Journal": {
+  "status": "built",
+  "notes": "spec/goldens/purchase-journal.json; journal_report in figtree-reports"
+ },
+ "report:Accounts Payable/Cash Disbursements Journal": {
+  "status": "built",
+  "notes": "spec/goldens/cash-disbursements-journal.json; empty report prints the reference sentence"
+ },
+ "report:Accounts Payable/Check Register": {
+  "status": "built",
+  "notes": "opens with the reference empty-report sentence; needs payment data to fill"
+ },
+ "screen:select-report-or-form-reports": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/selector.rs; category order from spec/reports.json category_order"
  }
 }

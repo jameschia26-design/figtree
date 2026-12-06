@@ -166,5 +166,19 @@
   "Time/Expense Reports": 10
  },
  "total": 119,
- "notes": "The install CD's Data1.cab holds 13220 members and no report template files; report definitions travel with the company template. Only the reports the reference actually listed are recorded."
+ "notes": "The install CD's Data1.cab holds 13220 members and no report template files; report definitions travel with the company template. Only the reports the reference actually listed are recorded.",
+ "category_order": [
+  "Accounts Receivable",
+  "Accounts Payable",
+  "Payroll",
+  "General Ledger",
+  "Financial Statements",
+  "Inventory",
+  "Job Reports",
+  "Account Reconciliation",
+  "Time/Expense Reports",
+  "Company Reports",
+  "Crystal Reports",
+  "Report Groups"
+ ]
 }

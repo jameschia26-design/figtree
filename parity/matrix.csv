@@ -1178,12 +1178,12 @@ report:Accounts Receivable/Quote Register,report,vm,Accounts Receivable,Quote Re
 report:Accounts Receivable/Sales Backorder Report,report,vm,Accounts Receivable,Sales Backorder Report,spec,Items on open sales orders and proposals. Can include drop shipments.
 report:Accounts Payable/1099 Vendor Report,report,vm,Accounts Payable,1099 Vendor Report,spec,1099 vendor information with transaction amounts.
 report:Accounts Payable/Aged Payables,report,vm,Accounts Payable,Aged Payables,built,window opens from the company's own documents; golden in spec/goldens
-report:Accounts Payable/Cash Disbursements Journal,report,vm,Accounts Payable,Cash Disbursements Journal,spec,Payments displayed in journal format (showing debits and credits).
+report:Accounts Payable/Cash Disbursements Journal,report,vm,Accounts Payable,Cash Disbursements Journal,built,spec/goldens/cash-disbursements-journal.json; empty report prints the reference sentence
 report:Accounts Payable/Cash Requirements,report,vm,Accounts Payable,Cash Requirements,spec,Bills you need to pay as of a date you select. Includes discounts and aging info
-report:Accounts Payable/Check Register,report,vm,Accounts Payable,Check Register,spec,Checks that are printed and unprinted (including payroll checks).
+report:Accounts Payable/Check Register,report,vm,Accounts Payable,Check Register,built,opens with the reference empty-report sentence; needs payment data to fill
 report:Accounts Payable/Electronic Payment Register,report,vm,Accounts Payable,Electronic Payment Register,spec,Electronic payments including transmission information.
 report:Accounts Payable/Items Purchased from Vendors,report,vm,Accounts Payable,Items Purchased from Vendors,spec,Quantity and amount of items purchased from vendors.
-report:Accounts Payable/Purchase Journal,report,vm,Accounts Payable,Purchase Journal,spec,Purchases displayed in journal format (showing debits and credits).
+report:Accounts Payable/Purchase Journal,report,vm,Accounts Payable,Purchase Journal,built,spec/goldens/purchase-journal.json; journal_report in figtree-reports
 report:Accounts Payable/Purchase Order Journal,report,vm,Accounts Payable,Purchase Order Journal,spec,Purchase orders displayed in journal format (showing debits and credits).
 report:Accounts Payable/Purchase Order Register,report,vm,Accounts Payable,Purchase Order Register,spec,Purchase orders listed with amounts and good-thru date.
 report:Accounts Payable/Purchase Order Report,report,vm,Accounts Payable,Purchase Order Report,spec,"Purchase order information including quantity ordered, quantity received, and qu"
@@ -1341,7 +1341,7 @@ screen:select-cash-account,screen,capture,p-30-receipts-select-cash-account.png,
 screen:select-for-deposit,screen,capture,p-31-select-for-deposit.png,Select for Deposit,captured,"14 fields, 9 buttons"
 screen:select-report-or-form-invoices,screen,capture,p-93-forms-tab-invoices.png,Select a Report or Form,captured,"7 fields, 6 buttons"
 screen:select-report-or-form-letters,screen,capture,p-49-select-report-forms-tab.png,Select a Report or Form,captured,"8 fields, 6 buttons"
-screen:select-report-or-form-reports,screen,capture,p-47-select-report-or-form-clean.png,Select a Report or Form,captured,"5 fields, 12 buttons"
+screen:select-report-or-form-reports,screen,capture,p-47-select-report-or-form-clean.png,Select a Report or Form,built,crates/figtree-app/src/selector.rs; category order from spec/reports.json category_order
 screen:set-up-sales-taxes,screen,capture,p-74-sales-tax-wizard.png,Set Up Sales Taxes,captured,"7 fields, 4 buttons"
 screen:time-tickets,screen,capture,p-42-time-tickets.png,Time Tickets,captured,"32 fields, 10 buttons"
 screen:vendor-defaults,screen,capture,p-197-vendor-defaults-terms.png,Vendor Defaults,built,window built from the capture with the same tabs and starting values; see spec/behaviour/observed.json
@@ -1497,6 +1497,8 @@ cap:p-224-purchase-journal.png,capture,vm,p-224-purchase-journal.png,purchase jo
 cap:p-225-purchase-journal-options.png,capture,vm,p-225-purchase-journal-options.png,purchase journal options,captured,
 cap:p-226-vendor-ledgers.png,capture,vm,p-226-vendor-ledgers.png,vendor ledgers,captured,
 cap:p-227-vendor-ledgers-options.png,capture,vm,p-227-vendor-ledgers-options.png,vendor ledgers options,captured,
+cap:p-228-cash-disbursements-journal.png,capture,vm,p-228-cash-disbursements-journal.png,cash disbursements journal,captured,
+cap:p-229-cash-disbursements-journal-options.png,capture,vm,p-229-cash-disbursements-journal-options.png,cash disbursements journal options,captured,
 cap:p-23-account-types.png,capture,vm,p-23-account-types.png,account types,captured,
 cap:p-24-account-reconciliation.png,capture,vm,p-24-account-reconciliation.png,account reconciliation,captured,
 cap:p-25-options-menu.png,capture,vm,p-25-options-menu.png,options menu,captured,
