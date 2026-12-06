@@ -33,6 +33,8 @@ fn the_purchase_journal_shows_both_sides_of_bill_b1_and_totals_them() {
         "SYNTHETIC PARITY FIXTURE",
         "Purchase Journal",
         "For the Period From Dec 1, 2026 to Dec 31, 2026",
+        "Invoice/CM #",
+        false,
         &rows,
     );
     let heads: Vec<&str> = out.columns.iter().map(|c| c.title.as_str()).collect();
@@ -54,4 +56,20 @@ fn the_purchase_journal_shows_both_sides_of_bill_b1_and_totals_them() {
     assert!(text.contains("B-1"), "{text}");
     assert!(text.contains("Synthetic supplies"), "{text}");
     assert_eq!(text.matches("500.00").count(), 4, "{text}");
+}
+
+#[test]
+fn an_empty_journal_says_so_in_the_reference_wording() {
+    let out = journal_report(
+        "SYNTHETIC PARITY FIXTURE",
+        "Cash Disbursements Journal",
+        "For the Period From Dec 1, 2026 to Dec 31, 2026",
+        "Check #",
+        true,
+        &[],
+    );
+    let heads: Vec<&str> = out.columns.iter().map(|c| c.title.as_str()).collect();
+    assert_eq!(heads[1], "Check #");
+    let text = out.render_text().lines.join("\n");
+    assert!(text.contains("This report contains no data."), "{text}");
 }

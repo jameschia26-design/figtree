@@ -1,0 +1,23 @@
+{
+ "source": "Cash Disbursements Journal displayed in the offline reference with no payments in the period",
+ "capture": "p-228-cash-disbursements-journal.png",
+ "header": [
+  "SYNTHETIC PARITY FIXTURE",
+  "Cash Disbursements Journal",
+  "For the Period From Dec 1, 2026 to Dec 31, 2026"
+ ],
+ "filter_line": "Filter Criteria includes: Report order is by Date. Report is printed in Detail Format.",
+ "columns": [
+  "Date",
+  "Check #",
+  "Account ID",
+  "Line Description",
+  "Debit Amount",
+  "Credit Amount"
+ ],
+ "empty_body": "This report contains no data.",
+ "rules": [
+  "the number column comes second here, where the purchase journal puts the account number second and the invoice number third",
+  "an empty report prints one centred sentence instead of a blank body"
+ ]
+}

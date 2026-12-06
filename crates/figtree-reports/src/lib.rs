@@ -105,6 +105,9 @@ pub struct Report {
     pub titles: Vec<String>,
     pub columns: Vec<Column>,
     pub lines: Vec<Line>,
+    /// A sentence printed across the page where an empty report's body would be,
+    /// as the reference does with "This report contains no data."
+    pub note: Option<String>,
 }
 
 impl Report {
@@ -113,6 +116,7 @@ impl Report {
             titles,
             columns,
             lines: Vec::new(),
+            note: None,
         }
     }
 
@@ -151,6 +155,11 @@ impl Report {
             .collect();
         lines.push(join_row(&self.columns, &header));
         lines.push("-".repeat(width));
+        if let Some(note) = &self.note {
+            lines.push(String::new());
+            lines.push(centre(note));
+            return ReportPage { lines };
+        }
         for line in &self.lines {
             let (cells, rule) = match line {
                 Line::Row(c) => (c, false),
@@ -817,15 +826,25 @@ pub struct JournalLineRow {
 /// A journal-format report: the purchase journal, the cash receipts journal and
 /// their siblings. The account number sits on the line, its description beneath,
 /// and the two money columns total at the foot (capture p-224-purchase-journal.png).
-pub fn journal_report(company: &str, title: &str, period: &str, rows: &[JournalLineRow]) -> Report {
-    let columns = vec![
-        money_column("Date", 10, Align::Left, false),
-        money_column("Account ID", 22, Align::Left, false),
-        money_column("Invoice/CM #", 14, Align::Left, false),
-        money_column("Line Description", 26, Align::Left, false),
-        money_column("Debit Amount", 14, Align::Right, true),
-        money_column("Credit Amount", 14, Align::Right, true),
-    ];
+pub fn journal_report(
+    company: &str,
+    title: &str,
+    period: &str,
+    number_heading: &str,
+    number_first: bool,
+    rows: &[JournalLineRow],
+) -> Report {
+    let date = money_column("Date", 10, Align::Left, false);
+    let account = money_column("Account ID", 22, Align::Left, false);
+    let number = money_column(number_heading, 14, Align::Left, false);
+    let line = money_column("Line Description", 26, Align::Left, false);
+    let debit_column = money_column("Debit Amount", 14, Align::Right, true);
+    let credit_column = money_column("Credit Amount", 14, Align::Right, true);
+    let columns = if number_first {
+        vec![date, number, account, line, debit_column, credit_column]
+    } else {
+        vec![date, account, number, line, debit_column, credit_column]
+    };
     let mut out = Report::new(
         vec![
             company.to_string(),
@@ -837,25 +856,38 @@ pub fn journal_report(company: &str, title: &str, period: &str, rows: &[JournalL
         ],
         columns,
     );
+    if rows.is_empty() {
+        // The reference prints this sentence across the page in bold.
+        out.note = Some("This report contains no data.".to_string());
+        return out;
+    }
     let mut debit = Cents::ZERO;
     let mut credit = Cents::ZERO;
     for row in rows {
-        out.row(vec![
+        let mut cells = vec![
             Cell::text(row.date.clone()),
             Cell::text(row.account_id.clone()),
             Cell::text(row.number.clone()),
             Cell::text(row.line_description.clone()),
             money_cell(row.debit),
             money_cell(row.credit),
-        ]);
-        out.row(vec![
+        ];
+        if number_first {
+            cells.swap(1, 2);
+        }
+        out.row(cells);
+        let mut under = vec![
             Cell::text(""),
             Cell::text(row.account_description.clone()),
             Cell::text(""),
             Cell::text(""),
             Cell::text(""),
             Cell::text(""),
-        ]);
+        ];
+        if number_first {
+            under.swap(1, 2);
+        }
+        out.row(under);
         debit += row.debit;
         credit += row.credit;
     }
