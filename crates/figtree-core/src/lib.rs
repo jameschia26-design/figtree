@@ -6,6 +6,7 @@ pub mod account;
 pub mod arap;
 pub mod banking;
 pub mod bankrec;
+pub mod budget;
 pub mod close;
 pub mod inventory;
 pub mod jobs;
