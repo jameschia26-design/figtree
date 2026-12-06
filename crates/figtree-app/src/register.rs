@@ -1,11 +1,84 @@
 //! Account Register: the checkbook view of one cash account.
 //!
 //! Column set, running balance and the bottom total come from capture p-206.
-//! The window is read-only for now; the reference's blank entry row is not
-//! built, so nothing here invents a transaction.
+//! The reference keeps one blank row at the foot of the grid for a new cheque or
+//! deposit; [`RegisterDraft`] is that row.
 
 use figtree_core::journal::JournalEntry;
 use figtree_core::money::Cents;
+
+/// The blank row the operator types a new cheque or deposit into.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RegisterDraft {
+    pub date: String,
+    pub reference: String,
+    /// The other side of the entry: the account the money came from or went to.
+    pub offset_account: String,
+    pub memo: String,
+    pub amount: String,
+    pub payment: bool,
+    pub error: Option<String>,
+}
+
+impl Default for RegisterDraft {
+    fn default() -> Self {
+        Self {
+            date: figtree_core::arap::Date::today().us_long(),
+            reference: String::new(),
+            offset_account: String::new(),
+            memo: String::new(),
+            amount: "0.00".into(),
+            payment: true,
+            error: None,
+        }
+    }
+}
+
+impl RegisterDraft {
+    /// The entry this row makes, or the wording the window shows instead.
+    pub fn entry(
+        &self,
+        account: &str,
+        period: figtree_core::period::Period,
+    ) -> Result<figtree_core::journal::JournalEntry, String> {
+        if self.offset_account.trim().is_empty() {
+            return Err(
+                "You must enter a value in the Account field before continuing.".to_string(),
+            );
+        }
+        let amount = Cents::from_str_amount(self.amount.trim())
+            .map_err(|_| "The amount is not a valid amount.".to_string())?;
+        if amount <= Cents::ZERO {
+            return Err("The amount must be more than zero.".to_string());
+        }
+        let date = figtree_core::arap::Date::parse(self.date.trim())
+            .map_err(|_| "Invalid date".to_string())?;
+        let row = if self.payment {
+            figtree_core::journal::JournalRow::credit(account, &self.memo, amount)
+        } else {
+            figtree_core::journal::JournalRow::debit(account, &self.memo, amount)
+        };
+        let other = if self.payment {
+            figtree_core::journal::JournalRow::debit(&self.offset_account, &self.memo, amount)
+        } else {
+            figtree_core::journal::JournalRow::credit(&self.offset_account, &self.memo, amount)
+        };
+        Ok(figtree_core::journal::JournalEntry {
+            id: uuid::Uuid::new_v4(),
+            date: format!("{:04}-{:02}-{:02}", date.year, date.month, date.day),
+            period,
+            reference: self.reference.clone(),
+            description: if self.payment {
+                format!("Payment {}", self.reference)
+            } else {
+                format!("Receipt {}", self.reference)
+            },
+            reversing: false,
+            rows: vec![other, row],
+            posted: true,
+        })
+    }
+}
 
 /// What the open register window holds.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -13,6 +86,10 @@ pub struct RegisterView {
     pub account: String,
     pub description: String,
     pub rows: Vec<RegisterRow>,
+    /// The blank entry row, open once the operator starts typing.
+    pub draft: Option<RegisterDraft>,
+    /// Set by the entry row's Save box, read by the shell.
+    pub save_requested: bool,
 }
 
 impl RegisterView {
@@ -22,7 +99,16 @@ impl RegisterView {
             account,
             description,
             rows,
+            draft: None,
+            save_requested: false,
         }
+    }
+
+    pub fn closing_balance(&self) -> Cents {
+        self.rows
+            .last()
+            .map(|row| row.balance)
+            .unwrap_or(Cents::ZERO)
     }
 }
 
@@ -110,11 +196,11 @@ fn date_key(date: &str) -> (i32, u8, u8) {
     }
 }
 
-pub fn draw_register(ui: &mut egui::Ui, account: &str, description: &str, rows: &[RegisterRow]) {
+pub fn draw_register(ui: &mut egui::Ui, view: &mut RegisterView) {
     ui.horizontal(|ui| {
         ui.label("Cash Account");
-        ui.label(account);
-        ui.label(description);
+        ui.label(view.account.clone());
+        ui.label(view.description.clone());
     });
     ui.separator();
     egui::Grid::new("register-grid")
@@ -135,7 +221,7 @@ pub fn draw_register(ui: &mut egui::Ui, account: &str, description: &str, rows: 
                 ui.strong(heading);
             }
             ui.end_row();
-            for row in rows {
+            for row in &view.rows {
                 ui.label(row.date.clone());
                 ui.label(row.kind.clone());
                 ui.label(row.reference.clone());
@@ -158,7 +244,39 @@ pub fn draw_register(ui: &mut egui::Ui, account: &str, description: &str, rows: 
         });
     ui.horizontal(|ui| {
         ui.label("Total:");
-        ui.label(closing_balance(rows).display());
+        ui.label(view.closing_balance().display());
+        if view.draft.is_none() && ui.button("New Row").clicked() {
+            view.draft = Some(RegisterDraft::default());
+        }
+    });
+    let Some(draft) = &mut view.draft else {
+        return;
+    };
+    ui.separator();
+    ui.horizontal(|ui| {
+        ui.label("Date");
+        ui.text_edit_singleline(&mut draft.date);
+        ui.label("Reference");
+        ui.text_edit_singleline(&mut draft.reference);
+        ui.label("Account");
+        ui.text_edit_singleline(&mut draft.offset_account);
+        ui.label("Memo");
+        ui.text_edit_singleline(&mut draft.memo);
+        ui.label("Amount");
+        ui.text_edit_singleline(&mut draft.amount);
+        ui.selectable_value(&mut draft.payment, true, "Payment");
+        ui.selectable_value(&mut draft.payment, false, "Receipt");
+    });
+    if let Some(message) = &draft.error {
+        ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), message.clone());
+    }
+    ui.horizontal(|ui| {
+        if ui.button("Save").clicked() {
+            view.save_requested = true;
+        }
+        if ui.button("Cancel Row").clicked() {
+            view.draft = None;
+        }
     });
 }
 

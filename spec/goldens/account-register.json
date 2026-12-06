@@ -61,5 +61,23 @@
   "Sort By: Date",
   "Total: 3,000.00"
  ],
- "notes": "the GL Account column shows the other side of the entry, not the cash account; the window also carries a blank entry row with its own Save button, which our read-only register does not yet offer"
+ "notes": "the GL Account column shows the other side of the entry, not the cash account; the window also carries a blank entry row with its own Save button, which our read-only register does not yet offer",
+ "entry_row": {
+  "note": "the reference keeps one blank row at the foot of the grid; typing a date, reference, account, memo and amount and pressing Save posts the entry",
+  "defaults": {
+   "Date": "the system date, long form",
+   "Reference": "blank",
+   "Account": "blank",
+   "Memo": "blank",
+   "Amount": "0.00",
+   "type": "Payment"
+  },
+  "validation": {
+   "account": "You must enter a value in the Account field before continuing.",
+   "amount": "The amount must be more than zero.",
+   "date": "Invalid date",
+   "unknown account": "Account 9999 does not exist in the chart of accounts."
+  },
+  "posting": "a payment credits the cash account and debits the account named; a receipt does the reverse"
+ }
 }

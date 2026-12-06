@@ -734,9 +734,7 @@ impl Shell {
                     }
                     Body::Settlement(form) => settlement::draw_settlement(ui, form),
                     Body::CashPrompt(prompt) => settlement::draw_cash_prompt(ui, prompt),
-                    Body::Register(view) => {
-                        register::draw_register(ui, &view.account, &view.description, &view.rows)
-                    }
+                    Body::Register(view) => register::draw_register(ui, view),
                     Body::Reconcile(view) => reconcile::draw_reconcile(ui, view),
                     Body::Budget(window) => budgets::draw_budget(ui, window),
                     Body::CompanyInfo(form) => company_info::draw_company_info(ui, form),
@@ -1537,6 +1535,17 @@ impl Shell {
             self.save_customer(index);
         }
         self.handle_selector_display();
+        let mut save_register: Option<usize> = None;
+        for (index, window) in self.windows.iter().enumerate() {
+            if let Body::Register(view) = &window.body {
+                if view.save_requested {
+                    save_register = Some(index);
+                }
+            }
+        }
+        if let Some(index) = save_register {
+            self.save_register_row(index);
+        }
         let mut save_deposit: Option<usize> = None;
         for (index, window) in self.windows.iter().enumerate() {
             if let Body::Deposit(form) = &window.body {
@@ -1668,6 +1677,104 @@ impl Shell {
             }
         }
         String::new()
+    }
+
+    /// Posts the register's blank entry row and rebuilds the register.
+    pub fn save_register_row(&mut self, index: usize) {
+        let Body::Register(view) = &mut self.windows[index].body else {
+            return;
+        };
+        view.save_requested = false;
+        let Some(draft) = view.draft.clone() else {
+            return;
+        };
+        let chart = self.db.chart().unwrap_or_default();
+        if chart.get(&draft.offset_account).is_none() {
+            if let Some(draft) = &mut view.draft {
+                draft.error = Some(format!(
+                    "Account {} does not exist in the chart of accounts.",
+                    draft.offset_account.trim()
+                ));
+            }
+            return;
+        }
+        let date = match figtree_core::arap::Date::parse(draft.date.trim()) {
+            Ok(date) => date,
+            Err(_) => {
+                if let Some(draft) = &mut view.draft {
+                    draft.error = Some("Invalid date".to_string());
+                }
+                return;
+            }
+        };
+        let period = match self.db.period_for(date) {
+            Ok(period) => period,
+            Err(error) => {
+                if let Some(draft) = &mut view.draft {
+                    draft.error = Some(error.to_string());
+                }
+                return;
+            }
+        };
+        let account = view.account.clone();
+        let description = view.description.clone();
+        let entry = match draft.entry(&account, period) {
+            Ok(entry) => entry,
+            Err(message) => {
+                if let Some(draft) = &mut view.draft {
+                    draft.error = Some(message);
+                }
+                return;
+            }
+        };
+        if let Err(error) = self.db.save_journal(&entry) {
+            if let Some(draft) = &mut view.draft {
+                draft.error = Some(error.to_string());
+            }
+            return;
+        }
+        let entries = self.db.journals().unwrap_or_default();
+        let view = register::RegisterView::new(account, description, &entries);
+        if let Body::Register(slot) = &mut self.windows[index].body {
+            **slot = view;
+        }
+        self.status.message = format!("Register entry {}", entry.reference);
+    }
+
+    /// Types into the register's entry row and saves it, for tests.
+    pub fn register_row_for_test(
+        &mut self,
+        reference: &str,
+        account: &str,
+        amount: &str,
+        payment: bool,
+    ) -> String {
+        let mut index = None;
+        for (position, window) in self.windows.iter_mut().enumerate() {
+            if let Body::Register(view) = &mut window.body {
+                view.draft = Some(register::RegisterDraft {
+                    reference: reference.into(),
+                    offset_account: account.into(),
+                    amount: amount.into(),
+                    payment,
+                    ..register::RegisterDraft::default()
+                });
+                view.save_requested = true;
+                index = Some(position);
+            }
+        }
+        let Some(index) = index else {
+            return "no register window".to_string();
+        };
+        self.save_register_row(index);
+        match &self.windows[index].body {
+            Body::Register(view) => view
+                .draft
+                .as_ref()
+                .and_then(|draft| draft.error.clone())
+                .unwrap_or_default(),
+            _ => String::new(),
+        }
     }
 
     /// The deposit window's account and the total it has ticked, for tests.
