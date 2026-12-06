@@ -219,6 +219,9 @@ pub enum ReportKind {
     BalanceSheet,
     IncomeStatement,
     GeneralLedger,
+    AgedPayables,
+    AgedReceivables,
+    VendorLedgers,
 }
 
 impl ReportKind {
@@ -228,6 +231,9 @@ impl ReportKind {
             Self::BalanceSheet => "Balance Sheet",
             Self::IncomeStatement => "Income Statement",
             Self::GeneralLedger => "General Ledger",
+            Self::AgedPayables => "Aged Payables",
+            Self::AgedReceivables => "Aged Receivables",
+            Self::VendorLedgers => "Vendor Ledgers",
         }
     }
 
@@ -239,6 +245,12 @@ impl ReportKind {
             Some(Self::BalanceSheet)
         } else if l.contains("income statement") {
             Some(Self::IncomeStatement)
+        } else if l.contains("aged payables") {
+            Some(Self::AgedPayables)
+        } else if l.contains("aged receivables") {
+            Some(Self::AgedReceivables)
+        } else if l.contains("vendor ledgers") {
+            Some(Self::VendorLedgers)
         } else if l.contains("general ledger") {
             Some(Self::GeneralLedger)
         } else {
@@ -984,6 +996,18 @@ impl Shell {
             .unwrap_or(0)
     }
 
+    /// The text of an open report window, for tests.
+    pub fn report_text_for_test(&self, title: &str) -> String {
+        self.windows
+            .iter()
+            .find(|w| w.title == title)
+            .map(|w| match &w.body {
+                Body::Report(lines) => lines.join("\n"),
+                _ => String::new(),
+            })
+            .unwrap_or_default()
+    }
+
     /// Types the UEN into the open payroll wizard.
     pub fn set_payroll_uen_for_test(&mut self, uen: &str) {
         for w in &mut self.windows {
@@ -1611,6 +1635,90 @@ impl Shell {
     }
 
     /// Opens one of the stock reports from the posted journal.
+    /// The code the reference prints in the ID column: the ID field the operator
+    /// typed, or the party's name when no ID was kept.
+    fn party_code(&self, party: &figtree_store::subledger::PartyRecord, vendor: bool) -> String {
+        let label = if vendor { "Vendor ID" } else { "Customer ID" };
+        self.db
+            .party_fields(party.party.id)
+            .ok()
+            .and_then(|fields| fields.get(label).cloned())
+            .filter(|code| !code.trim().is_empty())
+            .unwrap_or_else(|| party.party.name.clone())
+    }
+
+    /// One detail row per open bill (vendor) or invoice (customer), as the aged
+    /// reports print them.
+    fn aged_rows(&self, vendor: bool) -> Vec<figtree_reports::AgedDetailRow> {
+        use figtree_core::arap::{bucket_for, Date};
+        let as_of = Date::parse("2026-12-31").unwrap_or(Date::today());
+        let parties = self.db.parties().unwrap_or_default();
+        let wanted = if vendor {
+            figtree_store::subledger::PartyKind::Vendor
+        } else {
+            figtree_store::subledger::PartyKind::Customer
+        };
+        let mut rows = Vec::new();
+        for record in parties.iter().filter(|p| p.kind == wanted) {
+            let code = self.party_code(record, vendor);
+            for doc in self
+                .db
+                .documents()
+                .unwrap_or_default()
+                .into_iter()
+                .filter(|d| d.document.party == record.party.id)
+            {
+                let outstanding = doc.document.outstanding();
+                if outstanding <= figtree_core::money::Cents::ZERO {
+                    continue;
+                }
+                rows.push(figtree_reports::AgedDetailRow {
+                    id: code.clone(),
+                    name: record.party.name.clone(),
+                    number: doc.number.clone(),
+                    buckets: bucket_for(doc.document.due_date, as_of, outstanding),
+                    total: outstanding,
+                });
+            }
+        }
+        rows
+    }
+
+    /// One line per document for the vendor ledger, with a running balance.
+    fn ledger_rows(&self, vendor: bool) -> Vec<figtree_reports::LedgerRow> {
+        let parties = self.db.parties().unwrap_or_default();
+        let wanted = if vendor {
+            figtree_store::subledger::PartyKind::Vendor
+        } else {
+            figtree_store::subledger::PartyKind::Customer
+        };
+        let mut rows = Vec::new();
+        for record in parties.iter().filter(|p| p.kind == wanted) {
+            let code = self.party_code(record, vendor);
+            let mut balance = figtree_core::money::Cents::ZERO;
+            for doc in self
+                .db
+                .documents()
+                .unwrap_or_default()
+                .into_iter()
+                .filter(|d| d.document.party == record.party.id)
+            {
+                balance += doc.document.outstanding();
+                rows.push(figtree_reports::LedgerRow {
+                    party_id: code.clone(),
+                    party_name: record.party.name.clone(),
+                    date: doc.document.date.us_short(),
+                    reference: doc.number.clone(),
+                    kind: "PJ".to_string(),
+                    debit: figtree_core::money::Cents::ZERO,
+                    credit: doc.document.outstanding(),
+                    balance,
+                });
+            }
+        }
+        rows
+    }
+
     fn open_report(&mut self, kind: ReportKind) {
         let chart = self.db.chart().unwrap_or_default();
         let entries = self.db.journals().unwrap_or_default();
@@ -1634,6 +1742,24 @@ impl Shell {
                 period_label,
                 &chart,
                 &entries,
+            )),
+            ReportKind::AgedPayables => Ok(figtree_reports::aged_report_detail(
+                &company,
+                "Aged Payables",
+                "Dec 31, 2026",
+                &self.aged_rows(true),
+            )),
+            ReportKind::AgedReceivables => Ok(figtree_reports::aged_report_detail(
+                &company,
+                "Aged Receivables",
+                "Dec 31, 2026",
+                &self.aged_rows(false),
+            )),
+            ReportKind::VendorLedgers => Ok(figtree_reports::party_ledger(
+                &company,
+                "Vendor Ledgers",
+                "For the Period From Dec 1, 2026 to Dec 31, 2026",
+                &self.ledger_rows(true),
             )),
             ReportKind::GeneralLedger => Ok(figtree_reports::general_ledger(
                 &company,
@@ -1848,16 +1974,62 @@ fn demo_company() -> figtree_store::CompanyDb {
     use figtree_store::subledger::{PartyKind, PartyRecord};
     for (name, kind, terms) in [
         ("Synthetic Customer", PartyKind::Customer, Terms::net(30)),
-        ("Synthetic Vendor", PartyKind::Vendor, Terms::net(15)),
+        ("Synthetic Vendor One", PartyKind::Vendor, Terms::net(15)),
     ] {
         let party = Party::new(name, terms);
+        let id = party.id;
         db.save_party(&PartyRecord {
             party,
             kind,
             inactive: false,
         })
         .expect("party");
+        let label = if kind == PartyKind::Vendor {
+            "Vendor ID"
+        } else {
+            "Customer ID"
+        };
+        let code = if kind == PartyKind::Vendor {
+            "SYN-V1"
+        } else {
+            "SYN-C1"
+        };
+        let mut fields = std::collections::BTreeMap::new();
+        fields.insert(label.to_string(), code.to_string());
+        db.save_party_fields(id, &fields).expect("party id");
     }
+    //  The fixture bill the captures show: B-1 for 500.00 to Cost of Sales.
+    let vendor = db
+        .parties()
+        .expect("parties")
+        .into_iter()
+        .find(|p| p.kind == PartyKind::Vendor)
+        .expect("vendor");
+    let accounts = crate::invoice::posting_accounts(&db.chart().expect("chart")).expect("accounts");
+    let bill = figtree_core::arap::Document::new(
+        vendor.party.id,
+        figtree_core::arap::Date::parse("2026-12-12").expect("date"),
+        &Terms::net(30),
+        Cents::from_cents(50_000),
+    );
+    db.post_vendor_bill(
+        &figtree_store::subledger::DocumentRecord {
+            document: bill,
+            kind: figtree_store::subledger::DocumentKind::Bill,
+            terms: Terms::net(30),
+            number: "B-1".into(),
+        },
+        &accounts,
+        Cents::from_cents(50_000),
+        &figtree_core::sales_tax::TaxBreakdown {
+            taxable: Cents::from_cents(50_000),
+            exempt: Cents::ZERO,
+            by_jurisdiction: Vec::new(),
+            total: Cents::ZERO,
+        },
+        false,
+    )
+    .expect("bill");
     for (code, name, wage) in [
         ("E001", "Synthetic Employee One", 300_000),
         ("E002", "Synthetic Employee Two", 250_000),

@@ -388,7 +388,7 @@ fn the_purchase_window_refuses_an_account_the_chart_does_not_hold() {
         source: String::new(),
     };
     assert!(shell.open_menu_item(&item));
-    shell.fill_invoice_for_test("Synthetic Vendor", "12/12/26", "4", "125.00");
+    shell.fill_invoice_for_test("Synthetic Vendor One", "12/12/26", "4", "125.00");
     shell.set_invoice_account_for_test("9999");
     let _ = shell.save_open_invoice_for_test();
     let message = shell.invoice_error_for_test().expect("a refusal");

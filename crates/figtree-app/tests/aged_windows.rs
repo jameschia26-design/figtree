@@ -1,0 +1,37 @@
+//! The aged payables and vendor ledger windows answer from the company's own
+//! bills, matching the reference's captured figures (p-221, p-226).
+use figtree_app::{MenuItem, Shell};
+
+fn item(text: &str) -> MenuItem {
+    MenuItem {
+        text: text.into(),
+        greyed: false,
+        popup: false,
+        kind: "item".into(),
+        items: Vec::new(),
+        captured: true,
+        source: "capture".into(),
+    }
+}
+
+#[test]
+fn aged_payables_prints_the_bill_the_fixture_holds() {
+    let mut shell = Shell::default();
+    // the demo company already holds bill B-1 for 500.00 from SYN-V1
+    assert!(shell.open_menu_item(&item("<Standard> Aged Payables")));
+    let text = shell.report_text_for_test("Aged Payables");
+    assert!(text.contains("Aged Payables"), "{text}");
+    assert!(text.contains("B-1"), "{text}");
+    assert!(text.contains("500.00"), "{text}");
+    assert!(text.contains("Report Total"), "{text}");
+}
+
+#[test]
+fn the_vendor_ledger_shows_the_bill_as_a_purchase_journal_credit() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Vendor Ledgers")));
+    let text = shell.report_text_for_test("Vendor Ledgers");
+    assert!(text.contains("Synthetic Vendor One"), "{text}");
+    assert!(text.contains("PJ"), "{text}");
+    assert!(text.contains("500.00"), "{text}");
+}

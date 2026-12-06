@@ -373,6 +373,21 @@ pub struct AgingReport {
 
 /// Ages the open documents of the given parties as at `as_of`. Documents with
 /// no outstanding balance are left out, as are parties with none.
+/// Puts one open amount into the bucket its due date falls in. The reference's
+/// reports show four columns: 0-30, 31-60, 61-90 and everything past 90.
+pub fn bucket_for(due: Date, as_of: Date, amount: Cents) -> AgingBuckets {
+    let late = due.days_until(as_of).max(0);
+    let mut buckets = AgingBuckets::default();
+    match late {
+        0..=30 => buckets.current = amount,
+        31..=60 => buckets.days_31_60 = amount,
+        61..=90 => buckets.days_61_90 = amount,
+        91..=120 => buckets.days_91_120 = amount,
+        _ => buckets.over_120 = amount,
+    }
+    buckets
+}
+
 pub fn aging(documents: &[Document], parties: &[Party], as_of: Date) -> AgingReport {
     let mut report = AgingReport {
         rows: Vec::new(),
