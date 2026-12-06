@@ -625,103 +625,6 @@ pub fn income_statement(
     report
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use figtree_core::account::AccountType;
-    use figtree_core::journal::JournalRow;
-    use figtree_core::period::Period;
-    use uuid::Uuid;
-
-    fn views() -> String {
-        std::fs::read_to_string(format!(
-            "{}/../../spec/views.json",
-            env!("CARGO_MANIFEST_DIR")
-        ))
-        .expect("spec/views.json")
-    }
-
-    #[test]
-    fn gl_columns_come_from_the_view() {
-        let cols = columns(&views(), "GLVIEW1");
-        assert!(cols.len() >= 4, "{}", cols.len());
-        assert_eq!(cols[0].title, "General Ledger Account ID");
-        assert_eq!(cols[0].width, 15);
-    }
-
-    #[test]
-    fn money_columns_are_right_aligned_and_formatted() {
-        let cols = vec![
-            Column {
-                title: "Account".into(),
-                width: 8,
-                align: Align::Left,
-                money: false,
-            },
-            Column {
-                title: "Debit".into(),
-                width: 12,
-                align: Align::Right,
-                money: true,
-            },
-        ];
-        let page = render_text(
-            "SYNTHETIC PARITY FIXTURE",
-            "General Ledger Trial Balance",
-            "As of Dec 31, 2026",
-            &cols,
-            &[vec!["1000".into(), "1250.00".into()]],
-        );
-        let row = page.lines.last().unwrap();
-        assert!(row.ends_with("1,250.00"), "{row}");
-        assert_eq!(row.find("1000"), Some(0));
-    }
-
-    #[test]
-    fn trial_balance_rows_match_the_company_ledger() {
-        let mut chart = Chart::default();
-        chart
-            .add(Chart::new_account(
-                "1000",
-                "Synthetic Cash",
-                AccountType::Cash,
-            ))
-            .unwrap();
-        chart
-            .add(Chart::new_account(
-                "3000",
-                "Synthetic Capital",
-                AccountType::EquityDoesntClose,
-            ))
-            .unwrap();
-        let entry = JournalEntry {
-            id: Uuid::new_v4(),
-            date: "12/05/26".into(),
-            period: Period::new(2026, 12),
-            reference: String::new(),
-            description: "Synthetic funding".into(),
-            reversing: false,
-            rows: vec![
-                JournalRow::debit(
-                    "1000",
-                    "funding",
-                    Cents::from_str_amount("1250.00").unwrap(),
-                ),
-                JournalRow::credit(
-                    "3000",
-                    "funding",
-                    Cents::from_str_amount("1250.00").unwrap(),
-                ),
-            ],
-            posted: true,
-        };
-        let rows = trial_balance_rows(&chart, &[entry]);
-        assert_eq!(rows.len(), 2);
-        assert_eq!(rows[0][2], "1,250.00");
-        assert_eq!(rows[1][3], "1,250.00");
-    }
-}
-
 /// Aged receivables or payables, one row per party plus the bucket totals.
 /// The same layout serves both sides; only the title changes.
 pub fn aged_report(
@@ -845,5 +748,102 @@ fn money_column(title: &str, width: usize, align: Align, money: bool) -> Column 
         width,
         align,
         money,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use figtree_core::account::AccountType;
+    use figtree_core::journal::JournalRow;
+    use figtree_core::period::Period;
+    use uuid::Uuid;
+
+    fn views() -> String {
+        std::fs::read_to_string(format!(
+            "{}/../../spec/views.json",
+            env!("CARGO_MANIFEST_DIR")
+        ))
+        .expect("spec/views.json")
+    }
+
+    #[test]
+    fn gl_columns_come_from_the_view() {
+        let cols = columns(&views(), "GLVIEW1");
+        assert!(cols.len() >= 4, "{}", cols.len());
+        assert_eq!(cols[0].title, "General Ledger Account ID");
+        assert_eq!(cols[0].width, 15);
+    }
+
+    #[test]
+    fn money_columns_are_right_aligned_and_formatted() {
+        let cols = vec![
+            Column {
+                title: "Account".into(),
+                width: 8,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Debit".into(),
+                width: 12,
+                align: Align::Right,
+                money: true,
+            },
+        ];
+        let page = render_text(
+            "SYNTHETIC PARITY FIXTURE",
+            "General Ledger Trial Balance",
+            "As of Dec 31, 2026",
+            &cols,
+            &[vec!["1000".into(), "1250.00".into()]],
+        );
+        let row = page.lines.last().unwrap();
+        assert!(row.ends_with("1,250.00"), "{row}");
+        assert_eq!(row.find("1000"), Some(0));
+    }
+
+    #[test]
+    fn trial_balance_rows_match_the_company_ledger() {
+        let mut chart = Chart::default();
+        chart
+            .add(Chart::new_account(
+                "1000",
+                "Synthetic Cash",
+                AccountType::Cash,
+            ))
+            .unwrap();
+        chart
+            .add(Chart::new_account(
+                "3000",
+                "Synthetic Capital",
+                AccountType::EquityDoesntClose,
+            ))
+            .unwrap();
+        let entry = JournalEntry {
+            id: Uuid::new_v4(),
+            date: "12/05/26".into(),
+            period: Period::new(2026, 12),
+            reference: String::new(),
+            description: "Synthetic funding".into(),
+            reversing: false,
+            rows: vec![
+                JournalRow::debit(
+                    "1000",
+                    "funding",
+                    Cents::from_str_amount("1250.00").unwrap(),
+                ),
+                JournalRow::credit(
+                    "3000",
+                    "funding",
+                    Cents::from_str_amount("1250.00").unwrap(),
+                ),
+            ],
+            posted: true,
+        };
+        let rows = trial_balance_rows(&chart, &[entry]);
+        assert_eq!(rows.len(), 2);
+        assert_eq!(rows[0][2], "1,250.00");
+        assert_eq!(rows[1][3], "1,250.00");
     }
 }
