@@ -1,0 +1,40 @@
+{
+ "captures": [
+  "p-127-balance-sheet-options.png",
+  "p-130-income-stmnt-options.png"
+ ],
+ "source": "captured in the offline reference",
+ "fields": [
+  "Time Frame combo",
+  "From",
+  "To",
+  "Print Page Numbers",
+  "Show Zero Amounts",
+  "Print All Words Capitalized",
+  "Center on Page",
+  "Right Margin (Inches)",
+  "Left Margin (Inches)",
+  "Number Of Copies"
+ ],
+ "defaults": {
+  "<Standard> Balance Sheet": {
+   "Print Page Numbers": false,
+   "Show Zero Amounts": false,
+   "Print All Words Capitalized": false,
+   "Center on Page": false,
+   "Right Margin": "0.250",
+   "Left Margin": "0.250",
+   "Number Of Copies": "1"
+  },
+  "<Standard> Income Stmnt": {
+   "Print Page Numbers": true,
+   "Show Zero Amounts": true,
+   "Print All Words Capitalized": false,
+   "Center on Page": false,
+   "Right Margin": "0.250",
+   "Left Margin": "0.250",
+   "Number Of Copies": "1"
+  }
+ },
+ "note": "the defaults differ per report, so they belong to the report definition and not to a shared dialog default"
+}

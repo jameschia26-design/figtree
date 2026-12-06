@@ -1,0 +1,63 @@
+{
+ "capture": [
+  "p-128-golden-balance-sheet.png",
+  "p-129-golden-balance-sheet-page-end.png"
+ ],
+ "report": "<Standard> Balance Sheet, Financial Statements",
+ "company": "SYNTHETIC PARITY FIXTURE (synthetic, no transactions)",
+ "source": "captured in the offline reference and read off the screen",
+ "header": [
+  "SYNTHETIC PARITY FIXTURE",
+  "Balance Sheet",
+  "December 31, 2026"
+ ],
+ "sections": [
+  "ASSETS (centred heading)",
+  {
+   "heading": "Current Assets",
+   "rows": [],
+   "total": "Total Current Assets"
+  },
+  {
+   "heading": "Property and Equipment",
+   "rows": [],
+   "total": "Total Property and Equipment"
+  },
+  {
+   "heading": "Other Assets",
+   "rows": [],
+   "total": "Total Other Assets"
+  },
+  {
+   "rows": [
+    "Total Assets"
+   ],
+   "rule": "double underline with a leading \"$\" on the first line"
+  },
+  "LIABILITIES AND CAPITAL (centred heading)",
+  {
+   "heading": "Current Liabilities",
+   "rows": [],
+   "total": "Total Current Liabilities"
+  },
+  {
+   "heading": "Long-Term Liabilities",
+   "rows": [],
+   "total": "Total Long-Term Liabilities"
+  },
+  {
+   "rows": [
+    "Total Liabilities"
+   ]
+  },
+  {
+   "heading": "Capital",
+   "rows": [
+    "Net Income"
+   ],
+   "total": "Total Capital"
+  }
+ ],
+ "zero_rows": "with Show Zero Amounts off (the default for this report) accounts whose balance is zero are not listed at all, which is why the fixture's empty sections show only their totals",
+ "unverified": "the closing page footer was not reached"
+}

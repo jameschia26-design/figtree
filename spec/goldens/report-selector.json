@@ -1,0 +1,157 @@
+{
+ "captures": [
+  "p-125-select-report-general-ledger.png",
+  "p-126-select-report-financial-statements.png"
+ ],
+ "window": "Select a Report or Form",
+ "source": "captured in the offline reference",
+ "layout": {
+  "left": "category tree",
+  "right": "list of reports with a one-line description each",
+  "tabs": [
+   "Reports",
+   "Forms"
+  ]
+ },
+ "toolbar": [
+  "Close",
+  "Delete",
+  "Group",
+  "Print",
+  "Display",
+  "Options",
+  "Columns",
+  "Fonts",
+  "Send To",
+  "Styles",
+  "Copy",
+  "Help"
+ ],
+ "menus": [
+  "File",
+  "Edit",
+  "Go To",
+  "Window",
+  "Help"
+ ],
+ "categories": [
+  "Accounts Receivable",
+  "Accounts Payable",
+  "Payroll",
+  "General Ledger",
+  "Financial Statements",
+  "Inventory",
+  "Job Reports",
+  "Account Reconciliation",
+  "Time/Expense Reports",
+  "Company Reports",
+  "Crystal Reports",
+  "Report Groups"
+ ],
+ "general_ledger": [
+  {
+   "name": "Account Variance",
+   "description": "Actual amount, budget amount, variance amount, and variance percent for the periods specified (by selected accounts)."
+  },
+  {
+   "name": "Account Variance-Dual Budgets",
+   "description": "Actual amount, budget amount, variance amount, and variance percent for two budgets."
+  },
+  {
+   "name": "Budget",
+   "description": "Budget amounts for the period and year-to-date."
+  },
+  {
+   "name": "Cash Account Register",
+   "description": "Transactions in a cash account including a running balance."
+  },
+  {
+   "name": "Chart of Accounts",
+   "description": "General ledger account numbers, descriptions, and account type."
+  },
+  {
+   "name": "General Journal",
+   "description": "Posted general ledger transactions displayed in journal format (showing debits and credits)."
+  },
+  {
+   "name": "General Ledger",
+   "description": "Transactions in each account for the date or period range you select."
+  },
+  {
+   "name": "General Ledger Trial Balance",
+   "description": "Account balances as of the date or period you select."
+  },
+  {
+   "name": "Transaction Detail Report",
+   "description": "All transactions matching your search criteria."
+  },
+  {
+   "name": "Working Trial Balance",
+   "description": "Worksheet to make adjustments to account balances."
+  }
+ ],
+ "financial_statements": [
+  {
+   "name": "<Standard> Balance Sheet",
+   "description": "Standard Balance Sheet showing assets, liabilities, and capital."
+  },
+  {
+   "name": "<Standard> Balance Sheet/Budg.",
+   "description": "Assets, liabilities, and capital as of a specific date and the corresponding budget balances."
+  },
+  {
+   "name": "<Standard> Cash Flow",
+   "description": "Cash receipts, cash payments, and change in cash over a specified time."
+  },
+  {
+   "name": "<Standard> GL Account Summary",
+   "description": "Beginning balance, activity, and ending balances."
+  },
+  {
+   "name": "<Standard> Income - 12 Period",
+   "description": "Income and expenses for companies that use 12 periods per fiscal year."
+  },
+  {
+   "name": "<Standard> Income 2 yrs",
+   "description": "Income and expenses for the current period and year-to-date for this year and last year."
+  },
+  {
+   "name": "<Standard> Income Stmnt",
+   "description": "Income and expenses for the current period and the year-to-date, including percentage of total per balance."
+  },
+  {
+   "name": "<Standard> Income/2 Budget-Per",
+   "description": "Compares period income and expenses to two budgets."
+  },
+  {
+   "name": "<Standard> Income/2 Budget-YTD",
+   "description": "Compares year-to-date income and expenses to two budgets."
+  },
+  {
+   "name": "<Standard> Income/Budget",
+   "description": "Compares period and year-to-date income and expenses to budgeted amounts."
+  },
+  {
+   "name": "<Standard> Income/Budget-Per",
+   "description": "Compares period income and expenses to the budgeted amounts and to actual amounts from last year."
+  },
+  {
+   "name": "<Standard> Income/Budget-YTD",
+   "description": "Compares period income and expenses to the year-to-date budgeted amounts and to actual amounts from last year."
+  },
+  {
+   "name": "<Standard> Income/Earnings",
+   "description": "Combines the Income Statement and Statement of Retained Earnings for the current period and year-to-date."
+  },
+  {
+   "name": "<Standard> Retained Earnings",
+   "description": "Shows the Statement of Retained Earnings for the current period and year-to-date."
+  },
+  {
+   "name": "<Standard> Stmnt Changes",
+   "description": "Statement of changes in financial position for the current period and year-to-date."
+  }
+ ],
+ "notes": "Trial Balance lives under General Ledger, not Financial Statements. The Financial Statement Wizard link sits at the top of the right-hand list.",
+ "unverified": "the remaining ten categories' report lists are not captured yet"
+}

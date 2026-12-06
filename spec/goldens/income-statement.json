@@ -1,0 +1,72 @@
+{
+ "capture": [
+  "p-131-golden-income-statement.png",
+  "p-132-golden-income-statement-page-end.png"
+ ],
+ "report": "<Standard> Income Stmnt, Financial Statements",
+ "company": "SYNTHETIC PARITY FIXTURE (synthetic; fixture has no transactions, so every amount is 0.00)",
+ "source": "captured in the offline reference and read off the screen",
+ "header": [
+  "SYNTHETIC PARITY FIXTURE",
+  "Income Statement",
+  "For the Twelve Months Ending December 31, 2026"
+ ],
+ "columns": [
+  "",
+  "Current Month",
+  "",
+  "Year to Date"
+ ],
+ "column_rules": "each column is a pair: the amount, then a second amount four spaces to its right; totals carry a leading \"$\" on the first line of the pair only",
+ "sections": [
+  {
+   "heading": "Revenues",
+   "rows": [
+    "Professional Fees",
+    "Sales of Materials",
+    "Interest Income",
+    "Finance Charge Income",
+    "Other Income",
+    "Sales/Fees Discounts"
+   ],
+   "total": "Total Revenues"
+  },
+  {
+   "heading": "Cost of Sales",
+   "rows": [
+    "Cost of Sales",
+    "Cost of Sales-Salary & Wage",
+    "Inventory Adjustments"
+   ],
+   "total": "Total Cost of Sales"
+  },
+  {
+   "heading": "",
+   "rows": [
+    "Gross Profit"
+   ],
+   "total": null
+  },
+  {
+   "heading": "Expenses",
+   "rows": [
+    "Wage Expense",
+    "Employee Benefit Programs Exp",
+    "Payroll Tax Expense",
+    "Bad Debt Expense",
+    "Income Tax Expense",
+    "Other Taxes Expense",
+    "Rent or Lease Expense",
+    "Maintenance & Repairs Expense",
+    "Utilities Expense",
+    "Office Supplies Expense",
+    "Telephone Expense",
+    "Other Office Expense"
+   ],
+   "total": "Total Expenses"
+  }
+ ],
+ "totals_rule": "each subtotal is drawn as a single underline above the figure; grand totals as a double underline",
+ "footer": "no page footer when Print Page Numbers is off; page two repeats the company name, report name and column headings only",
+ "unverified": "the rows after Other Office Expense were not scrolled into view"
+}
