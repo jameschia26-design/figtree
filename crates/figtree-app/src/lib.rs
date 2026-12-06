@@ -744,7 +744,7 @@ impl Shell {
             &mut self.db,
             &employees,
             &accounts,
-            &form.date.trim().to_string(),
+            form.date.trim(),
             period,
             &reference,
         ) {
