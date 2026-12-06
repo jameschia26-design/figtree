@@ -17,3 +17,5 @@ captures/
 
 out/
 /reference/
+__pycache__/
+*.pyc

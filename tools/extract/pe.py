@@ -157,29 +157,78 @@ def parse_dialog(data):
     }
 
 
+def _run(data, i):
+    """Length of a printable UTF-16LE run starting at i."""
+    n = 0
+    while i + 1 < len(data):
+        ch = data[i] | (data[i + 1] << 8)
+        if ch == 0:
+            return n
+        if not (32 <= ch < 0x3000):
+            return 0
+        n += 1
+        i += 2
+    return 0
+
+
+def _is_shortcut(data, j):
+    """True for accelerators stored as their own string ("Ctrl+O", "F7")."""
+    n = _run(data, j)
+    text = data[j : j + 2 * n].decode("utf-16le", "replace")
+    if text.startswith("\t"):
+        return True
+    import re
+
+    return bool(re.fullmatch(r"(Ctrl\+\w+|Shift\+\w+|Alt\+\w+|F\d{1,2}|Del)", text))
+
+
 def parse_menu(data):
     """Return the menu tree as nested items.
 
-    Windows MENU resource: flags word, optional id, UTF-16 text, aligned.
+    Peachtree's MENU resources are not byte-exact MENUITEMTEMPLATEs: between
+    items they carry extra padding and a help id. Items are therefore located
+    by structure: a word whose bits are all valid menu flags, followed within
+    eight bytes by a printable UTF-16 text run. Hierarchy comes from MF_POPUP
+    and MF_END.
     """
-    if struct.unpack_from("<H", data, 0)[0] == 0:
+    if len(data) < 6:
         return {"format": "menu", "items": []}
-    p = 4
-    root = {"items": []}
-    stack = [root]
-    while p + 2 <= len(data):
-        flags = struct.unpack_from("<H", data, p)[0]
-        p += 2
+    valid = 0x01FF
+    i = 4
+    depth = 0
+    levels = [[]]
+    while i + 3 < len(data):
+        flags = int.from_bytes(data[i : i + 2], "little")
+        if flags & ~valid:
+            i += 2
+            continue
         popup = bool(flags & 0x10)
+        text_at = None
+        if popup:
+            for shift in (4, 2, 6, 8):
+                j = i + shift
+                if j + 2 <= len(data) and _run(data, j) > 0:
+                    text_at = j
+                    break
+        else:
+            # Non-popup items carry an id word after the flags.
+            for shift in (4, 6):
+                j = i + shift
+                if j + 2 > len(data):
+                    break
+                idw = int.from_bytes(data[j - 2 : j], "little")
+                if idw and _run(data, j) > 0 and not _is_shortcut(data, j):
+                    text_at = j
+                    break
+        if text_at is None:
+            i += 2
+            continue
         mid = None
-        if not popup:
-            mid = struct.unpack_from("<H", data, p)[0]
-            p += 2
-        e = p
-        while struct.unpack_from("<H", data, e)[0]:
-            e += 2
-        text = data[p:e].decode("utf-16le")
-        p = (e + 2 + 3) & ~3
+        if not popup and text_at == i + 4:
+            mid = int.from_bytes(data[i + 2 : i + 4], "little")
+        n = _run(data, text_at)
+        text = data[text_at : text_at + 2 * n].decode("utf-16le")
+        i = text_at + 2 * n + 2
         item = {
             "text": text,
             "flags": flags,
@@ -189,16 +238,17 @@ def parse_menu(data):
         }
         if mid is not None:
             item["id"] = mid
-        stack[-1]["items"].append(item)
         if popup:
             item["items"] = []
-            stack.append(item)
-        if flags & 0x80:  # MF_END
-            if len(stack) > 1:
-                stack.pop()
-            else:
-                break
-    return {"format": "menu", "items": root["items"]}
+        while len(levels) > depth + 1:
+            levels.pop()
+        levels[depth].append(item)
+        if popup:
+            depth += 1
+            levels.append(item["items"])
+        if flags & 0x80:
+            depth = max(0, depth - 1)
+    return {"format": "menu", "items": levels[0]}
 
 
 def parse_stringtable(name, data):
