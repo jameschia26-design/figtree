@@ -22,8 +22,105 @@
   {
    "text": "Maintain",
    "kind": "submenu",
-   "captured": false,
-   "items": []
+   "captured": true,
+   "items": [
+    {
+     "text": "Customers/Prospects...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "Vendors...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "Employees/Sales Reps...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "",
+     "kind": "separator"
+    },
+    {
+     "text": "Payroll",
+     "kind": "submenu",
+     "captured": false
+    },
+    {
+     "text": "Chart of Accounts...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "Budgets...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "",
+     "kind": "separator"
+    },
+    {
+     "text": "Inventory Items...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "Item Prices...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "",
+     "kind": "separator"
+    },
+    {
+     "text": "Job Costs",
+     "kind": "submenu",
+     "captured": false
+    },
+    {
+     "text": "Fixed Assets",
+     "kind": "submenu",
+     "captured": false
+    },
+    {
+     "text": "",
+     "kind": "separator"
+    },
+    {
+     "text": "Company Information...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "Memorized Transactions",
+     "kind": "submenu",
+     "captured": false
+    },
+    {
+     "text": "Default Information",
+     "kind": "submenu",
+     "captured": false
+    },
+    {
+     "text": "",
+     "kind": "separator"
+    },
+    {
+     "text": "Sales Taxes...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "Users...",
+     "kind": "item",
+     "captured": true
+    }
+   ],
+   "source": "captures: Maintain menu"
   },
   {
    "text": "Tasks",
@@ -146,7 +243,7 @@
      "kind": "item"
     },
     {
-     "text": "Assemblies",
+     "text": "Assemblies...",
      "kind": "submenu",
      "captured": false
     },
@@ -198,7 +295,104 @@
    "text": "Reports & Forms",
    "kind": "submenu",
    "captured": false,
-   "items": []
+   "items": [
+    {
+     "text": "Forms",
+     "kind": "submenu",
+     "captured": true,
+     "source": "captures: Reports & Forms > Forms",
+     "items": [
+      {
+       "text": "Accounts Receivable...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Accounts Payable...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Payroll...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "General Ledger...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Financial Statements...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Inventory...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Jobs...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Account Reconciliation...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Time/Expense...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Company...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "",
+       "kind": "separator"
+      },
+      {
+       "text": "Crystal Reports...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Internal Accounting Review...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Daily Register...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "",
+       "kind": "separator"
+      },
+      {
+       "text": "Report Groups...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Report Styles...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Crystal Report Designer...",
+       "kind": "item",
+       "captured": true
+      }
+     ]
+    }
+   ]
   },
   {
    "text": "Services",

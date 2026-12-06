@@ -930,7 +930,22 @@ form:VLB01030.FRM,form,Data1.cab,VLB01030.FRM,"Use this with continuous feed lab
 menu:File,menu,capture,File,File,spec,not transcribed
 menu:Edit,menu,capture,Edit,Edit,spec,not transcribed
 menu:Lists,menu,capture,Lists,Lists,spec,not transcribed
-menu:Maintain,menu,capture,Maintain,Maintain,spec,not transcribed
+menu:Maintain,menu,capture,Maintain,Maintain,captured,20 items
+menu:Maintain/Customers/Prospects...,menu,capture,Maintain/Customers/Prospects...,Customers/Prospects...,captured,item
+menu:Maintain/Vendors...,menu,capture,Maintain/Vendors...,Vendors...,captured,item
+menu:Maintain/Employees/Sales Reps...,menu,capture,Maintain/Employees/Sales Reps...,Employees/Sales Reps...,captured,item
+menu:Maintain/Payroll,menu,capture,Maintain/Payroll,Payroll,captured,submenu
+menu:Maintain/Chart of Accounts...,menu,capture,Maintain/Chart of Accounts...,Chart of Accounts...,captured,item
+menu:Maintain/Budgets...,menu,capture,Maintain/Budgets...,Budgets...,captured,item
+menu:Maintain/Inventory Items...,menu,capture,Maintain/Inventory Items...,Inventory Items...,captured,item
+menu:Maintain/Item Prices...,menu,capture,Maintain/Item Prices...,Item Prices...,captured,item
+menu:Maintain/Job Costs,menu,capture,Maintain/Job Costs,Job Costs,captured,submenu
+menu:Maintain/Fixed Assets,menu,capture,Maintain/Fixed Assets,Fixed Assets,captured,submenu
+menu:Maintain/Company Information...,menu,capture,Maintain/Company Information...,Company Information...,captured,item
+menu:Maintain/Memorized Transactions,menu,capture,Maintain/Memorized Transactions,Memorized Transactions,captured,submenu
+menu:Maintain/Default Information,menu,capture,Maintain/Default Information,Default Information,captured,submenu
+menu:Maintain/Sales Taxes...,menu,capture,Maintain/Sales Taxes...,Sales Taxes...,captured,item
+menu:Maintain/Users...,menu,capture,Maintain/Users...,Users...,captured,item
 menu:Tasks,menu,capture,Tasks,Tasks,captured,35 items
 menu:Tasks/Quotes/Sales Orders/Proposals,menu,capture,Tasks/Quotes/Sales Orders/Proposals,Quotes/Sales Orders/Proposals,captured,submenu
 menu:Tasks/Sales/Invoicing...,menu,capture,Tasks/Sales/Invoicing...,Sales/Invoicing...,captured,item
@@ -954,7 +969,7 @@ menu:Tasks/Select for Payroll Entry...,menu,capture,Tasks/Select for Payroll Ent
 menu:Tasks/Payroll Entry...,menu,capture,Tasks/Payroll Entry...,Payroll Entry...,captured,item
 menu:Tasks/General Journal Entry...,menu,capture,Tasks/General Journal Entry...,General Journal Entry...,captured,item
 menu:Tasks/Inventory Adjustments...,menu,capture,Tasks/Inventory Adjustments...,Inventory Adjustments...,captured,item
-menu:Tasks/Assemblies,menu,capture,Tasks/Assemblies,Assemblies,captured,submenu
+menu:Tasks/Assemblies...,menu,capture,Tasks/Assemblies...,Assemblies...,captured,submenu
 menu:Tasks/Account Reconciliation...,menu,capture,Tasks/Account Reconciliation...,Account Reconciliation...,captured,item
 menu:Tasks/Void Checks...,menu,capture,Tasks/Void Checks...,Void Checks...,captured,item
 menu:Tasks/Write Letters,menu,capture,Tasks/Write Letters,Write Letters,captured,submenu
@@ -962,7 +977,24 @@ menu:Tasks/Action Items...,menu,capture,Tasks/Action Items...,Action Items...,ca
 menu:Tasks/System,menu,capture,Tasks/System,System,captured,submenu
 menu:Analysis,menu,capture,Analysis,Analysis,spec,not transcribed
 menu:Options,menu,capture,Options,Options,spec,not transcribed
-menu:Reports & Forms,menu,capture,Reports & Forms,Reports & Forms,spec,not transcribed
+menu:Reports & Forms,menu,capture,Reports & Forms,Reports & Forms,spec,1 items
+menu:Reports & Forms/Forms,menu,capture,Reports & Forms/Forms,Forms,spec,submenu
+menu:Reports & Forms/Forms/Accounts Receivable...,menu,capture,Reports & Forms/Forms/Accounts Receivable...,Accounts Receivable...,captured,item
+menu:Reports & Forms/Forms/Accounts Payable...,menu,capture,Reports & Forms/Forms/Accounts Payable...,Accounts Payable...,captured,item
+menu:Reports & Forms/Forms/Payroll...,menu,capture,Reports & Forms/Forms/Payroll...,Payroll...,captured,item
+menu:Reports & Forms/Forms/General Ledger...,menu,capture,Reports & Forms/Forms/General Ledger...,General Ledger...,captured,item
+menu:Reports & Forms/Forms/Financial Statements...,menu,capture,Reports & Forms/Forms/Financial Statements...,Financial Statements...,captured,item
+menu:Reports & Forms/Forms/Inventory...,menu,capture,Reports & Forms/Forms/Inventory...,Inventory...,captured,item
+menu:Reports & Forms/Forms/Jobs...,menu,capture,Reports & Forms/Forms/Jobs...,Jobs...,captured,item
+menu:Reports & Forms/Forms/Account Reconciliation...,menu,capture,Reports & Forms/Forms/Account Reconciliation...,Account Reconciliation...,captured,item
+menu:Reports & Forms/Forms/Time/Expense...,menu,capture,Reports & Forms/Forms/Time/Expense...,Time/Expense...,captured,item
+menu:Reports & Forms/Forms/Company...,menu,capture,Reports & Forms/Forms/Company...,Company...,captured,item
+menu:Reports & Forms/Forms/Crystal Reports...,menu,capture,Reports & Forms/Forms/Crystal Reports...,Crystal Reports...,captured,item
+menu:Reports & Forms/Forms/Internal Accounting Review...,menu,capture,Reports & Forms/Forms/Internal Accounting Review...,Internal Accounting Review...,captured,item
+menu:Reports & Forms/Forms/Daily Register...,menu,capture,Reports & Forms/Forms/Daily Register...,Daily Register...,captured,item
+menu:Reports & Forms/Forms/Report Groups...,menu,capture,Reports & Forms/Forms/Report Groups...,Report Groups...,captured,item
+menu:Reports & Forms/Forms/Report Styles...,menu,capture,Reports & Forms/Forms/Report Styles...,Report Styles...,captured,item
+menu:Reports & Forms/Forms/Crystal Report Designer...,menu,capture,Reports & Forms/Forms/Crystal Report Designer...,Crystal Report Designer...,captured,item
 menu:Services,menu,capture,Services,Services,spec,not transcribed
 menu:Window,menu,capture,Window,Window,spec,not transcribed
 menu:Help,menu,capture,Help,Help,spec,not transcribed
