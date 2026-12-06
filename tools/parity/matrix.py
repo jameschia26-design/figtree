@@ -60,6 +60,15 @@ def rows():
                            "captured" if node.get("captured") else "spec",
                            item.get("kind", "item") + (", disabled" if item.get("disabled") else "")]
                     stack.append((full, item))
+    screen_dir = os.path.join(SPEC, "screens")
+    if os.path.isdir(screen_dir):
+        for name in sorted(os.listdir(screen_dir)):
+            if not name.endswith(".json"):
+                continue
+            doc = json.load(open(os.path.join(screen_dir, name)))
+            yield [f"screen:{name[:-5]}", "screen", "capture", doc.get("capture", ""),
+                   doc.get("title", ""), "captured",
+                   f"{len(doc.get('fields', []))} fields, {len(doc.get('buttons', []))} buttons"]
     for name in sorted(os.listdir(CAPTURES)) if os.path.isdir(CAPTURES) else []:
         if not name.startswith("p-") or not name.endswith(".png"):
             continue
