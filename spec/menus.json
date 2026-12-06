@@ -1,0 +1,562 @@
+{
+ "Pchapp32.dll:25024": {
+  "format": "menu",
+  "items": []
+ },
+ "Pchapp32.dll:25025": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:100": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:128": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:3519": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:3532": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:3535": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:3536": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:3537": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:866": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:870": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:ANALYSISMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:CCMVOIDMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:FORMSEDITMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:INVVOIDMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:JOBCOSTSMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:JRNLLEMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:JRNLMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:JRNLMENUNOSTORED": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:JRNLMENU_NOAUH": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:JRNLMENU_NOAUH_NOSTORED": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:JRNLSERIALNUMBERSMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:LISTJOBCOSTSMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MBATTACH": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MBBANK": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MBCHARTHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MBCLEAR": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MBCUSTOMERCREDITMEMOHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MBCUSTOMERHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MBERASE": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MBEXPORTREPORT": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MBHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MBITEMLINE": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MBITEMRETURN": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MBITEMSHIP": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MBLIST": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MBMAINTENANCEHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MBMAINTENANCENOCUSTOMHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MBOPEN": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MBPURCHASEORDERHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MBQUOTESALESORDERHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MBRECEIPTHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MBREPORTS": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MBREPORTSELECTORHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MBRPTHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MBSALESINVOICINGHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MBSALESTAXHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MBTASKHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MBTASKNOGLHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MBVENDORHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MBWORKTICKETHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MENU_FRW_CONTEXT": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MENU_FRW_CONTEXT_MULTI": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MENU_FRW_TEXTBTN": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:MGREDITMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:POSTGL": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:PRINTFILTER": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:PRINTFILTER_POSTAGE": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:PRINTRPT": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:PRINTRPT_POSTAGE": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:PRINTRPT_SELEMP": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:PRINTRPT_SELPAY": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:PRINTRPT_SELPB": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:PRINTRPT_SELPO": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:SELECTFORPAYMENT": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:TICKETEDITMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:TICKETLINEMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:TICKETLISTMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:TICKETTASKMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:WORKFLOWLISTMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "pawlegacy.dll:WORKFLOWMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:100": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:128": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:3519": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:3532": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:3535": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:3536": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:3537": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:866": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:870": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:ANALYSISMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:CCMVOIDMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:FORMSEDITMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:INVVOIDMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:JOBCOSTSMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:JRNLLEMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:JRNLMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:JRNLMENUNOSTORED": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:JRNLMENU_NOAUH": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:JRNLMENU_NOAUH_NOSTORED": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:JRNLSERIALNUMBERSMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:LISTJOBCOSTSMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MBATTACH": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MBBANK": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MBCHARTHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MBCLEAR": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MBCUSTOMERCREDITMEMOHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MBCUSTOMERHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MBERASE": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MBEXPORTREPORT": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MBHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MBITEMLINE": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MBITEMRETURN": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MBITEMSHIP": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MBLIST": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MBMAINTENANCEHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MBMAINTENANCENOCUSTOMHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MBOPEN": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MBPURCHASEORDERHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MBQUOTESALESORDERHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MBRECEIPTHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MBREPORTS": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MBREPORTSELECTORHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MBRPTHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MBSALESINVOICINGHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MBSALESTAXHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MBTASKHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MBTASKNOGLHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MBVENDORHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MBWORKTICKETHELP": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MENU_FRW_CONTEXT": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MENU_FRW_CONTEXT_MULTI": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MENU_FRW_TEXTBTN": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:MGREDITMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:POSTGL": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:PRINTFILTER": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:PRINTFILTER_POSTAGE": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:PRINTRPT": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:PRINTRPT_POSTAGE": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:PRINTRPT_SELEMP": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:PRINTRPT_SELPAY": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:PRINTRPT_SELPB": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:PRINTRPT_SELPO": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:SELECTFORPAYMENT": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:TICKETEDITMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:TICKETLINEMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:TICKETLISTMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:TICKETTASKMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:WORKFLOWLISTMENU": {
+  "format": "menu",
+  "items": []
+ },
+ "sppeachw.dll:WORKFLOWMENU": {
+  "format": "menu",
+  "items": []
+ }
+}

@@ -1,0 +1,24 @@
+[package]
+name = "figtree-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow = "1"
+egui = "0.32"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+image = { version = "0.25", default-features = false, features = ["png"] }
+egui_kittest = { version = "0.32", features = ["wgpu"], optional = true }
+
+[features]
+renderer = ["egui_kittest"]
+
+[[bin]]
+name = "render-dialog"
+path = "src/bin/render_dialog.rs"
+required-features = ["renderer"]
+
+[dev-dependencies]
+egui_kittest = { version = "0.32", features = ["wgpu", "snapshot"] }

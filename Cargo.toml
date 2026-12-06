@@ -1,0 +1,8 @@
+[workspace]
+resolver = "2"
+members = ["crates/figtree-ui", "crates/figtree-parity"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2021"
+license = "MIT"
