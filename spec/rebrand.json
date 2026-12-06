@@ -1,41 +1,61 @@
 {
-  "note": "Single rewrite table for user-visible vendor naming.",
-  "rules": [
-    {
-      "pattern": "Peachtree Accounting",
-      "replace": "Figtree"
-    },
-    {
-      "pattern": "Peachtree Complete Accounting",
-      "replace": "Figtree"
-    },
-    {
-      "pattern": "Peachtree Premium Accounting",
-      "replace": "Figtree"
-    },
-    {
-      "pattern": "Peachtree Quantum",
-      "replace": "Figtree"
-    },
-    {
-      "pattern": "Peachtree",
-      "replace": "Figtree"
-    },
-    {
-      "pattern": "Sage Software",
-      "replace": "Figtree"
-    },
-    {
-      "pattern": "\\bSage\\b",
-      "replace": "Figtree"
-    },
-    {
-      "pattern": "www\\.figtree\\.com",
-      "replace": ""
-    },
-    {
-      "pattern": "\\bfigtree\\.com\\b",
-      "replace": ""
-    }
-  ]
+ "note": "Single rewrite table for user-visible vendor naming.",
+ "rules": [
+  {
+   "pattern": "www.peachtree.com",
+   "replace": ""
+  },
+  {
+   "pattern": "www.sage.com",
+   "replace": ""
+  },
+  {
+   "pattern": "peachtree.com",
+   "replace": ""
+  },
+  {
+   "pattern": "sage.com",
+   "replace": ""
+  },
+  {
+   "pattern": "PeachSync",
+   "replace": "Figtree Sync"
+  },
+  {
+   "pattern": "Peachtree Accounting",
+   "replace": "Figtree"
+  },
+  {
+   "pattern": "Peachtree Complete Accounting",
+   "replace": "Figtree"
+  },
+  {
+   "pattern": "Peachtree Premium Accounting",
+   "replace": "Figtree"
+  },
+  {
+   "pattern": "Peachtree Quantum",
+   "replace": "Figtree"
+  },
+  {
+   "pattern": "Peachtree",
+   "replace": "Figtree"
+  },
+  {
+   "pattern": "Sage Software",
+   "replace": "Figtree"
+  },
+  {
+   "pattern": "\\bSage\\b",
+   "replace": "Figtree"
+  },
+  {
+   "pattern": "www\\.figtree\\.com",
+   "replace": ""
+  },
+  {
+   "pattern": "\\bfigtree\\.com\\b",
+   "replace": ""
+  }
+ ]
 }

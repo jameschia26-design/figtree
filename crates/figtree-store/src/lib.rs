@@ -360,11 +360,14 @@ impl CompanyDb {
     /// the same store so the payroll wizard and any future screen can add their
     /// own keys without a schema change.
     pub fn set_setting(&self, key: &str, value: &str) -> Result<(), StoreError> {
-        self.conn.execute(
+        let tx = self.conn.unchecked_transaction()?;
+        tx.execute(
             "INSERT INTO meta(key,value) VALUES(?1,?2)
              ON CONFLICT(key) DO UPDATE SET value=excluded.value",
             params![format!("setting.{key}"), value],
         )?;
+        audit(&tx, "save", "setting", key)?;
+        tx.commit()?;
         Ok(())
     }
 
