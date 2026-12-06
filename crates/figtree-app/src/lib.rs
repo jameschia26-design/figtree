@@ -3,6 +3,8 @@
 //! Menu labels and structure come from `spec/menus/app.json`, screen tasks from
 //! `spec/screens/*.json`, list columns from `spec/views.json` and window layout
 //! from `spec/dialogs.json`. Nothing here is hand-written where a spec exists.
+pub mod restore;
+
 use figtree_reports::Column;
 use figtree_ui::Dialog;
 use serde::Deserialize;
