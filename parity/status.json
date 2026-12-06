@@ -82,5 +82,13 @@
  "cap:p-253-trial-balance-with-data.png": {
   "status": "captured",
   "notes": "General Ledger Trial Balance with the fixture postings"
+ },
+ "sppeachw.dll:140": {
+  "status": "built",
+  "notes": "Receipts window built in crates/figtree-app/src/settlement.rs from capture p-258; posts a receipt and applies the oldest invoice"
+ },
+ "sppeachw.dll:139": {
+  "status": "built",
+  "notes": "Payments window built in crates/figtree-app/src/settlement.rs; posts a payment and applies the oldest bill"
  }
 }

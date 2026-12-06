@@ -39,6 +39,15 @@ pub struct PartyRecord {
     pub inactive: bool,
 }
 
+/// Which way money moved when a party settled up.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Settlement {
+    /// A customer paid, so an invoice is applied.
+    Receipt,
+    /// We paid a vendor, so a bill is applied.
+    Payment,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum DocumentKind {
     Invoice,
@@ -292,6 +301,64 @@ impl CompanyDb {
             });
         }
         Ok(out)
+    }
+
+    /// What kind of settlement a party is getting.
+    pub fn post_settlement(
+        &mut self,
+        kind: Settlement,
+        party: Uuid,
+        date: Date,
+        reference: &str,
+        amount: Cents,
+        accounts: &figtree_core::posting::PostingAccounts,
+    ) -> Result<Payment, StoreError> {
+        let wanted = match kind {
+            Settlement::Receipt => DocumentKind::Invoice,
+            Settlement::Payment => DocumentKind::Bill,
+        };
+        let mut open: Vec<Document> = self
+            .documents()?
+            .into_iter()
+            .filter(|record| record.kind == wanted && record.document.party == party)
+            .map(|record| record.document)
+            .filter(|document| document.outstanding() > Cents::ZERO)
+            .collect();
+        open.sort_by_key(|document| (document.date, document.id));
+        let mut payment = Payment::new(party, date, amount);
+        let mut left = amount;
+        for document in &open {
+            if left <= Cents::ZERO {
+                break;
+            }
+            let take = left.min(document.outstanding());
+            payment.apply_to(document.id, take);
+            left -= take;
+        }
+        let period = self.period_for(date)?;
+        let entry = match kind {
+            Settlement::Receipt => figtree_core::posting::ar_receipt(
+                accounts,
+                &crate::subledger::date_string(date),
+                period,
+                reference,
+                &party.to_string()[..8],
+                amount,
+                Cents::ZERO,
+            )?,
+            Settlement::Payment => figtree_core::posting::ap_payment(
+                accounts,
+                &crate::subledger::date_string(date),
+                period,
+                reference,
+                &party.to_string()[..8],
+                amount,
+                Cents::ZERO,
+            )?,
+        };
+        self.apply_payment(&payment)?;
+        self.save_journal(&entry)?;
+        Ok(payment)
     }
 
     /// Validates the whole payment against open documents first, so a rejected

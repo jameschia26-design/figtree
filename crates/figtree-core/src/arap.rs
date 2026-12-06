@@ -14,9 +14,24 @@ pub struct Date {
 }
 
 impl Date {
-    /// Parses `YYYY-MM-DD`.
+    /// Parses a date the way the reference's fields accept one: `YYYY-MM-DD`,
+    /// `M/D/YY` or `M/D/YYYY`, the last two being what a user types.
     pub fn parse(s: &str) -> Result<Self, ArapError> {
         let bad = || ArapError::BadDate(s.to_string());
+        if s.contains('/') {
+            let parts: Vec<&str> = s.split('/').collect();
+            if parts.len() != 3 {
+                return Err(bad());
+            }
+            let month: u8 = parts[0].trim().parse().map_err(|_| bad())?;
+            let day: u8 = parts[1].trim().parse().map_err(|_| bad())?;
+            let raw: i32 = parts[2].trim().parse().map_err(|_| bad())?;
+            let year = if raw < 100 { 2000 + raw } else { raw };
+            if !(1..=12).contains(&month) || day == 0 || day > days_in_month(year, month) {
+                return Err(bad());
+            }
+            return Ok(Self { year, month, day });
+        }
         let mut parts = s.split('-');
         let (Some(y), Some(m), Some(d), None) =
             (parts.next(), parts.next(), parts.next(), parts.next())

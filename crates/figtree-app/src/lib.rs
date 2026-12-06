@@ -11,6 +11,7 @@ pub mod payroll_run;
 pub mod payroll_setup;
 pub mod restore;
 pub mod selector;
+pub mod settlement;
 pub mod status;
 
 use figtree_reports::Column;
@@ -157,6 +158,7 @@ enum Body {
     CustomerDefaults(Box<party_defaults::CustomerDefaults>, usize),
     VendorDefaults(Box<party_defaults::VendorDefaults>, usize),
     Selector(Box<selector::SelectorState>),
+    Settlement(Box<settlement::SettlementForm>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -293,7 +295,7 @@ impl ReportKind {
             Some(Self::ChartOfAccounts)
         } else if l.contains("cash account register") {
             Some(Self::CashAccountRegister)
-        } else if l.contains("cash receipts journal") {
+        } else if l.contains("cash receipts journal") && l.contains("journal") {
             Some(Self::CashReceiptsJournal)
         } else if l.contains("cash requirements") {
             Some(Self::CashRequirements)
@@ -696,8 +698,24 @@ impl Shell {
                         let catalogue = self.catalogue.clone();
                         selector::draw(ui, &catalogue, state);
                     }
+                    Body::Settlement(form) => settlement::draw_settlement(ui, form),
                 });
             w.open = open;
+        }
+        // A settlement window lists the party's open documents once a party is
+        // typed, the way the reference fills its Apply to Invoices grid.
+        let pending: Vec<usize> = self
+            .windows
+            .iter()
+            .enumerate()
+            .filter(|(_, window)| {
+                matches!(&window.body, Body::Settlement(form)
+                    if form.open.is_empty() && !form.party.trim().is_empty())
+            })
+            .map(|(index, _)| index)
+            .collect();
+        for index in pending {
+            self.load_settlement_open_items(index);
         }
         let mut open_record: Option<(bool, usize)> = None;
         for w in &mut self.windows {
@@ -1050,6 +1068,128 @@ impl Shell {
             .unwrap_or(0)
     }
 
+    /// Opens the Receipts or Payments window with the party's open documents.
+    pub fn open_settlement(&mut self, kind: settlement::Kind) {
+        let (number, description) = self
+            .db
+            .chart()
+            .ok()
+            .and_then(|chart| {
+                chart
+                    .accounts()
+                    .iter()
+                    .find(|a| a.kind == figtree_core::account::AccountType::Cash)
+                    .map(|a| (a.number.clone(), a.description.clone()))
+            })
+            .unwrap_or_default();
+        let mut form = settlement::SettlementForm::new(kind, description);
+        form.cash_account_number = number;
+        self.windows.push(OpenWindow {
+            title: kind.title().to_string(),
+            body: Body::Settlement(Box::new(form)),
+            open: true,
+        });
+        self.status.message = kind.title().to_string();
+    }
+
+    /// Fills the open settlement window with the party's outstanding documents.
+    pub fn load_settlement_open_items(&mut self, index: usize) {
+        let Some(Body::Settlement(form)) = self
+            .windows
+            .get(index)
+            .map(|window| &window.body)
+            .filter(|_| index < self.windows.len())
+        else {
+            return;
+        };
+        let kind = form.kind.document_kind();
+        let wanted = form.party.clone();
+        let parties = self.db.parties().unwrap_or_default();
+        let Some(record) = parties.iter().find(|p| {
+            self.party_code(p, kind == figtree_store::subledger::DocumentKind::Bill) == wanted
+        }) else {
+            if let Body::Settlement(form) = &mut self.windows[index].body {
+                form.open.clear();
+            }
+            return;
+        };
+        let id = record.party.id;
+        let open: Vec<settlement::OpenDocument> = self
+            .db
+            .documents()
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|d| d.kind == kind && d.document.party == id)
+            .filter(|d| d.document.outstanding() > figtree_core::money::Cents::ZERO)
+            .map(|d| settlement::OpenDocument {
+                number: d.number.clone(),
+                date: d.document.date.us_short(),
+                due: d.document.due_date.us_short(),
+                outstanding: d.document.outstanding(),
+            })
+            .collect();
+        if let Body::Settlement(form) = &mut self.windows[index].body {
+            form.open = open;
+        }
+    }
+
+    /// Types into the open settlement window, for tests.
+    pub fn fill_settlement_for_test(
+        &mut self,
+        party: &str,
+        reference: &str,
+        date: &str,
+        amount: &str,
+    ) {
+        for window in &mut self.windows {
+            if let Body::Settlement(form) = &mut window.body {
+                form.party = party.into();
+                form.reference = reference.into();
+                form.date = date.into();
+                form.amount = amount.into();
+            }
+        }
+        let pending: Vec<usize> = self
+            .windows
+            .iter()
+            .enumerate()
+            .filter(|(_, window)| matches!(&window.body, Body::Settlement(_)))
+            .map(|(index, _)| index)
+            .collect();
+        for index in pending {
+            self.load_settlement_open_items(index);
+        }
+    }
+
+    /// Activates Save in the settlement window and returns its status or error.
+    pub fn save_settlement_for_test(&mut self) -> String {
+        let mut index = None;
+        for (position, window) in self.windows.iter().enumerate() {
+            if matches!(&window.body, Body::Settlement(_)) {
+                index = Some(position);
+            }
+        }
+        let Some(index) = index else {
+            return String::new();
+        };
+        self.save_settlement(index);
+        match &self.windows[index].body {
+            Body::Settlement(form) => form.error.clone().unwrap_or_else(|| "Posted".into()),
+            _ => String::new(),
+        }
+    }
+
+    /// How much of a numbered document is still open, for tests.
+    pub fn outstanding_for_test(&self, number: &str) -> String {
+        self.db
+            .documents()
+            .unwrap_or_default()
+            .into_iter()
+            .find(|document| document.number == number)
+            .map(|document| document.document.outstanding().display())
+            .unwrap_or_default()
+    }
+
     /// Selects a category and report in the report selector.
     pub fn select_report_for_test(&mut self, category: &str, report: &str) {
         for window in &mut self.windows {
@@ -1223,6 +1363,101 @@ impl Shell {
             self.save_customer(index);
         }
         self.handle_selector_display();
+        let mut save_settlement: Option<usize> = None;
+        for (index, window) in self.windows.iter().enumerate() {
+            if let Body::Settlement(form) = &window.body {
+                if form.save_requested {
+                    save_settlement = Some(index);
+                }
+            }
+        }
+        if let Some(index) = save_settlement {
+            self.save_settlement(index);
+        }
+    }
+
+    /// Posts the open receipt or payment, applying it to the oldest documents.
+    pub fn save_settlement(&mut self, index: usize) {
+        let Some(Body::Settlement(form)) = self.windows.get(index).map(|w| &w.body) else {
+            return;
+        };
+        let kind = form.kind;
+        let party_code = form.party.trim().to_string();
+        let reference = form.reference.trim().to_string();
+        let date_text = form.date.trim().to_string();
+        let cash = form.cash_account_number.clone();
+        let amount = match form.parsed_amount() {
+            Ok(amount) => amount,
+            Err(message) => {
+                if let Body::Settlement(form) = &mut self.windows[index].body {
+                    form.error = Some(message);
+                }
+                return;
+            }
+        };
+        let date = match figtree_core::arap::Date::parse(&date_text) {
+            Ok(date) => date,
+            Err(_) => {
+                if let Body::Settlement(form) = &mut self.windows[index].body {
+                    form.error = Some("Invalid date".to_string());
+                }
+                return;
+            }
+        };
+        let vendor = kind == settlement::Kind::Payment;
+        let parties = self.db.parties().unwrap_or_default();
+        let Some(record) = parties
+            .iter()
+            .find(|p| self.party_code(p, vendor) == party_code)
+        else {
+            if let Body::Settlement(form) = &mut self.windows[index].body {
+                form.error = Some(format!(
+                    "{} is not in the {} file.",
+                    party_code,
+                    if vendor { "vendor" } else { "customer" }
+                ));
+            }
+            return;
+        };
+        let party_id = record.party.id;
+        let Ok(chart) = self.db.chart() else {
+            return;
+        };
+        let Ok(mut accounts) = crate::invoice::posting_accounts(&chart) else {
+            if let Body::Settlement(form) = &mut self.windows[index].body {
+                form.error = Some("The company has no posting accounts.".into());
+            }
+            return;
+        };
+        if !cash.is_empty() {
+            accounts.bank = cash;
+        }
+        match self.db.post_settlement(
+            kind.settlement(),
+            party_id,
+            date,
+            &reference,
+            amount,
+            &accounts,
+        ) {
+            Ok(_) => {
+                self.status.message = "Posted".to_string();
+                if let Body::Settlement(form) = &mut self.windows[index].body {
+                    form.save_requested = false;
+                    form.error = None;
+                    form.party.clear();
+                    form.reference.clear();
+                    form.amount.clear();
+                    form.open.clear();
+                }
+            }
+            Err(error) => {
+                if let Body::Settlement(form) = &mut self.windows[index].body {
+                    form.save_requested = false;
+                    form.error = Some(error.to_string());
+                }
+            }
+        }
     }
 
     /// Answers the selector's Display button: a report we can build opens, the
@@ -1437,6 +1672,15 @@ impl Shell {
         }
         if let Some(kind) = ReportKind::from_label(plain) {
             self.open_report(kind);
+            return;
+        }
+        if plain == "Receipts" || plain == "Payments" {
+            let kind = if plain.starts_with("Receipts") {
+                settlement::Kind::Receipt
+            } else {
+                settlement::Kind::Payment
+            };
+            self.open_settlement(kind);
             return;
         }
         if plain.contains("Select a Report") {
