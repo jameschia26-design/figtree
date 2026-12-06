@@ -1,10 +1,22 @@
 //! Side-by-side layout checks: screenshot overlay diff and control inventory diff.
 //!
-//! Escaped, headless geometry checks for the parity matrix. Vendor captures are
-//! never committed; they are read from a local path given on the command line.
+//! Headless geometry checks for the parity matrix. Vendor captures are never
+//! committed; they are read from a local path given on the command line.
 use anyhow::{Context, Result};
 use image::{Rgba, RgbaImage};
+use serde::{Deserialize, Serialize};
 use std::{path::PathBuf, process::ExitCode};
+
+/// Where our render sits inside a VM capture.
+#[derive(Serialize, Deserialize, Debug, Clone)]
+struct Align {
+    scale: f32,
+    x: i32,
+    y: i32,
+    iw: u32,
+    ih: u32,
+    mae: f32,
+}
 
 fn main() -> ExitCode {
     match run() {
@@ -25,18 +37,40 @@ fn run() -> Result<ExitCode> {
             let a = flag(&rest, "--figtree").context("--figtree <png>")?;
             let b = flag(&rest, "--vm").context("--vm <png>")?;
             let out = flag(&rest, "--out").map(PathBuf::from);
-            let crop = flag(&rest, "--crop").and_then(|c| {
-                let p: Vec<u32> = c.split(',').filter_map(|n| n.trim().parse().ok()).collect();
-                (p.len() == 4).then(|| (p[0], p[1], p[2], p[3]))
-            });
-            let (ratio, size) = overlay(&a, &b, out.as_deref(), crop)?;
+            let align: Option<Align> = match flag(&rest, "--align") {
+                Some(p) => Some(serde_json::from_str(&std::fs::read_to_string(p)?)?),
+                None => None,
+            };
+            let crop = match flag(&rest, "--crop") {
+                Some(c) => {
+                    let p: Vec<u32> =
+                        c.split(',').filter_map(|n| n.trim().parse().ok()).collect();
+                    anyhow::ensure!(p.len() == 4, "--crop needs x,y,w,h");
+                    Some((p[0], p[1], p[2], p[3]))
+                }
+                None => None,
+            };
+            let (ratio, size) = overlay(&a, &b, out.as_deref(), align.as_ref(), crop)?;
             println!("mismatch {:.2}% over {}x{}", ratio * 100.0, size.0, size.1);
-            // Geometry parity gate: more than 12% differing pixels fails.
+            // Geometry gate: more than 12% differing pixels fails.
             Ok(if ratio <= 0.12 {
                 ExitCode::SUCCESS
             } else {
                 ExitCode::FAILURE
             })
+        }
+        "align" => {
+            let a = flag(&rest, "--figtree").context("--figtree <png>")?;
+            let b = flag(&rest, "--vm").context("--vm <png>")?;
+            let params = align(&a, &b)?;
+            println!(
+                "best scale {:.3} at ({}, {}), mean abs diff {:.1}",
+                params.scale, params.x, params.y, params.mae
+            );
+            if let Some(p) = flag(&rest, "--out") {
+                std::fs::write(p, serde_json::to_vec_pretty(&params)?)?;
+            }
+            Ok(ExitCode::SUCCESS)
         }
         "controls" => {
             let spec = flag(&rest, "--spec").context("--spec <dialogs.json>")?;
@@ -49,28 +83,49 @@ fn run() -> Result<ExitCode> {
 }
 
 fn usage() -> String {
-    "usage: figtree-parity diff --figtree a.png --vm b.png [--crop x,y,w,h] [--out diff.png] | \
+    "usage: figtree-parity diff --figtree a.png --vm b.png [--align align.json | --crop x,y,w,h] [--out diff.png] |
+     figtree-parity align --figtree a.png --vm b.png [--out align.json] |
      figtree-parity controls --spec spec/dialogs.json --id sppeachw.dll:138 --inventory drawn.json"
         .to_string()
 }
 
 fn flag(args: &[String], name: &str) -> Option<String> {
-    args.iter().position(|a| a == name).and_then(|i| args.get(i + 1)).cloned()
+    args.iter()
+        .position(|a| a == name)
+        .and_then(|i| args.get(i + 1))
+        .cloned()
 }
 
-/// Nearest-neighbour rescale of `b` onto `a`'s canvas, then classify pixels:
-/// green where both agree within tolerance, red where they differ.
 fn overlay(
     a_path: &str,
     b_path: &str,
     out: Option<&std::path::Path>,
+    align: Option<&Align>,
     crop: Option<(u32, u32, u32, u32)>,
 ) -> Result<(f32, (u32, u32))> {
     let a = image::open(a_path)?.to_rgba8();
     let full = image::open(b_path)?.to_rgba8();
-    let b0 = match crop {
-        Some((x, y, w, h)) => image::imageops::crop_imm(&full, x, y, w, h).to_image(),
-        None => full,
+    let b0 = if let Some(al) = align {
+        let w = (al.iw as f32 * al.scale).round() as u32;
+        let h = (al.ih as f32 * al.scale).round() as u32;
+        anyhow::ensure!(
+            al.x >= 0
+                && al.y >= 0
+                && al.x as u32 + w <= full.width()
+                && al.y as u32 + h <= full.height(),
+            "alignment window outside the capture"
+        );
+        image::imageops::resize(
+            &image::imageops::crop_imm(&full, al.x as u32, al.y as u32, w, h).to_image(),
+            a.width(),
+            a.height(),
+            image::imageops::FilterType::Triangle,
+        )
+    } else {
+        match crop {
+            Some((x, y, w, h)) => image::imageops::crop_imm(&full, x, y, w, h).to_image(),
+            None => full,
+        }
     };
     let (w, h) = a.dimensions();
     let b = if b0.dimensions() == (w, h) {
@@ -105,13 +160,95 @@ fn overlay(
     Ok((ratio, (w, h)))
 }
 
+/// Find the scale and offset that map our render onto the VM capture.
+///
+/// The window origin and the dialog-unit-to-pixel factor are both unknown, so
+/// this searches them together on a subsampled grayscale image, then refines.
+fn align(a_path: &str, b_path: &str) -> Result<Align> {
+    let a = image::open(a_path)?.to_luma8();
+    let b = image::open(b_path)?.to_luma8();
+    let (aw, ah) = a.dimensions();
+    anyhow::ensure!(aw > 0 && ah > 0, "empty render");
+    let bw = b.width() as i32;
+    let bh = b.height() as i32;
+    let mut best: Option<Align> = None;
+    let mut scale = 0.6f32;
+    while scale <= 1.81 {
+        let sw = (aw as f32 * scale) as i32;
+        let sh = (ah as f32 * scale) as i32;
+        if sw < 100 || sh < 60 || sw > bw || sh > bh {
+            scale += 0.05;
+            continue;
+        }
+        let mut y = 0;
+        while y <= bh - sh {
+            let mut x = 0;
+            while x <= bw - sw {
+                let mae = window_mae(&a, &b, scale, x, y);
+                if best.as_ref().is_none_or(|b| mae < b.mae) {
+                    best = Some(Align { scale, x, y, iw: aw, ih: ah, mae });
+                }
+                x += 8;
+            }
+            y += 8;
+        }
+        scale += 0.05;
+    }
+    let base = best.context("no scale fits the capture")?;
+    let mut best = base.clone();
+    for ds in [-0.02f32, 0.0, 0.02] {
+        for dy in -6..=6 {
+            for dx in -6..=6 {
+                let s = (base.scale + ds).max(0.3);
+                let x = base.x + dx;
+                let y = base.y + dy;
+                let sw = (aw as f32 * s) as i32;
+                let sh = (ah as f32 * s) as i32;
+                if x < 0 || y < 0 || x + sw > bw || y + sh > bh {
+                    continue;
+                }
+                let mae = window_mae(&a, &b, s, x, y);
+                if mae < best.mae {
+                    best = Align { scale: s, x, y, iw: aw, ih: ah, mae };
+                }
+            }
+        }
+    }
+    Ok(best)
+}
+
+fn window_mae(a: &image::GrayImage, b: &image::GrayImage, scale: f32, ox: i32, oy: i32) -> f32 {
+    let (aw, ah) = a.dimensions();
+    let mut sum = 0u64;
+    let mut n = 0u64;
+    let mut y = 0u32;
+    while y < ah {
+        let mut x = 0u32;
+        while x < aw {
+            let pa = a.get_pixel(x, y)[0] as i32;
+            let bx = ox + (x as f32 * scale) as i32;
+            let by = oy + (y as f32 * scale) as i32;
+            if bx >= 0 && by >= 0 && (bx as u32) < b.width() && (by as u32) < b.height() {
+                let pb = b.get_pixel(bx as u32, by as u32)[0] as i32;
+                sum += (pa - pb).unsigned_abs() as u64;
+                n += 1;
+            }
+            x += 4;
+        }
+        y += 4;
+    }
+    if n == 0 {
+        f32::MAX
+    } else {
+        sum as f32 / n as f32
+    }
+}
+
 /// Compare what the renderer drew against the template's control list.
 fn compare_controls(spec: &str, id: &str, inventory: &str) -> Result<ExitCode> {
     let spec_raw = std::fs::read_to_string(spec)?;
     let all: serde_json::Value = serde_json::from_str(&spec_raw)?;
-    let dlg = all
-        .get(id)
-        .with_context(|| format!("dialog {id} not in {spec}"))?;
+    let dlg = all.get(id).with_context(|| format!("dialog {id} not in {spec}"))?;
     let want: Vec<(u64, i64, i64, i64, i64)> = dlg["controls"]
         .as_array()
         .context("controls")?
@@ -145,6 +282,14 @@ fn compare_controls(spec: &str, id: &str, inventory: &str) -> Result<ExitCode> {
             eprintln!("control {cid} ({x},{y},{w},{h}) not drawn at its unit rectangle");
         }
     }
-    println!("{} template controls, {} not drawn as specified", want.len(), missing);
-    Ok(if missing == 0 { ExitCode::SUCCESS } else { ExitCode::FAILURE })
+    println!(
+        "{} template controls, {} not drawn as specified",
+        want.len(),
+        missing
+    );
+    Ok(if missing == 0 {
+        ExitCode::SUCCESS
+    } else {
+        ExitCode::FAILURE
+    })
 }
