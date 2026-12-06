@@ -29,7 +29,17 @@ what is safe to publish.
   message.
 - **Old Peachtree backups (`.ptb`)** must open in Figtree, through the Restore
   Wizard and read-only.
-  - Learn the Btrieve encodings only from synthetic backups made in the VM.
+  - Read `PEACHTREEDECODE.md` before writing any Btrieve or `.ptb` reader. It
+    records the page format, RLE fragment encoding, proven record offsets,
+    BCD decimal encoding and dedupe keys. Cross-check every offset against a
+    synthetic backup you make in the VM before relying on it.
+  - The document also states what is **not** solved: CHART records split across
+    fragments have an unknown 6-byte prefix. Do not emit CHART period balances
+    from split records; derive period movements from `JRNLROW` and state that
+    opening balances are not imported.
+  - Learn and verify the Btrieve encodings from synthetic backups made in the
+    VM. The reference document came from a real backup supplied by the owner;
+    it contains no company data, but it is evidence, not a test fixture.
   - Fail closed on anything unknown.
   - Real backups are for local tests only and are never committed.
 
