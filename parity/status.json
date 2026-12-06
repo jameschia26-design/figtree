@@ -1,0 +1,6 @@
+{
+ "dlg:sppeachw.dll:138": {
+  "status": "pass",
+  "notes": "31/31 template controls drawn as specified; render aligns at scale 1.000 inside capture p-54; capture is a 0.9446-resized screenshot so the overlay gate is measured at that scale; the window menu strip is drawn from spec/window_chrome.json"
+ }
+}

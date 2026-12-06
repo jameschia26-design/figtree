@@ -76,9 +76,30 @@ def rows():
         yield [f"cap:{name}", "capture", "vm", name, label, "captured", ""]
 
 
+def apply_overrides(data):
+    """Statuses and notes proven by evidence, kept outside the generator.
+
+    `parity/status.json` maps a matrix id to `{"status": ..., "notes": ...}`.
+    Regenerating the matrix must never lose a verified row.
+    """
+    path = os.path.join(os.path.dirname(OUT), "status.json")
+    if not os.path.exists(path):
+        return data
+    overrides = json.load(open(path))
+    for row in data:
+        fix = overrides.get(row[0])
+        if not fix:
+            continue
+        if fix.get("status"):
+            row[5] = fix["status"]
+        if fix.get("notes"):
+            row[6] = fix["notes"]
+    return data
+
+
 def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    data = list(rows())
+    data = apply_overrides(list(rows()))
     with open(OUT, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["id", "kind", "source", "ref", "name", "status", "notes"])
