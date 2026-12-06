@@ -18,6 +18,8 @@ Status: plan only. No code written.
 | 3 | Online services (credit card, bill pay, Outlook sync, UPS/shipping, online backup, web transactions, updates) stay in the menus but are switched off with a "not available" message. |
 | 4 | Figtree must open old Peachtree backups (`.ptb`). See Phase 7. |
 | 5 | Public GitHub repository `figtree`. Everything committed must be safe to publish. |
+| 6 | Scope priority (James, 2026-12-06): **core accounting must reach full parity**. External integrations — bank feeds, credit-card processing, bill pay, Outlook/shipping, online services — are *not* a parity target; they stay visible but switched off. |
+| 7 | Final step after parity (Phase 8): **polish the UI into a professional "Fig Tree" design** — Fig Tree brand palette (deep green `#2c4632`, leaf `#3f6b47`, fruit `#6b3b53`), fig-leaf mark, consistent spacing, redrawn icons, high-DPI and focus styling. Beautification may not move, resize, reorder or relabel controls, and no polished screen replaces a verified layout. Image assets may be generated with the Qwen image skill and committed under `assets/` only if they are our own work. |
 
 ---
 
@@ -312,6 +314,11 @@ Research starts in Phase 2. The build happens here.
      committed.
 
 ### Phase 8: beautify and package
+
+Polishing pass (after parity): Fig Tree palette, typography, icon set, spacing
+rhythm and hover/focus states, applied through `crates/figtree-ui/src/theme.rs`
+only. Generated artwork (logo, empty-state illustrations) is our own asset and
+lives in `assets/`. No control moves, resizes, reorders or gets relabelled.
 Pass over fonts, icons, colours and high DPI, within the limits in §1. Then:
 - Windows MSI and Linux packages
 - Linux pass: same build, platform printing and file dialogs
