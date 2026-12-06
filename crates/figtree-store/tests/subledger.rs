@@ -247,3 +247,23 @@ fn every_write_appends_one_audit_and_one_change_row() {
     .unwrap();
     step(&db, before);
 }
+
+#[test]
+fn company_info_and_period_settings_come_back_from_the_file() {
+    use figtree_core::period::{FiscalYear, Period, PeriodSettings};
+    let mut db = figtree_store::CompanyDb::open_memory().unwrap();
+    let periods = PeriodSettings::new(4, Period::new(2026, 7));
+    db.create_company("Synthetic Trading", &periods, true, true)
+        .unwrap();
+    let info = db.info().unwrap();
+    assert_eq!(info.name, "Synthetic Trading");
+    assert_eq!(info.fiscal_start_month, 4);
+    assert_eq!(info.current_year, 2026);
+    assert_eq!(info.current_month, 7);
+    assert!(info.accrual);
+    assert!(info.realtime_posting);
+    let back = db.period_settings().unwrap();
+    assert_eq!(back.fiscal_start_month, 4);
+    assert_eq!(back.current, Period::new(2026, 7));
+    assert!(back.open_years.contains(&FiscalYear(2027)));
+}

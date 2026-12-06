@@ -142,6 +142,18 @@ pub enum StoreError {
     NoItem(String),
 }
 
+/// Identity and settings of the company stored in the file.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CompanyInfo {
+    pub id: Uuid,
+    pub name: String,
+    pub fiscal_start_month: u8,
+    pub current_year: i32,
+    pub current_month: u8,
+    pub accrual: bool,
+    pub realtime_posting: bool,
+}
+
 /// One company file.
 pub struct CompanyDb {
     conn: Connection,
@@ -333,6 +345,37 @@ impl CompanyDb {
         )?;
         tx.commit()?;
         Ok(())
+    }
+
+    /// Company identity and accounting settings, for the status bar and
+    /// the period checks.
+    pub fn info(&self) -> Result<CompanyInfo, StoreError> {
+        let row = self.conn.query_row(
+            "SELECT id,name,fiscal_start_month,current_year,current_month,accrual,posting_method
+             FROM company LIMIT 1",
+            [],
+            |r| {
+                Ok(CompanyInfo {
+                    id: Uuid::parse_str(&r.get::<_, String>(0)?).unwrap_or_else(|_| Uuid::nil()),
+                    name: r.get(1)?,
+                    fiscal_start_month: r.get(2)?,
+                    current_year: r.get(3)?,
+                    current_month: r.get(4)?,
+                    accrual: r.get::<_, i64>(5)? != 0,
+                    realtime_posting: r.get::<_, String>(6)? == "real-time",
+                })
+            },
+        )?;
+        Ok(row)
+    }
+
+    /// Period settings rebuilt from the stored company row.
+    pub fn period_settings(&self) -> Result<PeriodSettings, StoreError> {
+        let info = self.info()?;
+        Ok(PeriodSettings::new(
+            info.fiscal_start_month,
+            Period::new(info.current_year, info.current_month),
+        ))
     }
 
     pub fn journals(&self) -> Result<Vec<JournalEntry>, StoreError> {
