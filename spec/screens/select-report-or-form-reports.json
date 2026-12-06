@@ -1,0 +1,31 @@
+{
+  "capture": "p-47-select-report-or-form-clean.png",
+  "title": "Select a Report or Form",
+  "window": { "x": 4, "y": 3, "w": 1015, "h": 738 },
+  "kind": "list",
+  "fields": [
+    { "label": "Reports", "control_type": "tab", "x": 74, "y": 112, "w": 94, "h": 22, "default": "selected", "enabled": true },
+    { "label": "Forms", "control_type": "tab", "x": 167, "y": 112, "w": 94, "h": 22, "enabled": true },
+    { "label": "Report category tree", "control_type": "grid", "x": 70, "y": 146, "w": 187, "h": 553,
+      "default": "Accounts Receivable;;Accounts Payable;;Payroll;;General Ledger;;Financial Statements;;Inventory;;Job Reports;;Account Reconciliation;;Time/Expense Reports;;Company Reports;;Crystal Reports;;Report Groups",
+      "enabled": true },
+    { "label": "Company Reports: Audit Trails and Transactions", "control_type": "label", "x": 275, "y": 162, "w": 500, "h": 18, "enabled": true },
+    { "label": "Report list", "control_type": "grid", "x": 261, "y": 183, "w": 720, "h": 516,
+      "default": "Audit Trail Report (selected);;Find Transactions Report", "enabled": true }
+  ],
+  "tabs": ["Reports", "Forms"],
+  "buttons": [
+    { "label": "Close", "enabled": true }, { "label": "Delete", "enabled": false }, { "label": "Group", "enabled": true },
+    { "label": "Print", "enabled": false }, { "label": "Display", "enabled": false }, { "label": "Options", "enabled": true },
+    { "label": "Columns", "enabled": true }, { "label": "Fonts", "enabled": true }, { "label": "Send To", "enabled": true },
+    { "label": "Styles", "enabled": true }, { "label": "Copy", "enabled": true }, { "label": "Help", "enabled": true }
+  ],
+  "notes": [
+    "Single window serves both reports and forms via a two-tab strip; this capture is the Reports tab.",
+    "Left tree holds report categories only (no subitems visible until a category is expanded); categories carry small icons.",
+    "Right pane: heading names the category in the form 'Category: Subcategory', then a two-line-per-report list (name + grey description).",
+    "Print and Display are greyed until a report is displayed; Delete greyed for stock reports.",
+    "Titles like '<Standard> Income Statement' come from this list."
+  ],
+  "unverified": ["Whether the tree expands to subcategories", "Descriptions of every report (only two visible)"]
+}

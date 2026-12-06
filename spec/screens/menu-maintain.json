@@ -1,0 +1,31 @@
+{
+  "capture": "p-20-maintain-menu.png",
+  "title": "Maintain menu (main menu bar)",
+  "window": { "x": 4, "y": 3, "w": 1015, "h": 738 },
+  "kind": "nav",
+  "fields": [
+    { "label": "Maintain (menu bar)", "control_type": "tab", "x": 103, "y": 33, "w": 51, "h": 16, "default": "open", "enabled": true },
+    { "label": "Customers/Prospects...", "control_type": "button", "x": 108, "y": 52, "w": 156, "h": 17, "enabled": true },
+    { "label": "Vendors...", "control_type": "button", "x": 108, "y": 75, "w": 156, "h": 17, "enabled": true },
+    { "label": "Employees/Sales Reps...", "control_type": "button", "x": 108, "y": 98, "w": 156, "h": 17, "enabled": true },
+    { "label": "Payroll", "control_type": "button", "x": 108, "y": 114, "w": 156, "h": 17, "enabled": true },
+    { "label": "Chart of Accounts...", "control_type": "button", "x": 108, "y": 131, "w": 156, "h": 17, "enabled": true },
+    { "label": "Budgets...", "control_type": "button", "x": 108, "y": 154, "w": 156, "h": 17, "enabled": true },
+    { "label": "Inventory Items...", "control_type": "button", "x": 108, "y": 177, "w": 156, "h": 17, "enabled": true },
+    { "label": "Item Prices...", "control_type": "button", "x": 108, "y": 194, "w": 156, "h": 17, "enabled": true },
+    { "label": "Job Costs", "control_type": "button", "x": 108, "y": 210, "w": 156, "h": 17, "enabled": true },
+    { "label": "Fixed Assets", "control_type": "button", "x": 108, "y": 238, "w": 156, "h": 17, "enabled": false },
+    { "label": "Company Information...", "control_type": "button", "x": 108, "y": 258, "w": 156, "h": 17, "enabled": true },
+    { "label": "Memorized Transactions", "control_type": "button", "x": 108, "y": 274, "w": 156, "h": 17, "enabled": true },
+    { "label": "Default Information", "control_type": "button", "x": 108, "y": 298, "w": 156, "h": 17, "enabled": true },
+    { "label": "Sales Taxes...", "control_type": "button", "x": 108, "y": 319, "w": 156, "h": 17, "enabled": true },
+    { "label": "Users...", "control_type": "button", "x": 108, "y": 340, "w": 156, "h": 17, "enabled": true }
+  ],
+  "tabs": [],
+  "buttons": [],
+  "notes": [
+    "Maintenance entry points in one place; submenus are marked by a chevron: Payroll, Job Costs, Default Information, Memorized Transactions (p-76/p-51).",
+    "Fixed Assets is greyed out (module not enabled in this edition/configuration) - matches the 'Maintain Fixed Assets' capture showing a disabled window."
+  ],
+  "unverified": ["Greyed state of any other entry"]
+}

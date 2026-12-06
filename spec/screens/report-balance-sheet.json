@@ -1,0 +1,43 @@
+{
+  "capture": "p-91-balance-sheet-output.png",
+  "title": "<Standard> Balance Sheet",
+  "window": { "x": 4, "y": 3, "w": 1015, "h": 738 },
+  "kind": "report",
+  "fields": [
+    { "label": "Report header line 1 (company name)", "control_type": "label", "x": 410, "y": 88, "w": 200, "h": 14, "default": "SYNTHETIC PARITY FIXTURE", "enabled": true },
+    { "label": "Report title", "control_type": "label", "x": 460, "y": 102, "w": 110, "h": 14, "default": "Balance Sheet", "enabled": true },
+    { "label": "Report as-of date", "control_type": "label", "x": 448, "y": 116, "w": 130, "h": 14, "default": "December 31, 2026", "enabled": true },
+    { "label": "ASSETS (section header)", "control_type": "label", "x": 480, "y": 149, "w": 60, "h": 14, "enabled": true },
+    { "label": "Current Assets", "control_type": "label", "x": 10, "y": 182, "w": 90, "h": 14, "enabled": true },
+    { "label": "Synthetic Cash", "control_type": "currency", "x": 10, "y": 196, "w": 100, "h": 14, "default": "1,250.00", "enabled": true },
+    { "label": "Total Current Assets", "control_type": "currency", "x": 10, "y": 226, "w": 120, "h": 14, "default": "1,250.00", "enabled": true },
+    { "label": "Property and Equipment", "control_type": "label", "x": 10, "y": 251, "w": 140, "h": 14, "enabled": true },
+    { "label": "Total Property and Equipment", "control_type": "currency", "x": 10, "y": 279, "w": 170, "h": 14, "default": "0.00", "enabled": true },
+    { "label": "Other Assets", "control_type": "label", "x": 10, "y": 316, "w": 90, "h": 14, "enabled": true },
+    { "label": "Total Other Assets", "control_type": "currency", "x": 10, "y": 345, "w": 130, "h": 14, "default": "0.00", "enabled": true },
+    { "label": "Total Assets", "control_type": "currency", "x": 10, "y": 376, "w": 80, "h": 14, "default": "1,250.00", "enabled": true },
+    { "label": "LIABILITIES AND CAPITAL (section header)", "control_type": "label", "x": 418, "y": 432, "w": 200, "h": 14, "enabled": true },
+    { "label": "Current Liabilities", "control_type": "label", "x": 10, "y": 465, "w": 110, "h": 14, "enabled": true },
+    { "label": "Total Current Liabilities", "control_type": "currency", "x": 10, "y": 490, "w": 150, "h": 14, "default": "0.00", "enabled": true },
+    { "label": "Long-Term Liabilities", "control_type": "label", "x": 10, "y": 526, "w": 140, "h": 14, "enabled": true },
+    { "label": "Total Long-Term Liabilities", "control_type": "currency", "x": 10, "y": 555, "w": 170, "h": 14, "default": "0.00", "enabled": true },
+    { "label": "Total Liabilities", "control_type": "currency", "x": 10, "y": 581, "w": 120, "h": 14, "default": "0.00", "enabled": true },
+    { "label": "Capital", "control_type": "label", "x": 10, "y": 616, "w": 60, "h": 14, "enabled": true },
+    { "label": "Synthetic Capital", "control_type": "currency", "x": 10, "y": 631, "w": 110, "h": 14, "default": "1,250.00", "enabled": true }
+  ],
+  "tabs": [],
+  "buttons": [
+    { "label": "Close", "enabled": true }, { "label": "Save", "enabled": true }, { "label": "Print", "enabled": true },
+    { "label": "Options", "enabled": true }, { "label": "Setup", "enabled": true }, { "label": "Hide", "enabled": true },
+    { "label": "E-mail", "enabled": true }, { "label": "Excel", "enabled": true }, { "label": "PDF", "enabled": true },
+    { "label": "Preview", "enabled": true }, { "label": "Design", "enabled": true }, { "label": "Find", "enabled": true },
+    { "label": "Help", "enabled": true }
+  ],
+  "notes": [
+    "Standard balance sheet: ASSETS block then LIABILITIES AND CAPITAL block, each with indented detail lines under a flush-left caption.",
+    "Detail amounts sit in a boxed input-like cell at x~250-355 (they are drillable amounts); subtotal/total amounts are right-aligned at x~464 without a box.",
+    "Total Assets and Total Current Assets show a '$' prefix and are doubly underlined.",
+    "Capital section repeats the opening equity account; assets 1,250.00 = liabilities 0.00 + capital 1,250.00."
+  ],
+  "unverified": ["Whether detail amounts are clickable drill-down cells", "Whether the x=464 column is a second money column or just the subtotal column"]
+}

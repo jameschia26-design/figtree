@@ -1,0 +1,30 @@
+{
+  "capture": "p-49-select-report-forms-tab.png",
+  "title": "Select a Report or Form",
+  "window": { "x": 4, "y": 3, "w": 1015, "h": 738 },
+  "kind": "list",
+  "fields": [
+    { "label": "Reports", "control_type": "tab", "x": 74, "y": 112, "w": 94, "h": 22, "enabled": true },
+    { "label": "Forms", "control_type": "tab", "x": 167, "y": 112, "w": 94, "h": 22, "default": "selected", "enabled": true },
+    { "label": "Form Types:", "control_type": "grid", "x": 85, "y": 176, "w": 280, "h": 108,
+      "default": "Customer Statements;;Employee Labels and Letters;;Purchase Orders;;Receipts and Deposits;;Sales Orders, Proposals, and Quotes;;Tax Forms;;Vendor Labels and Letters (selected)", "enabled": true },
+    { "label": "Forms:", "control_type": "grid", "x": 85, "y": 308, "w": 303, "h": 172,
+      "default": "Disputed Charge (selected);;Request Credit Increase;;Vendor Labels 1 x 10;;Vendor Labels 3 x 10;;Vendor Labels Continuous", "enabled": true },
+    { "label": "New Letter Template", "control_type": "label", "x": 272, "y": 303, "w": 140, "h": 14, "enabled": true },
+    { "label": "Description:", "control_type": "label", "x": 416, "y": 148, "w": 90, "h": 14, "enabled": true },
+    { "label": "Description text", "control_type": "label", "x": 416, "y": 163, "w": 557, "h": 44, "default": "[omitted - vendor prose]", "enabled": true },
+    { "label": "Form preview pane", "control_type": "label", "x": 416, "y": 230, "w": 557, "h": 425, "default": "letter preview with watermark", "enabled": true }
+  ],
+  "tabs": ["Reports", "Forms"],
+  "buttons": [
+    { "label": "Close", "enabled": true }, { "label": "Delete", "enabled": false }, { "label": "Copy", "enabled": true },
+    { "label": "Help", "enabled": true }, { "label": "Preview and Print", "enabled": true }, { "label": "Customize", "enabled": true }
+  ],
+  "notes": [
+    "Forms tab layout is two stacked lists on the left (Form Types above, Forms below) with a description box and preview pane on the right.",
+    "Form list entries carry a small page icon; the selected entry inverts to a blue bar.",
+    "Preview shows a page-proportioned box with a diagonal 'SAMPLE' watermark and small print; it is vendor sample output and is not reproduced here.",
+    "The letter-type list is what the Tasks > Write Letters action feeds into."
+  ],
+  "unverified": ["Whether Customize is disabled for stock letters", "Full form-type list beyond the seven visible"]
+}

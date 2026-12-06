@@ -1,0 +1,33 @@
+{
+  "capture": "p-55-reports-and-forms-menu.png",
+  "title": "Reports & Forms menu - Forms submenu",
+  "window": { "x": 4, "y": 3, "w": 1015, "h": 738 },
+  "kind": "nav",
+  "fields": [
+    { "label": "Forms", "control_type": "tab", "x": 283, "y": 51, "w": 188, "h": 17, "default": "open with submenu", "enabled": true },
+    { "label": "Accounts Receivable...", "control_type": "button", "x": 293, "y": 93, "w": 178, "h": 17, "enabled": true },
+    { "label": "Accounts Payable...", "control_type": "button", "x": 293, "y": 110, "w": 178, "h": 17, "enabled": true },
+    { "label": "Payroll...", "control_type": "button", "x": 293, "y": 127, "w": 178, "h": 17, "enabled": true },
+    { "label": "General Ledger...", "control_type": "button", "x": 293, "y": 144, "w": 178, "h": 17, "enabled": true },
+    { "label": "Financial Statements...", "control_type": "button", "x": 293, "y": 160, "w": 178, "h": 17, "enabled": true },
+    { "label": "Inventory...", "control_type": "button", "x": 293, "y": 177, "w": 178, "h": 17, "enabled": true },
+    { "label": "Jobs...", "control_type": "button", "x": 293, "y": 194, "w": 178, "h": 17, "enabled": true },
+    { "label": "Account Reconciliation...", "control_type": "button", "x": 293, "y": 210, "w": 178, "h": 17, "enabled": true },
+    { "label": "Time/Expense...", "control_type": "button", "x": 293, "y": 227, "w": 178, "h": 17, "enabled": true },
+    { "label": "Company...", "control_type": "button", "x": 293, "y": 243, "w": 178, "h": 17, "enabled": true },
+    { "label": "Crystal Reports...", "control_type": "button", "x": 293, "y": 260, "w": 178, "h": 17, "enabled": true },
+    { "label": "Internal Accounting Review...", "control_type": "button", "x": 293, "y": 297, "w": 178, "h": 17, "enabled": true },
+    { "label": "Daily Register...", "control_type": "button", "x": 293, "y": 314, "w": 178, "h": 17, "enabled": true },
+    { "label": "Report Groups...", "control_type": "button", "x": 293, "y": 331, "w": 178, "h": 17, "enabled": true },
+    { "label": "Report Styles...", "control_type": "button", "x": 293, "y": 348, "w": 178, "h": 17, "enabled": true },
+    { "label": "Crystal Report Designer...", "control_type": "button", "x": 293, "y": 365, "w": 178, "h": 17, "enabled": true }
+  ],
+  "tabs": [],
+  "buttons": [],
+  "notes": [
+    "Reports & Forms menu opens downward from x=283 with a 'Forms' submenu cascading right, and a separator before the maintenance-style entries (Internal Accounting Review, Daily Register, Report Groups, Report Styles, Crystal Report Designer).",
+    "The report side of the menu opens the single 'Select a Report or Form' window (see select-report-or-form-reports).",
+    "Crystal Report Designer opens an external designer; in this fixture it is blocked (see p-89)."
+  ],
+  "unverified": ["Whether Crystal Report Designer is disabled when no designer is installed"]
+}

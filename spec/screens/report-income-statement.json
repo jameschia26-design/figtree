@@ -1,0 +1,37 @@
+{
+  "capture": "p-90-income-statement-output.png",
+  "title": "<Standard> Income Stmt",
+  "window": { "x": 4, "y": 3, "w": 1015, "h": 738 },
+  "kind": "report",
+  "fields": [
+    { "label": "Report header line 1 (company name)", "control_type": "label", "x": 410, "y": 88, "w": 200, "h": 14, "default": "SYNTHETIC PARITY FIXTURE", "enabled": true },
+    { "label": "Report title", "control_type": "label", "x": 455, "y": 102, "w": 120, "h": 14, "default": "Income Statement", "enabled": true },
+    { "label": "Report period line", "control_type": "label", "x": 375, "y": 116, "w": 280, "h": 14, "default": "For the Twelve Months Ending December 31, 2026", "enabled": true },
+    { "label": "Current Month (column)", "control_type": "label", "x": 266, "y": 150, "w": 90, "h": 14, "enabled": true },
+    { "label": "Year to Date (column)", "control_type": "label", "x": 465, "y": 150, "w": 90, "h": 14, "enabled": true },
+    { "label": "Revenues", "control_type": "label", "x": 12, "y": 164, "w": 90, "h": 14, "enabled": true },
+    { "label": "Total Revenues", "control_type": "currency", "x": 12, "y": 192, "w": 90, "h": 14, "default": "0.00", "enabled": true },
+    { "label": "Cost of Sales", "control_type": "label", "x": 12, "y": 242, "w": 90, "h": 14, "enabled": true },
+    { "label": "Total Cost of Sales", "control_type": "currency", "x": 12, "y": 266, "w": 120, "h": 14, "default": "0.00", "enabled": true },
+    { "label": "Gross Profit", "control_type": "currency", "x": 12, "y": 300, "w": 90, "h": 14, "default": "0.00", "enabled": true },
+    { "label": "Expenses", "control_type": "label", "x": 12, "y": 330, "w": 90, "h": 14, "enabled": true },
+    { "label": "Total Expenses", "control_type": "currency", "x": 12, "y": 358, "w": 90, "h": 14, "default": "0.00", "enabled": true },
+    { "label": "Net Income", "control_type": "currency", "x": 12, "y": 388, "w": 90, "h": 14, "default": "0.00", "enabled": true }
+  ],
+  "tabs": [],
+  "buttons": [
+    { "label": "Close", "enabled": true }, { "label": "Save", "enabled": true }, { "label": "Print", "enabled": true },
+    { "label": "Options", "enabled": true }, { "label": "Setup", "enabled": true }, { "label": "Hide", "enabled": true },
+    { "label": "E-mail", "enabled": true }, { "label": "Excel", "enabled": true }, { "label": "PDF", "enabled": true },
+    { "label": "Preview", "enabled": true }, { "label": "Design", "enabled": true }, { "label": "Find", "enabled": true },
+    { "label": "Help", "enabled": true }
+  ],
+  "notes": [
+    "Report viewer: toolbar of icon+label buttons across the top, sheet area below with a vertical scrollbar on the right.",
+    "Two money columns, each with a value column plus a trailing subtotal column: Current Month at ~266-420 and Year to Date at ~465-590; row totals are right-aligned with underlines under subtotal rows.",
+    "Net Income rows carry a leading '$' before the amount and a double underline.",
+    "Section rows are flush left at x=12; the report is centre-justified at 500.",
+    "All figures 0.00 because the fixture company has a single opening journal entry, no revenue."
+  ],
+  "unverified": ["Exact column x for the trailing subtotal columns", "Whether the '$' prefix is a style option or fixed"]
+}

@@ -1,0 +1,30 @@
+{
+  "capture": "p-34-action-items.png",
+  "title": "Action Items",
+  "window": { "x": 56, "y": 71, "w": 613, "h": 315 },
+  "kind": "list",
+  "fields": [
+    { "label": "Date:", "control_type": "date", "x": 68, "y": 166, "w": 76, "h": 21, "default": "12/5/26", "enabled": true },
+    { "label": "Filter", "control_type": "dropdown", "x": 218, "y": 163, "w": 178, "h": 21, "default": "All To Do's and Events", "enabled": true },
+    { "label": "Filter summary", "control_type": "label", "x": 56, "y": 186, "w": 610, "h": 14, "default": "Filtered to display event types of no activities, selected A/R transactions, selected A/P transactions, and paychecks.", "enabled": true },
+    { "label": "Alerts", "control_type": "tab", "x": 86, "y": 211, "w": 90, "h": 22, "enabled": true },
+    { "label": "To Do", "control_type": "tab", "x": 175, "y": 211, "w": 96, "h": 22, "default": "selected", "enabled": true },
+    { "label": "Events", "control_type": "tab", "x": 271, "y": 211, "w": 92, "h": 22, "enabled": true },
+    { "label": "Saturday, December 5, 2026", "control_type": "label", "x": 58, "y": 240, "w": 200, "h": 14, "enabled": true },
+    { "label": "Date Entered / Alert For / Alert Condition", "control_type": "grid", "x": 57, "y": 260, "w": 611, "h": 159, "default": "empty", "enabled": true }
+  ],
+  "tabs": ["Alerts", "To Do", "Events"],
+  "buttons": [
+    { "label": "Close", "enabled": true }, { "label": "Print", "enabled": true }, { "label": "Delete", "enabled": false },
+    { "label": "Recur", "enabled": false }, { "label": "Options", "enabled": true }, { "label": "E-mail", "enabled": true },
+    { "label": "Event", "enabled": true }, { "label": "Alert", "enabled": true }, { "label": "Help", "enabled": true }
+  ],
+  "notes": [
+    "Three tabs: Alerts, To Do, Events; grid columns are shared and change meaning per tab (Action/Invoice, Source, Description, Date, Amount etc.).",
+    "A dated group header row ('Saturday, December 5, 2026') separates day blocks inside the grid.",
+    "Column captions here read 'Date Entered / Alert For / Alert Condition' - the exact captions vary with the active tab, so these are the To Do captions as rendered at this moment.",
+    "Middle toolbar is larger than usual: Close, Print, Delete, Recur, Options, E-mail, Event, Alert, Help.",
+    "Filter caption above the tabs describes the active filter in a full sentence."
+  ],
+  "unverified": ["Column captions on the Alerts and Events tabs", "Whether the filter drop-down holds per-module event-type choices"]
+}

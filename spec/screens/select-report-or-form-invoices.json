@@ -1,0 +1,29 @@
+{
+  "capture": "p-93-forms-tab-invoices.png",
+  "title": "Select a Report or Form",
+  "window": { "x": 4, "y": 3, "w": 1015, "h": 738 },
+  "kind": "list",
+  "fields": [
+    { "label": "Forms", "control_type": "tab", "x": 167, "y": 112, "w": 94, "h": 22, "default": "selected", "enabled": true },
+    { "label": "Form Types:", "control_type": "grid", "x": 85, "y": 176, "w": 280, "h": 178,
+      "default": "Invoices and Packing Slips (selected);;Checks;;Payroll Checks;;----------;;Credit Memos;;Customer Labels and Letters;;Customer Statements;;Employee Labels and Letters", "enabled": true },
+    { "label": "Forms:", "control_type": "grid", "x": 85, "y": 316, "w": 303, "h": 165,
+      "default": "Inv w/Freight & B/O Preprinted (selected);;Invoice;;Invoice Continuous;;Invoice w/ Freight;;Invoice w/ Freight & Backorder;;Invoice w/ Ship To & Freight;;Invoice w/ Ship To Preprinted;;Invoice w/Freight Continuous;;Negative Invoice;;Negative Invoice Continuous;;Packing Slip;;Service Invoice;;Service Invoice - Professional;;Service Invoice Preprinted;;Service Invoice w/ Item Detail", "enabled": true },
+    { "label": "Description:", "control_type": "label", "x": 416, "y": 148, "w": 90, "h": 14, "enabled": true },
+    { "label": "Description text", "control_type": "label", "x": 416, "y": 163, "w": 557, "h": 50, "default": "[omitted - vendor prose]", "enabled": true },
+    { "label": "Order link", "control_type": "label", "x": 416, "y": 218, "w": 190, "h": 14, "default": "Order [vendor] Checks and Forms", "enabled": true },
+    { "label": "Form preview pane", "control_type": "label", "x": 416, "y": 262, "w": 557, "h": 400, "default": "invoice preview with watermark", "enabled": true }
+  ],
+  "tabs": ["Reports", "Forms"],
+  "buttons": [
+    { "label": "Close", "enabled": true }, { "label": "Delete", "enabled": false }, { "label": "Copy", "enabled": true },
+    { "label": "Help", "enabled": true }, { "label": "Preview and Print", "enabled": true }, { "label": "Customize", "enabled": true }
+  ],
+  "notes": [
+    "Same Forms tab shell as the letters capture; the Form Types list here shows a dashed separator row grouping sales documents from checks and credit memos.",
+    "15 invoice/packing-slip form styles are listed, mixing preprinted, continuous and service variants.",
+    "The description box carries a paragraph about preprinted stock, and below it an external order link (vendor shop URL rebranded to Figtree).",
+    "Preview pane shows a full invoice page with SAMPLE watermark; layout detail is not transcribed."
+  ],
+  "unverified": ["Whether the dashed separator is a real disabled row", "Which form style is the company default"]
+}
