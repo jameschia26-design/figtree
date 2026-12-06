@@ -267,3 +267,142 @@ fn company_info_and_period_settings_come_back_from_the_file() {
     assert_eq!(back.current, Period::new(2026, 7));
     assert!(back.open_years.contains(&FiscalYear(2027)));
 }
+
+#[test]
+fn posting_an_invoice_writes_the_document_and_the_journal_together() {
+    use figtree_core::account::{AccountType, Chart};
+    use figtree_core::arap::{Date, Document, Party, Terms};
+    use figtree_core::money::Cents;
+    use figtree_core::period::{Period, PeriodSettings};
+    use figtree_core::posting::PostingAccounts;
+    use figtree_core::sales_tax::TaxBreakdown;
+    use figtree_store::subledger::{DocumentKind, DocumentRecord, PartyKind, PartyRecord};
+
+    let mut db = figtree_store::CompanyDb::open_memory().unwrap();
+    db.create_company(
+        "Synthetic Invoicing",
+        &PeriodSettings::new(4, Period::new(2026, 7)),
+        true,
+        true,
+    )
+    .unwrap();
+    for (n, d, k) in [
+        ("1010", "Bank", AccountType::Cash),
+        ("1100", "Receivables", AccountType::AccountsReceivable),
+        ("2100", "Payables", AccountType::AccountsPayable),
+        ("2200", "GST", AccountType::OtherCurrentLiabilities),
+        ("4000", "Sales", AccountType::Income),
+        ("1200", "Inventory", AccountType::Inventory),
+    ] {
+        db.add_account(&Chart::new_account(n, d, k)).unwrap();
+    }
+    let accounts = PostingAccounts {
+        accounts_receivable: "1100".into(),
+        accounts_payable: "2100".into(),
+        sales: "4000".into(),
+        sales_tax: "2200".into(),
+        purchases: "5000".into(),
+        inventory: "1200".into(),
+        cost_of_sales: "5100".into(),
+        bank: "1010".into(),
+        discounts: "4900".into(),
+        inventory_adjustment: "5200".into(),
+    };
+
+    let customer = Party::new("Synthetic Buyer", Terms::net(30));
+    db.save_party(&PartyRecord {
+        party: customer.clone(),
+        kind: PartyKind::Customer,
+        inactive: false,
+    })
+    .unwrap();
+
+    let document = Document::new(
+        customer.id,
+        Date::parse("2026-08-15").unwrap(),
+        &Terms::net(30),
+        Cents::from_cents(100_700),
+    );
+    let record = DocumentRecord {
+        document: document.clone(),
+        kind: DocumentKind::Invoice,
+        terms: Terms::net(30),
+    };
+    let tax = TaxBreakdown {
+        taxable: Cents::from_cents(100_000),
+        exempt: Cents::ZERO,
+        by_jurisdiction: vec![("GST".into(), Cents::from_cents(700))],
+        total: Cents::from_cents(700),
+    };
+    let journal = db
+        .post_sales_invoice(&record, &accounts, Cents::from_cents(100_000), &tax)
+        .unwrap();
+
+    // 2026-08-15 with an April fiscal start is period 5 of 2026.
+    let entries = db.journals().unwrap();
+    let entry = entries.iter().find(|e| e.id == journal).expect("journal");
+    assert_eq!(entry.period, Period::new(2026, 5));
+    assert_eq!(entry.totals().0, Cents::from_cents(100_700));
+    assert_eq!(db.documents().unwrap().len(), 1);
+}
+
+#[test]
+fn a_failed_posting_writes_nothing() {
+    use figtree_core::account::{AccountType, Chart};
+    use figtree_core::arap::{Date, Document, Party, Terms};
+    use figtree_core::money::Cents;
+    use figtree_core::period::{Period, PeriodSettings};
+    use figtree_core::posting::PostingAccounts;
+    use figtree_core::sales_tax::TaxBreakdown;
+    use figtree_store::subledger::{DocumentKind, DocumentRecord};
+
+    let mut db = figtree_store::CompanyDb::open_memory().unwrap();
+    db.create_company(
+        "Synthetic Failure",
+        &PeriodSettings::new(1, Period::new(2026, 12)),
+        true,
+        true,
+    )
+    .unwrap();
+    for (n, d, k) in [
+        ("1100", "Receivables", AccountType::AccountsReceivable),
+        ("4000", "Sales", AccountType::Income),
+    ] {
+        db.add_account(&Chart::new_account(n, d, k)).unwrap();
+    }
+    let accounts = PostingAccounts {
+        accounts_receivable: "1100".into(),
+        accounts_payable: "2100".into(),
+        sales: "4000".into(),
+        sales_tax: "2200".into(),
+        purchases: "5000".into(),
+        inventory: "1200".into(),
+        cost_of_sales: "5100".into(),
+        bank: "1010".into(),
+        discounts: "4900".into(),
+        inventory_adjustment: "5200".into(),
+    };
+    let customer = Party::new("Synthetic Buyer", Terms::net(30));
+    let document = Document::new(
+        customer.id,
+        Date::parse("2026-12-15").unwrap(),
+        &Terms::net(30),
+        Cents::from_cents(0),
+    );
+    let record = DocumentRecord {
+        document,
+        kind: DocumentKind::Invoice,
+        terms: Terms::net(30),
+    };
+    let tax = TaxBreakdown {
+        taxable: Cents::ZERO,
+        exempt: Cents::ZERO,
+        by_jurisdiction: vec![],
+        total: Cents::ZERO,
+    };
+    assert!(db
+        .post_sales_invoice(&record, &accounts, Cents::ZERO, &tax)
+        .is_err());
+    assert!(db.documents().unwrap().is_empty());
+    assert!(db.journals().unwrap().is_empty());
+}

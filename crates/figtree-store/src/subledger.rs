@@ -182,48 +182,63 @@ impl CompanyDb {
     }
 
     pub fn save_document(&mut self, record: &DocumentRecord) -> Result<(), StoreError> {
-        let document = &record.document;
         let tx = self.conn.transaction()?;
-        tx.execute(
-            "INSERT INTO party_document(id,party_id,kind,date,due_date,amount,paid,
-                                        net_days,discount_days,discount_percent)
-             VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)
-             ON CONFLICT(id) DO UPDATE SET
-               party_id=excluded.party_id, kind=excluded.kind, date=excluded.date,
-               due_date=excluded.due_date, amount=excluded.amount, paid=excluded.paid,
-               net_days=excluded.net_days, discount_days=excluded.discount_days,
-               discount_percent=excluded.discount_percent",
-            params![
-                document.id.to_string(),
-                document.party.to_string(),
-                record.kind.as_str(),
-                date_string(document.date),
-                date_string(document.due_date),
-                document.amount.cents(),
-                document.paid.cents(),
-                record.terms.net_days,
-                record.terms.discount_days,
-                record.terms.discount_percent
-            ],
-        )?;
-        tx.execute(
-            "DELETE FROM party_application WHERE document_id=?1",
-            params![document.id.to_string()],
-        )?;
-        for applied in &document.applied {
-            tx.execute(
-                "INSERT INTO party_application(payment_id,document_id,amount) VALUES(?1,?2,?3)",
-                params![
-                    applied.payment.to_string(),
-                    document.id.to_string(),
-                    applied.amount.cents()
-                ],
-            )?;
-        }
-        audit(&tx, "save", "party_document", &document.id.to_string())?;
-        change(&tx, "party_document", &document.id.to_string())?;
+        save_document_in(&tx, record)?;
         tx.commit()?;
         Ok(())
+    }
+
+    /// Posts a sales invoice: the journal entry and the subledger document are
+    /// written in one transaction, so a failure leaves neither behind.
+    pub fn post_sales_invoice(
+        &mut self,
+        record: &DocumentRecord,
+        accounts: &figtree_core::posting::PostingAccounts,
+        net: Cents,
+        tax: &figtree_core::sales_tax::TaxBreakdown,
+    ) -> Result<Uuid, StoreError> {
+        let period = self.period_for(record.document.date)?;
+        let entry = figtree_core::posting::ar_invoice(
+            accounts,
+            &date_string(record.document.date),
+            period,
+            &record.document.id.to_string()[..8],
+            &record.document.party.to_string()[..8],
+            net,
+            tax,
+        )?;
+        let tx = self.conn.transaction()?;
+        save_document_in(&tx, record)?;
+        crate::insert_journal(&tx, &entry)?;
+        tx.commit()?;
+        Ok(entry.id)
+    }
+
+    /// Posts a vendor bill the same way.
+    pub fn post_vendor_bill(
+        &mut self,
+        record: &DocumentRecord,
+        accounts: &figtree_core::posting::PostingAccounts,
+        net: Cents,
+        tax: &figtree_core::sales_tax::TaxBreakdown,
+        to_inventory: bool,
+    ) -> Result<Uuid, StoreError> {
+        let period = self.period_for(record.document.date)?;
+        let entry = figtree_core::posting::ap_bill(
+            accounts,
+            &date_string(record.document.date),
+            period,
+            &record.document.id.to_string()[..8],
+            &record.document.party.to_string()[..8],
+            net,
+            tax,
+            to_inventory,
+        )?;
+        let tx = self.conn.transaction()?;
+        save_document_in(&tx, record)?;
+        crate::insert_journal(&tx, &entry)?;
+        tx.commit()?;
+        Ok(entry.id)
     }
 
     pub fn documents(&self) -> Result<Vec<DocumentRecord>, StoreError> {
@@ -430,9 +445,24 @@ impl CompanyDb {
         }
         Ok(inventory)
     }
+
+    /// Period a document dated `date` falls in, given the company's first
+    /// fiscal month.
+    pub fn period_for(&self, date: Date) -> Result<figtree_core::period::Period, StoreError> {
+        let info = self.info()?;
+        let start = info.fiscal_start_month as i32;
+        let month = date.month as i32;
+        let offset = (month - start).rem_euclid(12);
+        let year = if month >= start {
+            date.year
+        } else {
+            date.year - 1
+        };
+        Ok(figtree_core::period::Period::new(year, (offset + 1) as u8))
+    }
 }
 
-fn change(tx: &rusqlite::Transaction<'_>, entity: &str, id: &str) -> Result<(), StoreError> {
+fn change(tx: &Connection, entity: &str, id: &str) -> Result<(), StoreError> {
     tx.execute(
         "INSERT INTO change_log(entity,entity_id,op) VALUES(?1,?2,'save')",
         params![entity, id],
@@ -510,4 +540,48 @@ fn party_from_raw(raw: PartyRaw) -> Result<PartyRecord, StoreError> {
         kind: PartyKind::parse(&kind)?,
         inactive: inactive != 0,
     })
+}
+
+/// Writes one document inside the caller's transaction.
+fn save_document_in(tx: &Connection, record: &DocumentRecord) -> Result<(), StoreError> {
+    let document = &record.document;
+    tx.execute(
+        "INSERT INTO party_document(id,party_id,kind,date,due_date,amount,paid,
+                                    net_days,discount_days,discount_percent)
+         VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)
+         ON CONFLICT(id) DO UPDATE SET
+           party_id=excluded.party_id, kind=excluded.kind, date=excluded.date,
+           due_date=excluded.due_date, amount=excluded.amount, paid=excluded.paid,
+           net_days=excluded.net_days, discount_days=excluded.discount_days,
+           discount_percent=excluded.discount_percent",
+        params![
+            document.id.to_string(),
+            document.party.to_string(),
+            record.kind.as_str(),
+            date_string(document.date),
+            date_string(document.due_date),
+            document.amount.cents(),
+            document.paid.cents(),
+            record.terms.net_days,
+            record.terms.discount_days,
+            record.terms.discount_percent
+        ],
+    )?;
+    tx.execute(
+        "DELETE FROM party_application WHERE document_id=?1",
+        params![document.id.to_string()],
+    )?;
+    for applied in &document.applied {
+        tx.execute(
+            "INSERT INTO party_application(payment_id,document_id,amount) VALUES(?1,?2,?3)",
+            params![
+                applied.payment.to_string(),
+                document.id.to_string(),
+                applied.amount.cents()
+            ],
+        )?;
+    }
+    audit(tx, "save", "party_document", &document.id.to_string())?;
+    change(tx, "party_document", &document.id.to_string())?;
+    Ok(())
 }

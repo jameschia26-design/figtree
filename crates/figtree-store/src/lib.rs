@@ -9,7 +9,7 @@ use figtree_core::period::{Period, PeriodSettings};
 use rusqlite::{params, Connection};
 use uuid::Uuid;
 
-mod subledger;
+pub mod subledger;
 pub use subledger::{DocumentKind, DocumentRecord, ItemMove, MoveKind, PartyKind, PartyRecord};
 
 const SCHEMA_VERSION: i64 = 2;
@@ -132,6 +132,8 @@ pub enum StoreError {
     SchemaTooNew { found: i64, expected: i64 },
     #[error(transparent)]
     Close(#[from] figtree_core::close::CloseError),
+    #[error(transparent)]
+    Posting(#[from] figtree_core::posting::PostingError),
     #[error(transparent)]
     Arap(#[from] figtree_core::arap::ArapError),
     #[error(transparent)]
