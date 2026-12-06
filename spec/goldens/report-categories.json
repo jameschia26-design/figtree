@@ -7,7 +7,9 @@
   "Account Reconciliation": "p-179-select-report-account-reconciliation.png",
   "Time/Expense Reports": "p-180-select-report-time-expense.png",
   "Company Reports": "p-181-select-report-company-reports.png",
-  "Inventory": "p-182-select-report-inventory.png (bottom: p-182b-select-report-inventory-scrolled.png)"
+  "Inventory": "p-182-select-report-inventory.png (bottom: p-182b-select-report-inventory-scrolled.png)",
+  "Crystal Reports": "p-184-select-report-crystal-reports.png (notice), p-185-select-report-crystal-reports-list.png",
+  "Report Groups": "p-186-select-report-report-groups.png"
  },
  "source": "Select a Report or Form captured in the offline reference; synthetic fixture company",
  "categories": {
@@ -402,7 +404,80 @@
     "Shipment Register",
     "Shipments and their respective status."
    ]
-  ]
+  ],
+  "Crystal Reports": [
+   [
+    "Aged Payables v2008",
+    ""
+   ],
+   [
+    "Aged Receivables v2008",
+    ""
+   ],
+   [
+    "Customer Balance Graph v2008",
+    ""
+   ],
+   [
+    "Customer Detail List v2008",
+    ""
+   ],
+   [
+    "Customer Sales by Item v2008",
+    ""
+   ],
+   [
+    "Customer Sales by Month v2008",
+    ""
+   ],
+   [
+    "Inventory Labels v2008",
+    ""
+   ],
+   [
+    "Items Sold by Month v2008",
+    ""
+   ],
+   [
+    "Purchases by Unit Price v2008",
+    ""
+   ],
+   [
+    "Vendor Balance Graph v2008",
+    ""
+   ],
+   [
+    "Vendor Detail List v2008",
+    ""
+   ],
+   [
+    "Void Check Register v2008",
+    ""
+   ]
+  ],
+  "Report Groups": []
  },
- "unverified": "Financial Statements, General Ledger and Inventory lists are recorded in report-categories earlier; Crystal Reports and Report Groups are not inspected here"
+ "unverified": "Crystal reports depend on an installed Crystal runtime; Figtree keeps the category visible and disabled.",
+ "category_behaviour": {
+  "Crystal Reports": {
+   "header_link": "Verify Crystal Reports",
+   "notice": "If you have recently upgraded or added new reports you may need to update some of your crystal reports.  Click Verify Crystal Reports on the Select a Report window to see if any of your reports need to be updated.  This process may take several minutes.",
+   "notice_buttons": [
+    "OK",
+    "Help"
+   ],
+   "notice_checkbox": "Do not display this message again.",
+   "loading_overlay": "Your data is loading..."
+  },
+  "Report Groups": {
+   "empty": "A company with no saved groups shows an empty list."
+  },
+  "Financial Statements": {
+   "header_link": "Financial Statement Wizard",
+   "toolbar_extra": "Design"
+  },
+  "Inventory": {
+   "toolbar_extra": "Design"
+  }
+ }
 }

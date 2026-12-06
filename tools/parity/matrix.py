@@ -116,6 +116,11 @@ def rows():
                            "captured" if node.get("captured") else "spec",
                            item.get("kind", "item") + (", disabled" if item.get("disabled") else "")]
                     stack.append((full, item))
+    selector = os.path.join(SPEC, "goldens", "report-selector.json")
+    if os.path.exists(selector):
+        for name in json.load(open(selector)).get("categories", []):
+            yield [f"report-category:{name}", "report-category", "vm", "Select a Report or Form",
+                   name, "spec", "left-hand category list"]
     for row in load_report_categories():
         yield row
     for name, source, note in LISTS:

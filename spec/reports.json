@@ -1,20 +1,66 @@
 {
- "source": "Select a Report or Form, offline reference, synthetic fixture company (captures p-166..p-181)",
- "capture": "p-175-select-report-payroll.png",
+ "source": "Select a Report or Form, offline reference, synthetic fixture company",
+ "captures": [
+  "p-175-select-report-payroll.png",
+  "p-176-select-report-accounts-receivable.png",
+  "p-177-select-report-accounts-payable.png",
+  "p-178-select-report-job-reports.png",
+  "p-179-select-report-account-reconciliation.png",
+  "p-180-select-report-time-expense.png",
+  "p-181-select-report-company-reports.png",
+  "p-182-select-report-inventory.png",
+  "p-182b-select-report-inventory-scrolled.png",
+  "p-183-select-report-financial-statements.png"
+ ],
  "categories": {
-  "Categories": [
+  "Account Reconciliation": [
    "Account Reconciliation",
-   "Accounts Payable",
-   "Accounts Receivable",
-   "Company Reports",
-   "Crystal Reports",
-   "Financial Statements",
-   "General Ledger",
-   "Inventory",
-   "Job Reports",
-   "Payroll",
-   "Report Groups",
-   "Time/Expense Reports"
+   "Account Register",
+   "Bank Deposit Report",
+   "Deposits in Transit",
+   "Other Outstanding Items",
+   "Outstanding Checks"
+  ],
+  "Accounts Payable": [
+   "1099 Vendor Report",
+   "Aged Payables",
+   "Cash Disbursements Journal",
+   "Cash Requirements",
+   "Check Register",
+   "Electronic Payment Register",
+   "Items Purchased from Vendors",
+   "Purchase Journal",
+   "Purchase Order Journal",
+   "Purchase Order Register",
+   "Purchase Order Report",
+   "Vendor Ledgers",
+   "Vendor List",
+   "Vendor Management Detail",
+   "Vendor Master File List",
+   "Vendor Transaction History"
+  ],
+  "Accounts Receivable": [
+   "Aged Receivables",
+   "Cash Receipts Journal",
+   "Contact List",
+   "Customer Ledgers",
+   "Customer List",
+   "Customer Management Detail",
+   "Customer Master File List",
+   "Customer Sales History",
+   "Customer Transaction History",
+   "Invoice Register",
+   "Items Sold to Customers",
+   "Picklist Report",
+   "Proposal Register",
+   "Proposal Report",
+   "Prospect List",
+   "Quote Register",
+   "Sales Backorder Report"
+  ],
+  "Company Reports": [
+   "Audit Trail Report",
+   "Find Transactions Report"
   ],
   "Financial Statements": [
    "<Standard> Balance Sheet",
@@ -45,56 +91,26 @@
    "Transaction Detail Report",
    "Working Trial Balance"
   ],
-  "Accounts Receivable": [
-   "Aged Receivables",
-   "Cash Receipts Journal",
-   "Contact List",
-   "Customer Ledgers",
-   "Customer List",
-   "Customer Management Detail",
-   "Customer Master File List",
-   "Customer Sales History",
-   "Customer Transaction History",
-   "Invoice Register",
-   "Items Sold to Customers",
-   "Picklist Report",
-   "Proposal Register",
-   "Proposal Report",
-   "Prospect List",
-   "Quote Register",
-   "Sales Backorder Report"
-  ],
-  "Accounts Payable": [
-   "1099 Vendor Report",
-   "Aged Payables",
-   "Cash Disbursements Journal",
-   "Cash Requirements",
-   "Check Register",
-   "Electronic Payment Register",
-   "Items Purchased from Vendors",
-   "Purchase Journal",
-   "Purchase Order Journal",
-   "Purchase Order Register",
-   "Purchase Order Report",
-   "Vendor Ledgers",
-   "Vendor List",
-   "Vendor Management Detail",
-   "Vendor Master File List",
-   "Vendor Transaction History"
-  ],
-  "Payroll": [
-   "Current Earnings Report",
-   "Employee Compensation Report",
-   "Employee List",
-   "Exception Report",
-   "Payroll Check Register",
-   "Payroll Journal",
-   "Payroll Register",
-   "Payroll Tax Report",
-   "Quarterly Earnings Report",
-   "Tax Liability Report",
-   "Vacation and Sick Time Report",
-   "Yearly Earnings Report"
+  "Inventory": [
+   "Assemblies Adjustment Journal",
+   "Assembly List",
+   "Bill of Materials Report",
+   "Buyer Report",
+   "Component Use List",
+   "Cost of Goods Sold Journal",
+   "Inventory Adjustment Journal",
+   "Inventory Profitability Report",
+   "Inventory Reorder Worksheet",
+   "Inventory Stock Status Report",
+   "Inventory Unit Activity Report",
+   "Inventory Valuation Report",
+   "Item Costing Report",
+   "Item List",
+   "Item Master List",
+   "Item Price List",
+   "Physical Inventory List",
+   "Serial Number History Report",
+   "Shipment Register"
   ],
   "Job Reports": [
    "Cost Code List",
@@ -110,13 +126,19 @@
    "Phase List",
    "Unbilled Job Expense"
   ],
-  "Account Reconciliation": [
-   "Account Reconciliation",
-   "Account Register",
-   "Bank Deposit Report",
-   "Deposits in Transit",
-   "Other Outstanding Items",
-   "Outstanding Checks"
+  "Payroll": [
+   "Current Earnings Report",
+   "Employee Compensation Report",
+   "Employee List",
+   "Exception Report",
+   "Payroll Check Register",
+   "Payroll Journal",
+   "Payroll Register",
+   "Payroll Tax Report",
+   "Quarterly Earnings Report",
+   "Tax Liability Report",
+   "Vacation and Sick Time Report",
+   "Yearly Earnings Report"
   ],
   "Time/Expense Reports": [
    "Aged Tickets",
@@ -129,23 +151,20 @@
    "Tickets Used in Invoicing",
    "Tickets by Item ID",
    "Time Ticket Register"
-  ],
-  "Company Reports": [
-   "Audit Trail Report",
-   "Find Transactions Report"
   ]
  },
- "notes": "The install CD's Data1.cab holds no report template files (13220 members, extensions counted); report definitions come with the company template. Only reports the reference actually listed are recorded here.",
  "counts": {
-  "Categories": 12,
+  "Account Reconciliation": 6,
+  "Accounts Payable": 16,
+  "Accounts Receivable": 17,
+  "Company Reports": 2,
   "Financial Statements": 15,
   "General Ledger": 10,
-  "Accounts Receivable": 17,
-  "Accounts Payable": 16,
-  "Payroll": 12,
+  "Inventory": 19,
   "Job Reports": 12,
-  "Account Reconciliation": 6,
-  "Time/Expense Reports": 10,
-  "Company Reports": 2
- }
+  "Payroll": 12,
+  "Time/Expense Reports": 10
+ },
+ "total": 119,
+ "notes": "The install CD's Data1.cab holds 13220 members and no report template files; report definitions travel with the company template. Only the reports the reference actually listed are recorded."
 }

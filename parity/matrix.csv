@@ -1122,6 +1122,18 @@ menu:Help/Peachtree Registration,menu,capture,Help/Peachtree Registration,Peacht
 menu:Help/Tax Service Registration,menu,capture,Help/Tax Service Registration,Tax Service Registration,captured,item
 menu:Help/License Agreement,menu,capture,Help/License Agreement,License Agreement,captured,item
 menu:Help/About Peachtree Accounting,menu,capture,Help/About Peachtree Accounting,About Peachtree Accounting,captured,item
+report-category:Accounts Receivable,report-category,vm,Select a Report or Form,Accounts Receivable,spec,left-hand category list
+report-category:Accounts Payable,report-category,vm,Select a Report or Form,Accounts Payable,spec,left-hand category list
+report-category:Payroll,report-category,vm,Select a Report or Form,Payroll,spec,left-hand category list
+report-category:General Ledger,report-category,vm,Select a Report or Form,General Ledger,spec,left-hand category list
+report-category:Financial Statements,report-category,vm,Select a Report or Form,Financial Statements,spec,left-hand category list
+report-category:Inventory,report-category,vm,Select a Report or Form,Inventory,spec,left-hand category list
+report-category:Job Reports,report-category,vm,Select a Report or Form,Job Reports,spec,left-hand category list
+report-category:Account Reconciliation,report-category,vm,Select a Report or Form,Account Reconciliation,spec,left-hand category list
+report-category:Time/Expense Reports,report-category,vm,Select a Report or Form,Time/Expense Reports,spec,left-hand category list
+report-category:Company Reports,report-category,vm,Select a Report or Form,Company Reports,spec,left-hand category list
+report-category:Crystal Reports,report-category,vm,Select a Report or Form,Crystal Reports,spec,left-hand category list
+report-category:Report Groups,report-category,vm,Select a Report or Form,Report Groups,spec,left-hand category list
 report:Financial Statements/<Standard> Balance Sheet,report,vm,Financial Statements,<Standard> Balance Sheet,spec,"Standard Balance Sheet showing assets, liabilities, and capital."
 report:Financial Statements/<Standard> Balance Sheet/Budg.,report,vm,Financial Statements,<Standard> Balance Sheet/Budg.,spec,"Assets, liabilities, and capital as of a specific date and the corresponding bud"
 report:Financial Statements/<Standard> Cash Flow,report,vm,Financial Statements,<Standard> Cash Flow,spec,"Cash receipts, cash payments, and change in cash over a specified time."
@@ -1241,6 +1253,18 @@ report:Inventory/Item Price List,report,vm,Inventory,Item Price List,spec,Items 
 report:Inventory/Physical Inventory List,report,vm,Inventory,Physical Inventory List,spec,Worksheet to check the actual number of items in a physical inventory vs. what F
 report:Inventory/Serial Number History Report,report,vm,Inventory,Serial Number History Report,spec,Status of serial numbers and their transaction history.
 report:Inventory/Shipment Register,report,vm,Inventory,Shipment Register,spec,Shipments and their respective status.
+report:Crystal Reports/Aged Payables v2008,report,vm,Crystal Reports,Aged Payables v2008,spec,
+report:Crystal Reports/Aged Receivables v2008,report,vm,Crystal Reports,Aged Receivables v2008,spec,
+report:Crystal Reports/Customer Balance Graph v2008,report,vm,Crystal Reports,Customer Balance Graph v2008,spec,
+report:Crystal Reports/Customer Detail List v2008,report,vm,Crystal Reports,Customer Detail List v2008,spec,
+report:Crystal Reports/Customer Sales by Item v2008,report,vm,Crystal Reports,Customer Sales by Item v2008,spec,
+report:Crystal Reports/Customer Sales by Month v2008,report,vm,Crystal Reports,Customer Sales by Month v2008,spec,
+report:Crystal Reports/Inventory Labels v2008,report,vm,Crystal Reports,Inventory Labels v2008,spec,
+report:Crystal Reports/Items Sold by Month v2008,report,vm,Crystal Reports,Items Sold by Month v2008,spec,
+report:Crystal Reports/Purchases by Unit Price v2008,report,vm,Crystal Reports,Purchases by Unit Price v2008,spec,
+report:Crystal Reports/Vendor Balance Graph v2008,report,vm,Crystal Reports,Vendor Balance Graph v2008,spec,
+report:Crystal Reports/Vendor Detail List v2008,report,vm,Crystal Reports,Vendor Detail List v2008,spec,
+report:Crystal Reports/Void Check Register v2008,report,vm,Crystal Reports,Void Check Register v2008,spec,
 list:Customers,list,capture,p-157-maintain-customers-tab-1.png,Customers,built,"customer list window, spec/screens/customers-list.json"
 list:Vendors,list,capture,p-171-maintain-vendors-tab-1.png,Vendors,built,"vendor list window, spec/screens/vendors-list.json"
 list:Chart of Accounts,list,capture,p-172-accounts-list.png,Chart of Accounts,built,"accounts list, spec/screens/accounts-list.json"
@@ -1399,6 +1423,9 @@ cap:p-181-select-report-company-reports.png,capture,vm,p-181-select-report-compa
 cap:p-182-select-report-inventory.png,capture,vm,p-182-select-report-inventory.png,select report inventory,captured,
 cap:p-182b-select-report-inventory-scrolled.png,capture,vm,p-182b-select-report-inventory-scrolled.png,p 182b select report inventory scrolled,captured,
 cap:p-183-select-report-financial-statements.png,capture,vm,p-183-select-report-financial-statements.png,select report financial statements,captured,
+cap:p-184-select-report-crystal-reports.png,capture,vm,p-184-select-report-crystal-reports.png,select report crystal reports,captured,
+cap:p-185-select-report-crystal-reports-list.png,capture,vm,p-185-select-report-crystal-reports-list.png,select report crystal reports list,captured,
+cap:p-186-select-report-report-groups.png,capture,vm,p-186-select-report-report-groups.png,select report report groups,captured,
 cap:p-19-general-journal-entry.png,capture,vm,p-19-general-journal-entry.png,general journal entry,captured,
 cap:p-20-maintain-menu.png,capture,vm,p-20-maintain-menu.png,maintain menu,captured,
 cap:p-21-sales-requires-ar-account.png,capture,vm,p-21-sales-requires-ar-account.png,sales requires ar account,captured,
