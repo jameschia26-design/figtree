@@ -14,3 +14,14 @@ control inventory, and what is still a gap.
 Regenerate with `python3 tools/spec/behaviour.py`.
 
 Status words follow `AGENTS.md`: `spec` (extracted), `built`, `pass`, `gap`.
+
+## Messages
+
+`messages.json` holds the 692 user-facing messages the reference carries, split
+by severity: 361 errors, 34 warnings, 115 information, 182 questions. Each keeps
+the resource id it came from and passes through `spec/rebrand.json`, so a
+message never names the old vendor. The status is `help-derived`: the wording is
+extracted, but which control raises which message is only proven where a capture
+shows it.
+
+Regenerate with `python3 tools/spec/messages.py`.

@@ -1,0 +1,5538 @@
+{
+ "source": "spec/strings.json, classified by severity prefix and wording; rebranded through spec/rebrand.json",
+ "status": "help-derived: wording comes from the extracted string table; which control raises it is not proven yet",
+ "counts": {
+  "error": 361,
+  "warning": 34,
+  "information": 115,
+  "question": 182
+ },
+ "messages": [
+  {
+   "kind": "error",
+   "text": "!$$$.  The Trial Balance must be zero (0.00) to save beginning balance transactions.  If you press OK, Figtree will adjust your Beginning Balance Equity account to keep you in balance.",
+   "ids": [
+    2263,
+    2263
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "!Cannot calculate account balance for a date that is in a closed year.",
+   "ids": [
+    2255,
+    2255
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "!ERROR: You cannot recur reversing entries:",
+   "ids": [
+    2429,
+    2429
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "!Payment has been made to this item; it cannot be deleted.",
+   "ids": [
+    2488,
+    2488
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "!You cannot associate a discount with an invoice unless you are paying the invoice in full!",
+   "ids": [
+    2430,
+    2430
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "$$$",
+   "ids": [
+    7254,
+    7254
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "$$$ is an invalid file.",
+   "ids": [
+    8105,
+    8105
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "$$$ is not a valid date in this period.",
+   "ids": [
+    2401,
+    2401
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "$$$ must be followed by a $$$",
+   "ids": [
+    8102,
+    8102
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%A check cannot be paid for invoice $$$ because that invoice has been changed.",
+   "ids": [
+    2547,
+    2547
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%A check cannot be paid for invoice $$$ because that invoice no longer exists.",
+   "ids": [
+    2546,
+    2546
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%A report cannot be copied without specifying a name.",
+   "ids": [
+    22019,
+    22019
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%Before you can %s serial numbers for this item, the quantity to adjust must be a whole number.",
+   "ids": [
+    2643,
+    2643
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%Before you can enter serial numbers for this item, the quantity must be a whole number.",
+   "ids": [
+    5763,
+    5763
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%Company data created in %s cannot\nbe used with %s.",
+   "ids": [
+    1875,
+    1875
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%Figtree cannot start Help. It is possible that a Help topic is not available for this area. If you continue to receive this error in other areas, reinstall Figtree. If you just installed Figtree, you must restart Windows to activate Figtree's Help system.",
+   "ids": [
+    282,
+    282
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%File Access Error. Cannot Continue!",
+   "ids": [
+    6584,
+    6584
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%Invalid company name.",
+   "ids": [
+    17112,
+    17112
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%Serial number %s cannot be removed. Doing so will cause a conflict with another transaction.",
+   "ids": [
+    29473,
+    29473
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%The Customer ID must be numeric without punctuation or spaces.",
+   "ids": [
+    21443,
+    21443
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%The SmartPosting Manager cannot be opened.  Another user either has the SmartPosting Manager open or is unposting transactions.  Please try again later.",
+   "ids": [
+    3175,
+    3175
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%The date must be greater than or equal to the original date.",
+   "ids": [
+    2540,
+    2540
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%The labor burden percent must be a numeric value between 0 and 999.99 percent.",
+   "ids": [
+    825,
+    825
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%The registration number you have entered is invalid.\nPlease enter a valid registration number and try again.",
+   "ids": [
+    21402,
+    21402
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%The serial number you have entered is invalid.\nPlease enter a valid serial number and try again.",
+   "ids": [
+    21401,
+    21401
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%The tax table you just modified or created cannot be saved in Figtree-Maintained Payroll Formulas because the tax year (XXXX) for the table is later than the currently registered payroll tax service (YYYY). To add a XXXX formula, you must either purchase and register for the XXXX Payroll Tax Update Service or enter the table in User-Maintained Payroll Formulas.",
+   "ids": [
+    4506,
+    4506
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%When naming a Payroll Field, the name must start with a letter, be at least two characters long, and it cannot have spaces or special characters. Please rename this field.",
+   "ids": [
+    1616,
+    1616
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%You can not schedule Electronic Payments more than one year in advance.",
+   "ids": [
+    10025,
+    10025
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%You cannot enter a negative beginning balance for a serialized item.",
+   "ids": [
+    5764,
+    5764
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%You cannot enter a payment if the invoice total equals zero.",
+   "ids": [
+    2442,
+    2442
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%You cannot open this company right now because someone has a company open that does not have users set up. Two companies cannot be open at the same time if neither has users set up. You can try to log in later or set up users in at least one of the companies.",
+   "ids": [
+    19816,
+    19816
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%You cannot open this screen because one of the following screens is already in use:\n\nEmployee Defaults\nPayroll Formulas\nPayroll Setup Wizard\nReclassify a Payroll Field\nReclassify and Rename Payroll Fields",
+   "ids": [
+    1613,
+    1613
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%You cannot open this screen because the Payroll Settings Wizard is in use.",
+   "ids": [
+    1615,
+    1615
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%You cannot register this product because you already have the maximum number of single-user licenses registered.",
+   "ids": [
+    21479,
+    21479
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%You cannot run payroll until you complete the Payroll Set Up Wizard.  Click OK to continue setting up payroll.",
+   "ids": [
+    7541,
+    7541
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%You cannot use Figtree right now because the serial number(s) you have (%s) are already in use by the maximum number of computers. If you feel you have reached this message in error, wait 1 minute and then try logging on again.",
+   "ids": [
+    19811,
+    19811
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%You have selected to unpost transactions.  However, another use either has the SmartPosting manager open and transactions cannot be unposted until the Manager is closed.",
+   "ids": [
+    3174,
+    3174
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%s\nThis company is on a different release of Figtree than the other subsidiary companies.\nThis company cannot be added to the consolidation.",
+   "ids": [
+    14014,
+    14014
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%s is an invalid account.  This account may not be used for posting.",
+   "ids": [
+    8116,
+    8116
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%s:\nThis company does not have an Equity-Retained Earnings account.\nThis company cannot be added to the consolidation.",
+   "ids": [
+    14027,
+    14027
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%s:\nThis company uses a different account number for Equity-Retained Earnings than %s.\nThis company cannot be added to the consolidation.",
+   "ids": [
+    14015,
+    14015
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%s:\nThis company uses a different accounting method than %s.\nThis company cannot be added to the consolidation.",
+   "ids": [
+    14012,
+    14012
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%s:\nThis company uses a different fiscal year structure than %s.\nThis company cannot be added to the consolidation.",
+   "ids": [
+    14013,
+    14013
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "%s:\nThis company's account %s is a different account type than %s's account %s.\nThis company cannot be added to the consolidation.",
+   "ids": [
+    14011,
+    14011
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Account balance cannot be calculated for a date that falls after the end of next year.",
+   "ids": [
+    2492,
+    2492
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Activity and Charge items cannot be used in an Assembly.",
+   "ids": [
+    4422,
+    4422
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*An expense amount or revenue amount must be entered on this line.",
+   "ids": [
+    16001,
+    16001
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Before you can enter serial numbers for this item, the quantity to build must be a whole number.",
+   "ids": [
+    23013,
+    23013
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Before you can select serial numbers for this item, the quantity to unbuild must be a whole number.",
+   "ids": [
+    23014,
+    23014
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Beginning Balances can not be entered for Prospects.",
+   "ids": [
+    4212,
+    4212
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Cannot Delete Account [$$$] because A/P Defaults uses it.",
+   "ids": [
+    2216,
+    2216
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Cannot Delete Account [$$$] because A/R Defaults uses it.",
+   "ids": [
+    2215,
+    2215
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Cannot Delete Account [$$$] because General Ledger Defaults uses it.",
+   "ids": [
+    2218,
+    2218
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Cannot Delete Account [$$$] because Inventory Defaults uses it.",
+   "ids": [
+    2266,
+    2266
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Cannot Delete Account [$$$] because Job Defaults uses it.",
+   "ids": [
+    2290,
+    2290
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Cannot Delete Account [$$$] because Payroll Defaults uses it.",
+   "ids": [
+    2217,
+    2217
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Cannot Delete Account [$$$] because it is used for Direct Deposit.",
+   "ids": [
+    2268,
+    2268
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Cannot Delete Vendor because it is used in tax authority [$$$].",
+   "ids": [
+    4309,
+    4309
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Cannot Delete that Customer because it is being used in Job ID [$$$].",
+   "ids": [
+    4210,
+    4210
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Cannot open '$$$' for exporting.",
+   "ids": [
+    21713
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Cannot open '$$$' for importing.",
+   "ids": [
+    21714
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Cannot use that Order Number.",
+   "ids": [
+    21571
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Company data created in Figtree for Distribution cannot be used with Figtree for Manufacturing.",
+   "ids": [
+    1868,
+    1868
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Company data created in Figtree for Manufacturing cannot be used with Figtree for Distribution.",
+   "ids": [
+    1869,
+    1869
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Company data from Figtree cannot be used with this release.",
+   "ids": [
+    1861,
+    1861,
+    1862,
+    1862
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Contact events cannot recur past the end of next year.",
+   "ids": [
+    10224,
+    10224
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Customers with sales orders, invoices, or credit memos cannot be converted to prospects.",
+   "ids": [
+    4218,
+    4218
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Date is invalid.",
+   "ids": [
+    10211,
+    10211
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Either FromDate or ToDate is invalid while the other is valid.",
+   "ids": [
+    10215,
+    10215
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Invalid Discount Account. Please enter a valid Discount Account or setup a default Discount Account in Vendor Defaults.",
+   "ids": [
+    2490,
+    2490
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Invalid Discount Account. Please enter a valid Discount Account.",
+   "ids": [
+    2491,
+    2491
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Invalid event ID.",
+   "ids": [
+    10209,
+    10209
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Invalid extra filter request.",
+   "ids": [
+    10225,
+    10225
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Invalid frequency for recurring event.",
+   "ids": [
+    10217,
+    10217
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Invalid numeric template.",
+   "ids": [
+    21579
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Invalid sort request.",
+   "ids": [
+    10212,
+    10212
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Invalid start option for Create Event.",
+   "ids": [
+    10205,
+    10205
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Margins must be between -1.00 and +1.00 inches.",
+   "ids": [
+    10748,
+    10748
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Offsets must be between -1 and 3 inches.",
+   "ids": [
+    21505
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Percent values must be between 0 and 100.",
+   "ids": [
+    4204,
+    4204
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Pictures must be pasted into a rectangle.",
+   "ids": [
+    21576
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Rollup Mask cannot be all asterisks. May only contain trailing asterisks.",
+   "ids": [
+    7251,
+    7251
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Serialized Components cannot be used on an assembly.",
+   "ids": [
+    29467,
+    29467
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Specific contact requested with invalid type.",
+   "ids": [
+    10214,
+    10214
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Tax to Check and Tax to Adjust cannot be the same.",
+   "ids": [
+    3909,
+    3909
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Text in field ### cannot be converted to a date.",
+   "ids": [
+    21710
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Text in field ### cannot be converted to a number.",
+   "ids": [
+    21709
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*The Chart of Accounts must be empty before you import prior year information.",
+   "ids": [
+    5351,
+    5351
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*The Customer ID cannot be changed for an entire series if the series includes a paid invoice.",
+   "ids": [
+    2543,
+    2543
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*The Ending Employee ID must be greater than or equal to the Starting Employee ID",
+   "ids": [
+    10406,
+    10406
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*The Ending Vendor must be greater than or equal to the Starting Vendor.",
+   "ids": [
+    10000,
+    10000
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*The FICA Withheld Box must be set up. (W-2)",
+   "ids": [
+    4622,
+    4622
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*The Federal Withholding Box must be set up. (W-2)",
+   "ids": [
+    4621,
+    4621
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*The General Ledger must be printed for period ### before you can go past that period.",
+   "ids": [
+    2652,
+    2652
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*The Medicare Withheld Box must be set up. (W-2)",
+   "ids": [
+    4623,
+    4623
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*The State must be set up on the W-2 Defaults.",
+   "ids": [
+    4620,
+    4620
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*The Vendor ID cannot be changed for an entire series if the series includes a paid invoice.",
+   "ids": [
+    2544,
+    2544
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*The W-2 Box 12 Code you entered is invalid.  Please review the IRS instructions for Forms W-2 and W-3 for a list of valid Box 12 codes.",
+   "ids": [
+    3969,
+    3969
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*The amount must be between $0.00 and $999,999,999.99.",
+   "ids": [
+    10001,
+    10001
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*The calculation name field cannot be blank",
+   "ids": [
+    1610,
+    1610
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*The data in that company must be updated before you can use it as a Source Company.",
+   "ids": [
+    1816,
+    1816
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*The date must be greater than or equal to $$$",
+   "ids": [
+    2425,
+    2425
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*The date must be less than or equal to $$$",
+   "ids": [
+    2441,
+    2441
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*The invoice date is invalid",
+   "ids": [
+    5742,
+    5742
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*The invoice number can not be blank",
+   "ids": [
+    5741,
+    5741
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*The job ID can not be blank when a phase ID is specified.",
+   "ids": [
+    15902,
+    15902
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*The left margin value must be at least 0.0 inches",
+   "ids": [
+    7243,
+    7243
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*The payroll date is invalid",
+   "ids": [
+    5752,
+    5752
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*The percent complete must be a numeric value between 0 and 100 percent.",
+   "ids": [
+    812,
+    812
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*The percent complete must be between 0 and 100 percent.",
+   "ids": [
+    811,
+    811
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*The phase ID can not be blank when a cost code ID is specified.",
+   "ids": [
+    15901,
+    15901
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*The retainage percent must be a numeric value between 0 and 100 percent.",
+   "ids": [
+    821,
+    821
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*The right margin value must be at least 0.0 inches",
+   "ids": [
+    7244,
+    7244
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*The selected Beginning Balance account cannot be modified at this time.",
+   "ids": [
+    2259,
+    2259
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*The transaction date is invalid.",
+   "ids": [
+    16000,
+    16000
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*When defining alert conditions, you cannot leave fields blank or enter zero amounts. If you want to delete this alert, select Remove.",
+   "ids": [
+    10827,
+    10827
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*You can not edit this row because it does not have an assoicated column description.",
+   "ids": [
+    7206,
+    7206
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*You can not insert a Column-Title object unless a Column-Description object already exists.",
+   "ids": [
+    7261,
+    7261
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*You cannot Delete Inventory Item [$$$] because it is used in an Assembly.",
+   "ids": [
+    4416,
+    4416
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*You cannot add any more distributions.",
+   "ids": [
+    2450,
+    2450
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*You cannot adjust an employer tax.",
+   "ids": [
+    3964,
+    3964
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*You cannot change a non-stock item to a stock item.",
+   "ids": [
+    4418,
+    4418
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*You cannot delete that Sales Tax Authority because it is being used in Sales Tax Code [$$$].",
+   "ids": [
+    5613,
+    5613
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*You cannot delete that Sales Tax Code because it is being used in Customer Record [$$$].",
+   "ids": [
+    5612,
+    5612
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*You cannot delete that sales tax code because it has been used in a previous transaction.",
+   "ids": [
+    5616,
+    5616
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*You cannot delete the last line for a payroll field.",
+   "ids": [
+    2431,
+    2431
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*You cannot delete this style because it is being used on the Style Defaults tab.",
+   "ids": [
+    10510,
+    10510
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*You cannot edit more than one form at a time.",
+   "ids": [
+    21602
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*You cannot edit or delete this transaction because payments have been made against it.",
+   "ids": [
+    5760,
+    5760
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*You cannot enter a Bill Of Materials unless the item class is assembly",
+   "ids": [
+    4412,
+    4412
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*You cannot enter attributes unless the item class is master stock item or substock item",
+   "ids": [
+    4426,
+    4426
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*You cannot have a blank custom field label.  Please enter a label or disable the field.",
+   "ids": [
+    10320,
+    10320
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*You cannot have a duplicate custom field label.",
+   "ids": [
+    10321,
+    10321
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*You cannot include item [$$$] because it includes, as a component of itself, the item you are editing.",
+   "ids": [
+    4414,
+    4414
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*You cannot paste with multiple rows selected.  Please select just one row and try again.  Rows will be inserted before the selected row.",
+   "ids": [
+    7242,
+    7242
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*You have entered a column with an invalid column type for the numerator of a ratio column.",
+   "ids": [
+    7236,
+    7236
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*You have entered an invalid number of remaining entries.",
+   "ids": [
+    2424,
+    2424
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "*Your current Trial Balance amount is invalid.  Your Trial Balance exceeds the maximum amount for an account in Figtree.",
+   "ids": [
+    2264,
+    2264
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "<Invalid Account Type>",
+   "ids": [
+    2208,
+    2208
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "@As of date must be in current fiscal year!",
+   "ids": [
+    6212,
+    6212
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "@Cannot create report. Please close some reports and try again.",
+   "ids": [
+    10506,
+    10506
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "@Cannot create the option file.",
+   "ids": [
+    5202,
+    5202
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "@Cannot open the help file.  The Figtree Help file is missing. Install Figtree again, then try to open Help. Call Figtree Technical Support if the problem persists.",
+   "ids": [
+    5211,
+    5211
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "@ERROR!  Cannot update while another user is using the data.",
+   "ids": [
+    1713,
+    1713
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "@ERROR! The Chart of Accounts file must be empty before you can import all files!",
+   "ids": [
+    5364,
+    5364
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "@In order to clear all licenses, you must be the only user accessing Figtree.",
+   "ids": [
+    5872,
+    5872
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "@Journal entries cannot recur past the end of next year.",
+   "ids": [
+    2458,
+    2458
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "@The credit memo that is being loaded applies to invoice [$$$] that cannot be found.  Distributions that applied to that invoice have been moved to the \"Applies to Purchases\" tab.",
+   "ids": [
+    2593,
+    2593
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "@The credit memo that is being loaded applies to invoice [$$$] that cannot be found.  Distributions that applied to that invoice have been moved to the \"Applies to Sales\" tab.",
+   "ids": [
+    2592,
+    2592
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "@This check was entered in First Accounting and cannot be changed or printed in Figtree for Windows.  However, you can erase this check and re-enter it.",
+   "ids": [
+    2489,
+    2489
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "@This task cannot be completed because it is a single-user task and another user is in the company. Please try again when there are no active users in the company.",
+   "ids": [
+    1832,
+    1832
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "@Too many Payees resolve to Figtree ID: $$$.  Cannot Convert.",
+   "ids": [
+    5443,
+    5443
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "@Too many instances of Categories which start with $$$ in your Quicken files.  Cannot Convert.",
+   "ids": [
+    5442,
+    5442
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "@You have entered an invalid employee ID.",
+   "ids": [
+    5755,
+    5755
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "A Discount Account required to complete this transaction has not been specified. Click OK to select the account ID.",
+   "ids": [
+    2539,
+    2539
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "A G/L account ID required to complete this transaction has not been specified for one or more line items. Click OK to select the account ID.",
+   "ids": [
+    2533,
+    2533
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "A G/L cash account ID required to complete this transaction has not been specified. Click OK to select the account ID.",
+   "ids": [
+    2534,
+    2534
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "A change to serialized inventory on voided transactions is not allowed. The entry window is for viewing purposes only.",
+   "ids": [
+    2614,
+    2614
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "A change to serialized inventory on voided transactions is not allowed. The selection screen is for viewing purposes only.",
+   "ids": [
+    2615,
+    2615
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "A field in the import file has an illegal value. This illegal value is associated with the <$$$> Quicken account type or list item. Please try again.",
+   "ids": [
+    5474,
+    5474
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "A purchase order has been created from this transaction.  If you need to also delete the accompanying purchase order, you will need to do so manually.",
+   "ids": [
+    2637,
+    2637
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "A transaction cannot be posted to a closed year. The attempted posting date is %d/%d/%d.",
+   "ids": [
+    8118,
+    8118
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "A transaction dated prior to the Figtree Current Accounting Period cannot be posted. To post this transaction, change the Current Accounting Period so that it includes %d/%d/%d.",
+   "ids": [
+    8115,
+    8115
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "A valid Item Class must be selected before continuing.",
+   "ids": [
+    29483,
+    29483
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "A valid account must be selected before continuing.",
+   "ids": [
+    2286,
+    2286
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "An accounts payable account ID required to complete this transaction has not been specified. Click OK to select the account ID.",
+   "ids": [
+    2531,
+    2531
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "An accounts receivable account ID is required to complete this transaction. Click OK to select the account ID.",
+   "ids": [
+    2532,
+    2532
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "An error has occurred importing the file %$%. This happened on:\nLine Number %$%\nField Name: %$%\nThe process cannot continue.",
+   "ids": [
+    5476,
+    5476
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "An error has occurred importing the file %%s.\nThis happened on:\n\n Line Number %d\nField Name:  %s\n\nThe Item ID already exists for another record.\nThe process cannot continue.",
+   "ids": [
+    5486,
+    5486
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "An error has occurred importing the file %%s.\nThis happened on:\n\n Line Number %d\nField Name:  %s\n\nThe process cannot continue.",
+   "ids": [
+    5484,
+    5484
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "An invalid filter operator was specified.  Please check the export object in the documentation.",
+   "ids": [
+    14074,
+    14074
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "An out-of-balance transaction cannot be posted. The transaction is out-of-balance by %s.",
+   "ids": [
+    8114,
+    8114
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "An unexpected error occurred while copying your report to Microsoft Excel.  Please try again.",
+   "ids": [
+    21902
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "An unexpected error occurred while running Microsoft Word.  Please try again.",
+   "ids": [
+    21932
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Based on the print options that you have selected, no statements will print. Select Help for more information.",
+   "ids": [
+    10300,
+    10300
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Before you can insert an object, you must select a row in the Design window.\nTo insert an object, select the row button, and click an object type from the Design toolbar.\nNew objects are inserted above the selected row button.",
+   "ids": [
+    7260,
+    7260
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot Delete Account [$$$] because Customer [$$$] uses it.",
+   "ids": [
+    2210,
+    2210
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot Delete Account [$$$] because Employee [$$$] uses it.",
+   "ids": [
+    2214,
+    2214
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot Delete Account [$$$] because Sales Tax Authority [$$$] uses it.",
+   "ids": [
+    2213,
+    2213
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot Delete Account [$$$] because Vendor [$$$] uses it.",
+   "ids": [
+    2211,
+    2211
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot Delete Account [$$$] because there is a journal entry that uses that account.",
+   "ids": [
+    2205,
+    2205
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot Delete Account [$$$] because there is a non-zero balance in some period(s).",
+   "ids": [
+    2202,
+    2202
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot accept invalid data",
+   "ids": [
+    8024,
+    8024
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete Customer [$$$] because there is a journal entry that uses that customer.",
+   "ids": [
+    4205,
+    4205
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete Customer [$$$] because there is a shipment that uses that customer.",
+   "ids": [
+    4264,
+    4264
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete Customer [$$$] because there is a time or expense ticket that uses that customer.",
+   "ids": [
+    4213,
+    4213
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete Customer [$$$] because there is an event that uses that customer.",
+   "ids": [
+    4214,
+    4214
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete Employee [$$$] because the Shipping Registration Wizard uses that employee.",
+   "ids": [
+    22806,
+    22806
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete Employee [$$$] because there is a Build / Unbuild Assembly record that uses that Employee as a supervisor.",
+   "ids": [
+    4985,
+    4985
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete Employee [$$$] because there is a customer that uses that Employee as a sales representative.",
+   "ids": [
+    22800,
+    22800
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete Employee [$$$] because there is a non-zero balance in some quarter(s).",
+   "ids": [
+    4902,
+    4902
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete Employee [$$$] because there is a payroll entry that uses that Employee.",
+   "ids": [
+    4903,
+    4903
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete Employee [$$$] because there is a sales transaction that uses that Employee as a sales representative.",
+   "ids": [
+    4906,
+    4906
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete Employee [$$$] because there is a shipment that uses that employee.",
+   "ids": [
+    22805,
+    22805
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete Employee [$$$] because there is a time or expense ticket that uses that Employee.",
+   "ids": [
+    4904,
+    4904
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete Employee [$$$] because there is a vendor that uses that Employee as a purchase representative.",
+   "ids": [
+    22803,
+    22803
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete Employee [$$$] because there is a work ticket that uses that Employee as a supervisor.",
+   "ids": [
+    22804,
+    22804
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete Employee [$$$] because there is an event that uses that Employee.",
+   "ids": [
+    4905,
+    4905
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete Employee because he or she is used in %$% item %$%.",
+   "ids": [
+    4908,
+    4908
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete Inventory Item [$$$] because there is a journal entry that uses that item.",
+   "ids": [
+    4402,
+    4402
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete Inventory Item [$$$] because there is a time or expense ticket that uses that item.",
+   "ids": [
+    4423,
+    4423
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete Vendor [$$$] because there is a journal entry that uses that vendor.",
+   "ids": [
+    4305,
+    4305
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete Vendor [$$$] because there is a shipment that uses that vendor.",
+   "ids": [
+    4321,
+    4321
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete Vendor [$$$] because there is a time or expense ticket that uses that vendor.",
+   "ids": [
+    4316,
+    4316
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete Vendor [$$$] because there is an event that uses that vendor.",
+   "ids": [
+    4317,
+    4317
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete Vendor because it is used on %$% item %$%.",
+   "ids": [
+    4310,
+    4310
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete account [$$$] because inventory item [$$$] uses it.",
+   "ids": [
+    2212,
+    2212
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete cost code ID [$$$] because there is a time or expense ticket that uses this cost code ID.",
+   "ids": [
+    15707,
+    15707
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete cost code ID [$$$] because there is a transaction that uses this cost ID.",
+   "ids": [
+    15702,
+    15702
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete job ID [$$$] because there is a time or expense ticket that uses this job ID.",
+   "ids": [
+    820,
+    820
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete job ID [$$$] because there is a transaction that uses this job ID.",
+   "ids": [
+    803,
+    803
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete phase ID [$$$] because there is a time or expense ticket that uses this phase ID.",
+   "ids": [
+    15607,
+    15607
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete phase ID [$$$] because there is a transaction that uses this phase ID.",
+   "ids": [
+    15602,
+    15602
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot delete this business object type.",
+   "ids": [
+    14056,
+    14056
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot find SPState.xml file\n\nWe cannot find the SPSstate.xml file which should be on the same server as your company information (%s). This file is required for SmartPosting.\n\nIt's possible that you may have moved the company files, leaving the SPState.xml file in a different place on the server. After you click OK, you will be prompted to browse the server to find and open the SPState.xml file.\n\nTip: You may want to use Windows Search to find the file before browsing.",
+   "ids": [
+    3176,
+    3176
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot perform Backup. Unable to load",
+   "ids": [
+    18006,
+    18006
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot perform Restore. Unable to load",
+   "ids": [
+    18007,
+    18007
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot poke into that file",
+   "ids": [
+    8025,
+    8025
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot post Freight to correct Account, please set GL Freight account in Maintain/Default Information/Inventory Items.",
+   "ids": [
+    2435,
+    2435
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot post for %s if there is a different company open in Figtree.",
+   "ids": [
+    8117,
+    8117
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot save incomplete record",
+   "ids": [
+    8026,
+    8026
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot save when out of balance",
+   "ids": [
+    8029,
+    8029
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot use ranges with multiple fields.",
+   "ids": [
+    8111,
+    8111
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Cannot use ranges with this file.",
+   "ids": [
+    8112,
+    8112
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Column %d is improperly referenced in the formula for column %d. You can not include text, description, or account ID column types in formulas. Please update the formula for column %d.",
+   "ids": [
+    7253,
+    7253
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Date must be before or within current period.",
+   "ids": [
+    1916,
+    1916
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Error 0x80040003: Busy - Cannot continue.",
+   "ids": [
+    31951,
+    31951
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "External access to Figtree data has been disabled. To reset this permission, choose a user in the User Security window, and select the 'Limit Access' option.",
+   "ids": [
+    17795,
+    17795
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "FIELD is required.",
+   "ids": [
+    8106,
+    8106
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Figtree cannot find a required file or it has been corrupted. Please reinstall Figtree or contact Figtree Technical Support.",
+   "ids": [
+    21919
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Figtree cannot locate the Microsoft Excel program. Microsoft Excel must be installed on this computer before copying this report.",
+   "ids": [
+    21901
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Figtree-Maintained tables cannot be edited in this version of Figtree.\nTo purchase a fully licensed version of any Figtree product, call %s or\nvisit our Web site at www.peachtree.com.",
+   "ids": [
+    611,
+    611
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Illegal character in ID  (no *'s, ?'s, or '+'s allowed).",
+   "ids": [
+    21102
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "In order to display this area, Mircrosoft Internet Explorer 6.0 \n(or higher) must be installed on your computer.\n\nYou can download the latest version at www.microsoft.com.",
+   "ids": [
+    608,
+    608
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "In order to open this file, Adobe\u00ae Reader\u00ae must be installed on your computer. To get a free version of this software from Adobe, go to www.adobe.com/support/downloads/main.html",
+   "ids": [
+    21912
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Invalid index.",
+   "ids": [
+    14058,
+    14058
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Item $$$ is not a valid assembly inventory item.",
+   "ids": [
+    2419,
+    2419
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "No items exist for this company.",
+   "ids": [
+    17900,
+    17900
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "One of the payroll formulas had a variable that is not defined.",
+   "ids": [
+    1516,
+    1516
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "One or more data files in this company's directory belong to a different company or have been copied into the directory by mistake.  It is possible this company's data has become corrupt, and it is recommended you restore your most recent backup.",
+   "ids": [
+    17796,
+    17796
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "One or more tickets associated with this invoice are currently in use and will remain marked as \"used in Sales Invoicing\".  However, this invoice will be erased.  Select Help for more information.",
+   "ids": [
+    2530,
+    2530
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Online backup cannot find a backup for this account. Please check your account information and try again.",
+   "ids": [
+    31959,
+    31959
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Only payroll checks with dates in ### or the following year are allowed.",
+   "ids": [
+    4503,
+    4503
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Only the first eight characters of this user's password can be used to access Figtree data from an external source such as Crystal Reports. Please note this when prompted to enter your Figtree password in Crystal Reports.",
+   "ids": [
+    17792,
+    17792
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "PERiod numbers must be from 0 to 41.",
+   "ids": [
+    8110,
+    8110
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Please select a line that contains a Serialized Stock or Serialized Assembly item before selecting the Serial Number button.",
+   "ids": [
+    2610,
+    2610
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Quarter numbers must be from 0 to 8.",
+   "ids": [
+    8113,
+    8113
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Serial number %$% for Item ID %$% has been removed and has caused a conflict with another transaction. This record cannot be saved.",
+   "ids": [
+    2622,
+    2622
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Serial number %$% for Item ID %$% has been unselected and has caused a conflict with another transaction. This record cannot be saved.",
+   "ids": [
+    2620,
+    2620
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The $$$ cannot be posted because it is out of balance.",
+   "ids": [
+    3009,
+    3009
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The 'Appears on invoices and statements as' field cannot be blank. Please enter or choose a value.",
+   "ids": [
+    4251,
+    4251
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The Cost Method for Item %s is invalid.",
+   "ids": [
+    5494,
+    5494
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The Electronic Time employee ID [$$$] is invalid or for an Inactive employee.",
+   "ids": [
+    10438,
+    10438
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The From Date specified is invalid.",
+   "ids": [
+    14075,
+    14075
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The From value specified is invalid.",
+   "ids": [
+    14085,
+    14085
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The Quantity to build cannot be negative.",
+   "ids": [
+    23002,
+    23002
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The Quantity to unbuild cannot be negative.",
+   "ids": [
+    23003,
+    23003
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The SPState.xml file you have selected is not in the same location as your company data files and therefore, it will not work.\n\nPlease select the SPState.xml file that is in the same location as your company data files. Company data files are typically located at C:\\Program Files\\Figtree\\Figtree\\Company.\n\nIf you cannot find the file, please contact customer support for assistance.",
+   "ids": [
+    3179,
+    3179
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The To Date specified is invalid.",
+   "ids": [
+    14076,
+    14076
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The To value specified is invalid.",
+   "ids": [
+    14086,
+    14086
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The Trial Balance must be zero (0.00) to save beginning balance transactions.  If you press OK, Figtree will adjust your Trial Balance by creating an account called Beginning Balance Equity with a balance of $",
+   "ids": [
+    2260,
+    2260
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The Warranty Period you have entered is invalid. %$% warranty periods may not exceed ### %$%.",
+   "ids": [
+    29469,
+    29469
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The account type for account [$$$] is not Payable Retainage.  Please select a payable retainage account.",
+   "ids": [
+    2289,
+    2289
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The account type for account [$$$] is not Receivable Retainage.  Please select a receivable retainage account.",
+   "ids": [
+    2288,
+    2288
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The additional tax rate for a tax authority must be a positive number.",
+   "ids": [
+    5610,
+    5610
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The check number assigned to this Customer Payment has already been used in the customer record. Please use a different check number, or add a character to the end of the check number.",
+   "ids": [
+    2511,
+    2511
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The company you are trying to convert already exists as a Figtree company. Rename your company in Quickbooks and try again.",
+   "ids": [
+    1805,
+    1805
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The credit card expiration date for this customer is invalid. Please reenter the credit card expiration date and try saving again.",
+   "ids": [
+    4215,
+    4215
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The credit total must be positive.",
+   "ids": [
+    3034,
+    3034
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The date of the transaction cannot be prior to the first open fiscal year.",
+   "ids": [
+    2443,
+    2443
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The effective date is not a valid date in this period.",
+   "ids": [
+    23006,
+    23006
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The encryption key you have entered is invalid, please click OK to re-enter your encryption key.",
+   "ids": [
+    31953,
+    31953
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The file %s cannot be reindexed. Only %i records out of a theoretical %i records could be recovered. You must restore a complete, valid backup in order to continue using your company data.",
+   "ids": [
+    5111,
+    5111
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The file selected to append is not a valid file. Please select a valid Microsoft Excel file and try again.",
+   "ids": [
+    21900
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The following fields are required, because you have pending electronic payments for this vendor:\n\tTelephone 1\n\tAccount#",
+   "ids": [
+    4315,
+    4315
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The invoice/credit memo number already exists for this $$$.",
+   "ids": [
+    2405,
+    2405
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The limit for a tax authority must be greater than zero.",
+   "ids": [
+    5611,
+    5611
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The number of labor distribution entries for one check has been exceeded. You will need to produce multiple checks for this employee.",
+   "ids": [
+    2522,
+    2522
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The quote you are converting contains serialized items. In order to save this quote as an invoice you must select serial numbers for these items.\n\nClick OK to convert the quote to an invoice. Then, select serial numbers for the serialized items.",
+   "ids": [
+    2625,
+    2625
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The reference number assigned to this Vendor Receipt has already been used in the vendor record. Please use a different reference number, or add a character to the end of the reference number.",
+   "ids": [
+    2512,
+    2512
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The search process has stopped because Figtree has found too many transactions that meet your filter criteria.  To reduce the number of transactions found, enter stricter filter criteria.",
+   "ids": [
+    18102,
+    18102
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The selected entry refers to a non-existing invoice for $$$.",
+   "ids": [
+    2479,
+    2479
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The selected template ID is a standard template and cannot be deleted.",
+   "ids": [
+    17801,
+    17801
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The selected workbook is protected.  Please select a different workbook or use Microsoft Excel to change the protection status of the workbook.",
+   "ids": [
+    21903
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The tax rate for a tax authority must be a positive number.",
+   "ids": [
+    5609,
+    5609
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "The warranty period is invalid.",
+   "ids": [
+    5496,
+    5496
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "There are no forms to print or e-mail.",
+   "ids": [
+    21509
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "There are no forms to print.",
+   "ids": [
+    21508
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "There are no items that meet the filter criteria.",
+   "ids": [
+    17901,
+    17901
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "There are too many paid invoices for the current check. Unpay some invoices and try again.",
+   "ids": [
+    2477,
+    2477
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "There has been an error creating the file. Please try again.",
+   "ids": [
+    21920
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "There is no default printer installed so Page Setup settings could not be copied to Excel.",
+   "ids": [
+    21904
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "This $$$ already exists in the company database.",
+   "ids": [
+    3171,
+    3171
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "This assembly has been used in a transaction.  You must create a revision to change the bill of materials.",
+   "ids": [
+    4434,
+    4434
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "This company cannot be consolidated into itself.",
+   "ids": [
+    14025,
+    14025
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "This company does not have an Equity-Retained Earnings account.\nThis company cannot be added to the consolidation.",
+   "ids": [
+    14024,
+    14024
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "This company is on a release of Figtree that cannot be added to the consolidation.",
+   "ids": [
+    14003,
+    14003
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "This company uses a different account number for\nEquity-Retained Earnings than %s.\nThis company cannot be added to the consolidation.",
+   "ids": [
+    14005,
+    14005
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "This company uses a different accounting method than %s.\nThis company cannot be added to the consolidation.",
+   "ids": [
+    14001,
+    14001
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "This company uses a different fiscal year structure than %s.\nThis company cannot be added to the consolidation.",
+   "ids": [
+    14002,
+    14002
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "This company's account %s is a different account type than %s's account %s.\nThis company cannot be added to the consolidation.",
+   "ids": [
+    14000,
+    14000
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "This is a beginning balance or a prepayment. You cannot view the details for this transaction from this window.",
+   "ids": [
+    2548,
+    2548
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "This record cannot be saved. The quantity required for Item ID %$% does not match the number of serial numbers %$%. Click OK to %$% serial numbers for this item now.",
+   "ids": [
+    2616,
+    2616
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "This screen must be closed in order to continue.",
+   "ids": [
+    1612,
+    1612
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "This transaction cannot be deleted. Doing so will cause a conflict with serial number %$% for Item ID %$%.",
+   "ids": [
+    2623,
+    2623
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "This transaction cannot be imported.",
+   "ids": [
+    5493,
+    5493
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "This transaction cannot be voided. Doing so will cause a conflict with serial number %$% for Item ID %$%.",
+   "ids": [
+    2624,
+    2624
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "This transaction contains serialized inventory. Memorizing this transaction will not record any serial number information you may have entered. You will need to enter new serial number information each time you use this memorized transaction.",
+   "ids": [
+    2618,
+    2618
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "This transaction requires a valid employee ID.",
+   "ids": [
+    4911,
+    4911
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Unposting for this company is complete.  In order to unpost transactions, SmartPosting was stopped.\n\nSmartPosting must be restarted manually for this company to be eligible for the next automatic posting cycle.  To restart SmartPosting, go to File>SmartPosting Manager.",
+   "ids": [
+    3173,
+    3173
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Users must have Edit or Full control to the Customer program area to be given full access to customer payment defaults.\n\nClick OK to continue.",
+   "ids": [
+    6597,
+    6597
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Vertical and horizontal shift must be between -1.00 and +1.00 inches.",
+   "ids": [
+    10700,
+    10700
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "WARNING!  A duplicate of this Reference Number exists in your current data.",
+   "ids": [
+    5359,
+    5359
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "You are currently creating an assembly for $$$. You must complete this transaction before creating a revision.",
+   "ids": [
+    23012,
+    23012
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "You are now registered with your payroll tax solution for Figtree through November $$$",
+   "ids": [
+    21436,
+    21436
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "You cannot add or remove assembly components if any transactions have been entered for the assembly.",
+   "ids": [
+    4419,
+    4419,
+    4435,
+    4435
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "You cannot assign a job to a stock or assembly item at the time of purchase.",
+   "ids": [
+    2418,
+    2418
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "You cannot broadcast an invoice that contains a serialized inventory item.",
+   "ids": [
+    7534,
+    7534
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "You cannot change the beginning balance if it was entered for a closed fiscal year.",
+   "ids": [
+    5761,
+    5761
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "You cannot change the name of the payroll field to $$$\nbecause another payroll field already exists with the same name.\n\nPlease enter a new name.",
+   "ids": [
+    2291,
+    2291
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "You cannot delete this master stock item because there is an Assembly that uses its substock item %$%.",
+   "ids": [
+    4497,
+    4497
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "You cannot enter a zero Quantity, zero Amount, blank Description, and blank \n Item ID for this item because the item appears on an existing credit memo.",
+   "ids": [
+    2555,
+    2555
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "You cannot enter a zero Received quantity and a zero Amount for \n this item because the item appears on an existing credit memo.",
+   "ids": [
+    2556,
+    2556
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "You cannot enter a zero Shipped quantity and a zero Amount for \n this item because the item appears on an existing credit memo.",
+   "ids": [
+    2554,
+    2554
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "You cannot insert a Column-Description object above a Text-Header section or below a Text-Footer section.",
+   "ids": [
+    7257,
+    7257
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "You cannot insert a Column-Title object above or below a Text-Header section or above a Column-Description section.",
+   "ids": [
+    7256,
+    7256
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "You cannot insert a Line object above or below a Text-Header section.",
+   "ids": [
+    7258,
+    7258
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "You cannot insert a Text-Body object above a Text-Header row.",
+   "ids": [
+    7255,
+    7255
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "You cannot insert a Total object above or below a Text-Header section.",
+   "ids": [
+    7259,
+    7259
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "You cannot use $$$ as the name of the payroll field.\n\nPlease enter a new name.",
+   "ids": [
+    2292,
+    2292
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "You cannot use COM to open an Archived company.",
+   "ids": [
+    14089,
+    14089
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "You have attempted to enter more distributions than the program allows for this type of transaction. You can only enter a maximum of 555 distributions.\nYou must remove distribution line items before saving this transaction.",
+   "ids": [
+    2535,
+    2535
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "You have attempted to enter more distributions than the program allows. The program can accept a maximum of approximately 554 distributions.\nYou must remove at least [###] distribution line items before saving this transaction.",
+   "ids": [
+    2436,
+    2436
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "You have attempted to enter more distributions than the program allows. The program can accept a maximum of approximately 560 distributions.\nYou must remove at least [###] distribution line items before saving this transaction.",
+   "ids": [
+    2437,
+    2437
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "You have elected to automatically generate purchase orders, but have elected to recur invoices. POs will not be generated. If you need to order inventory, you will need to do so manually.",
+   "ids": [
+    2636,
+    2636
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "You have entered an invalid account password, please try again.",
+   "ids": [
+    31952,
+    31952
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "You have selected e-mail form delivery for this customer but have not entered a valid e-mail address. Please enter a valid e-mail address before saving.",
+   "ids": [
+    4217,
+    4217
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "You have selected e-mail form delivery for this vendor but have not entered a valid e-mail address. Please enter a valid e-mail address before saving.",
+   "ids": [
+    4320,
+    4320
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "You may not include archives while backing up an active company to removable media.  If backing up \r\nto removable media, you must back up each company separately.  Click Help for more information.",
+   "ids": [
+    18044,
+    18044
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "You must enter a valid GL Freight Account.",
+   "ids": [
+    2256,
+    2256
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Your data may have been corrupted by an unfinished process. Please run data verification now.",
+   "ids": [
+    23011,
+    23011
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Your disbursement checks could not be saved because the system was in use. Please enter the printed checks manually in the Payments window or try the Select for Payment process again when no other users are accessing accounts payable areas of Figtree. Select Help for more information and options.",
+   "ids": [
+    10014,
+    10014
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "Your security settings do not allow the action you are trying in this area. Click help for more information.",
+   "ids": [
+    2472,
+    2472
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "[$$$] is not a Cash account.",
+   "ids": [
+    2267,
+    2267
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "[$$$] is not a legal general ledger account.",
+   "ids": [
+    2203,
+    2203
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "[$$$] is not a legal inventory item.",
+   "ids": [
+    4401,
+    4401
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "[$$$] is not a valid cost code ID.",
+   "ids": [
+    15703,
+    15703
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "[$$$] is not a valid job.",
+   "ids": [
+    801,
+    801
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "[$$$] is not a valid phase ID.",
+   "ids": [
+    15603,
+    15603
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "[$$$] is not a valid word.",
+   "ids": [
+    1500,
+    1500
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "|%$% is a master stock item and can not be used on a transaction.",
+   "ids": [
+    4496,
+    4496
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "|Figtree is attempting to import Master Stock item ID %$% but cannot find all of its related substock items in the import file.\n\n This happened on:\n\nLine Number %$%\nField Name: %$%\n\nFigtree can either automatically create new substock items for those missing or exclude the master item and substock item records from import.\n\nClick OK to automatically create those missing substock items or Cancel to exclude those items from import.",
+   "ids": [
+    5478,
+    5478
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "|Revision number %d for item %s imported in file %%s on\n\nLine Number %%d\nField Name: %%s\n\ndoes not match historical transactions using the same revisions.\nThe process cannot continue.",
+   "ids": [
+    5483,
+    5483
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "|The %$% attribute %$% is currently in use on substock item %$% which has a journal entry and cannot be deleted.",
+   "ids": [
+    4489,
+    4489
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "|The company consolidation process cannot be completed at this time.",
+   "ids": [
+    14010,
+    14010
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "|The following two inventory items have the same UPC\\SKU value.\n%$% - %$%\nThe \"Allow duplicate values\" option can not be disabled while duplicate UPC\\SKU's exist. Please change one of the values before continuing.",
+   "ids": [
+    2551,
+    2551
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "|The report cannot be closed while reading records.\nPlease press the stop button before closing.",
+   "ids": [
+    22026,
+    22026
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "|You can not unbuild more $$$ than you have on hand.\n\nAs of [$$$] you currently have;\n\n$$$ On Hand and $$$ Available.",
+   "ids": [
+    2421,
+    2421
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "|You cannot add more than 20 attributes to this list. Please remove a list entry before trying to add more.",
+   "ids": [
+    4486,
+    4486
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "|You cannot add this %$% attribute because it creates a duplicate inventory item ID with item %$%.",
+   "ids": [
+    4494,
+    4494
+   ]
+  },
+  {
+   "kind": "error",
+   "text": "|You cannot delete this master stock item because there is a journal entry that uses its substock item %$%.",
+   "ids": [
+    4482,
+    4482
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "!This proposal is damaged or no longer approved and cannot be billed.",
+   "ids": [
+    7526,
+    7526
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "%s has already been used for this company.  Please enter a unique name.",
+   "ids": [
+    18032,
+    18032
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "A valid Job ID must be selected before continuing.",
+   "ids": [
+    830,
+    830
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Another user currently has this company open. This installation of Figtree is limited to one user at a time. If you feel you have reached this message in error, wait 1 minute and then try logging on again.",
+   "ids": [
+    19813,
+    19813
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Another user has exclusive access to Figtree data from Crystal Reports. You must first clear the \"Limit Access\" option from [$$$] before enabling this option.",
+   "ids": [
+    17790,
+    17790
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Another user is currently trying to open a Figtree company.  Please wait 30 seconds, and then open your company.\n\nIf you continue to receive this error, contact your system administrator, or select Help for more information.",
+   "ids": [
+    21407,
+    21407
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Before continuing, you must enter a valid Figtree Tax Service registration number.",
+   "ids": [
+    21435,
+    21435
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Before creating an invoice with a job with retainage you must set up a default Receivable Retainage Account on the Job Defaults window.",
+   "ids": [
+    34806,
+    34806
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Before you can %s serial numbers for this item, the quantity must be a whole number.",
+   "ids": [
+    2613,
+    2613
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Conversion cannot continue because an error has occurred. Try closing some other applications or rebooting your computer.",
+   "ids": [
+    17101,
+    17101,
+    17104,
+    17104
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Electronic Payments must be for an amount greater than zero.",
+   "ids": [
+    7504,
+    7504
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Electronic Payments must be for an amount greater than zero. You must either change the amount or pay this payment with a paper check.",
+   "ids": [
+    10028,
+    10028
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Figtree attempted to add serial numbers %s through %s. However, serial number %s already exists. Duplicate serial numbers are not allowed. No serial numbers have been added to the list.",
+   "ids": [
+    29472,
+    29472
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Figtree cannot open the shared folder that contains this company. For help correcting this problem, please click the Help button below.\r\n\r\nThe path to this company data is: $$$",
+   "ids": [
+    14090,
+    14090
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Figtree cannot open this company. The most common cause for this error is that an old version of Btrieve is running. For detailed instructions about correcting this problem, please click the Help button below.",
+   "ids": [
+    14091,
+    14091
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Figtree cannot start the Trial Conversion process.  Please log on as an administrator in Windows and restart Figtree.\n\nClick Help for additional instructions on running Figtree as an administrator on Windows Vista.",
+   "ids": [
+    27410,
+    27410
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Figtree is trying to import a serialized component %s for assembly %s; however, assemblies cannot have serialized components.\n\nClick OK to continue the import process.",
+   "ids": [
+    5394,
+    5394
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Figtree is trying to import serial number %s for item %s; however, that item does not exist. This serial number will be skipped.\n\nClick OK to continue the import process.",
+   "ids": [
+    5393,
+    5393
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Figtree is trying to import serial number %s for item %s; however, the item type does not allow serial numbers.\n\nClick OK to continue the import process.",
+   "ids": [
+    5397,
+    5397
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Figtree is trying to import serial number %s for item %s; however, the serial number already exists.\n\nClick OK to continue the import process.",
+   "ids": [
+    5395,
+    5395
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Figtree is trying to import serial number %s for item %s; however, the serial number is invalid.\n\nClick OK to continue the import process.",
+   "ids": [
+    5396,
+    5396
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Figtree requires a retained earnings account in your chart of accounts to operate safely, post transactions, and balance reports and financial statements. Please set up one up immediately before continuing.",
+   "ids": [
+    2250,
+    2250
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "File access error %s during reset. Please have all users exit Figtree and restart Windows.  If you have problems opening your company, please contact Figtree Technical Support.",
+   "ids": [
+    21411,
+    21411
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "File read error in %s. Please have all users exit Figtree and restart Windows.  If you have problems opening your company, please contact Figtree Technical Support.",
+   "ids": [
+    21413,
+    21413
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "File write error in %s. Please have all users exit Figtree and restart Windows.  If you have problems opening your company, please contact Figtree Technical Support.",
+   "ids": [
+    21412,
+    21412
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Master stock item ID's cannot exceed 10 characters in length. Please enter a new ID and save again.",
+   "ids": [
+    4483,
+    4483
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Online Backup has failed because one of the companies selected for backup is currently in use. Please have all users exit those companies and retry backup.",
+   "ids": [
+    31923,
+    31923
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Online Restore has failed because one of the companies selected for backup is currently in use. Please have all users exit those companies and retry backup.",
+   "ids": [
+    31929,
+    31929
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Please enter a quantity before trying to %s serial numbers.",
+   "ids": [
+    2612,
+    2612
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Please enter a quantity before trying to add serial numbers.",
+   "ids": [
+    5767,
+    5767
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Please select a default expense account",
+   "ids": [
+    17119,
+    17119
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Please select a default sales account",
+   "ids": [
+    17118,
+    17118
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Serialized inventory items cannot be included on recurring journal entries. Please remove all serialized inventory items before creating a recurring journal entry.",
+   "ids": [
+    2617,
+    2617
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Someone else currently has this company open. Two people cannot use a company at the same time until you set up user security. Whoever plans to administer security should open this company and create users.\n\nTo create users, go to the Company access hub and click Users - Set Up Security.\n\nPlease click OK as soon as possible to avoid interfering with tasks the other user is working on.",
+   "ids": [
+    19814,
+    19814
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Substock item IDs are created from the master stock item ID and its attribute IDs. One of the substock items being updated with this new master ID matches an existing inventory item. Please enter a new ID.",
+   "ids": [
+    4490,
+    4490
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The Archive Process was canceled.",
+   "ids": [
+    18034,
+    18034
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The Company you have selected is not an archive of this company. Please select another company.",
+   "ids": [
+    1871,
+    1871
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The Complete By date cannot be less than the Proposal date.",
+   "ids": [
+    7512,
+    7512
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The Figtree Trial Startup Screen cannot be opened or is missing. Install Figtree again and\nthen try opening the Start Screen. Call Figtree Technical Support if the problem persists.",
+   "ids": [
+    12303,
+    12303
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The Figtree demo cannot be opened or is missing. Install Figtree again and\nthen try opening the demo. Call Figtree Technical Support if the problem persists.",
+   "ids": [
+    12302,
+    12302
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The Labor Burden Amount entered has caused Labor Burden Percent to be greater than 999.99. The Labor Burden Amount field will reset to the last valid value.",
+   "ids": [
+    829,
+    829
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The Labor Burden Percent must be between 0 and 999.99 percent. The percent will reset to the last valid value.",
+   "ids": [
+    826,
+    826
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The Part Number and Preferred Vendor ID entered on this item match the Part Number and Preferred Vendor ID currently saved with item %s. Duplicate part numbers are not allowed for items with the same preferred vendor. Please change either the part number or the preferred vendor ID of this item and attempt to save again.",
+   "ids": [
+    4440,
+    4440
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The QuickBooks company selected for conversion contains at least one account ($$$) in the chart of accounts that does not have a valid account number assigned to it. Please correct this in QuickBooks and try again.\n\nMore Information\n  - Account numbers must be 4 digits.\n  - Some versions of QuickBooks can number your accounts automatically.\n  - Inactive accounts must be numbered.",
+   "ids": [
+    17106,
+    17106
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The Zip code associated with this payment does not conform to the standard US Postal Service 5- or 9-digit format. Please correct this information before continuing.",
+   "ids": [
+    7505,
+    7505
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The account you entered is not valid. You can use the drop down to select an account.",
+   "ids": [
+    17116,
+    17116
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The archive process has failed.  Post all of your journals and try again.  If you are still unable to create an archive, call Figtree Technical Support.",
+   "ids": [
+    18038,
+    18038
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The company data you have selected has not been converted to the current Figtree format.\n\nYou must open this company first and convert the data before copying its reports or financial statements to another company.",
+   "ids": [
+    22021,
+    22021
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The company you are trying to convert is unreadable or corrupt. Try correcting this in QuickBooks or contact Figtree Support.",
+   "ids": [
+    17105,
+    17105
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The company you selected was created in a previous release of Figtree First Accounting and is not compatible with this release.  Click Help for details.",
+   "ids": [
+    1865,
+    1865
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The conversion cannot find an accounts payable account in your DacEasy chart of accounts. Please correct this by setting an accounts payable account in DacEasy and try again.",
+   "ids": [
+    17254,
+    17254
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The conversion cannot find an accounts payable account in your QuickBooks chart of accounts. Please correct this by creating an Accounts Payable account in QuickBooks and trying again.",
+   "ids": [
+    17109,
+    17109
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The conversion cannot find an accounts receivable account in your DacEasy chart of accounts. Please correct this by setting an accounts receivable account in DacEasy and try again.",
+   "ids": [
+    17253,
+    17253
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The conversion cannot find an accounts receivable account in your QuickBooks chart of accounts. Please correct this by creating an Accounts Receivable account in QuickBooks and trying again.",
+   "ids": [
+    17108,
+    17108
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The conversion cannot find the retained earnings account in your QuickBooks chart of accounts. Please correct this in QuickBooks and try again.",
+   "ids": [
+    1854,
+    1854
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The file you have selected is a Figtree Archive backup file. Please select another file.",
+   "ids": [
+    18041,
+    18041
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The file you have selected is not a backup of this archive. Please select another file.",
+   "ids": [
+    18040,
+    18040
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The file you have selected is not an archive backup. Please select another file.",
+   "ids": [
+    18042,
+    18042
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The file you have selected is not an archive of this company. Please select another file.",
+   "ids": [
+    18043,
+    18043
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The following field%s required to send payments electronically.%s\n\nPlease update the record before saving.",
+   "ids": [
+    10029,
+    10029
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The following field%s required to send payments electronically:%s.\n\nPlease update the payee's maintenance record before saving the payment.",
+   "ids": [
+    7507,
+    7507
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The following field%s required to send payments electronically:%s.\n\nPlease update the record before saving.",
+   "ids": [
+    7506,
+    7506
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The generated invoice with retainage withheld for jobs will exceed the maximum number of distributions allowed for an invoice. You must remove at least [%d] distribution line items from the memorized invoice before an invoice can be generated.",
+   "ids": [
+    34809,
+    34809
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The number of serial numbers entered for Item ID %s must match the beginning balance quantity.  Click OK to enter serial numbers now.",
+   "ids": [
+    5762,
+    5762
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The retainage amount cannot be greater than the %s amount.",
+   "ids": [
+    34812,
+    34812
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The retainage amount cannot be greater than the %s amount.  The amount will reset to the last valid value.",
+   "ids": [
+    34804,
+    34804
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The retainage amount cannot be less than the %s amount when the %s amount is negative.",
+   "ids": [
+    34813,
+    34813
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The retainage amount cannot be less than the %s amount when the %s amount is negative.  The amount will reset to the last valid value.",
+   "ids": [
+    34805,
+    34805
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The retainage amount must be zero or greater when the %s amount for the job is positive.",
+   "ids": [
+    34810,
+    34810
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The retainage amount must be zero or greater when the %s amount for the job is positive.  The amount will reset to the last valid value.",
+   "ids": [
+    34801,
+    34801
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The retainage amount must be zero or less when the %s amount for the job is negative.",
+   "ids": [
+    34811,
+    34811
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The retainage amount must be zero or less when the %s amount for the job is negative.  The amount will reset to the last valid value.",
+   "ids": [
+    34802,
+    34802
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The retainage percent must be between 0 and 100.  The percent will reset to the last valid value.",
+   "ids": [
+    34800,
+    34800
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The serial number you are attempting to view has been deleted by another user.",
+   "ids": [
+    29468,
+    29468
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The user name or password you entered is not correct. Both the user name and password are case sensitive. Please try again.",
+   "ids": [
+    6581,
+    6581
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The user name or password you entered is not correct. Both the user name and password are case sensitive. Please try again.\r\n\r\nPlease note that you have $$$ login attempt(s) remaining.",
+   "ids": [
+    6621,
+    6621
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The user you entered does not have access to this company. Log on as another user or contact the Figtree administrator.",
+   "ids": [
+    6589,
+    6589
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The user you entered is one of the following:\r\n\r\n- Not licensed to use Figtree\r\n- The user name was entered incorrectly\r\n- The password was entered incorrectly\r\n\r\nMake sure that you are entering the information in the correct upper and lower  \r\ncases, try logging in as another user, or contact your Figtree administrator.",
+   "ids": [
+    19812,
+    19812
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "The values for Amount and Labor Burden Amount must be the same sign. The Labor Burden Amount field will be reset to the last valid value.",
+   "ids": [
+    828,
+    828
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "There are no items for this preferred vendor that are below minimum stock level.",
+   "ids": [
+    2606,
+    2606
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "There is not enough disk space to archive your company.  The archive will take approximately %sMB.",
+   "ids": [
+    18037,
+    18037
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "There was an error closing your company.  Before accessing this company again, please have all users exit Figtree and restart Windows.  If you have problems opening your company, please contact Figtree Technical Support.",
+   "ids": [
+    21410,
+    21410
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "There was an error opening %s.  Please have all users exit Figtree and restart Windows.  If you have problems opening your company, please contact Figtree Technical Support.",
+   "ids": [
+    21409,
+    21409
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "There was an error opening your company.  The %s connection table could not be created.  Please try again.",
+   "ids": [
+    21408,
+    21408
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "This company data was created in a version of Figtree that cannot be converted to this version.  Click Help for details.",
+   "ids": [
+    1856,
+    1856
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "This company data was created in a version of Figtree that cannot be opened in this version.  Click Help for details.",
+   "ids": [
+    1881,
+    1881
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "This transaction cannot be saved because this customer's credit status is set to Always Hold.",
+   "ids": [
+    2562,
+    2562
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "This transaction cannot be saved because this customer's credit status is set to Always Hold.  However, you can memorize it now so that it can be saved at a later time.",
+   "ids": [
+    2561,
+    2561
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Today is the Send By date for this electronic payment. In order for the bill to be paid on time, you must transmit this payment today.",
+   "ids": [
+    7501,
+    7501
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Unable to change owner for file [$$$].  Call Technical support for help.",
+   "ids": [
+    17791,
+    17791
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Using the Autofill feature requires that the quantity on purchase orders and work tickets be included in the calculation for quantity available.  You will need to change these settings in Maintain Inventory Defaults in order to Autofill a purchase order.",
+   "ids": [
+    2608,
+    2608
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Using the Autofill feature requires that the quantity on purchase orders be included in the calculation for quantity available.  You will need to change this setting in Maintain Inventory Defaults in order to Autofill a purchase order.",
+   "ids": [
+    2607,
+    2607
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "You are currently locked out of this company.\r\n\r\nEither retry in $$$ or contact your Administrator for immediate access.",
+   "ids": [
+    6619,
+    6619
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "You are currently locked out of this company.\r\n\r\nPlease contact your Administrator for access.",
+   "ids": [
+    6620,
+    6620
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "You are currently locked out of this company.\r\n\r\nPlease retry in $$$.",
+   "ids": [
+    6623,
+    6623
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "You cannot change the Memo status of payroll field $$$ because there are one or more payroll entries that have used this field.",
+   "ids": [
+    22802,
+    22802
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "You cannot change the beginning balance if it was entered for a closed fiscal year. The entry window is for viewing purposes only.",
+   "ids": [
+    5766,
+    5766
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "You cannot delete payroll field $$$ because there are one or more payroll entries that have used this field.",
+   "ids": [
+    22801,
+    22801
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "You cannot re-open a Proposal applied to a Job with a billing method other than 'Percent of Proposal' or 'No Progress Billing'.",
+   "ids": [
+    7516,
+    7516
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "You cannot save a Proposal applied to a Job with a billing method other than 'Percent of Proposal' or 'No Progress Billing'.",
+   "ids": [
+    7513,
+    7513
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "You have been locked out of this company because you have\r\nexceeded the number of unsuccessful login attempts by an\r\nAdministrator.\r\n\r\nPlease either contact another Administrator and ask them to unlock\r\nyour account, or contact Figtree Technical Support for assistance.",
+   "ids": [
+    6624,
+    6624
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "You have entered an invalid access key. Contact Figtree Technical Support to receive a valid access key.",
+   "ids": [
+    17773,
+    17773
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "You have entered an invalid password.  Please enter a valid password and try again.",
+   "ids": [
+    17788,
+    17788
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "You have reached the line item limit for purchase orders.  To order all qualifying items, try again on a separate purchase order.",
+   "ids": [
+    2609,
+    2609
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "You have selected a Pay On date that is a Saturday, Sunday or Holiday. Electronic Payments cannot be made on these days. Select OK to return to the Payments window and change the date.",
+   "ids": [
+    7510,
+    7510
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "You have selected a Pay On date that is a Saturday, Sunday or Holiday. Electronic Payments cannot be made on these days. Select OK to return to the Select for Payment window and change the date",
+   "ids": [
+    10026,
+    10026
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "You have selected a Pay On date that is a Saturday, Sunday or Holiday. Electronic Payments cannot be made on these days. Select OK to return to the Write Checks window and change the date.",
+   "ids": [
+    7521,
+    7521
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "You must enter a value in the $$$ field before continuing.",
+   "ids": [
+    827,
+    827
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "You must enter at least one primary attribute for this master stock item before saving.",
+   "ids": [
+    4480,
+    4480
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "You must select a value from the $$$ Field drop-down list before continuing.",
+   "ids": [
+    831,
+    831
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "You need to change your password to comply with new security requirements.\r\n\r\nYour new password must meet these guidelines:\r\n\r\n* Must be at least 7 characters long\r\n* Contain both alphabetic characters (A-Z, a-z) and numerals (0-9).",
+   "ids": [
+    6625,
+    6625
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Your QuickBooks company contains at least one duplicate chart of account entry ($$$).\n\nPlease correct this in QuickBooks and try again.",
+   "ids": [
+    17107,
+    17107
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Your security settings do not allow access to the Posting process. To change posting methods, you must have 'Full Access' to the Post system function. Contact you Figtree admin.",
+   "ids": [
+    17784,
+    17784
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Your security settings do not allow the action you are trying in this area. Click help for more information.",
+   "ids": [
+    6595,
+    6595,
+    17780,
+    17780,
+    17781,
+    17781,
+    17782,
+    17782,
+    17783,
+    17783,
+    21112,
+    21113,
+    21114
+   ]
+  },
+  {
+   "kind": "information",
+   "text": "Your security settings do not allow the entry of serial numbers. The entry window is for viewing purposes only.",
+   "ids": [
+    5765,
+    5765
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "!!You cannot open the Employee Defaults screen because the Payroll Setup Wizard is not completed.\n\nWould you like to open the Payroll Setup Wizard now?",
+   "ids": [
+    1614,
+    1614
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "!!|If you change your Billing Method for this job from Percent of Proposal, you will lose any Estimated Revenues you currently have applied to the job. Do you want to continue?",
+   "ids": [
+    823,
+    823
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "!!|If you change your Billing Method for this job to Percent of Proposal, you will lose any Estimated Revenues you currently have applied to the job. Do you want to continue?",
+   "ids": [
+    824,
+    824
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "!!|The credit total is negative.  Do you want to proceed?",
+   "ids": [
+    3035,
+    3035
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "!!|The sales invoice you are attempting to close was converted from a quote and has not been saved. Do you want to proceed?",
+   "ids": [
+    2644,
+    2644
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "!!|You have made a partial payment to the following vendor(s) who are not defaulted to Use Bill Pay:\n%s\n\nWould you like to change the default for these vendor(s) to Use Bill Pay?",
+   "ids": [
+    10032,
+    10032
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "!!|You must have a cash account to create payments and receipts.  Would you like to create a new account now?",
+   "ids": [
+    11221,
+    11221
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "!The Use Phases flag has been changed.  Any estimates data previously entered will be lost.  Do you wish to continue?",
+   "ids": [
+    819,
+    819
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "!The credit card expiration date you entered has expired. Would you like to continue?",
+   "ids": [
+    4216,
+    4216
+   ]
+  },
+  {
+   "kind": "question",
+   "text": ".  Would you like to do this now?",
+   "ids": [
+    4657,
+    4657
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "??Electronic payments that have not been transmitted exist for this company. We recommend that you transmit the payments before backing up. Do you want to transmit the payments before backing up?",
+   "ids": [
+    1878,
+    1878
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "??Electronic payments that have not been transmitted exist for this company. We recommend that you transmit the payments before closing the company.  Do you want to transmit the payments before you close the company?",
+   "ids": [
+    1877,
+    1877
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?A change has been made to one or more item prices. Do you want to save your changes?",
+   "ids": [
+    17902,
+    17902
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?All transactions must be posted to continue.  Would you like to post these transactions?",
+   "ids": [
+    2729,
+    2729
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?Are you sure you want to delete this form design?",
+   "ids": [
+    21544
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?Are you sure you want to delete this record and the associated void?",
+   "ids": [
+    2433,
+    2433
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?Copying a group of accounts will overwrite any existing values for corresponding accounts in the selected budget.  Are you sure you want to continue?",
+   "ids": [
+    2285,
+    2285
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?Could not find file $$$.  Do you want to create a brand new, empty file?",
+   "ids": [
+    1808,
+    1808
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?Did the form align properly?",
+   "ids": [
+    10701,
+    10701
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?Do you want to append to file '$$$'?",
+   "ids": [
+    21712
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?Do you want to overwrite file '$$$'?",
+   "ids": [
+    21711
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?Do you want to save the changes you made?",
+   "ids": [
+    5759,
+    5759
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?In order to achieve the best results with the Collection Manager, all transactions need to be posted.  The system has detected unposted items.  Do you wish to post them now?",
+   "ids": [
+    6221,
+    6221
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?In order to achieve the best results with the Payment Manager, all transactions need to be posted.  The system has detected unposted items.  Do you wish to post them now?",
+   "ids": [
+    6108,
+    6108
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?Instead, do you want to set this record to inactive status?",
+   "ids": [
+    21106
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?Saving this revision could modify transactions that do not exist in the current period. Are you sure you want to continue?",
+   "ids": [
+    23005,
+    23005
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?Someone else has already added this record.  Do you want to review it?",
+   "ids": [
+    21101
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?The event being edited has changed. Do you want to save it?",
+   "ids": [
+    10221,
+    10221
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?The file named $$$ already exists.  Do you want to overwrite it?",
+   "ids": [
+    5341,
+    5341
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?The financial statement has been modified.\n\nSave Changes?",
+   "ids": [
+    7231,
+    7231
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?The report has been modified. Do you want to save it?",
+   "ids": [
+    10503,
+    10503
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?The selected report name already exists.\n\nDo you want to overwrite it?",
+   "ids": [
+    22018,
+    22018
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?The selected report name exists. Do you want to overwrite?",
+   "ids": [
+    10501,
+    10501
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?There are payroll checks to print.  You must print these before closing the payroll year.  Do you want to print these now?",
+   "ids": [
+    2748,
+    2748
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?To associate an amount paid with this credit memo you must either specify a credit memo number or have one generated for you by printing it.  Would you like to print this credit memo now?",
+   "ids": [
+    2557,
+    2557
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?To associate an amount paid with this invoice you must either specify an invoice number or have one generated for you by printing it.  Would you like to print this invoice now?",
+   "ids": [
+    2455,
+    2455
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?Would you like to print your invoices or checks before continuing?",
+   "ids": [
+    2730,
+    2730
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?Would you like to print your reports before continuing?",
+   "ids": [
+    2747,
+    2747
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?You are about to print $$$ forms.  Do you want to print an alignment form?",
+   "ids": [
+    21500
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?You have changed your serial number information for this item. Do you want to save your changes?",
+   "ids": [
+    29476,
+    29476
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?You have employees on the Select Employees to Pay window. Do you want to print these checks?",
+   "ids": [
+    10432,
+    10432
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?You have invoices on the Select for Payment window. Do you want to print these checks?",
+   "ids": [
+    10022,
+    10022
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?You have invoices on the Select for Payment window. Do you want to transmit these payments?",
+   "ids": [
+    10023,
+    10023
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?You have made changes to this form design.  Do you want to save your changes?",
+   "ids": [
+    21573
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?You have modified an alert condition without saving it. Do you want to save your changes?",
+   "ids": [
+    10826,
+    10826
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?You have modified the current record and have not saved it.  Do you want to save this record first?",
+   "ids": [
+    2257,
+    2257
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?You have modified the revision and have not saved it.  Do you want to save this revision first?",
+   "ids": [
+    4432,
+    4432
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?You have purchase orders on the Select for Purchase Orders window. Do you want to save these purchase orders?",
+   "ids": [
+    2640,
+    2640
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?You must save the master stock item before viewing its substock items.  Would you like to save now?",
+   "ids": [
+    4492,
+    4492
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?You should have a Retained Earnings account. Are you sure you want to delete this account?",
+   "ids": [
+    2251,
+    2251
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?You will be saving this revision as:\n\nRevision %s with an effective date of %s.\n\nAre you sure you want to continue?",
+   "ids": [
+    23009,
+    23009
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?Your cash balance is negative, do you still want to print checks?",
+   "ids": [
+    10020,
+    10020
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?Your cash balance is negative, do you still want to transmit checks?",
+   "ids": [
+    10027,
+    10027
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?[$$$] is not an active sales rep. Do you wish to proceed anyway?",
+   "ids": [
+    4916,
+    4916
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|Are you sure you want to delete this financial statement?",
+   "ids": [
+    2995,
+    2995
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|Are you sure you want to delete this form?",
+   "ids": [
+    2994,
+    2994
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|Are you sure you want to delete this group?",
+   "ids": [
+    2993,
+    2993
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|Are you sure you want to delete this report?",
+   "ids": [
+    2991,
+    2991
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|Are you sure you want to delete this template?",
+   "ids": [
+    2992,
+    2992
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|Did the Checks print properly, and is it OK to assign the check numbers to the checks?",
+   "ids": [
+    3851,
+    3851
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|Did the Credit Memos e-mail properly, and is it OK to assign the Credit Memo Numbers to the Credit Memos?",
+   "ids": [
+    3778,
+    3778
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|Did the Credit Memos print and e-mail properly, and is it OK to assign the Credit Memo Numbers to the Credit Memos?",
+   "ids": [
+    3782,
+    3782
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|Did the Credit Memos print properly, and is it OK to assign the Credit Memo Numbers to the Credit Memos?",
+   "ids": [
+    3769,
+    3769
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|Did the Invoices e-mail properly, and is it OK to assign the invoice numbers to the invoices?",
+   "ids": [
+    3775,
+    3775
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|Did the Invoices print and e-mail properly, and is it OK to assign the invoice numbers to the invoices?",
+   "ids": [
+    3779,
+    3779
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|Did the Invoices print properly, and is it OK to assign the invoice numbers to the invoices?",
+   "ids": [
+    3751,
+    3751
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|Did the Purchase Orders e-mail properly, and is it OK to assign the P.O. numbers to the purchase orders?",
+   "ids": [
+    3864,
+    3864
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|Did the Purchase Orders print and e-mail properly, and is it OK to assign the P.O. numbers to the purchase orders?",
+   "ids": [
+    3865,
+    3865
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|Did the Purchase Orders print properly, and is it OK to assign the P.O. numbers to the purchase orders?",
+   "ids": [
+    3859,
+    3859
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|Did the Quotes e-mail properly, and is it OK to assign the quote numbers to the quotes?",
+   "ids": [
+    3777,
+    3777
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|Did the Quotes print and e-mail properly, and is it OK to assign the quote numbers to the quotes?",
+   "ids": [
+    3781,
+    3781
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|Did the Quotes print properly, and is it OK to assign the quote numbers to the quotes?",
+   "ids": [
+    3759,
+    3759
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|The report style for the report you are attempting to copy already exists in the open company.\n\nDo you want to overwrite it?\n\nIf you select No, then the report style for this report will be copied as 'Custom'.",
+   "ids": [
+    22020,
+    22020
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|The revision you are trying to save matches the revision that precedes it making the revision unnecessary. Are you sure you want to continue?",
+   "ids": [
+    23007,
+    23007
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|This transaction will generate an automated purchase order; however, the SmartPosting service is currently stopped. When purchase orders are automatically generated and transactions are waiting to be posted, unnecessary or inaccurate purchase orders can be created.\n\nPlease carefully review any purchase orders that are automatically generated while SmartPosting is stopped.\n\nDo you want to auto-generate a purchase order for this transaction?",
+   "ids": [
+    7540,
+    7540
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|You have elected to automatically generate purchase orders but [$$$] is not an active vendor.  Do you still want to proceed with auto purchase order creation?",
+   "ids": [
+    2634,
+    2634
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|You have entered %u serial numbers but this line item requires %u serial numbers.\n\nWould you like to update the number of units required on the task window to match the number of serial numbers entered?",
+   "ids": [
+    29474,
+    29474
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|You have selected %u serial numbers but this line item requires %u serial numbers.\n\nWould you like to update the number of units required on the task window to match the number of serial numbers selected?",
+   "ids": [
+    29475,
+    29475
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|[$$$] is not an active cost code ID.  Do you still want to proceed?",
+   "ids": [
+    15704,
+    15704
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|[$$$] is not an active customer.  Do you still want to proceed?",
+   "ids": [
+    4208,
+    4208
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|[$$$] is not an active employee. Do you wish to proceed anyway?",
+   "ids": [
+    4912,
+    4912
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|[$$$] is not an active general ledger account.  Do you still want to proceed?",
+   "ids": [
+    2204,
+    2204
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|[$$$] is not an active inventory item.  Do you still want to proceed?",
+   "ids": [
+    4404,
+    4404
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|[$$$] is not an active job ID.  Do you still want to proceed?",
+   "ids": [
+    804,
+    804
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|[$$$] is not an active phase ID.  Do you still want to proceed?",
+   "ids": [
+    15604,
+    15604
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "?|[$$$] is not an active vendor.  Do you still want to proceed?",
+   "ids": [
+    4304,
+    4304
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "All the Journals need to be posted!  Post them all now?",
+   "ids": [
+    3153,
+    3153
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "Are you sure you want to cancel the Restore Wizard?",
+   "ids": [
+    19500,
+    19500
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "Are you sure you want to cancel the entire import?",
+   "ids": [
+    5450,
+    5450
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "Are you sure you want to delete this To Do?",
+   "ids": [
+    10286,
+    10286
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "Are you sure you want to delete this alert?",
+   "ids": [
+    10824,
+    10824
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "Are you sure you want to delete this event?",
+   "ids": [
+    10220,
+    10220
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "Are you sure you want to delete this revision?",
+   "ids": [
+    4437,
+    4437
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "Before you print W-2 forms, you should verify employee names and addresses that are set up in the Maintain Employees/Sales Reps window. Recent changes to federal W-2 forms require that this information be set up a specific way. Select Help for current information about how employee information should be set up in Figtree before printing W-2 forms.",
+   "ids": [
+    4909,
+    4909
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "By pressing OK, you are confirming that you want to clear all user licenses. You will then need to license users so that they can access Figtree companies. Users will have access to the same areas of each company that they had before.",
+   "ids": [
+    5873,
+    5873
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "Clicking cancel will stop the process. Are you sure you want to cancel?",
+   "ids": [
+    31931,
+    31931
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "Could not find the $$$ calculation.",
+   "ids": [
+    4500,
+    4500
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "Deleting this revision could modify transactions that do not exist in the \ncurrent period.  Are you sure that you want to continue?",
+   "ids": [
+    4438,
+    4438
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "Do you really want to QUIT $$$?",
+   "ids": [
+    200,
+    200
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "Do you still want to post the journal?",
+   "ids": [
+    3007,
+    3007
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "Do you still want to post the journals?",
+   "ids": [
+    3008,
+    3008
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "Do you want to continue?",
+   "ids": [
+    5492,
+    5492
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "Do you want to post it?",
+   "ids": [
+    3002,
+    3002
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "Do you want to post them?",
+   "ids": [
+    3003,
+    3003
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "Figtree cannot preview some of the pages requested.  This\ncould be due to low system resources or lack of disk space.  Select\nOK to continue or select Cancel to exit the process.\n\nIf you continue to have performance problems, consider closing other\napplications or restarting Windows before starting this process again.",
+   "ids": [
+    18500,
+    18500
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "Flash Player is not installed on this workstation. This software is required\nto view the demo. If you do not install the Flash Player, you\nwill not be able to view the demo.\n\nDo you want to install the Flash Player now? (This will require an active\nInternet connection.)",
+   "ids": [
+    12300,
+    12300
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "One or more entries in the Hours column have been changed. This may cause payroll information to not match time ticket entries.",
+   "ids": [
+    2520,
+    2520
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "One or more hours or job distributions have been changed. This may cause payroll information to not match time ticket entries.",
+   "ids": [
+    2524,
+    2524
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "One or more of the hours entries for an employee that has Electronic Time hours has been changed. This may cause Figtree payroll information to not match Electronic Time and Attendance information.",
+   "ids": [
+    10434,
+    10434
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "One or more subsidiary companies use password security.\nWould you like to set up passwords for this consolidated company now?",
+   "ids": [
+    14009,
+    14009
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "One or more subsidiary companies use password security.  Would you like to set up passwords for this consolidated company now?",
+   "ids": [
+    14019,
+    14019
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "Online backups of a company are deleted if no new backup of that company has been made online in thirty days from the date of the previous backup.  Are you sure you want to remove this company from your list of companies to be backed up?",
+   "ids": [
+    31935,
+    31935
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "Original hours entries for this check may have been created from time tickets. Changing the employee ID will NOT change these time tickets to unused.",
+   "ids": [
+    2523,
+    2523
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "SmartPosting unable to run\n\nThe SPState.xml file is required for SmartPosting to run.  You cannot change the posting method to SmartPosting if SmartPosting is not running.\n\nWould you like to try to locate the SPState.xml file again?",
+   "ids": [
+    3178,
+    3178
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "SmartPosting unable to run\n\nThe SPState.xml file is required for SmartPosting to run.  You cannot open the company without SmartPosting running.\n\nWould you like to try to locate the SPState.xml file again?",
+   "ids": [
+    3177,
+    3177
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "Some states do not permit the use of the term 'Finance Charge' when billing customers for past due balances. Check with your accountant to make sure this regulation does not apply in your area. Select Help for more information.",
+   "ids": [
+    4250,
+    4250
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "The Payroll Setup Wizard has not been completed. Before you add new employee records, we recommend that \nyou either complete the Setup Wizard or select another payroll solution. Would you like to do that now?",
+   "ids": [
+    31477,
+    31477
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "The Phone Number associated with this payment does not conform to the standard 10 or 12-digit format. Please correct this information before continuing.",
+   "ids": [
+    7520,
+    7520,
+    10031,
+    10031
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "The Zip code associated with this payment does not conform to the standard US Postal Service 5- or 9-digit format. Please correct this information before continuing.",
+   "ids": [
+    10030,
+    10030
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "The default information needs to be entered before this $$$ can be created.",
+   "ids": [
+    3170,
+    3170
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "The new ID you have entered is exactly the same as the existing ID. Are you sure you want to do this?",
+   "ids": [
+    31541,
+    31541
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "The transaction edited has been changed.\nDo you want to save it?",
+   "ids": [
+    2422,
+    2422
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "This adjustment cannot be saved.  The quantity being adjusted does not match the number of serial numbers %s. Click OK to %s serial numbers now.",
+   "ids": [
+    2626,
+    2626
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "This assembly cannot be saved.  The quantity being built does not match the number of serial numbers entered. Click OK to enter serial numbers now.",
+   "ids": [
+    23015,
+    23015
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "This assembly cannot be saved.  The quantity being unbuilt does not match the number of serial numbers selected. Click OK to select serial numbers now.",
+   "ids": [
+    23016,
+    23016
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "This pay period end date includes time tickets that have already been paid; these will not be paid again.",
+   "ids": [
+    2519,
+    2519
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "This task was opened via the Setup Guide. Would you like to mark it as complete on the Setup Guide?",
+   "ids": [
+    539,
+    539
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "This will close your current company. Are you sure you want to continue?",
+   "ids": [
+    31903,
+    31903
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "Time tickets may have been used to create this check. Erasing this check will NOT change these time tickets to unused.",
+   "ids": [
+    2521,
+    2521
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "Warning: Restoring this backup will overwrite existing data and is a dangerous operation. Are you sure you want to continue?.",
+   "ids": [
+    31913,
+    31913
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "You are about to delete an electronic payment that has already been processed.  This will not affect the actual payment.",
+   "ids": [
+    2648,
+    2648
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "You are about to void an electronic payment that has already been processed.  This will not affect the actual payment.",
+   "ids": [
+    2649,
+    2649
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "You have changed the components of an active assembly.  All transactions using this assembly must be adjusted. Proceed?",
+   "ids": [
+    4424,
+    4424
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "You have elected to create purchase orders behind the scenes, but your security settings do not allow access to this area of Figtree.  Log on as another user or contact your Figtree administrator to gain access to this area.  Purchase orders for qualifying items will not be generated.",
+   "ids": [
+    2631,
+    2631
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "You have just created an electronic payment or payments using the Figtree Bill Pay service. One or more of these payments must be transmitted today. After printing, go to Tasks/Transmit Electronic Payments to transmit the payment(s) and complete the processing.",
+   "ids": [
+    10033,
+    10033
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "You have made changes to the hours worked (or salary paid) that cause this check to be overdistributed. You may redistribute hours on the Labor Distribution to Jobs window by selecting the Jobs icon.",
+   "ids": [
+    2486,
+    2486
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "You have modified a transmitted direct deposit check.  This will not change the amount of the direct deposit that has been previously transmitted.  To change the amount of the direct deposit, please call $$$ or contact your bank.",
+   "ids": [
+    2432,
+    2432
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "You have modified the current record and have not saved it.  Do you want to save this record first?",
+   "ids": [
+    21111
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "You have modified your list of subsidiary companies.  Would you like to reconsolidate now?",
+   "ids": [
+    14026,
+    14026
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "You have not registered for any of the %i payroll tax solutions. As a result, you do not have access to the most current payroll tax formulas or forms. If you have not already purchased a solution, call %s.\n\nIf you have already purchased a %i payroll tax solution, would you like to register your solution now?",
+   "ids": [
+    21448,
+    21448
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "Your security settings do not allow access to the Posting process. In order to change the company back to real-time posting you must have 'Full Access' to the Post system function. Do you want to continue?",
+   "ids": [
+    17785,
+    17785
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^A G/L cash account is required for this transaction. Would you like to create one now?",
+   "ids": [
+    2536,
+    2536
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^An Accounts Payable account is required to automatically create purchase orders.  Would you like to create one now?",
+   "ids": [
+    2630,
+    2630
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^An Accounts Payable account is required to complete this transaction. Would you like to create one now?",
+   "ids": [
+    2537,
+    2537
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^An Accounts Receivable account is required to complete this transaction. Would you like to create one now?",
+   "ids": [
+    2538,
+    2538
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^Are you sure you want to cancel the QuickBooks to Figtree Conversion Utility?",
+   "ids": [
+    17103,
+    17103
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^Are you sure you want to void this transaction?",
+   "ids": [
+    2541,
+    2541
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^Could not find the file $$$ , the Figtree help file. Do you want to find this file yourself?",
+   "ids": [
+    5209,
+    5209
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^Could not find the file $$$ needed to display this Help topic. Do you want to find this file yourself?",
+   "ids": [
+    5210,
+    5210
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^Do you want to save your changes?",
+   "ids": [
+    10509,
+    10509
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^The spelling check was stopped before it finished.  Do you want to save / close anyway?",
+   "ids": [
+    1091,
+    1091
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^WARNING!  Figtree has detected that your existing company data uses the Electronic Time and Attendance feature. This feature is not supported in the current version of Figtree.  If you convert your data, your Electronic Time and Attendance information will be removed.  Do you want to continue the conversion?",
+   "ids": [
+    1741,
+    1741
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^|All transactions must be posted before archiving.  Do you wish to post these transactions now?",
+   "ids": [
+    18029,
+    18029
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^|Are you sure you want to delete this report style?",
+   "ids": [
+    10507,
+    10507
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^|Before registering with the Figtree Tax Service, you must first register your Figtree product.\n\nWould you like to register it now?",
+   "ids": [
+    21437,
+    21437
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^|Before you can access this area, you must first register your Figtree product.\n\nWould you like to register it now?",
+   "ids": [
+    21441,
+    21441
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^|Budget amounts have been entered for this account.  Are you sure you want to delete it?",
+   "ids": [
+    29814,
+    29814
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^|Did the collection letters print properly?",
+   "ids": [
+    3784,
+    3784
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^|Did your collection letters e-mail properly?",
+   "ids": [
+    3785,
+    3785
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^|Did your collection letters print and e-mail properly?",
+   "ids": [
+    3786,
+    3786
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^|The date of this transaction is outside the current date filter.  Are you sure you want to save?",
+   "ids": [
+    11222,
+    11222
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^|The generated invoice with retainage for jobs will exceed the maximum number of distributions allowed for an invoice. The maximum number of lines is approximately 554. Do you want to create the invoice without withholding retainage for the jobs?",
+   "ids": [
+    34808,
+    34808
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^|The pay rate for this employee has changed since this check was created.\nDo you want to recalculate the check based on the new pay rate?",
+   "ids": [
+    7537,
+    7537
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^|The report style has been edited.  Do you want to save it?",
+   "ids": [
+    10508,
+    10508
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^|This Vendor has one or more expired insurance policies.\n\n$$$\nWould you like to continue?",
+   "ids": [
+    4322,
+    4322
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^|This account is used elsewhere.  Changing the account type from %s to %s may cause errors when editing existing maintenance or task records.\n\nAre you sure you want to change the account type?",
+   "ids": [
+    2287,
+    2287
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^|Would you like future payments to this vendor to default to Electronic Payment?",
+   "ids": [
+    7509,
+    7509
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^|You are attempting to enter a transaction in a future accounting period that is not currently open. Before you can enter data in future accounting periods, you must close either the first open payroll tax year or the first open fiscal year.\nDo you want to use the Year-End Wizard now?\n\nIf you select Yes, Figtree will close all open windows and launch the Year-End Wizard.",
+   "ids": [
+    2445,
+    2445
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^|You are attempting to enter a transaction in a future accounting period that is not currently open. Before you can enter data in future accounting periods, you must close the first open fiscal year.\nDo you want to use the Year-End Wizard now?\n\nIf you select Yes, Figtree will close all open windows and launch the Year-End Wizard.",
+   "ids": [
+    2444,
+    2444
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^|You can not schedule Electronic Payments more than one year in advance.  You will not be able to transmit this check until the date is less than one year away.\n\nDo you want to continue?",
+   "ids": [
+    7503,
+    7503
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^|You changed the date on this check.  Do you want the check to be recalculated?",
+   "ids": [
+    7536,
+    7536
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^|You have elected to create purchase orders behind the scenes, but the feature is only supported in real time posting.  Switching to batch posting will deactivate the option to create purchase orders behind the scenes.\nDo you wish to continue switching to batch posting?",
+   "ids": [
+    1870,
+    1870
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^|You have requested to be notified when an Invoice is saved for this customer.  Do you want to continue?",
+   "ids": [
+    2559,
+    2559
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^|You have set up an e-mail alert condition that does not include a message subject, standard message text, or a customer e-mail note.\n\nAre you sure you want to do this?",
+   "ids": [
+    10829,
+    10829
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^|You will lose any changes made. Do you want to continue?",
+   "ids": [
+    2638,
+    2638
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "^|[$$$] ] is an inactive Receivable Retainage Account which will be used on the generated invoice .  Do you want to proceed?",
+   "ids": [
+    34807,
+    34807
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "|Changes made to a master stock item will affect all its related substock items.\n\nDo you want to continue with the save operation?",
+   "ids": [
+    4481,
+    4481
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "|In the last posting cycle, SmartPosting encountered errors and was stopped.  The errors occurred in the following journal(s): $$$.\n\nTo resolve this, post all journals and then restart the SmartPosting service.  Would you like to post all journals now?",
+   "ids": [
+    3172,
+    3172
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "|The amount of credit applied to this invoice ($%$%) is greater than the current net amount due ($%$%). Do you still want to apply this credit amount?",
+   "ids": [
+    3033,
+    3033
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "|The subsidiary company %s cannot be found.  Would you like to add this company again?",
+   "ids": [
+    14030,
+    14030
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "|This transaction will cause the customer's balance to go over the credit limit by $%$%.\n\nDo you want to continue?",
+   "ids": [
+    2558,
+    2558
+   ]
+  },
+  {
+   "kind": "question",
+   "text": "|[$$$], a component of [$$$], is not an active inventory item.  Do you want to proceed?",
+   "ids": [
+    4411,
+    4411
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "$$$, Select help for more information.",
+   "ids": [
+    10902,
+    10902,
+    10903,
+    10903
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "An error occurred during backup. The backup process was unsuccessful. Please try again.",
+   "ids": [
+    18011,
+    18011
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "An error occurred during restore. The restore process was unsuccessful. Please try again.",
+   "ids": [
+    18010,
+    18010
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "ERROR!  A duplicate of this Reference Number exists in your current data.",
+   "ids": [
+    5358,
+    5358
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "Figtree was unable to update a file used for Crystal Reports. Please log on as an administrator in Windows and restart Figtree to update the file. If you are on Windows Vista and still having problems, click Help for additional instructions.",
+   "ids": [
+    19817,
+    19817
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "SHARE must be loaded before you can run Figtree.  If you just installed Figtree, Reboot your computer.  If not, reinstall Figtree.",
+   "ids": [
+    221,
+    221
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "The Ship By date cannot be less than the Sales Order date.",
+   "ids": [
+    2549,
+    2549
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "The company you are trying to convert is unreadable or corrupt. Please correct this in QuickBooks and try again.",
+   "ids": [
+    1851,
+    1851
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "The following error occurred during backup: DynaZIP error #10. The backup process was unsuccessful. Select Help for more information.",
+   "ids": [
+    18021,
+    18021
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "The following error occurred during backup: DynaZIP error #11. The backup process was unsuccessful. Select Help for more information.",
+   "ids": [
+    18022,
+    18022
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "The following error occurred during backup: DynaZIP error #15. The backup process was unsuccessful. Select Help for more information.",
+   "ids": [
+    18024,
+    18024
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "The following error occurred during backup: DynaZIP error #18. The backup process was unsuccessful. Select Help for more information.",
+   "ids": [
+    18025,
+    18025
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "The following error occurred during backup: DynaZIP error #19. The backup process was unsuccessful. Select Help for more information.",
+   "ids": [
+    18026,
+    18026
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "The following error occurred during backup: DynaZIP error #21. The backup process was unsuccessful. Select Help for more information.",
+   "ids": [
+    18027,
+    18027
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "The following error occurred during backup: DynaZIP error #4. The backup process was unsuccessful. Select Help for more information.",
+   "ids": [
+    18019,
+    18019
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "The following error occurred during backup: DynaZIP error #8. The backup process was unsuccessful. Select Help for more information.",
+   "ids": [
+    18020,
+    18020
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "The following error occurred during restore: DynaZIP error #12. The restore process was unsuccessful. Select Help for more information.",
+   "ids": [
+    18015,
+    18015
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "The following error occurred during restore: DynaZIP error #29. The restore process was unsuccessful. Select Help for more information.",
+   "ids": [
+    18016,
+    18016
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "The following error occurred during restore: DynaZIP error #39. The restore process was unsuccessful. Select Help for more information.",
+   "ids": [
+    18017,
+    18017
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "The following error occurred during restore: DynaZIP error #4. The restore process was unsuccessful. Select Help for more information.",
+   "ids": [
+    18012,
+    18012
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "The following error occurred during restore: DynaZIP error #5. The restore process was unsuccessful. Select Help for more information.",
+   "ids": [
+    18013,
+    18013
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "The following error occurred during restore: DynaZIP error #50. The restore process was unsuccessful. Select Help for more information.",
+   "ids": [
+    18018,
+    18018
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "The following error occurred during restore: DynaZIP error #9. The restore process was unsuccessful. Select Help for more information.",
+   "ids": [
+    18014,
+    18014
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "There are too many distributions on this invoice. Please remove some of the distributions and try again.",
+   "ids": [
+    2493,
+    2493
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "There is not enough memory on your disk to finish sending e-mail. To determine which messages were already created, check your e-mail application's Outbox or Sent folder.",
+   "ids": [
+    21517
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "Warning: The backup process was canceled. Data files have not been backed up.",
+   "ids": [
+    18004,
+    18004
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "Warning: The restore process was canceled. Data files have not been backed up.",
+   "ids": [
+    18005,
+    18005
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "You are attempting to edit a transaction that is currently being used/referenced on another task screen.\n\nBefore you can edit this transaction, you must switch to the other task screen and finish editing the transaction on that screen.",
+   "ids": [
+    2518,
+    2518
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "You cannot change your Billing Method from Percent of Proposal or No Progress Billing when you have open Proposals applied to the job. Please close any Proposals applied to this job and then try again.",
+   "ids": [
+    822,
+    822
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "You cannot convert a Quote that has line items applied to a job whose Billing Method is not equal to Percent of Proposal or No Progress Billing.",
+   "ids": [
+    7515,
+    7515
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "You cannot convert existing Figtree company data to a trial version format. While examining this trial version of Figtree, you are welcome to create a new company or explore sample data.",
+   "ids": [
+    1860,
+    1860
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "You may not convert a One Write Plus company when using Terminal Services.",
+   "ids": [
+    1874,
+    1874
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "You must include at least one e-mail address in the To, Cc, or Bcc recipient field.",
+   "ids": [
+    10828,
+    10828
+   ]
+  },
+  {
+   "kind": "warning",
+   "text": "Your MAPI compliant, default e-mail application returned an error.  Please try again.",
+   "ids": [
+    21921
+   ]
+  }
+ ]
+}
