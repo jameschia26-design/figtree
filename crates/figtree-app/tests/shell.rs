@@ -1,0 +1,127 @@
+//! Shell contract: menu tree, disabled entries, VIEW columns and list status.
+use figtree_app::{centre_entries, list_status, load_menus, view_columns, MenuItem, Shell};
+
+fn tasks_menu(menus: &[MenuItem]) -> &MenuItem {
+    menus
+        .iter()
+        .find(|m| m.text == "Tasks")
+        .expect("Tasks menu")
+}
+
+#[test]
+fn the_menu_tree_matches_app_json() {
+    let menus = load_menus();
+    let top: Vec<&str> = menus.iter().map(|m| m.text.as_str()).collect();
+    assert_eq!(
+        top,
+        [
+            "File",
+            "Edit",
+            "Lists",
+            "Maintain",
+            "Tasks",
+            "Analysis",
+            "Options",
+            "Reports & Forms",
+            "Services",
+            "Window",
+            "Help",
+        ]
+    );
+
+    let tasks = tasks_menu(&menus);
+    assert_eq!(tasks.items.len(), 35);
+    assert_eq!(
+        tasks.items.iter().filter(|i| i.kind == "separator").count(),
+        7
+    );
+    // Submenus that were not captured still carry their label and kind.
+    let quotes = &tasks.items[0];
+    assert_eq!(quotes.text, "Quotes/Sales Orders/Proposals");
+    assert_eq!(quotes.kind, "submenu");
+    assert!(quotes.items.is_empty());
+    let bills = tasks
+        .items
+        .iter()
+        .find(|i| i.text == "Bills")
+        .expect("Bills submenu");
+    assert_eq!(bills.kind, "submenu");
+
+    let disabled: Vec<&str> = tasks
+        .items
+        .iter()
+        .filter(|i| i.greyed)
+        .map(|i| i.text.as_str())
+        .collect();
+    assert_eq!(
+        disabled,
+        ["Select for Deposit...", "Transmit Electronic Payments..."]
+    );
+}
+
+#[test]
+fn disabled_entries_do_not_open_windows() {
+    let menus = load_menus();
+    let tasks = tasks_menu(&menus);
+    let disabled = tasks
+        .items
+        .iter()
+        .find(|i| i.text == "Transmit Electronic Payments...")
+        .expect("disabled item");
+    assert!(disabled.greyed);
+
+    let mut shell = Shell::default();
+    assert!(!shell.open_menu_item(disabled));
+    assert_eq!(shell.window_count(), 0);
+}
+
+#[test]
+fn view_columns_are_looked_up_by_name() {
+    let customers = view_columns("ARVIEW1");
+    let accounts = view_columns("GLVIEW1");
+    assert!(customers.len() > 5, "{customers:?}");
+    assert!(accounts.len() > 5, "{accounts:?}");
+    assert_eq!(customers[0].title, "Customer ID");
+    assert_eq!(customers[1].title, "Customer Name");
+    assert_eq!(accounts[0].title, "General Ledger Account ID");
+    assert_eq!(accounts[1].title, "Account Description");
+    assert_ne!(customers[0].title, accounts[0].title);
+}
+
+#[test]
+fn the_list_status_line_shows_the_row_count() {
+    assert_eq!(list_status(0), "0 rows");
+    assert_eq!(list_status(1), "1 row");
+    assert_eq!(list_status(3), "3 rows");
+}
+
+#[test]
+fn every_centre_has_task_entries() {
+    let menus = load_menus();
+    for (centre, name) in figtree_app::NAV.iter().enumerate() {
+        let entries = centre_entries(&menus, centre);
+        assert!(!entries.is_empty(), "{name} has no entries");
+    }
+    let payroll = centre_entries(&menus, 4);
+    assert!(payroll.iter().any(|e| e.label == "Employees"));
+    assert!(payroll.iter().any(|e| e.label == "Payroll Setup"));
+    let company = centre_entries(&menus, 6);
+    assert!(company.iter().any(|e| e.label == "Chart of Accounts"));
+    let sales = centre_entries(&menus, 1);
+    assert!(sales.iter().any(|e| e.label == "Sales/Invoicing..."));
+}
+
+#[test]
+fn no_vendor_name_survives() {
+    let menus = load_menus();
+    let mut all = String::new();
+    fn walk(items: &[MenuItem], out: &mut String) {
+        for i in items {
+            out.push_str(&i.text);
+            walk(&i.items, out);
+        }
+    }
+    walk(&menus, &mut all);
+    assert!(!all.contains("Peachtree"), "{all}");
+    assert!(!all.contains("Sage"));
+}
