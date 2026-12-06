@@ -38,5 +38,13 @@
  "screen:select-report-or-form-reports": {
   "status": "built",
   "notes": "crates/figtree-app/src/selector.rs; category order from spec/reports.json category_order"
+ },
+ "report:Accounts Payable/Vendor List": {
+  "status": "built",
+  "notes": "spec/goldens/vendor-list.json; figtree_reports::lists::vendor_list"
+ },
+ "report:Accounts Payable/Cash Requirements": {
+  "status": "built",
+  "notes": "spec/goldens/cash-requirements.json; figtree_reports::lists::cash_requirements"
  }
 }

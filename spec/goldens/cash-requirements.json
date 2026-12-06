@@ -1,0 +1,30 @@
+{
+ "source": "Cash Requirements displayed in the offline reference (no bills due in the period)",
+ "capture": "p-232-cash-requirements.png",
+ "header": [
+  "SYNTHETIC PARITY FIXTURE",
+  "Cash Requirements",
+  "As of Dec 31, 2026"
+ ],
+ "filter_line": "Filter Criteria includes: 1) Invoices Due (no discount available). Report order is by ID. Report is printed in Detail Format.",
+ "columns": [
+  "Vendor ID",
+  "Invoice/CM #",
+  "Date",
+  "Date Due",
+  "Amount Due",
+  "Disc Amt",
+  "Age"
+ ],
+ "second_header_row": [
+  "Vendor",
+  "",
+  "",
+  "",
+  "",
+  "",
+  ""
+ ],
+ "footer": "Report Total",
+ "notes": "dated 'As of', not 'For the Period From'; the money columns carry double underlines on the total row"
+}

@@ -44,3 +44,35 @@ fn a_report_with_an_empty_result_opens_with_the_reference_empty_message() {
         .report_text_for_test("Check Register")
         .contains("This report contains no data."));
 }
+
+#[test]
+fn the_vendor_list_lists_the_vendors_in_the_demo_file() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Select a Report or Form...")));
+    shell.select_report_for_test("Accounts Payable", "Vendor List");
+    assert_eq!(
+        shell.display_selected_report_for_test(),
+        "Displaying Vendor List"
+    );
+    let text = shell.report_text_for_test("Vendor List");
+    assert!(text.contains("Synthetic Vendor One"), "{text}");
+    assert!(
+        text.contains("Filter Criteria includes: Report order is by ID."),
+        "{text}"
+    );
+}
+
+#[test]
+fn cash_requirements_shows_the_outstanding_bill_with_its_due_date() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Select a Report or Form...")));
+    shell.select_report_for_test("Accounts Payable", "Cash Requirements");
+    assert_eq!(
+        shell.display_selected_report_for_test(),
+        "Displaying Cash Requirements"
+    );
+    let text = shell.report_text_for_test("Cash Requirements");
+    assert!(text.contains("B-1"), "{text}");
+    assert!(text.contains("500.00"), "{text}");
+    assert!(text.contains("As of "), "{text}");
+}

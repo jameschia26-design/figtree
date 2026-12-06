@@ -1179,7 +1179,7 @@ report:Accounts Receivable/Sales Backorder Report,report,vm,Accounts Receivable,
 report:Accounts Payable/1099 Vendor Report,report,vm,Accounts Payable,1099 Vendor Report,spec,1099 vendor information with transaction amounts.
 report:Accounts Payable/Aged Payables,report,vm,Accounts Payable,Aged Payables,built,window opens from the company's own documents; golden in spec/goldens
 report:Accounts Payable/Cash Disbursements Journal,report,vm,Accounts Payable,Cash Disbursements Journal,built,spec/goldens/cash-disbursements-journal.json; empty report prints the reference sentence
-report:Accounts Payable/Cash Requirements,report,vm,Accounts Payable,Cash Requirements,spec,Bills you need to pay as of a date you select. Includes discounts and aging info
+report:Accounts Payable/Cash Requirements,report,vm,Accounts Payable,Cash Requirements,built,spec/goldens/cash-requirements.json; figtree_reports::lists::cash_requirements
 report:Accounts Payable/Check Register,report,vm,Accounts Payable,Check Register,built,opens with the reference empty-report sentence; needs payment data to fill
 report:Accounts Payable/Electronic Payment Register,report,vm,Accounts Payable,Electronic Payment Register,spec,Electronic payments including transmission information.
 report:Accounts Payable/Items Purchased from Vendors,report,vm,Accounts Payable,Items Purchased from Vendors,spec,Quantity and amount of items purchased from vendors.
@@ -1188,7 +1188,7 @@ report:Accounts Payable/Purchase Order Journal,report,vm,Accounts Payable,Purcha
 report:Accounts Payable/Purchase Order Register,report,vm,Accounts Payable,Purchase Order Register,spec,Purchase orders listed with amounts and good-thru date.
 report:Accounts Payable/Purchase Order Report,report,vm,Accounts Payable,Purchase Order Report,spec,"Purchase order information including quantity ordered, quantity received, and qu"
 report:Accounts Payable/Vendor Ledgers,report,vm,Accounts Payable,Vendor Ledgers,built,window opens from the company's own documents; golden in spec/goldens
-report:Accounts Payable/Vendor List,report,vm,Accounts Payable,Vendor List,spec,"Vendor's contact person, telephone number, and tax ID number. The Vendor Master "
+report:Accounts Payable/Vendor List,report,vm,Accounts Payable,Vendor List,built,spec/goldens/vendor-list.json; figtree_reports::lists::vendor_list
 report:Accounts Payable/Vendor Management Detail,report,vm,Accounts Payable,Vendor Management Detail,spec,Invoices that are due with vendor terms and balance information.
 report:Accounts Payable/Vendor Master File List,report,vm,Accounts Payable,Vendor Master File List,spec,Detail information for every vendor.
 report:Accounts Payable/Vendor Transaction History,report,vm,Accounts Payable,Vendor Transaction History,spec,Purchases by vendor with detail invoice information.
@@ -1500,6 +1500,10 @@ cap:p-227-vendor-ledgers-options.png,capture,vm,p-227-vendor-ledgers-options.png
 cap:p-228-cash-disbursements-journal.png,capture,vm,p-228-cash-disbursements-journal.png,cash disbursements journal,captured,
 cap:p-229-cash-disbursements-journal-options.png,capture,vm,p-229-cash-disbursements-journal-options.png,cash disbursements journal options,captured,
 cap:p-23-account-types.png,capture,vm,p-23-account-types.png,account types,captured,
+cap:p-230-vendor-list.png,capture,vm,p-230-vendor-list.png,vendor list,captured,
+cap:p-231-vendor-list-options.png,capture,vm,p-231-vendor-list-options.png,vendor list options,captured,
+cap:p-232-cash-requirements.png,capture,vm,p-232-cash-requirements.png,cash requirements,captured,
+cap:p-233-cash-requirements-options.png,capture,vm,p-233-cash-requirements-options.png,cash requirements options,captured,
 cap:p-24-account-reconciliation.png,capture,vm,p-24-account-reconciliation.png,account reconciliation,captured,
 cap:p-25-options-menu.png,capture,vm,p-25-options-menu.png,options menu,captured,
 cap:p-26-account-types-full.png,capture,vm,p-26-account-types-full.png,account types full,captured,

@@ -9,6 +9,8 @@ use figtree_core::money::Cents;
 use figtree_core::period::Period;
 use serde::Deserialize;
 
+pub mod lists;
+
 #[derive(Debug, Clone, Deserialize)]
 pub struct ViewField {
     pub title: String,
@@ -105,6 +107,9 @@ pub struct Report {
     pub titles: Vec<String>,
     pub columns: Vec<Column>,
     pub lines: Vec<Line>,
+    /// A second header row, as Cash Requirements prints "Vendor" under
+    /// "Vendor ID".
+    pub extra_header: Option<Vec<Cell>>,
     /// A sentence printed across the page where an empty report's body would be,
     /// as the reference does with "This report contains no data."
     pub note: Option<String>,
@@ -116,6 +121,7 @@ impl Report {
             titles,
             columns,
             lines: Vec::new(),
+            extra_header: None,
             note: None,
         }
     }
@@ -154,6 +160,9 @@ impl Report {
             .map(|c| Cell::text(c.title.clone()))
             .collect();
         lines.push(join_row(&self.columns, &header));
+        if let Some(extra) = &self.extra_header {
+            lines.push(join_row(&self.columns, extra));
+        }
         lines.push("-".repeat(width));
         if let Some(note) = &self.note {
             lines.push(String::new());

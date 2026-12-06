@@ -1,0 +1,26 @@
+{
+ "source": "Vendor List displayed in the offline reference with one vendor",
+ "capture": "p-230-vendor-list.png",
+ "header": [
+  "SYNTHETIC PARITY FIXTURE",
+  "Vendor List"
+ ],
+ "filter_line": "Filter Criteria includes: Report order is by ID.",
+ "columns": [
+  "Vendor ID",
+  "Vendor",
+  "Contact",
+  "Telephone 1",
+  "Tax Id No"
+ ],
+ "rows": [
+  [
+   "SYN-V1",
+   "Synthetic Vendor One",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "notes": "no period line and no total line, unlike the transaction reports"
+}

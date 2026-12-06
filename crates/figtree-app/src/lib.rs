@@ -227,6 +227,8 @@ pub enum ReportKind {
     CheckRegister,
     CashDisbursementsJournal,
     PurchaseJournal,
+    VendorList,
+    CashRequirements,
 }
 
 impl ReportKind {
@@ -242,6 +244,8 @@ impl ReportKind {
             Self::CheckRegister => "Check Register",
             Self::CashDisbursementsJournal => "Cash Disbursements Journal",
             Self::PurchaseJournal => "Purchase Journal",
+            Self::VendorList => "Vendor List",
+            Self::CashRequirements => "Cash Requirements",
         }
     }
 
@@ -265,6 +269,10 @@ impl ReportKind {
             Some(Self::CashDisbursementsJournal)
         } else if l.contains("purchase journal") {
             Some(Self::PurchaseJournal)
+        } else if l.contains("vendor list") {
+            Some(Self::VendorList)
+        } else if l.contains("cash requirements") {
+            Some(Self::CashRequirements)
         } else if l.contains("general ledger") {
             Some(Self::GeneralLedger)
         } else {
@@ -1796,6 +1804,71 @@ impl Shell {
         rows
     }
 
+    /// Every vendor in the file, for the Vendor List report.
+    fn vendor_list_rows(&self) -> Vec<figtree_reports::lists::VendorListRow> {
+        self.db
+            .parties()
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|p| p.kind == figtree_store::subledger::PartyKind::Vendor)
+            .map(|p| figtree_reports::lists::VendorListRow {
+                id: p
+                    .party
+                    .id
+                    .to_string()
+                    .split('-')
+                    .next()
+                    .unwrap_or("")
+                    .into(),
+                name: p.party.name.clone(),
+                contact: String::new(),
+                telephone: String::new(),
+                tax_id: String::new(),
+            })
+            .collect()
+    }
+
+    /// Unpaid bills, for the Cash Requirements report.
+    fn cash_requirement_rows(&self) -> Vec<figtree_reports::lists::CashRequirementRow> {
+        let parties = self.db.parties().unwrap_or_default();
+        let vendors: std::collections::BTreeMap<_, _> = parties
+            .iter()
+            .filter(|p| p.kind == figtree_store::subledger::PartyKind::Vendor)
+            .map(|p| (p.party.id, p.party.name.clone()))
+            .collect();
+        self.db
+            .documents()
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|d| {
+                d.kind == figtree_store::subledger::DocumentKind::Bill
+                    && d.document.outstanding() > figtree_core::money::Cents::ZERO
+            })
+            .filter_map(|d| {
+                let vendor = vendors.get(&d.document.party)?;
+                let due = d.document.due_date;
+                let age = due.days_until(figtree_core::arap::Date::today()).max(0) / 30;
+                Some(figtree_reports::lists::CashRequirementRow {
+                    vendor_id: d
+                        .document
+                        .party
+                        .to_string()
+                        .split('-')
+                        .next()
+                        .unwrap_or("")
+                        .into(),
+                    vendor_name: vendor.clone(),
+                    number: d.number.clone(),
+                    date: d.document.date.us_short(),
+                    due: due.us_short(),
+                    amount: d.document.outstanding(),
+                    discount: figtree_core::money::Cents::ZERO,
+                    age: age.to_string(),
+                })
+            })
+            .collect()
+    }
+
     /// The purchase journal's double-entry lines, from bills stored in the file.
     fn purchase_journal_rows(&self) -> Vec<figtree_reports::JournalLineRow> {
         let parties = self.db.parties().unwrap_or_default();
@@ -1905,6 +1978,15 @@ impl Shell {
                 "Aged Receivables",
                 "Dec 31, 2026",
                 &self.aged_rows(false),
+            )),
+            ReportKind::VendorList => Ok(figtree_reports::lists::vendor_list(
+                &company,
+                &self.vendor_list_rows(),
+            )),
+            ReportKind::CashRequirements => Ok(figtree_reports::lists::cash_requirements(
+                &company,
+                &format!("As of {}", figtree_core::arap::Date::today().us_long()),
+                &self.cash_requirement_rows(),
             )),
             ReportKind::CashDisbursementsJournal => Ok(figtree_reports::journal_report(
                 &company,
