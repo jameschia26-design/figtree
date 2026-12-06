@@ -1,0 +1,25 @@
+{
+ "capture": "p-122-hub-inventory-services.png",
+ "title": "Inventory & Services",
+ "window": "navigation centre",
+ "kind": "hub",
+ "fields": [
+  "Inventory Service Tasks tiles: Inventory Items, Company Services, Assemblies, Prices",
+  "workflow tiles: Purchase Orders, Receive Inventory, Ship Packages, Track Packages",
+  "more tiles: Inventory Count, Inventory Adjustments, Reports",
+  "Inventory panel: Item ID, Description, No. Units Sold, Qty on Hand; link View Detailed List",
+  "Recently Used Inventory Reports: Inventory Profitability Report, Item Costing Report, Inventory Adjustment Journal, Inventory Stock Status Report, Physical Inventory List, each with View and Print",
+  "Cost of Sales Trend chart: Revenue, Cost of Sales, Gross Profit; link View Inventory Profitability Report",
+  "Peachtree Solutions panel with 3rd Party Add-on Solutions and Training links",
+  "toolbar: Hide, Refresh, System Date, Period, Make this the default page"
+ ],
+ "tabs": [
+  "Inventory Service Tasks"
+ ],
+ "buttons": [
+  "Hide",
+  "Refresh"
+ ],
+ "notes": "Transcribed from capture p-122 of the synthetic fixture company. Tile artwork is redrawn, never copied.",
+ "unverified": "none: every panel above was read off the capture"
+}

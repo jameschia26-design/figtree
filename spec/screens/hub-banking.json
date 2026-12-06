@@ -1,0 +1,25 @@
+{
+ "capture": "p-119-hub-banking.png",
+ "title": "Banking",
+ "window": "navigation centre",
+ "kind": "hub",
+ "fields": [
+  "Banking Tasks tiles: Write Checks, Account Register, Analysis Tools, Chart of Accounts",
+  "workflow tiles: Receive Money, Bank Deposits; Enter Bills, Pay Bills, Electronic Bill Pay",
+  "more tiles: Void Checks, Reconcile Accounts, General Journal Entry, Reports",
+  "Bills to Pay panel: Vendor ID, Vendor Name, Amount, Invoice No., Due Date; link View Detailed List",
+  "Account Balances with Customize: Account Description, Account ID, Balance; row link View Account List, View Balance Sheet",
+  "Recently Used Banking Reports: Account Register, Bank Deposit Report, Account Reconciliation, Deposits in Transit, Outstanding Checks, each with View and Print",
+  "Online Banking panel: Select an Account combo and Import Bank Statement button",
+  "Peachtree Solutions panel; link View All Banking Reports"
+ ],
+ "tabs": [
+  "Banking Tasks"
+ ],
+ "buttons": [
+  "Hide",
+  "Refresh"
+ ],
+ "notes": "Transcribed from capture p-119 of the synthetic fixture company.",
+ "unverified": "Online Banking is an external service: Figtree shows the panel but disables the import button"
+}

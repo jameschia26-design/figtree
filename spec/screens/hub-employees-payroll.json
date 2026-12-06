@@ -1,0 +1,25 @@
+{
+ "capture": "p-118-hub-employees-payroll.png",
+ "title": "Employees & Payroll",
+ "window": "navigation centre",
+ "kind": "hub",
+ "fields": [
+  "Employees & Payroll Tasks tiles: Employees, Users, 1099s, Payroll Setup",
+  "workflow tiles: Time and Expense Tickets, Pay Employees, Direct Deposit, Print Payroll Checks",
+  "more tiles: Reports, Forms, Void Checks",
+  "Employees panel: Employee ID, Last Name, First Name, Home Phone, Pay Method; link View Detailed List",
+  "1099 Vendors panel: 1099 Vendor ID, 1099 Vendor Name, Telephone 1, Last Payment Amount; link View Detailed List",
+  "Recently Used Employee Reports: Payroll Register, Payroll Check Register, Tax Liability Report, Current Earnings Report, Payroll Journal, each with View and Print",
+  "Peachtree Solutions panel: Full-Service Payroll, In-House Payroll, Checks & Forms, Product Feedback",
+  "toolbar: Hide, Refresh, System Date, Period, Make this the default page"
+ ],
+ "tabs": [
+  "Employees & Payroll Tasks"
+ ],
+ "buttons": [
+  "Hide",
+  "Refresh"
+ ],
+ "notes": "Transcribed from capture p-118 of the synthetic fixture company. The payroll reports here are replaced by the Singapore statutory reports in Figtree.",
+ "unverified": "the Full-Service Payroll entry is an online service, shown but disabled in Figtree"
+}
