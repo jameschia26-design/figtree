@@ -2,9 +2,9 @@
  "rows": 1532,
  "counts": {
   "screenshot": {
-   "proven": 292,
+   "proven": 294,
    "n/a": 0,
-   "gap": 1240
+   "gap": 1238
   },
   "tab_order": {
    "proven": 736,
@@ -12,9 +12,9 @@
    "gap": 63
   },
   "defaults": {
-   "proven": 12,
+   "proven": 14,
    "n/a": 388,
-   "gap": 1132
+   "gap": 1130
   },
   "validation": {
    "proven": 2,
@@ -27,9 +27,9 @@
    "gap": 66
   },
   "posting": {
-   "proven": 3,
+   "proven": 5,
    "n/a": 733,
-   "gap": 796
+   "gap": 794
   }
  },
  "gaps": [
@@ -1728,19 +1728,14 @@
    "id": "dlg:pawlegacy.dll:416",
    "kind": "dialog",
    "missing": [
-    "screenshot",
-    "defaults",
-    "validation",
-    "posting"
+    "validation"
    ]
   },
   {
    "id": "dlg:pawlegacy.dll:417",
    "kind": "dialog",
    "missing": [
-    "defaults",
-    "validation",
-    "posting"
+    "validation"
    ]
   },
   {
@@ -5201,7 +5196,6 @@
    "id": "dlg:sppeachw.dll:416",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"

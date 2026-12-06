@@ -254,6 +254,109 @@
     "Cancel",
     "Help"
    ]
+  },
+  "pawlegacy.dll:417": {
+   "capture": "p-192..p-196 customer defaults",
+   "title_bar": "Customer Defaults",
+   "tabs": [
+    "Terms and Credit",
+    "Account Aging",
+    "Custom Fields",
+    "Finance Charges",
+    "Pay Methods"
+   ],
+   "defaults": {
+    "Terms and Credit": {
+     "radio": "Due in number of days",
+     "Net due in": "30",
+     "Discount in": "10 days",
+     "Discount Percent": "0.00",
+     "Credit Limit": "2,500.00",
+     "Credit Status": "Notify Over Limit",
+     "GL Sales Account": "4000 Professional Fees",
+     "Discount GL Account": "4900 Sales/Fees Discounts"
+    },
+    "Account Aging": {
+     "Age invoices by": "Due date",
+     "columns": "30 / 0-30, 60 / 31-60, 90 / 61-90, blank / Over 90 days"
+    },
+    "Custom Fields": {
+     "Field Labels": [
+      "1. Second Contact",
+      "2. Reference",
+      "3. Mailing List?",
+      "4. Multiple Sites?",
+      "5."
+     ],
+     "Enabled": "the first four are ticked, the fifth is not"
+    },
+    "Finance Charges": {
+     "Charge finance charges": "unchecked",
+     "On invoices": "0 days overdue, up to $ 0.00",
+     "Annual interest rate": "0.00 %",
+     "Minimum finance charge": "$ 0.00000",
+     "Finance Charge GL Account": "4200",
+     "Appears on invoices and statements as": "Late Charge",
+     "warning text": "Overdue invoices are subject to late charges."
+    },
+    "Pay Methods": {
+     "rows": [
+      "Cash",
+      "Check",
+      "VISA",
+      "MasterCard",
+      "AMEX",
+      "Discover",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "Deposit Ticket IDs": "In Select for Deposit"
+    }
+   },
+   "buttons": [
+    "OK",
+    "Cancel",
+    "Help"
+   ],
+   "posting": "a new customer takes these terms, credit limit and GL accounts until the record overrides them"
+  },
+  "pawlegacy.dll:416": {
+   "capture": "p-197..p-200 vendor defaults",
+   "title_bar": "Vendor Defaults",
+   "tabs": [
+    "Payment Terms",
+    "Account Aging",
+    "Custom Fields",
+    "1099 Settings"
+   ],
+   "defaults": {
+    "Payment Terms": {
+     "radio": "Due in number of days",
+     "Net due in": "30",
+     "Discount in": "0 days",
+     "Discount %": "0.00",
+     "Credit Limit": "5,000.00",
+     "Expense Account": "blank (<Undefined Account>)",
+     "Discount GL Account": "6300 Purchase Disc-Expense Items"
+    },
+    "1099 Settings": {
+     "columns": [
+      "G/L Account ID",
+      "G/L Account Description",
+      "1099 Settings"
+     ],
+     "value": "INT Box 7 or MISC Box 7",
+     "button": "Reset Default"
+    }
+   },
+   "buttons": [
+    "OK",
+    "Cancel",
+    "Help"
+   ],
+   "posting": "a new vendor takes these terms and accounts until the record overrides them"
   }
  }
 }
