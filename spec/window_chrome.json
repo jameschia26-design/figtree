@@ -1,0 +1,8 @@
+{
+  "_source": "Read from the reference captures; captions and menu labels are transcribed, never copied from resources.",
+  "sppeachw.dll:138": {
+    "caption": "General Journal Entry",
+    "menu": ["File", "Edit", "GoTo", "Window", "Help"],
+    "capture": "p-54-general-journal-entry-clean.png"
+  }
+}

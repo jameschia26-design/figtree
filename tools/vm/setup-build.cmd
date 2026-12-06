@@ -34,8 +34,22 @@ set OUTDIR=%CD%\out
 if not exist "%OUTDIR%" mkdir "%OUTDIR%"
 target\debug\render-dialog.exe --spec spec\dialogs.json --id sppeachw.dll:138 --out "%OUTDIR%\gj_windows.png" >> "%LOG%" 2>&1
 
+rem The same render doubles as the comparison image here: the reference captures
+rem stay on the host, so this stage proves the diff tool builds and writes its
+rem overlay and inventory report on Windows.
+cargo build -p figtree-parity >> "%LOG%" 2>&1
+echo parity build exit %ERRORLEVEL% >> "%LOG%"
+target\debug\render-dialog.exe --spec spec\dialogs.json --id sppeachw.dll:138 --out "%OUTDIR%\gj_windows.png" --inventory "%OUTDIR%\gj_windows.controls.json" >> "%LOG%" 2>&1
+target\debug\figtree-parity.exe align --figtree "%OUTDIR%\gj_windows.png" --vm "%OUTDIR%\gj_windows.png" --out "%OUTDIR%\align_windows.json" >> "%LOG%" 2>&1
+echo parity align exit %ERRORLEVEL% >> "%LOG%"
+target\debug\figtree-parity.exe diff --figtree "%OUTDIR%\gj_windows.png" --vm "%OUTDIR%\gj_windows.png" --crop 0,0,200,120 --out "%OUTDIR%\diff_windows.png" >> "%LOG%" 2>&1
+echo parity diff exit %ERRORLEVEL% >> "%LOG%"
+target\debug\figtree-parity.exe controls --spec spec\dialogs.json --id sppeachw.dll:138 --inventory "%OUTDIR%\gj_windows.controls.json" >> "%LOG%" 2>&1
+echo parity controls exit %ERRORLEVEL% >> "%LOG%"
+
 if not "%UPLOAD%"=="" (
   powershell -NoProfile -Command "if (Test-Path '%OUTDIR%\gj_windows.png') { Invoke-WebRequest -Method Put -InFile '%OUTDIR%\gj_windows.png' -Uri '%UPLOAD%/gj_windows.png' }" >> "%LOG%" 2>&1
+  powershell -NoProfile -Command "foreach ($f in @('align_windows.json','diff_windows.png','gj_windows.controls.json')) { $p = Join-Path '%OUTDIR%' $f; if (Test-Path $p) { Invoke-WebRequest -Method Put -InFile $p -Uri ('%UPLOAD%/' + $f) } }" >> "%LOG%" 2>&1
   powershell -NoProfile -Command "Invoke-WebRequest -Method Put -InFile '%LOG%' -Uri '%UPLOAD%/build.log'" >> "%LOG%" 2>&1
 )
 echo === setup exit %ERRORLEVEL% >> "%LOG%"

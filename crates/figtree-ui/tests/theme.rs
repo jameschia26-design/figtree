@@ -13,9 +13,12 @@ const EPS: f32 = 1e-4;
 #[test]
 fn classic_colours_are_the_win32_control_palette() {
     let rgb = |c: egui::Color32| (c.r(), c.g(), c.b());
-    assert_eq!(rgb(theme::FACE), (0xD4, 0xD0, 0xC8));
+    // The reference runs the Windows XP Luna scheme.
+    assert_eq!(rgb(theme::FACE), (0xEC, 0xE9, 0xD8));
+    assert_eq!(rgb(theme::BODY), (0xF9, 0xF9, 0xF6));
+    assert_eq!(rgb(theme::TOOLBAR_BG), (0xE0, 0xE0, 0xE0));
     assert_eq!(rgb(theme::LIGHT), (0xFF, 0xFF, 0xFF));
-    assert_eq!(rgb(theme::SHADOW), (0x80, 0x80, 0x80));
+    assert_eq!(rgb(theme::SHADOW), (0xAC, 0xA8, 0x99));
     assert_eq!(rgb(theme::FIELD), (0xFF, 0xFF, 0xFF));
     assert_eq!(rgb(theme::TEXT), (0x00, 0x00, 0x00));
     assert_eq!(rgb(theme::TEXT_DISABLED), (0x80, 0x80, 0x80));

@@ -104,29 +104,55 @@ fn overlay(
 ) -> Result<(f32, (u32, u32))> {
     let a = image::open(a_path)?.to_rgba8();
     let full = image::open(b_path)?.to_rgba8();
+    let (w, h) = a.dimensions();
     let b0 = if let Some(al) = align {
-        let w = (al.iw as f32 * al.scale).round() as u32;
-        let h = (al.ih as f32 * al.scale).round() as u32;
+        let cw = (al.iw as f32 * al.scale).round() as u32;
+        let ch = (al.ih as f32 * al.scale).round() as u32;
         anyhow::ensure!(
             al.x >= 0
                 && al.y >= 0
-                && al.x as u32 + w <= full.width()
-                && al.y as u32 + h <= full.height(),
+                && al.x as u32 + cw <= full.width()
+                && al.y as u32 + ch <= full.height(),
             "alignment window outside the capture"
         );
+        // The coarse align pass lands within a few pixels; a one-pixel local
+        // search on the mismatch count fixes that without changing scale.
+        let mut best = (u64::MAX, al.x, al.y);
+        for dy in -20i32..=20 {
+            for dx in -20i32..=20 {
+                let x = al.x + dx;
+                let y = al.y + dy;
+                if x < 0 || y < 0 || x as u32 + cw > full.width() || y as u32 + ch > full.height() {
+                    continue;
+                }
+                let n = shift_mismatch(&a, &full, x as u32, y as u32, cw, ch);
+                if n < best.0 {
+                    best = (n, x, y);
+                }
+            }
+        }
+        let (_, x, y) = best;
+        if (x, y) != (al.x, al.y) {
+            println!("refined offset ({x}, {y}) from ({}, {})", al.x, al.y);
+        }
         image::imageops::resize(
-            &image::imageops::crop_imm(&full, al.x as u32, al.y as u32, w, h).to_image(),
-            a.width(),
-            a.height(),
+            &image::imageops::crop_imm(&full, x as u32, y as u32, cw, ch).to_image(),
+            w,
+            h,
             image::imageops::FilterType::Triangle,
         )
     } else {
         match crop {
-            Some((x, y, w, h)) => image::imageops::crop_imm(&full, x, y, w, h).to_image(),
+            Some((x, y, cw, ch)) => {
+                anyhow::ensure!(
+                    x + cw <= full.width() && y + ch <= full.height(),
+                    "--crop window outside the capture"
+                );
+                image::imageops::crop_imm(&full, x, y, cw, ch).to_image()
+            }
             None => full,
         }
     };
-    let (w, h) = a.dimensions();
     let b = if b0.dimensions() == (w, h) {
         b0
     } else {
@@ -163,6 +189,34 @@ fn overlay(
 ///
 /// The window origin and the dialog-unit-to-pixel factor are both unknown, so
 /// this searches them together on a subsampled grayscale image, then refines.
+/// Differing pixels between a render and a window of the capture, at the same
+/// scale, used to fine-tune the alignment offset.
+fn shift_mismatch(a: &RgbaImage, full: &RgbaImage, x: u32, y: u32, cw: u32, ch: u32) -> u64 {
+    let (w, h) = a.dimensions();
+    let mut miss = 0u64;
+    for yy in 0..h {
+        let sy = y + (yy as f32 * ch as f32 / h as f32) as u32;
+        if sy >= full.height() {
+            continue;
+        }
+        for xx in 0..w {
+            let sx = x + (xx as f32 * cw as f32 / w as f32) as u32;
+            if sx >= full.width() {
+                continue;
+            }
+            let pa = a.get_pixel(xx, yy);
+            let pb = full.get_pixel(sx, sy);
+            let d = (pa[0] as i32 - pb[0] as i32).abs()
+                + (pa[1] as i32 - pb[1] as i32).abs()
+                + (pa[2] as i32 - pb[2] as i32).abs();
+            if d > 60 {
+                miss += 1;
+            }
+        }
+    }
+    miss
+}
+
 fn align(a_path: &str, b_path: &str) -> Result<Align> {
     let a = image::open(a_path)?.to_luma8();
     let b = image::open(b_path)?.to_luma8();

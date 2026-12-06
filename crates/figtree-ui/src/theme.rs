@@ -9,14 +9,20 @@
 
 use egui::{Color32, FontFamily, FontId, Stroke, TextStyle};
 
-/// Dialog face grey (`COLOR_3DFACE`).
-pub const FACE: Color32 = Color32::from_rgb(0xD4, 0xD0, 0xC8);
+/// Dialog face (`COLOR_3DFACE`). The reference runs on the Windows XP Luna
+/// scheme, so the 3D face is the warm parchment tone, not the older grey.
+pub const FACE: Color32 = Color32::from_rgb(0xEC, 0xE9, 0xD8);
 /// Button highlight, top/left edge (`COLOR_3DHIGHLIGHT`). theme gap.
 pub const LIGHT: Color32 = Color32::from_rgb(0xFF, 0xFF, 0xFF);
 /// Button shadow, bottom/right edge (`COLOR_3DSHADOW`). theme gap.
-pub const SHADOW: Color32 = Color32::from_rgb(0x80, 0x80, 0x80);
+pub const SHADOW: Color32 = Color32::from_rgb(0xAC, 0xA8, 0x99);
 /// Window frame dark edge (`COLOR_3DDKSHADOW`). theme gap.
-pub const DARK: Color32 = Color32::from_rgb(0x40, 0x40, 0x40);
+pub const DARK: Color32 = Color32::from_rgb(0x71, 0x6F, 0x64);
+/// Dialog client body: the light panel the entry grid and fields sit on.
+/// Measured from the reference capture (`p-54`).
+pub const BODY: Color32 = Color32::from_rgb(0xF9, 0xF9, 0xF6);
+/// Toolbar strip behind the button row. Measured from the same capture.
+pub const TOOLBAR_BG: Color32 = Color32::from_rgb(0xE0, 0xE0, 0xE0);
 /// Editable field background (`COLOR_WINDOW`).
 pub const FIELD: Color32 = Color32::from_rgb(0xFF, 0xFF, 0xFF);
 /// Window text (`COLOR_WINDOWTEXT`).

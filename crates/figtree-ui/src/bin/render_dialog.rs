@@ -3,12 +3,13 @@
 //!   cargo run -p figtree-ui --features renderer --bin render-dialog -- \
 //!     --spec spec/dialogs.json --id sppeachw.dll:138 --out out/gj.png \
 //!     [--scale 1.0] [--inventory out/gj.controls.json]
-use figtree_ui::{dlu_x, dlu_y, render_dialog_traced, Dialog};
+use figtree_ui::{dlu_x, dlu_y, render_dialog_traced, render_window_traced, Chrome, Dialog};
 use std::{path::PathBuf, sync::Arc};
 
 fn main() -> anyhow::Result<()> {
     let mut spec = "spec/dialogs.json".to_string();
     let mut all = false;
+    let mut window = false;
     let mut id = "sppeachw.dll:138".to_string();
     let mut out = PathBuf::from("out/dialog.png");
     let mut scale = 1.0f32;
@@ -24,6 +25,7 @@ fn main() -> anyhow::Result<()> {
                 inventory = Some(PathBuf::from(args.next().expect("--inventory value")))
             }
             "--all" => all = true,
+            "--window" => window = true,
             other => anyhow::bail!("unknown argument {other}"),
         }
     }
@@ -31,13 +33,18 @@ fn main() -> anyhow::Result<()> {
         return render_all(&spec, &out, scale);
     }
     let dlg = Dialog::from_spec(&spec, &id)?;
-    let size = egui::vec2(dlu_x(dlg.cx, scale), dlu_y(dlg.cy, scale));
+    let chrome = window.then(|| chrome_for(&id)).transpose()?;
+    let extra = chrome.as_ref().map_or(0.0, |c| c.height(scale));
+    let size = egui::vec2(dlu_x(dlg.cx, scale), dlu_y(dlg.cy, scale) + extra);
     let drawn = Arc::new(std::sync::Mutex::new(figtree_ui::Drawn::new()));
     let sink = drawn.clone();
     let d = dlg.clone();
     let mut harness = egui_kittest::Harness::builder()
         .with_size(size)
-        .build_ui(move |ui| render_dialog_traced(ui, &d, scale, &mut sink.lock().unwrap()));
+        .build_ui(move |ui| match &chrome {
+            Some(c) => render_window_traced(ui, &d, c, scale, &mut sink.lock().unwrap()),
+            None => render_dialog_traced(ui, &d, scale, &mut sink.lock().unwrap()),
+        });
     figtree_ui::theme::apply_scaled(&harness.ctx, scale);
     harness.run();
     let img = harness.render().map_err(|e| anyhow::anyhow!(e))?;
@@ -59,6 +66,26 @@ fn main() -> anyhow::Result<()> {
         img.height()
     );
     Ok(())
+}
+
+/// Window caption and menu strip for a dialog, from `spec/window_chrome.json`.
+fn chrome_for(id: &str) -> anyhow::Result<Chrome> {
+    let raw = std::fs::read_to_string("spec/window_chrome.json")?;
+    let all: serde_json::Value = serde_json::from_str(&raw)?;
+    let entry = all
+        .get(id)
+        .ok_or_else(|| anyhow::anyhow!("no window chrome recorded for {id}"))?;
+    Ok(Chrome {
+        caption: entry["caption"].as_str().unwrap_or_default().to_string(),
+        menu: entry["menu"]
+            .as_array()
+            .map(|a| {
+                a.iter()
+                    .filter_map(|v| v.as_str().map(str::to_string))
+                    .collect()
+            })
+            .unwrap_or_default(),
+    })
 }
 
 /// Render every template, so a broken parse shows up as a failed render.

@@ -57,6 +57,8 @@ impl Dialog {
 /// Classic Win32 palette.
 pub struct Palette {
     pub face: egui::Color32,
+    pub body: egui::Color32,
+    pub toolbar_bg: egui::Color32,
     pub light: egui::Color32,
     pub shadow: egui::Color32,
     pub dark: egui::Color32,
@@ -68,6 +70,8 @@ impl Default for Palette {
     fn default() -> Self {
         Self {
             face: theme::FACE,
+            body: theme::BODY,
+            toolbar_bg: theme::TOOLBAR_BG,
             light: theme::LIGHT,
             shadow: theme::SHADOW,
             dark: theme::DARK,
@@ -89,13 +93,143 @@ pub fn render_dialog(ui: &mut egui::Ui, dlg: &Dialog, scale: f32) {
     render_dialog_traced(ui, dlg, scale, &mut Drawn::new());
 }
 
+/// Window chrome around a dialog: the title bar and the window menu.
+///
+/// Peachtree's form windows carry their own caption and menu strip above the
+/// client area, so a capture of one contains both. Captions and menu labels
+/// come from `spec/window_chrome.json`; nothing here moves a control.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Chrome {
+    pub caption: String,
+    pub menu: Vec<String>,
+}
+
+/// Caption bar height in device pixels at scale 1.0 (a 96 dpi window).
+pub const CAPTION_H: f32 = 24.0;
+/// Window menu strip height in device pixels at scale 1.0.
+pub const MENU_H: f32 = 19.0;
+
+impl Chrome {
+    /// Height of the chrome above the client area, at a render scale.
+    pub fn height(&self, scale: f32) -> f32 {
+        (CAPTION_H + if self.menu.is_empty() { 0.0 } else { MENU_H }) * scale
+    }
+}
+
+/// Draw a dialog with its window caption and menu strip above it.
+pub fn render_window(ui: &mut egui::Ui, dlg: &Dialog, chrome: &Chrome, scale: f32) {
+    render_window_traced(ui, dlg, chrome, scale, &mut Drawn::new());
+}
+
+/// Draw a dialog with chrome and record the control rectangles drawn.
+pub fn render_window_traced(
+    ui: &mut egui::Ui,
+    dlg: &Dialog,
+    chrome: &Chrome,
+    scale: f32,
+    drawn: &mut Drawn,
+) {
+    let origin = ui.cursor().min;
+    let w = dlu_x(dlg.cx, scale);
+    let caption_h = CAPTION_H * scale;
+    let menu_h = if chrome.menu.is_empty() {
+        0.0
+    } else {
+        MENU_H * scale
+    };
+    let painter = ui.painter();
+    let font = font(scale);
+
+    // Luna caption: dark blue at the left, pale at the right.
+    let bar = egui::Rect::from_min_size(origin, egui::vec2(w, caption_h));
+    for i in 0..bar.width() as i32 {
+        let t = i as f32 / bar.width().max(1.0);
+        let mix = |a: u8, b: u8| (a as f32 + (b as f32 - a as f32) * t) as u8;
+        painter.line_segment(
+            [
+                egui::pos2(bar.left() + i as f32, bar.top()),
+                egui::pos2(bar.left() + i as f32, bar.bottom()),
+            ],
+            (
+                1.0,
+                egui::Color32::from_rgb(mix(0x0A, 0xA6), mix(0x24, 0xCA), mix(0x6A, 0xF0)),
+            ),
+        );
+    }
+    // Icon placeholder and the three caption buttons, drawn not copied.
+    let icon = egui::Rect::from_min_size(
+        origin + egui::vec2(3.0 * scale, 3.0 * scale),
+        egui::vec2(caption_h - 6.0 * scale, caption_h - 6.0 * scale),
+    );
+    painter.rect_filled(icon, 1.0, theme::BODY);
+    let bw = 16.0 * scale;
+    for i in 0..3 {
+        let r = egui::Rect::from_min_size(
+            egui::pos2(
+                bar.right() - (i as f32 + 1.0) * (bw + 2.0 * scale),
+                bar.top() + 2.0 * scale,
+            ),
+            egui::vec2(bw, caption_h - 5.0 * scale),
+        );
+        painter.rect_filled(r, 2.0, theme::FACE);
+        painter.line_segment([r.left_top(), r.right_top()], (1.0, theme::LIGHT));
+    }
+    painter.text(
+        egui::pos2(icon.right() + 5.0 * scale, bar.center().y),
+        egui::Align2::LEFT_CENTER,
+        &chrome.caption,
+        egui::FontId::new(font.size, font.family.clone()),
+        theme::SELECT_TEXT,
+    );
+
+    if menu_h > 0.0 {
+        let strip =
+            egui::Rect::from_min_size(egui::pos2(origin.x, bar.bottom()), egui::vec2(w, menu_h));
+        painter.rect_filled(strip, 0.0, theme::FACE);
+        let mut x = strip.left() + 8.0 * scale;
+        for label in &chrome.menu {
+            painter.text(
+                egui::pos2(x, strip.center().y),
+                egui::Align2::LEFT_CENTER,
+                label,
+                font.clone(),
+                theme::TEXT,
+            );
+            x += painter
+                .layout_no_wrap(label.clone(), font.clone(), theme::TEXT)
+                .size()
+                .x
+                + 14.0 * scale;
+        }
+    }
+
+    render_dialog_at(
+        painter,
+        dlg,
+        scale,
+        drawn,
+        origin + egui::vec2(0.0, caption_h + menu_h),
+        w,
+    );
+}
+
 /// Draw one dialog and record every control's unit rectangle as it is painted.
 pub fn render_dialog_traced(ui: &mut egui::Ui, dlg: &Dialog, scale: f32, drawn: &mut Drawn) {
-    let p = Palette::default();
     let w = dlu_x(dlg.cx, scale);
+    render_dialog_at(ui.painter(), dlg, scale, drawn, ui.cursor().min, w);
+}
+
+fn render_dialog_at(
+    painter: &egui::Painter,
+    dlg: &Dialog,
+    scale: f32,
+    drawn: &mut Drawn,
+    origin: egui::Pos2,
+    w: f32,
+) {
+    let p = Palette::default();
     let h = dlu_y(dlg.cy, scale);
-    let rect = egui::Rect::from_min_size(ui.cursor().min, egui::vec2(w, h));
-    let painter = ui.painter();
+    let rect = egui::Rect::from_min_size(origin, egui::vec2(w, h));
     painter.rect_filled(rect, 0.0, p.face);
     // Raised client edge, as a Win32 dialog paints.
     painter.line_segment([rect.left_top(), rect.right_top()], (1.0, p.light));
@@ -206,6 +340,11 @@ fn draw_control(painter: &egui::Painter, p: &Palette, c: &Control, r: egui::Rect
         return;
     }
 
+    if class == "ABD_ToolBackGnd" {
+        painter.rect_filled(r, 0.0, p.toolbar_bg);
+        return;
+    }
+
     match class {
         _ if is_checkbox => {
             let g = egui::Rect::from_min_size(r.min, egui::vec2(r.height(), r.height()));
@@ -227,6 +366,9 @@ fn draw_control(painter: &egui::Painter, p: &Palette, c: &Control, r: egui::Rect
         }
         _ if is_edit => sunken(r),
         _ if is_static => {
+            if c.w > 100 && c.h > 100 {
+                painter.rect_filled(r, 0.0, p.body);
+            }
             let align = if c.style & 0x200 != 0 {
                 egui::Align2::CENTER_CENTER
             } else if c.style & 0x2 != 0 {
