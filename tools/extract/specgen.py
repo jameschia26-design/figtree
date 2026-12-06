@@ -34,6 +34,8 @@ DEFAULT_CD = os.path.expanduser(
 )
 # The two modules that carry the Win32 UI resources. Both are checked in Phase 1.
 SOURCES = ("sppeachw.dll", "pawlegacy.dll", "Pchapp32.dll")
+# Report and list definitions live in Pchapp32.dll as text resources.
+VIEW_DLL = "Pchapp32.dll"
 
 REBRAND = [
     [r"Peachtree Accounting", "Figtree"],
@@ -93,7 +95,7 @@ def main() -> int:
         )
         f.write("\n")
 
-    dialogs, menus, strings = {}, {}, []
+    dialogs, menus, strings, views = {}, {}, [], {}
     rows = []
     for dll in ensure_sources(args.cd, args.cache):
         rf = pe.ResourceFile(dll)
@@ -120,6 +122,23 @@ def main() -> int:
                         rows.append([f"menu:{name}", "menu", tag, str(name), str(name), "spec", ""])
                 except Exception as e:  # noqa: BLE001 - report and continue
                     print(f"skip {ident} ({kind}): {e}", file=sys.stderr)
+        if tag == VIEW_DLL:
+            for name, blob in rf.resources("VIEW"):
+                try:
+                    views[str(name)] = parse_view(blob)
+                    rows.append(
+                        [
+                            f"view:{name}",
+                            "view",
+                            tag,
+                            str(name),
+                            views[str(name)]["title"],
+                            "spec",
+                            f"{len(views[str(name)]['fields'])} fields",
+                        ]
+                    )
+                except Exception as e:  # noqa: BLE001
+                    print(f"skip VIEW {name}: {e}", file=sys.stderr)
         for name, blob in rf.resources(6):
             for s in pe.parse_stringtable(name, blob):
                 s["text"] = rebrand_text(s["text"])
@@ -141,11 +160,82 @@ def main() -> int:
         w.writerow(["id", "kind", "source", "ref", "name", "status", "notes"])
         w.writerows(rows)
 
+    with open(os.path.join(args.out, "views.json"), "w") as f:
+        json.dump(views, f, indent=1, sort_keys=True)
+        f.write("\n")
+
     print(
         f"{len(dialogs)} dialogs, {len(menus)} menus, {len(strings)} strings,"
+        f" {len(views)} views,"
         f" {len(rows)} matrix rows"
     )
     return 0
+
+
+# Observed column order of a VIEW field line (see spec/views.json note).
+FIELD_COLUMNS = {
+    "index": 0,
+    "type": 1,
+    "width": 14,
+    "decimals": 15,
+    "title": 16,
+    "name": 20,
+}
+
+
+def parse_view(blob: bytes) -> dict:
+    """Parse a VIEW text resource: header, filters, fields."""
+    text = blob.decode("latin-1")
+    section = None
+    out = {"title": "", "version": "", "filters": [], "fields": [], "raw_note": ""}
+    for line in text.splitlines():
+        line = line.strip("\r")
+        if line.startswith("START_OF_"):
+            section = line[9:]
+            continue
+        if line.startswith("END_OF_"):
+            section = None
+            continue
+        if not line:
+            continue
+        if section == "HEADER":
+            if line.startswith("Version="):
+                out["version"] = line.split("=", 1)[1].strip()
+            continue
+        if "," not in line:
+            continue
+        tokens = [t.strip() for t in line.split(",")]
+        if section == "FILTERS":
+            out["filters"].append(
+                {
+                    "index": tokens[0],
+                    "kind": tokens[1] if len(tokens) > 1 else "",
+                    "operator": tokens[2] if len(tokens) > 2 else "",
+                    "field": tokens[3] if len(tokens) > 3 else "",
+                    "title": tokens[4] if len(tokens) > 4 else "",
+                    "choices": tokens[7:] if len(tokens) > 7 else [],
+                    "raw": tokens,
+                }
+            )
+        elif section == "FIELDS":
+            def col(key):
+                i = FIELD_COLUMNS[key]
+                return tokens[i] if len(tokens) > i else ""
+
+            out["fields"].append(
+                {
+                    "index": col("index"),
+                    "type": col("type"),
+                    "width": col("width"),
+                    "decimals": col("decimals"),
+                    "title": rebrand_text(col("title")),
+                    "name": col("name"),
+                    "raw": tokens,
+                }
+            )
+    if out["fields"]:
+        out["title"] = out["fields"][0]["title"]
+    return out
 
 
 def _rebrand_tree(items):

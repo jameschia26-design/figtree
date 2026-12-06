@@ -872,3 +872,160 @@ dlg:25038,dialog,Pchapp32.dll,25038,Copy Report to Excel,spec,397x156
 dlg:25040,dialog,Pchapp32.dll,25040,Find ,spec,210x60
 menu:25024,menu,Pchapp32.dll,25024,25024,spec,
 menu:25025,menu,Pchapp32.dll,25025,25025,spec,
+view:APVIEW1,view,Pchapp32.dll,APVIEW1,Vendor ID,spec,238 fields
+view:APVIEW10,view,Pchapp32.dll,APVIEW10,Vendor ID,spec,112 fields
+view:APVIEW11,view,Pchapp32.dll,APVIEW11,Vendor ID,spec,29 fields
+view:APVIEW12I,view,Pchapp32.dll,APVIEW12I,Vendor ID,spec,6 fields
+view:APVIEW13,view,Pchapp32.dll,APVIEW13,Check Number,spec,14 fields
+view:APVIEW1I,view,Pchapp32.dll,APVIEW1I,Vendor ID,spec,276 fields
+view:APVIEW2,view,Pchapp32.dll,APVIEW2,Vendor ID,spec,120 fields
+view:APVIEW2I,view,Pchapp32.dll,APVIEW2I,Vendor ID,spec,63 fields
+view:APVIEW3,view,Pchapp32.dll,APVIEW3,Vendor ID,spec,68 fields
+view:APVIEW3I,view,Pchapp32.dll,APVIEW3I,Vendor ID,spec,56 fields
+view:APVIEW4,view,Pchapp32.dll,APVIEW4,Vendor ID,spec,28 fields
+view:APVIEW5,view,Pchapp32.dll,APVIEW5,Vendor ID,spec,42 fields
+view:APVIEW5I,view,Pchapp32.dll,APVIEW5I,Vendor ID,spec,55 fields
+view:APVIEW6,view,Pchapp32.dll,APVIEW6,Purchase Order Number,spec,44 fields
+view:APVIEW7,view,Pchapp32.dll,APVIEW7,Vendor ID,spec,11 fields
+view:APVIEW8,view,Pchapp32.dll,APVIEW8,Vendor ID,spec,32 fields
+view:APVIEW9,view,Pchapp32.dll,APVIEW9,Vendor ID,spec,7 fields
+view:ARVIEW1,view,Pchapp32.dll,ARVIEW1,Customer ID,spec,220 fields
+view:ARVIEW10,view,Pchapp32.dll,ARVIEW10,Bill To Contact,spec,41 fields
+view:ARVIEW11I,view,Pchapp32.dll,ARVIEW11I,Sales Tax ID,spec,12 fields
+view:ARVIEW12I,view,Pchapp32.dll,ARVIEW12I,Number,spec,3 fields
+view:ARVIEW13I,view,Pchapp32.dll,ARVIEW13I,Assign Depoist Ticket ID,spec,1 fields
+view:ARVIEW14I,view,Pchapp32.dll,ARVIEW14I,Customer ID,spec,2 fields
+view:ARVIEW15,view,Pchapp32.dll,ARVIEW15,Customer ID,spec,126 fields
+view:ARVIEW16,view,Pchapp32.dll,ARVIEW16,Customer ID,spec,3 fields
+view:ARVIEW17,view,Pchapp32.dll,ARVIEW17,Customer ID,spec,25 fields
+view:ARVIEW17I,view,Pchapp32.dll,ARVIEW17I,Customer ID,spec,18 fields
+view:ARVIEW1I,view,Pchapp32.dll,ARVIEW1I,Customer ID,spec,317 fields
+view:ARVIEW2,view,Pchapp32.dll,ARVIEW2,Customer ID,spec,89 fields
+view:ARVIEW2I,view,Pchapp32.dll,ARVIEW2I,Customer ID,spec,83 fields
+view:ARVIEW3,view,Pchapp32.dll,ARVIEW3,Customer ID,spec,65 fields
+view:ARVIEW3I,view,Pchapp32.dll,ARVIEW3I,Deposit Ticket ID,spec,66 fields
+view:ARVIEW4,view,Pchapp32.dll,ARVIEW4,Customer ID,spec,27 fields
+view:ARVIEW5,view,Pchapp32.dll,ARVIEW5,Sales Tax ID,spec,14 fields
+view:ARVIEW5I,view,Pchapp32.dll,ARVIEW5I,Sales Tax ID,spec,11 fields
+view:ARVIEW6,view,Pchapp32.dll,ARVIEW6,Vendor ID,spec,11 fields
+view:ARVIEW7,view,Pchapp32.dll,ARVIEW7,Customer ID,spec,49 fields
+view:ARVIEW7I,view,Pchapp32.dll,ARVIEW7I,Customer ID,spec,56 fields
+view:ARVIEW8,view,Pchapp32.dll,ARVIEW8,Item ID,spec,44 fields
+view:ARVIEW9,view,Pchapp32.dll,ARVIEW9,Sales Order Number,spec,45 fields
+view:ATVIEW1,view,Pchapp32.dll,ATVIEW1,Date,spec,14 fields
+view:ATVIEW2I,view,Pchapp32.dll,ATVIEW2I,Company Name,spec,30 fields
+view:ATVIEW3I,view,Pchapp32.dll,ATVIEW3I,Number,spec,4 fields
+view:ATVIEW4I,view,Pchapp32.dll,ATVIEW4I,AR Account,spec,46 fields
+view:ATVIEW5I,view,Pchapp32.dll,ATVIEW5I,Pre-Note Status,spec,4 fields
+view:ATVIEW6I,view,Pchapp32.dll,ATVIEW6I,Credit Limit,spec,22 fields
+view:ATVIEW7I,view,Pchapp32.dll,ATVIEW7I,Credit Limit,spec,21 fields
+view:ATVIEW8I,view,Pchapp32.dll,ATVIEW8I,Allow Duplicate UPC/SKU Values,spec,35 fields
+view:ATVIEW9I,view,Pchapp32.dll,ATVIEW9I,Custom Field 1 Label,spec,10 fields
+view:BRVIEW1,view,Pchapp32.dll,BRVIEW1,General Ledger Account ID,spec,20 fields
+view:BRVIEW2,view,Pchapp32.dll,BRVIEW2,Description,spec,9 fields
+view:BRVIEW3,view,Pchapp32.dll,BRVIEW3,Deposit Ticket ID,spec,17 fields
+view:BRVIEW4,view,Pchapp32.dll,BRVIEW4,Status,spec,8 fields
+view:DMVIEW001I,view,Pchapp32.dll,DMVIEW001I,Reference Number,spec,8 fields
+view:DMVIEW002I,view,Pchapp32.dll,DMVIEW002I,Reference Number,spec,9 fields
+view:DMVIEW003I,view,Pchapp32.dll,DMVIEW003I,Reference Number,spec,7 fields
+view:DMVIEW004I,view,Pchapp32.dll,DMVIEW004I,Reference Number,spec,7 fields
+view:DMVIEW005I,view,Pchapp32.dll,DMVIEW005I,Purchase Number,spec,7 fields
+view:DMVIEW006I,view,Pchapp32.dll,DMVIEW006I,Check Number,spec,7 fields
+view:DMVIEW007I,view,Pchapp32.dll,DMVIEW007I,Check Number,spec,9 fields
+view:DMVIEW008I,view,Pchapp32.dll,DMVIEW008I,Account ID,spec,5 fields
+view:DMVIEW009I,view,Pchapp32.dll,DMVIEW009I,Reference Number,spec,7 fields
+view:DMVIEW010I,view,Pchapp32.dll,DMVIEW010I,Reference Number,spec,7 fields
+view:DMVIEW011I,view,Pchapp32.dll,DMVIEW011I,Account ID,spec,7 fields
+view:DMVIEW012I,view,Pchapp32.dll,DMVIEW012I,Account ID,spec,7 fields
+view:DMVIEW013I,view,Pchapp32.dll,DMVIEW013I,Item ID,spec,7 fields
+view:DMVIEW014I,view,Pchapp32.dll,DMVIEW014I,Account ID,spec,5 fields
+view:DMVIEW015I,view,Pchapp32.dll,DMVIEW015I,Purchase No,spec,6 fields
+view:FRM1096,view,Pchapp32.dll,FRM1096,,spec,0 fields
+view:FRM1099,view,Pchapp32.dll,FRM1099,,spec,0 fields
+view:FRM940,view,Pchapp32.dll,FRM940,,spec,0 fields
+view:FRMAPC,view,Pchapp32.dll,FRMAPC,,spec,0 fields
+view:FRMCCM,view,Pchapp32.dll,FRMCCM,,spec,0 fields
+view:FRMCLAB,view,Pchapp32.dll,FRMCLAB,,spec,0 fields
+view:FRMCOL,view,Pchapp32.dll,FRMCOL,,spec,0 fields
+view:FRMELAB,view,Pchapp32.dll,FRMELAB,,spec,0 fields
+view:FRMINV,view,Pchapp32.dll,FRMINV,,spec,0 fields
+view:FRMPO,view,Pchapp32.dll,FRMPO,,spec,0 fields
+view:FRMPRC,view,Pchapp32.dll,FRMPRC,,spec,0 fields
+view:FRMPROP,view,Pchapp32.dll,FRMPROP,,spec,0 fields
+view:FRMQUT,view,Pchapp32.dll,FRMQUT,,spec,0 fields
+view:FRMSO,view,Pchapp32.dll,FRMSO,,spec,0 fields
+view:FRMSTM,view,Pchapp32.dll,FRMSTM,,spec,0 fields
+view:FRMVLAB,view,Pchapp32.dll,FRMVLAB,,spec,0 fields
+view:FRMW2,view,Pchapp32.dll,FRMW2,,spec,0 fields
+view:FRMWTK,view,Pchapp32.dll,FRMWTK,,spec,0 fields
+view:FTVIEW1,view,Pchapp32.dll,FTVIEW1,Date,spec,12 fields
+view:GLVIEW1,view,Pchapp32.dll,GLVIEW1,General Ledger Account ID,spec,13 fields
+view:GLVIEW1I,view,Pchapp32.dll,GLVIEW1I,General Ledger Account ID,spec,209 fields
+view:GLVIEW2,view,Pchapp32.dll,GLVIEW2,General Ledger Account ID,spec,28 fields
+view:GLVIEW2I,view,Pchapp32.dll,GLVIEW2I,Date,spec,17 fields
+view:GLVIEW3,view,Pchapp32.dll,GLVIEW3,Transaction Date,spec,15 fields
+view:GLVIEW4I,view,Pchapp32.dll,GLVIEW4I,Journal Hdr Postorder,spec,14 fields
+view:GLVIEW5,view,Pchapp32.dll,GLVIEW5,General Ledger Account ID,spec,12 fields
+view:GLVIEW6,view,Pchapp32.dll,GLVIEW6,Transaction Date,spec,15 fields
+view:GLVIEW7I,view,Pchapp32.dll,GLVIEW7I,Budget Name,spec,57 fields
+view:GLVIEW8,view,Pchapp32.dll,GLVIEW8,General Ledger Account ID,spec,61 fields
+view:GLVIEW9,view,Pchapp32.dll,GLVIEW9,Date,spec,78 fields
+view:IVVIEW1,view,Pchapp32.dll,IVVIEW1,Item ID,spec,162 fields
+view:IVVIEW10I,view,Pchapp32.dll,IVVIEW10I,U/M ID,spec,5 fields
+view:IVVIEW11,view,Pchapp32.dll,IVVIEW11,Item ID,spec,24 fields
+view:IVVIEW12,view,Pchapp32.dll,IVVIEW12,Shipment No.,spec,54 fields
+view:IVVIEW13,view,Pchapp32.dll,IVVIEW13,Item ID,spec,55 fields
+view:IVVIEW1I,view,Pchapp32.dll,IVVIEW1I,Item ID,spec,492 fields
+view:IVVIEW2,view,Pchapp32.dll,IVVIEW2,Transaction Date,spec,29 fields
+view:IVVIEW2I,view,Pchapp32.dll,IVVIEW2I,Assembly Item ID,spec,20 fields
+view:IVVIEW3,view,Pchapp32.dll,IVVIEW3,Item ID,spec,26 fields
+view:IVVIEW3I,view,Pchapp32.dll,IVVIEW3I,Item ID,spec,17 fields
+view:IVVIEW4,view,Pchapp32.dll,IVVIEW4,Item ID,spec,52 fields
+view:IVVIEW5,view,Pchapp32.dll,IVVIEW5,Item ID,spec,24 fields
+view:IVVIEW6I,view,Pchapp32.dll,IVVIEW6I,Number,spec,3 fields
+view:IVVIEW7I,view,Pchapp32.dll,IVVIEW7I,Number,spec,3 fields
+view:IVVIEW8,view,Pchapp32.dll,IVVIEW8,Work Ticket Number,spec,26 fields
+view:IVVIEW8I,view,Pchapp32.dll,IVVIEW8I,Assembly ID,spec,18 fields
+view:IVVIEW9,view,Pchapp32.dll,IVVIEW9,Component ID,spec,12 fields
+view:IVVIEW9I,view,Pchapp32.dll,IVVIEW9I,Assembly ID,spec,10 fields
+view:JCVIEW1,view,Pchapp32.dll,JCVIEW1,Job ID,spec,28 fields
+view:JCVIEW1I,view,Pchapp32.dll,JCVIEW1I,Job ID,spec,33 fields
+view:JCVIEW2,view,Pchapp32.dll,JCVIEW2,Job ID,spec,47 fields
+view:JCVIEW4,view,Pchapp32.dll,JCVIEW4,Phase ID,spec,5 fields
+view:JCVIEW4I,view,Pchapp32.dll,JCVIEW4I,Phase ID,spec,6 fields
+view:JCVIEW5,view,Pchapp32.dll,JCVIEW5,Cost Code ID,spec,4 fields
+view:JCVIEW5I,view,Pchapp32.dll,JCVIEW5I,Cost Code ID,spec,5 fields
+view:JCVIEW6,view,Pchapp32.dll,JCVIEW6,Job ID,spec,23 fields
+view:JCVIEW7,view,Pchapp32.dll,JCVIEW7,Job ID,spec,21 fields
+view:JCVIEW8,view,Pchapp32.dll,JCVIEW8,Job ID,spec,16 fields
+view:JCVIEW9,view,Pchapp32.dll,JCVIEW9,Customer,spec,10 fields
+view:MMCOMPANY_VIEWI,view,Pchapp32.dll,MMCOMPANY_VIEWI,Company_Name,spec,14 fields
+view:MMCUSTOMER_AGING_VIEWI,view,Pchapp32.dll,MMCUSTOMER_AGING_VIEWI,Cusomer_Balance,spec,12 fields
+view:MMCUSTOMER_BASE_VIEWI,view,Pchapp32.dll,MMCUSTOMER_BASE_VIEWI,Customer_Name,spec,23 fields
+view:MMCUSTOMER_HISTORY_VIEWI,view,Pchapp32.dll,MMCUSTOMER_HISTORY_VIEWI,Customer_Since,spec,6 fields
+view:MMCUSTOMER_SALES_VIEWI,view,Pchapp32.dll,MMCUSTOMER_SALES_VIEWI,Customer_Open_PO_Number,spec,8 fields
+view:MMCUSTOMER_SHIPPING_VIEWI,view,Pchapp32.dll,MMCUSTOMER_SHIPPING_VIEWI,Customer_Ship_Name_1,spec,27 fields
+view:MMEMPLOYEE_BASE_VIEW,view,Pchapp32.dll,MMEMPLOYEE_BASE_VIEW,Employee_Name,spec,31 fields
+view:MMVENDOR_BASE_VIEW,view,Pchapp32.dll,MMVENDOR_BASE_VIEW,Vendor_Name,spec,24 fields
+view:MMVENDOR_HISTORY_VIEW,view,Pchapp32.dll,MMVENDOR_HISTORY_VIEW,Vendor_Since,spec,5 fields
+view:MMVENDOR_PURCHASES_VIEW,view,Pchapp32.dll,MMVENDOR_PURCHASES_VIEW,Vendor_Ship_Via,spec,3 fields
+view:MMVENDOR_REMITTO_VIEW,view,Pchapp32.dll,MMVENDOR_REMITTO_VIEW,Vendor_Remit_To_1_Name,spec,27 fields
+view:PRVIEW1,view,Pchapp32.dll,PRVIEW1,Employee ID,spec,205 fields
+view:PRVIEW10I,view,Pchapp32.dll,PRVIEW10I,Paycheck GUID,spec,3 fields
+view:PRVIEW1I,view,Pchapp32.dll,PRVIEW1I,Employee ID,spec,327 fields
+view:PRVIEW1J,view,Pchapp32.dll,PRVIEW1J,EmpEE Fld21-Use Custom,spec,329 fields
+view:PRVIEW1K,view,Pchapp32.dll,PRVIEW1K,Weeks Paid-Run Bal Qtr,spec,305 fields
+view:PRVIEW1L,view,Pchapp32.dll,PRVIEW1L,Weeks Paid-Qtr mm/dd/yy,spec,244 fields
+view:PRVIEW2,view,Pchapp32.dll,PRVIEW2,Transaction Date,spec,33 fields
+view:PRVIEW2I,view,Pchapp32.dll,PRVIEW2I,Employee ID,spec,53 fields
+view:PRVIEW3,view,Pchapp32.dll,PRVIEW3,Transaction Date,spec,117 fields
+view:PRVIEW4,view,Pchapp32.dll,PRVIEW4,Employee ID,spec,9 fields
+view:PRVIEW5,view,Pchapp32.dll,PRVIEW5,Employee ID,spec,11 fields
+view:PRVIEW6,view,Pchapp32.dll,PRVIEW6,Employee ID,spec,54 fields
+view:PRVIEW7,view,Pchapp32.dll,PRVIEW7,Employee ID,spec,11 fields
+view:PRVIEW8I,view,Pchapp32.dll,PRVIEW8I,Paycheck GUID,spec,36 fields
+view:PRVIEW9I,view,Pchapp32.dll,PRVIEW9I,Pre-Note Status,spec,3 fields
+view:TEVIEW1,view,Pchapp32.dll,TEVIEW1,Employee/Vendor,spec,58 fields
+view:TEVIEW2I,view,Pchapp32.dll,TEVIEW2I,Employee/Vendor,spec,23 fields
+view:TEVIEW3I,view,Pchapp32.dll,TEVIEW3I,Employee/Vendor,spec,16 fields
+view:TSVIEW1,view,Pchapp32.dll,TSVIEW1,Not Used,spec,1 fields
