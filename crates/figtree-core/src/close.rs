@@ -62,12 +62,12 @@ pub fn close_year(
         let mut balance = Cents::ZERO;
         for entry in posted.iter().filter(|e| e.period.year == year && e.posted) {
             for row in entry.rows.iter().filter(|r| r.account == account.number) {
-                balance = balance + net(row);
+                balance += net(row);
             }
         }
         if balance != Cents::ZERO {
             closed.push((account.number.clone(), balance));
-            total = total + balance;
+            total += balance;
         }
     }
 
