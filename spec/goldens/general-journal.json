@@ -1,0 +1,54 @@
+{
+ "capture": "p-143-golden-general-journal.png",
+ "options_capture": "p-142-modify-report-general-journal.png",
+ "report": "General Journal (General Ledger category)",
+ "fixture_entries": [
+  {
+   "date": "12/05/26",
+   "reference": "GJ1",
+   "lines": [
+    "1010 Cash on Hand debit 5,000.00",
+    "3920 Paid-In Capital credit 5,000.00"
+   ]
+  },
+  {
+   "date": "12/10/26",
+   "reference": "GJ2",
+   "lines": [
+    "1100 Accounts Receivable debit 1,250.00",
+    "4000 Professional Fees credit 1,250.00"
+   ]
+  },
+  {
+   "date": "12/15/26",
+   "reference": "GJ3",
+   "lines": [
+    "1500 Property and Equipment debit 2,000.00",
+    "1010 Cash on Hand credit 2,000.00"
+   ]
+  }
+ ],
+ "header": [
+  "SYNTHETIC PARITY FIXTURE",
+  "General Journal",
+  "For the Period From Dec 1, 2026 to Dec 31, 2026"
+ ],
+ "columns": [
+  "Date",
+  "Account ID",
+  "Reference",
+  "Trans Description",
+  "Debit Amt",
+  "Credit Amt"
+ ],
+ "notes": [
+  "one date per posting group: the date prints on the first line of the group and is blank on the following lines",
+  "the reference prints once, on the first line of the group",
+  "a Total line underlines the debit and credit columns: 8,250.00 on each side"
+ ],
+ "totals": [
+  "8,250.00",
+  "8,250.00"
+ ],
+ "unverified": "no continuation page was captured"
+}

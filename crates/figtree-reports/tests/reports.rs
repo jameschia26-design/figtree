@@ -257,9 +257,9 @@ fn trial_balance_totals_each_side() {
     )
     .expect("balanced");
     let lines = report.render_text().lines;
-    let totals = line_with(&lines, "Totals");
-    assert!(totals.contains("12,050.00"), "{totals}");
-    assert_eq!(totals.matches("12,050.00").count(), 2, "{totals}");
+    let totals = line_with(&lines, "Total:");
+    assert!(totals.contains("11,250.00"), "{totals}");
+    assert_eq!(totals.matches("11,250.00").count(), 2, "{totals}");
 }
 
 #[test]

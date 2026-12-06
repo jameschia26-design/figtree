@@ -1,0 +1,89 @@
+{
+ "capture": "p-145-golden-trial-balance.png",
+ "options_capture": "p-146-modify-report-trial-balance.png",
+ "report": "General Ledger Trial Balance (General Ledger category)",
+ "fixture_entries": [
+  {
+   "date": "12/05/26",
+   "reference": "GJ1",
+   "lines": [
+    "1010 Cash on Hand debit 5,000.00",
+    "3920 Paid-In Capital credit 5,000.00"
+   ]
+  },
+  {
+   "date": "12/10/26",
+   "reference": "GJ2",
+   "lines": [
+    "1100 Accounts Receivable debit 1,250.00",
+    "4000 Professional Fees credit 1,250.00"
+   ]
+  },
+  {
+   "date": "12/15/26",
+   "reference": "GJ3",
+   "lines": [
+    "1500 Property and Equipment debit 2,000.00",
+    "1010 Cash on Hand credit 2,000.00"
+   ]
+  }
+ ],
+ "header": [
+  "SYNTHETIC PARITY FIXTURE",
+  "General Ledger Trial Balance",
+  "As of Dec 31, 2026"
+ ],
+ "filter_line": "Filter Criteria includes: Report order is by ID. Report is printed in Detail Format.",
+ "columns": [
+  "Account ID",
+  "Account Description",
+  "Debit Amt",
+  "Credit Amt"
+ ],
+ "rows": [
+  [
+   "1010",
+   "Cash on Hand",
+   "3,000.00",
+   ""
+  ],
+  [
+   "1100",
+   "Accounts Receivable",
+   "1,250.00",
+   ""
+  ],
+  [
+   "1500",
+   "Property and Equipment",
+   "2,000.00",
+   ""
+  ],
+  [
+   "3920",
+   "Paid-In Capital",
+   "",
+   "5,000.00"
+  ],
+  [
+   "4000",
+   "Professional Fees",
+   "",
+   "1,250.00"
+  ],
+  [
+   "Total:",
+   "",
+   "6,250.00",
+   "6,250.00"
+  ]
+ ],
+ "notes": [
+  "only accounts with a balance are listed; there is no option line for zero amounts on this report",
+  "the account id sorts as a string, so 3920 follows 1500",
+  "Total: carries a colon and sits one column right of the description",
+  "each column header shows a sort arrow; the report is ordered by id by default",
+  "the report is drawn on a ruler with 1-8 column markers above it"
+ ],
+ "unverified": "the footer and page numbering were not reached"
+}

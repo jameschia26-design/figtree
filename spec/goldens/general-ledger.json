@@ -1,0 +1,120 @@
+{
+ "capture": "p-144-golden-general-ledger.png",
+ "report": "General Ledger (General Ledger category)",
+ "fixture_entries": [
+  {
+   "date": "12/05/26",
+   "reference": "GJ1",
+   "lines": [
+    "1010 Cash on Hand debit 5,000.00",
+    "3920 Paid-In Capital credit 5,000.00"
+   ]
+  },
+  {
+   "date": "12/10/26",
+   "reference": "GJ2",
+   "lines": [
+    "1100 Accounts Receivable debit 1,250.00",
+    "4000 Professional Fees credit 1,250.00"
+   ]
+  },
+  {
+   "date": "12/15/26",
+   "reference": "GJ3",
+   "lines": [
+    "1500 Property and Equipment debit 2,000.00",
+    "1010 Cash on Hand credit 2,000.00"
+   ]
+  }
+ ],
+ "header": [
+  "SYNTHETIC PARITY FIXTURE",
+  "General Ledger",
+  "For the Period From Dec 1, 2026 to Dec 31, 2026"
+ ],
+ "columns": [
+  "Account ID / Account Description",
+  "Date",
+  "Reference",
+  "Jrnl",
+  "Trans Description",
+  "Debit Amt",
+  "Credit Amt",
+  "Balance"
+ ],
+ "per_account_lines": [
+  "<date 12/1/26> Beginning Balance",
+  "<transactions>",
+  "<period end date> Current Period Ch",
+  "<period end date> Ending Balance"
+ ],
+ "rows": [
+  {
+   "account": "1010 Cash on Hand",
+   "beginning": "0.00",
+   "activity": [
+    [
+     "12/5/26",
+     "GJ1",
+     "GEN",
+     "Capital",
+     "5,000.00",
+     "",
+     ""
+    ],
+    [
+     "12/15/26",
+     "GJ3",
+     "GEN",
+     "Cash paid",
+     "",
+     "2,000.00",
+     ""
+    ]
+   ],
+   "current_period_change": [
+    "5,000.00",
+    "2,000.00"
+   ],
+   "ending": "3,000.00"
+  },
+  {
+   "account": "1100 Accounts Receivable",
+   "current_period_change": [
+    "1,250.00",
+    ""
+   ],
+   "ending": "1,250.00"
+  },
+  {
+   "account": "1500 Property and Equipm",
+   "current_period_change": [
+    "2,000.00",
+    ""
+   ],
+   "ending": "2,000.00"
+  },
+  {
+   "account": "3920 Paid-in Capital",
+   "current_period_change": [
+    "",
+    "5,000.00"
+   ],
+   "ending": "-5,000.00"
+  },
+  {
+   "account": "4000 Professional Fees",
+   "current_period_change": [
+    "",
+    "1,250.00"
+   ],
+   "ending": "-1,250.00"
+  }
+ ],
+ "notes": [
+  "the balance column carries the account's running balance with the account's own sign, so credit balances print negative",
+  "the first column holds the account id on the first line and the description under it; long descriptions are shortened",
+  "a journal with no code prints GEN; the Jrnl column keeps its header whether or not it carries a value"
+ ],
+ "unverified": "the report's continuation pages were not captured"
+}

@@ -433,25 +433,25 @@ pub fn trial_balance_report(
     }
     let columns = vec![
         Column {
-            title: "Account".into(),
+            title: "Account ID".into(),
             width: 15,
             align: Align::Left,
             money: false,
         },
         Column {
-            title: "Description".into(),
+            title: "Account Description".into(),
             width: 30,
             align: Align::Left,
             money: false,
         },
         Column {
-            title: "Debit".into(),
+            title: "Debit Amt".into(),
             width: 15,
             align: Align::Right,
             money: true,
         },
         Column {
-            title: "Credit".into(),
+            title: "Credit Amt".into(),
             width: 15,
             align: Align::Right,
             money: true,
@@ -460,12 +460,19 @@ pub fn trial_balance_report(
     let mut report = Report::new(
         vec![
             company.to_string(),
-            "Trial Balance".into(),
+            "General Ledger Trial Balance".into(),
             as_of.to_string(),
         ],
         columns,
     );
+    // Each account shows its net balance on one side, so the total is the sum
+    // of the rows rather than the gross activity (capture p-145: the fixture's
+    // three entries move 8,250.00 each way but the total reads 6,250.00).
+    let mut debit_total = Cents::ZERO;
+    let mut credit_total = Cents::ZERO;
     for row in trial_balance(chart, entries) {
+        debit_total += row.debit;
+        credit_total += row.credit;
         report.row(vec![
             Cell::text(row.account),
             Cell::text(row.description),
@@ -474,10 +481,10 @@ pub fn trial_balance_report(
         ]);
     }
     report.total(vec![
-        Cell::text("Totals"),
+        Cell::text("Total:"),
         Cell::text(""),
-        Cell::amount(debit),
-        Cell::amount(credit),
+        Cell::amount(debit_total),
+        Cell::amount(credit_total),
     ]);
     Ok(report)
 }
@@ -522,13 +529,13 @@ pub fn general_ledger(
             money: false,
         },
         Column {
-            title: "Debit".into(),
+            title: "Debit Amt".into(),
             width: 15,
             align: Align::Right,
             money: true,
         },
         Column {
-            title: "Credit".into(),
+            title: "Credit Amt".into(),
             width: 15,
             align: Align::Right,
             money: true,

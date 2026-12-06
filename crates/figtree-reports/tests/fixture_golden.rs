@@ -139,3 +139,51 @@ fn the_fixture_income_statement_matches_the_captured_figures() {
         assert_eq!(figure(&report, label), expected, "{label}");
     }
 }
+
+#[test]
+fn the_fixture_trial_balance_matches_the_captured_rows() {
+    // spec/goldens/trial-balance.json
+    let report = figtree_reports::trial_balance_report(
+        "SYNTHETIC PARITY FIXTURE",
+        "As of Dec 31, 2026",
+        &fixture_chart(),
+        &fixture_entries(),
+    )
+    .expect("balanced");
+    let page = report.render_text();
+    for line in &page.lines {
+        for (account, figure) in [
+            ("1010", "3,000.00"),
+            ("1100", "1,250.00"),
+            ("1500", "2,000.00"),
+            ("3920", "5,000.00"),
+            ("4000", "1,250.00"),
+        ] {
+            if line.contains(account) && line.contains("Cash")
+                || line.trim_start().starts_with(account)
+            {
+                assert!(line.contains(figure), "{account} line reads {line:?}");
+            }
+        }
+    }
+    assert_eq!(page.lines[0].trim(), "SYNTHETIC PARITY FIXTURE");
+    let total = page
+        .lines
+        .iter()
+        .find(|l| l.contains("Total:"))
+        .expect("total line");
+    assert_eq!(
+        total.matches("6,250.00").count(),
+        2,
+        "total reads {total:?}"
+    );
+    assert!(page.lines[1].contains("General Ledger Trial Balance"));
+    let header = page
+        .lines
+        .iter()
+        .find(|l| l.contains("Account ID"))
+        .expect("header");
+    for column in ["Account Description", "Debit Amt", "Credit Amt"] {
+        assert!(header.contains(column), "header reads {header:?}");
+    }
+}
