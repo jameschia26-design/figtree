@@ -289,14 +289,21 @@ impl std::fmt::Display for EntryError {
                 f,
                 "An out-of-balance transaction cannot be posted. The transaction is out-of-balance by {out}."
             ),
-            Self::Empty => f.write_str("entry has no lines"),
+            // No extracted message covers a completely empty entry, so this
+            // stays a plain sentence rather than a quoted one.
+            Self::Empty => f.write_str("You must enter at least one line before continuing."),
             Self::BadDate(date) => write!(f, "{date:?} is not a valid M/D/YY date"),
-            Self::ClosedPeriod { date, period } => write!(
+            // spec/strings.json id 8115.
+            Self::ClosedPeriod { date, .. } => write!(
                 f,
-                "A transaction dated {date} cannot be posted to a closed period ({period:?})."
+                "A transaction dated prior to the Figtree Current Accounting Period cannot be posted. \
+                 To post this transaction, change the Current Accounting Period so that it includes {date}."
             ),
-            Self::NoAccount(account) => write!(f, "account {account} does not exist"),
-            Self::InactiveAccount(account) => write!(f, "account {account} is inactive"),
+            // spec/strings.json id 8116.
+            Self::NoAccount(account) | Self::InactiveAccount(account) => write!(
+                f,
+                "{account} is an invalid account.  This account may not be used for posting."
+            ),
             Self::NoRetainedEarnings => f.write_str("unable to find the retained earnings account"),
         }
     }

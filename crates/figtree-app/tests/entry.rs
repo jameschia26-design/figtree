@@ -127,7 +127,9 @@ fn a_closed_period_is_refused() {
     let draft = balanced_draft("12/05/25");
     let err = entry::post(&draft, &chart(), &company(1), &january_periods()).unwrap_err();
     assert!(matches!(err, EntryError::ClosedPeriod { .. }));
-    assert!(err.to_string().contains("closed period"));
+    assert!(err
+        .to_string()
+        .contains("prior to the Figtree Current Accounting Period"));
 }
 
 #[test]
@@ -146,4 +148,30 @@ fn posting_twice_creates_two_distinct_entries() {
     let second = entry::post(&draft, &chart(), &company(1), &january_periods()).unwrap();
     assert_ne!(first.id, second.id);
     assert!(first.id != Uuid::nil() && second.id != Uuid::nil());
+}
+
+#[test]
+fn refusals_use_the_extracted_wording() {
+    // spec/strings.json 8114, 8116 and 8115.
+    assert_eq!(
+        EntryError::OutOfBalance(Cents::from_cents(1_210)).to_string(),
+        "An out-of-balance transaction cannot be posted. The transaction is out-of-balance by 12.10."
+    );
+    assert_eq!(
+        EntryError::NoAccount("9999".into()).to_string(),
+        "9999 is an invalid account.  This account may not be used for posting."
+    );
+    assert_eq!(
+        EntryError::InactiveAccount("1000".into()).to_string(),
+        "1000 is an invalid account.  This account may not be used for posting."
+    );
+    let refusal = EntryError::ClosedPeriod {
+        date: "12/05/25".into(),
+        period: Period::new(2025, 12),
+    }
+    .to_string();
+    assert!(
+        refusal.starts_with("A transaction dated prior to the Figtree Current Accounting Period")
+    );
+    assert!(refusal.ends_with("so that it includes 12/05/25."));
 }
