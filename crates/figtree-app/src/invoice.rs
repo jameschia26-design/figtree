@@ -358,6 +358,24 @@ pub fn draw_invoice(ui: &mut egui::Ui, form: &mut InvoiceForm) {
     }
 }
 
+/// Refuses a line whose GL account is not in the chart, with the reference's
+/// own box wording (capture p-164). A blank column is left alone: the reference
+/// falls back to the vendor's expense account.
+pub fn unknown_account(chart: &Chart, lines: &[Line]) -> Option<String> {
+    for line in lines.iter().filter(|l| !l.is_blank()) {
+        let account = line.third.trim();
+        if account.is_empty() {
+            continue;
+        }
+        if chart.get(account).is_none() {
+            return Some(format!(
+                "The GL Account ID [{account}] does not exist. Select Set Up to create this GL account record."
+            ));
+        }
+    }
+    None
+}
+
 /// Reads the date as the window shows it (`M/D/YY` or `M/D/YYYY`); a two-digit
 /// year belongs to this century, as the reference assumes.
 pub fn parse_window_date(text: &str) -> Option<Date> {
@@ -445,6 +463,38 @@ impl InvoiceForm {
     /// rather than counted twice.
     pub fn net_for_posting(&self) -> Cents {
         self.line_total() + Self::money(&self.freight) - Self::money(&self.other_credits)
+    }
+}
+
+#[cfg(test)]
+mod account_tests {
+    use super::*;
+    use figtree_core::account::AccountType;
+
+    #[test]
+    fn an_account_the_chart_does_not_hold_is_named_in_the_refusal() {
+        let mut chart = Chart::default();
+        chart
+            .add(Chart::new_account(
+                "5000",
+                "Cost of Sales",
+                AccountType::CostOfSales,
+            ))
+            .unwrap();
+        let mut line = Line {
+            quantity: "4".into(),
+            unit_price: "125.00".into(),
+            third: "5000".into(),
+            ..Line::default()
+        };
+        assert!(unknown_account(&chart, std::slice::from_ref(&line)).is_none());
+        line.third = "125.00".into();
+        assert_eq!(
+            unknown_account(&chart, std::slice::from_ref(&line)).as_deref(),
+            Some("The GL Account ID [125.00] does not exist. Select Set Up to create this GL account record.")
+        );
+        line.third = String::new();
+        assert!(unknown_account(&chart, std::slice::from_ref(&line)).is_none());
     }
 }
 

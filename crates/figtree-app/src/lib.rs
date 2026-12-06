@@ -705,6 +705,10 @@ impl Shell {
             return;
         }
         let chart = self.db.chart().unwrap_or_default();
+        if let Some(message) = invoice::unknown_account(&chart, &form.lines) {
+            form.error = Some(message);
+            return;
+        }
         let accounts = match invoice::posting_accounts(&chart) {
             Ok(accounts) => accounts,
             Err(message) => {
@@ -785,6 +789,16 @@ impl Shell {
         }
         self.save_all_for_test();
         self.status.message.clone()
+    }
+
+    /// Sets the third grid column of the open window, which is the GL account
+    /// on a purchase and the tax flag on an invoice.
+    pub fn set_invoice_account_for_test(&mut self, value: &str) {
+        for w in &mut self.windows {
+            if let Body::Invoice(form) = &mut w.body {
+                form.lines[0].third = value.into();
+            }
+        }
     }
 
     /// The open invoice window's refusal or error, for tests.

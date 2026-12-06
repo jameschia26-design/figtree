@@ -373,3 +373,23 @@ fn the_whole_fixture_reproduces_the_captured_trial_balance() {
         .expect("total");
     assert_eq!(total.matches("6,750.00").count(), 2, "{total}");
 }
+
+#[test]
+fn the_purchase_window_refuses_an_account_the_chart_does_not_hold() {
+    let mut shell = figtree_app::Shell::default();
+    let item = figtree_app::MenuItem {
+        text: "Purchases/Receive Inventory...".into(),
+        greyed: false,
+        popup: false,
+        kind: "item".into(),
+        items: Vec::new(),
+        captured: true,
+        source: String::new(),
+    };
+    assert!(shell.open_menu_item(&item));
+    shell.fill_invoice_for_test("Synthetic Vendor", "12/12/26", "4", "125.00");
+    shell.set_invoice_account_for_test("9999");
+    let _ = shell.save_open_invoice_for_test();
+    let message = shell.invoice_error_for_test().expect("a refusal");
+    assert!(message.contains("GL Account ID [9999]"), "{message}");
+}
