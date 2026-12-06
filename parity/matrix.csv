@@ -1122,6 +1122,135 @@ menu:Help/Peachtree Registration,menu,capture,Help/Peachtree Registration,Peacht
 menu:Help/Tax Service Registration,menu,capture,Help/Tax Service Registration,Tax Service Registration,captured,item
 menu:Help/License Agreement,menu,capture,Help/License Agreement,License Agreement,captured,item
 menu:Help/About Peachtree Accounting,menu,capture,Help/About Peachtree Accounting,About Peachtree Accounting,captured,item
+report:Financial Statements/<Standard> Balance Sheet,report,vm,Financial Statements,<Standard> Balance Sheet,spec,"Standard Balance Sheet showing assets, liabilities, and capital."
+report:Financial Statements/<Standard> Balance Sheet/Budg.,report,vm,Financial Statements,<Standard> Balance Sheet/Budg.,spec,"Assets, liabilities, and capital as of a specific date and the corresponding bud"
+report:Financial Statements/<Standard> Cash Flow,report,vm,Financial Statements,<Standard> Cash Flow,spec,"Cash receipts, cash payments, and change in cash over a specified time."
+report:Financial Statements/<Standard> GL Account Summary,report,vm,Financial Statements,<Standard> GL Account Summary,spec,"Beginning balance, activity, and ending balances."
+report:Financial Statements/<Standard> Income - 12 Period,report,vm,Financial Statements,<Standard> Income - 12 Period,spec,Income and expenses for companies that use 12 periods per fiscal year.
+report:Financial Statements/<Standard> Income 2 yrs,report,vm,Financial Statements,<Standard> Income 2 yrs,spec,Income and expenses for the current period and year-to-date for this year and la
+report:Financial Statements/<Standard> Income Stmnt,report,vm,Financial Statements,<Standard> Income Stmnt,spec,"Income and expenses for the current period and the year-to-date, including perce"
+report:Financial Statements/<Standard> Income/2 Budget-Per,report,vm,Financial Statements,<Standard> Income/2 Budget-Per,spec,Compares period income and expenses to two budgets.
+report:Financial Statements/<Standard> Income/2 Budget-YTD,report,vm,Financial Statements,<Standard> Income/2 Budget-YTD,spec,Compares year-to-date income and expenses to two budgets.
+report:Financial Statements/<Standard> Income/Budget,report,vm,Financial Statements,<Standard> Income/Budget,spec,Compares period and year-to-date income and expenses to budgeted amounts.
+report:Financial Statements/<Standard> Income/Budget-Per,report,vm,Financial Statements,<Standard> Income/Budget-Per,spec,Compares period income and expenses to the budgeted amounts and to actual amount
+report:Financial Statements/<Standard> Income/Budget-YTD,report,vm,Financial Statements,<Standard> Income/Budget-YTD,spec,Compares period income and expenses to the year-to-date budgeted amounts and to 
+report:Financial Statements/<Standard> Income/Earnings,report,vm,Financial Statements,<Standard> Income/Earnings,spec,Combines the Income Statement and Statement of Retained Earnings for the current
+report:Financial Statements/<Standard> Retained Earnings,report,vm,Financial Statements,<Standard> Retained Earnings,spec,Shows the Statement of Retained Earnings for the current period and year-to-date
+report:Financial Statements/<Standard> Stmnt Changes,report,vm,Financial Statements,<Standard> Stmnt Changes,spec,Statement of changes in financial position for the current period and year-to-da
+report:General Ledger/Account Variance,report,vm,General Ledger,Account Variance,spec,"Actual amount, budget amount, variance amount, and variance percent for the peri"
+report:General Ledger/Account Variance-Dual Budgets,report,vm,General Ledger,Account Variance-Dual Budgets,spec,"Actual amount, budget amount, variance amount, and variance percent for two budg"
+report:General Ledger/Budget,report,vm,General Ledger,Budget,spec,Budget amounts for the period and year-to-date.
+report:General Ledger/Cash Account Register,report,vm,General Ledger,Cash Account Register,spec,Transactions in a cash account including a running balance.
+report:General Ledger/Chart of Accounts,report,vm,General Ledger,Chart of Accounts,spec,"General ledger account numbers, descriptions, and account type."
+report:General Ledger/General Journal,report,vm,General Ledger,General Journal,spec,Posted general ledger transactions displayed in journal format (showing debits a
+report:General Ledger/General Ledger,report,vm,General Ledger,General Ledger,spec,Transactions in each account for the date or period range you select.
+report:General Ledger/General Ledger Trial Balance,report,vm,General Ledger,General Ledger Trial Balance,spec,Account balances as of the date or period you select.
+report:General Ledger/Transaction Detail Report,report,vm,General Ledger,Transaction Detail Report,spec,All transactions matching your search criteria.
+report:General Ledger/Working Trial Balance,report,vm,General Ledger,Working Trial Balance,spec,Worksheet to make adjustments to account balances.
+report:Accounts Receivable/Aged Receivables,report,vm,Accounts Receivable,Aged Receivables,spec,Customers with outstanding invoices sorted by aging category.
+report:Accounts Receivable/Cash Receipts Journal,report,vm,Accounts Receivable,Cash Receipts Journal,spec,Money received from customers displayed in journal format (showing debits and cr
+report:Accounts Receivable/Contact List,report,vm,Accounts Receivable,Contact List,spec,"Contact information for each customer, including contact name, phone number, job"
+report:Accounts Receivable/Customer Ledgers,report,vm,Accounts Receivable,Customer Ledgers,spec,Customers with detail transaction information and outstanding balances.
+report:Accounts Receivable/Customer List,report,vm,Accounts Receivable,Customer List,spec,"Contact information for every customer, including name and telephone number. The"
+report:Accounts Receivable/Customer Management Detail,report,vm,Accounts Receivable,Customer Management Detail,spec,Invoices that are due with customer credit and balance information.
+report:Accounts Receivable/Customer Master File List,report,vm,Accounts Receivable,Customer Master File List,spec,Detail information for every customer.
+report:Accounts Receivable/Customer Sales History,report,vm,Accounts Receivable,Customer Sales History,spec,"Sales history for each customer, including cash sales (receipts)."
+report:Accounts Receivable/Customer Transaction History,report,vm,Accounts Receivable,Customer Transaction History,spec,"Invoices and related transactions, by customer."
+report:Accounts Receivable/Invoice Register,report,vm,Accounts Receivable,Invoice Register,spec,"Invoice list showing date, quote number, customer name, and invoice amount."
+report:Accounts Receivable/Items Sold to Customers,report,vm,Accounts Receivable,Items Sold to Customers,spec,"Quantity, amount, cost of sales, gross profit, and gross margin of items sold to"
+report:Accounts Receivable/Picklist Report,report,vm,Accounts Receivable,Picklist Report,spec,Items on open sales orders and proposals. Used to pull items to fulfill a sales 
+report:Accounts Receivable/Proposal Register,report,vm,Accounts Receivable,Proposal Register,spec,Proposals and their open or closed status.
+report:Accounts Receivable/Proposal Report,report,vm,Accounts Receivable,Proposal Report,spec,"Open, accepted proposals showing the proposal amount, previously billed amount, "
+report:Accounts Receivable/Prospect List,report,vm,Accounts Receivable,Prospect List,spec,"Contact information for prospects, including name and telephone number."
+report:Accounts Receivable/Quote Register,report,vm,Accounts Receivable,Quote Register,spec,"Quote list showing quote date, quote-good-thru date, customer name, and quote am"
+report:Accounts Receivable/Sales Backorder Report,report,vm,Accounts Receivable,Sales Backorder Report,spec,Items on open sales orders and proposals. Can include drop shipments.
+report:Accounts Payable/1099 Vendor Report,report,vm,Accounts Payable,1099 Vendor Report,spec,1099 vendor information with transaction amounts.
+report:Accounts Payable/Aged Payables,report,vm,Accounts Payable,Aged Payables,spec,Vendors with outstanding invoices sorted by aging category.
+report:Accounts Payable/Cash Disbursements Journal,report,vm,Accounts Payable,Cash Disbursements Journal,spec,Payments displayed in journal format (showing debits and credits).
+report:Accounts Payable/Cash Requirements,report,vm,Accounts Payable,Cash Requirements,spec,Bills you need to pay as of a date you select. Includes discounts and aging info
+report:Accounts Payable/Check Register,report,vm,Accounts Payable,Check Register,spec,Checks that are printed and unprinted (including payroll checks).
+report:Accounts Payable/Electronic Payment Register,report,vm,Accounts Payable,Electronic Payment Register,spec,Electronic payments including transmission information.
+report:Accounts Payable/Items Purchased from Vendors,report,vm,Accounts Payable,Items Purchased from Vendors,spec,Quantity and amount of items purchased from vendors.
+report:Accounts Payable/Purchase Journal,report,vm,Accounts Payable,Purchase Journal,spec,Purchases displayed in journal format (showing debits and credits).
+report:Accounts Payable/Purchase Order Journal,report,vm,Accounts Payable,Purchase Order Journal,spec,Purchase orders displayed in journal format (showing debits and credits).
+report:Accounts Payable/Purchase Order Register,report,vm,Accounts Payable,Purchase Order Register,spec,Purchase orders listed with amounts and good-thru date.
+report:Accounts Payable/Purchase Order Report,report,vm,Accounts Payable,Purchase Order Report,spec,"Purchase order information including quantity ordered, quantity received, and qu"
+report:Accounts Payable/Vendor Ledgers,report,vm,Accounts Payable,Vendor Ledgers,spec,Vendor transactions and balance.
+report:Accounts Payable/Vendor List,report,vm,Accounts Payable,Vendor List,spec,"Vendor's contact person, telephone number, and tax ID number. The Vendor Master "
+report:Accounts Payable/Vendor Management Detail,report,vm,Accounts Payable,Vendor Management Detail,spec,Invoices that are due with vendor terms and balance information.
+report:Accounts Payable/Vendor Master File List,report,vm,Accounts Payable,Vendor Master File List,spec,Detail information for every vendor.
+report:Accounts Payable/Vendor Transaction History,report,vm,Accounts Payable,Vendor Transaction History,spec,Purchases by vendor with detail invoice information.
+report:Payroll/Current Earnings Report,report,vm,Payroll,Current Earnings Report,spec,"Detailed payroll check information for the current period, by employee."
+report:Payroll/Employee Compensation Report,report,vm,Payroll,Employee Compensation Report,spec,"Raise dates, amounts, and percentages in detail, by employee. Print in landscape"
+report:Payroll/Employee List,report,vm,Payroll,Employee List,spec,"Employee address, social security number, federal filing status, and pay type."
+report:Payroll/Exception Report,report,vm,Payroll,Exception Report,spec,Identify and update employees with incorrect withholdings.
+report:Payroll/Payroll Check Register,report,vm,Payroll,Payroll Check Register,spec,Payroll checks (printed and unprinted).
+report:Payroll/Payroll Journal,report,vm,Payroll,Payroll Journal,spec,Payroll transactions displayed in journal format (showing debits and credits).
+report:Payroll/Payroll Register,report,vm,Payroll,Payroll Register,spec,"Employee paycheck information for the selected date range showing hours, deducti"
+report:Payroll/Payroll Tax Report,report,vm,Payroll,Payroll Tax Report,spec,"Adjusted gross, taxable gross, and the amount of tax for a specified deduction."
+report:Payroll/Quarterly Earnings Report,report,vm,Payroll,Quarterly Earnings Report,spec,Detailed information per payroll check for the quarter (by employee).
+report:Payroll/Tax Liability Report,report,vm,Payroll,Tax Liability Report,spec,"Adjusted gross, taxable gross, tax withheld, and liability amounts for all payro"
+report:Payroll/Vacation and Sick Time Report,report,vm,Payroll,Vacation and Sick Time Report,spec,"Vacation and sick time accrued, taken and balance for the selected date range."
+report:Payroll/Yearly Earnings Report,report,vm,Payroll,Yearly Earnings Report,spec,Detailed information per payroll check for the entire year-to-date (by employee)
+report:Job Reports/Cost Code List,report,vm,Job Reports,Cost Code List,spec,Job cost code list showing type and active or inactive status.
+report:Job Reports/Estimated Job Expenses,report,vm,Job Reports,Estimated Job Expenses,spec,Estimates for units and expenses vs. actuals (subtotaled by job)
+report:Job Reports/Estimated Job Revenue,report,vm,Job Reports,Estimated Job Revenue,spec,Estimated revenues vs. actual revenues (subtotaled by job)
+report:Job Reports/Job Costs by Type,report,vm,Job Reports,Job Costs by Type,spec,Costs and number of units broken down by cost type for jobs that have phases.
+report:Job Reports/Job Estimates,report,vm,Job Reports,Job Estimates,spec,"Estimated units and expenses for each job, including phases, and cost codes."
+report:Job Reports/Job Ledger,report,vm,Job Reports,Job Ledger,spec,"Transactions that are assigned to a job, including subtotals by phase and job."
+report:Job Reports/Job List,report,vm,Job Reports,Job List,spec,"Jobs with starting and ending date, Customer ID, and completion status."
+report:Job Reports/Job Master File List,report,vm,Job Reports,Job Master File List,spec,Jobs with complete detail as entered in Maintain Jobs.
+report:Job Reports/Job Profitability Report,report,vm,Job Reports,Job Profitability Report,spec,"Jobs with activity, actual expenses, revenues and gross job profit."
+report:Job Reports/Job Register,report,vm,Job Reports,Job Register,spec,"Job information, including transaction activity for a specific date and the curr"
+report:Job Reports/Phase List,report,vm,Job Reports,Phase List,spec,Job phase list showing the active or inactive status and whether a phase uses co
+report:Job Reports/Unbilled Job Expense,report,vm,Job Reports,Unbilled Job Expense,spec,Expense transactions assigned to jobs that have not been applied to an invoice.
+report:Account Reconciliation/Account Reconciliation,report,vm,Account Reconciliation,Account Reconciliation,spec,Information from the last account or bank reconciliation.
+report:Account Reconciliation/Account Register,report,vm,Account Reconciliation,Account Register,spec,"Transactions for an account, including a running balance."
+report:Account Reconciliation/Bank Deposit Report,report,vm,Account Reconciliation,Bank Deposit Report,spec,Details for each bank deposit.
+report:Account Reconciliation/Deposits in Transit,report,vm,Account Reconciliation,Deposits in Transit,spec,Deposits that have not yet cleared the bank.
+report:Account Reconciliation/Other Outstanding Items,report,vm,Account Reconciliation,Other Outstanding Items,spec,Miscellaneous transactions (other than deposits or checks) that have not yet cle
+report:Account Reconciliation/Outstanding Checks,report,vm,Account Reconciliation,Outstanding Checks,spec,Checks that have not yet cleared the bank.
+report:Time/Expense Reports/Aged Tickets,report,vm,Time/Expense Reports,Aged Tickets,spec,Aging status of unbilled time and expense tickets.
+report:Time/Expense Reports/Employee Time,report,vm,Time/Expense Reports,Employee Time,spec,Time tickets and their billing status.
+report:Time/Expense Reports/Expense Ticket Register,report,vm,Time/Expense Reports,Expense Ticket Register,spec,"Expense ticket information, including ticket number, date, who recorded the tick"
+report:Time/Expense Reports/Payroll Time Sheet,report,vm,Time/Expense Reports,Payroll Time Sheet,spec,Time tickets for a specified pay period.
+report:Time/Expense Reports/Reimbursable Employee Expense,report,vm,Time/Expense Reports,Reimbursable Employee Expense,spec,Expense tickets that are reimbursable to an employee.
+report:Time/Expense Reports/Ticket Listing by Customer,report,vm,Time/Expense Reports,Ticket Listing by Customer,spec,Work performed and billing amount by customer.
+report:Time/Expense Reports/Tickets Recorded By,report,vm,Time/Expense Reports,Tickets Recorded By,spec,"Tickets by each employee and vendor, including ticket number and date, type of t"
+report:Time/Expense Reports/Tickets Used in Invoicing,report,vm,Time/Expense Reports,Tickets Used in Invoicing,spec,Tickets billed to customers (applied to a sales invoice).
+report:Time/Expense Reports/Tickets by Item ID,report,vm,Time/Expense Reports,Tickets by Item ID,spec,"Tickets summarized by Item ID, or all tickets that reference each item."
+report:Time/Expense Reports/Time Ticket Register,report,vm,Time/Expense Reports,Time Ticket Register,spec,"Time ticket information including ticket number, date, who recorded the ticket, "
+report:Company Reports/Audit Trail Report,report,vm,Company Reports,Audit Trail Report,spec,Changes made to maintenance items and transactions showing the ID of the user th
+report:Company Reports/Find Transactions Report,report,vm,Company Reports,Find Transactions Report,spec,Find transactions based on search criteria that you provide.
+report:Inventory/Assemblies Adjustment Journal,report,vm,Inventory,Assemblies Adjustment Journal,spec,General ledger transactions generated when assemblies were built or unbuilt.
+report:Inventory/Assembly List,report,vm,Inventory,Assembly List,spec,Assembly items and the number of components used in each assembly.
+report:Inventory/Bill of Materials Report,report,vm,Inventory,Bill of Materials Report,spec,Assemblies and information on components including the number and cost of each c
+report:Inventory/Buyer Report,report,vm,Inventory,Buyer Report,spec,Items by Buyer ID showing preferred vendor.
+report:Inventory/Component Use List,report,vm,Inventory,Component Use List,spec,Components and their respective assemblies.
+report:Inventory/Cost of Goods Sold Journal,report,vm,Inventory,Cost of Goods Sold Journal,spec,Cost of sales for each item at the time that they are sold.
+report:Inventory/Inventory Adjustment Journal,report,vm,Inventory,Inventory Adjustment Journal,spec,Inventory adjustments displayed in journal format (showing debits and credits).
+report:Inventory/Inventory Profitability Report,report,vm,Inventory,Inventory Profitability Report,spec,"Units sold, cost, gross profit margin, adjustments, and percent of total profit."
+report:Inventory/Inventory Reorder Worksheet,report,vm,Inventory,Inventory Reorder Worksheet,spec,Worksheet to determine reorder amounts for stock and assembly inventory items th
+report:Inventory/Inventory Stock Status Report,report,vm,Inventory,Inventory Stock Status Report,spec,"Quantity on hand, minimum stocking level, and reorder quantity for all inventory"
+report:Inventory/Inventory Unit Activity Report,report,vm,Inventory,Inventory Unit Activity Report,spec,Item purchases and sales for the current period or a selected date range.
+report:Inventory/Inventory Valuation Report,report,vm,Inventory,Inventory Valuation Report,spec,Value and average cost for all items that are in stock.
+report:Inventory/Item Costing Report,report,vm,Inventory,Item Costing Report,spec,Items with costing information for quantities received and sold.
+report:Inventory/Item List,report,vm,Inventory,Item List,spec,"Item information including ID, description, class, type, and quantity on hand."
+report:Inventory/Item Master List,report,vm,Inventory,Item Master List,spec,Detail information for all items.
+report:Inventory/Item Price List,report,vm,Inventory,Item Price List,spec,Items with quantity on hand and each available sales price.
+report:Inventory/Physical Inventory List,report,vm,Inventory,Physical Inventory List,spec,Worksheet to check the actual number of items in a physical inventory vs. what F
+report:Inventory/Serial Number History Report,report,vm,Inventory,Serial Number History Report,spec,Status of serial numbers and their transaction history.
+report:Inventory/Shipment Register,report,vm,Inventory,Shipment Register,spec,Shipments and their respective status.
+list:Customers,list,capture,p-157-maintain-customers-tab-1.png,Customers,built,"customer list window, spec/screens/customers-list.json"
+list:Vendors,list,capture,p-171-maintain-vendors-tab-1.png,Vendors,built,"vendor list window, spec/screens/vendors-list.json"
+list:Chart of Accounts,list,capture,p-172-accounts-list.png,Chart of Accounts,built,"accounts list, spec/screens/accounts-list.json"
+list:General Journal,list,capture,p-168-general-journal-list.png,General Journal,built,"journal list, spec/screens/general-journal-list.json"
+list:Employees,list,capture,p-170-maintain-employees.png,Employees,built,"employee list, spec/screens/maintain-employees-general.json"
+list:Inventory Items,list,capture,p-167-maintain-inventory-items.png,Inventory Items,built,"item list, spec/screens/maintain-inventory-items-general.json"
+list:Action Items,list,capture,p-165-action-items.png,Action Items,built,"task list, spec/screens/action-items.json"
+workflow:journal-entry,workflow,spec/behaviour/journal-entry.json,observed in the offline reference while posting three synthetic entries,journal-entry,spec,
+workflow:purchase-window,workflow,spec/behaviour/purchase-window.json,observed in the offline reference while entering one synthetic bill,purchase-window,spec,
+workflow:unavailable-services,workflow,spec/behaviour/unavailable-services.json,captured in the offline reference,unavailable-services,spec,
 screen:account-reconciliation,screen,capture,p-24-account-reconciliation.png,Account Reconciliation,captured,"23 fields, 12 buttons"
 screen:account-register,screen,capture,p-38-account-register.png,Account Register,captured,"8 fields, 11 buttons"
 screen:accounts-list,screen,capture,p-17-chart-of-accounts.png,Account List,captured,"21 fields, 8 buttons"
@@ -1258,7 +1387,18 @@ cap:p-170-payroll-setup-options.png,capture,vm,p-170-payroll-setup-options.png,p
 cap:p-171-payroll-setup-inhouse.png,capture,vm,p-171-payroll-setup-inhouse.png,payroll setup inhouse,captured,
 cap:p-172-payroll-setup-other-options.png,capture,vm,p-172-payroll-setup-other-options.png,payroll setup other options,captured,
 cap:p-173-payroll-setup-company-info.png,capture,vm,p-173-payroll-setup-company-info.png,payroll setup company info,captured,
+cap:p-174-payroll-wizard-save-prompt.png,capture,vm,p-174-payroll-wizard-save-prompt.png,payroll wizard save prompt,captured,
+cap:p-175-select-report-payroll.png,capture,vm,p-175-select-report-payroll.png,select report payroll,captured,
+cap:p-176-select-report-accounts-receivable.png,capture,vm,p-176-select-report-accounts-receivable.png,select report accounts receivable,captured,
+cap:p-177-select-report-accounts-payable.png,capture,vm,p-177-select-report-accounts-payable.png,select report accounts payable,captured,
+cap:p-178-select-report-job-reports.png,capture,vm,p-178-select-report-job-reports.png,select report job reports,captured,
+cap:p-179-select-report-account-reconciliation.png,capture,vm,p-179-select-report-account-reconciliation.png,select report account reconciliation,captured,
 cap:p-18-tasks-menu.png,capture,vm,p-18-tasks-menu.png,tasks menu,captured,
+cap:p-180-select-report-time-expense.png,capture,vm,p-180-select-report-time-expense.png,select report time expense,captured,
+cap:p-181-select-report-company-reports.png,capture,vm,p-181-select-report-company-reports.png,select report company reports,captured,
+cap:p-182-select-report-inventory.png,capture,vm,p-182-select-report-inventory.png,select report inventory,captured,
+cap:p-182b-select-report-inventory-scrolled.png,capture,vm,p-182b-select-report-inventory-scrolled.png,p 182b select report inventory scrolled,captured,
+cap:p-183-select-report-financial-statements.png,capture,vm,p-183-select-report-financial-statements.png,select report financial statements,captured,
 cap:p-19-general-journal-entry.png,capture,vm,p-19-general-journal-entry.png,general journal entry,captured,
 cap:p-20-maintain-menu.png,capture,vm,p-20-maintain-menu.png,maintain menu,captured,
 cap:p-21-sales-requires-ar-account.png,capture,vm,p-21-sales-requires-ar-account.png,sales requires ar account,captured,

@@ -25,6 +25,62 @@ CAPTURES = os.path.expanduser("~/projects/peachtree-vm/captures")
 OUT = os.path.join(ROOT, "parity", "matrix.csv")
 
 
+REPORT_FILES = ["report-selector.json", "report-categories.json"]
+CATEGORY_KEYS = ["financial_statements", "general_ledger", "inventory"]
+
+LISTS = [
+    ("Customers", "p-157-maintain-customers-tab-1.png", "customer list window, spec/screens/customers-list.json"),
+    ("Vendors", "p-171-maintain-vendors-tab-1.png", "vendor list window, spec/screens/vendors-list.json"),
+    ("Chart of Accounts", "p-172-accounts-list.png", "accounts list, spec/screens/accounts-list.json"),
+    ("General Journal", "p-168-general-journal-list.png", "journal list, spec/screens/general-journal-list.json"),
+    ("Employees", "p-170-maintain-employees.png", "employee list, spec/screens/maintain-employees-general.json"),
+    ("Inventory Items", "p-167-maintain-inventory-items.png", "item list, spec/screens/maintain-inventory-items-general.json"),
+    ("Action Items", "p-165-action-items.png", "task list, spec/screens/action-items.json"),
+]
+
+
+def load_report_categories():
+    """Every report the Select a Report or Form window lists, by category."""
+    out = []
+    for filename in REPORT_FILES:
+        path = os.path.join(SPEC, "goldens", filename)
+        if not os.path.exists(path):
+            continue
+        doc = json.load(open(path))
+        keys = ["categories"] if filename == "report-categories.json" else CATEGORY_KEYS
+        for key in keys:
+            block = doc.get(key)
+            if isinstance(block, list):
+                block = {key.replace("_", " ").title(): block}
+            if not isinstance(block, dict):
+                continue
+            for category, reports in block.items():
+                for entry in reports:
+                    if isinstance(entry, dict):
+                        name, description = entry.get("name", ""), entry.get("description", "")
+                    elif isinstance(entry, list):
+                        name, description = entry[0], entry[1]
+                    else:
+                        name, description = str(entry), ""
+                    out.append([f"report:{category}/{name}", "report", "vm", category,
+                                name, "spec", description[:80]])
+    return out
+
+
+def workflows():
+    """Behaviour documents: each one is a workflow a user performs."""
+    path = os.path.join(SPEC, "behaviour")
+    if not os.path.isdir(path):
+        return
+    for name in sorted(os.listdir(path)):
+        if not name.endswith(".json") or name in {"messages.json", "dialogs.json"}:
+            continue
+        doc = json.load(open(os.path.join(path, name)))
+        source = doc.get("capture") or doc.get("source") or ""
+        note = doc.get("title") or doc.get("summary") or ""
+        yield name[:-5], source, str(note)[:80]
+
+
 def rows():
     dialogs = json.load(open(os.path.join(SPEC, "dialogs.json")))
     for key, d in sorted(dialogs.items()):
@@ -60,6 +116,13 @@ def rows():
                            "captured" if node.get("captured") else "spec",
                            item.get("kind", "item") + (", disabled" if item.get("disabled") else "")]
                     stack.append((full, item))
+    for row in load_report_categories():
+        yield row
+    for name, source, note in LISTS:
+        yield [f"list:{name}", "list", "capture", source, name, "built", note]
+    for name, source, note in workflows():
+        yield [f"workflow:{name}", "workflow", f"spec/behaviour/{name}.json", source,
+               name, "spec", note]
     screen_dir = os.path.join(SPEC, "screens")
     if os.path.isdir(screen_dir):
         for name in sorted(os.listdir(screen_dir)):

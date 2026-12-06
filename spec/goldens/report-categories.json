@@ -1,0 +1,408 @@
+{
+ "captures": {
+  "Accounts Receivable": "p-176-select-report-accounts-receivable.png",
+  "Accounts Payable": "p-177-select-report-accounts-payable.png",
+  "Payroll": "p-175-select-report-payroll.png",
+  "Job Reports": "p-178-select-report-job-reports.png",
+  "Account Reconciliation": "p-179-select-report-account-reconciliation.png",
+  "Time/Expense Reports": "p-180-select-report-time-expense.png",
+  "Company Reports": "p-181-select-report-company-reports.png",
+  "Inventory": "p-182-select-report-inventory.png (bottom: p-182b-select-report-inventory-scrolled.png)"
+ },
+ "source": "Select a Report or Form captured in the offline reference; synthetic fixture company",
+ "categories": {
+  "Accounts Receivable": [
+   [
+    "Aged Receivables",
+    "Customers with outstanding invoices sorted by aging category."
+   ],
+   [
+    "Cash Receipts Journal",
+    "Money received from customers displayed in journal format (showing debits and credits)."
+   ],
+   [
+    "Contact List",
+    "Contact information for each customer, including contact name, phone number, job title, and address."
+   ],
+   [
+    "Customer Ledgers",
+    "Customers with detail transaction information and outstanding balances."
+   ],
+   [
+    "Customer List",
+    "Contact information for every customer, including name and telephone number. The Customer Master File List has additional detail."
+   ],
+   [
+    "Customer Management Detail",
+    "Invoices that are due with customer credit and balance information."
+   ],
+   [
+    "Customer Master File List",
+    "Detail information for every customer."
+   ],
+   [
+    "Customer Sales History",
+    "Sales history for each customer, including cash sales (receipts)."
+   ],
+   [
+    "Customer Transaction History",
+    "Invoices and related transactions, by customer."
+   ],
+   [
+    "Invoice Register",
+    "Invoice list showing date, quote number, customer name, and invoice amount."
+   ],
+   [
+    "Items Sold to Customers",
+    "Quantity, amount, cost of sales, gross profit, and gross margin of items sold to customers."
+   ],
+   [
+    "Picklist Report",
+    "Items on open sales orders and proposals. Used to pull items to fulfill a sales invoice. Can include drop shipments."
+   ],
+   [
+    "Proposal Register",
+    "Proposals and their open or closed status."
+   ],
+   [
+    "Proposal Report",
+    "Open, accepted proposals showing the proposal amount, previously billed amount, and amount remaining to be billed."
+   ],
+   [
+    "Prospect List",
+    "Contact information for prospects, including name and telephone number."
+   ],
+   [
+    "Quote Register",
+    "Quote list showing quote date, quote-good-thru date, customer name, and quote amount."
+   ],
+   [
+    "Sales Backorder Report",
+    "Items on open sales orders and proposals. Can include drop shipments."
+   ]
+  ],
+  "Accounts Payable": [
+   [
+    "1099 Vendor Report",
+    "1099 vendor information with transaction amounts."
+   ],
+   [
+    "Aged Payables",
+    "Vendors with outstanding invoices sorted by aging category."
+   ],
+   [
+    "Cash Disbursements Journal",
+    "Payments displayed in journal format (showing debits and credits)."
+   ],
+   [
+    "Cash Requirements",
+    "Bills you need to pay as of a date you select. Includes discounts and aging information."
+   ],
+   [
+    "Check Register",
+    "Checks that are printed and unprinted (including payroll checks)."
+   ],
+   [
+    "Electronic Payment Register",
+    "Electronic payments including transmission information."
+   ],
+   [
+    "Items Purchased from Vendors",
+    "Quantity and amount of items purchased from vendors."
+   ],
+   [
+    "Purchase Journal",
+    "Purchases displayed in journal format (showing debits and credits)."
+   ],
+   [
+    "Purchase Order Journal",
+    "Purchase orders displayed in journal format (showing debits and credits)."
+   ],
+   [
+    "Purchase Order Register",
+    "Purchase orders listed with amounts and good-thru date."
+   ],
+   [
+    "Purchase Order Report",
+    "Purchase order information including quantity ordered, quantity received, and quantity remaining."
+   ],
+   [
+    "Vendor Ledgers",
+    "Vendor transactions and balance."
+   ],
+   [
+    "Vendor List",
+    "Vendor's contact person, telephone number, and tax ID number. The Vendor Master File List has additional detail."
+   ],
+   [
+    "Vendor Management Detail",
+    "Invoices that are due with vendor terms and balance information."
+   ],
+   [
+    "Vendor Master File List",
+    "Detail information for every vendor."
+   ],
+   [
+    "Vendor Transaction History",
+    "Purchases by vendor with detail invoice information."
+   ]
+  ],
+  "Payroll": [
+   [
+    "Current Earnings Report",
+    "Detailed payroll check information for the current period, by employee."
+   ],
+   [
+    "Employee Compensation Report",
+    "Raise dates, amounts, and percentages in detail, by employee. Print in landscape mode."
+   ],
+   [
+    "Employee List",
+    "Employee address, social security number, federal filing status, and pay type."
+   ],
+   [
+    "Exception Report",
+    "Identify and update employees with incorrect withholdings."
+   ],
+   [
+    "Payroll Check Register",
+    "Payroll checks (printed and unprinted)."
+   ],
+   [
+    "Payroll Journal",
+    "Payroll transactions displayed in journal format (showing debits and credits)."
+   ],
+   [
+    "Payroll Register",
+    "Employee paycheck information for the selected date range showing hours, deductions, and paycheck amount."
+   ],
+   [
+    "Payroll Tax Report",
+    "Adjusted gross, taxable gross, and the amount of tax for a specified deduction."
+   ],
+   [
+    "Quarterly Earnings Report",
+    "Detailed information per payroll check for the quarter (by employee)."
+   ],
+   [
+    "Tax Liability Report",
+    "Adjusted gross, taxable gross, tax withheld, and liability amounts for all payroll tax liabilities (by employee)."
+   ],
+   [
+    "Vacation and Sick Time Report",
+    "Vacation and sick time accrued, taken and balance for the selected date range."
+   ],
+   [
+    "Yearly Earnings Report",
+    "Detailed information per payroll check for the entire year-to-date (by employee)."
+   ]
+  ],
+  "Job Reports": [
+   [
+    "Cost Code List",
+    "Job cost code list showing type and active or inactive status."
+   ],
+   [
+    "Estimated Job Expenses",
+    "Estimates for units and expenses vs. actuals (subtotaled by job)"
+   ],
+   [
+    "Estimated Job Revenue",
+    "Estimated revenues vs. actual revenues (subtotaled by job)"
+   ],
+   [
+    "Job Costs by Type",
+    "Costs and number of units broken down by cost type for jobs that have phases."
+   ],
+   [
+    "Job Estimates",
+    "Estimated units and expenses for each job, including phases, and cost codes."
+   ],
+   [
+    "Job Ledger",
+    "Transactions that are assigned to a job, including subtotals by phase and job."
+   ],
+   [
+    "Job List",
+    "Jobs with starting and ending date, Customer ID, and completion status."
+   ],
+   [
+    "Job Master File List",
+    "Jobs with complete detail as entered in Maintain Jobs."
+   ],
+   [
+    "Job Profitability Report",
+    "Jobs with activity, actual expenses, revenues and gross job profit."
+   ],
+   [
+    "Job Register",
+    "Job information, including transaction activity for a specific date and the current balance."
+   ],
+   [
+    "Phase List",
+    "Job phase list showing the active or inactive status and whether a phase uses cost codes."
+   ],
+   [
+    "Unbilled Job Expense",
+    "Expense transactions assigned to jobs that have not been applied to an invoice."
+   ]
+  ],
+  "Account Reconciliation": [
+   [
+    "Account Reconciliation",
+    "Information from the last account or bank reconciliation."
+   ],
+   [
+    "Account Register",
+    "Transactions for an account, including a running balance."
+   ],
+   [
+    "Bank Deposit Report",
+    "Details for each bank deposit."
+   ],
+   [
+    "Deposits in Transit",
+    "Deposits that have not yet cleared the bank."
+   ],
+   [
+    "Other Outstanding Items",
+    "Miscellaneous transactions (other than deposits or checks) that have not yet cleared the bank."
+   ],
+   [
+    "Outstanding Checks",
+    "Checks that have not yet cleared the bank."
+   ]
+  ],
+  "Time/Expense Reports": [
+   [
+    "Aged Tickets",
+    "Aging status of unbilled time and expense tickets."
+   ],
+   [
+    "Employee Time",
+    "Time tickets and their billing status."
+   ],
+   [
+    "Expense Ticket Register",
+    "Expense ticket information, including ticket number, date, who recorded the ticket, who the ticket was completed for, billing status, and billing amount."
+   ],
+   [
+    "Payroll Time Sheet",
+    "Time tickets for a specified pay period."
+   ],
+   [
+    "Reimbursable Employee Expense",
+    "Expense tickets that are reimbursable to an employee."
+   ],
+   [
+    "Ticket Listing by Customer",
+    "Work performed and billing amount by customer."
+   ],
+   [
+    "Tickets Recorded By",
+    "Tickets by each employee and vendor, including ticket number and date, type of ticket, item ID, and billing amount."
+   ],
+   [
+    "Tickets Used in Invoicing",
+    "Tickets billed to customers (applied to a sales invoice)."
+   ],
+   [
+    "Tickets by Item ID",
+    "Tickets summarized by Item ID, or all tickets that reference each item."
+   ],
+   [
+    "Time Ticket Register",
+    "Time ticket information including ticket number, date, who recorded the ticket, which customer the ticket was completed for, billing status, and billing amount."
+   ]
+  ],
+  "Company Reports": [
+   [
+    "Audit Trail Report",
+    "Changes made to maintenance items and transactions showing the ID of the user that made the latest change."
+   ],
+   [
+    "Find Transactions Report",
+    "Find transactions based on search criteria that you provide."
+   ]
+  ],
+  "Inventory": [
+   [
+    "Assemblies Adjustment Journal",
+    "General ledger transactions generated when assemblies were built or unbuilt."
+   ],
+   [
+    "Assembly List",
+    "Assembly items and the number of components used in each assembly."
+   ],
+   [
+    "Bill of Materials Report",
+    "Assemblies and information on components including the number and cost of each component and the estimated cost to build an assembly."
+   ],
+   [
+    "Buyer Report",
+    "Items by Buyer ID showing preferred vendor."
+   ],
+   [
+    "Component Use List",
+    "Components and their respective assemblies."
+   ],
+   [
+    "Cost of Goods Sold Journal",
+    "Cost of sales for each item at the time that they are sold."
+   ],
+   [
+    "Inventory Adjustment Journal",
+    "Inventory adjustments displayed in journal format (showing debits and credits)."
+   ],
+   [
+    "Inventory Profitability Report",
+    "Units sold, cost, gross profit margin, adjustments, and percent of total profit."
+   ],
+   [
+    "Inventory Reorder Worksheet",
+    "Worksheet to determine reorder amounts for stock and assembly inventory items that are below minimum stock levels. Includes backorders and quantities on order."
+   ],
+   [
+    "Inventory Stock Status Report",
+    "Quantity on hand, minimum stocking level, and reorder quantity for all inventory items."
+   ],
+   [
+    "Inventory Unit Activity Report",
+    "Item purchases and sales for the current period or a selected date range."
+   ],
+   [
+    "Inventory Valuation Report",
+    "Value and average cost for all items that are in stock."
+   ],
+   [
+    "Item Costing Report",
+    "Items with costing information for quantities received and sold."
+   ],
+   [
+    "Item List",
+    "Item information including ID, description, class, type, and quantity on hand."
+   ],
+   [
+    "Item Master List",
+    "Detail information for all items."
+   ],
+   [
+    "Item Price List",
+    "Items with quantity on hand and each available sales price."
+   ],
+   [
+    "Physical Inventory List",
+    "Worksheet to check the actual number of items in a physical inventory vs. what Figtree reports as the quantity on hand."
+   ],
+   [
+    "Serial Number History Report",
+    "Status of serial numbers and their transaction history."
+   ],
+   [
+    "Shipment Register",
+    "Shipments and their respective status."
+   ]
+  ]
+ },
+ "unverified": "Financial Statements, General Ledger and Inventory lists are recorded in report-categories earlier; Crystal Reports and Report Groups are not inspected here"
+}
