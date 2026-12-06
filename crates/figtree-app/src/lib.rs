@@ -3,6 +3,7 @@
 //! Menu labels and structure come from `spec/menus/app.json`, screen tasks from
 //! `spec/screens/*.json`, list columns from `spec/views.json` and window layout
 //! from `spec/dialogs.json`. Nothing here is hand-written where a spec exists.
+pub mod entry;
 pub mod restore;
 
 use figtree_reports::Column;
@@ -135,6 +136,7 @@ pub struct Entry {
 
 enum Body {
     Dialog(Dialog),
+    Entry(entry::EntryState),
     Report(Vec<String>),
     List(ListState),
 }
@@ -450,13 +452,27 @@ impl eframe::App for Shell {
             }
         });
 
-        for w in self.windows.iter_mut().filter(|w| w.open) {
+        let mut post: Option<usize> = None;
+        let mut cancel: Option<usize> = None;
+        for (index, w) in self.windows.iter_mut().enumerate() {
+            if !w.open {
+                continue;
+            }
             let mut open = w.open;
             egui::Window::new(&w.title)
                 .open(&mut open)
                 .resizable(false)
                 .show(ctx, |ui| match &mut w.body {
                     Body::Dialog(d) => figtree_ui::render_dialog(ui, d, 1.0),
+                    Body::Entry(entry) => {
+                        entry::draw_entry(ui, entry);
+                        if entry.post_requested {
+                            post = Some(index);
+                        }
+                        if entry.cancel_requested {
+                            cancel = Some(index);
+                        }
+                    }
                     Body::Report(lines) => {
                         for line in lines {
                             ui.monospace(line);
@@ -465,6 +481,12 @@ impl eframe::App for Shell {
                     Body::List(list) => draw_list(ui, list),
                 });
             w.open = open;
+        }
+        if let Some(index) = post {
+            self.post_entry(index);
+        }
+        if let Some(index) = cancel {
+            self.windows[index].open = false;
         }
     }
 }
@@ -544,6 +566,10 @@ impl Shell {
             return;
         }
         if let Some((_, id)) = SCREENS.iter().find(|(l, _)| plain == trim_label(l)) {
+            if *id == "sppeachw.dll:138" {
+                self.open_entry();
+                return;
+            }
             let path = spec_path("spec/dialogs.json");
             let path = path.to_str().unwrap_or("spec/dialogs.json");
             match Dialog::from_spec(path, id) {
@@ -638,6 +664,99 @@ impl Shell {
         }
     }
 
+    /// Opens the General Journal Entry dialog with the template's geometry.
+    fn open_entry(&mut self) {
+        const TITLE: &str = "General Journal Entry";
+        if self.windows.iter().any(|w| w.title == TITLE && w.open) {
+            return;
+        }
+        let path = spec_path("spec/dialogs.json");
+        let path = path.to_str().unwrap_or("spec/dialogs.json");
+        match Dialog::from_spec(path, "sppeachw.dll:138") {
+            Ok(dialog) => {
+                let mut draft = entry::JournalDraft::new();
+                if let Ok(info) = self.db.info() {
+                    draft.date = format!(
+                        "{:02}/01/{:02}",
+                        info.current_month,
+                        info.current_year.rem_euclid(100)
+                    );
+                }
+                self.windows.push(OpenWindow {
+                    title: TITLE.to_string(),
+                    body: Body::Entry(entry::EntryState::new(draft, dialog)),
+                    open: true,
+                });
+                self.status.message = format!("Opened {TITLE}");
+            }
+            Err(e) => self.status.message = format!("Template missing for {TITLE}: {e}"),
+        }
+    }
+
+    /// Posts the draft through the store and refreshes every open report.
+    fn post_entry(&mut self, index: usize) {
+        let Body::Entry(state) = &self.windows[index].body else {
+            return;
+        };
+        let draft = state.draft.clone();
+        let chart = self.db.chart().unwrap_or_default();
+        let Ok(company) = self.db.info() else {
+            self.set_entry_error(index, "No company is open");
+            return;
+        };
+        let Ok(periods) = self.db.period_settings() else {
+            self.set_entry_error(index, "Unable to read the accounting periods");
+            return;
+        };
+        match entry::post(&draft, &chart, &company, &periods) {
+            Ok(journal) => {
+                if let Err(e) = self.db.save_journal(&journal) {
+                    self.set_entry_error(index, &e.to_string());
+                    return;
+                }
+                self.refresh_reports();
+                let (debit, credit) = journal.totals();
+                let lines = journal.rows.len();
+                if let Body::Entry(state) = &mut self.windows[index].body {
+                    let date = journal.date.clone();
+                    state.draft = entry::JournalDraft::new();
+                    state.draft.date = date;
+                    state.error = None;
+                    state.post_requested = false;
+                }
+                self.status.message = format!(
+                    "Posted {lines} journal lines, debit {} credit {}",
+                    debit.display(),
+                    credit.display()
+                );
+            }
+            Err(e) => self.set_entry_error(index, &e.to_string()),
+        }
+    }
+
+    fn set_entry_error(&mut self, index: usize, message: &str) {
+        if let Body::Entry(state) = &mut self.windows[index].body {
+            state.error = Some(message.to_string());
+            state.post_requested = false;
+        }
+        self.status.message = message.to_string();
+    }
+
+    /// Rebuilds report windows already on screen, so a newly posted journal
+    /// shows without reopening them.
+    fn refresh_reports(&mut self) {
+        let kinds: Vec<ReportKind> = self
+            .windows
+            .iter()
+            .filter(|w| w.open && matches!(&w.body, Body::Report(_)))
+            .filter_map(|w| ReportKind::from_label(&w.title))
+            .collect();
+        for kind in kinds {
+            self.open_report(kind);
+        }
+    }
+
+    /// Opens one of the stock reports from the posted journal.
     fn open_report(&mut self, kind: ReportKind) {
         let chart = self.db.chart().unwrap_or_default();
         let entries = self.db.journals().unwrap_or_default();
