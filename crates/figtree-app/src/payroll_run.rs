@@ -118,6 +118,163 @@ pub fn rate_warnings(settings: &PayrollSettings, year: i32, month: u32) -> Vec<S
     warnings
 }
 
+use figtree_core::account::Chart;
+use figtree_core::journal::JournalEntry;
+use figtree_core::period::Period;
+use figtree_payroll::journal::{payroll_journal, PayRun, PayrollAccounts};
+use figtree_store::payroll::{Employee, Payslip};
+use figtree_store::{CompanyDb, StoreError};
+use uuid::Uuid;
+
+/// Residency as the employee record spells it.
+pub fn residency_of(code: &str) -> Residency {
+    match code.trim().to_ascii_uppercase().as_str() {
+        "SC" | "" => Residency::Citizen,
+        "PR1" => Residency::PrYear1,
+        "PR2" => Residency::PrYear2,
+        "PR3" => Residency::PrYear3Plus,
+        "EP" => Residency::EmploymentPass,
+        "SP" => Residency::SPass,
+        "WP" => Residency::WorkPermit,
+        _ => Residency::Foreigner,
+    }
+}
+
+/// Statutory accounts, picked from the chart the way the reference picks its
+/// defaults.
+pub fn payroll_accounts(chart: &Chart) -> PayrollAccounts {
+    use figtree_core::account::AccountType;
+    let pick = |kind: AccountType, fallback: &str| {
+        chart
+            .accounts()
+            .iter()
+            .find(|a| a.kind == kind && !a.inactive)
+            .map(|a| a.number.clone())
+            .unwrap_or_else(|| fallback.to_string())
+    };
+    PayrollAccounts {
+        wages_expense: pick(AccountType::Expenses, "6000"),
+        employer_cpf_expense: pick(AccountType::Expenses, "6000"),
+        sdl_expense: pick(AccountType::Expenses, "6000"),
+        cpf_payable: pick(AccountType::OtherCurrentLiabilities, "2320"),
+        sdl_payable: pick(AccountType::OtherCurrentLiabilities, "2320"),
+        shg_payable: pick(AccountType::OtherCurrentLiabilities, "2320"),
+        other_deductions_payable: pick(AccountType::OtherCurrentLiabilities, "2320"),
+        net_pay: pick(AccountType::Cash, "1020"),
+    }
+}
+
+/// What one whole pay period produced.
+pub struct PeriodRun {
+    pub payslips: Vec<Payslip>,
+    pub journal: JournalEntry,
+    pub gross: Cents,
+    pub employee_cpf: Cents,
+    pub employer_cpf: Cents,
+    pub sdl: Cents,
+    pub employee_shg: Cents,
+    pub net_pay: Cents,
+}
+
+impl PeriodRun {
+    pub fn employer_cost(&self) -> Cents {
+        self.gross + self.employer_cpf + self.sdl
+    }
+}
+
+/// Runs every active employee through the statutes, writes one payslip each and
+/// posts a single payroll journal for the period.
+pub fn run_period(
+    db: &mut CompanyDb,
+    employees: &[Employee],
+    accounts: &PayrollAccounts,
+    date: &str,
+    period: Period,
+    reference: &str,
+) -> Result<PeriodRun, String> {
+    let mut slips = Vec::new();
+    let mut run = PayRun {
+        gross: Cents::ZERO,
+        employee_cpf: Cents::ZERO,
+        employer_cpf: Cents::ZERO,
+        sdl: Cents::ZERO,
+        employee_shg: Cents::ZERO,
+        employer_shg: Cents::ZERO,
+        other_deductions: Cents::ZERO,
+    };
+    let known: Vec<Uuid> = db
+        .employees()
+        .map_err(|e| e.to_string())?
+        .into_iter()
+        .map(|e| e.id)
+        .collect();
+    for employee in employees.iter().filter(|e| e.active) {
+        if !known.contains(&employee.id) {
+            return Err(format!(
+                "Employee {} is not in the company file.",
+                employee.code
+            ));
+        }
+        let totals = run_pay(
+            &EmployeePay {
+                residency: residency_of(&employee.residency),
+                birth_year: employee.birth_year,
+                race: String::new(),
+                religion: String::new(),
+                shg: ShgOverride::Auto,
+                ow_wages: employee.base_wage,
+                aw_wages: Cents::ZERO,
+                ytd_ow_subject: Cents::ZERO,
+                ytd_aw_paid: Cents::ZERO,
+            },
+            period.year.0,
+            u32::from(period.month),
+        );
+        run.gross += totals.gross;
+        run.employee_cpf += totals.employee_cpf;
+        run.employer_cpf += totals.employer_cpf;
+        run.sdl += totals.sdl;
+        run.employee_shg += totals.shg_employee;
+        run.employer_shg += totals.shg_employer;
+        slips.push(Payslip {
+            id: Uuid::new_v4(),
+            employee_id: employee.id,
+            run_date: date.to_string(),
+            gross: totals.gross,
+            employee_cpf: totals.employee_cpf,
+            employer_cpf: totals.employer_cpf,
+            sdl: totals.sdl,
+            employee_shg: totals.shg_employee,
+            employer_shg: totals.shg_employer,
+            other_deductions: Cents::ZERO,
+            net_pay: totals.net_pay,
+            journal_id: None,
+        });
+    }
+    if slips.is_empty() {
+        return Err("There are no active employees to pay.".to_string());
+    }
+    let journal =
+        payroll_journal(accounts, date, period, reference, &run).map_err(|e| e.to_string())?;
+    db.save_journal(&journal)
+        .map_err(|e: StoreError| e.to_string())?;
+    for slip in &mut slips {
+        slip.journal_id = Some(journal.id);
+        db.save_payslip(slip)
+            .map_err(|e: StoreError| e.to_string())?;
+    }
+    Ok(PeriodRun {
+        gross: run.gross,
+        employee_cpf: run.employee_cpf,
+        employer_cpf: run.employer_cpf,
+        sdl: run.sdl,
+        employee_shg: run.employee_shg,
+        net_pay: run.net_pay(),
+        payslips: slips,
+        journal,
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
