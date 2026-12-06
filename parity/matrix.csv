@@ -927,6 +927,45 @@ form:STM01032.FRM,form,Data1.cab,STM01032.FRM,Use to print Statements with plain
 form:VLB01000.FRM,form,Data1.cab,VLB01000.FRM,Prints labels for your vendor's billing address.,spec,10 items
 form:VLB01002.FRM,form,Data1.cab,VLB01002.FRM,Prints vendor address labels in a standard 3 x 10 label form,spec,30 items
 form:VLB01030.FRM,form,Data1.cab,VLB01030.FRM,"Use this with continuous feed labels (1"")",spec,1 items
+menu:File,menu,capture,File,File,spec,not transcribed
+menu:Edit,menu,capture,Edit,Edit,spec,not transcribed
+menu:Lists,menu,capture,Lists,Lists,spec,not transcribed
+menu:Maintain,menu,capture,Maintain,Maintain,spec,not transcribed
+menu:Tasks,menu,capture,Tasks,Tasks,captured,35 items
+menu:Tasks/Quotes/Sales Orders/Proposals,menu,capture,Tasks/Quotes/Sales Orders/Proposals,Quotes/Sales Orders/Proposals,captured,submenu
+menu:Tasks/Sales/Invoicing...,menu,capture,Tasks/Sales/Invoicing...,Sales/Invoicing...,captured,item
+menu:Tasks/Shipments,menu,capture,Tasks/Shipments,Shipments,captured,submenu
+menu:Tasks/Receipts...,menu,capture,Tasks/Receipts...,Receipts...,captured,item
+menu:Tasks/Finance Charge...,menu,capture,Tasks/Finance Charge...,Finance Charge...,captured,item
+menu:Tasks/Select for Deposit...,menu,capture,Tasks/Select for Deposit...,Select for Deposit...,captured,"item, disabled"
+menu:Tasks/Credit Memos...,menu,capture,Tasks/Credit Memos...,Credit Memos...,captured,item
+menu:Tasks/Select for Purchase Orders...,menu,capture,Tasks/Select for Purchase Orders...,Select for Purchase Orders...,captured,item
+menu:Tasks/Purchase Orders...,menu,capture,Tasks/Purchase Orders...,Purchase Orders...,captured,item
+menu:Tasks/Purchases/Receive Inventory...,menu,capture,Tasks/Purchases/Receive Inventory...,Purchases/Receive Inventory...,captured,item
+menu:Tasks/Bills,menu,capture,Tasks/Bills,Bills,captured,submenu
+menu:Tasks/Select for Payment,menu,capture,Tasks/Select for Payment,Select for Payment,captured,submenu
+menu:Tasks/Payments...,menu,capture,Tasks/Payments...,Payments...,captured,item
+menu:Tasks/Write Checks...,menu,capture,Tasks/Write Checks...,Write Checks...,captured,item
+menu:Tasks/Transmit Electronic Payments...,menu,capture,Tasks/Transmit Electronic Payments...,Transmit Electronic Payments...,captured,"item, disabled"
+menu:Tasks/Vendor Credit Memos...,menu,capture,Tasks/Vendor Credit Memos...,Vendor Credit Memos...,captured,item
+menu:Tasks/Account Register...,menu,capture,Tasks/Account Register...,Account Register...,captured,item
+menu:Tasks/Time/Expense,menu,capture,Tasks/Time/Expense,Time/Expense,captured,submenu
+menu:Tasks/Select for Payroll Entry...,menu,capture,Tasks/Select for Payroll Entry...,Select for Payroll Entry...,captured,item
+menu:Tasks/Payroll Entry...,menu,capture,Tasks/Payroll Entry...,Payroll Entry...,captured,item
+menu:Tasks/General Journal Entry...,menu,capture,Tasks/General Journal Entry...,General Journal Entry...,captured,item
+menu:Tasks/Inventory Adjustments...,menu,capture,Tasks/Inventory Adjustments...,Inventory Adjustments...,captured,item
+menu:Tasks/Assemblies,menu,capture,Tasks/Assemblies,Assemblies,captured,submenu
+menu:Tasks/Account Reconciliation...,menu,capture,Tasks/Account Reconciliation...,Account Reconciliation...,captured,item
+menu:Tasks/Void Checks...,menu,capture,Tasks/Void Checks...,Void Checks...,captured,item
+menu:Tasks/Write Letters,menu,capture,Tasks/Write Letters,Write Letters,captured,submenu
+menu:Tasks/Action Items...,menu,capture,Tasks/Action Items...,Action Items...,captured,item
+menu:Tasks/System,menu,capture,Tasks/System,System,captured,submenu
+menu:Analysis,menu,capture,Analysis,Analysis,spec,not transcribed
+menu:Options,menu,capture,Options,Options,spec,not transcribed
+menu:Reports & Forms,menu,capture,Reports & Forms,Reports & Forms,spec,not transcribed
+menu:Services,menu,capture,Services,Services,spec,not transcribed
+menu:Window,menu,capture,Window,Window,spec,not transcribed
+menu:Help,menu,capture,Help,Help,spec,not transcribed
 cap:p-01-customers-list.png,capture,vm,p-01-customers-list.png,customers list,captured,
 cap:p-02-employees-payroll-home.png,capture,vm,p-02-employees-payroll-home.png,employees payroll home,captured,
 cap:p-03-maintain-customer-general.png,capture,vm,p-03-maintain-customer-general.png,maintain customer general,captured,

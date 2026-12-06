@@ -41,6 +41,25 @@ def rows():
             yield [f"form:{name}", "form", "Data1.cab", name,
                    f.get("description", "")[:60], "spec",
                    f"{len(f.get('items', []))} items"]
+    appmenu = os.path.join(SPEC, "menus", "app.json")
+    if os.path.exists(appmenu):
+        doc = json.load(open(appmenu))
+        for top in doc["menubar"]:
+            path = top["text"]
+            yield [f"menu:{path}", "menu", "capture", path, path,
+                   "captured" if top.get("captured") else "spec",
+                   f"{len(top.get('items', []))} items" if top.get("items") else "not transcribed"]
+            stack = [(path, top)]
+            while stack:
+                parent, node = stack.pop()
+                for item in node.get("items", []):
+                    if item.get("kind") == "separator" or not item.get("text"):
+                        continue
+                    full = f"{parent}/{item['text']}"
+                    yield [f"menu:{full}", "menu", "capture", full, item["text"],
+                           "captured" if node.get("captured") else "spec",
+                           item.get("kind", "item") + (", disabled" if item.get("disabled") else "")]
+                    stack.append((full, item))
     for name in sorted(os.listdir(CAPTURES)) if os.path.isdir(CAPTURES) else []:
         if not name.startswith("p-") or not name.endswith(".png"):
             continue
