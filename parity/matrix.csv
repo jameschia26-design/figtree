@@ -392,8 +392,8 @@ dlg:sppeachw.dll:112,dialog,sppeachw.dll,112,Product License Agreement,spec,"387
 dlg:sppeachw.dll:11227,dialog,sppeachw.dll,11227,Update Company To,spec,"310x110, 5 controls"
 dlg:sppeachw.dll:11228,dialog,sppeachw.dll,11228,Open Company As,spec,"340x143, 8 controls"
 dlg:sppeachw.dll:138,dialog,sppeachw.dll,138,General Journal Entry,pass,31/31 template controls drawn as specified; render aligns at scale 1.000 inside capture p-54; capture is a 0.9446-resized screenshot so the overlay gate is measured at that scale; the window menu strip is drawn from spec/window_chrome.json
-dlg:sppeachw.dll:139,dialog,sppeachw.dll,139,Payments,spec,"620x278, 75 controls"
-dlg:sppeachw.dll:140,dialog,sppeachw.dll,140,Receipts,spec,"613x274, 76 controls"
+dlg:sppeachw.dll:139,dialog,sppeachw.dll,139,Payments,built,crates/figtree-app/src/settlement.rs; posts a payment and applies the oldest bill
+dlg:sppeachw.dll:140,dialog,sppeachw.dll,140,Receipts,built,crates/figtree-app/src/settlement.rs from capture p-258; posts a receipt and applies the oldest invoice
 dlg:sppeachw.dll:141,dialog,sppeachw.dll,141,Purchases/Receive Inventory,spec,"623x298, 95 controls"
 dlg:sppeachw.dll:142,dialog,sppeachw.dll,142,Sales/Invoicing,spec,"623x291, 109 controls"
 dlg:sppeachw.dll:143,dialog,sppeachw.dll,143,Payroll Entry,spec,"613x295, 58 controls"

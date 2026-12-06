@@ -90,5 +90,13 @@
  "sppeachw.dll:139": {
   "status": "built",
   "notes": "Payments window built in crates/figtree-app/src/settlement.rs; posts a payment and applies the oldest bill"
+ },
+ "dlg:sppeachw.dll:140": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/settlement.rs from capture p-258; posts a receipt and applies the oldest invoice"
+ },
+ "dlg:sppeachw.dll:139": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/settlement.rs; posts a payment and applies the oldest bill"
  }
 }
