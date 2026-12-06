@@ -228,7 +228,10 @@ pub enum ReportKind {
     CashDisbursementsJournal,
     PurchaseJournal,
     VendorList,
+    CustomerList,
+    CustomerLedgers,
     CashRequirements,
+    CashReceiptsJournal,
 }
 
 impl ReportKind {
@@ -245,6 +248,9 @@ impl ReportKind {
             Self::CashDisbursementsJournal => "Cash Disbursements Journal",
             Self::PurchaseJournal => "Purchase Journal",
             Self::VendorList => "Vendor List",
+            Self::CustomerList => "Customer List",
+            Self::CustomerLedgers => "Customer Ledgers",
+            Self::CashReceiptsJournal => "Cash Receipts Journal",
             Self::CashRequirements => "Cash Requirements",
         }
     }
@@ -271,6 +277,12 @@ impl ReportKind {
             Some(Self::PurchaseJournal)
         } else if l.contains("vendor list") {
             Some(Self::VendorList)
+        } else if l.contains("customer list") {
+            Some(Self::CustomerList)
+        } else if l.contains("customer ledgers") {
+            Some(Self::CustomerLedgers)
+        } else if l.contains("cash receipts journal") {
+            Some(Self::CashReceiptsJournal)
         } else if l.contains("cash requirements") {
             Some(Self::CashRequirements)
         } else if l.contains("general ledger") {
@@ -1804,14 +1816,14 @@ impl Shell {
         rows
     }
 
-    /// Every vendor in the file, for the Vendor List report.
-    fn vendor_list_rows(&self) -> Vec<figtree_reports::lists::VendorListRow> {
+    /// Every customer or vendor in the file, for the party list reports.
+    fn party_list_rows(&self, vendor: bool) -> Vec<figtree_reports::lists::PartyListRow> {
         self.db
             .parties()
             .unwrap_or_default()
             .into_iter()
-            .filter(|p| p.kind == figtree_store::subledger::PartyKind::Vendor)
-            .map(|p| figtree_reports::lists::VendorListRow {
+            .filter(|p| (p.kind == figtree_store::subledger::PartyKind::Vendor) == vendor)
+            .map(|p| figtree_reports::lists::PartyListRow {
                 id: p
                     .party
                     .id
@@ -1981,7 +1993,25 @@ impl Shell {
             )),
             ReportKind::VendorList => Ok(figtree_reports::lists::vendor_list(
                 &company,
-                &self.vendor_list_rows(),
+                &self.party_list_rows(true),
+            )),
+            ReportKind::CustomerLedgers => Ok(figtree_reports::party_ledger(
+                &company,
+                "For the Period From Dec 1, 2026 to Dec 31, 2026",
+                figtree_reports::CUSTOMER_LEDGERS,
+                &self.ledger_rows(false),
+            )),
+            ReportKind::CustomerList => Ok(figtree_reports::lists::customer_list(
+                &company,
+                &self.party_list_rows(false),
+            )),
+            ReportKind::CashReceiptsJournal => Ok(figtree_reports::journal_report(
+                &company,
+                "Cash Receipts Journal",
+                "For the Period From Dec 1, 2026 to Dec 31, 2026",
+                "Transaction Ref",
+                false,
+                &[],
             )),
             ReportKind::CashRequirements => Ok(figtree_reports::lists::cash_requirements(
                 &company,
@@ -1998,8 +2028,8 @@ impl Shell {
             )),
             ReportKind::VendorLedgers => Ok(figtree_reports::party_ledger(
                 &company,
-                "Vendor Ledgers",
                 "For the Period From Dec 1, 2026 to Dec 31, 2026",
+                figtree_reports::VENDOR_LEDGERS,
                 &self.ledger_rows(true),
             )),
             ReportKind::PurchaseJournal => Ok(figtree_reports::journal_report(

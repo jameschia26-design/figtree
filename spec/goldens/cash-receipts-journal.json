@@ -1,0 +1,20 @@
+{
+ "source": "Cash Receipts Journal displayed in the offline reference with no receipts",
+ "capture": "p-236-cash-receipts-journal.png",
+ "header": [
+  "SYNTHETIC PARITY FIXTURE",
+  "Cash Receipts Journal",
+  "For the Period From Dec 1, 2026 to Dec 31, 2026"
+ ],
+ "filter_line": "Filter Criteria includes: Report order is by Check Date. Report is printed in Detail Format.",
+ "columns": [
+  "Date",
+  "Account ID",
+  "Transaction Ref",
+  "Line Description",
+  "Debit Amount",
+  "Credit Amount"
+ ],
+ "empty_body": "This report contains no data.",
+ "notes": "the reference column is called Transaction Ref here, where the purchase journal says Invoice/CM # and the cash disbursements journal says Check #"
+}

@@ -7,9 +7,9 @@
 use crate::{money_cell, money_column, Align, Cell, Report};
 use figtree_core::money::Cents;
 
-/// One row of the Vendor List.
+/// One row of the Vendor List or the Customer List.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct VendorListRow {
+pub struct PartyListRow {
     pub id: String,
     pub name: String,
     pub contact: String,
@@ -17,22 +17,36 @@ pub struct VendorListRow {
     pub tax_id: String,
 }
 
-pub fn vendor_list(company: &str, rows: &[VendorListRow]) -> Report {
+/// Builds the Vendor List or the Customer List. The two differ only in their
+/// headings and filter sentence (captures p-230 and p-234).
+pub fn party_list(
+    company: &str,
+    title: &str,
+    filter: &str,
+    headings: [&str; 5],
+    rows: &[PartyListRow],
+) -> Report {
     let columns = vec![
-        money_column("Vendor ID", 20, Align::Left, false),
-        money_column("Vendor", 26, Align::Left, false),
-        money_column("Contact", 24, Align::Left, false),
-        money_column("Telephone 1", 18, Align::Left, false),
-        money_column("Tax Id No", 18, Align::Left, false),
+        money_column(headings[0], 20, Align::Left, false),
+        money_column(headings[1], 26, Align::Left, false),
+        money_column(headings[2], 24, Align::Left, false),
+        money_column(headings[3], 18, Align::Left, false),
+        money_column(headings[4], 18, Align::Left, false),
     ];
     let mut out = Report::new(
         vec![
             company.to_string(),
-            "Vendor List".to_string(),
-            "Filter Criteria includes: Report order is by ID.".to_string(),
+            title.to_string(),
+            format!("Filter Criteria includes: {filter}"),
         ],
         columns,
     );
+    if rows.is_empty() {
+        // Both lists print the reference's own sentence when there is nobody to
+        // list (capture p-234).
+        out.note = Some("This report contains no data.".to_string());
+        return out;
+    }
     for row in rows {
         out.row(vec![
             Cell::text(row.id.clone()),
@@ -125,6 +139,32 @@ pub fn cash_requirements(company: &str, as_of: &str, rows: &[CashRequirementRow]
     out
 }
 
+pub fn vendor_list(company: &str, rows: &[PartyListRow]) -> Report {
+    party_list(
+        company,
+        "Vendor List",
+        "Report order is by ID.",
+        ["Vendor ID", "Vendor", "Contact", "Telephone 1", "Tax Id No"],
+        rows,
+    )
+}
+
+pub fn customer_list(company: &str, rows: &[PartyListRow]) -> Report {
+    party_list(
+        company,
+        "Customer List",
+        "1) Customers only. Report order is by ID.",
+        [
+            "Customer ID",
+            "Customer",
+            "Bill To Contact",
+            "Telephone 1",
+            "Resale No",
+        ],
+        rows,
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -133,7 +173,7 @@ mod tests {
     fn the_vendor_list_has_no_period_line_and_no_total() {
         let out = vendor_list(
             "SYNTHETIC PARITY FIXTURE",
-            &[VendorListRow {
+            &[PartyListRow {
                 id: "SYN-V1".into(),
                 name: "Synthetic Vendor One".into(),
                 contact: String::new(),
@@ -149,6 +189,27 @@ mod tests {
         let text = out.render_text().lines.join("\n");
         assert!(text.contains("SYN-V1"), "{text}");
         assert!(!text.contains("Report Total"), "{text}");
+    }
+
+    #[test]
+    fn the_customer_list_uses_its_own_headings_and_filter() {
+        let out = customer_list("SYNTHETIC PARITY FIXTURE", &[]);
+        let heads: Vec<&str> = out.columns.iter().map(|c| c.title.as_str()).collect();
+        assert_eq!(
+            heads,
+            [
+                "Customer ID",
+                "Customer",
+                "Bill To Contact",
+                "Telephone 1",
+                "Resale No"
+            ]
+        );
+        assert_eq!(
+            out.titles[2],
+            "Filter Criteria includes: 1) Customers only. Report order is by ID."
+        );
+        assert_eq!(out.note.as_deref(), Some("This report contains no data."));
     }
 
     #[test]

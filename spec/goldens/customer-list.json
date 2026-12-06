@@ -1,0 +1,17 @@
+{
+ "source": "Customer List displayed in the offline reference with no customers",
+ "capture": "p-234-customer-list.png",
+ "header": [
+  "SYNTHETIC PARITY FIXTURE",
+  "Customer List"
+ ],
+ "filter_line": "Filter Criteria includes: 1) Customers only. Report order is by ID.",
+ "columns": [
+  "Customer ID",
+  "Customer",
+  "Bill To Contact",
+  "Telephone 1",
+  "Resale No"
+ ],
+ "empty_body": "This report contains no data."
+}

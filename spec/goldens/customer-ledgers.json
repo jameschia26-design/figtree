@@ -1,0 +1,30 @@
+{
+ "source": "Customer Ledgers displayed in the offline reference with no customers",
+ "capture": "p-235-customer-ledgers.png",
+ "header": [
+  "SYNTHETIC PARITY FIXTURE",
+  "Customer Ledgers",
+  "For the Period From Dec 1, 2026 to Dec 31, 2026"
+ ],
+ "filter_line": "Filter Criteria includes: Report order is by ID. Report is printed in Detail Format.",
+ "columns": [
+  "Customer ID",
+  "Date",
+  "Trans No",
+  "Type",
+  "Debit Amt",
+  "Credit Amt",
+  "Balance"
+ ],
+ "second_header_row": [
+  "Customer",
+  "",
+  "",
+  "",
+  "",
+  "",
+  ""
+ ],
+ "empty_body": "This report contains no data.",
+ "notes": "unlike the vendor ledger there is no Paid column"
+}

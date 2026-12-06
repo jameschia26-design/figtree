@@ -76,3 +76,29 @@ fn cash_requirements_shows_the_outstanding_bill_with_its_due_date() {
     assert!(text.contains("500.00"), "{text}");
     assert!(text.contains("As of "), "{text}");
 }
+
+#[test]
+fn the_customer_list_and_ledgers_open_with_the_reference_empty_sentence() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Select a Report or Form...")));
+    shell.select_report_for_test("Accounts Receivable", "Customer List");
+    assert_eq!(
+        shell.display_selected_report_for_test(),
+        "Displaying Customer List"
+    );
+    let text = shell.report_text_for_test("Customer List");
+    assert!(
+        text.contains("1) Customers only. Report order is by ID."),
+        "{text}"
+    );
+    assert!(text.contains("Customer ID"), "{text}");
+
+    shell.select_report_for_test("Accounts Receivable", "Customer Ledgers");
+    assert_eq!(
+        shell.display_selected_report_for_test(),
+        "Displaying Customer Ledgers"
+    );
+    let text = shell.report_text_for_test("Customer Ledgers");
+    assert!(!text.contains("Paid"), "{text}");
+    assert!(text.contains("Customer ID"), "{text}");
+}

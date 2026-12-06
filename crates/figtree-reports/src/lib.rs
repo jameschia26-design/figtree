@@ -760,64 +760,100 @@ pub struct LedgerRow {
 
 /// Vendor Ledgers or Customer Ledgers: one row per transaction with the party's
 /// name beneath, then a Report Total (capture p-226-vendor-ledgers.png).
-pub fn party_ledger(company: &str, title: &str, period: &str, rows: &[LedgerRow]) -> Report {
-    let columns = vec![
-        money_column("Vendor ID", 22, Align::Left, false),
+/// Which ledger is being printed. The vendor ledger carries a Paid column and a
+/// shorter filter sentence; the customer ledger does not (captures p-232, p-235).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct LedgerStyle {
+    pub title: &'static str,
+    pub id_heading: &'static str,
+    pub party_word: &'static str,
+    pub paid_column: bool,
+    pub filter: &'static str,
+}
+
+pub const VENDOR_LEDGERS: LedgerStyle = LedgerStyle {
+    title: "Vendor Ledgers",
+    id_heading: "Vendor ID",
+    party_word: "Vendor",
+    paid_column: true,
+    filter: "Report order is by ID.",
+};
+
+pub const CUSTOMER_LEDGERS: LedgerStyle = LedgerStyle {
+    title: "Customer Ledgers",
+    id_heading: "Customer ID",
+    party_word: "Customer",
+    paid_column: false,
+    filter: "Report order is by ID. Report is printed in Detail Format.",
+};
+
+pub fn party_ledger(company: &str, period: &str, style: LedgerStyle, rows: &[LedgerRow]) -> Report {
+    let cells = 6 + usize::from(style.paid_column) + 1;
+    let mut columns = vec![
+        money_column(style.id_heading, 22, Align::Left, false),
         money_column("Date", 10, Align::Left, false),
         money_column("Trans No", 10, Align::Left, false),
         money_column("Type", 8, Align::Left, false),
-        money_column("Paid", 8, Align::Left, false),
-        money_column("Debit Amt", 12, Align::Right, true),
-        money_column("Credit Amt", 12, Align::Right, true),
-        money_column("Balance", 12, Align::Right, true),
     ];
+    if style.paid_column {
+        columns.push(money_column("Paid", 8, Align::Left, false));
+    }
+    columns.push(money_column("Debit Amt", 12, Align::Right, true));
+    columns.push(money_column("Credit Amt", 12, Align::Right, true));
+    columns.push(money_column("Balance", 12, Align::Right, true));
     let mut out = Report::new(
         vec![
             company.to_string(),
-            title.to_string(),
+            style.title.to_string(),
             period.to_string(),
-            "Filter Criteria includes: Report order is by ID.".to_string(),
+            format!("Filter Criteria includes: {}", style.filter),
         ],
         columns,
     );
+    // The party's name sits under its ID, as the reference prints it.
+    out.extra_header = Some({
+        let mut row = vec![Cell::text(style.party_word)];
+        row.resize(cells, Cell::text(""));
+        row
+    });
     let mut debit = Cents::ZERO;
     let mut credit = Cents::ZERO;
     let mut balance = Cents::ZERO;
     for row in rows {
-        out.row(vec![
+        let mut line = vec![
             Cell::text(row.party_id.clone()),
             Cell::text(row.date.clone()),
-            Cell::text(row.reference.clone()),
-            Cell::text(row.kind.clone()),
-            Cell::text(""),
-            money_cell(row.debit),
-            money_cell(row.credit),
-            money_cell(row.balance),
-        ]);
-        out.row(vec![
-            Cell::text(row.party_name.clone()),
-            Cell::text(""),
-            Cell::text(""),
-            Cell::text(""),
-            Cell::text(""),
-            Cell::text(""),
-            Cell::text(""),
-            Cell::text(""),
-        ]);
+        ];
+        line.push(Cell::text(row.reference.clone()));
+        line.push(Cell::text(row.kind.clone()));
+        if style.paid_column {
+            line.push(Cell::text(""));
+        }
+        line.push(money_cell(row.debit));
+        line.push(money_cell(row.credit));
+        line.push(money_cell(row.balance));
+        out.row(line);
+        let mut under = vec![Cell::text(row.party_name.clone())];
+        under.resize(cells, Cell::text(""));
+        out.row(under);
         debit += row.debit;
         credit += row.credit;
         balance = row.balance;
     }
-    out.total(vec![
-        Cell::text("Report Total"),
-        Cell::text(""),
-        Cell::text(""),
-        Cell::text(""),
-        Cell::text(""),
-        money_cell(debit),
-        money_cell(credit),
-        money_cell(balance),
-    ]);
+    if rows.is_empty() {
+        out.note = Some("This report contains no data.".to_string());
+        return out;
+    }
+    let mut total = vec![Cell::text("Report Total"), Cell::text("")];
+    total.push(Cell::text(""));
+    total.push(Cell::text(""));
+    if style.paid_column {
+        total.push(Cell::text(""));
+    }
+    total.push(money_cell(debit));
+    total.push(money_cell(credit));
+    total.push(money_cell(balance));
+    out.total(total);
     out
 }
 

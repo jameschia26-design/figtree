@@ -1,0 +1,29 @@
+{
+ "source": "Items Sold to Customers displayed in the offline reference with no sales",
+ "capture": "p-237-items-sold-to-customers.png",
+ "header": [
+  "SYNTHETIC PARITY FIXTURE",
+  "Items Sold to Customers",
+  "For the Period From Dec 1, 2026 to Dec 31, 2026"
+ ],
+ "filter_line": "Filter Criteria includes: Report order is by Customer ID, Item ID. Report is printed in Detail Format.",
+ "columns": [
+  "Customer ID",
+  "Item ID",
+  "Qty",
+  "Amount",
+  "Cost of Sales",
+  "Gross Profit",
+  "Gross Margin"
+ ],
+ "second_header_row": [
+  "Name",
+  "",
+  "",
+  "",
+  "",
+  "",
+  ""
+ ],
+ "empty_body": "This report contains no data."
+}

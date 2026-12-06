@@ -46,5 +46,17 @@
  "report:Accounts Payable/Cash Requirements": {
   "status": "built",
   "notes": "spec/goldens/cash-requirements.json; figtree_reports::lists::cash_requirements"
+ },
+ "report:Accounts Receivable/Customer List": {
+  "status": "built",
+  "notes": "spec/goldens/customer-list.json; party_list with the customers-only filter"
+ },
+ "report:Accounts Receivable/Customer Ledgers": {
+  "status": "built",
+  "notes": "spec/goldens/customer-ledgers.json; CUSTOMER_LEDGERS style, no Paid column"
+ },
+ "report:Accounts Receivable/Cash Receipts Journal": {
+  "status": "built",
+  "notes": "spec/goldens/cash-receipts-journal.json; Transaction Ref heading; needs receipt data to fill"
  }
 }

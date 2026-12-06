@@ -1160,10 +1160,10 @@ report:General Ledger/General Ledger Trial Balance,report,vm,General Ledger,Gene
 report:General Ledger/Transaction Detail Report,report,vm,General Ledger,Transaction Detail Report,spec,All transactions matching your search criteria.
 report:General Ledger/Working Trial Balance,report,vm,General Ledger,Working Trial Balance,spec,Worksheet to make adjustments to account balances.
 report:Accounts Receivable/Aged Receivables,report,vm,Accounts Receivable,Aged Receivables,built,window opens from the company's own documents; golden in spec/goldens
-report:Accounts Receivable/Cash Receipts Journal,report,vm,Accounts Receivable,Cash Receipts Journal,spec,Money received from customers displayed in journal format (showing debits and cr
+report:Accounts Receivable/Cash Receipts Journal,report,vm,Accounts Receivable,Cash Receipts Journal,built,spec/goldens/cash-receipts-journal.json; Transaction Ref heading; needs receipt data to fill
 report:Accounts Receivable/Contact List,report,vm,Accounts Receivable,Contact List,spec,"Contact information for each customer, including contact name, phone number, job"
-report:Accounts Receivable/Customer Ledgers,report,vm,Accounts Receivable,Customer Ledgers,spec,Customers with detail transaction information and outstanding balances.
-report:Accounts Receivable/Customer List,report,vm,Accounts Receivable,Customer List,spec,"Contact information for every customer, including name and telephone number. The"
+report:Accounts Receivable/Customer Ledgers,report,vm,Accounts Receivable,Customer Ledgers,built,"spec/goldens/customer-ledgers.json; CUSTOMER_LEDGERS style, no Paid column"
+report:Accounts Receivable/Customer List,report,vm,Accounts Receivable,Customer List,built,spec/goldens/customer-list.json; party_list with the customers-only filter
 report:Accounts Receivable/Customer Management Detail,report,vm,Accounts Receivable,Customer Management Detail,spec,Invoices that are due with customer credit and balance information.
 report:Accounts Receivable/Customer Master File List,report,vm,Accounts Receivable,Customer Master File List,spec,Detail information for every customer.
 report:Accounts Receivable/Customer Sales History,report,vm,Accounts Receivable,Customer Sales History,spec,"Sales history for each customer, including cash sales (receipts)."
@@ -1504,6 +1504,11 @@ cap:p-230-vendor-list.png,capture,vm,p-230-vendor-list.png,vendor list,captured,
 cap:p-231-vendor-list-options.png,capture,vm,p-231-vendor-list-options.png,vendor list options,captured,
 cap:p-232-cash-requirements.png,capture,vm,p-232-cash-requirements.png,cash requirements,captured,
 cap:p-233-cash-requirements-options.png,capture,vm,p-233-cash-requirements-options.png,cash requirements options,captured,
+cap:p-234-customer-list.png,capture,vm,p-234-customer-list.png,customer list,captured,
+cap:p-235-customer-ledgers.png,capture,vm,p-235-customer-ledgers.png,customer ledgers,captured,
+cap:p-236-cash-receipts-journal.png,capture,vm,p-236-cash-receipts-journal.png,cash receipts journal,captured,
+cap:p-237-items-sold-to-customers.png,capture,vm,p-237-items-sold-to-customers.png,items sold to customers,captured,
+cap:p-238-customer-list-options.png,capture,vm,p-238-customer-list-options.png,customer list options,captured,
 cap:p-24-account-reconciliation.png,capture,vm,p-24-account-reconciliation.png,account reconciliation,captured,
 cap:p-25-options-menu.png,capture,vm,p-25-options-menu.png,options menu,captured,
 cap:p-26-account-types-full.png,capture,vm,p-26-account-types-full.png,account types full,captured,
