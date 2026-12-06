@@ -1132,6 +1132,8 @@ screen:customers-list,screen,capture,p-01-customers-list.png,Customer List,captu
 screen:employees-payroll-home,screen,capture,p-02-employees-payroll-home.png,Employees & Payroll,captured,"40 fields, 6 buttons"
 screen:general-journal-entry,screen,capture,p-54-general-journal-entry-clean.png,General Journal Entry,captured,"11 fields, 9 buttons"
 screen:general-journal-list,screen,capture,p-16-general-journal-list.png,General Journal List,captured,"21 fields, 8 buttons"
+screen:hub-business-status,screen,capture,p-115-hub-business-status.png,Business Status,captured,"8 fields, 3 buttons"
+screen:hub-vendors-purchases,screen,capture,p-116-hub-vendors-purchases.png,Vendors & Purchases,captured,"7 fields, 3 buttons"
 screen:inventory-adjustments,screen,capture,p-45-inventory-adjustments.png,Inventory Adjustments,captured,"13 fields, 7 buttons"
 screen:maintain-chart-of-accounts,screen,capture,p-22-maintain-chart-of-accounts.png,Maintain Chart of Accounts,captured,"9 fields, 9 buttons"
 screen:maintain-company-information,screen,capture,p-52-maintain-company-information.png,Maintain Company Information,captured,"19 fields, 3 buttons"

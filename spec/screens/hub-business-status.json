@@ -1,0 +1,26 @@
+{
+ "capture": "p-115-hub-business-status.png",
+ "title": "Business Status",
+ "window": "navigation centre",
+ "kind": "hub",
+ "fields": [
+  "Account Balances: Account Description, Account ID, Balance; links View Account List, View Balance Sheet",
+  "Customers Who Owe Money: Customer ID, Customer Name, Amount Due, Due Date; link Set Up Customers",
+  "Aged Receivables chart: Key, Days Overdue, Amount, Percent; links View Customer List, View Aged Receivables Report, Receive Payment",
+  "Revenue: Year to Date chart: Total Revenue, Cost of Sales, Gross Profit, Expenses, Net Income; links View Income Statement, View Account Variance Report, Set up a Budget",
+  "Vendors to Pay: Vendor ID, Vendor Name, Amount Due, Due Date; link Set Up Vendors",
+  "Aged Payables chart",
+  "Find a Report field at the foot",
+  "toolbar: Hide, Refresh, Print, System Date, Period, Make this the default page, Customize this page"
+ ],
+ "tabs": [
+  "tab strip follows the open company: <centre> plus task pages opened from it"
+ ],
+ "buttons": [
+  "Close All",
+  "Refresh",
+  "Hide"
+ ],
+ "notes": "Transcribed from capture p-115 of the synthetic fixture company. Tile and chart artwork is redrawn, never copied.",
+ "unverified": "none: every panel above was read off the capture"
+}

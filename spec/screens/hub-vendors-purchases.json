@@ -1,0 +1,25 @@
+{
+ "capture": "p-116-hub-vendors-purchases.png",
+ "title": "Vendors & Purchases",
+ "window": "navigation centre",
+ "kind": "hub",
+ "fields": [
+  "Vendors & Purchases Tasks tiles: Vendors, Write Checks, 1099s",
+  "Workflow tiles: Purchase Orders, Time and Expense Tickets; then Enter Bills, Pay Bills, Electronic Bill Pay",
+  "More tiles: Void Checks, Credits and Returns, Reports",
+  "Vendors panel: Vendor ID, Vendor Name, Telephone 1, Balance; link View Detailed List",
+  "Recently Used Vendor Reports: Aged Payables, Cash Disbursements Journal, Purchase Journal, Check Register, Vendor Transaction History, each with View and Print",
+  "Aged Payables chart with Graph and Table tabs: 0 - 30, 31 - 60, 61 - 90, Over 90 days; link View Aged Payables Report",
+  "Peachtree Solutions panel; link View All Vendor & Purchases Reports"
+ ],
+ "tabs": [
+  "tab strip follows the open company: <centre> plus task pages opened from it"
+ ],
+ "buttons": [
+  "Close All",
+  "Refresh",
+  "Hide"
+ ],
+ "notes": "Transcribed from capture p-116 of the synthetic fixture company. Tile artwork is redrawn, never copied.",
+ "unverified": "none: every panel above was read off the capture"
+}
