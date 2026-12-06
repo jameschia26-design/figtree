@@ -2,9 +2,9 @@
  "row_count": 1552,
  "counts": {
   "screenshot": {
-   "proven": 320,
+   "proven": 324,
    "n/a": 0,
-   "gap": 1232
+   "gap": 1228
   },
   "tab_order": {
    "proven": 738,
@@ -12,9 +12,9 @@
    "gap": 63
   },
   "defaults": {
-   "proven": 27,
+   "proven": 32,
    "n/a": 1008,
-   "gap": 517
+   "gap": 512
   },
   "validation": {
    "proven": 3,
@@ -27,9 +27,9 @@
    "gap": 68
   },
   "posting": {
-   "proven": 15,
+   "proven": 20,
    "n/a": 1353,
-   "gap": 184
+   "gap": 179
   }
  },
  "gaps": [
@@ -422,7 +422,6 @@
    "id": "dlg:pawlegacy.dll:149",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -497,7 +496,6 @@
    "id": "dlg:pawlegacy.dll:162",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -2987,19 +2985,14 @@
    "id": "dlg:sppeachw.dll:149",
    "kind": "dialog",
    "missing": [
-    "screenshot",
-    "defaults",
-    "validation",
-    "posting"
+    "validation"
    ]
   },
   {
    "id": "dlg:sppeachw.dll:150",
    "kind": "dialog",
    "missing": [
-    "defaults",
-    "validation",
-    "posting"
+    "validation"
    ]
   },
   {
@@ -3043,9 +3036,7 @@
    "id": "dlg:sppeachw.dll:160",
    "kind": "dialog",
    "missing": [
-    "defaults",
-    "validation",
-    "posting"
+    "validation"
    ]
   },
   {
@@ -3062,10 +3053,7 @@
    "id": "dlg:sppeachw.dll:162",
    "kind": "dialog",
    "missing": [
-    "screenshot",
-    "defaults",
-    "validation",
-    "posting"
+    "validation"
    ]
   },
   {
@@ -5240,9 +5228,7 @@
    "id": "dlg:sppeachw.dll:836",
    "kind": "dialog",
    "missing": [
-    "defaults",
-    "validation",
-    "posting"
+    "validation"
    ]
   },
   {
@@ -12137,8 +12123,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-210-sales-orders.png"
     ],
     "tab_order": [
      "proven",
@@ -12168,7 +12154,7 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-57-tasks-quotes-submenu.png"
+     "p-211-quotes.png"
     ],
     "tab_order": [
      "proven",
@@ -12348,7 +12334,7 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-92-forms-tab-credit-memos.png"
+     "p-209-credit-memos.png"
     ],
     "tab_order": [
      "proven",
@@ -12407,8 +12393,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-212-proposals.png"
     ],
     "tab_order": [
      "proven",
@@ -21498,7 +21484,7 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-31-select-for-deposit.png"
+     "p-208-select-for-deposit.png"
     ],
     "tab_order": [
      "proven",
@@ -22697,16 +22683,16 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-210-sales-orders.png"
     ],
     "tab_order": [
      "proven",
      "51 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-210-sales-orders.png"
     ],
     "validation": [
      "gap",
@@ -22717,8 +22703,8 @@
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-210-sales-orders.png"
     ]
    }
   },
@@ -22728,15 +22714,15 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-57-tasks-quotes-submenu.png"
+     "p-211-quotes.png"
     ],
     "tab_order": [
      "proven",
      "56 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-211-quotes.png"
     ],
     "validation": [
      "gap",
@@ -22747,8 +22733,8 @@
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-211-quotes.png"
     ]
    }
   },
@@ -22908,15 +22894,15 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-92-forms-tab-credit-memos.png"
+     "p-209-credit-memos.png"
     ],
     "tab_order": [
      "proven",
      "53 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-209-credit-memos.png"
     ],
     "validation": [
      "gap",
@@ -22927,8 +22913,8 @@
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-209-credit-memos.png"
     ]
    }
   },
@@ -22967,16 +22953,16 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-212-proposals.png"
     ],
     "tab_order": [
      "proven",
      "52 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-212-proposals.png"
     ],
     "validation": [
      "gap",
@@ -22987,8 +22973,8 @@
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-212-proposals.png"
     ]
    }
   },
@@ -32058,15 +32044,15 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-31-select-for-deposit.png"
+     "p-208-select-for-deposit.png"
     ],
     "tab_order": [
      "proven",
      "15 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-208-select-for-deposit.png"
     ],
     "validation": [
      "gap",
@@ -32077,8 +32063,8 @@
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-208-select-for-deposit.png"
     ]
    }
   },

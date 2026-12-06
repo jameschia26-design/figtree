@@ -547,6 +547,216 @@
    ],
    "no_tax_column": "the purchase grid has no Tax column; the sales grid does",
    "posting": "saving a 500.00 bill raised Accounts Payable by 500.00 and the trial balance to 6,750.00 each side (p-166)"
+  },
+  "sppeachw.dll:160": {
+   "capture": "p-209-credit-memos.png",
+   "title_bar": "Credit Memos; window label reads Credit Memo",
+   "defaults": {
+    "Customer ID": "blank",
+    "Date": "the system date, long form",
+    "Credit No.": "blank",
+    "Return authorization": "blank",
+    "Apply to Invoice No.": "0.00",
+    "Apply to Sales": "0.00",
+    "Sales tax": "0.00",
+    "Freight": "0.00",
+    "Other applied receipts": "0.00",
+    "Credit total": "0.00",
+    "Credit applied to invoice": "0.00",
+    "Net credit due": "0.00",
+    "grid Tax column": "1"
+   },
+   "columns": [
+    "Quantity",
+    "Item",
+    "Description",
+    "Unit Price",
+    "Tax",
+    "Amount",
+    "Job"
+   ],
+   "toolbar": [
+    "Close",
+    "New",
+    "List",
+    "Save",
+    "Print",
+    "E-mail",
+    "Delete",
+    "Row",
+    "Serial No",
+    "Note",
+    "Journal",
+    "Event",
+    "Reports",
+    "Help"
+   ],
+   "posting": "a saved credit memo reduces Accounts Receivable and the income account it names"
+  },
+  "sppeachw.dll:149": {
+   "capture": "p-210-sales-orders.png",
+   "title_bar": "Sales Orders; window label reads Sales Order",
+   "defaults": {
+    "Customer ID": "blank",
+    "Date": "the system date",
+    "Ship by": "the system date",
+    "SO No.": "blank",
+    "Close SO": "unchecked",
+    "Drop ship": "unchecked",
+    "Ship via": "Airborne",
+    "Sales tax": "0.00",
+    "Freight": "0.00",
+    "Sales order total": "0.00",
+    "grid Tax column": "1"
+   },
+   "columns": [
+    "Quantity",
+    "Shipped",
+    "Item",
+    "Description",
+    "Unit Price",
+    "Tax",
+    "Amount",
+    "Job"
+   ],
+   "toolbar": [
+    "Close",
+    "New",
+    "List",
+    "Save",
+    "Print",
+    "E-mail",
+    "Delete",
+    "Row",
+    "Note",
+    "Journal",
+    "Event",
+    "Layout",
+    "Reports",
+    "Help"
+   ],
+   "posting": "an order posts nothing until it is converted to an invoice"
+  },
+  "sppeachw.dll:150": {
+   "capture": "p-211-quotes.png",
+   "title_bar": "Quotes; window label reads Quote",
+   "defaults": {
+    "Customer ID": "blank",
+    "Date": "the system date",
+    "Good thru": "thirty days after the quote date (Jan 5, 2027 for a Dec 6, 2026 quote)",
+    "Quote No.": "blank",
+    "Drop ship": "unchecked",
+    "Ship via": "Airborne",
+    "Sales tax": "0.00",
+    "Freight": "0.00",
+    "Quote total": "0.00",
+    "grid Tax column": "1"
+   },
+   "columns": [
+    "Quantity",
+    "Item",
+    "Description",
+    "Unit Price",
+    "Tax",
+    "Amount",
+    "Job"
+   ],
+   "toolbar": [
+    "Close",
+    "New",
+    "List",
+    "Save",
+    "Print",
+    "E-mail",
+    "Delete",
+    "Convert",
+    "Row",
+    "Note",
+    "Journal",
+    "Event",
+    "Layout",
+    "Reports",
+    "Help"
+   ],
+   "posting": "a quote posts nothing"
+  },
+  "sppeachw.dll:162": {
+   "capture": "p-212-proposals.png",
+   "title_bar": "Proposals; window label reads Proposal",
+   "defaults": {
+    "Customer ID": "blank",
+    "Date": "the system date",
+    "Complete by": "the system date",
+    "Proposal No.": "blank",
+    "Accept proposal": "unchecked",
+    "Drop ship": "unchecked",
+    "Close proposal": "unchecked",
+    "Ship via": "Airborne",
+    "Sales tax": "0.00",
+    "Freight": "0.00",
+    "Proposal total": "0.00",
+    "grid Tax column": "1"
+   },
+   "columns": [
+    "Quantity",
+    "Item",
+    "Description",
+    "Unit Price",
+    "Prev Billed Amt",
+    "Tax",
+    "Amount",
+    "Job"
+   ],
+   "toolbar": [
+    "Close",
+    "New",
+    "List",
+    "Save",
+    "Print",
+    "E-mail",
+    "Delete",
+    "Row",
+    "Note",
+    "Journal",
+    "Event",
+    "Layout",
+    "Reports",
+    "Help"
+   ],
+   "posting": "a proposal posts nothing until it is accepted and billed"
+  },
+  "sppeachw.dll:836": {
+   "capture": "p-208-select-for-deposit.png",
+   "title_bar": "Select for Deposit; window label reads Deposit",
+   "defaults": {
+    "Account ID": "1020 Checking Account",
+    "Deposit Ticket Date": "the system date",
+    "Deposit Ticket ID": "1",
+    "Total Cash": "0.00",
+    "Total Checks": "0.00",
+    "Total Other": "0.00",
+    "Total Deposit": "0.00"
+   },
+   "columns": [
+    "Date",
+    "Received From",
+    "Payment Method",
+    "Check/Ref No.",
+    "Amount",
+    "Deposit"
+   ],
+   "toolbar": [
+    "Close",
+    "New",
+    "Open",
+    "Save",
+    "Print",
+    "Delete",
+    "All",
+    "All",
+    "Help"
+   ],
+   "posting": "the saved deposit adds the total to the chosen bank account"
   }
  }
 }
