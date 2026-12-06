@@ -1159,7 +1159,7 @@ report:General Ledger/General Ledger,report,vm,General Ledger,General Ledger,spe
 report:General Ledger/General Ledger Trial Balance,report,vm,General Ledger,General Ledger Trial Balance,spec,Account balances as of the date or period you select.
 report:General Ledger/Transaction Detail Report,report,vm,General Ledger,Transaction Detail Report,spec,All transactions matching your search criteria.
 report:General Ledger/Working Trial Balance,report,vm,General Ledger,Working Trial Balance,spec,Worksheet to make adjustments to account balances.
-report:Accounts Receivable/Aged Receivables,report,vm,Accounts Receivable,Aged Receivables,spec,Customers with outstanding invoices sorted by aging category.
+report:Accounts Receivable/Aged Receivables,report,vm,Accounts Receivable,Aged Receivables,built,window opens from the company's own documents; golden in spec/goldens
 report:Accounts Receivable/Cash Receipts Journal,report,vm,Accounts Receivable,Cash Receipts Journal,spec,Money received from customers displayed in journal format (showing debits and cr
 report:Accounts Receivable/Contact List,report,vm,Accounts Receivable,Contact List,spec,"Contact information for each customer, including contact name, phone number, job"
 report:Accounts Receivable/Customer Ledgers,report,vm,Accounts Receivable,Customer Ledgers,spec,Customers with detail transaction information and outstanding balances.
@@ -1177,7 +1177,7 @@ report:Accounts Receivable/Prospect List,report,vm,Accounts Receivable,Prospect 
 report:Accounts Receivable/Quote Register,report,vm,Accounts Receivable,Quote Register,spec,"Quote list showing quote date, quote-good-thru date, customer name, and quote am"
 report:Accounts Receivable/Sales Backorder Report,report,vm,Accounts Receivable,Sales Backorder Report,spec,Items on open sales orders and proposals. Can include drop shipments.
 report:Accounts Payable/1099 Vendor Report,report,vm,Accounts Payable,1099 Vendor Report,spec,1099 vendor information with transaction amounts.
-report:Accounts Payable/Aged Payables,report,vm,Accounts Payable,Aged Payables,spec,Vendors with outstanding invoices sorted by aging category.
+report:Accounts Payable/Aged Payables,report,vm,Accounts Payable,Aged Payables,built,window opens from the company's own documents; golden in spec/goldens
 report:Accounts Payable/Cash Disbursements Journal,report,vm,Accounts Payable,Cash Disbursements Journal,spec,Payments displayed in journal format (showing debits and credits).
 report:Accounts Payable/Cash Requirements,report,vm,Accounts Payable,Cash Requirements,spec,Bills you need to pay as of a date you select. Includes discounts and aging info
 report:Accounts Payable/Check Register,report,vm,Accounts Payable,Check Register,spec,Checks that are printed and unprinted (including payroll checks).
@@ -1187,7 +1187,7 @@ report:Accounts Payable/Purchase Journal,report,vm,Accounts Payable,Purchase Jou
 report:Accounts Payable/Purchase Order Journal,report,vm,Accounts Payable,Purchase Order Journal,spec,Purchase orders displayed in journal format (showing debits and credits).
 report:Accounts Payable/Purchase Order Register,report,vm,Accounts Payable,Purchase Order Register,spec,Purchase orders listed with amounts and good-thru date.
 report:Accounts Payable/Purchase Order Report,report,vm,Accounts Payable,Purchase Order Report,spec,"Purchase order information including quantity ordered, quantity received, and qu"
-report:Accounts Payable/Vendor Ledgers,report,vm,Accounts Payable,Vendor Ledgers,spec,Vendor transactions and balance.
+report:Accounts Payable/Vendor Ledgers,report,vm,Accounts Payable,Vendor Ledgers,built,window opens from the company's own documents; golden in spec/goldens
 report:Accounts Payable/Vendor List,report,vm,Accounts Payable,Vendor List,spec,"Vendor's contact person, telephone number, and tax ID number. The Vendor Master "
 report:Accounts Payable/Vendor Management Detail,report,vm,Accounts Payable,Vendor Management Detail,spec,Invoices that are due with vendor terms and balance information.
 report:Accounts Payable/Vendor Master File List,report,vm,Accounts Payable,Vendor Master File List,spec,Detail information for every vendor.

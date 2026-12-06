@@ -10,5 +10,17 @@
  "screen:vendor-defaults": {
   "status": "built",
   "notes": "window built from the capture with the same tabs and starting values; see spec/behaviour/observed.json"
+ },
+ "report:Accounts Payable/Aged Payables": {
+  "status": "built",
+  "notes": "window opens from the company's own documents; golden in spec/goldens"
+ },
+ "report:Accounts Receivable/Aged Receivables": {
+  "status": "built",
+  "notes": "window opens from the company's own documents; golden in spec/goldens"
+ },
+ "report:Accounts Payable/Vendor Ledgers": {
+  "status": "built",
+  "notes": "window opens from the company's own documents; golden in spec/goldens"
  }
 }
