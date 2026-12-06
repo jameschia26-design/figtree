@@ -1,0 +1,222 @@
+{
+ "source": "transcriptions of captures/p-*.png (synthetic fixture); no vendor files copied",
+ "menubar": [
+  {
+   "text": "File",
+   "kind": "submenu",
+   "captured": false,
+   "items": []
+  },
+  {
+   "text": "Edit",
+   "kind": "submenu",
+   "captured": false,
+   "items": []
+  },
+  {
+   "text": "Lists",
+   "kind": "submenu",
+   "captured": false,
+   "items": []
+  },
+  {
+   "text": "Maintain",
+   "kind": "submenu",
+   "captured": false,
+   "items": []
+  },
+  {
+   "text": "Tasks",
+   "captured": true,
+   "source": "captures/p-27-tasks-menu-clean.png",
+   "items": [
+    {
+     "text": "Quotes/Sales Orders/Proposals",
+     "kind": "submenu",
+     "captured": false
+    },
+    {
+     "text": "Sales/Invoicing...",
+     "kind": "item"
+    },
+    {
+     "text": "Shipments",
+     "kind": "submenu",
+     "captured": false
+    },
+    {
+     "text": "Receipts...",
+     "kind": "item"
+    },
+    {
+     "text": "Finance Charge...",
+     "kind": "item"
+    },
+    {
+     "text": "Select for Deposit...",
+     "kind": "item",
+     "disabled": true
+    },
+    {
+     "text": "Credit Memos...",
+     "kind": "item"
+    },
+    {
+     "text": "",
+     "kind": "separator"
+    },
+    {
+     "text": "Select for Purchase Orders...",
+     "kind": "item"
+    },
+    {
+     "text": "Purchase Orders...",
+     "kind": "item"
+    },
+    {
+     "text": "Purchases/Receive Inventory...",
+     "kind": "item"
+    },
+    {
+     "text": "Bills",
+     "kind": "submenu",
+     "captured": false
+    },
+    {
+     "text": "Select for Payment",
+     "kind": "submenu",
+     "captured": false
+    },
+    {
+     "text": "Payments...",
+     "kind": "item"
+    },
+    {
+     "text": "Write Checks...",
+     "kind": "item"
+    },
+    {
+     "text": "Transmit Electronic Payments...",
+     "kind": "item",
+     "disabled": true
+    },
+    {
+     "text": "Vendor Credit Memos...",
+     "kind": "item"
+    },
+    {
+     "text": "",
+     "kind": "separator"
+    },
+    {
+     "text": "Account Register...",
+     "kind": "item"
+    },
+    {
+     "text": "",
+     "kind": "separator"
+    },
+    {
+     "text": "Time/Expense",
+     "kind": "submenu",
+     "captured": false
+    },
+    {
+     "text": "Select for Payroll Entry...",
+     "kind": "item"
+    },
+    {
+     "text": "Payroll Entry...",
+     "kind": "item"
+    },
+    {
+     "text": "",
+     "kind": "separator"
+    },
+    {
+     "text": "General Journal Entry...",
+     "kind": "item"
+    },
+    {
+     "text": "",
+     "kind": "separator"
+    },
+    {
+     "text": "Inventory Adjustments...",
+     "kind": "item"
+    },
+    {
+     "text": "Assemblies",
+     "kind": "submenu",
+     "captured": false
+    },
+    {
+     "text": "",
+     "kind": "separator"
+    },
+    {
+     "text": "Account Reconciliation...",
+     "kind": "item"
+    },
+    {
+     "text": "Void Checks...",
+     "kind": "item"
+    },
+    {
+     "text": "Write Letters",
+     "kind": "submenu",
+     "captured": false
+    },
+    {
+     "text": "Action Items...",
+     "kind": "item"
+    },
+    {
+     "text": "",
+     "kind": "separator"
+    },
+    {
+     "text": "System",
+     "kind": "submenu",
+     "captured": false
+    }
+   ]
+  },
+  {
+   "text": "Analysis",
+   "kind": "submenu",
+   "captured": false,
+   "items": []
+  },
+  {
+   "text": "Options",
+   "kind": "submenu",
+   "captured": false,
+   "items": []
+  },
+  {
+   "text": "Reports & Forms",
+   "kind": "submenu",
+   "captured": false,
+   "items": []
+  },
+  {
+   "text": "Services",
+   "kind": "submenu",
+   "captured": false,
+   "items": []
+  },
+  {
+   "text": "Window",
+   "kind": "submenu",
+   "captured": false,
+   "items": []
+  },
+  {
+   "text": "Help",
+   "kind": "submenu",
+   "captured": false,
+   "items": []
+  }
+ ]
+}
