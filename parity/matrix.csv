@@ -55,7 +55,7 @@ dlg:pawlegacy.dll:151,dialog,pawlegacy.dll,151,Convert Quote,spec,"290x75, 9 con
 dlg:pawlegacy.dll:152,dialog,pawlegacy.dll,152,Set Up Accounting Periods,spec,"368x171, 20 controls"
 dlg:pawlegacy.dll:153,dialog,pawlegacy.dll,153,General Ledger Defaults,spec,"330x212, 11 controls"
 dlg:pawlegacy.dll:154,dialog,pawlegacy.dll,154,Find on Report,spec,"263x106, 11 controls"
-dlg:pawlegacy.dll:155,dialog,pawlegacy.dll,155,Report Groups,spec,"328x188, 16 controls"
+dlg:pawlegacy.dll:155,dialog,pawlegacy.dll,155,Report Groups,built,"crates/figtree-app/src/selector.rs shows the category and its own heading line, as capture p-56 does"
 dlg:pawlegacy.dll:160,dialog,pawlegacy.dll,160,Credit Memos,spec,"623x291, 83 controls"
 dlg:pawlegacy.dll:161,dialog,pawlegacy.dll,161,Vendor Credit Memos,spec,"623x278, 70 controls"
 dlg:pawlegacy.dll:162,dialog,pawlegacy.dll,162,Proposals,spec,"580x275, 82 controls"
@@ -407,7 +407,7 @@ dlg:sppeachw.dll:151,dialog,sppeachw.dll,151,Convert Quote,spec,"290x75, 9 contr
 dlg:sppeachw.dll:152,dialog,sppeachw.dll,152,Set Up Accounting Periods,spec,"368x171, 20 controls"
 dlg:sppeachw.dll:153,dialog,sppeachw.dll,153,General Ledger Defaults,spec,"330x212, 11 controls"
 dlg:sppeachw.dll:154,dialog,sppeachw.dll,154,Find on Report,spec,"263x106, 11 controls"
-dlg:sppeachw.dll:155,dialog,sppeachw.dll,155,Report Groups,spec,"328x188, 16 controls"
+dlg:sppeachw.dll:155,dialog,sppeachw.dll,155,Report Groups,built,"crates/figtree-app/src/selector.rs shows the category and its own heading line, as capture p-56 does"
 dlg:sppeachw.dll:160,dialog,sppeachw.dll,160,Credit Memos,spec,"623x291, 83 controls"
 dlg:sppeachw.dll:161,dialog,sppeachw.dll,161,Vendor Credit Memos,spec,"623x278, 70 controls"
 dlg:sppeachw.dll:162,dialog,sppeachw.dll,162,Proposals,spec,"580x275, 82 controls"
@@ -889,44 +889,44 @@ view:TEVIEW1,view,Pchapp32.dll,TEVIEW1,Employee/Vendor,spec,"58 fields, 13 filte
 view:TEVIEW2I,view,Pchapp32.dll,TEVIEW2I,Employee/Vendor,spec,"23 fields, 5 filters"
 view:TEVIEW3I,view,Pchapp32.dll,TEVIEW3I,Employee/Vendor,spec,"16 fields, 5 filters"
 view:TSVIEW1,view,Pchapp32.dll,TSVIEW1,Not Used,spec,"1 fields, 0 filters"
-form:APC01130.FRM,form,Data1.cab,APC01130.FRM,"ANSI Compliant Format.  Use for A/P, includes accounts payab",spec,60 items
-form:APC01132.FRM,form,Data1.cab,APC01132.FRM,"ANSI Compliant Format.  Use for A/P, includes accounts payab",spec,111 items
-form:APC01133.FRM,form,Data1.cab,APC01133.FRM,ANSI Compliant Format. Use with preprinted laser A/P checks.,spec,139 items
-form:APC01134.FRM,form,Data1.cab,APC01134.FRM,ANSI Compliant Format. Use with preprinted 7-inch continuous,spec,74 items
-form:APD01000.FRM,form,Data1.cab,APD01000.FRM,ANSI Compliant Format.  Includes full accounts payable item ,spec,84 items
-form:APD01001.FRM,form,Data1.cab,APD01001.FRM,ANSI Compliant Format.  Includes full accounts payable item ,spec,157 items
-form:CCM01031.FRM,form,Data1.cab,CCM01031.FRM,Use with plain paper.,spec,138 items
-form:CCM01032.FRM,form,Data1.cab,CCM01032.FRM,This credit memo can be printed on plain paper and prints fa,spec,143 items
-form:CLB01001.FRM,form,Data1.cab,CLB01001.FRM,Prints mailing labels using the bill to address of customers,spec,10 items
-form:CLB01002.FRM,form,Data1.cab,CLB01002.FRM,Prints customer labels using the bill to address. 30 labels ,spec,30 items
-form:CLB01030.FRM,form,Data1.cab,CLB01030.FRM,Prints the #1 Ship To Address for customers.,spec,10 items
-form:CLB01031.FRM,form,Data1.cab,CLB01031.FRM,Use these labels with continuous feed labels.,spec,1 items
-form:COL01001.FRM,form,Data1.cab,COL01001.FRM,Prints collection letters with firm tone for customers with ,spec,15 items
-form:COL01002.FRM,form,Data1.cab,COL01002.FRM,Prints collection letters with medium tone for customers wit,spec,15 items
-form:COL01003.FRM,form,Data1.cab,COL01003.FRM,Prints collection letters for customers with accounts that a,spec,14 items
-form:COL01004.FRM,form,Data1.cab,COL01004.FRM,Prints collection letters for customers with accounts more t,spec,14 items
-form:COL01005.FRM,form,Data1.cab,COL01005.FRM,Prints collection letters with soft tone for customers with ,spec,14 items
-form:DEP01000.FRM,form,Data1.cab,DEP01000.FRM,Enter deposits into Figtree as usual then automatically prin,spec,112 items
-form:ELB01001.FRM,form,Data1.cab,ELB01001.FRM,Prints mailing labels for employees that were entered in mai,spec,10 items
-form:ELB01002.FRM,form,Data1.cab,ELB01002.FRM,Prints mailing labels for employees in a standard 3 x 10 lab,spec,30 items
-form:INV01031.FRM,form,Data1.cab,INV01031.FRM,Use with plain paper.,spec,151 items
-form:INV01032.FRM,form,Data1.cab,INV01032.FRM,Use with preprinted invoice forms that include ship to addre,spec,133 items
-form:INV01033.FRM,form,Data1.cab,INV01033.FRM,Prints on plain paper. No ship to address or ship via fields,spec,145 items
-form:INV01034.FRM,form,Data1.cab,INV01034.FRM,This can be printed on plain paper and prints faster than ot,spec,167 items
-form:INV01037.FRM,form,Data1.cab,INV01037.FRM,"Use service invoices when invoicing for services only, not i",spec,53 items
-form:INV01039.FRM,form,Data1.cab,INV01039.FRM,Use with plain paper and Service Invoice entry screen.,spec,82 items
-form:INV01042.FRM,form,Data1.cab,INV01042.FRM,Use with Plain Paper. Includes Freight.,spec,153 items
-form:INV01043.FRM,form,Data1.cab,INV01043.FRM,Use with preprinted forms that include ship to address and f,spec,130 items
-form:INV01044.FRM,form,Data1.cab,INV01044.FRM,This can be printed on plain paper and prints faster than ot,spec,154 items
-form:INV01048.FRM,form,Data1.cab,INV01048.FRM,Print negative invoices (credits) on this form.  Form is ide,spec,143 items
-form:INV01049.FRM,form,Data1.cab,INV01049.FRM,Print negative invoices (credits) on this form -- can be pri,spec,143 items
-form:RCP01002.FRM,form,Data1.cab,RCP01002.FRM,Perforated for easy tearing and consecutively numbered to en,spec,146 items
-form:STM01030.FRM,form,Data1.cab,STM01030.FRM,Use Figtree form POLS21 (laser) or POS21 (continuous). Compa,spec,179 items
-form:STM01031.FRM,form,Data1.cab,STM01031.FRM,Use with plain paper.,spec,194 items
-form:STM01032.FRM,form,Data1.cab,STM01032.FRM,Use to print Statements with plain paper. This format prints,spec,211 items
-form:VLB01000.FRM,form,Data1.cab,VLB01000.FRM,Prints labels for your vendor's billing address.,spec,10 items
-form:VLB01002.FRM,form,Data1.cab,VLB01002.FRM,Prints vendor address labels in a standard 3 x 10 label form,spec,30 items
-form:VLB01030.FRM,form,Data1.cab,VLB01030.FRM,"Use this with continuous feed labels (1"")",spec,1 items
+form:APC01130.FRM,form,Data1.cab,APC01130.FRM,"ANSI Compliant Format.  Use for A/P, includes accounts payab",built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:APC01132.FRM,form,Data1.cab,APC01132.FRM,"ANSI Compliant Format.  Use for A/P, includes accounts payab",built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:APC01133.FRM,form,Data1.cab,APC01133.FRM,ANSI Compliant Format. Use with preprinted laser A/P checks.,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:APC01134.FRM,form,Data1.cab,APC01134.FRM,ANSI Compliant Format. Use with preprinted 7-inch continuous,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:APD01000.FRM,form,Data1.cab,APD01000.FRM,ANSI Compliant Format.  Includes full accounts payable item ,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:APD01001.FRM,form,Data1.cab,APD01001.FRM,ANSI Compliant Format.  Includes full accounts payable item ,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:CCM01031.FRM,form,Data1.cab,CCM01031.FRM,Use with plain paper.,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:CCM01032.FRM,form,Data1.cab,CCM01032.FRM,This credit memo can be printed on plain paper and prints fa,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:CLB01001.FRM,form,Data1.cab,CLB01001.FRM,Prints mailing labels using the bill to address of customers,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:CLB01002.FRM,form,Data1.cab,CLB01002.FRM,Prints customer labels using the bill to address. 30 labels ,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:CLB01030.FRM,form,Data1.cab,CLB01030.FRM,Prints the #1 Ship To Address for customers.,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:CLB01031.FRM,form,Data1.cab,CLB01031.FRM,Use these labels with continuous feed labels.,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:COL01001.FRM,form,Data1.cab,COL01001.FRM,Prints collection letters with firm tone for customers with ,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:COL01002.FRM,form,Data1.cab,COL01002.FRM,Prints collection letters with medium tone for customers wit,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:COL01003.FRM,form,Data1.cab,COL01003.FRM,Prints collection letters for customers with accounts that a,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:COL01004.FRM,form,Data1.cab,COL01004.FRM,Prints collection letters for customers with accounts more t,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:COL01005.FRM,form,Data1.cab,COL01005.FRM,Prints collection letters with soft tone for customers with ,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:DEP01000.FRM,form,Data1.cab,DEP01000.FRM,Enter deposits into Figtree as usual then automatically prin,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:ELB01001.FRM,form,Data1.cab,ELB01001.FRM,Prints mailing labels for employees that were entered in mai,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:ELB01002.FRM,form,Data1.cab,ELB01002.FRM,Prints mailing labels for employees in a standard 3 x 10 lab,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:INV01031.FRM,form,Data1.cab,INV01031.FRM,Use with plain paper.,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:INV01032.FRM,form,Data1.cab,INV01032.FRM,Use with preprinted invoice forms that include ship to addre,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:INV01033.FRM,form,Data1.cab,INV01033.FRM,Prints on plain paper. No ship to address or ship via fields,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:INV01034.FRM,form,Data1.cab,INV01034.FRM,This can be printed on plain paper and prints faster than ot,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:INV01037.FRM,form,Data1.cab,INV01037.FRM,"Use service invoices when invoicing for services only, not i",built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:INV01039.FRM,form,Data1.cab,INV01039.FRM,Use with plain paper and Service Invoice entry screen.,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:INV01042.FRM,form,Data1.cab,INV01042.FRM,Use with Plain Paper. Includes Freight.,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:INV01043.FRM,form,Data1.cab,INV01043.FRM,Use with preprinted forms that include ship to address and f,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:INV01044.FRM,form,Data1.cab,INV01044.FRM,This can be printed on plain paper and prints faster than ot,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:INV01048.FRM,form,Data1.cab,INV01048.FRM,Print negative invoices (credits) on this form.  Form is ide,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:INV01049.FRM,form,Data1.cab,INV01049.FRM,Print negative invoices (credits) on this form -- can be pri,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:RCP01002.FRM,form,Data1.cab,RCP01002.FRM,Perforated for easy tearing and consecutively numbered to en,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:STM01030.FRM,form,Data1.cab,STM01030.FRM,Use Figtree form POLS21 (laser) or POS21 (continuous). Compa,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:STM01031.FRM,form,Data1.cab,STM01031.FRM,Use with plain paper.,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:STM01032.FRM,form,Data1.cab,STM01032.FRM,Use to print Statements with plain paper. This format prints,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:VLB01000.FRM,form,Data1.cab,VLB01000.FRM,Prints labels for your vendor's billing address.,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:VLB01002.FRM,form,Data1.cab,VLB01002.FRM,Prints vendor address labels in a standard 3 x 10 label form,built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
+form:VLB01030.FRM,form,Data1.cab,VLB01030.FRM,"Use this with continuous feed labels (1"")",built,crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone
 menu:File,menu,capture,File,File,captured,30 items
 menu:File/Open Company...,menu,capture,File/Open Company...,Open Company...,captured,item
 menu:File/Open Previous Company,menu,capture,File/Open Previous Company,Open Previous Company,captured,submenu

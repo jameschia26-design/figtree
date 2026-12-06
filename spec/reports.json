@@ -151,7 +151,8 @@
    "Tickets Used in Invoicing",
    "Tickets by Item ID",
    "Time Ticket Register"
-  ]
+  ],
+  "Report Groups": []
  },
  "counts": {
   "Account Reconciliation": 6,
@@ -180,5 +181,8 @@
   "Company Reports",
   "Crystal Reports",
   "Report Groups"
- ]
+ ],
+ "category_titles": {
+  "Report Groups": "Report Groups: Customized Groups of Reports"
+ }
 }

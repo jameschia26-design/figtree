@@ -11,6 +11,11 @@ use serde::Deserialize;
 pub struct ReportCatalogue {
     pub categories: std::collections::BTreeMap<String, Vec<String>>,
     pub category_order: Vec<String>,
+    /// The heading a category prints above its list, where the reference shows
+    /// one. Report Groups carries "Report Groups: Customized Groups of Reports"
+    /// (capture p-56).
+    #[serde(default)]
+    pub category_titles: std::collections::BTreeMap<String, String>,
 }
 
 impl ReportCatalogue {
@@ -33,6 +38,10 @@ impl ReportCatalogue {
 
     pub fn reports(&self, category: &str) -> Vec<String> {
         self.categories.get(category).cloned().unwrap_or_default()
+    }
+
+    pub fn title(&self, category: &str) -> Option<&String> {
+        self.category_titles.get(category)
     }
 }
 
@@ -209,6 +218,9 @@ pub fn draw(
                 }
             }
         });
+    if let Some(title) = catalogue.title(&category) {
+        ui.label(title.clone());
+    }
     let reports = catalogue.reports(&category);
     egui::ScrollArea::vertical().show(ui, |ui| {
         for (index, name) in reports.iter().enumerate() {

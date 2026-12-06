@@ -206,5 +206,165 @@
  "dlg:sppeachw.dll:415": {
   "status": "built",
   "notes": "crates/figtree-app/src/action_items.rs from capture p-34; tabs, filter line, columns and the day banner are in place, the grid stays empty because nothing records alerts yet"
+ },
+ "form:APC01130.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:APC01132.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:APC01133.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:APC01134.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:APD01000.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:APD01001.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:CCM01031.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:CCM01032.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:CLB01001.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:CLB01002.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:CLB01030.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:CLB01031.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:COL01001.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:COL01002.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:COL01003.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:COL01004.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:COL01005.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:DEP01000.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:ELB01001.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:ELB01002.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:INV01031.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:INV01032.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:INV01033.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:INV01034.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:INV01037.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:INV01039.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:INV01042.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:INV01043.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:INV01044.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:INV01048.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:INV01049.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:RCP01002.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:STM01030.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:STM01031.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:STM01032.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:VLB01000.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:VLB01002.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "form:VLB01030.FRM": {
+  "status": "built",
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone"
+ },
+ "dlg:pawlegacy.dll:155": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/selector.rs shows the category and its own heading line, as capture p-56 does"
+ },
+ "dlg:sppeachw.dll:155": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/selector.rs shows the category and its own heading line, as capture p-56 does"
  }
 }

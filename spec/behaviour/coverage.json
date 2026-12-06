@@ -12,14 +12,14 @@
    "gap": 63
   },
   "defaults": {
-   "proven": 60,
+   "proven": 62,
    "n/a": 1062,
-   "gap": 486
+   "gap": 484
   },
   "validation": {
-   "proven": 23,
+   "proven": 25,
    "n/a": 1062,
-   "gap": 523
+   "gap": 521
   },
   "keyboard": {
    "proven": 935,
@@ -27,9 +27,9 @@
    "gap": 68
   },
   "posting": {
-   "proven": 49,
+   "proven": 51,
    "n/a": 1407,
-   "gap": 152
+   "gap": 150
   }
  },
  "gaps": [
@@ -423,15 +423,6 @@
    "kind": "dialog",
    "missing": [
     "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:155",
-   "kind": "dialog",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
    ]
   },
   {
@@ -2899,15 +2890,6 @@
    "kind": "dialog",
    "missing": [
     "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:155",
-   "kind": "dialog",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
    ]
   },
   {
@@ -12130,20 +12112,20 @@
      "11 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-56-report-groups-empty.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-56-report-groups-empty.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-56-report-groups-empty.png"
     ]
    }
   },
@@ -22690,20 +22672,20 @@
      "11 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-56-report-groups-empty.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-56-report-groups-empty.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-56-report-groups-empty.png"
     ]
    }
   },

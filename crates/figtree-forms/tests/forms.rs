@@ -366,3 +366,22 @@ fn rebrand_applies_to_bound_values_and_labels() {
     assert!(text.contains("Figtree"), "{text}");
     assert!(!text.contains("Peachtree"), "{text}");
 }
+
+#[test]
+fn every_extracted_form_lays_out_and_renders() {
+    let forms = load(&spec()).expect("forms");
+    assert_eq!(forms.len(), 38, "the install CD holds 38 forms");
+    let rebrand = rebrand();
+    for (name, form) in &forms {
+        let doc = layout(name, form, &FieldSource::new(), &LayoutOptions::default());
+        assert!(!doc.pages.is_empty(), "{name} laid out no page");
+        let text = render_text(&doc, &rebrand);
+        assert!(!text.trim().is_empty(), "{name} rendered no text");
+        let svg = render_svg(&doc, &rebrand);
+        assert!(!svg.is_empty(), "{name} rendered no SVG");
+        assert!(
+            !text.to_lowercase().contains("peachtree"),
+            "{name} still names the vendor"
+        );
+    }
+}

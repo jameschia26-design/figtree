@@ -1,0 +1,34 @@
+{
+ "source": "Select a Report or Form with the Report Groups category chosen",
+ "capture": "p-56-report-groups-empty.png",
+ "categories": [
+  "Accounts Receivable",
+  "Accounts Payable",
+  "Payroll",
+  "General Ledger",
+  "Financial Statements",
+  "Inventory",
+  "Job Reports",
+  "Account Reconciliation",
+  "Time/Expense Reports",
+  "Company Reports",
+  "Crystal Reports",
+  "Report Groups"
+ ],
+ "report_groups_title": "Report Groups: Customized Groups of Reports",
+ "toolbar": [
+  "Close",
+  "Delete",
+  "Group",
+  "Print",
+  "Display",
+  "Options",
+  "Columns",
+  "Fonts",
+  "Send To",
+  "Styles",
+  "Copy",
+  "Help"
+ ],
+ "notes": "the category has its own heading line, and no groups are defined in the fixture company"
+}

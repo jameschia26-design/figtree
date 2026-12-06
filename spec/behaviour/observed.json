@@ -1510,6 +1510,32 @@
     "nothing ticked": "Save refuses while no receipt is ticked"
    },
    "posting": "the ticket moves the ticked receipts into the account it names"
+  },
+  "sppeachw.dll:155": {
+   "capture": "p-56-report-groups-empty.png",
+   "defaults": {
+    "Reports tab": "categories on the left in the reference's order, twelve of them",
+    "Report Groups": "its pane prints the heading Report Groups: Customized Groups of Reports and, with no groups defined, no rows",
+    "toolbar": "Close, Delete, Group, Print, Display, Options, Columns, Fonts, Send To, Styles, Copy, Help",
+    "Display": "greyed until a report or group is chosen"
+   },
+   "validation": {
+    "no groups": "the pane stays empty; nothing is invented"
+   },
+   "posting": "none; the window only chooses what to display"
+  },
+  "pawlegacy.dll:155": {
+   "capture": "p-56-report-groups-empty.png",
+   "defaults": {
+    "Reports tab": "categories on the left in the reference's order, twelve of them",
+    "Report Groups": "its pane prints the heading Report Groups: Customized Groups of Reports and, with no groups defined, no rows",
+    "toolbar": "Close, Delete, Group, Print, Display, Options, Columns, Fonts, Send To, Styles, Copy, Help",
+    "Display": "greyed until a report or group is chosen"
+   },
+   "validation": {
+    "no groups": "the pane stays empty; nothing is invented"
+   },
+   "posting": "none; the window only chooses what to display"
   }
  }
 }
