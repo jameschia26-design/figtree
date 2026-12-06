@@ -434,7 +434,7 @@ dlg:sppeachw.dll:218,dialog,sppeachw.dll,218,Data File Statistics,spec,"280x300,
 dlg:sppeachw.dll:219,dialog,sppeachw.dll,219,Error Detected on Customer Invoice,spec,"220x200, 65 controls"
 dlg:sppeachw.dll:2201,dialog,sppeachw.dll,2201,Technical Support,spec,"326x293, 45 controls"
 dlg:sppeachw.dll:222,dialog,sppeachw.dll,222,,spec,"273x69, 5 controls"
-dlg:sppeachw.dll:228,dialog,sppeachw.dll,228,Account Reconciliation,spec,"635x253, 82 controls"
+dlg:sppeachw.dll:228,dialog,sppeachw.dll,228,Account Reconciliation,built,"crates/figtree-app/src/reconcile.rs from capture p-207; cleared counts, Range, difference and the reference refusal"
 dlg:sppeachw.dll:230,dialog,sppeachw.dll,230,,spec,"385x165, 16 controls"
 dlg:sppeachw.dll:236,dialog,sppeachw.dll,236,Print Forms 1099,spec,"188x94, 11 controls"
 dlg:sppeachw.dll:2437,dialog,sppeachw.dll,2437,Archive Company,spec,"416x158, 10 controls"

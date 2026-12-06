@@ -1,0 +1,256 @@
+//! Account Reconciliation: the window that marks register lines cleared and
+//! proves the statement agrees with the books.
+//!
+//! The panel wording and column set come from capture p-207. The arithmetic is
+//! `figtree_core::bankrec`, so the window never decides on its own.
+
+use figtree_core::bankrec::{ReconcileError, Reconciliation, RegisterLine};
+use figtree_core::money::Cents;
+
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct ReconcileView {
+    pub account: String,
+    pub description: String,
+    pub statement_date: String,
+    pub statement_balance: String,
+    pub lines: Vec<ReconcileLine>,
+    /// The refusal the window shows when OK cannot save.
+    pub notice: Option<String>,
+}
+
+/// One row of the reconciliation grid.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ReconcileLine {
+    pub id: uuid::Uuid,
+    pub reference: String,
+    pub payee: String,
+    pub date: String,
+    /// Positive is a deposit, negative a payment, matching `bankrec`.
+    pub amount: Cents,
+    pub cleared: bool,
+}
+
+impl ReconcileView {
+    pub fn new(account: String, description: String, statement_date: String) -> Self {
+        Self {
+            account,
+            description,
+            statement_date,
+            statement_balance: String::new(),
+            lines: Vec::new(),
+            notice: None,
+        }
+    }
+
+    /// The two headings the reference prints over the grid.
+    pub fn cleared_counts(&self) -> (String, String) {
+        let deposits: Cents = self
+            .lines
+            .iter()
+            .filter(|line| line.cleared && line.amount > Cents::ZERO)
+            .fold(Cents::ZERO, |sum, line| sum + line.amount);
+        let checks: Cents = self
+            .lines
+            .iter()
+            .filter(|line| line.cleared && line.amount < Cents::ZERO)
+            .fold(Cents::ZERO, |sum, line| sum - line.amount);
+        (
+            format!(
+                "Checks and Bank Debits - Cleared {} for {}",
+                self.lines
+                    .iter()
+                    .filter(|l| l.cleared && l.amount < Cents::ZERO)
+                    .count(),
+                checks.display()
+            ),
+            format!(
+                "Deposits and Bank Credits - Cleared {} for {}",
+                self.lines
+                    .iter()
+                    .filter(|l| l.cleared && l.amount > Cents::ZERO)
+                    .count(),
+                deposits.display()
+            ),
+        )
+    }
+
+    /// The reconciliation this window would save, from what is on screen.
+    pub fn reconciliation(&self) -> Reconciliation {
+        let mut reconciliation = Reconciliation::new(
+            &self.account,
+            &self.statement_date,
+            self.statement_balance(),
+        );
+        for line in &self.lines {
+            reconciliation.add_line(RegisterLine {
+                id: line.id,
+                date: line.date.clone(),
+                amount: line.amount,
+                cleared: line.cleared,
+            });
+        }
+        reconciliation
+    }
+
+    pub fn statement_balance(&self) -> Cents {
+        Cents::from_str_amount(self.statement_balance.trim()).unwrap_or(Cents::ZERO)
+    }
+
+    /// Marks every line on or before the statement date cleared, as Range does.
+    pub fn clear_through_statement_date(&mut self) {
+        let mut reconciliation = self.reconciliation();
+        reconciliation.clear_through_statement_date();
+        let cleared: std::collections::BTreeSet<uuid::Uuid> = reconciliation
+            .lines
+            .iter()
+            .filter(|l| l.cleared)
+            .map(|l| l.id)
+            .collect();
+        for line in &mut self.lines {
+            line.cleared = cleared.contains(&line.id);
+        }
+    }
+
+    /// The reference's own refusal when the window does not balance.
+    pub fn finish(&self) -> Result<Cents, String> {
+        match self.reconciliation().finish() {
+            Ok(result) => Ok(result.difference),
+            Err(ReconcileError::Outstanding { .. }) => {
+                Err("The reconciliation is not in balance.".to_string())
+            }
+            Err(error) => Err(error.to_string()),
+        }
+    }
+}
+
+pub fn draw_reconcile(ui: &mut egui::Ui, view: &mut ReconcileView) {
+    egui::Grid::new("reconcile-head")
+        .num_columns(2)
+        .show(ui, |ui| {
+            ui.label("Account to Reconcile");
+            ui.label(format!("{} {}", view.account, view.description));
+            ui.end_row();
+            ui.label("Statement Date");
+            ui.text_edit_singleline(&mut view.statement_date);
+            ui.end_row();
+            ui.label("Statement Ending Balance");
+            ui.text_edit_singleline(&mut view.statement_balance);
+            ui.end_row();
+        });
+    let (checks, deposits) = view.cleared_counts();
+    ui.label(checks);
+    ui.label(deposits);
+    ui.separator();
+    egui::Grid::new("reconcile-grid")
+        .num_columns(5)
+        .striped(true)
+        .show(ui, |ui| {
+            for heading in [
+                "Status",
+                "Reference",
+                "Deposit/Bank Credit",
+                "Check/Bank Debit",
+                "Payees/Description",
+            ] {
+                ui.strong(heading);
+            }
+            ui.end_row();
+            for line in &mut view.lines {
+                ui.checkbox(&mut line.cleared, "");
+                ui.label(line.reference.clone());
+                ui.label(if line.amount > Cents::ZERO {
+                    line.amount.display()
+                } else {
+                    String::new()
+                });
+                ui.label(if line.amount < Cents::ZERO {
+                    (Cents::ZERO - line.amount).display()
+                } else {
+                    String::new()
+                });
+                ui.label(format!("{} {}", line.date, line.payee));
+                ui.end_row();
+            }
+        });
+    if let Some(notice) = &view.notice {
+        ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), notice.clone());
+    }
+    let result = view.reconciliation().evaluate();
+    ui.separator();
+    ui.horizontal(|ui| {
+        ui.label("Statement Ending Balance");
+        ui.label(view.statement_balance().display());
+        ui.label("Unreconciled Difference");
+        ui.label(result.difference.display());
+    });
+    ui.horizontal(|ui| {
+        if ui.button("Range").clicked() {
+            view.clear_through_statement_date();
+        }
+        if ui.button("OK").clicked() {
+            view.notice = view.finish().err();
+        }
+    });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn view() -> ReconcileView {
+        let mut view =
+            ReconcileView::new("1010".into(), "Cash on Hand".into(), "12/31/2026".into());
+        view.statement_balance = "3,000.00".into();
+        view.lines = vec![
+            ReconcileLine {
+                id: uuid::Uuid::new_v4(),
+                reference: "GJ1".into(),
+                payee: String::new(),
+                date: "12/5/2026".into(),
+                amount: Cents::from_cents(500_000),
+                cleared: true,
+            },
+            ReconcileLine {
+                id: uuid::Uuid::new_v4(),
+                reference: "GJ3".into(),
+                payee: String::new(),
+                date: "12/15/2026".into(),
+                amount: Cents::from_cents(-200_000),
+                cleared: true,
+            },
+        ];
+        view
+    }
+
+    #[test]
+    fn cleared_counts_match_the_two_headings() {
+        let view = view();
+        let (checks, deposits) = view.cleared_counts();
+        assert_eq!(checks, "Checks and Bank Debits - Cleared 1 for 2,000.00");
+        assert_eq!(
+            deposits,
+            "Deposits and Bank Credits - Cleared 1 for 5,000.00"
+        );
+    }
+
+    #[test]
+    fn a_matching_statement_balances_and_a_wrong_one_says_so() {
+        let view = view();
+        assert_eq!(view.finish(), Ok(Cents::ZERO));
+        let mut wrong = view.clone();
+        wrong.statement_balance = "4,000.00".into();
+        assert_eq!(
+            wrong.finish(),
+            Err("The reconciliation is not in balance.".to_string())
+        );
+    }
+
+    #[test]
+    fn range_clears_only_the_lines_up_to_the_statement_date() {
+        let mut view = view();
+        view.statement_date = "12/10/2026".into();
+        view.clear_through_statement_date();
+        assert!(view.lines[0].cleared);
+        assert!(!view.lines[1].cleared);
+    }
+}

@@ -1,0 +1,51 @@
+{
+ "source": "Account Reconciliation window in the offline reference, before any line is cleared",
+ "capture": "p-207-account-reconciliation.png",
+ "toolbar": [
+  "Cancel",
+  "OK",
+  "Range",
+  "Print",
+  "Find",
+  "Row",
+  "Banking",
+  "Import",
+  "Detail",
+  "Adjust",
+  "Reports",
+  "Help"
+ ],
+ "headings": [
+  "Checks and Bank Debits - Cleared 0 for 0.00",
+  "Deposits and Bank Credits - Cleared 0 for 0.00"
+ ],
+ "filters": [
+  "Show: All, Deposits and Bank Credits First",
+  "Statement Date: 12/31, 2026"
+ ],
+ "columns": [
+  "Status",
+  "Reference",
+  "Deposit/Bank Credit",
+  "Check/Bank Debit",
+  "Date",
+  "Payees/Description"
+ ],
+ "key": [
+  "Uncleared",
+  "Cleared",
+  "Autocleared",
+  "New Bank Record"
+ ],
+ "footer": [
+  "Interest Income with its own date and account",
+  "Service Charges with its own date and account",
+  "Statement Ending Balance",
+  "- Outstanding Checks",
+  "+ Deposits in Transit",
+  "- GL (System) Balance",
+  "= Unreconciled Difference",
+  "Beginning Transactions"
+ ],
+ "notes": "Range clears everything dated on or before the statement date; OK refuses while the difference is not zero"
+}

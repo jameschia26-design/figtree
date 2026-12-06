@@ -106,5 +106,9 @@
  "dlg:sppeachw.dll:859": {
   "status": "built",
   "notes": "crates/figtree-app/src/register.rs from capture p-206; read-only, running balance and Total"
+ },
+ "dlg:sppeachw.dll:228": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/reconcile.rs from capture p-207; cleared counts, Range, difference and the reference refusal"
  }
 }

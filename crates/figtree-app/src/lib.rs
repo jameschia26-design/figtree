@@ -9,6 +9,7 @@ pub mod invoice;
 pub mod party_defaults;
 pub mod payroll_run;
 pub mod payroll_setup;
+pub mod reconcile;
 pub mod register;
 pub mod restore;
 pub mod selector;
@@ -162,6 +163,7 @@ enum Body {
     Settlement(Box<settlement::SettlementForm>),
     CashPrompt(Box<settlement::CashPrompt>),
     Register(Box<register::RegisterView>),
+    Reconcile(Box<reconcile::ReconcileView>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -706,6 +708,7 @@ impl Shell {
                     Body::Register(view) => {
                         register::draw_register(ui, &view.account, &view.description, &view.rows)
                     }
+                    Body::Reconcile(view) => reconcile::draw_reconcile(ui, view),
                 });
             w.open = open;
         }
@@ -1204,6 +1207,30 @@ impl Shell {
                 .retain(|window| !matches!(&window.body, Body::CashPrompt(_)));
             self.open_settlement_with(kind, number, description);
         }
+    }
+
+    /// The reconciliation window's lines and headings, for tests.
+    pub fn reconcile_text_for_test(&self) -> String {
+        self.windows
+            .iter()
+            .find_map(|window| match &window.body {
+                Body::Reconcile(view) => {
+                    let (checks, deposits) = view.cleared_counts();
+                    let mut text = format!("{checks}\n{deposits}\n");
+                    for line in &view.lines {
+                        text.push_str(&format!(
+                            "{} {} {} {}\n",
+                            line.reference,
+                            line.date,
+                            (line.amount).display(),
+                            line.payee
+                        ));
+                    }
+                    Some(text)
+                }
+                _ => None,
+            })
+            .unwrap_or_default()
     }
 
     /// The register window's lines, for tests.
@@ -1773,6 +1800,47 @@ impl Shell {
         }
         if let Some(kind) = ReportKind::from_label(plain) {
             self.open_report(kind);
+            return;
+        }
+        if plain == "Account Reconciliation" {
+            let (number, description) = self
+                .db
+                .chart()
+                .ok()
+                .and_then(|chart| {
+                    chart
+                        .accounts()
+                        .iter()
+                        .find(|a| a.kind == figtree_core::account::AccountType::Cash)
+                        .map(|a| (a.number.clone(), a.description.clone()))
+                })
+                .unwrap_or_default();
+            let mut view = reconcile::ReconcileView::new(
+                number.clone(),
+                description.clone(),
+                "12/31/2026".to_string(),
+            );
+            view.lines = register::register_rows(&self.db.journals().unwrap_or_default(), &number)
+                .into_iter()
+                .zip(0..)
+                .map(|(row, _)| reconcile::ReconcileLine {
+                    id: uuid::Uuid::new_v4(),
+                    reference: row.reference,
+                    payee: row.payee,
+                    date: row.date,
+                    amount: row.receipt - row.payment,
+                    cleared: false,
+                })
+                .collect();
+            let title = format!("Account Reconciliation - {}", description);
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                self.windows.push(OpenWindow {
+                    title,
+                    body: Body::Reconcile(Box::new(view)),
+                    open: true,
+                });
+            }
+            self.status.message = "Account Reconciliation".to_string();
             return;
         }
         if plain == "Account Register" {

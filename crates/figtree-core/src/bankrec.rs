@@ -72,9 +72,16 @@ impl Reconciliation {
 
     /// Clears every line dated on or before the statement date, which is what
     /// the reference's "select all" does.
+    /// Clears everything dated on or before the statement, comparing real dates
+    /// rather than text, so 12/5/2026 counts as before 12/10/2026.
     pub fn clear_through_statement_date(&mut self) {
+        let key = |text: &str| match crate::arap::Date::parse(text) {
+            Ok(date) => (date.year, date.month, date.day),
+            Err(_) => (0, 0, 0),
+        };
+        let statement = key(&self.statement_date);
         for line in self.lines.iter_mut() {
-            line.cleared = line.date.as_str() <= self.statement_date.as_str();
+            line.cleared = key(&line.date) <= statement;
         }
     }
 
