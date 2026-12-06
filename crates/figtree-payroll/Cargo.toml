@@ -1,0 +1,9 @@
+[package]
+name = "figtree-payroll"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+figtree-core = { path = "../figtree-core" }
+thiserror = "2"

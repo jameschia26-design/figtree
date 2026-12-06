@@ -1112,6 +1112,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "figtree-payroll"
+version = "0.0.0"
+dependencies = [
+ "figtree-core",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "figtree-reports"
 version = "0.0.0"
 dependencies = [
