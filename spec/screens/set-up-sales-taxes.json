@@ -1,0 +1,28 @@
+{
+  "capture": "p-74-sales-tax-wizard.png",
+  "title": "Set Up Sales Taxes",
+  "window": { "x": 41, "y": 71, "w": 696, "h": 576 },
+  "kind": "wizard",
+  "fields": [
+    { "label": "Sales Taxes", "control_type": "label", "x": 86, "y": 124, "w": 200, "h": 20, "enabled": true },
+    { "label": "What would you like to do?", "control_type": "label", "x": 128, "y": 240, "w": 200, "h": 14, "enabled": true },
+    { "label": "Set up a new sales tax", "control_type": "checkbox", "x": 207, "y": 276, "w": 200, "h": 16, "default": "selected (radio)", "enabled": true },
+    { "label": "Edit an existing sales tax or sales tax agency", "control_type": "checkbox", "x": 207, "y": 297, "w": 300, "h": 16, "default": "cleared (radio)", "enabled": true },
+    { "label": "Delete a sales tax or sales tax agency", "control_type": "checkbox", "x": 207, "y": 318, "w": 300, "h": 16, "default": "cleared (radio)", "enabled": true },
+    { "label": "View all sales taxes and associated agencies", "control_type": "checkbox", "x": 207, "y": 339, "w": 320, "h": 16, "default": "cleared (radio)", "enabled": true },
+    { "label": "Close the sales tax wizard", "control_type": "checkbox", "x": 207, "y": 366, "w": 220, "h": 16, "default": "cleared (radio)", "enabled": true }
+  ],
+  "tabs": [],
+  "buttons": [
+    { "label": "Help", "enabled": true },
+    { "label": "Cancel", "enabled": true },
+    { "label": "< Back", "enabled": false },
+    { "label": "Next >", "enabled": true }
+  ],
+  "notes": [
+    "Choice screen with five radio options; the last option is a way out of the wizard in addition to Cancel.",
+    "Two-line introduction at the top is vendor prose and is not copied.",
+    "Window uses the wide wizard frame with a title bar plus a < Back / Next > / Cancel row at the bottom."
+  ],
+  "unverified": ["Content of the 'set up a new sales tax' step", "Whether the wizard can create an agency and a tax in one pass"]
+}

@@ -1,0 +1,45 @@
+{
+  "capture": "p-24-account-reconciliation.png",
+  "title": "Account Reconciliation",
+  "window": { "x": 41, "y": 71, "w": 800, "h": 612 },
+  "kind": "list",
+  "fields": [
+    { "label": "Account to Reconcile:", "control_type": "text", "x": 95, "y": 170, "w": 170, "h": 21, "default": "", "enabled": true },
+    { "label": "Checks and Bank Debits - Cleared 0 for 0.00", "control_type": "label", "x": 56, "y": 190, "w": 260, "h": 14, "enabled": true },
+    { "label": "Deposits and Bank Credits - Cleared 0 for 0.00", "control_type": "label", "x": 56, "y": 203, "w": 280, "h": 14, "enabled": true },
+    { "label": "Show:", "control_type": "dropdown", "x": 425, "y": 195, "w": 290, "h": 21, "default": "All, Deposits and Bank Credits First", "enabled": true },
+    { "label": "Statement Date:", "control_type": "date", "x": 638, "y": 195, "w": 90, "h": 21, "default": "Dec 31, 2026", "enabled": true },
+    { "label": "Status / Reference / Deposit-Bank Credit / Check-Bank Debit / Date / Payee-Description", "control_type": "grid", "x": 64, "y": 212, "w": 755, "h": 277, "default": "empty", "enabled": true },
+    { "label": "Key:", "control_type": "label", "x": 56, "y": 556, "w": 30, "h": 14, "enabled": true },
+    { "label": "Uncleared", "control_type": "checkbox", "x": 88, "y": 554, "w": 80, "h": 16, "default": "unchecked", "enabled": true },
+    { "label": "Cleared", "control_type": "checkbox", "x": 175, "y": 554, "w": 70, "h": 16, "default": "checked", "enabled": true },
+    { "label": "Autocleared", "control_type": "checkbox", "x": 252, "y": 554, "w": 90, "h": 16, "default": "checked", "enabled": true },
+    { "label": "New Bank Record", "control_type": "checkbox", "x": 354, "y": 554, "w": 110, "h": 16, "default": "unchecked", "enabled": true },
+    { "label": "Interest Income:", "control_type": "currency", "x": 205, "y": 572, "w": 105, "h": 19, "default": "0.00", "enabled": false },
+    { "label": "Service Charges:", "control_type": "currency", "x": 438, "y": 572, "w": 110, "h": 19, "default": "0.00", "enabled": false },
+    { "label": "Interest date", "control_type": "date", "x": 121, "y": 590, "w": 130, "h": 21, "default": "Dec 31, 2026", "enabled": false },
+    { "label": "Service charge date", "control_type": "date", "x": 438, "y": 590, "w": 100, "h": 21, "default": "Dec 31, 2026", "enabled": false },
+    { "label": "Imported Interest:", "control_type": "label", "x": 93, "y": 636, "w": 110, "h": 14, "default": "0.00", "enabled": true },
+    { "label": "Imported Charges:", "control_type": "label", "x": 342, "y": 636, "w": 120, "h": 14, "default": "0.00", "enabled": true },
+    { "label": "Statement Ending Balance:", "control_type": "currency", "x": 706, "y": 572, "w": 110, "h": 19, "default": "0.00", "enabled": false },
+    { "label": "Outstanding Checks", "control_type": "currency", "x": 733, "y": 590, "w": 83, "h": 14, "default": "0.00", "enabled": true },
+    { "label": "+ Deposits in Transit", "control_type": "currency", "x": 733, "y": 604, "w": 83, "h": 14, "default": "0.00", "enabled": true },
+    { "label": "- GL (System) Balance", "control_type": "currency", "x": 733, "y": 618, "w": 83, "h": 14, "default": "0.00", "enabled": true },
+    { "label": "= Unreconciled Difference", "control_type": "currency", "x": 733, "y": 636, "w": 83, "h": 14, "default": "0.00", "enabled": true },
+    { "label": "Beginning Transactions", "control_type": "checkbox", "x": 695, "y": 654, "w": 110, "h": 16, "default": "unchecked", "enabled": true }
+  ],
+  "tabs": [],
+  "buttons": [
+    { "label": "Cancel", "enabled": true }, { "label": "OK", "enabled": true }, { "label": "Range", "enabled": true },
+    { "label": "Print", "enabled": true }, { "label": "Find", "enabled": true }, { "label": "Row", "enabled": true },
+    { "label": "Banking", "enabled": false }, { "label": "Import", "enabled": false }, { "label": "Detail", "enabled": false },
+    { "label": "Adjust", "enabled": false }, { "label": "Reports", "enabled": true }, { "label": "Help", "enabled": true }
+  ],
+  "notes": [
+    "Lower third is a fixed reconciliation maths block: statement ending balance, outstanding checks, deposits in transit, GL balance, unreconciled difference.",
+    "Interest income and service charges are greyed until an account is chosen; Imported Interest/Charges show amounts pulled from a statement import.",
+    "Legend checkboxes act as a key to the status glyphs in the grid, and are also the auto-clear state toggles (Cleared and Autocleared start ticked).",
+    "Toolbar uses OK/Cancel instead of Save/Close, like other posting windows."
+  ],
+  "unverified": ["Status glyph shapes in the grid (grid empty)", "Show: option list beyond the observed default", "Whether Import becomes enabled with a bank feed"]
+}

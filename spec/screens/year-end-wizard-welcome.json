@@ -1,0 +1,31 @@
+{
+  "capture": "p-60-year-end-wizard-welcome.png",
+  "title": "Figtree Year-End Wizard - Welcome",
+  "kind": "wizard",
+  "window": { "x": 195, "y": 169, "w": 635, "h": 395 },
+  "fields": [
+    { "label": "Figtree Year-End Wizard title", "label_rebranded": "Welcome to the Figtree Year-End Wizard", "control_type": "label", "x": 319, "y": 218, "w": 400, "h": 16, "enabled": true },
+    { "label": "Important", "control_type": "label", "x": 319, "y": 351, "w": 80, "h": 14, "enabled": true },
+    { "label": "Current Open Years", "control_type": "label", "x": 319, "y": 389, "w": 140, "h": 14, "enabled": true },
+    { "label": "Fiscal Years:", "control_type": "label", "x": 319, "y": 410, "w": 90, "h": 14, "enabled": true },
+    { "label": "Payroll Tax Years:", "control_type": "label", "x": 537, "y": 410, "w": 120, "h": 14, "enabled": true },
+    { "label": "Fiscal years value", "control_type": "label", "x": 319, "y": 423, "w": 190, "h": 32, "default": "January 1, 2026 to December 31, 2026;;January 1, 2027 to December 31, 2027", "enabled": true },
+    { "label": "Payroll tax years value", "control_type": "label", "x": 537, "y": 423, "w": 208, "h": 32, "default": "January 1, 2026 to December 31, 2026;;January 1, 2027 to December 31, 2027", "enabled": true },
+    { "label": "Click Next to continue.", "control_type": "label", "x": 319, "y": 471, "w": 180, "h": 14, "enabled": true },
+    { "label": "Click Help for more information on any window.", "control_type": "label", "x": 319, "y": 485, "w": 300, "h": 14, "enabled": true }
+  ],
+  "tabs": [],
+  "buttons": [
+    { "label": "< Back", "enabled": false },
+    { "label": "Next >", "enabled": true },
+    { "label": "Cancel", "enabled": true },
+    { "label": "Help", "enabled": true }
+  ],
+  "notes": [
+    "Wizard step 1 of the year-end close: welcome text, current open years, and the two Next/Help hints.",
+    "A decorative seasonal illustration occupies the left margin (x=209..297, y=182..510); the artwork itself is vendor material and is not described or reproduced.",
+    "Both open-year blocks show the same two open fiscal and two open payroll tax years as the Change Accounting Period dialog.",
+    "Cancel raises a confirmation prompt (p-61)."
+  ],
+  "unverified": ["Number of steps after the welcome page", "Whether closing payroll tax year is optional in this wizard"]
+}

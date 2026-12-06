@@ -1,0 +1,52 @@
+{
+  "capture": "p-14-maintain-item.png",
+  "title": "Maintain Inventory Items",
+  "window": { "x": 41, "y": 71, "w": 697, "h": 509 },
+  "kind": "dialog",
+  "fields": [
+    { "label": "Item ID:", "control_type": "text", "x": 168, "y": 167, "w": 140, "h": 19, "default": "", "enabled": true },
+    { "label": "Inactive", "control_type": "checkbox", "x": 485, "y": 169, "w": 70, "h": 16, "default": "unchecked", "enabled": true },
+    { "label": "Subject to Commission", "control_type": "checkbox", "x": 485, "y": 185, "w": 160, "h": 16, "default": "unchecked", "enabled": true },
+    { "label": "Description:", "control_type": "text", "x": 168, "y": 191, "w": 140, "h": 19, "default": "", "enabled": true },
+    { "label": "Item Class:", "control_type": "dropdown", "x": 168, "y": 215, "w": 135, "h": 21, "default": "", "enabled": true },
+    { "label": "Set defaults", "control_type": "label", "x": 292, "y": 217, "w": 90, "h": 14, "enabled": true },
+    { "label": "For Sales", "control_type": "dropdown", "x": 99, "y": 277, "w": 135, "h": 21, "default": "For Sales", "enabled": true },
+    { "label": "Price Level 1:", "control_type": "currency", "x": 99, "y": 314, "w": 139, "h": 21, "default": "0.00", "enabled": true },
+    { "label": "Last Unit Cost:", "control_type": "currency", "x": 99, "y": 355, "w": 139, "h": 21, "default": "0.00", "enabled": true },
+    { "label": "Cost Method", "control_type": "dropdown", "x": 99, "y": 383, "w": 135, "h": 21, "default": "FIFO", "enabled": true },
+    { "label": "UPC / SKU:", "control_type": "text", "x": 99, "y": 420, "w": 150, "h": 19, "default": "", "enabled": true },
+    { "label": "Part Number:", "control_type": "text", "x": 99, "y": 455, "w": 150, "h": 19, "default": "", "enabled": true },
+    { "label": "Item Type:", "control_type": "dropdown", "x": 99, "y": 481, "w": 135, "h": 21, "default": "", "enabled": true },
+    { "label": "Location:", "control_type": "dropdown", "x": 98, "y": 505, "w": 140, "h": 21, "default": "", "enabled": true },
+    { "label": "Stocking U/M:", "control_type": "text", "x": 99, "y": 529, "w": 150, "h": 19, "default": "", "enabled": true },
+    { "label": "Weight:", "control_type": "currency", "x": 99, "y": 553, "w": 139, "h": 21, "default": "0.00", "enabled": true },
+    { "label": "GL Sales Acct", "control_type": "text", "x": 466, "y": 314, "w": 100, "h": 19, "default": "<Undefined Account>", "enabled": true },
+    { "label": "GL Inventory Acct", "control_type": "text", "x": 466, "y": 337, "w": 100, "h": 19, "default": "<Undefined Account>", "enabled": true },
+    { "label": "GL Cost of Sales Acct", "control_type": "text", "x": 466, "y": 360, "w": 100, "h": 19, "default": "<Undefined Account>", "enabled": true },
+    { "label": "Item Tax Type:", "control_type": "dropdown", "x": 466, "y": 383, "w": 130, "h": 21, "default": "1", "enabled": true },
+    { "label": "Qty on Hand", "control_type": "label", "x": 476, "y": 408, "w": 80, "h": 14, "default": "0.0000", "enabled": true },
+    { "label": "Qty Available", "control_type": "label", "x": 570, "y": 408, "w": 80, "h": 14, "default": "0.0000", "enabled": true },
+    { "label": "Minimum Stock:", "control_type": "currency", "x": 610, "y": 420, "w": 60, "h": 19, "default": "0.00", "enabled": true },
+    { "label": "Qty on SOs/Proposals:", "control_type": "label", "x": 476, "y": 435, "w": 90, "h": 14, "default": "0.0000", "enabled": true },
+    { "label": "Qty on POs:", "control_type": "label", "x": 570, "y": 435, "w": 80, "h": 14, "default": "0.0000", "enabled": true },
+    { "label": "Reorder Quantity:", "control_type": "currency", "x": 610, "y": 456, "w": 60, "h": 19, "default": "100", "enabled": true },
+    { "label": "Preferred Vendor ID:", "control_type": "text", "x": 466, "y": 486, "w": 246, "h": 19, "default": "", "enabled": true },
+    { "label": "Buyer ID:", "control_type": "text", "x": 466, "y": 508, "w": 246, "h": 19, "default": "", "enabled": true },
+    { "label": "Beginning Balances", "control_type": "button", "x": 577, "y": 539, "w": 95, "h": 20, "enabled": true }
+  ],
+  "tabs": ["General", "Custom Fields", "History", "Bill of Materials", "Item Attributes", "Serial Numbers"],
+  "buttons": [
+    { "label": "Close", "enabled": true }, { "label": "List", "enabled": true }, { "label": "Save", "enabled": false },
+    { "label": "Delete", "enabled": false }, { "label": "ChangeID", "enabled": false }, { "label": "New", "enabled": true },
+    { "label": "Detail", "enabled": false }, { "label": "Note", "enabled": true }, { "label": "Reports", "enabled": true },
+    { "label": "Attach", "enabled": true }, { "label": "Help", "enabled": true }
+  ],
+  "notes": [
+    "Tabs shown but greyed/disabled on a new record: Bill of Materials, Item Attributes, Serial Numbers.",
+    "Two-column body: selling/stocking fields left, GL accounts and quantities right; GL account fields show '<Undefined Account>' inline when unset.",
+    "Price levels: 'Price Level 1' label with an adjacent black arrow button for further levels.",
+    "Quantities display with four decimals (0.0000); money with two.",
+    "Toolbar differs in order from other maintenance windows: Close, List, Save, Delete, ChangeID, New, Detail, Note, Reports, Attach, Help."
+  ],
+  "unverified": ["Full Cost Method and Item Type option lists", "Whether 'For Sales' toggles to 'For Purchase'", "Which tabs enable after first save"]
+}

@@ -1,19 +1,19 @@
 @echo off
 rem One-shot build setup for the Windows 11 test VM.
-rem Installs the MSVC linker (VS Build Tools), Rust (msvc host), then builds the
-rem renderer and writes build.log + out\gj_windows.png back to the share.
-rem Run from the guest: \\host.lan\Data\setup-build.cmd
+rem No share is needed: the repo is fetched by the operator, this script installs
+rem the MSVC linker and Rust, builds the renderer, and posts the PNG + log back
+rem to the host upload endpoint given as %1 (e.g. http://172.17.0.1:8099).
 setlocal
-set SHARE=\\host.lan\Data
-set LOG=%SHARE%\build.log
+set UPLOAD=%1
+set SRC=%~dp0..\..
+set LOG=C:\figtree-build.log
 echo === setup start %DATE% %TIME% > "%LOG%"
+echo upload=%UPLOAD% >> "%LOG%"
 
 where link.exe >> "%LOG%" 2>&1
 if errorlevel 1 (
   echo installing build tools >> "%LOG%"
-  winget install --id Microsoft.VisualStudio.2022.BuildTools -e --silent ^
-    --accept-source-agreements --accept-package-agreements ^
-    --override "--quiet --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended" >> "%LOG%" 2>&1
+  winget install --id Microsoft.VisualStudio.2022.BuildTools -e --silent --accept-source-agreements --accept-package-agreements --override "--quiet --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended" >> "%LOG%" 2>&1
 )
 
 where cargo >> "%LOG%" 2>&1
@@ -23,14 +23,19 @@ if errorlevel 1 (
   C:\rustup-init.exe -y --profile minimal --default-toolchain stable --default-host x86_64-pc-windows-msvc >> "%LOG%" 2>&1
 )
 
-rem VS Build Tools registers itself on the machine PATH only in new shells; use vswhere.
 for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set VSDIR=%%i
 if defined VSDIR call "%VSDIR%\VC\Auxiliary\Build\vcvars64.bat" >> "%LOG%" 2>&1
 
 set PATH=%USERPROFILE%\.cargo\bin;%PATH%
-if exist C:\figtree rmdir /s /q C:\figtree
-xcopy "%SHARE%" C:\figtree /E /I /H /Y >> "%LOG%" 2>&1
-cd /d C:\figtree
+cd /d "%SRC%"
 cargo build -p figtree-ui --features renderer --bin render-dialog >> "%LOG%" 2>&1
-target\debug\render-dialog.exe --spec spec\dialogs.json --id sppeachw.dll:138 --out "%SHARE%\out\gj_windows.png" >> "%LOG%" 2>&1
+echo build exit %ERRORLEVEL% >> "%LOG%"
+set OUTDIR=%CD%\out
+if not exist "%OUTDIR%" mkdir "%OUTDIR%"
+target\debug\render-dialog.exe --spec spec\dialogs.json --id sppeachw.dll:138 --out "%OUTDIR%\gj_windows.png" >> "%LOG%" 2>&1
+
+if not "%UPLOAD%"=="" (
+  powershell -NoProfile -Command "if (Test-Path '%OUTDIR%\gj_windows.png') { Invoke-WebRequest -Method Put -InFile '%OUTDIR%\gj_windows.png' -Uri '%UPLOAD%/gj_windows.png' }" >> "%LOG%" 2>&1
+  powershell -NoProfile -Command "Invoke-WebRequest -Method Put -InFile '%LOG%' -Uri '%UPLOAD%/build.log'" >> "%LOG%" 2>&1
+)
 echo === setup exit %ERRORLEVEL% >> "%LOG%"

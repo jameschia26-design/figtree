@@ -1,0 +1,30 @@
+{
+  "capture": "p-35-payroll-setup-wizard.png",
+  "title": "Payroll Setup Wizard",
+  "window": { "x": 41, "y": 71, "w": 742, "h": 554 },
+  "kind": "wizard",
+  "fields": [
+    { "label": "Payroll Setup Wizard", "control_type": "label", "x": 93, "y": 124, "w": 260, "h": 20, "enabled": true },
+    { "label": "Home", "control_type": "tab", "x": 55, "y": 166, "w": 167, "h": 20, "default": "selected", "enabled": true },
+    { "label": "Payroll Options", "control_type": "tab", "x": 55, "y": 198, "w": 167, "h": 20, "enabled": true },
+    { "label": "Company Information", "control_type": "tab", "x": 55, "y": 227, "w": 167, "h": 20, "enabled": true },
+    { "label": "Benefits", "control_type": "tab", "x": 55, "y": 257, "w": 167, "h": 20, "enabled": true },
+    { "label": "Taxes", "control_type": "tab", "x": 55, "y": 287, "w": 167, "h": 20, "enabled": true },
+    { "label": "Setup Complete", "control_type": "tab", "x": 55, "y": 317, "w": 167, "h": 20, "enabled": true }
+  ],
+  "tabs": ["Home", "Payroll Options", "Company Information", "Benefits", "Taxes", "Setup Complete"],
+  "buttons": [
+    { "label": "Help", "enabled": true },
+    { "label": "Cancel", "enabled": true },
+    { "label": "Save for Later", "enabled": true },
+    { "label": "< Back", "enabled": false },
+    { "label": "Next >", "enabled": true }
+  ],
+  "notes": [
+    "Left column is a collapsible step tree with chevrons: Home (open, bold) then Payroll Options, Company Information, Benefits, Taxes, Setup Complete; only Home is expanded on entry.",
+    "Main pane repeats the wizard name as a page heading and then vendor prose listing the four setup areas; the prose is not copied.",
+    "Four-button footer plus Help: Cancel, Save for Later, < Back (disabled on step 1), Next >.",
+    "Same wizard pattern as the sales tax and year-end wizards: left step list or single-choice page, footer navigation."
+  ],
+  "unverified": ["Whether the step tree allows skipping ahead", "Where 'Save for Later' resumes from on re-entry", "Field contents of the Company Information step (Singapore payroll rules will replace the US tax steps)"]
+}

@@ -1,0 +1,29 @@
+{
+  "capture": "p-58-change-accounting-period.png",
+  "title": "Change Accounting Period",
+  "window": { "x": 277, "y": 105, "w": 470, "h": 468 },
+  "kind": "dialog",
+  "fields": [
+    { "label": "Open Accounting Periods:", "control_type": "grid", "x": 293, "y": 264, "w": 232, "h": 282,
+      "default": "24 rows; row 12 selected: '12 - Dec 01, 2026 to Dec 31, 2026'", "enabled": true },
+    { "label": "Current Accounting Period:", "control_type": "label", "x": 520, "y": 274, "w": 200, "h": 14, "enabled": true },
+    { "label": "Current period value", "control_type": "label", "x": 522, "y": 290, "w": 203, "h": 30, "default": "12 - Dec 01, 2026 to Dec 31, 2026", "enabled": true },
+    { "label": "Open Fiscal Years:", "control_type": "label", "x": 520, "y": 336, "w": 200, "h": 14, "enabled": true },
+    { "label": "Open fiscal years value", "control_type": "label", "x": 522, "y": 350, "w": 203, "h": 50, "default": "January 1, 2026 to December 31, 2026;;January 1, 2027 to December 31, 2027", "enabled": true },
+    { "label": "Open Payroll Tax Years:", "control_type": "label", "x": 520, "y": 414, "w": 200, "h": 14, "enabled": true },
+    { "label": "Open payroll tax years value", "control_type": "label", "x": 522, "y": 430, "w": 203, "h": 57, "default": "January 1, 2026 to December 31, 2026;;January 1, 2027 to December 31, 2027", "enabled": true }
+  ],
+  "tabs": [],
+  "buttons": [
+    { "label": "Cancel", "enabled": true },
+    { "label": "OK", "enabled": true },
+    { "label": "Help", "enabled": true }
+  ],
+  "notes": [
+    "Period list is a flat 24-row listbox labelled 01..24 with the human date range beside each number; the currently open future periods are listed in descending visibility below the current one.",
+    "Three read-only summary blocks to the right: current accounting period, open fiscal years (two), open payroll tax years (two).",
+    "Period rows are drawn with the selected row using an inverse blue highlight.",
+    "Explanatory paragraph at the top is vendor prose and is not copied."
+  ],
+  "unverified": ["Whether selecting a not-yet-open period prompts for confirmation", "Whether the two fiscal years can close independently of payroll tax years"]
+}

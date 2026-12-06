@@ -1,0 +1,33 @@
+{
+  "capture": "p-45-inventory-adjustments.png",
+  "title": "Inventory Adjustments",
+  "window": { "x": 41, "y": 71, "w": 800, "h": 382 },
+  "kind": "dialog",
+  "fields": [
+    { "label": "Item ID:", "control_type": "text", "x": 145, "y": 172, "w": 140, "h": 19, "default": "", "enabled": true },
+    { "label": "Item lookup", "control_type": "button", "x": 305, "y": 172, "w": 18, "h": 19, "enabled": true },
+    { "label": "Reference:", "control_type": "text", "x": 455, "y": 172, "w": 185, "h": 19, "default": "", "enabled": true },
+    { "label": "Name:", "control_type": "text", "x": 145, "y": 195, "w": 140, "h": 19, "default": "", "enabled": true },
+    { "label": "Date:", "control_type": "date", "x": 666, "y": 195, "w": 70, "h": 21, "default": "Dec 5, 2026", "enabled": true },
+    { "label": "Job:", "control_type": "text", "x": 145, "y": 220, "w": 160, "h": 19, "default": "", "enabled": true },
+    { "label": "GL Source acct:", "control_type": "text", "x": 145, "y": 243, "w": 145, "h": 19, "default": "", "enabled": true },
+    { "label": "(Account from which adjustment is taken)", "control_type": "label", "x": 310, "y": 243, "w": 280, "h": 14, "enabled": true },
+    { "label": "Unit cost", "control_type": "currency", "x": 145, "y": 266, "w": 145, "h": 19, "default": "0.00", "enabled": true },
+    { "label": "Quantity on-hand", "control_type": "currency", "x": 148, "y": 297, "w": 140, "h": 19, "default": "0.00", "enabled": false },
+    { "label": "Adjust quantity by:", "control_type": "currency", "x": 148, "y": 314, "w": 140, "h": 19, "default": "0.00", "enabled": true },
+    { "label": "New quantity:", "control_type": "currency", "x": 148, "y": 328, "w": 140, "h": 19, "default": "0.00", "enabled": false },
+    { "label": "Reason to adjust", "control_type": "text", "x": 325, "y": 311, "w": 197, "h": 19, "default": "", "enabled": true }
+  ],
+  "tabs": [],
+  "buttons": [
+    { "label": "Close", "enabled": true }, { "label": "New", "enabled": true }, { "label": "List", "enabled": true },
+    { "label": "Save", "enabled": false }, { "label": "Delete", "enabled": false }, { "label": "Serial No", "enabled": true },
+    { "label": "Help", "enabled": true }
+  ],
+  "notes": [
+    "Single-screen adjustment: item, reference/date, GL source account, unit cost, then a three-row quantity block (on-hand read-only, adjust-by input, new quantity read-only).",
+    "Quantity on-hand and New quantity are greyed; they fill in after the item is chosen and the adjust-by value typed.",
+    "Footer caption explains the GL source account meaning inline."
+  ],
+  "unverified": ["Whether negative adjust-by is allowed", "Whether Save enables only with a non-zero quantity"]
+}
