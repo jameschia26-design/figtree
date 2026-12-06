@@ -633,12 +633,16 @@ impl Shell {
             self.open_party_form(vendor, index);
         }
         let mut save_customer: Option<usize> = None;
+        let mut save_invoice: Option<usize> = None;
         for (index, w) in self.windows.iter().enumerate() {
-            if let Body::Customer(form) = &w.body {
-                if form.save_requested {
-                    save_customer = Some(index);
-                }
+            match &w.body {
+                Body::Customer(form) if form.save_requested => save_customer = Some(index),
+                Body::Invoice(form) if form.save_requested => save_invoice = Some(index),
+                _ => {}
             }
+        }
+        if let Some(index) = save_invoice {
+            self.save_invoice(index);
         }
         if let Some(index) = save_customer {
             self.save_customer(index);
@@ -674,6 +678,180 @@ impl Shell {
         let today = figtree_core::arap::Date::parse("2026-12-31")
             .unwrap_or_else(|_| figtree_core::arap::Date::parse("2026-01-01").expect("a date"));
         status::build(&chart, &entries, &documents, &parties, today)
+    }
+
+    /// Posts the invoice or purchase window to the ledger. The party must
+    /// already exist, as the reference requires a known customer or vendor.
+    fn save_invoice(&mut self, index: usize) {
+        let Body::Invoice(form) = &mut self.windows[index].body else {
+            return;
+        };
+        form.save_requested = false;
+        let vendor = form.kind == invoice::Kind::Purchase;
+        let wanted = form.party.trim().to_ascii_uppercase();
+        let party = self.db.parties().unwrap_or_default().into_iter().find(|p| {
+            (p.kind == figtree_store::subledger::PartyKind::Vendor) == vendor
+                && p.party.name.trim().to_ascii_uppercase() == wanted
+        });
+        let Some(record) = party else {
+            let field = if vendor { "Vendor ID" } else { "Customer ID" };
+            form.error = Some(format!(
+                "You must enter a value in the {field} field before continuing."
+            ));
+            return;
+        };
+        if let Err(message) = form.validate() {
+            form.error = Some(message);
+            return;
+        }
+        let chart = self.db.chart().unwrap_or_default();
+        let accounts = match invoice::posting_accounts(&chart) {
+            Ok(accounts) => accounts,
+            Err(message) => {
+                form.error = Some(message);
+                return;
+            }
+        };
+        let document = match form.to_document(record.party.id, &record.party.terms) {
+            Ok(document) => document,
+            Err(message) => {
+                form.error = Some(message);
+                return;
+            }
+        };
+        let result = if vendor {
+            self.db
+                .post_vendor_bill(
+                    &document,
+                    &accounts,
+                    form.net_for_posting(),
+                    &form.tax_breakdown(),
+                    false,
+                )
+                .map(|_| ())
+        } else {
+            self.db
+                .post_sales_invoice(
+                    &document,
+                    &accounts,
+                    form.net_for_posting(),
+                    &form.tax_breakdown(),
+                )
+                .map(|_| ())
+        };
+        match result {
+            Ok(()) => {
+                self.status.message = format!(
+                    "Posted {} {} for {}",
+                    form.kind.caption(),
+                    form.number.trim(),
+                    form.invoice_total().display()
+                );
+                form.error = None;
+                form.close_requested = true;
+            }
+            Err(e) => form.error = Some(e.to_string()),
+        }
+        if form.close_requested {
+            self.windows[index].open = false;
+        }
+    }
+
+    /// Fills the open invoice window, as typing into it would.
+    pub fn fill_invoice_for_test(
+        &mut self,
+        party: &str,
+        date: &str,
+        quantity: &str,
+        unit_price: &str,
+    ) {
+        for w in &mut self.windows {
+            if let Body::Invoice(form) = &mut w.body {
+                form.party = party.into();
+                form.date = date.into();
+                form.lines[0].quantity = quantity.into();
+                form.lines[0].unit_price = unit_price.into();
+                form.lines[0].description = "Synthetic line".into();
+            }
+        }
+    }
+
+    /// Saves the open invoice window and returns the status line it produced.
+    pub fn save_open_invoice_for_test(&mut self) -> String {
+        for w in &mut self.windows {
+            if let Body::Invoice(form) = &mut w.body {
+                form.save_requested = true;
+            }
+        }
+        self.save_all_for_test();
+        self.status.message.clone()
+    }
+
+    /// The open invoice window's refusal or error, for tests.
+    pub fn invoice_error_for_test(&self) -> Option<String> {
+        self.windows.iter().find_map(|w| match &w.body {
+            Body::Invoice(form) => form.error.clone(),
+            _ => None,
+        })
+    }
+
+    /// The trial balance as text, for tests and for showing what is wrong.
+    pub fn trial_balance_text_for_test(&self) -> String {
+        figtree_reports::trial_balance_report(
+            "SYNTHETIC PARITY FIXTURE",
+            "As of Dec 31, 2026",
+            &self.db.chart().unwrap_or_default(),
+            &self.db.journals().unwrap_or_default(),
+        )
+        .map(|r| r.render_text().lines.join("\n"))
+        .unwrap_or_else(|e| e.to_string())
+    }
+
+    /// Debit and credit totals of the trial balance, for tests.
+    pub fn trial_balance_totals_for_test(
+        &self,
+    ) -> (figtree_core::money::Cents, figtree_core::money::Cents) {
+        let report = figtree_reports::trial_balance_report(
+            "SYNTHETIC PARITY FIXTURE",
+            "As of Dec 31, 2026",
+            &self.db.chart().unwrap_or_default(),
+            &self.db.journals().unwrap_or_default(),
+        )
+        .expect("balanced");
+        let page = report.render_text();
+        let line = page
+            .lines
+            .iter()
+            .find(|l| l.contains("Total:"))
+            .cloned()
+            .unwrap_or_default();
+        let mut amounts = line
+            .split_whitespace()
+            .filter(|w| w.contains('.'))
+            .filter_map(|w| figtree_core::money::Cents::from_str_amount(&w.replace(',', "")).ok());
+        (
+            amounts.next().unwrap_or(figtree_core::money::Cents::ZERO),
+            amounts.next().unwrap_or(figtree_core::money::Cents::ZERO),
+        )
+    }
+
+    /// Runs the save pass over the open windows, as a frame would.
+    fn save_all_for_test(&mut self) {
+        let mut save_invoice: Option<usize> = None;
+        let mut save_customer: Option<usize> = None;
+        for (index, w) in self.windows.iter().enumerate() {
+            match &w.body {
+                Body::Invoice(form) if form.save_requested => save_invoice = Some(index),
+                Body::Customer(form) if form.save_requested => save_customer = Some(index),
+                _ => {}
+            }
+        }
+        if let Some(index) = save_invoice {
+            self.save_invoice(index);
+        }
+        if let Some(index) = save_customer {
+            self.save_customer(index);
+        }
     }
 
     /// Opens the maintain window for the record at `index` in the customer or
@@ -1268,14 +1446,36 @@ fn demo_company() -> figtree_store::CompanyDb {
         true,
     )
     .expect("company");
+    // The fixture company's own chart, as captured in p-133.
     for (n, d, k) in [
-        ("1000", "Synthetic Cash", AccountType::Cash),
-        ("3000", "Synthetic Capital", AccountType::EquityDoesntClose),
+        ("1010", "Cash on Hand", AccountType::Cash),
+        ("1020", "Checking Account", AccountType::Cash),
         (
-            "3100",
-            "Synthetic Retained Earnings",
+            "1100",
+            "Accounts Receivable",
+            AccountType::AccountsReceivable,
+        ),
+        (
+            "1150",
+            "Allowance for Doubtful Account",
+            AccountType::AccountsReceivable,
+        ),
+        ("1200", "Inventory", AccountType::Inventory),
+        ("1500", "Property and Equipment", AccountType::FixedAssets),
+        ("2000", "Accounts Payable", AccountType::AccountsPayable),
+        (
+            "2310",
+            "Sales Tax Payable",
+            AccountType::OtherCurrentLiabilities,
+        ),
+        (
+            "3910",
+            "Retained Earnings",
             AccountType::EquityRetainedEarnings,
         ),
+        ("3920", "Paid-In Capital", AccountType::EquityDoesntClose),
+        ("4000", "Professional Fees", AccountType::Income),
+        ("5000", "Cost of Sales", AccountType::CostOfSales),
     ] {
         db.add_account(&Chart::new_account(n, d, k))
             .expect("account");

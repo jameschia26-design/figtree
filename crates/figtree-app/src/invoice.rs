@@ -1,6 +1,12 @@
 //! Sales invoice and purchase windows. Columns, captions and totals follow the
 //! captured reference (`spec/screens/sales-invoice.json`, `purchase-invoice.json`).
+use figtree_core::account::{AccountType, Chart};
+use figtree_core::arap::{Date, Document, Terms};
 use figtree_core::money::Cents;
+use figtree_core::posting::PostingAccounts;
+use figtree_core::sales_tax::TaxBreakdown;
+use figtree_store::subledger::{DocumentKind, DocumentRecord};
+use uuid::Uuid;
 
 /// The two windows differ in a handful of columns and buttons; one model serves
 /// both, as the reference does.
@@ -349,6 +355,96 @@ pub fn draw_invoice(ui: &mut egui::Ui, form: &mut InvoiceForm) {
     });
     if let Some(error) = &form.error {
         ui.colored_label(egui::Color32::from_rgb(0x9b, 0x1c, 0x1c), error);
+    }
+}
+
+/// Reads the date as the window shows it (`M/D/YY` or `M/D/YYYY`); a two-digit
+/// year belongs to this century, as the reference assumes.
+pub fn parse_window_date(text: &str) -> Option<Date> {
+    let mut parts = text.split(['/', '-']);
+    let month: u8 = parts.next()?.trim().parse().ok()?;
+    let day: u8 = parts.next()?.trim().parse().ok()?;
+    let year_text = parts.next()?.trim();
+    let year: i32 = year_text.parse().ok()?;
+    let year = if year_text.len() <= 2 {
+        2000 + year
+    } else {
+        year
+    };
+    Date::parse(&format!("{year:04}-{month:02}-{day:02}")).ok()
+}
+
+/// First account of each type, the way the reference's default accounts are
+/// chosen when a company is created. A missing account is a refusal, never a
+/// made-up number: a journal posted to an account the chart does not hold would
+/// vanish from every report.
+pub fn posting_accounts(chart: &Chart) -> Result<PostingAccounts, String> {
+    let pick = |kind: AccountType, what: &str| {
+        chart
+            .accounts()
+            .iter()
+            .find(|a| a.kind == kind && !a.inactive)
+            .map(|a| a.number.clone())
+            .ok_or_else(|| {
+                format!(
+                    "The {what} account is not in the chart of accounts. Add it before posting."
+                )
+            })
+    };
+    Ok(PostingAccounts {
+        accounts_receivable: pick(AccountType::AccountsReceivable, "Accounts Receivable")?,
+        accounts_payable: pick(AccountType::AccountsPayable, "Accounts Payable")?,
+        sales: pick(AccountType::Income, "income")?,
+        sales_tax: pick(AccountType::OtherCurrentLiabilities, "sales tax")?,
+        purchases: pick(AccountType::CostOfSales, "cost of sales")?,
+        inventory: pick(AccountType::Inventory, "inventory")?,
+        cost_of_sales: pick(AccountType::CostOfSales, "cost of sales")?,
+        bank: pick(AccountType::Cash, "cash")?,
+        discounts: pick(AccountType::Income, "income")?,
+        inventory_adjustment: pick(AccountType::CostOfSales, "cost of sales")?,
+    })
+}
+
+impl InvoiceForm {
+    /// The document this window would post, dated by its own Date field.
+    pub fn to_document(&self, party: Uuid, terms: &Terms) -> Result<DocumentRecord, String> {
+        let date = parse_window_date(self.date.trim())
+            .ok_or_else(|| format!("{:?} is not a valid M/D/YY date", self.date.trim()))?;
+        let kind = match self.kind {
+            Kind::Sales => DocumentKind::Invoice,
+            Kind::Purchase => DocumentKind::Bill,
+        };
+        Ok(DocumentRecord {
+            document: Document::new(party, date, terms, self.invoice_total()),
+            kind,
+            terms: *terms,
+        })
+    }
+
+    /// The tax split of this window; the fixture carries no tax codes, so the
+    /// tax box is reported as untaxed unless a figure was typed.
+    pub fn tax_breakdown(&self) -> TaxBreakdown {
+        let total = Self::money(&self.tax);
+        TaxBreakdown {
+            taxable: if total.is_zero() {
+                Cents::ZERO
+            } else {
+                self.line_total()
+            },
+            exempt: if total.is_zero() {
+                self.line_total()
+            } else {
+                Cents::ZERO
+            },
+            by_jurisdiction: Vec::new(),
+            total,
+        }
+    }
+
+    /// Posting uses the net of the lines, so tax is carried by the split above
+    /// rather than counted twice.
+    pub fn net_for_posting(&self) -> Cents {
+        self.line_total() + Self::money(&self.freight) - Self::money(&self.other_credits)
     }
 }
 
