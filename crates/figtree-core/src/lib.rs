@@ -7,6 +7,7 @@ pub mod arap;
 pub mod bankrec;
 pub mod close;
 pub mod inventory;
+pub mod jobs;
 pub mod journal;
 pub mod money;
 pub mod period;
