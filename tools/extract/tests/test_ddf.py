@@ -132,8 +132,8 @@ class SchemaTests(unittest.TestCase):
         with tmp:
             (d / "FIELD.DDF").write_bytes(ddf_file(
                 [field_row(1, 99, "Ghost", 0, 0, 1)], 66))
-            with self.assertRaises(ddf.DdfError):
-                ddf.read_ddf(d / "FIELD.DDF")
+            # read_ddf is the raw reader; referential checks belong to the
+            # schema builder.
             with self.assertRaises(ddf.DdfError):
                 ddf.build_schema(d)
 

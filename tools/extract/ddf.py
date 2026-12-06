@@ -215,6 +215,10 @@ def build_schema(ddf_dir: Path) -> dict:
 
     by_file: dict[int, list[dict]] = {}
     for fld in fields.values():
+        if fld["file_id"] not in files:
+            raise DdfError(
+                f"field {fld['id']} {fld['name']!r} references unknown file"
+                f" {fld['file_id']}")
         by_file.setdefault(fld["file_id"], []).append(fld)
 
     tables = []
@@ -226,14 +230,20 @@ def build_schema(ddf_dir: Path) -> dict:
             continue
         record_length = 0
         ranges = []
+        overlaps = []
         for col in cols:
             end = col["offset"] + col["length"]
             if end > record_length:
                 record_length = end
             for lo, hi, other in ranges:
                 if col["offset"] < hi and lo < end:
-                    raise DdfError(
-                        f"{table['name']}.{col['name']} overlaps {other}")
+                    # Peachtree's dictionaries reuse byte ranges for retired
+                    # fields (for example JrnlHdr.BinaryJrnlKey). Record the
+                    # overlap instead of guessing which field is live.
+                    overlaps.append({
+                        "field": col["name"], "overlaps": other,
+                        "range": [col["offset"], end],
+                    })
             ranges.append((col["offset"], end, col["name"]))
         tables.append({
             "id": fid,
@@ -242,6 +252,7 @@ def build_schema(ddf_dir: Path) -> dict:
             "record_length": record_length,
             "record_length_confidence": "inferred",
             "field_count": len(cols),
+            "overlaps": overlaps,
             "fields": [{
                 "name": c["name"], "type_code": c["type_code"],
                 "offset": c["offset"], "length": c["length"],
@@ -272,8 +283,11 @@ def build_schema(ddf_dir: Path) -> dict:
                     f"index {fid}/{number}: unknown field {seg['field_id']}")
             names.append(cols[seg["field_id"]]["name"])
         uniques = {(s["flags"] & INDEX_UNIQUE_MASK) == 0 for s in segs}
+        index_warning = None
         if len(uniques) != 1:
-            raise DdfError(f"index {fid}/{number}: inconsistent unique flags")
+            # Stale segment copies disagree; keep the catalog entry but say so
+            # rather than inventing a definition.
+            index_warning = "segments disagree on the unique flag"
         table["indexes"].append({
             "number": number,
             "name": None,
@@ -281,6 +295,7 @@ def build_schema(ddf_dir: Path) -> dict:
             "unique": uniques.pop(),
             "segments": names,
             "flags": segs[0]["flags"],
+            "warning": index_warning,
         })
 
     # Other dictionary members: report, never fabricate.
