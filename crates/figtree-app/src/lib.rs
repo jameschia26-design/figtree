@@ -505,6 +505,14 @@ fn target_exists(label: &str) -> bool {
 
 impl eframe::App for Shell {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        self.ui(ctx);
+    }
+}
+
+impl Shell {
+    /// Everything the shell draws, without an eframe frame, so a headless test
+    /// can run the same code the app runs.
+    pub fn ui(&mut self, ctx: &egui::Context) {
         egui::TopBottomPanel::top("menubar").show(ctx, |ui| self.menu_bar(ui));
 
         egui::TopBottomPanel::bottom("status").show(ctx, |ui| {
@@ -801,6 +809,11 @@ impl Shell {
 
     pub fn window_count(&self) -> usize {
         self.windows.len()
+    }
+
+    /// Points the shell at one navigation centre, as a click on its tile does.
+    pub fn centre_for_test(&mut self, centre: usize) {
+        self.centre = centre.min(NAV.len() - 1);
     }
 
     /// Titles of the open windows, in the order they were opened.
