@@ -1,0 +1,8 @@
+//! Accounting domain: money, chart, periods, journals, posting, audit.
+//!
+//! Rules follow Peachtree 2010 behaviour as observed in the reference VM and
+//! documented in its help (`spec/behaviour/`). Amounts are integer cents.
+pub mod account;
+pub mod journal;
+pub mod money;
+pub mod period;
