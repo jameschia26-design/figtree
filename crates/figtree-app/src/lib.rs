@@ -3,6 +3,7 @@
 //! Menu labels and structure come from `spec/menus/app.json`, screen tasks from
 //! `spec/screens/*.json`, list columns from `spec/views.json` and window layout
 //! from `spec/dialogs.json`. Nothing here is hand-written where a spec exists.
+pub mod customer;
 pub mod entry;
 pub mod restore;
 pub mod status;
@@ -144,6 +145,7 @@ enum Body {
     Report(Vec<String>),
     List(ListState),
     Restore(RestoreState),
+    Customer(Box<customer::CustomerForm>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -595,8 +597,20 @@ impl eframe::App for Shell {
                     }
                     Body::List(list) => draw_list(ui, list),
                     Body::Restore(state) => draw_restore(ui, state),
+                    Body::Customer(form) => customer::draw_customer(ui, form),
                 });
             w.open = open;
+        }
+        let mut save_customer: Option<usize> = None;
+        for (index, w) in self.windows.iter().enumerate() {
+            if let Body::Customer(form) = &w.body {
+                if form.save_requested {
+                    save_customer = Some(index);
+                }
+            }
+        }
+        if let Some(index) = save_customer {
+            self.save_customer(index);
         }
         if let Some(index) = post {
             self.post_entry(index);
@@ -629,6 +643,36 @@ impl Shell {
         let today = figtree_core::arap::Date::parse("2026-12-31")
             .unwrap_or_else(|_| figtree_core::arap::Date::parse("2026-01-01").expect("a date"));
         status::build(&chart, &entries, &documents, &parties, today)
+    }
+
+    /// Saves the customer window's form. A refusal keeps the window open with
+    /// the reference's message instead of discarding what was typed.
+    fn save_customer(&mut self, index: usize) {
+        let Body::Customer(form) = &mut self.windows[index].body else {
+            return;
+        };
+        form.save_requested = false;
+        match form.validate() {
+            Ok(()) => {
+                let record = figtree_store::subledger::PartyRecord {
+                    party: form.to_party(),
+                    kind: figtree_store::subledger::PartyKind::Customer,
+                    inactive: form.inactive,
+                };
+                match self.db.save_party(&record) {
+                    Ok(()) => {
+                        self.status.message = format!("Saved customer {}", form.id.trim());
+                        form.error = None;
+                        form.close_requested = true;
+                    }
+                    Err(e) => form.error = Some(e.to_string()),
+                }
+            }
+            Err(message) => form.error = Some(message),
+        }
+        if form.close_requested {
+            self.windows[index].open = false;
+        }
     }
 
     fn menu_bar(&mut self, ui: &mut egui::Ui) {
@@ -680,6 +724,15 @@ impl Shell {
         self.windows.len()
     }
 
+    /// Titles of the open windows, in the order they were opened.
+    pub fn window_titles(&self) -> Vec<String> {
+        self.windows
+            .iter()
+            .filter(|w| w.open)
+            .map(|w| w.title.clone())
+            .collect()
+    }
+
     pub fn status_message(&self) -> &str {
         &self.status.message
     }
@@ -700,6 +753,18 @@ impl Shell {
         }
         if let Some(kind) = ReportKind::from_label(plain) {
             self.open_report(kind);
+            return;
+        }
+        if plain == "Customers/Prospects" {
+            if self.windows.iter().any(|w| w.title == "Maintain Customers") {
+                return;
+            }
+            self.windows.push(OpenWindow {
+                title: "Maintain Customers".to_string(),
+                body: Body::Customer(Box::new(customer::CustomerForm::empty())),
+                open: true,
+            });
+            self.status.message = "Maintain Customers".to_string();
             return;
         }
         if let Some((_, view)) = LISTS.iter().find(|(l, _)| plain == trim_label(l)) {

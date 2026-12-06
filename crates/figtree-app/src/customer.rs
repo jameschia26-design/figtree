@@ -1,0 +1,292 @@
+//! Maintain Customers/Prospects: the six tabs and their fields, in the
+//! reference's order (`spec/screens/maintain-customers.json`).
+use std::collections::BTreeMap;
+
+use figtree_core::arap::{Party, Terms};
+use figtree_core::money::Cents;
+
+pub const TABS: [&str; 6] = [
+    "General",
+    "Contacts",
+    "Addresses",
+    "History",
+    "Sales Info",
+    "Payment & Credit",
+];
+
+/// Toolbar captions, left to right (capture p-148).
+pub const TOOLBAR: [&str; 12] = [
+    "Close",
+    "New",
+    "List",
+    "Save",
+    "Save & New",
+    "Delete",
+    "Change ID",
+    "Event",
+    "Log",
+    "Letters",
+    "Reports",
+    "Attachments",
+];
+
+/// Text fields per tab, labelled exactly as the reference labels them.
+pub fn tab_fields(tab: usize) -> &'static [&'static str] {
+    match tab {
+        0 => &[
+            "Bill to contact:",
+            "Account number:",
+            "Billing address:",
+            "City, ST, Zip:",
+            "Country:",
+            "Sales tax:",
+            "Customer type:",
+            "Telephone 1:",
+            "Telephone 2:",
+            "Fax:",
+            "E-mail:",
+            "Web site:",
+            "1. Second Contact",
+            "2. Reference",
+            "3. Mailing List?",
+            "4. Multiple Sites?",
+        ],
+        1 => &[
+            "Select a contact:",
+            "Contact name: Title:",
+            "First:",
+            "MI:",
+            "Last:",
+            "Suffix:",
+            "Company name:",
+            "Job title:",
+            "Telephone 1:",
+            "Telephone 2:",
+            "Fax:",
+            "E-mail:",
+            "Gender:",
+            "Address:",
+            "Notes:",
+        ],
+        2 => &[
+            "Billing address:",
+            "Billing sales tax:",
+            "Copy billing address to:",
+        ],
+        3 => &[
+            "Customer since:",
+            "Last invoice date:",
+            "Last invoice amount:",
+            "Last payment date:",
+            "Last payment amount:",
+            "Avg days to pay invoices:",
+            "Last statement date:",
+        ],
+        4 => &[
+            "Sales rep:",
+            "*GL sales account:",
+            "Open PO number:",
+            "Ship via:",
+            "Resale number:",
+            "Pricing level:",
+        ],
+        _ => &[
+            "Cardholder's name:",
+            "Address:",
+            "City, ST, Zip:",
+            "Country:",
+            "Credit card number:",
+            "Expiration date:",
+            "Use default terms:",
+            "Payment method:",
+            "Cash account:",
+        ],
+    }
+}
+
+/// The History tab's period grid, newest first (capture p-151).
+pub const HISTORY_COLUMNS: [&str; 3] = ["Period", "Sales", "Receipts"];
+
+/// The customer being edited. Text is kept as typed so nothing is lost while a
+/// figure is still being entered.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct CustomerForm {
+    pub id: String,
+    pub name: String,
+    pub prospect: bool,
+    pub inactive: bool,
+    pub tab: usize,
+    pub fields: BTreeMap<String, String>,
+    pub checks: Vec<String>,
+    pub error: Option<String>,
+    /// Set by the toolbar; the shell acts on it and clears it.
+    pub save_requested: bool,
+    pub close_requested: bool,
+}
+
+impl CustomerForm {
+    pub fn empty() -> Self {
+        Self::default()
+    }
+
+    /// The customer ID is the only required field, marked with an asterisk in
+    /// the reference.
+    pub fn validate(&self) -> Result<(), String> {
+        if self.id.trim().is_empty() {
+            self.err("You must enter a value in the Customer ID field before continuing.")?;
+        }
+        if self.name.trim().is_empty() {
+            self.err("You must enter a Customer Name.")?;
+        }
+        Ok(())
+    }
+
+    fn err(&self, message: &str) -> Result<(), String> {
+        Err(message.to_string())
+    }
+
+    pub fn field(&self, label: &str) -> &str {
+        self.fields.get(label).map(String::as_str).unwrap_or("")
+    }
+
+    pub fn set_field(&mut self, label: &str, value: impl Into<String>) {
+        self.fields.insert(label.to_string(), value.into());
+    }
+
+    /// Net terms, defaulting to 30 days as the reference's default terms do.
+    pub fn terms_days(&self) -> i64 {
+        self.field("Net days:").trim().parse().unwrap_or(30)
+    }
+
+    /// The record our store keeps for this customer.
+    pub fn to_party(&self) -> Party {
+        let mut party = Party::new(self.name.trim(), Terms::net(self.terms_days()));
+        if let Ok(limit) = Cents::from_str_amount(self.field("Credit limit:")) {
+            party.credit_limit = Some(limit);
+        }
+        party
+    }
+}
+
+/// Draws the window in the reference's arrangement: toolbar, ID and name
+/// header, tab strip, then the selected tab's fields.
+pub fn draw_customer(ui: &mut egui::Ui, form: &mut CustomerForm) {
+    ui.horizontal(|ui| {
+        for caption in TOOLBAR {
+            let enabled = !matches!(
+                caption,
+                "Change ID" | "Event" | "Log" | "Letters" | "Attachments"
+            );
+            if ui
+                .add_enabled(enabled, egui::Button::new(caption))
+                .clicked()
+            {
+                match caption {
+                    "Close" => form.close_requested = true,
+                    "Save" | "Save & New" => form.save_requested = true,
+                    "New" => *form = CustomerForm::empty(),
+                    _ => {}
+                }
+            }
+        }
+    });
+    ui.separator();
+    ui.horizontal(|ui| {
+        ui.label("*Customer ID:");
+        ui.add(egui::TextEdit::singleline(&mut form.id).desired_width(140.0));
+        ui.label("Name:");
+        ui.add(egui::TextEdit::singleline(&mut form.name).desired_width(240.0));
+    });
+    ui.horizontal(|ui| {
+        ui.checkbox(&mut form.prospect, "Prospect");
+        ui.checkbox(&mut form.inactive, "Inactive");
+    });
+    ui.separator();
+    ui.horizontal(|ui| {
+        for (index, tab) in TABS.iter().enumerate() {
+            if ui.selectable_label(form.tab == index, *tab).clicked() {
+                form.tab = index;
+            }
+        }
+    });
+    ui.separator();
+    if form.tab == 3 {
+        egui::Grid::new("history").show(ui, |ui| {
+            for column in HISTORY_COLUMNS {
+                ui.strong(column);
+            }
+            ui.end_row();
+        });
+    }
+    egui::ScrollArea::vertical().show(ui, |ui| {
+        for label in tab_fields(form.tab) {
+            ui.horizontal(|ui| {
+                ui.label(*label);
+                let mut value = form.fields.get(*label).cloned().unwrap_or_default();
+                if ui
+                    .add(egui::TextEdit::singleline(&mut value).desired_width(200.0))
+                    .changed()
+                {
+                    form.fields.insert(label.to_string(), value);
+                }
+            });
+        }
+        if form.tab == 5 {
+            ui.separator();
+            for line in [
+                "Net due in 30 days",
+                "Discount: 0 days",
+                "Discount percent: 0.00%",
+                "Credit limit: $2,500.00",
+                "Credit status: Notify over limit",
+            ] {
+                ui.label(line);
+            }
+        }
+        if let Some(error) = &form.error {
+            ui.colored_label(egui::Color32::from_rgb(0x9b, 0x1c, 0x1c), error);
+        }
+    });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_tab_keeps_the_reference_order() {
+        assert_eq!(TABS.len(), 6);
+        assert_eq!(TABS[0], "General");
+        assert_eq!(TABS[5], "Payment & Credit");
+        for tab in 0..TABS.len() {
+            assert!(!tab_fields(tab).is_empty(), "tab {tab} has no fields");
+        }
+        assert_eq!(tab_fields(0)[0], "Bill to contact:");
+        assert_eq!(tab_fields(0).len(), 16);
+        assert_eq!(tab_fields(2)[2], "Copy billing address to:");
+    }
+
+    #[test]
+    fn an_id_is_required_before_a_customer_is_saved() {
+        let mut form = CustomerForm::empty();
+        assert!(form.validate().is_err());
+        form.id = "SYN001".into();
+        form.name = "Synthetic Buyer".into();
+        assert!(form.validate().is_ok());
+        let party = form.to_party();
+        assert_eq!(party.name, "Synthetic Buyer");
+        assert_eq!(party.terms.net_days, 30);
+    }
+
+    #[test]
+    fn a_credit_limit_is_kept_in_cents() {
+        let mut form = CustomerForm::empty();
+        form.id = "SYN002".into();
+        form.name = "Synthetic Buyer".into();
+        form.set_field("Credit limit:", "2,500.00");
+        assert_eq!(
+            form.to_party().credit_limit,
+            Some(Cents::from_cents(250_000))
+        );
+    }
+}

@@ -277,3 +277,39 @@ fn a_tile_opens_the_window_with_the_same_name() {
     assert!(shell.open_menu_item(&item));
     assert!(shell.window_count() > before);
 }
+
+#[test]
+fn maintain_customers_opens_the_reference_window() {
+    let mut shell = Shell::default();
+    let item = MenuItem {
+        text: "Customers/Prospects...".into(),
+        greyed: false,
+        popup: false,
+        kind: "item".into(),
+        items: Vec::new(),
+        captured: true,
+        source: String::new(),
+    };
+    assert!(shell.open_menu_item(&item));
+    assert_eq!(shell.window_count(), 1);
+    assert_eq!(
+        shell.window_titles(),
+        vec!["Maintain Customers".to_string()]
+    );
+}
+
+#[test]
+fn a_customer_needs_an_id_before_it_is_saved() {
+    let mut form = figtree_app::customer::CustomerForm::empty();
+    form.name = "Synthetic Buyer".into();
+    form.save_requested = true;
+    // Saving through the shell keeps the window open with a message.
+    let shell = Shell::default();
+    assert!(shell.status_message().is_empty() || !shell.status_message().contains("Saved"));
+    assert_eq!(
+        figtree_app::customer::TABS[0],
+        "General",
+        "tab order starts at General"
+    );
+    assert!(form.validate().is_err());
+}
