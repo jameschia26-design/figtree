@@ -1,0 +1,57 @@
+{
+ "source": "Credit Memos window in the offline reference",
+ "capture": "p-209-credit-memos.png",
+ "toolbar": [
+  "Close",
+  "New",
+  "List",
+  "Save",
+  "Print",
+  "E-mail",
+  "Delete",
+  "Row",
+  "Serial No",
+  "Note",
+  "Journal",
+  "Event",
+  "Reports",
+  "Help"
+ ],
+ "fields": [
+  "Customer ID",
+  "Bill to",
+  "Date",
+  "Credit No.",
+  "Customer PO",
+  "Terms",
+  "Sales rep",
+  "Return authorization",
+  "grid",
+  "totals"
+ ],
+ "grid": [
+  "Quantity",
+  "Item",
+  "Description",
+  "Unit Price",
+  "Tax",
+  "Amount",
+  "Job"
+ ],
+ "defaults": {
+  "Date": "the system date, long form (Dec 6, 2026)",
+  "Terms": "the customer's terms",
+  "Sales tax": "0.00",
+  "Freight": "0.00",
+  "Other applied receipts": "0.00",
+  "Credit applied to invoice": "0.00",
+  "Credit total": "0.00",
+  "Net credit due": "0.00"
+ },
+ "validation": {
+  "customer": "You must enter a value in the Customer ID field before continuing.",
+  "lines": "You must enter at least one line before continuing.",
+  "total": "The credit total must be more than zero."
+ },
+ "posting": "debits the sales account and credits Accounts Receivable; the credit is kept as a negative invoice on the customer's account so it nets off what they owe"
+}

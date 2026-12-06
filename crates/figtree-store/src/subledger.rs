@@ -225,6 +225,34 @@ impl CompanyDb {
         Ok(entry.id)
     }
 
+    /// Posts a customer credit memo: the journal entry, and a negative invoice
+    /// on the customer's account so it nets off the open balance.
+    pub fn post_credit_memo(
+        &mut self,
+        record: &DocumentRecord,
+        accounts: &figtree_core::posting::PostingAccounts,
+        net: Cents,
+        tax: &figtree_core::sales_tax::TaxBreakdown,
+    ) -> Result<Uuid, StoreError> {
+        let period = self.period_for(record.document.date)?;
+        let entry = figtree_core::posting::ar_credit_memo(
+            accounts,
+            &date_string(record.document.date),
+            period,
+            &record.document.id.to_string()[..8],
+            &record.document.party.to_string()[..8],
+            net,
+            tax,
+        )?;
+        let mut record = record.clone();
+        record.document.amount = Cents::ZERO - (net + tax.total);
+        let tx = self.conn.transaction()?;
+        save_document_in(&tx, &record)?;
+        crate::insert_journal(&tx, &entry)?;
+        tx.commit()?;
+        Ok(entry.id)
+    }
+
     /// Posts a vendor bill the same way.
     pub fn post_vendor_bill(
         &mut self,

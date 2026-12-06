@@ -98,6 +98,38 @@ pub fn ar_invoice(
     ))
 }
 
+/// Customer credit memo: the mirror of an invoice. Debits sales (and sales tax)
+/// and credits accounts receivable, so the customer's balance falls.
+pub fn ar_credit_memo(
+    accounts: &PostingAccounts,
+    date: &str,
+    period: Period,
+    reference: &str,
+    customer: &str,
+    net: Cents,
+    tax: &TaxBreakdown,
+) -> Result<JournalEntry, PostingError> {
+    check_positive(net)?;
+    let mut rows = vec![
+        JournalRow::debit(&accounts.sales, customer, net),
+        JournalRow::credit(&accounts.accounts_receivable, customer, net + tax.total),
+    ];
+    if tax.total != Cents::ZERO {
+        rows.push(JournalRow::debit(
+            &accounts.sales_tax,
+            "Sales tax",
+            tax.total,
+        ));
+    }
+    finish(entry(
+        date,
+        period,
+        reference,
+        &format!("Credit memo {reference}"),
+        rows,
+    ))
+}
+
 /// Customer receipt: debit bank for cash received plus the discount taken,
 /// credit AR for the invoice amount.
 pub fn ar_receipt(

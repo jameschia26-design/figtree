@@ -1001,7 +1001,7 @@ menu:Tasks/Shipments,menu,capture,Tasks/Shipments,Shipments,captured,submenu
 menu:Tasks/Receipts...,menu,capture,Tasks/Receipts...,Receipts...,captured,item
 menu:Tasks/Finance Charge...,menu,capture,Tasks/Finance Charge...,Finance Charge...,captured,item
 menu:Tasks/Select for Deposit...,menu,capture,Tasks/Select for Deposit...,Select for Deposit...,captured,"item, disabled"
-menu:Tasks/Credit Memos...,menu,capture,Tasks/Credit Memos...,Credit Memos...,captured,item
+menu:Tasks/Credit Memos...,menu,capture,Tasks/Credit Memos...,Credit Memos...,built,"crates/figtree-app/src/credit_memo.rs from capture p-209; posts the mirror of an invoice (posting::ar_credit_memo, store post_credit_memo) and keeps the credit as a negative invoice on the customer"
 menu:Tasks/Select for Purchase Orders...,menu,capture,Tasks/Select for Purchase Orders...,Select for Purchase Orders...,captured,item
 menu:Tasks/Purchase Orders...,menu,capture,Tasks/Purchase Orders...,Purchase Orders...,built,"crates/figtree-app/src/orders.rs (purchase) from captures p-213, p-210, p-211, p-212; saved as a document, no posting"
 menu:Tasks/Purchases/Receive Inventory...,menu,capture,Tasks/Purchases/Receive Inventory...,Purchases/Receive Inventory...,captured,item

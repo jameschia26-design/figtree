@@ -5,6 +5,7 @@
 //! from `spec/dialogs.json`. Nothing here is hand-written where a spec exists.
 pub mod budgets;
 pub mod company_info;
+pub mod credit_memo;
 pub mod customer;
 pub mod employee;
 pub mod entry;
@@ -187,6 +188,7 @@ enum Body {
     Employee(Box<employee::EmployeeForm>),
     Jobs(Box<jobs::JobsWindow>),
     Orders(Box<orders::OrdersWindow>),
+    CreditMemo(Box<credit_memo::CreditMemoForm>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -741,6 +743,7 @@ impl Shell {
                     Body::Employee(form) => employee::draw_employee(ui, form),
                     Body::Jobs(window) => jobs::draw_jobs(ui, window),
                     Body::Orders(window) => orders::draw_orders(ui, window),
+                    Body::CreditMemo(form) => credit_memo::draw_credit_memo(ui, form),
                 });
             w.open = open;
         }
@@ -1528,6 +1531,17 @@ impl Shell {
             self.save_customer(index);
         }
         self.handle_selector_display();
+        let mut save_credit_memo: Option<usize> = None;
+        for (index, window) in self.windows.iter().enumerate() {
+            if let Body::CreditMemo(form) = &window.body {
+                if form.save_requested {
+                    save_credit_memo = Some(index);
+                }
+            }
+        }
+        if let Some(index) = save_credit_memo {
+            self.save_credit_memo(index);
+        }
         let db = &mut self.db;
         for window in self.windows.iter_mut() {
             if let Body::Orders(orders) = &mut window.body {
@@ -1627,6 +1641,102 @@ impl Shell {
         if let Some(index) = save_settlement {
             self.save_settlement(index);
         }
+    }
+
+    /// Posts the credit memo window: the goods come back, the customer's
+    /// balance falls. The form is worked on as a copy so the lookup can borrow
+    /// the company while the window keeps its own state.
+    pub fn save_credit_memo(&mut self, index: usize) {
+        let Body::CreditMemo(open) = &self.windows[index].body else {
+            return;
+        };
+        let mut form = (**open).clone();
+        form.save_requested = false;
+        if let Err(message) = form.validate() {
+            form.error = Some(message);
+        } else {
+            let wanted = form.customer.trim().to_ascii_uppercase();
+            form.error = Some(
+                "You must enter a value in the Customer ID field before continuing.".to_string(),
+            );
+            if let Some(record) = self.customer_matching(&wanted) {
+                let chart = self.db.chart().unwrap_or_default();
+                let outcome = match credit_memo::unknown_account(&chart, &form.lines) {
+                    Some(message) => Err(message),
+                    None => match credit_memo::accounts(&chart) {
+                        Err(message) => Err(message),
+                        Ok(accounts) => form
+                            .to_document(record.party.id, &record.party.terms)
+                            .and_then(|document| {
+                                self.db
+                                    .post_credit_memo(
+                                        &document,
+                                        &accounts,
+                                        form.net_for_posting(),
+                                        &form.tax_breakdown(),
+                                    )
+                                    .map_err(|error| error.to_string())
+                            }),
+                    },
+                };
+                match outcome {
+                    Ok(_) => form.error = None,
+                    Err(message) => form.error = Some(message),
+                }
+            }
+        }
+        let posted = form.error.is_none();
+        let number = form.number.clone();
+        if let Body::CreditMemo(slot) = &mut self.windows[index].body {
+            **slot = form;
+        }
+        if posted {
+            self.status.message = format!("Credit memo {number}");
+            self.windows[index].open = false;
+        }
+    }
+
+    /// Types a credit memo into the open window and saves it, for tests.
+    pub fn save_credit_memo_for_test(
+        &mut self,
+        customer: &str,
+        number: &str,
+        quantity: &str,
+        price: &str,
+    ) -> String {
+        let mut index = None;
+        for (position, window) in self.windows.iter_mut().enumerate() {
+            if let Body::CreditMemo(form) = &mut window.body {
+                form.customer = customer.into();
+                form.number = number.into();
+                form.lines[0].quantity = quantity.into();
+                form.lines[0].item = "WIDGET".into();
+                form.lines[0].unit_price = price.into();
+                form.save_requested = true;
+                index = Some(position);
+            }
+        }
+        let Some(index) = index else {
+            return "no credit memo window".to_string();
+        };
+        self.save_credit_memo(index);
+        match &self.windows[index].body {
+            Body::CreditMemo(form) => form.error.clone().unwrap_or_default(),
+            _ => String::new(),
+        }
+    }
+
+    /// One account's balance from the posted journal, for tests.
+    pub fn account_balance_for_test(&self, number: &str) -> String {
+        let mut balance = figtree_core::money::Cents::ZERO;
+        for entry in self.db.journals().unwrap_or_default() {
+            for row in &entry.rows {
+                if row.account == number {
+                    balance = balance + row.debit - row.credit;
+                }
+            }
+        }
+        balance.display()
     }
 
     /// Saves the employee window.
@@ -2376,6 +2486,15 @@ impl Shell {
             self.open_report(kind);
             return;
         }
+        if plain == "Credit Memos" {
+            self.windows.push(OpenWindow {
+                title: "Credit Memos".to_string(),
+                body: Body::CreditMemo(Box::default()),
+                open: true,
+            });
+            self.status.message = "Credit Memos".to_string();
+            return;
+        }
         for (word, kind) in [
             ("Purchase Orders", orders::OrderKind::PurchaseOrder),
             ("Sales Orders", orders::OrderKind::SalesOrder),
@@ -2970,6 +3089,19 @@ impl Shell {
     }
 
     /// Opens one of the stock reports from the posted journal.
+    /// The customer the operator named, by ID field or by name.
+    fn customer_matching(&self, wanted: &str) -> Option<figtree_store::subledger::PartyRecord> {
+        self.db
+            .parties()
+            .unwrap_or_default()
+            .into_iter()
+            .find(|party| {
+                party.kind == figtree_store::subledger::PartyKind::Customer
+                    && (party.party.name.trim().to_ascii_uppercase() == wanted
+                        || self.party_code(party, false).trim().to_ascii_uppercase() == wanted)
+            })
+    }
+
     /// The code the reference prints in the ID column: the ID field the operator
     /// typed, or the party's name when no ID was kept.
     fn party_code(&self, party: &figtree_store::subledger::PartyRecord, vendor: bool) -> String {

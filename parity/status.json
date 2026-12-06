@@ -158,5 +158,9 @@
  "menu:Tasks/Proposals...": {
   "status": "built",
   "notes": "crates/figtree-app/src/orders.rs (proposal) from captures p-213, p-210, p-211, p-212; saved as a document, no posting"
+ },
+ "menu:Tasks/Credit Memos...": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/credit_memo.rs from capture p-209; posts the mirror of an invoice (posting::ar_credit_memo, store post_credit_memo) and keeps the credit as a negative invoice on the customer"
  }
 }
