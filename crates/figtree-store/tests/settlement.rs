@@ -197,7 +197,7 @@ fn a_payment_settles_a_bill_and_posts_a_balanced_journal() {
 
 #[test]
 fn every_setting_write_leaves_an_audit_row() {
-    let (mut db, _accounts) = company();
+    let (db, _accounts) = company();
     let before = db.audit_count().expect("audit count");
     db.set_setting("synthetic.key", "value").expect("setting");
     let after = db.audit_count().expect("audit count");

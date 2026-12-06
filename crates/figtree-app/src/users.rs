@@ -171,8 +171,10 @@ mod tests {
 
     #[test]
     fn adding_a_user_keeps_it_in_name_order() {
-        let mut window = UsersWindow::default();
-        window.new_name = "Zeta".into();
+        let mut window = UsersWindow {
+            new_name: "Zeta".into(),
+            ..UsersWindow::default()
+        };
         window.add().expect("add");
         window.new_name = "Alpha".into();
         window.add().expect("add");
@@ -199,9 +201,11 @@ mod tests {
     #[test]
     fn users_round_trip_through_the_company_settings() {
         let mut db = company();
-        let mut window = UsersWindow::default();
-        window.new_name = "Synthetic User".into();
-        window.new_access = Some(Access::Entry);
+        let mut window = UsersWindow {
+            new_name: "Synthetic User".into(),
+            new_access: Some(Access::Entry),
+            ..UsersWindow::default()
+        };
         window.add().expect("add");
         window.store(&mut db).expect("save");
         let loaded = UsersWindow::load(&db);
