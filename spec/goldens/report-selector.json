@@ -1,7 +1,8 @@
 {
  "captures": [
   "p-125-select-report-general-ledger.png",
-  "p-126-select-report-financial-statements.png"
+  "p-126-select-report-financial-statements.png",
+  "p-183-select-report-financial-statements.png"
  ],
  "window": "Select a Report or Form",
  "source": "captured in the offline reference",
@@ -152,6 +153,6 @@
    "description": "Statement of changes in financial position for the current period and year-to-date."
   }
  ],
- "notes": "Trial Balance lives under General Ledger, not Financial Statements. The Financial Statement Wizard link sits at the top of the right-hand list.",
+ "notes": "Trial Balance lives under General Ledger, not Financial Statements. The Financial Statement Wizard link sits at the top of the right-hand list. Financial Statements category header carries a 'Financial Statement Wizard' link and the toolbar gains 'Design'; the other categories do not show Design.",
  "unverified": "the remaining ten categories' report lists are not captured yet"
 }
