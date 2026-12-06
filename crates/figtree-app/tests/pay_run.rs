@@ -196,6 +196,11 @@ fn the_pay_employees_window_pays_the_ticked_employees() {
         captured: true,
         source: String::new(),
     };
+    // Payroll refuses to open until the setup wizard has been saved, as the
+    // reference does, so the wizard is completed first here.
+    shell.open_payroll_setup_for_test();
+    shell.set_payroll_uen_for_test("202612345K");
+    shell.save_payroll_for_test();
     assert!(shell.open_menu_item(&item));
     assert_eq!(shell.window_titles(), vec!["Pay Employees".to_string()]);
     shell.set_pay_run_date_for_test("12/31/26");

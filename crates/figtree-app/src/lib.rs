@@ -11,6 +11,11 @@ pub mod inventory_item;
 pub mod invoice;
 pub mod party_defaults;
 pub mod payroll_run;
+
+/// The reference's own sentence when payroll is not set up yet.
+pub const PAYROLL_SETUP_REFUSAL: &str =
+    "You cannot run payroll until you complete the Payroll Set Up Wizard. \
+     Click OK to continue setting up payroll.";
 pub mod payroll_setup;
 pub mod reconcile;
 pub mod register;
@@ -1373,6 +1378,11 @@ impl Shell {
     }
 
     /// Types the UEN into the open payroll wizard.
+    /// Opens the payroll setup wizard, for tests.
+    pub fn open_payroll_setup_for_test(&mut self) {
+        self.open_screen("Payroll Setup");
+    }
+
     pub fn set_payroll_uen_for_test(&mut self, uen: &str) {
         for w in &mut self.windows {
             if let Body::PayrollSetup(wizard) = &mut w.body {
@@ -2219,6 +2229,34 @@ impl Shell {
                 .iter()
                 .any(|w| w.title == "Pay Employees" && w.open)
             {
+                return;
+            }
+            // The reference refuses to run payroll until the setup wizard has
+            // been finished (capture p-260).
+            let configured = self
+                .db
+                .setting(&payroll_setup::PayrollSettings::default().to_settings()[0].0)
+                .ok()
+                .flatten()
+                .map(|value| !value.trim().is_empty())
+                .unwrap_or(false);
+            if !configured {
+                self.status.message = PAYROLL_SETUP_REFUSAL.to_string();
+                let mut wizard = payroll_setup::Wizard::new();
+                if let Ok(info) = self.db.info() {
+                    wizard.period = (info.current_year, u32::from(info.current_month));
+                }
+                if !self
+                    .windows
+                    .iter()
+                    .any(|w| w.title == "Payroll Setup Wizard" && w.open)
+                {
+                    self.windows.push(OpenWindow {
+                        title: "Payroll Setup Wizard".to_string(),
+                        body: Body::PayrollSetup(Box::new(wizard)),
+                        open: true,
+                    });
+                }
                 return;
             }
             let form = payroll_run::PayRunForm::load(&self.db);

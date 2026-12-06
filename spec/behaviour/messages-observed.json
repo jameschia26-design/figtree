@@ -23,6 +23,12 @@
    "kind": "information",
    "source": "capture p-228-cash-disbursements-journal.png",
    "note": "printed centred in the body of every empty report"
+  },
+  {
+   "text": "You cannot run payroll until you complete the Payroll Set Up Wizard. Click OK to continue setting up payroll.",
+   "kind": "warning",
+   "source": "capture p-260-payroll-setup-refusal.png",
+   "note": "Pay Employees refuses to open and sends the user to the wizard"
   }
  ]
 }
