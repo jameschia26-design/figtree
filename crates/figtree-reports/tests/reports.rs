@@ -275,8 +275,8 @@ fn balance_sheet_carries_earnings_and_balances() {
     let lines = report.render_text().lines;
     let assets = line_with(&lines, "Total Assets");
     assert!(assets.ends_with("10,450.00"), "{assets}");
-    assert!(line_with(&lines, "Current Period Earnings").ends_with("450.00"));
-    assert!(line_with(&lines, "Total Equity").ends_with("10,450.00"));
+    assert!(line_with(&lines, "Net Income").ends_with("450.00"));
+    assert!(line_with(&lines, "Total Capital").ends_with("10,450.00"));
     let total = line_with(&lines, "Total Liabilities & Equity");
     assert!(total.ends_with("10,450.00"), "{total}");
     assert_eq!(assets.len(), total.len());
@@ -292,7 +292,7 @@ fn income_statement_reports_net_income() {
         &trading_entries(),
     );
     let lines = report.render_text().lines;
-    assert!(line_with(&lines, "Total Income").ends_with("1,250.00"));
+    assert!(line_with(&lines, "Total Revenues").ends_with("1,250.00"));
     assert!(line_with(&lines, "Total Cost of Sales").ends_with("500.00"));
     assert!(line_with(&lines, "Total Expenses").ends_with("300.00"));
     assert!(line_with(&lines, "Net Income").ends_with("450.00"));
@@ -342,8 +342,8 @@ fn a_loss_drives_retained_earnings_negative() {
     .expect("balanced sheet");
     let lines = report.render_text().lines;
     assert!(line_with(&lines, "3100").ends_with("-200.00"));
-    assert!(line_with(&lines, "Current Period Earnings").ends_with("-1,500.00"));
-    assert!(line_with(&lines, "Total Equity").ends_with("-700.00"));
+    assert!(line_with(&lines, "Net Income").ends_with("-1,500.00"));
+    assert!(line_with(&lines, "Total Capital").ends_with("-700.00"));
     assert!(line_with(&lines, "Total Assets").ends_with("-700.00"));
     let statement = income_statement(
         "SYNTHETIC PARITY FIXTURE",
@@ -352,4 +352,52 @@ fn a_loss_drives_retained_earnings_negative() {
         &entries,
     );
     assert!(line_with(&statement.render_text().lines, "Net Income").ends_with("-1,500.00"));
+}
+
+#[test]
+fn statements_use_the_reference_headings() {
+    // spec/goldens/balance-sheet.json and income-statement.json.
+    let chart = company();
+    let entries = trading_entries();
+    let income = income_statement(
+        "SYNTHETIC PARITY FIXTURE",
+        "December 2026",
+        &chart,
+        &entries,
+    );
+    let text = income.render_text().lines.join("\n");
+    for heading in [
+        "Revenues",
+        "Total Revenues",
+        "Cost of Sales",
+        "Total Cost of Sales",
+        "Gross Profit",
+        "Expenses",
+        "Net Income",
+    ] {
+        assert!(
+            text.contains(heading),
+            "income statement is missing {heading}"
+        );
+    }
+    let sheet = balance_sheet(
+        "SYNTHETIC PARITY FIXTURE",
+        "December 31, 2026",
+        &chart,
+        &entries,
+    )
+    .expect("balanced");
+    let text = sheet.render_text().lines.join("\n");
+    for heading in [
+        "ASSETS",
+        "Current Assets",
+        "Total Assets",
+        "LIABILITIES AND CAPITAL",
+        "Current Liabilities",
+        "Total Liabilities",
+        "Capital",
+        "Total Capital",
+    ] {
+        assert!(text.contains(heading), "balance sheet is missing {heading}");
+    }
 }

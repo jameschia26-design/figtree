@@ -345,6 +345,46 @@ fn section_rows(
     (rows, total)
 }
 
+/// Asset sub-groups in the order the reference prints them (capture p-128).
+pub const ASSET_GROUPS: [&str; 3] = ["Current Assets", "Property and Equipment", "Other Assets"];
+/// Liability sub-groups in the same order.
+pub const LIABILITY_GROUPS: [&str; 2] = ["Current Liabilities", "Long-Term Liabilities"];
+
+fn group_of(kind: AccountType) -> Option<&'static str> {
+    use AccountType::*;
+    Some(match kind {
+        Cash | AccountsReceivable | ReceivableRetainage | Inventory | OtherCurrentAssets => {
+            "Current Assets"
+        }
+        FixedAssets | AccumulatedDepreciation => "Property and Equipment",
+        OtherAssets => "Other Assets",
+        AccountsPayable | PayableRetainage | OtherCurrentLiabilities => "Current Liabilities",
+        LongTermLiabilities => "Long-Term Liabilities",
+        _ => return None,
+    })
+}
+
+fn group_rows(
+    nets: &[(String, String, AccountType, Cents)],
+    group: &str,
+    credit_side: bool,
+) -> (Vec<(String, Cents)>, Cents) {
+    let mut rows = Vec::new();
+    let mut total = Cents::ZERO;
+    for (number, description, kind, balance) in nets {
+        if group_of(*kind) != Some(group) {
+            continue;
+        }
+        let amount = if credit_side { -*balance } else { *balance };
+        if amount.is_zero() {
+            continue;
+        }
+        total += amount;
+        rows.push((format!("    {number}  {description}"), amount));
+    }
+    (rows, total)
+}
+
 fn push_section(report: &mut Report, label: &str, rows: &[(String, Cents)], total: Cents) {
     report.row(vec![Cell::text(label)]);
     for (text, amount) in rows {
@@ -569,20 +609,35 @@ pub fn balance_sheet(
         ],
         statement_columns(),
     );
-    let (asset_rows, total_assets) = section_rows(&nets, Section::Assets, false);
-    push_section(&mut report, "Assets", &asset_rows, total_assets);
-    let (liability_rows, total_liabilities) = section_rows(&nets, Section::Liabilities, true);
-    push_section(
-        &mut report,
-        "Liabilities",
-        &liability_rows,
-        total_liabilities,
-    );
+    // The reference prints fixed sub-groups inside Assets, Liabilities and
+    // Capital, and only lists accounts whose balance is not zero (capture
+    // p-128: Show Zero Amounts is off for this report by default).
+    report.row(vec![Cell::text("ASSETS")]);
+    report.row(Vec::new());
+    let mut total_assets = Cents::ZERO;
+    for group in ASSET_GROUPS {
+        let (rows, total) = group_rows(&nets, group, false);
+        push_section(&mut report, group, &rows, total);
+        total_assets += total;
+    }
+    report.subtotal(vec![Cell::text("Total Assets"), Cell::amount(total_assets)]);
+    report.row(Vec::new());
+    report.row(vec![Cell::text("LIABILITIES AND CAPITAL")]);
+    let mut total_liabilities = Cents::ZERO;
+    for group in LIABILITY_GROUPS {
+        let (rows, total) = group_rows(&nets, group, true);
+        push_section(&mut report, group, &rows, total);
+        total_liabilities += total;
+    }
+    report.subtotal(vec![
+        Cell::text("Total Liabilities"),
+        Cell::amount(total_liabilities),
+    ]);
     let (mut equity_rows, mut total_equity) = section_rows(&nets, Section::Equity, true);
     let earnings = net_income(&nets);
-    equity_rows.push(("    Current Period Earnings".to_string(), earnings));
+    equity_rows.push(("    Net Income".to_string(), earnings));
     total_equity += earnings;
-    push_section(&mut report, "Equity", &equity_rows, total_equity);
+    push_section(&mut report, "Capital", &equity_rows, total_equity);
     let liab_and_equity = total_liabilities + total_equity;
     if liab_and_equity != total_assets {
         return Err(ReportError::BalanceSheetOutOfBalance(
@@ -613,9 +668,14 @@ pub fn income_statement(
         statement_columns(),
     );
     let (income_rows, total_income) = section_rows(&nets, Section::Income, true);
-    push_section(&mut report, "Income", &income_rows, total_income);
+    push_section(&mut report, "Revenues", &income_rows, total_income);
     let (cos_rows, total_cos) = section_rows(&nets, Section::CostOfSales, false);
     push_section(&mut report, "Cost of Sales", &cos_rows, total_cos);
+    report.subtotal(vec![
+        Cell::text("Gross Profit"),
+        Cell::amount(total_income - total_cos),
+    ]);
+    report.row(Vec::new());
     let (expense_rows, total_expenses) = section_rows(&nets, Section::Expenses, false);
     push_section(&mut report, "Expenses", &expense_rows, total_expenses);
     report.total(vec![
