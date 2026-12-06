@@ -391,7 +391,7 @@ dlg:sppeachw.dll:111,dialog,sppeachw.dll,111,About Figtree,spec,"387x286, 8 cont
 dlg:sppeachw.dll:112,dialog,sppeachw.dll,112,Product License Agreement,spec,"387x309, 5 controls"
 dlg:sppeachw.dll:11227,dialog,sppeachw.dll,11227,Update Company To,spec,"310x110, 5 controls"
 dlg:sppeachw.dll:11228,dialog,sppeachw.dll,11228,Open Company As,spec,"340x143, 8 controls"
-dlg:sppeachw.dll:138,dialog,sppeachw.dll,138,General Journal Entry,pass,"559x291, 31/31 controls drawn as specified; align scale 1.000 inside capture p-54 (fixed offset); capture itself is a 0.9446-resized screenshot, so the overlay gate is reported at that scale; renderer draws the client area, the window menu strip is not drawn yet"
+dlg:sppeachw.dll:138,dialog,sppeachw.dll,138,General Journal Entry,spec,"559x291, 31 controls"
 dlg:sppeachw.dll:139,dialog,sppeachw.dll,139,Payments,spec,"620x278, 75 controls"
 dlg:sppeachw.dll:140,dialog,sppeachw.dll,140,Receipts,spec,"613x274, 76 controls"
 dlg:sppeachw.dll:141,dialog,sppeachw.dll,141,Purchases/Receive Inventory,spec,"623x298, 95 controls"
@@ -927,7 +927,8 @@ form:STM01032.FRM,form,Data1.cab,STM01032.FRM,Use to print Statements with plain
 form:VLB01000.FRM,form,Data1.cab,VLB01000.FRM,Prints labels for your vendor's billing address.,spec,10 items
 form:VLB01002.FRM,form,Data1.cab,VLB01002.FRM,Prints vendor address labels in a standard 3 x 10 label form,spec,30 items
 form:VLB01030.FRM,form,Data1.cab,VLB01030.FRM,"Use this with continuous feed labels (1"")",spec,1 items
-menu:File,menu,capture,File,File,spec,not transcribed
+menu:File,menu,capture,File,File,spec,1 items
+menu:File/Restore...,menu,capture,File/Restore...,Restore...,spec,item
 menu:Edit,menu,capture,Edit,Edit,spec,not transcribed
 menu:Lists,menu,capture,Lists,Lists,spec,not transcribed
 menu:Maintain,menu,capture,Maintain,Maintain,captured,20 items
@@ -945,7 +946,24 @@ menu:Maintain/Company Information...,menu,capture,Maintain/Company Information..
 menu:Maintain/Memorized Transactions,menu,capture,Maintain/Memorized Transactions,Memorized Transactions,captured,submenu
 menu:Maintain/Default Information,menu,capture,Maintain/Default Information,Default Information,captured,submenu
 menu:Maintain/Sales Taxes...,menu,capture,Maintain/Sales Taxes...,Sales Taxes...,captured,item
-menu:Maintain/Users...,menu,capture,Maintain/Users...,Users...,captured,item
+menu:Maintain/Users,menu,capture,Maintain/Users,Users,captured,submenu
+menu:Maintain/Users/My User...,menu,capture,Maintain/Users/My User...,My User...,captured,item
+menu:Maintain/Users/Change My Password...,menu,capture,Maintain/Users/Change My Password...,Change My Password...,captured,item
+menu:Maintain/Users/Setup Security...,menu,capture,Maintain/Users/Setup Security...,Setup Security...,captured,item
+menu:Maintain/Default Information/Customers...,menu,capture,Maintain/Default Information/Customers...,Customers...,captured,item
+menu:Maintain/Default Information/Vendors...,menu,capture,Maintain/Default Information/Vendors...,Vendors...,captured,item
+menu:Maintain/Default Information/Employees...,menu,capture,Maintain/Default Information/Employees...,Employees...,captured,item
+menu:Maintain/Default Information/Payroll Setup Wizard,menu,capture,Maintain/Default Information/Payroll Setup Wizard,Payroll Setup Wizard,captured,item
+menu:Maintain/Default Information/Inventory Items...,menu,capture,Maintain/Default Information/Inventory Items...,Inventory Items...,captured,item
+menu:Maintain/Default Information/Jobs...,menu,capture,Maintain/Default Information/Jobs...,Jobs...,captured,item
+menu:Maintain/Default Information/Statement/Invoices...,menu,capture,Maintain/Default Information/Statement/Invoices...,Statement/Invoices...,captured,item
+menu:Maintain/Default Information/General Ledger...,menu,capture,Maintain/Default Information/General Ledger...,General Ledger...,captured,item
+menu:Maintain/Memorized Transactions/Quotes...,menu,capture,Maintain/Memorized Transactions/Quotes...,Quotes...,captured,item
+menu:Maintain/Memorized Transactions/Sales Invoices...,menu,capture,Maintain/Memorized Transactions/Sales Invoices...,Sales Invoices...,captured,item
+menu:Maintain/Memorized Transactions/Purchase Orders...,menu,capture,Maintain/Memorized Transactions/Purchase Orders...,Purchase Orders...,captured,item
+menu:Maintain/Memorized Transactions/Payments...,menu,capture,Maintain/Memorized Transactions/Payments...,Payments...,captured,item
+menu:Maintain/Memorized Transactions/General Journal Entries...,menu,capture,Maintain/Memorized Transactions/General Journal Entries...,General Journal Entries...,captured,item
+menu:Maintain/Memorized Transactions/Inventory Transactions...,menu,capture,Maintain/Memorized Transactions/Inventory Transactions...,Inventory Transactions...,captured,item
 menu:Tasks,menu,capture,Tasks,Tasks,captured,35 items
 menu:Tasks/Quotes/Sales Orders/Proposals,menu,capture,Tasks/Quotes/Sales Orders/Proposals,Quotes/Sales Orders/Proposals,captured,submenu
 menu:Tasks/Sales/Invoicing...,menu,capture,Tasks/Sales/Invoicing...,Sales/Invoicing...,captured,item
@@ -975,27 +993,89 @@ menu:Tasks/Void Checks...,menu,capture,Tasks/Void Checks...,Void Checks...,captu
 menu:Tasks/Write Letters,menu,capture,Tasks/Write Letters,Write Letters,captured,submenu
 menu:Tasks/Action Items...,menu,capture,Tasks/Action Items...,Action Items...,captured,item
 menu:Tasks/System,menu,capture,Tasks/System,System,captured,submenu
-menu:Analysis,menu,capture,Analysis,Analysis,spec,not transcribed
-menu:Options,menu,capture,Options,Options,spec,not transcribed
-menu:Reports & Forms,menu,capture,Reports & Forms,Reports & Forms,spec,1 items
-menu:Reports & Forms/Forms,menu,capture,Reports & Forms/Forms,Forms,spec,submenu
-menu:Reports & Forms/Forms/Accounts Receivable...,menu,capture,Reports & Forms/Forms/Accounts Receivable...,Accounts Receivable...,captured,item
-menu:Reports & Forms/Forms/Accounts Payable...,menu,capture,Reports & Forms/Forms/Accounts Payable...,Accounts Payable...,captured,item
-menu:Reports & Forms/Forms/Payroll...,menu,capture,Reports & Forms/Forms/Payroll...,Payroll...,captured,item
-menu:Reports & Forms/Forms/General Ledger...,menu,capture,Reports & Forms/Forms/General Ledger...,General Ledger...,captured,item
-menu:Reports & Forms/Forms/Financial Statements...,menu,capture,Reports & Forms/Forms/Financial Statements...,Financial Statements...,captured,item
-menu:Reports & Forms/Forms/Inventory...,menu,capture,Reports & Forms/Forms/Inventory...,Inventory...,captured,item
-menu:Reports & Forms/Forms/Jobs...,menu,capture,Reports & Forms/Forms/Jobs...,Jobs...,captured,item
-menu:Reports & Forms/Forms/Account Reconciliation...,menu,capture,Reports & Forms/Forms/Account Reconciliation...,Account Reconciliation...,captured,item
-menu:Reports & Forms/Forms/Time/Expense...,menu,capture,Reports & Forms/Forms/Time/Expense...,Time/Expense...,captured,item
-menu:Reports & Forms/Forms/Company...,menu,capture,Reports & Forms/Forms/Company...,Company...,captured,item
-menu:Reports & Forms/Forms/Crystal Reports...,menu,capture,Reports & Forms/Forms/Crystal Reports...,Crystal Reports...,captured,item
-menu:Reports & Forms/Forms/Internal Accounting Review...,menu,capture,Reports & Forms/Forms/Internal Accounting Review...,Internal Accounting Review...,captured,item
-menu:Reports & Forms/Forms/Daily Register...,menu,capture,Reports & Forms/Forms/Daily Register...,Daily Register...,captured,item
-menu:Reports & Forms/Forms/Report Groups...,menu,capture,Reports & Forms/Forms/Report Groups...,Report Groups...,captured,item
-menu:Reports & Forms/Forms/Report Styles...,menu,capture,Reports & Forms/Forms/Report Styles...,Report Styles...,captured,item
-menu:Reports & Forms/Forms/Crystal Report Designer...,menu,capture,Reports & Forms/Forms/Crystal Report Designer...,Crystal Report Designer...,captured,item
-menu:Services,menu,capture,Services,Services,spec,not transcribed
+menu:Tasks/System/Post...,menu,capture,Tasks/System/Post...,Post...,captured,item
+menu:Tasks/System/Unpost...,menu,capture,Tasks/System/Unpost...,Unpost...,captured,"item, disabled"
+menu:Tasks/System/Change Accounting Period,menu,capture,Tasks/System/Change Accounting Period,Change Accounting Period,captured,item
+menu:Tasks/System/Year-End Wizard,menu,capture,Tasks/System/Year-End Wizard,Year-End Wizard,captured,item
+menu:Tasks/System/Purge Wizard,menu,capture,Tasks/System/Purge Wizard,Purge Wizard,captured,item
+menu:Tasks/Write Letters/Customer Letters...,menu,capture,Tasks/Write Letters/Customer Letters...,Customer Letters...,captured,item
+menu:Tasks/Write Letters/Employee Letters...,menu,capture,Tasks/Write Letters/Employee Letters...,Employee Letters...,captured,item
+menu:Tasks/Write Letters/Vendor Letters...,menu,capture,Tasks/Write Letters/Vendor Letters...,Vendor Letters...,captured,item
+menu:Tasks/Time/Expense/Time Tickets...,menu,capture,Tasks/Time/Expense/Time Tickets...,Time Tickets...,captured,item
+menu:Tasks/Time/Expense/Weekly Timesheet...,menu,capture,Tasks/Time/Expense/Weekly Timesheet...,Weekly Timesheet...,captured,item
+menu:Tasks/Time/Expense/Expense Tickets...,menu,capture,Tasks/Time/Expense/Expense Tickets...,Expense Tickets...,captured,item
+menu:Tasks/Select for Payment/Paper Checks...,menu,capture,Tasks/Select for Payment/Paper Checks...,Paper Checks...,captured,item
+menu:Tasks/Select for Payment/Electronic Payments...,menu,capture,Tasks/Select for Payment/Electronic Payments...,Electronic Payments...,captured,item
+menu:Tasks/Bills/Enter Bills...,menu,capture,Tasks/Bills/Enter Bills...,Enter Bills...,captured,item
+menu:Tasks/Bills/Pay Bills...,menu,capture,Tasks/Bills/Pay Bills...,Pay Bills...,captured,item
+menu:Tasks/Shipments/Shipments,menu,capture,Tasks/Shipments/Shipments,Shipments,captured,item
+menu:Tasks/Shipments/Track A Package,menu,capture,Tasks/Shipments/Track A Package,Track A Package,captured,item
+menu:Tasks/Shipments/UPS.com,menu,capture,Tasks/Shipments/UPS.com,UPS.com,captured,item
+menu:Tasks/Shipments/Shipping Registration Wizard,menu,capture,Tasks/Shipments/Shipping Registration Wizard,Shipping Registration Wizard,captured,item
+menu:Tasks/Quotes/Sales Orders/Proposals/Quotes...,menu,capture,Tasks/Quotes/Sales Orders/Proposals/Quotes...,Quotes...,captured,item
+menu:Tasks/Quotes/Sales Orders/Proposals/Sales Orders...,menu,capture,Tasks/Quotes/Sales Orders/Proposals/Sales Orders...,Sales Orders...,captured,item
+menu:Tasks/Quotes/Sales Orders/Proposals/Proposals...,menu,capture,Tasks/Quotes/Sales Orders/Proposals/Proposals...,Proposals...,captured,item
+menu:Analysis,menu,capture,Analysis,Analysis,captured,6 items
+menu:Analysis/Cash Flow Manager...,menu,capture,Analysis/Cash Flow Manager...,Cash Flow Manager...,captured,"item, disabled"
+menu:Analysis/Collection Manager...,menu,capture,Analysis/Collection Manager...,Collection Manager...,captured,"item, disabled"
+menu:Analysis/Payment Manager...,menu,capture,Analysis/Payment Manager...,Payment Manager...,captured,"item, disabled"
+menu:Analysis/Financial Manager...,menu,capture,Analysis/Financial Manager...,Financial Manager...,captured,"item, disabled"
+menu:Analysis/Business Analytics,menu,capture,Analysis/Business Analytics,Business Analytics,captured,submenu
+menu:Options,menu,capture,Options,Options,captured,7 items
+menu:Options/Global...,menu,capture,Options/Global...,Global...,captured,item
+menu:Options/Change System Date...,menu,capture,Options/Change System Date...,Change System Date...,captured,item
+menu:Options/Define Internet Connection...,menu,capture,Options/Define Internet Connection...,Define Internet Connection...,captured,item
+menu:Options/Start with Last Opened Company,menu,capture,Options/Start with Last Opened Company,Start with Last Opened Company,captured,item
+menu:Options/Default Information,menu,capture,Options/Default Information,Default Information,captured,submenu
+menu:Options/Default Information/Customers...,menu,capture,Options/Default Information/Customers...,Customers...,captured,item
+menu:Options/Default Information/Vendors...,menu,capture,Options/Default Information/Vendors...,Vendors...,captured,item
+menu:Options/Default Information/Employees...,menu,capture,Options/Default Information/Employees...,Employees...,captured,item
+menu:Options/Default Information/Payroll Setup Wizard,menu,capture,Options/Default Information/Payroll Setup Wizard,Payroll Setup Wizard,captured,item
+menu:Options/Default Information/Inventory Items...,menu,capture,Options/Default Information/Inventory Items...,Inventory Items...,captured,item
+menu:Options/Default Information/Jobs...,menu,capture,Options/Default Information/Jobs...,Jobs...,captured,item
+menu:Options/Default Information/Statement/Invoices...,menu,capture,Options/Default Information/Statement/Invoices...,Statement/Invoices...,captured,item
+menu:Options/Default Information/General Ledger...,menu,capture,Options/Default Information/General Ledger...,General Ledger...,captured,item
+menu:Reports & Forms,menu,capture,Reports & Forms,Reports & Forms,captured,20 items
+menu:Reports & Forms/Forms,menu,capture,Reports & Forms/Forms,Forms,captured,submenu
+menu:Reports & Forms/Accounts Receivable...,menu,capture,Reports & Forms/Accounts Receivable...,Accounts Receivable...,captured,item
+menu:Reports & Forms/Accounts Payable...,menu,capture,Reports & Forms/Accounts Payable...,Accounts Payable...,captured,item
+menu:Reports & Forms/Payroll...,menu,capture,Reports & Forms/Payroll...,Payroll...,captured,item
+menu:Reports & Forms/General Ledger...,menu,capture,Reports & Forms/General Ledger...,General Ledger...,captured,item
+menu:Reports & Forms/Financial Statements...,menu,capture,Reports & Forms/Financial Statements...,Financial Statements...,captured,item
+menu:Reports & Forms/Inventory...,menu,capture,Reports & Forms/Inventory...,Inventory...,captured,item
+menu:Reports & Forms/Jobs...,menu,capture,Reports & Forms/Jobs...,Jobs...,captured,item
+menu:Reports & Forms/Account Reconciliation...,menu,capture,Reports & Forms/Account Reconciliation...,Account Reconciliation...,captured,item
+menu:Reports & Forms/Time/Expense...,menu,capture,Reports & Forms/Time/Expense...,Time/Expense...,captured,item
+menu:Reports & Forms/Company...,menu,capture,Reports & Forms/Company...,Company...,captured,item
+menu:Reports & Forms/Crystal Reports...,menu,capture,Reports & Forms/Crystal Reports...,Crystal Reports...,captured,item
+menu:Reports & Forms/Internal Accounting Review...,menu,capture,Reports & Forms/Internal Accounting Review...,Internal Accounting Review...,captured,item
+menu:Reports & Forms/Daily Register...,menu,capture,Reports & Forms/Daily Register...,Daily Register...,captured,item
+menu:Reports & Forms/Report Groups...,menu,capture,Reports & Forms/Report Groups...,Report Groups...,captured,item
+menu:Reports & Forms/Report Styles...,menu,capture,Reports & Forms/Report Styles...,Report Styles...,captured,item
+menu:Reports & Forms/Crystal Report Designer...,menu,capture,Reports & Forms/Crystal Report Designer...,Crystal Report Designer...,captured,item
+menu:Reports & Forms/Forms/Invoices and Packing Slips...,menu,capture,Reports & Forms/Forms/Invoices and Packing Slips...,Invoices and Packing Slips...,captured,item
+menu:Reports & Forms/Forms/Checks...,menu,capture,Reports & Forms/Forms/Checks...,Checks...,captured,item
+menu:Reports & Forms/Forms/Payroll Checks...,menu,capture,Reports & Forms/Forms/Payroll Checks...,Payroll Checks...,captured,item
+menu:Reports & Forms/Forms/Credit Memos...,menu,capture,Reports & Forms/Forms/Credit Memos...,Credit Memos...,captured,item
+menu:Reports & Forms/Forms/Customer Labels and Letters...,menu,capture,Reports & Forms/Forms/Customer Labels and Letters...,Customer Labels and Letters...,captured,item
+menu:Reports & Forms/Forms/Customer Statements...,menu,capture,Reports & Forms/Forms/Customer Statements...,Customer Statements...,captured,item
+menu:Reports & Forms/Forms/Employee Labels and Letters...,menu,capture,Reports & Forms/Forms/Employee Labels and Letters...,Employee Labels and Letters...,captured,item
+menu:Reports & Forms/Forms/Purchase Orders...,menu,capture,Reports & Forms/Forms/Purchase Orders...,Purchase Orders...,captured,item
+menu:Reports & Forms/Forms/Receipts and Deposits...,menu,capture,Reports & Forms/Forms/Receipts and Deposits...,Receipts and Deposits...,captured,item
+"menu:Reports & Forms/Forms/Sales Orders, Proposals, and Quotes...",menu,capture,"Reports & Forms/Forms/Sales Orders, Proposals, and Quotes...","Sales Orders, Proposals, and Quotes...",captured,item
+menu:Reports & Forms/Forms/Tax Forms...,menu,capture,Reports & Forms/Forms/Tax Forms...,Tax Forms...,captured,item
+menu:Reports & Forms/Forms/Vendor Labels and Letters...,menu,capture,Reports & Forms/Forms/Vendor Labels and Letters...,Vendor Labels and Letters...,captured,item
+menu:Services,menu,capture,Services,Services,captured,13 items
+menu:Services/Check for Updates...,menu,capture,Services/Check for Updates...,Check for Updates...,captured,item
+menu:Services/My Figtree Account...,menu,capture,Services/My Figtree Account...,My Figtree Account...,captured,item
+menu:Services/Credit Card Processing...,menu,capture,Services/Credit Card Processing...,Credit Card Processing...,captured,"item, disabled"
+menu:Services/Bill Pay...,menu,capture,Services/Bill Pay...,Bill Pay...,captured,"item, disabled"
+menu:Services/Remote Access...,menu,capture,Services/Remote Access...,Remote Access...,captured,"item, disabled"
+menu:Services/Web Site Creation & Storefront...,menu,capture,Services/Web Site Creation & Storefront...,Web Site Creation & Storefront...,captured,"item, disabled"
+menu:Services/Obsolescence Information...,menu,capture,Services/Obsolescence Information...,Obsolescence Information...,captured,"item, disabled"
+menu:Services/Figtree Web Transaction Center...,menu,capture,Services/Figtree Web Transaction Center...,Figtree Web Transaction Center...,captured,"item, disabled"
+menu:Services/PeachSync Wizard...,menu,capture,Services/PeachSync Wizard...,PeachSync Wizard...,captured,"item, disabled"
+menu:Services/Figtree Resource Center...,menu,capture,Services/Figtree Resource Center...,Figtree Resource Center...,captured,"item, disabled"
 menu:Window,menu,capture,Window,Window,spec,not transcribed
 menu:Help,menu,capture,Help,Help,spec,not transcribed
 screen:account-reconciliation,screen,capture,p-24-account-reconciliation.png,Account Reconciliation,captured,"23 fields, 12 buttons"
