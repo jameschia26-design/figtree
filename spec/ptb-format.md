@@ -16,6 +16,16 @@ outside the repository; no company content is recorded, only structure.
 | Page 0 is the file header page, not a data page | its slot table never validates |
 | Index pages use a different header layout | count is not at offset 14 on those pages |
 
+## Dictionary members
+
+| Fact | Evidence |
+| --- | --- |
+| Every DDF member is deflated inside the ZIP, and there is no encryption | member method 8, flag bits 0 |
+| `FILE.DDF` is a name table: a 20-character file name at record offset 4 and a `u32` file id at offset 24, on a 28-byte stride | consecutive rows for a run of tables read cleanly, ids increasing by one |
+| `ATTRIB.DDF` holds no field names at all | a printable-run scan over 2.9 MB finds one 5-character run |
+| `FIELD.DDF` holds dictionary and index rows (`Xf$`/`Xe$` column names, index segment names) but no per-table column list for most tables | `AccountDescription` appears 7 times, `GLAcntType` never |
+| The field list therefore comes from the install CD's own DDFs, already extracted into `spec/schema.json` (94 tables, 8398 fields with offsets) | `Chart` gives `AccountID` at 0, `AccountType` at 16, `AccountDescription` at 18 length 31 |
+
 ## Open
 
 The chart-of-accounts text fields are not yet located by tag: most payloads in
@@ -24,3 +34,15 @@ read `ATTRIB.DDF` / `FILE.DDF` from the backup and decode records by the field
 offsets the schema gives, rather than by tag. Until that lands the importer
 opens a backup read-only, lists its tables with page sizes and record counts,
 and reports anything it cannot prove as unread rather than guessing.
+
+The backup's own record encoding is not yet matched to those offsets: walking a
+`CHART.DAT` record as `<tag u16><flags u8><length u16>` reaches only 17 distinct
+tags, and reading the schema offsets straight off the record start decodes no
+field. The next step is a synthetic backup made in the fixture company, whose
+few accounts are known, so the encoding can be solved against known text.
+
+That synthetic backup was made: File > Back Up Company in the fixture company
+wrote `fixture.ptb` (about 6.95 MB) into the fixture's company folder. Getting
+the file back to the host is what blocks the next step, because the guest has no
+network by rule, a hot-plugged USB disk enumerates but never receives a drive
+letter, and the Pervasive service refuses to release the shutdown.
