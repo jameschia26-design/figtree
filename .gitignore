@@ -1,0 +1,16 @@
+/target/
+# Vendor material and private data: never commit
+/reference/
+*.ptb
+*.PTB
+*.DAT
+*.dat
+*.DDF
+*.FRM
+*.cab
+*.dll
+*.chm
+captures/
+*.local.*
+.env*
+.pi/

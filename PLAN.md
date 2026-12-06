@@ -1,0 +1,367 @@
+# Figtree — plan
+
+Figtree is a Rust desktop accounting application with exact workflow, layout,
+behaviour and report parity with **Peachtree Accounting 2010** (release
+17.0.00.0724), rebranded "Figtree" and lightly beautified. Windows first, then
+Linux. Figtree also opens old Peachtree backups (`.ptb`). Payroll follows
+Singapore rules (CPF, SDL, SHG, IR8A) inside Peachtree's payroll windows. Sync
+with Tidal Ledger comes after parity (Phase 10).
+
+Status: plan only. No code written.
+
+### Decisions (James, 2026-12-06)
+
+| # | Decision |
+|---|---|
+| 1 | Copy the edition installed in the VM: Peachtree Quantum 2010 Accountants' Edition. Phase 1 confirms the exact edition from the installed files. |
+| 2 | Payroll is **Singapore**. Peachtree's payroll windows and workflow stay the same; the US tax engine is replaced by Singapore rules. Small differences are allowed here. The reference for the rules is James's SG Payroll app (`~/projects/sg-payroll`, live in production). See §4, Phase 5.6. |
+| 3 | Online services (credit card, bill pay, Outlook sync, UPS/shipping, online backup, web transactions, updates) stay in the menus but are switched off with a "not available" message. |
+| 4 | Figtree must open old Peachtree backups (`.ptb`). See Phase 7. |
+| 5 | Public GitHub repository `figtree`. Everything committed must be safe to publish. |
+
+---
+
+## 1. Ground rules
+
+- **Only reference:** Peachtree 2010 in the offline Windows XP VM
+  (`~/projects/peachtree-vm`, container `peachtree-disposable-offline`), plus the
+  install CD in `~/projects/peachtree-vm/shared/PTCD`. Tidal Ledger
+  (`~/projects/sage`) is a separate, unfinished project. Do not use its code,
+  docs or screens as a source of truth. You may reread its notes on how to drive
+  the VM, but check every fact against the VM.
+- **Clean room:** we copy look, feel, layout, wording, workflow, behaviour and
+  report layout. Vendor code, binaries, bitmaps, icons and help text never go
+  into Figtree. Facts are extracted into a written spec (`spec/`), and Figtree
+  is built from that spec. Decompiled program logic is never ported line by
+  line: behaviour comes from observing the VM and reading the help files.
+- **Rebrand:** every user-visible "Peachtree", "Peachtree Accounting", "Sage",
+  vendor URL and phone number becomes Figtree or is removed. This covers report
+  headings, footers, title bars, About boxes and messages. Layout stays the same.
+- **Beautify slightly:** allowed changes are the font face (Segoe UI or a
+  similar font), redrawn icons, colours, anti-aliasing, high-DPI rendering and
+  focus styling. Position, size, order, labels, tab order, defaults and
+  workflow do not change. Geometry stays in Peachtree dialog units.
+
+## 2. What the study found
+
+### 2.1 Reference environment
+
+- Disposable clone: `peachtree-vm/disposable.HAkofPLx/data.img` (Windows XP,
+  NTFS, 32 GB). Docker network mode `none`, QEMU `-nic none`, VNC and monitor
+  on Unix sockets in `control/`. The container is currently stopped.
+- Installed product: Peachtree Quantum 2010 Accountants' Edition with
+  Pervasive PSQL v10. A synthetic company exists in the clone
+  (`SYNTHETIC PARITY FIXTURE`, `synparfi`).
+- The clone also holds a **real company**. It must never be used for
+  fixtures, and its name and data must never appear in this public repo.
+- Known VM blockers:
+  - Sales/Invoicing and Payroll Entry refuse to open with "This service is no
+    longer available". This may be a date check. Test it by setting the guest
+    clock back, in the clone only.
+  - Receipts and Payments show an empty "Select a Cash Account" list.
+- Lessons for driving the VM over VNC (in memory, 2026-12-06): long arrow-key
+  runs drop keys, `End` and `Home` do not work in menus, and `ctrl-s` does
+  nothing. Use menu letters and capture the screen before pressing Enter.
+
+### 2.2 Static evidence on the install CD
+
+This is the main source of exact layouts. It was checked read-only with
+`Data1.cab` (zlib folders) and a small PE resource parser. Probe scripts are
+in `/tmp/figtree-probe/` (`res.py`, `dlg.py`).
+
+| Source | Content | Gives us |
+|---|---|---|
+| `sppeachw.dll` / `pawlegacy.dll` | 352 DIALOG, 69 MENU, 3,257 strings, accelerators, 307 bitmaps | Each window's control class, ID, position and size in dialog units, labels, grid column headers. Example: General Journal Entry 559×291 with toolbar, Date, Reference, Reverse Transaction, grid `GL Account / Description / Debit / Credit / Job`, Totals, Out of Balance |
+| Menu 100 / 128 | Startup menu and full main menu tree | Exact menu labels, mnemonics, shortcuts and separators |
+| `Pchapp32.dll` `VIEW` × 157 | Text definitions for each report and list: filters (type, operator, defaults, choices) and fields (type, width, alignment, title, visible by default) | A data-driven report engine with exact columns and filters |
+| `Pchctl32.dll` | 713 bitmaps (toolbar and control art) | Only a guide for redrawn icons. Not copied |
+| `*Reports.zip` (per edition), `REPORT.DAT`, `RPTDATAI.DAT` | Stock report and financial-statement definitions | Report and financial-statement layouts |
+| `*.FRM` | Form templates (invoices, statements, checks, labels, 1099) | Form layouts |
+| `ddf.zip`, CHM `DDFs/*` | Data dictionary | Field names, sizes and keys for the data model, and later for `.ptb` import |
+| `sage.peachtree.ui.dll` and other .NET assemblies | Navigation centres, Business Status, task maps (managed code) | Layouts not stored in DIALOG resources. Inspect with REA `inspect_managed_artifact` |
+| `pchquan.chm`, `peachw.chm`, `pawug.pdf` | Help: rules, validations, workflows | Behaviour specification |
+
+Which DLL set the installed edition loads has not been confirmed yet. Phase 1
+checks it against the installed files on the stopped clone disk, opened
+read-only.
+
+## 3. Stack
+
+| Concern | Choice | Why |
+|---|---|---|
+| Language | Rust (stable), one Cargo workspace | Requested |
+| GUI | **Slint** (to be confirmed by a spike in Phase 0). **egui** is the fallback | Absolute positioning, so dialog-unit layouts can be reproduced exactly. `.slint` files can be generated from the spec. Native Windows rendering and Linux support from the same code. Royalty-free licence for desktop apps |
+| Data | SQLite via `rusqlite` (bundled), one file per company | A local company file works like Peachtree's company folder. Transactions, no server |
+| Money | `i64` minor units, plus `rust_decimal` for rates and quantities | Exact cents. Matches Peachtree's 2-decimal rounding, confirmed against the VM |
+| Reports, print, PDF | Our own layout engine, using the VIEW specs. PDF through `printpdf` or a similar crate. Windows printing through the native print dialog | Same layout on screen, on paper and in PDF |
+| Packaging | MSI through `cargo-wix` (Windows). `.deb` / AppImage (Linux) | |
+| Windows build | Native on a Windows 11 test VM, or cross-compiled from Linux with `cargo-xwin`. Tested on the Windows 11 VM | The host is Linux and Windows comes first |
+
+Workspace layout (created in Phase 0, not before):
+
+```
+figtree/
+  crates/
+    figtree-core/     # domain, posting, periods, rules (no UI)
+    figtree-store/    # SQLite schema, migrations, audit log
+    figtree-reports/  # VIEW-driven report and financial-statement engine
+    figtree-ui/       # Slint shell, windows, widgets (EListEdit grid, date/dollar edits)
+    figtree-app/      # binary
+  spec/               # extracted facts (JSON), rebranded
+  tools/              # extract and parity tools
+  parity/             # matrix + audit evidence (synthetic only)
+```
+
+## 4. Phases
+
+Every phase ends with tests passing and its rows in the parity matrix updated.
+No phase claims parity until the VM side-by-side check passes.
+
+### Phase 0: setup and spikes
+1. Install the Rust toolchain (rustup), `cargo-xwin` and Slint tooling. Set up a
+   Windows 11 test VM (dockurr/windows, offline, separate from the XP
+   reference).
+2. GUI spike: render the General Journal Entry window from its extracted
+   dialog template, at exact dialog-unit positions, in Slint. Include the
+   editable grid, tab order and keyboard entry. If Slint cannot handle the grid
+   or exact layout, try egui and pick one.
+3. Build the side-by-side tool: take a VM screenshot of a window and a Figtree
+   screenshot, scale both to dialog units, and produce an overlay or diff image
+   plus a control-inventory diff.
+
+**Exit:** framework chosen, spike window passes the diff tool on Windows and
+Linux.
+
+### Phase 1: static spec extraction (Linux, read-only)
+1. Extraction tools in `tools/extract/` that write `spec/`:
+   - `dialogs/*.json` (control class, ID, rectangle, label, style)
+   - `menus.json`, `accelerators.json`
+   - `strings.json`, rebranded through one Peachtree→Figtree rewrite table
+   - `views/*.json` (report and list definitions)
+   - `forms/*.json`
+   - `reports/*` (from the Reports zips)
+   - `schema/*` (from DDF)
+2. Inspect the .NET UI assemblies with REA to recover navigation centres, task
+   maps, Business Status and list windows.
+3. With the clone stopped, open its disk read-only and list installed program
+   files. Match hashes to the CD members to find which edition and DLL set is
+   live.
+4. Seed `parity/matrix.csv` with one row per dialog, menu item, report, form,
+   list and workflow.
+
+**Exit:** every window and report has a spec entry or an explicit "dynamic
+only" note.
+
+### Phase 2: dynamic capture in the VM (offline clone, synthetic data only)
+1. Before every session, confirm the isolation checks (network `none`, `-nic none`).
+2. Try to unblock service-gated windows by moving the guest date back. Fix the
+   cash-account gate by giving the account the correct type. If neither works,
+   record it.
+3. For each matrix row, record:
+   - a screenshot
+   - tab order
+   - default values and enabled/disabled states
+   - validation and error messages (exact wording)
+   - keyboard behaviour
+   - the posting effect on the GL
+4. Build golden scenarios. These are scripted synthetic books (GL, AR, AP,
+   inventory with each costing method, payroll, jobs, banking, year-end). Enter
+   each one in Peachtree and record every report output (exported where
+   possible, otherwise transcribed from screenshots).
+
+**Exit:** every matrix row has a behaviour spec, and the golden scenarios have
+expected outputs.
+
+### Phase 3: core engine
+Covers:
+- company file and the new company wizard settings (accrual/cash, real-time/batch posting, periods, fiscal years)
+- chart of accounts and account types (including the single Retained Earnings rule)
+- accounting periods (two open fiscal years)
+- journals, posting and unposting, reversing entries
+- audit trail
+- users and roles
+- year-end and purge
+
+Each record gets a UUID and a change log. Peachtree already keeps a GUID per
+record and an audit trail, and these are the hooks Tidal Ledger sync will use
+later.
+
+**Exit:** golden GL scenarios reproduce trial balance, GL and journal values to
+the cent.
+
+### Phase 4: shell
+Covers:
+- startup window and its menus
+- Open / Open As / New Company / Restore
+- main window with the full menu tree
+- navigation bar and the seven centres
+- Business Status
+- shortcuts
+- Lists windows
+- Window menu
+- Options > Global
+- system date and period bar
+- the Figtree About box and splash screen
+
+### Phase 5: modules, in dependency order
+1. General Ledger: chart, beginning balances, General Journal, memorized
+   entries, budgets, Account Register
+2. Banking: Write Checks, deposits, Account Reconciliation, void checks
+3. Receivables: customers/prospects, defaults, quotes, sales orders, proposals,
+   Sales/Invoicing, receipts, credit memos, finance charges, statements,
+   Collection Manager, progress billing, shipments
+4. Payables: vendors, defaults, POs, receive inventory, bills, select for
+   payment, Payments, vendor credits, 1099, Payment Manager
+5. Inventory: items (all types), classes, units/measures, multi-packs,
+   assemblies/BOM and revisions, adjustments, price levels, serial numbers,
+   costing (average, FIFO, LIFO, specific unit)
+6. Payroll (Singapore). Keep Peachtree's windows, layout and workflow:
+   - employees/sales reps
+   - payroll setup wizard
+   - fields and formulas
+   - Payroll Entry
+   - Select for Payroll
+   - checks
+   - labor distribution
+
+   Replace the US tax engine with Singapore rules, using SG Payroll
+   (`~/projects/sg-payroll`) as the rule reference:
+   - CPF: effective-dated rate tables, age bands, PR year 1/2 graduated rates,
+     OW ceiling and AW annual ceiling (`backend/internal/statutory`)
+   - SDL, the SHG funds (CDAC, ECF, MBMF, SINDA) and the s.32 deduction cap
+   - overtime, public holiday and part-time rules, and expense claims as
+     reimbursements, following SG Payroll's documented policies
+     (`sg-payroll/AGENTS.md`)
+   - outputs: IR8A, the CPF submission file, the bank GIRO file and payslips
+
+   Where a US-only Peachtree item has a Singapore counterpart in the same slot
+   (for example payroll tax forms), use the counterpart and keep the window
+   style. US-only items with no counterpart stay in the menu, switched off.
+
+   Payroll parity is checked with golden tests. Run SG Payroll's Go
+   `statutory` and `payroll` packages on **synthetic** inputs, save the
+   results as Figtree fixtures, and require exact matches. Never copy SG
+   Payroll's own golden files: some contain personal identifiers. Never
+   touch SG Payroll's production systems or database. Read the repo only.
+7. Jobs, phases, cost codes, estimates, time and expense tickets, timesheets
+8. Analysis: Cash Flow, Collection, Payment and Financial Managers; action
+   items and events; alerts
+9. Administration: back up and restore (Figtree's own format), automatic
+   backup, Select Import/Export (same CSV templates and field lists as
+   Peachtree), data verification, Change ID, archive company
+
+Each window is first generated from its dialog spec, then wired to the core.
+Its behaviour is checked against the Phase 2 spec.
+
+### Phase 6: reports, forms and financial statements
+1. VIEW-driven report engine:
+   - selector window (Select a Report or Form)
+   - Options, Filters, Columns and Fonts dialogs
+   - report window with its own toolbar
+   - drill-down
+   - Find on Report
+   - report groups and styles
+   - save, copy and customise
+2. Every stock report, with the Peachtree layout, headings ("For the Period
+   From…", "Filter Criteria includes:"), column widths, totals, sorting and
+   page breaks. "Peachtree" is replaced by "Figtree".
+3. Financial Statement designer (rows, columns, formulas, rounding).
+4. Forms engine (`.FRM` specs): invoices, statements, checks, POs, labels,
+   1099/W-2, plus the form designer, alignment and batch printing.
+5. Output: print, preview, PDF, Excel/CSV, e-mail (handing the file to the
+   local mail client).
+
+### Phase 7: opening old Peachtree backups (`.ptb`)
+Research starts in Phase 2. The build happens here.
+
+1. **Format.** A `.ptb` is a ZIP holding Btrieve `.DAT` files, DDF
+   dictionaries (`FILE`/`FIELD`/`INDEX.DDF`), `.FRM` forms and
+   `Details.ini`.
+2. **Read-only Rust reader:**
+   - Enforce strict limits (size, member count, expansion ratio, unsafe
+     paths).
+   - Read pages, records and variable-length parts.
+   - Decode the DDF and data types (Btrieve Decimal, Float, date, ZString,
+     logical).
+   - Never change the source file. Fail closed on any version it does not
+     know.
+3. **Learning the encodings.**
+   - In the VM, create synthetic companies with known values, back them up,
+     and decode the backups against those values.
+   - Cross-check with Peachtree's own CSV export of the same company.
+   - No guesses from real data.
+4. **Mapping.** Map each Peachtree table to the Figtree schema:
+   - chart
+   - customers and vendors
+   - items
+   - employees
+   - jobs
+   - journal headers and rows (all periods)
+   - budgets
+   - memorized transactions
+   - forms and settings
+5. **Restore Wizard.** Figtree's Restore Wizard (same screens as Peachtree's)
+   accepts a `.ptb` and creates a new Figtree company from it. Nothing
+   overwrites an existing company without the wizard's confirmation.
+6. **Reconciliation check, run for each backup version supported:**
+   - Restore the same synthetic backup in Peachtree (VM) and in Figtree.
+   - Compare the trial balance, GL, aged receivables and payables, inventory
+     valuation and payroll registers, to the cent.
+   - Record which versions pass. Release 2010 (17.x) comes first.
+   - Older releases are tested with James's own backups, kept local and never
+     committed.
+
+### Phase 8: beautify and package
+Pass over fonts, icons, colours and high DPI, within the limits in §1. Then:
+- Windows MSI and Linux packages
+- Linux pass: same build, platform printing and file dialogs
+
+### Phase 9: final parity audit against the VM
+1. Re-run the side-by-side tool on every matrix row.
+2. Re-run every golden scenario in both programs and compare report outputs
+   field by field.
+3. Do a keyboard-only walkthrough of each workflow.
+4. Restore the synthetic `.ptb` backups and reconcile them (Phase 7).
+5. Record pass/fail evidence in `parity/audit/`.
+
+Only rows marked Pass count. The result is a signed-off matrix with no open
+rows, or every remaining gap listed explicitly.
+
+### Phase 10 (next step, not in scope now): Tidal Ledger sync
+Design a sync protocol that uses the record UUIDs and the change log, once
+Tidal Ledger's server API is stable. Nothing is built before then.
+
+## 5. Parity definition and acceptance
+
+A matrix row passes when **all** of these hold:
+
+1. **Layout:** same controls, classes, labels (rebranded), order, tab order and
+   enabled states. Position and size are within 1 dialog unit of the extracted
+   template, or of the VM capture for windows with no template.
+2. **Behaviour:** same defaults, validations, exact message wording (rebranded),
+   keyboard shortcuts, navigation targets and posting effects.
+3. **Numbers:** golden-scenario outputs are identical to the cent.
+4. **Reports and forms:** same columns, headings, filters, sorting, totals and
+   page layout. Only the branding and the font are allowed to differ.
+
+Rough scope: about 350 dialogs, about 300 menu items, 157 report and list
+views, the stock reports and forms, plus the .NET centres.
+
+## 6. Risks
+
+| Risk | Mitigation |
+|---|---|
+| Service-gated windows (Sales/Invoicing, Payroll Entry) cannot be observed | Try setting the guest clock back. Otherwise use the dialog template and help text, and mark the behaviour as "help-derived" in the matrix |
+| The GUI framework cannot reproduce Win32 grids and edits exactly | Phase 0 spike before any module work |
+| .NET-drawn centres have no DIALOG template | REA managed inspection plus VM screenshots |
+| Singapore payroll differs from Peachtree's US payroll | Peachtree's windows stay the same and only the rules change. The few differences are listed in the matrix as `sg-payroll` rows |
+| Btrieve encodings cannot be fully decoded | Learn them only from synthetic backups made in the VM. Unknown fields fail closed and are reported, never guessed |
+| Public repo leaks private data | Synthetic data only. The `.gitignore` blocks vendor files, captures and backups. Scan for private data before every push |
+| Scale (hundreds of windows) | Generate windows from the spec, use a shared widget set, track progress with the matrix |
+| Real company data leaking into the repo | Synthetic fixtures only. `.gitignore` covers `reference/`, `*.ptb`, captures and `*.DAT` |
+
+## 7. Open questions for James
+
+1. **Licence.** The public repo has no licence yet, so by default others may
+   read the code but not reuse it. Choose one (for example MIT, Apache-2.0 or
+   AGPL-3.0) or keep it this way.
