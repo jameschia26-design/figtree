@@ -259,6 +259,8 @@ struct ListState {
     rows: Vec<Vec<String>>,
     sort: Option<(bool, usize)>,
     selected: Option<usize>,
+    /// Set by Enter or a double click; the shell opens the record and clears it.
+    open_requested: bool,
 }
 
 impl ListState {
@@ -269,6 +271,7 @@ impl ListState {
             rows,
             sort: None,
             selected: None,
+            open_requested: false,
         }
     }
 }
@@ -601,6 +604,23 @@ impl eframe::App for Shell {
                 });
             w.open = open;
         }
+        let mut open_record: Option<(bool, usize)> = None;
+        for w in &mut self.windows {
+            if let Body::List(list) = &mut w.body {
+                if list.open_requested {
+                    list.open_requested = false;
+                    if let Some(index) = list.selected {
+                        let vendor = w.title == "Vendors";
+                        if vendor || w.title == "Customers" {
+                            open_record = Some((vendor, index));
+                        }
+                    }
+                }
+            }
+        }
+        if let Some((vendor, index)) = open_record {
+            self.open_party_form(vendor, index);
+        }
         let mut save_customer: Option<usize> = None;
         for (index, w) in self.windows.iter().enumerate() {
             if let Body::Customer(form) = &w.body {
@@ -643,6 +663,55 @@ impl Shell {
         let today = figtree_core::arap::Date::parse("2026-12-31")
             .unwrap_or_else(|_| figtree_core::arap::Date::parse("2026-01-01").expect("a date"));
         status::build(&chart, &entries, &documents, &parties, today)
+    }
+
+    /// Opens the maintain window for the record at `index` in the customer or
+    /// vendor list, filled from the company file.
+    pub fn open_party_form(&mut self, vendor: bool, index: usize) {
+        let parties: Vec<figtree_store::subledger::PartyRecord> = self
+            .db
+            .parties()
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|p| (p.kind == figtree_store::subledger::PartyKind::Vendor) == vendor)
+            .collect();
+        let Some(record) = parties.get(index) else {
+            return;
+        };
+        let title = if vendor {
+            "Maintain Vendors"
+        } else {
+            "Maintain Customers"
+        };
+        let id = record.party.id;
+        let mut form = customer::CustomerForm {
+            vendor,
+            id: record.party.name.chars().take(8).collect(),
+            name: record.party.name.clone(),
+            inactive: record.inactive,
+            ..customer::CustomerForm::empty()
+        };
+        form.set_field("Contact:", record.party.name.clone());
+        form.set_field("Bill to contact:", record.party.name.clone());
+        form.fields
+            .extend(self.db.party_fields(id).unwrap_or_default());
+        if self.windows.iter().any(|w| w.title == title && w.open) {
+            return;
+        }
+        self.windows.push(OpenWindow {
+            title: title.to_string(),
+            body: Body::Customer(Box::new(form)),
+            open: true,
+        });
+        self.status.message = format!("{}: {}", title, record.party.name);
+    }
+
+    /// The open maintain window's typed fields, for tests and for reloads.
+    pub fn open_party_form_fields(&self) -> Option<std::collections::BTreeMap<String, String>> {
+        self.windows.iter().find_map(|w| match &w.body {
+            Body::Customer(form) => Some(form.fields.clone()),
+            _ => None,
+        })
     }
 
     /// Saves the customer window's form. A refusal keeps the window open with
@@ -1064,6 +1133,9 @@ fn draw_list(ui: &mut egui::Ui, list: &mut ListState) {
                 Some(0) | None => len - 1,
                 Some(s) => s - 1,
             });
+        }
+        if ui.input(|i| i.key_pressed(egui::Key::Enter)) && list.selected.is_some() {
+            list.open_requested = true;
         }
     }
 

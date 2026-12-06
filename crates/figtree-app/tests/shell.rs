@@ -342,3 +342,29 @@ fn the_vendor_window_carries_four_tabs_where_the_customer_has_six() {
     assert!(shell.open_menu_item(&item));
     assert_eq!(shell.window_titles(), vec!["Maintain Vendors".to_string()]);
 }
+
+#[test]
+fn reopening_a_saved_customer_fills_the_form_from_the_file() {
+    let mut shell = Shell::default();
+    // The demo company seeds synthetic customers; open the first one.
+    shell.open_party_form(false, 0);
+    let fields = shell.open_party_form_fields().expect("customer window");
+    let name = fields
+        .get("Bill to contact:")
+        .expect("bill to contact")
+        .clone();
+    assert!(!name.is_empty(), "the saved name comes back");
+    assert_eq!(
+        shell.window_titles(),
+        vec!["Maintain Customers".to_string()]
+    );
+}
+
+#[test]
+fn the_vendor_form_is_filled_from_the_vendor_record() {
+    let mut shell = Shell::default();
+    shell.open_party_form(true, 0);
+    assert_eq!(shell.window_titles(), vec!["Maintain Vendors".to_string()]);
+    let fields = shell.open_party_form_fields().expect("vendor window");
+    assert!(fields.contains_key("Contact:"), "vendors use Contact:");
+}
