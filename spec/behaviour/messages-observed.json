@@ -1,0 +1,28 @@
+{
+ "messages": [
+  {
+   "text": "Invalid date",
+   "kind": "error",
+   "source": "capture p-256-receipts-invalid-date.png",
+   "note": "raised when the Date field holds text that is not a date"
+  },
+  {
+   "text": "Please select a cash account to use for this transaction.",
+   "kind": "instruction",
+   "source": "capture p-255-select-a-cash-account-receipts.png",
+   "note": "Select a Cash Account dialog, opened by Receipts and by Payments before the entry window"
+  },
+  {
+   "text": "You have modified the current record and have not saved it.  Do you want to save this record first?",
+   "kind": "question",
+   "source": "capture p-257-maintain-customer-unsaved-prompt.png",
+   "note": "raised on Close or List while a maintain form holds edits; buttons Yes/No/Cancel"
+  },
+  {
+   "text": "This report contains no data.",
+   "kind": "information",
+   "source": "capture p-228-cash-disbursements-journal.png",
+   "note": "printed centred in the body of every empty report"
+  }
+ ]
+}

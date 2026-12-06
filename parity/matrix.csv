@@ -1525,8 +1525,12 @@ cap:p-25-options-menu.png,capture,vm,p-25-options-menu.png,options menu,captured
 cap:p-250-general-ledger.png,capture,vm,p-250-general-ledger.png,general ledger,captured,
 cap:p-251-chart-of-accounts-options.png,capture,vm,p-251-chart-of-accounts-options.png,chart of accounts options,captured,
 cap:p-252-general-ledger-options.png,capture,vm,p-252-general-ledger-options.png,general ledger options,captured,
-cap:p-253-trial-balance-with-data.png,capture,vm,p-253-trial-balance-with-data.png,trial balance with data,captured,
+cap:p-253-trial-balance-with-data.png,capture,vm,p-253-trial-balance-with-data.png,trial balance with data,captured,General Ledger Trial Balance with the fixture postings
 cap:p-254-trial-balance-options.png,capture,vm,p-254-trial-balance-options.png,trial balance options,captured,
+cap:p-255-select-a-cash-account-receipts.png,capture,vm,p-255-select-a-cash-account-receipts.png,select a cash account receipts,captured,
+cap:p-256-receipts-invalid-date.png,capture,vm,p-256-receipts-invalid-date.png,receipts invalid date,captured,
+cap:p-257-maintain-customer-unsaved-prompt.png,capture,vm,p-257-maintain-customer-unsaved-prompt.png,maintain customer unsaved prompt,captured,
+cap:p-258-receipts-window.png,capture,vm,p-258-receipts-window.png,receipts window,captured,
 cap:p-26-account-types-full.png,capture,vm,p-26-account-types-full.png,account types full,captured,
 cap:p-27-tasks-menu-clean.png,capture,vm,p-27-tasks-menu-clean.png,tasks menu clean,captured,
 cap:p-28-tasks-shipments-submenu.png,capture,vm,p-28-tasks-shipments-submenu.png,tasks shipments submenu,captured,

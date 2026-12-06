@@ -78,5 +78,9 @@
  "report:General Ledger/General Ledger Trial Balance": {
   "status": "built",
   "notes": "spec/goldens/trial-balance.json reproduced to the cent; test in tests/report_selector.rs"
+ },
+ "cap:p-253-trial-balance-with-data.png": {
+  "status": "captured",
+  "notes": "General Ledger Trial Balance with the fixture postings"
  }
 }
