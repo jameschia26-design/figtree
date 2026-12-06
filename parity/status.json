@@ -17,7 +17,7 @@
  },
  "report:Accounts Receivable/Aged Receivables": {
   "status": "built",
-  "notes": "window opens from the company's own documents; golden in spec/goldens"
+  "notes": "spec/goldens/aged-receivables-with-invoice.json; aged_report_detail with stacked party headers"
  },
  "report:Accounts Payable/Vendor Ledgers": {
   "status": "built",
@@ -53,10 +53,14 @@
  },
  "report:Accounts Receivable/Customer Ledgers": {
   "status": "built",
-  "notes": "spec/goldens/customer-ledgers.json; CUSTOMER_LEDGERS style, no Paid column"
+  "notes": "spec/goldens/customer-ledgers-with-invoice.json; type code SJ for sales invoices"
  },
  "report:Accounts Receivable/Cash Receipts Journal": {
   "status": "built",
   "notes": "spec/goldens/cash-receipts-journal.json; Transaction Ref heading; needs receipt data to fill"
+ },
+ "report:Accounts Receivable/Invoice Register": {
+  "status": "built",
+  "notes": "spec/goldens/invoice-register.json; footer is Total not Report Total"
  }
 }

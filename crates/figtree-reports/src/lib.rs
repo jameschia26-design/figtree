@@ -109,7 +109,7 @@ pub struct Report {
     pub lines: Vec<Line>,
     /// A second header row, as Cash Requirements prints "Vendor" under
     /// "Vendor ID".
-    pub extra_header: Option<Vec<Cell>>,
+    pub extra_header: Vec<Vec<Cell>>,
     /// A sentence printed across the page where an empty report's body would be,
     /// as the reference does with "This report contains no data."
     pub note: Option<String>,
@@ -121,7 +121,7 @@ impl Report {
             titles,
             columns,
             lines: Vec::new(),
-            extra_header: None,
+            extra_header: Vec::new(),
             note: None,
         }
     }
@@ -160,7 +160,7 @@ impl Report {
             .map(|c| Cell::text(c.title.clone()))
             .collect();
         lines.push(join_row(&self.columns, &header));
-        if let Some(extra) = &self.extra_header {
+        for extra in &self.extra_header {
             lines.push(join_row(&self.columns, extra));
         }
         lines.push("-".repeat(width));
@@ -811,11 +811,9 @@ pub fn party_ledger(company: &str, period: &str, style: LedgerStyle, rows: &[Led
         columns,
     );
     // The party's name sits under its ID, as the reference prints it.
-    out.extra_header = Some({
-        let mut row = vec![Cell::text(style.party_word)];
-        row.resize(cells, Cell::text(""));
-        row
-    });
+    let mut header = vec![Cell::text(style.party_word)];
+    header.resize(cells, Cell::text(""));
+    out.extra_header.push(header);
     let mut debit = Cents::ZERO;
     let mut credit = Cents::ZERO;
     let mut balance = Cents::ZERO;
@@ -971,10 +969,28 @@ pub fn aged_report_detail(
     company: &str,
     title: &str,
     as_of: &str,
+    id_heading: &str,
     rows: &[AgedDetailRow],
 ) -> Report {
-    let columns = aged_columns();
+    let mut columns = aged_columns();
+    columns[0].title = id_heading.to_string();
     let mut out = Report::new(aged_titles(company, title, as_of), columns);
+    // The reference stacks the party's name, contact and telephone under its ID
+    // (capture p-241).
+    let party_word = id_heading
+        .split(' ')
+        .next()
+        .unwrap_or("Customer")
+        .to_string();
+    for heading in [
+        party_word,
+        "Bill To Contact".to_string(),
+        "Telephone 1".to_string(),
+    ] {
+        let mut row = vec![Cell::text(heading)];
+        row.resize(7, Cell::text(""));
+        out.extra_header.push(row);
+    }
     let mut index = 0;
     while index < rows.len() {
         let id = rows[index].id.clone();

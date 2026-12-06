@@ -230,6 +230,7 @@ pub enum ReportKind {
     VendorList,
     CustomerList,
     CustomerLedgers,
+    InvoiceRegister,
     CashRequirements,
     CashReceiptsJournal,
 }
@@ -250,6 +251,7 @@ impl ReportKind {
             Self::VendorList => "Vendor List",
             Self::CustomerList => "Customer List",
             Self::CustomerLedgers => "Customer Ledgers",
+            Self::InvoiceRegister => "Invoice Register",
             Self::CashReceiptsJournal => "Cash Receipts Journal",
             Self::CashRequirements => "Cash Requirements",
         }
@@ -281,6 +283,8 @@ impl ReportKind {
             Some(Self::CustomerList)
         } else if l.contains("customer ledgers") {
             Some(Self::CustomerLedgers)
+        } else if l.contains("invoice register") {
+            Some(Self::InvoiceRegister)
         } else if l.contains("cash receipts journal") {
             Some(Self::CashReceiptsJournal)
         } else if l.contains("cash requirements") {
@@ -1816,6 +1820,30 @@ impl Shell {
         rows
     }
 
+    /// Every sales invoice in the period, for the Invoice Register.
+    fn invoice_register_rows(&self) -> Vec<figtree_reports::lists::InvoiceRegisterRow> {
+        let parties = self.db.parties().unwrap_or_default();
+        let names: std::collections::BTreeMap<_, _> = parties
+            .iter()
+            .map(|p| (p.party.id, p.party.name.clone()))
+            .collect();
+        self.db
+            .documents()
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|d| d.kind == figtree_store::subledger::DocumentKind::Invoice)
+            .filter_map(|d| {
+                Some(figtree_reports::lists::InvoiceRegisterRow {
+                    number: d.number.clone(),
+                    date: d.document.date.us_short(),
+                    quote: String::new(),
+                    name: names.get(&d.document.party)?.clone(),
+                    amount: d.document.amount,
+                })
+            })
+            .collect()
+    }
+
     /// Every customer or vendor in the file, for the party list reports.
     fn party_list_rows(&self, vendor: bool) -> Vec<figtree_reports::lists::PartyListRow> {
         self.db
@@ -1983,17 +2011,24 @@ impl Shell {
                 &company,
                 "Aged Payables",
                 "Dec 31, 2026",
+                "Vendor ID",
                 &self.aged_rows(true),
             )),
             ReportKind::AgedReceivables => Ok(figtree_reports::aged_report_detail(
                 &company,
                 "Aged Receivables",
                 "Dec 31, 2026",
+                "Customer ID",
                 &self.aged_rows(false),
             )),
             ReportKind::VendorList => Ok(figtree_reports::lists::vendor_list(
                 &company,
                 &self.party_list_rows(true),
+            )),
+            ReportKind::InvoiceRegister => Ok(figtree_reports::lists::invoice_register(
+                &company,
+                "For the Period From Dec 1, 2026 to Dec 31, 2026",
+                &self.invoice_register_rows(),
             )),
             ReportKind::CustomerLedgers => Ok(figtree_reports::party_ledger(
                 &company,
@@ -2260,7 +2295,11 @@ fn demo_company() -> figtree_store::CompanyDb {
     use figtree_core::arap::{Party, Terms};
     use figtree_store::subledger::{PartyKind, PartyRecord};
     for (name, kind, terms) in [
-        ("Synthetic Customer", PartyKind::Customer, Terms::net(30)),
+        (
+            "Synthetic Customer One",
+            PartyKind::Customer,
+            Terms::net(30),
+        ),
         ("Synthetic Vendor One", PartyKind::Vendor, Terms::net(15)),
     ] {
         let party = Party::new(name, terms);
@@ -2285,6 +2324,38 @@ fn demo_company() -> figtree_store::CompanyDb {
         fields.insert(label.to_string(), code.to_string());
         db.save_party_fields(id, &fields).expect("party id");
     }
+    //  The fixture invoice the captures show: INV-1 for 1,000.00 dated 12/6/26
+    //  to the sales account, as the reference's own Sales/Invoicing did.
+    let customer = db
+        .parties()
+        .expect("parties")
+        .into_iter()
+        .find(|p| p.kind == PartyKind::Customer)
+        .expect("customer");
+    let accounts = crate::invoice::posting_accounts(&db.chart().expect("chart")).expect("accounts");
+    let invoice = figtree_core::arap::Document::new(
+        customer.party.id,
+        figtree_core::arap::Date::parse("2026-12-06").expect("date"),
+        &Terms::net(30),
+        Cents::from_cents(100_000),
+    );
+    db.post_sales_invoice(
+        &figtree_store::subledger::DocumentRecord {
+            document: invoice,
+            kind: figtree_store::subledger::DocumentKind::Invoice,
+            terms: Terms::net(30),
+            number: "INV-1".into(),
+        },
+        &accounts,
+        Cents::from_cents(100_000),
+        &figtree_core::sales_tax::TaxBreakdown {
+            taxable: Cents::from_cents(100_000),
+            exempt: Cents::ZERO,
+            by_jurisdiction: Vec::new(),
+            total: Cents::ZERO,
+        },
+    )
+    .expect("invoice");
     //  The fixture bill the captures show: B-1 for 500.00 to Cost of Sales.
     let vendor = db
         .parties()
@@ -2292,7 +2363,6 @@ fn demo_company() -> figtree_store::CompanyDb {
         .into_iter()
         .find(|p| p.kind == PartyKind::Vendor)
         .expect("vendor");
-    let accounts = crate::invoice::posting_accounts(&db.chart().expect("chart")).expect("accounts");
     let bill = figtree_core::arap::Document::new(
         vendor.party.id,
         figtree_core::arap::Date::parse("2026-12-12").expect("date"),

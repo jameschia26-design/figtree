@@ -1,0 +1,28 @@
+{
+ "source": "Invoice Register displayed in the offline reference after entering invoice INV-1",
+ "capture": "p-243-invoice-register-with-invoice.png",
+ "header": [
+  "SYNTHETIC PARITY FIXTURE",
+  "Invoice Register",
+  "For the Period From Dec 1, 2026 to Dec 31, 2026"
+ ],
+ "filter_line": "Filter Criteria includes: Report order is by Invoice/CM Number.",
+ "columns": [
+  "Invoice/CM #",
+  "Date",
+  "Quote No",
+  "Name",
+  "Amount"
+ ],
+ "rows": [
+  [
+   "INV-1",
+   "12/6/26",
+   "",
+   "Synthetic CSynthetic Custome",
+   "1,000.00"
+  ]
+ ],
+ "footer": "Total",
+ "notes": "the footer says Total, not Report Total, and carries one underline under the money column"
+}

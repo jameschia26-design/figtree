@@ -1,0 +1,44 @@
+{
+ "source": "Aged Receivables displayed in the offline reference with invoice INV-1",
+ "capture": "p-241-aged-receivables-with-invoice.png",
+ "header": [
+  "SYNTHETIC PARITY FIXTURE",
+  "Aged Receivables",
+  "As of Dec 31, 2026"
+ ],
+ "filter_line": "Filter Criteria includes: 1) Includes Drop Shipments. Report order is by ID. Report is printed in Detail Format.",
+ "columns": [
+  "Customer ID",
+  "Invoice/CM #",
+  "0 - 30",
+  "31 - 60",
+  "61 - 90",
+  "Over 90 days",
+  "Amount Due"
+ ],
+ "second_header_rows": [
+  [
+   "Customer"
+  ],
+  [
+   "Bill To Contact"
+  ],
+  [
+   "Telephone 1"
+  ]
+ ],
+ "detail_rows": [
+  [
+   "SYN-C1",
+   "INV-1",
+   "1,000.00",
+   "",
+   "",
+   "",
+   "1,000.00"
+  ]
+ ],
+ "party_subtotal": "repeats the party ID with its bucket totals and Amount Due",
+ "footer": "Report Total",
+ "notes": "four stacked header rows under the first column; the party name is truncated to the column width"
+}

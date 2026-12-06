@@ -142,6 +142,7 @@ fn the_detail_format_prints_the_bill_number_and_the_party_subtotal() {
         "SYNTHETIC PARITY FIXTURE",
         "Aged Payables",
         "Dec 31, 2026",
+        "Vendor ID",
         &[row],
     );
     let text = out.render_text().lines.join("\n");
@@ -152,4 +153,7 @@ fn the_detail_format_prints_the_bill_number_and_the_party_subtotal() {
     assert!(text.contains("Report Total"), "{text}");
     // detail line, name line, party subtotal, report total
     assert_eq!(out.lines.len(), 4);
+    // the reference stacks the party name, contact and telephone under the ID
+    assert_eq!(out.extra_header.len(), 3);
+    assert_eq!(out.columns[0].title, "Vendor ID");
 }

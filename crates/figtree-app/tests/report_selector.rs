@@ -102,3 +102,35 @@ fn the_customer_list_and_ledgers_open_with_the_reference_empty_sentence() {
     assert!(!text.contains("Paid"), "{text}");
     assert!(text.contains("Customer ID"), "{text}");
 }
+
+#[test]
+fn the_invoice_register_matches_the_reference_fixture_invoice() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Select a Report or Form...")));
+    shell.select_report_for_test("Accounts Receivable", "Invoice Register");
+    assert_eq!(
+        shell.display_selected_report_for_test(),
+        "Displaying Invoice Register"
+    );
+    let text = shell.report_text_for_test("Invoice Register");
+    assert!(text.contains("INV-1"), "{text}");
+    assert!(text.contains("12/6/26"), "{text}");
+    assert!(text.contains("1,000.00"), "{text}");
+}
+
+#[test]
+fn aged_receivables_shows_the_fixture_invoice_in_the_first_bucket() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Select a Report or Form...")));
+    shell.select_report_for_test("Accounts Receivable", "Aged Receivables");
+    assert_eq!(
+        shell.display_selected_report_for_test(),
+        "Displaying Aged Receivables"
+    );
+    let text = shell.report_text_for_test("Aged Receivables");
+    assert!(text.contains("SYN-C1"), "{text}");
+    assert!(text.contains("INV-1"), "{text}");
+    assert!(text.contains("1,000.00"), "{text}");
+    assert!(text.contains("Customer ID"), "{text}");
+    assert!(text.contains("Bill To Contact"), "{text}");
+}

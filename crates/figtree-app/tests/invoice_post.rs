@@ -137,7 +137,7 @@ fn posting_through_the_window_moves_the_ledger() {
         source: String::new(),
     };
     assert!(shell.open_menu_item(&item));
-    shell.fill_invoice_for_test("Synthetic Customer", "12/10/26", "2", "625.00");
+    shell.fill_invoice_for_test("Synthetic Customer One", "12/10/26", "2", "625.00");
     let message = shell.save_open_invoice_for_test();
     assert!(
         message.contains("Posted") || shell.invoice_error_for_test().is_none(),

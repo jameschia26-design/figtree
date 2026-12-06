@@ -94,7 +94,7 @@ pub fn cash_requirements(company: &str, as_of: &str, rows: &[CashRequirementRow]
         columns,
     );
     // The reference's second header row: "Vendor" sits under "Vendor ID".
-    out.extra_header = Some(vec![
+    out.extra_header = vec![vec![
         Cell::text("Vendor"),
         Cell::text(""),
         Cell::text(""),
@@ -102,7 +102,7 @@ pub fn cash_requirements(company: &str, as_of: &str, rows: &[CashRequirementRow]
         Cell::text(""),
         Cell::text(""),
         Cell::text(""),
-    ]);
+    ]];
     let mut amount = Cents::ZERO;
     let mut discount = Cents::ZERO;
     for row in rows {
@@ -165,6 +165,59 @@ pub fn customer_list(company: &str, rows: &[PartyListRow]) -> Report {
     )
 }
 
+/// One line of the Invoice Register (capture p-243).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct InvoiceRegisterRow {
+    pub number: String,
+    pub date: String,
+    pub quote: String,
+    pub name: String,
+    pub amount: Cents,
+}
+
+pub fn invoice_register(company: &str, period: &str, rows: &[InvoiceRegisterRow]) -> Report {
+    let columns = vec![
+        money_column("Invoice/CM #", 14, Align::Left, false),
+        money_column("Date", 10, Align::Left, false),
+        money_column("Quote No", 12, Align::Left, false),
+        money_column("Name", 30, Align::Left, false),
+        money_column("Amount", 14, Align::Right, true),
+    ];
+    let mut out = Report::new(
+        vec![
+            company.to_string(),
+            "Invoice Register".to_string(),
+            period.to_string(),
+            "Filter Criteria includes: Report order is by Invoice/CM Number.".to_string(),
+        ],
+        columns,
+    );
+    if rows.is_empty() {
+        out.note = Some("This report contains no data.".to_string());
+        return out;
+    }
+    let mut total = Cents::ZERO;
+    for row in rows {
+        out.row(vec![
+            Cell::text(row.number.clone()),
+            Cell::text(row.date.clone()),
+            Cell::text(row.quote.clone()),
+            Cell::text(row.name.clone()),
+            money_cell(row.amount),
+        ]);
+        total += row.amount;
+    }
+    // The reference labels this one "Total", not "Report Total".
+    out.total(vec![
+        Cell::text("Total"),
+        Cell::text(""),
+        Cell::text(""),
+        Cell::text(""),
+        money_cell(total),
+    ]);
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -210,6 +263,26 @@ mod tests {
             "Filter Criteria includes: 1) Customers only. Report order is by ID."
         );
         assert_eq!(out.note.as_deref(), Some("This report contains no data."));
+    }
+
+    #[test]
+    fn the_invoice_register_labels_its_footer_total_not_report_total() {
+        let out = invoice_register(
+            "SYNTHETIC PARITY FIXTURE",
+            "For the Period From Dec 1, 2026 to Dec 31, 2026",
+            &[InvoiceRegisterRow {
+                number: "INV-1".into(),
+                date: "12/6/26".into(),
+                quote: String::new(),
+                name: "Synthetic Customer One".into(),
+                amount: Cents::from_cents(100_000),
+            }],
+        );
+        let text = out.render_text().lines.join("\n");
+        assert!(text.contains("INV-1"), "{text}");
+        assert!(text.contains("1,000.00"), "{text}");
+        assert!(text.contains("Total"), "{text}");
+        assert!(!text.contains("Report Total"), "{text}");
     }
 
     #[test]

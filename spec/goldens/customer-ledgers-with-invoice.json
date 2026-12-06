@@ -1,0 +1,41 @@
+{
+ "source": "Customer Ledgers displayed in the offline reference with invoice INV-1",
+ "capture": "p-245-customer-ledgers-with-invoice.png",
+ "header": [
+  "SYNTHETIC PARITY FIXTURE",
+  "Customer Ledgers",
+  "For the Period From Dec 1, 2026 to Dec 31, 2026"
+ ],
+ "filter_line": "Filter Criteria includes: Report order is by ID. Report is printed in Detail Format.",
+ "columns": [
+  "Customer ID",
+  "Date",
+  "Trans No",
+  "Type",
+  "Debit Amt",
+  "Credit Amt",
+  "Balance"
+ ],
+ "second_header_row": [
+  "Customer",
+  "",
+  "",
+  "",
+  "",
+  "",
+  ""
+ ],
+ "rows": [
+  [
+   "SYN-C1",
+   "12/6/26",
+   "INV-1",
+   "SJ",
+   "1,000.00",
+   "",
+   "1,000.00"
+  ]
+ ],
+ "footer": "Report Total",
+ "notes": "a sales invoice shows the journal type code SJ, a vendor bill shows PJ"
+}
