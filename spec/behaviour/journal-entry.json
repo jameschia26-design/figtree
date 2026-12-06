@@ -1,0 +1,34 @@
+{
+ "captures": [
+  "p-135-general-journal-entry-fixture.png"
+ ],
+ "window": "General Journal Entry",
+ "source": "observed in the offline reference while posting three synthetic entries",
+ "fields": [
+  "Date",
+  "Reverse Transaction",
+  "Reference",
+  "grid: GL Account, Description, Debit, Credit, Job",
+  "Totals",
+  "Out of Balance"
+ ],
+ "toolbar": [
+  "Close",
+  "New",
+  "List",
+  "Save",
+  "Delete",
+  "Recur",
+  "Row",
+  "Reports",
+  "Help"
+ ],
+ "observed": [
+  "a date typed as 12/05/26 is redisplayed as Dec 5, 2026",
+  "Save posts the entry, clears the grid, keeps the date and advances the reference from GJ1 to GJ2",
+  "Totals and Out of Balance update when focus leaves an amount cell, not while it is being typed; an uncommitted amount shows its raw digits",
+  "the account cell accepts a number and moves focus to Description on Enter",
+  "an entry that does not balance shows the difference in Out of Balance"
+ ],
+ "unverified": "the wording of the refusal shown when an unbalanced entry is saved was not captured"
+}

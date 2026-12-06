@@ -1,0 +1,141 @@
+//! The fixture company's figures, as captured from the reference
+//! (`spec/goldens/balance-sheet.json` and `income-statement.json`).
+use figtree_core::account::{AccountType, Chart};
+use figtree_core::journal::{JournalEntry, JournalRow};
+use figtree_core::money::Cents;
+use figtree_core::period::Period;
+use figtree_reports::{balance_sheet, income_statement};
+use uuid::Uuid;
+
+fn amount(s: &str) -> Cents {
+    Cents::from_str_amount(s).expect("amount")
+}
+
+fn fixture_chart() -> Chart {
+    let mut chart = Chart::default();
+    for (number, description, kind) in [
+        ("1010", "Cash on Hand", AccountType::Cash),
+        (
+            "1100",
+            "Accounts Receivable",
+            AccountType::AccountsReceivable,
+        ),
+        ("1500", "Property and Equipment", AccountType::FixedAssets),
+        ("2000", "Accounts Payable", AccountType::AccountsPayable),
+        ("3920", "Paid-In Capital", AccountType::EquityDoesntClose),
+        (
+            "3910",
+            "Retained Earnings",
+            AccountType::EquityRetainedEarnings,
+        ),
+        ("4000", "Professional Fees", AccountType::Income),
+    ] {
+        chart
+            .add(Chart::new_account(number, description, kind))
+            .expect("account");
+    }
+    chart
+}
+
+fn posted(date: &str, reference: &str, rows: Vec<JournalRow>) -> JournalEntry {
+    JournalEntry {
+        id: Uuid::new_v4(),
+        date: date.into(),
+        period: Period::new(2026, 12),
+        reference: reference.into(),
+        description: String::new(),
+        reversing: false,
+        rows,
+        posted: true,
+    }
+}
+
+/// The three entries posted in the reference on 2026-12-06, in the same order.
+fn fixture_entries() -> Vec<JournalEntry> {
+    vec![
+        posted(
+            "12/05/26",
+            "GJ1",
+            vec![
+                JournalRow::debit("1010", "", amount("5000.00")),
+                JournalRow::credit("3920", "", amount("5000.00")),
+            ],
+        ),
+        posted(
+            "12/10/26",
+            "GJ2",
+            vec![
+                JournalRow::debit("1100", "", amount("1250.00")),
+                JournalRow::credit("4000", "", amount("1250.00")),
+            ],
+        ),
+        posted(
+            "12/15/26",
+            "GJ3",
+            vec![
+                JournalRow::debit("1500", "", amount("2000.00")),
+                JournalRow::credit("1010", "", amount("2000.00")),
+            ],
+        ),
+    ]
+}
+
+fn figure(report: &figtree_reports::Report, label: &str) -> String {
+    let page = report.render_text();
+    let line = page
+        .lines
+        .iter()
+        .find(|l| l.trim_start().starts_with(label))
+        .unwrap_or_else(|| {
+            panic!(
+                "no line starting with {label:?}:\n{}",
+                page.lines.join("\n")
+            )
+        });
+    let numbers: Vec<&str> = line
+        .split_whitespace()
+        .filter(|w| w.contains('.') || w.contains(','))
+        .collect();
+    numbers.last().copied().unwrap_or("").to_string()
+}
+
+#[test]
+fn the_fixture_balance_sheet_matches_the_captured_figures() {
+    let report = balance_sheet(
+        "SYNTHETIC PARITY FIXTURE",
+        "December 31, 2026",
+        &fixture_chart(),
+        &fixture_entries(),
+    )
+    .expect("balances");
+    for (label, expected) in [
+        ("Total Current Assets", "4,250.00"),
+        ("Total Property and Equipment", "2,000.00"),
+        ("Total Other Assets", "0.00"),
+        ("Total Assets", "6,250.00"),
+        ("Total Liabilities", "0.00"),
+        ("Net Income", "1,250.00"),
+        ("Total Capital", "6,250.00"),
+    ] {
+        assert_eq!(figure(&report, label), expected, "{label}");
+    }
+}
+
+#[test]
+fn the_fixture_income_statement_matches_the_captured_figures() {
+    let report = income_statement(
+        "SYNTHETIC PARITY FIXTURE",
+        "For the Twelve Months Ending December 31, 2026",
+        &fixture_chart(),
+        &fixture_entries(),
+    );
+    for (label, expected) in [
+        ("Total Revenues", "1,250.00"),
+        ("Total Cost of Sales", "0.00"),
+        ("Gross Profit", "1,250.00"),
+        ("Total Expenses", "0.00"),
+        ("Net Income", "1,250.00"),
+    ] {
+        assert_eq!(figure(&report, label), expected, "{label}");
+    }
+}

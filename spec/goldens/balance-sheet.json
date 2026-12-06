@@ -1,7 +1,8 @@
 {
  "capture": [
   "p-128-golden-balance-sheet.png",
-  "p-129-golden-balance-sheet-page-end.png"
+  "p-138-golden-balance-sheet-figures.png",
+  "p-139-golden-balance-sheet-figures-lower.png"
  ],
  "report": "<Standard> Balance Sheet, Financial Statements",
  "company": "SYNTHETIC PARITY FIXTURE (synthetic, no transactions)",
@@ -59,5 +60,50 @@
   }
  ],
  "zero_rows": "with Show Zero Amounts off (the default for this report) accounts whose balance is zero are not listed at all, which is why the fixture's empty sections show only their totals",
- "unverified": "the closing page footer was not reached"
+ "unverified": "the closing page footer was not reached",
+ "fixture_entries": [
+  {
+   "date": "12/05/26",
+   "reference": "GJ1",
+   "lines": [
+    "1010 Cash on Hand debit 5,000.00",
+    "3920 Paid-In Capital credit 5,000.00"
+   ]
+  },
+  {
+   "date": "12/10/26",
+   "reference": "GJ2",
+   "lines": [
+    "1100 Accounts Receivable debit 1,250.00",
+    "4000 Professional Fees credit 1,250.00"
+   ]
+  },
+  {
+   "date": "12/15/26",
+   "reference": "GJ3",
+   "lines": [
+    "1500 Property and Equipment debit 2,000.00",
+    "1010 Cash on Hand credit 2,000.00"
+   ]
+  }
+ ],
+ "expected_figures": {
+  "Cash on Hand": "3,000.00",
+  "Accounts Receivable": "1,250.00",
+  "Total Current Assets": "4,250.00",
+  "Property and Equipment": "2,000.00",
+  "Total Property and Equipment": "2,000.00",
+  "Total Other Assets": "0.00",
+  "Total Assets": "6,250.00",
+  "Total Current Liabilities": "0.00",
+  "Total Long-Term Liabilities": "0.00",
+  "Total Liabilities": "0.00",
+  "Paid-in Capital": "5,000.00"
+ },
+ "layout_notes": [
+  "an account row prints its amount on the line immediately under the label, right-aligned; a section total prints further right, in the wider of the two money columns",
+  "the first line of a multi-line amount carries a leading \"$\"",
+  "sections with no accounts still print their heading and a zero total",
+  "the lower lines of the Capital section (Net Income, Total Capital, Total Liabilities & Capital) fall past the visible page and were not captured"
+ ]
 }

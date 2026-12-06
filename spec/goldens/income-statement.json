@@ -1,7 +1,8 @@
 {
  "capture": [
   "p-131-golden-income-statement.png",
-  "p-132-golden-income-statement-page-end.png"
+  "p-140-golden-income-statement-figures.png",
+  "p-141-golden-income-statement-figures-2.png"
  ],
  "report": "<Standard> Income Stmnt, Financial Statements",
  "company": "SYNTHETIC PARITY FIXTURE (synthetic; fixture has no transactions, so every amount is 0.00)",
@@ -61,12 +62,76 @@
     "Utilities Expense",
     "Office Supplies Expense",
     "Telephone Expense",
-    "Other Office Expense"
+    "Other Office Expense",
+    "Advertising Expense",
+    "Commissions and Fees Expense",
+    "Freight Expense",
+    "Service Charge Expense",
+    "Purchase Disc-Expense Items",
+    "Insurance Expense",
+    "Depreciation Expense",
+    "Gain/Loss - Sale of Assets Exp"
    ],
    "total": "Total Expenses"
   }
  ],
  "totals_rule": "each subtotal is drawn as a single underline above the figure; grand totals as a double underline",
  "footer": "no page footer when Print Page Numbers is off; page two repeats the company name, report name and column headings only",
- "unverified": "the rows after Other Office Expense were not scrolled into view"
+ "unverified": "every revenue, cost-of-sales and expense row is now captured; the report prints its percent column to two decimals",
+ "fixture_entries": [
+  {
+   "date": "12/05/26",
+   "reference": "GJ1",
+   "lines": [
+    "1010 Cash on Hand debit 5,000.00",
+    "3920 Paid-In Capital credit 5,000.00"
+   ]
+  },
+  {
+   "date": "12/10/26",
+   "reference": "GJ2",
+   "lines": [
+    "1100 Accounts Receivable debit 1,250.00",
+    "4000 Professional Fees credit 1,250.00"
+   ]
+  },
+  {
+   "date": "12/15/26",
+   "reference": "GJ3",
+   "lines": [
+    "1500 Property and Equipment debit 2,000.00",
+    "1010 Cash on Hand credit 2,000.00"
+   ]
+  }
+ ],
+ "expected_figures": {
+  "Professional Fees": {
+   "current_month": "1,250.00",
+   "current_month_percent": "100.00",
+   "year_to_date": "1,250.00",
+   "year_to_date_percent": "100.00"
+  },
+  "Total Revenues": {
+   "current_month": "1,250.00",
+   "year_to_date": "1,250.00"
+  },
+  "Total Cost of Sales": {
+   "current_month": "0.00",
+   "year_to_date": "0.00"
+  },
+  "Gross Profit": {
+   "current_month": "1,250.00",
+   "year_to_date": "1,250.00"
+  },
+  "Total Expenses": {
+   "current_month": "0.00",
+   "year_to_date": "0.00"
+  },
+  "Net Income": {
+   "current_month": "1,250.00",
+   "current_month_percent": "100.00",
+   "year_to_date": "1,250.00",
+   "year_to_date_percent": "100.00"
+  }
+ }
 }
