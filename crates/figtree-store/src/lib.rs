@@ -131,6 +131,8 @@ pub enum StoreError {
     #[error("schema version {found} is newer than this build ({expected})")]
     SchemaTooNew { found: i64, expected: i64 },
     #[error(transparent)]
+    Close(#[from] figtree_core::close::CloseError),
+    #[error(transparent)]
     Arap(#[from] figtree_core::arap::ArapError),
     #[error(transparent)]
     Inventory(#[from] figtree_core::inventory::InventoryError),
@@ -309,46 +311,13 @@ impl CompanyDb {
 
     pub fn save_journal(&mut self, entry: &JournalEntry) -> Result<(), StoreError> {
         let tx = self.conn.transaction()?;
-        tx.execute(
-            "INSERT INTO journal(id,date,year,month,reference,description,reversing,posted)
-             VALUES(?1,?2,?3,?4,?5,?6,?7,?8)",
-            params![
-                entry.id.to_string(),
-                entry.date,
-                entry.period.year.0,
-                entry.period.month,
-                entry.reference,
-                entry.description,
-                entry.reversing as i64,
-                entry.posted as i64
-            ],
-        )?;
-        for (line, row) in entry.rows.iter().enumerate() {
-            tx.execute(
-                "INSERT INTO journal_row(journal_id,line,account,description,debit,credit,job)
-                 VALUES(?1,?2,?3,?4,?5,?6,?7)",
-                params![
-                    entry.id.to_string(),
-                    line as i64,
-                    row.account,
-                    row.description,
-                    row.debit.cents(),
-                    row.credit.cents(),
-                    row.job
-                ],
-            )?;
-        }
-        audit(&tx, "create", "journal", &entry.id.to_string())?;
-        tx.execute(
-            "INSERT INTO change_log(entity,entity_id,op) VALUES('journal',?1,'create')",
-            params![entry.id.to_string()],
-        )?;
+        insert_journal(&tx, entry)?;
         tx.commit()?;
         Ok(())
     }
 
-    /// Company identity and accounting settings, for the status bar and
-    /// the period checks.
+    /// Company identity and accounting settings, for the status bar and the
+    /// period checks.
     pub fn info(&self) -> Result<CompanyInfo, StoreError> {
         let row = self.conn.query_row(
             "SELECT id,name,fiscal_start_month,current_year,current_month,accrual,posting_method
@@ -376,6 +345,44 @@ impl CompanyDb {
             info.fiscal_start_month,
             Period::new(info.current_year, info.current_month),
         ))
+    }
+
+    /// Runs the year-end close and moves the company into the first period of
+    /// the next fiscal year. Returns the closing journal when one was needed.
+    ///
+    /// The whole operation is one transaction: a failure leaves the company in
+    /// the old year with no closing entry.
+    pub fn close_year(
+        &mut self,
+        year: figtree_core::period::FiscalYear,
+    ) -> Result<Option<Uuid>, StoreError> {
+        let chart = self.chart()?;
+        let entries = self.journals()?;
+        let close = figtree_core::close::close_year(&chart, &entries, year)?;
+        let info = self.info()?;
+        let tx = self.conn.transaction()?;
+        let mut closing_id = None;
+        if let Some(entry) = &close.entry {
+            insert_journal(&tx, entry)?;
+            audit(&tx, "close", "year", &year.0.to_string())?;
+            closing_id = Some(entry.id);
+        }
+        // Peachtree starts the new year in its first fiscal month.
+        let next = if info.current_month == 12 {
+            (info.current_year + 1, info.fiscal_start_month)
+        } else {
+            (info.current_year, info.current_month + 1)
+        };
+        tx.execute(
+            "UPDATE company SET current_year=?1, current_month=?2",
+            params![next.0, next.1],
+        )?;
+        tx.execute(
+            "INSERT INTO change_log(entity,entity_id,op) VALUES('company','current','update')",
+            [],
+        )?;
+        tx.commit()?;
+        Ok(closing_id)
     }
 
     pub fn journals(&self) -> Result<Vec<JournalEntry>, StoreError> {
@@ -441,12 +448,47 @@ impl CompanyDb {
     }
 }
 
-fn audit(
-    tx: &rusqlite::Transaction<'_>,
-    action: &str,
-    subject: &str,
-    detail: &str,
-) -> Result<(), StoreError> {
+/// Writes one journal and its audit/change-log rows inside the caller's
+/// transaction, so a caller can add its own rows atomically.
+fn insert_journal(conn: &Connection, entry: &JournalEntry) -> Result<(), StoreError> {
+    conn.execute(
+        "INSERT INTO journal(id,date,year,month,reference,description,reversing,posted)
+         VALUES(?1,?2,?3,?4,?5,?6,?7,?8)",
+        params![
+            entry.id.to_string(),
+            entry.date,
+            entry.period.year.0,
+            entry.period.month,
+            entry.reference,
+            entry.description,
+            entry.reversing as i64,
+            entry.posted as i64
+        ],
+    )?;
+    for (line, row) in entry.rows.iter().enumerate() {
+        conn.execute(
+            "INSERT INTO journal_row(journal_id,line,account,description,debit,credit,job)
+             VALUES(?1,?2,?3,?4,?5,?6,?7)",
+            params![
+                entry.id.to_string(),
+                line as i64,
+                row.account,
+                row.description,
+                row.debit.cents(),
+                row.credit.cents(),
+                row.job
+            ],
+        )?;
+    }
+    audit(conn, "create", "journal", &entry.id.to_string())?;
+    conn.execute(
+        "INSERT INTO change_log(entity,entity_id,op) VALUES('journal',?1,'create')",
+        params![entry.id.to_string()],
+    )?;
+    Ok(())
+}
+
+fn audit(tx: &Connection, action: &str, subject: &str, detail: &str) -> Result<(), StoreError> {
     tx.execute(
         "INSERT INTO audit(action,subject,detail) VALUES(?1,?2,?3)",
         params![action, subject, detail],
