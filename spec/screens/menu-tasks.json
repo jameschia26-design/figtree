@@ -288,6 +288,10 @@
   "Bills": [
    "Enter Bills...",
    "Pay Bills..."
+  ],
+  "Select for Payment": [
+   "Paper Checks...",
+   "Electronic Payments..."
   ]
  },
  "observations": [

@@ -50,7 +50,40 @@
     "Help"
    ],
    "posting": "a saved payment reduces the cash account and the vendor's balance",
-   "note": "Tasks > Payments... first raises Select a Cash Account, so the window never opens without a cash account chosen"
+   "note": "Tasks > Payments... first raises Select a Cash Account, so the window never opens without a cash account chosen",
+   "second_capture": "p-216-payments.png",
+   "captions": [
+    "Tasks > Payments... gives the caption Payments with the label Payment",
+    "the Write Checks command reuses the same template with the caption Write Checks"
+   ],
+   "payments_defaults": {
+    "Electronic payment": "unchecked",
+    "Check number": "blank",
+    "Date": "the system date",
+    "Cash account": "1020 Checking Account",
+    "Cash account balance": "Uncalculated",
+    "Dollars": "0.00",
+    "Apply to Invoices": "0.00",
+    "Apply to Expenses": "0.00",
+    "Prepayment": "unchecked"
+   },
+   "payments_toolbar": [
+    "Close",
+    "New",
+    "List",
+    "Save",
+    "Print",
+    "Delete",
+    "Recur",
+    "Row",
+    "Serial No",
+    "Detail",
+    "Journal",
+    "Event",
+    "Reports",
+    "Attach",
+    "Help"
+   ]
   },
   "sppeachw.dll:140": {
    "capture": "p-205-receipts.png",
@@ -840,6 +873,63 @@
     "Help"
    ],
    "posting": "a saved vendor credit reduces Accounts Payable"
+  },
+  "sppeachw.dll:145": {
+   "capture": "p-215-inventory-adjustments.png",
+   "title_bar": "Inventory Adjustments",
+   "defaults": {
+    "Item ID": "blank",
+    "Reference": "blank",
+    "Name": "blank",
+    "Date": "the system date",
+    "Job": "blank",
+    "GL source acct": "blank (the account the adjustment is taken from)",
+    "Unit cost": "0.00",
+    "Quantity on-hand": "0.00",
+    "Adjust quantity by": "0.00",
+    "Reason to adjust": "blank",
+    "New quantity": "0.00"
+   },
+   "toolbar": [
+    "Close",
+    "New",
+    "List",
+    "Save",
+    "Delete",
+    "Serial No",
+    "Help"
+   ],
+   "posting": "a saved adjustment moves the item's quantity and posts the value to the GL source account"
+  },
+  "view:budgets": {
+   "capture": "p-217-maintain-budgets.png",
+   "title_bar": "Maintain Budgets",
+   "defaults": {
+    "Budget Name": "blank",
+    "Description": "blank",
+    "Type": "Income Statement Accounts",
+    "Department Mask": "blank",
+    "Show Inactive": "unchecked",
+    "columns": "Total then one column per period (1/31/26 .. 12/31/26)"
+   },
+   "toolbar": [
+    "Close",
+    "New",
+    "Save",
+    "Save As",
+    "Print",
+    "Delete",
+    "Rename",
+    "Import",
+    "AutoFill",
+    "Excel",
+    "Note",
+    "Calc",
+    "Reports",
+    "Attachments",
+    "Help"
+   ],
+   "posting": "a budget is planning only and never posts to the ledger"
   }
  }
 }

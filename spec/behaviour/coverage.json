@@ -12,9 +12,9 @@
    "gap": 63
   },
   "defaults": {
-   "proven": 34,
+   "proven": 36,
    "n/a": 1008,
-   "gap": 510
+   "gap": 508
   },
   "validation": {
    "proven": 3,
@@ -27,9 +27,9 @@
    "gap": 68
   },
   "posting": {
-   "proven": 22,
+   "proven": 24,
    "n/a": 1353,
-   "gap": 177
+   "gap": 175
   }
  },
  "gaps": [
@@ -2966,9 +2966,7 @@
    "id": "dlg:sppeachw.dll:145",
    "kind": "dialog",
    "missing": [
-    "defaults",
-    "validation",
-    "posting"
+    "validation"
    ]
   },
   {
@@ -10300,10 +10298,8 @@
    "kind": "screen",
    "missing": [
     "tab_order",
-    "defaults",
     "validation",
-    "keyboard",
-    "posting"
+    "keyboard"
    ]
   },
   {
@@ -12028,7 +12024,7 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-45-inventory-adjustments.png"
+     "p-215-inventory-adjustments.png"
     ],
     "tab_order": [
      "proven",
@@ -22588,15 +22584,15 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-45-inventory-adjustments.png"
+     "p-215-inventory-adjustments.png"
     ],
     "tab_order": [
      "proven",
      "19 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-215-inventory-adjustments.png"
     ],
     "validation": [
      "gap",
@@ -22607,8 +22603,8 @@
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-215-inventory-adjustments.png"
     ]
    }
   },
@@ -50165,8 +50161,8 @@
      ""
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-215-inventory-adjustments.png"
     ],
     "validation": [
      "gap",
@@ -50177,8 +50173,8 @@
      ""
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-215-inventory-adjustments.png"
     ]
    }
   },
