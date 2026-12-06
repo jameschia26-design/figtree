@@ -9,10 +9,11 @@ use figtree_core::period::{Period, PeriodSettings};
 use rusqlite::{params, Connection};
 use uuid::Uuid;
 
+pub mod payroll;
 pub mod subledger;
 pub use subledger::{DocumentKind, DocumentRecord, ItemMove, MoveKind, PartyKind, PartyRecord};
 
-const SCHEMA_VERSION: i64 = 2;
+const SCHEMA_VERSION: i64 = 3;
 
 pub const MIGRATIONS: &[&str] = &[
     // v1
@@ -118,6 +119,31 @@ pub const MIGRATIONS: &[&str] = &[
        cost INTEGER NOT NULL,
        lot INTEGER
      );",
+    // v3
+    "CREATE TABLE employee (
+       id TEXT PRIMARY KEY,
+       code TEXT NOT NULL UNIQUE,
+       name TEXT NOT NULL,
+       birth_year INTEGER NOT NULL,
+       residency TEXT NOT NULL,
+       base_wage INTEGER NOT NULL,
+       active INTEGER NOT NULL DEFAULT 1
+     );
+     CREATE TABLE payslip (
+       id TEXT PRIMARY KEY,
+       employee_id TEXT NOT NULL REFERENCES employee(id),
+       run_date TEXT NOT NULL,
+       gross INTEGER NOT NULL,
+       employee_cpf INTEGER NOT NULL,
+       employer_cpf INTEGER NOT NULL,
+       sdl INTEGER NOT NULL,
+       employee_shg INTEGER NOT NULL,
+       employer_shg INTEGER NOT NULL,
+       other_deductions INTEGER NOT NULL,
+       net_pay INTEGER NOT NULL,
+       journal_id TEXT
+     );
+     CREATE INDEX payslip_run ON payslip(run_date, employee_id);",
 ];
 
 #[derive(Debug, thiserror::Error)]

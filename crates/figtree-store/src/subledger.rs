@@ -462,7 +462,7 @@ impl CompanyDb {
     }
 }
 
-fn change(tx: &Connection, entity: &str, id: &str) -> Result<(), StoreError> {
+pub(crate) fn change(tx: &Connection, entity: &str, id: &str) -> Result<(), StoreError> {
     tx.execute(
         "INSERT INTO change_log(entity,entity_id,op) VALUES(?1,?2,'save')",
         params![entity, id],
