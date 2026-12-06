@@ -1,0 +1,52 @@
+{
+ "source": "Vendor Credit Memos window in the offline reference",
+ "capture": "p-214-vendor-credit-memos.png",
+ "toolbar": [
+  "Close",
+  "New",
+  "List",
+  "Save",
+  "Delete",
+  "Row",
+  "Serial No",
+  "Note",
+  "Journal",
+  "Reports",
+  "Help"
+ ],
+ "fields": [
+  "Vendor ID",
+  "Remit to",
+  "Date",
+  "Credit No.",
+  "Terms",
+  "Return authorization",
+  "A/P account",
+  "Apply to Purchases: 0.00 banner",
+  "grid",
+  "totals"
+ ],
+ "grid": [
+  "Quantity",
+  "Item",
+  "Description",
+  "GL Account",
+  "Unit Price",
+  "Amount",
+  "Job"
+ ],
+ "defaults": {
+  "Date": "the system date, long form",
+  "Terms": "the vendor's terms",
+  "A/P account": "2000",
+  "Other applied payments": "0.00",
+  "Credit applied to invoice": "0.00",
+  "Credit total": "0.00",
+  "Net credit due": "0.00"
+ },
+ "validation": {
+  "vendor": "You must enter a value in the Vendor ID field before continuing.",
+  "lines": "You must enter at least one line before continuing."
+ },
+ "posting": "debits Accounts Payable and credits purchases; kept as a negative bill on the vendor's account so it nets off what we owe"
+}

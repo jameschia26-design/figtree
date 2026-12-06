@@ -1010,7 +1010,7 @@ menu:Tasks/Select for Payment,menu,capture,Tasks/Select for Payment,Select for P
 menu:Tasks/Payments...,menu,capture,Tasks/Payments...,Payments...,captured,item
 menu:Tasks/Write Checks...,menu,capture,Tasks/Write Checks...,Write Checks...,captured,item
 menu:Tasks/Transmit Electronic Payments...,menu,capture,Tasks/Transmit Electronic Payments...,Transmit Electronic Payments...,captured,"item, disabled"
-menu:Tasks/Vendor Credit Memos...,menu,capture,Tasks/Vendor Credit Memos...,Vendor Credit Memos...,captured,item
+menu:Tasks/Vendor Credit Memos...,menu,capture,Tasks/Vendor Credit Memos...,Vendor Credit Memos...,built,"crates/figtree-app/src/credit_memo.rs with vendor = true, from capture p-214; posts posting::ap_credit_memo"
 menu:Tasks/Account Register...,menu,capture,Tasks/Account Register...,Account Register...,captured,item
 menu:Tasks/Time/Expense,menu,capture,Tasks/Time/Expense,Time/Expense,captured,submenu
 menu:Tasks/Select for Payroll Entry...,menu,capture,Tasks/Select for Payroll Entry...,Select for Payroll Entry...,captured,item

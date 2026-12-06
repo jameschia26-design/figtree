@@ -199,6 +199,41 @@ pub fn ap_bill(
     ))
 }
 
+/// Vendor credit memo, the mirror of a bill: debits accounts payable and
+/// credits purchases, so the vendor's balance falls.
+pub fn ap_credit_memo(
+    accounts: &PostingAccounts,
+    date: &str,
+    period: Period,
+    reference: &str,
+    vendor: &str,
+    net: Cents,
+    tax: &TaxBreakdown,
+) -> Result<JournalEntry, PostingError> {
+    check_positive(net)?;
+    // ponytail: a vendor credit always comes back against purchases; crediting
+    // stock needs the item's own account, so add it when item credits land.
+    let credit_account = &accounts.purchases;
+    let mut rows = vec![
+        JournalRow::debit(&accounts.accounts_payable, vendor, net + tax.total),
+        JournalRow::credit(credit_account, vendor, net),
+    ];
+    if tax.total != Cents::ZERO {
+        rows.push(JournalRow::credit(
+            &accounts.sales_tax,
+            "Input tax",
+            tax.total,
+        ));
+    }
+    finish(entry(
+        date,
+        period,
+        reference,
+        &format!("Vendor credit {reference}"),
+        rows,
+    ))
+}
+
 /// Vendor payment: debit AP for what the invoice carried, credit bank for cash
 /// paid and discounts for the part taken off.
 pub fn ap_payment(

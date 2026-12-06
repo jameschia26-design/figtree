@@ -49,3 +49,23 @@ fn an_unknown_customer_is_refused_in_the_reference_wording() {
         "You must enter a value in the Customer ID field before continuing."
     );
 }
+
+#[test]
+fn a_vendor_credit_memo_reduces_what_we_owe_that_vendor() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Vendor Credit Memos")));
+    assert_eq!(
+        shell.window_titles(),
+        vec!["Vendor Credit Memos".to_string()]
+    );
+    let before = amount(&shell.account_balance_for_test("2000"));
+    let message = shell.save_credit_memo_for_test("SYN-V1", "VCM-1", "1", "100.00");
+    assert_eq!(message, "", "the window reported {message}");
+    let after = amount(&shell.account_balance_for_test("2000"));
+    // Payable sits on the credit side, so a credit memo moves it up.
+    assert_eq!(
+        after - before,
+        amount("100.00"),
+        "the vendor was not credited {before} {after}"
+    );
+}

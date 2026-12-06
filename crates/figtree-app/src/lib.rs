@@ -1656,10 +1656,16 @@ impl Shell {
             form.error = Some(message);
         } else {
             let wanted = form.customer.trim().to_ascii_uppercase();
-            form.error = Some(
-                "You must enter a value in the Customer ID field before continuing.".to_string(),
-            );
-            if let Some(record) = self.customer_matching(&wanted) {
+            form.error = Some(format!(
+                "You must enter a value in the {} field before continuing.",
+                form.party_label()
+            ));
+            let record = if form.vendor {
+                self.vendor_matching(&wanted)
+            } else {
+                self.customer_matching(&wanted)
+            };
+            if let Some(record) = record {
                 let chart = self.db.chart().unwrap_or_default();
                 let outcome = match credit_memo::unknown_account(&chart, &form.lines) {
                     Some(message) => Err(message),
@@ -1668,14 +1674,22 @@ impl Shell {
                         Ok(accounts) => form
                             .to_document(record.party.id, &record.party.terms)
                             .and_then(|document| {
-                                self.db
-                                    .post_credit_memo(
+                                if form.vendor {
+                                    self.db.post_vendor_credit_memo(
                                         &document,
                                         &accounts,
                                         form.net_for_posting(),
                                         &form.tax_breakdown(),
                                     )
-                                    .map_err(|error| error.to_string())
+                                } else {
+                                    self.db.post_credit_memo(
+                                        &document,
+                                        &accounts,
+                                        form.net_for_posting(),
+                                        &form.tax_breakdown(),
+                                    )
+                                }
+                                .map_err(|error| error.to_string())
                             }),
                     },
                 };
@@ -2486,13 +2500,24 @@ impl Shell {
             self.open_report(kind);
             return;
         }
-        if plain == "Credit Memos" {
+        if plain == "Credit Memos" || plain == "Vendor Credit Memos" {
+            let vendor = plain == "Vendor Credit Memos";
+            let title = if vendor {
+                "Vendor Credit Memos"
+            } else {
+                "Credit Memos"
+            };
+            let body = if vendor {
+                credit_memo::CreditMemoForm::vendor()
+            } else {
+                credit_memo::CreditMemoForm::new()
+            };
             self.windows.push(OpenWindow {
-                title: "Credit Memos".to_string(),
-                body: Body::CreditMemo(Box::default()),
+                title: title.to_string(),
+                body: Body::CreditMemo(Box::new(body)),
                 open: true,
             });
-            self.status.message = "Credit Memos".to_string();
+            self.status.message = title.to_string();
             return;
         }
         for (word, kind) in [
@@ -3089,6 +3114,19 @@ impl Shell {
     }
 
     /// Opens one of the stock reports from the posted journal.
+    /// The vendor the operator named, by ID field or by name.
+    fn vendor_matching(&self, wanted: &str) -> Option<figtree_store::subledger::PartyRecord> {
+        self.db
+            .parties()
+            .unwrap_or_default()
+            .into_iter()
+            .find(|party| {
+                party.kind == figtree_store::subledger::PartyKind::Vendor
+                    && (party.party.name.trim().to_ascii_uppercase() == wanted
+                        || self.party_code(party, true).trim().to_ascii_uppercase() == wanted)
+            })
+    }
+
     /// The customer the operator named, by ID field or by name.
     fn customer_matching(&self, wanted: &str) -> Option<figtree_store::subledger::PartyRecord> {
         self.db

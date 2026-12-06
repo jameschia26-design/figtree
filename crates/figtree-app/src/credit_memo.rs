@@ -13,6 +13,16 @@ use figtree_core::sales_tax::TaxBreakdown;
 use figtree_store::subledger::{DocumentKind, DocumentRecord};
 use uuid::Uuid;
 
+pub const VENDOR_COLUMNS: [&str; 7] = [
+    "Quantity",
+    "Item",
+    "Description",
+    "GL Account",
+    "Unit Price",
+    "Amount",
+    "Job",
+];
+
 pub const COLUMNS: [&str; 7] = [
     "Quantity",
     "Item",
@@ -41,6 +51,9 @@ pub const TOOLBAR: [&str; 13] = [
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CreditMemoForm {
+    /// A vendor credit memo (capture p-214) is the purchase side's mirror; one
+    /// form serves both, as it does for invoices and bills.
+    pub vendor: bool,
     pub customer: String,
     pub date: String,
     pub number: String,
@@ -51,8 +64,12 @@ pub struct CreditMemoForm {
     pub lines: Vec<Line>,
     pub tax: String,
     pub freight: String,
+    /// "Other applied receipts" for a customer, "Other applied payments" for a
+    /// vendor.
     pub other_applied_receipts: String,
     pub applied_to_invoice: String,
+    /// The vendor side's A/P account (capture p-214 shows 2000).
+    pub ap_account: String,
     pub error: Option<String>,
     pub save_requested: bool,
 }
@@ -64,8 +81,49 @@ impl Default for CreditMemoForm {
 }
 
 impl CreditMemoForm {
+    /// The vendor credit memo window.
+    pub fn vendor() -> Self {
+        Self {
+            vendor: true,
+            ..Self::new()
+        }
+    }
+
+    pub fn caption(&self) -> &'static str {
+        if self.vendor {
+            "Vendor Credit Memo"
+        } else {
+            "Credit Memo"
+        }
+    }
+
+    pub fn party_label(&self) -> &'static str {
+        if self.vendor {
+            "Vendor ID"
+        } else {
+            "Customer ID"
+        }
+    }
+
+    pub fn address_label(&self) -> &'static str {
+        if self.vendor {
+            "Remit to"
+        } else {
+            "Bill to"
+        }
+    }
+
+    pub fn columns(&self) -> [&'static str; 7] {
+        if self.vendor {
+            VENDOR_COLUMNS
+        } else {
+            COLUMNS
+        }
+    }
+
     pub fn new() -> Self {
         Self {
+            vendor: false,
             customer: String::new(),
             date: Date::today().us_long(),
             number: String::new(),
@@ -78,6 +136,7 @@ impl CreditMemoForm {
             freight: "0.00".into(),
             other_applied_receipts: "0.00".into(),
             applied_to_invoice: "0.00".into(),
+            ap_account: "2000".into(),
             error: None,
             save_requested: false,
         }
@@ -107,9 +166,10 @@ impl CreditMemoForm {
 
     pub fn validate(&self) -> Result<(), String> {
         if self.customer.trim().is_empty() {
-            return Err(
-                "You must enter a value in the Customer ID field before continuing.".to_string(),
-            );
+            return Err(format!(
+                "You must enter a value in the {} field before continuing.",
+                self.party_label()
+            ));
         }
         if self.lines.iter().all(Line::is_blank) {
             return Err("You must enter at least one line before continuing.".to_string());
@@ -186,7 +246,7 @@ pub fn draw_credit_memo(ui: &mut egui::Ui, form: &mut CreditMemoForm) {
         .num_columns(COLUMNS.len())
         .striped(true)
         .show(ui, |ui| {
-            for heading in COLUMNS {
+            for heading in form.columns() {
                 ui.strong(heading);
             }
             ui.end_row();
@@ -204,13 +264,23 @@ pub fn draw_credit_memo(ui: &mut egui::Ui, form: &mut CreditMemoForm) {
     egui::Grid::new("credit-memo-totals")
         .num_columns(2)
         .show(ui, |ui| {
-            ui.label("Sales tax");
-            ui.text_edit_singleline(&mut form.tax);
-            ui.end_row();
-            ui.label("Freight");
-            ui.text_edit_singleline(&mut form.freight);
-            ui.end_row();
-            ui.label("Other applied receipts");
+            if form.vendor {
+                ui.label("A/P account");
+                ui.text_edit_singleline(&mut form.ap_account);
+                ui.end_row();
+            } else {
+                ui.label("Sales tax");
+                ui.text_edit_singleline(&mut form.tax);
+                ui.end_row();
+                ui.label("Freight");
+                ui.text_edit_singleline(&mut form.freight);
+                ui.end_row();
+            }
+            ui.label(if form.vendor {
+                "Other applied payments"
+            } else {
+                "Other applied receipts"
+            });
             ui.label(form.other_applied_receipts.clone());
             ui.label("Credit total");
             ui.label(form.credit_total().display());
@@ -284,6 +354,17 @@ mod tests {
             no_lines.validate(),
             Err("You must enter at least one line before continuing.".to_string())
         );
+    }
+
+    #[test]
+    fn the_vendor_window_keeps_the_purchase_side_wording() {
+        let form = CreditMemoForm::vendor();
+        assert_eq!(form.caption(), "Vendor Credit Memo");
+        assert_eq!(form.party_label(), "Vendor ID");
+        assert_eq!(form.address_label(), "Remit to");
+        assert_eq!(form.columns()[3], "GL Account");
+        assert_eq!(form.ap_account, "2000");
+        assert_eq!(CreditMemoForm::new().columns()[3], "Unit Price");
     }
 
     #[test]

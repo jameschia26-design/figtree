@@ -162,5 +162,9 @@
  "menu:Tasks/Credit Memos...": {
   "status": "built",
   "notes": "crates/figtree-app/src/credit_memo.rs from capture p-209; posts the mirror of an invoice (posting::ar_credit_memo, store post_credit_memo) and keeps the credit as a negative invoice on the customer"
+ },
+ "menu:Tasks/Vendor Credit Memos...": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/credit_memo.rs with vendor = true, from capture p-214; posts posting::ap_credit_memo"
  }
 }
