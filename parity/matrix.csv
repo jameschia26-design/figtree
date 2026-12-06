@@ -976,7 +976,7 @@ menu:Maintain/Company Information...,menu,capture,Maintain/Company Information..
 menu:Maintain/Memorized Transactions,menu,capture,Maintain/Memorized Transactions,Memorized Transactions,captured,submenu
 menu:Maintain/Default Information,menu,capture,Maintain/Default Information,Default Information,captured,submenu
 menu:Maintain/Sales Taxes...,menu,capture,Maintain/Sales Taxes...,Sales Taxes...,built,"crates/figtree-app/src/sales_tax_wizard.rs from capture p-204; five choices, Back dead on page one, tax saved with its rate"
-menu:Maintain/Users,menu,capture,Maintain/Users,Users,captured,submenu
+menu:Maintain/Users,menu,capture,Maintain/Users,Users,built,"crates/figtree-app/src/users.rs; users kept in settings with an audit row, duplicate names refused"
 menu:Maintain/Users/My User...,menu,capture,Maintain/Users/My User...,My User...,captured,item
 menu:Maintain/Users/Change My Password...,menu,capture,Maintain/Users/Change My Password...,Change My Password...,captured,item
 menu:Maintain/Users/Setup Security...,menu,capture,Maintain/Users/Setup Security...,Setup Security...,captured,item

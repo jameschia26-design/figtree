@@ -24,6 +24,7 @@ pub mod sales_tax_wizard;
 pub mod selector;
 pub mod settlement;
 pub mod status;
+pub mod users;
 
 use figtree_reports::Column;
 use figtree_ui::Dialog;
@@ -177,6 +178,7 @@ enum Body {
     CompanyInfo(Box<company_info::CompanyInfoForm>),
     Item(Box<inventory_item::ItemForm>),
     SalesTax(Box<sales_tax_wizard::TaxWizard>),
+    Users(Box<users::UsersWindow>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -726,6 +728,7 @@ impl Shell {
                     Body::CompanyInfo(form) => company_info::draw_company_info(ui, form),
                     Body::Item(form) => inventory_item::draw_item(ui, form),
                     Body::SalesTax(wizard) => sales_tax_wizard::draw_tax_wizard(ui, wizard),
+                    Body::Users(window) => users::draw_users(ui, window),
                 });
             w.open = open;
         }
@@ -1513,6 +1516,19 @@ impl Shell {
             self.save_customer(index);
         }
         self.handle_selector_display();
+        let mut users_action: Option<(usize, bool)> = None;
+        for (index, window) in self.windows.iter().enumerate() {
+            if let Body::Users(users_window) = &window.body {
+                if users_window.add_requested {
+                    users_action = Some((index, true));
+                } else if users_window.remove_requested {
+                    users_action = Some((index, false));
+                }
+            }
+        }
+        if let Some((index, adding)) = users_action {
+            self.handle_users(index, adding);
+        }
         let mut save_tax: Option<usize> = None;
         for (index, window) in self.windows.iter().enumerate() {
             if let Body::SalesTax(wizard) = &window.body {
@@ -1568,6 +1584,69 @@ impl Shell {
         if let Some(index) = save_settlement {
             self.save_settlement(index);
         }
+    }
+
+    /// Adds or removes a user and keeps the list.
+    pub fn handle_users(&mut self, index: usize, adding: bool) {
+        let Some(Body::Users(_)) = self.windows.get(index).map(|w| &w.body) else {
+            return;
+        };
+        let outcome = if adding {
+            match &mut self.windows[index].body {
+                Body::Users(window) => window.add(),
+                _ => Ok(()),
+            }
+        } else {
+            Ok(())
+        };
+        if let Body::Users(window) = &mut self.windows[index].body {
+            window.add_requested = false;
+            window.remove_requested = false;
+            if !adding {
+                window.remove_selected();
+            }
+            match outcome {
+                Ok(()) => {
+                    window.message = None;
+                    let _ = window.store(&mut self.db);
+                    self.status.message = "Users saved".to_string();
+                }
+                Err(message) => window.message = Some(message),
+            }
+        }
+    }
+
+    /// Adds a user through the window, for tests.
+    pub fn add_user_for_test(&mut self, name: &str) -> String {
+        for window in &mut self.windows {
+            if let Body::Users(users_window) = &mut window.body {
+                users_window.new_name = name.into();
+                users_window.add_requested = true;
+            }
+        }
+        let mut index = None;
+        for (position, window) in self.windows.iter().enumerate() {
+            if matches!(&window.body, Body::Users(_)) {
+                index = Some(position);
+            }
+        }
+        let Some(index) = index else {
+            return String::new();
+        };
+        self.handle_users(index, true);
+        match &self.windows[index].body {
+            Body::Users(window) => window.message.clone().unwrap_or_default(),
+            _ => String::new(),
+        }
+    }
+
+    /// The users the company keeps, for tests.
+    pub fn users_for_test(&self) -> Vec<String> {
+        users::UsersWindow::load(&self.db)
+            .users
+            .into_iter()
+            .map(|user| user.name)
+            .collect()
     }
 
     /// Saves the sales tax the wizard built.
@@ -2109,6 +2188,22 @@ impl Shell {
         }
         if let Some(kind) = ReportKind::from_label(plain) {
             self.open_report(kind);
+            return;
+        }
+        if plain == "Users" {
+            let window = users::UsersWindow::load(&self.db);
+            if !self
+                .windows
+                .iter()
+                .any(|w| w.title == "Maintain Users" && w.open)
+            {
+                self.windows.push(OpenWindow {
+                    title: "Maintain Users".to_string(),
+                    body: Body::Users(Box::new(window)),
+                    open: true,
+                });
+            }
+            self.status.message = "Maintain Users".to_string();
             return;
         }
         if plain == "Sales Taxes" {
