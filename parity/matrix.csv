@@ -972,7 +972,7 @@ menu:Maintain/Inventory Items...,menu,capture,Maintain/Inventory Items...,Invent
 menu:Maintain/Item Prices...,menu,capture,Maintain/Item Prices...,Item Prices...,captured,item
 menu:Maintain/Job Costs,menu,capture,Maintain/Job Costs,Job Costs,captured,submenu
 menu:Maintain/Fixed Assets,menu,capture,Maintain/Fixed Assets,Fixed Assets,captured,submenu
-menu:Maintain/Company Information...,menu,capture,Maintain/Company Information...,Company Information...,captured,item
+menu:Maintain/Company Information...,menu,capture,Maintain/Company Information...,Company Information...,built,"crates/figtree-app/src/company_info.rs from capture p-259; name, methods on the company row, address and employer IDs in settings"
 menu:Maintain/Memorized Transactions,menu,capture,Maintain/Memorized Transactions,Memorized Transactions,captured,submenu
 menu:Maintain/Default Information,menu,capture,Maintain/Default Information,Default Information,captured,submenu
 menu:Maintain/Sales Taxes...,menu,capture,Maintain/Sales Taxes...,Sales Taxes...,captured,item
@@ -1531,6 +1531,7 @@ cap:p-255-select-a-cash-account-receipts.png,capture,vm,p-255-select-a-cash-acco
 cap:p-256-receipts-invalid-date.png,capture,vm,p-256-receipts-invalid-date.png,receipts invalid date,captured,
 cap:p-257-maintain-customer-unsaved-prompt.png,capture,vm,p-257-maintain-customer-unsaved-prompt.png,maintain customer unsaved prompt,captured,
 cap:p-258-receipts-window.png,capture,vm,p-258-receipts-window.png,receipts window,captured,
+cap:p-259-maintain-company-information.png,capture,vm,p-259-maintain-company-information.png,maintain company information,captured,
 cap:p-26-account-types-full.png,capture,vm,p-26-account-types-full.png,account types full,captured,
 cap:p-27-tasks-menu-clean.png,capture,vm,p-27-tasks-menu-clean.png,tasks menu clean,captured,
 cap:p-28-tasks-shipments-submenu.png,capture,vm,p-28-tasks-shipments-submenu.png,tasks shipments submenu,captured,

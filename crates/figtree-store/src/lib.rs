@@ -380,6 +380,30 @@ impl CompanyDb {
             .ok())
     }
 
+    /// Updates the few company details Maintain Company Information can change
+    /// on the company row itself.
+    pub fn set_company_details(
+        &mut self,
+        name: &str,
+        accrual: bool,
+        realtime: bool,
+    ) -> Result<(), StoreError> {
+        if name.trim().is_empty() {
+            return Err(StoreError::BadValue("company.name", name.into()));
+        }
+        let tx = self.conn.transaction()?;
+        tx.execute(
+            "UPDATE company SET name=?1, accrual=?2, posting_method=?3",
+            params![
+                name.trim(),
+                accrual as i64,
+                if realtime { "realtime" } else { "batch" }
+            ],
+        )?;
+        tx.commit()?;
+        Ok(())
+    }
+
     pub fn info(&self) -> Result<CompanyInfo, StoreError> {
         let row = self.conn.query_row(
             "SELECT id,name,fiscal_start_month,current_year,current_month,accrual,posting_method

@@ -1,0 +1,37 @@
+{
+ "source": "Maintain Company Information in the offline reference",
+ "capture": "p-259-maintain-company-information.png",
+ "toolbar": [
+  "Cancel",
+  "OK",
+  "Help"
+ ],
+ "fields": [
+  "Company Name",
+  "Address (two lines)",
+  "City, ST Zip",
+  "Country",
+  "Telephone",
+  "Fax",
+  "State Employer ID",
+  "State Unemployment ID",
+  "Directory",
+  "Web Site",
+  "E-mail",
+  "Fed Employer ID",
+  "Form of Business",
+  "Posting Method",
+  "Accounting Method",
+  "Direct Deposit",
+  "Peachtree Managed Payroll"
+ ],
+ "values_captured": [
+  "Company Name: SYNTHETIC PARITY FIXTURE",
+  "Form of Business: Corporation",
+  "Posting Method: Real-time",
+  "Accounting Method: Accrual",
+  "Direct Deposit: Inactive",
+  "Peachtree Managed Payroll: Inactive"
+ ],
+ "notes": "only Cancel and OK, no Save; the Directory line holds the company folder path, which our window keeps as a free text setting"
+}

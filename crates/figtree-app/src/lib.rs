@@ -4,6 +4,7 @@
 //! `spec/screens/*.json`, list columns from `spec/views.json` and window layout
 //! from `spec/dialogs.json`. Nothing here is hand-written where a spec exists.
 pub mod budgets;
+pub mod company_info;
 pub mod customer;
 pub mod entry;
 pub mod invoice;
@@ -166,6 +167,7 @@ enum Body {
     Register(Box<register::RegisterView>),
     Reconcile(Box<reconcile::ReconcileView>),
     Budget(Box<budgets::BudgetWindow>),
+    CompanyInfo(Box<company_info::CompanyInfoForm>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -712,6 +714,7 @@ impl Shell {
                     }
                     Body::Reconcile(view) => reconcile::draw_reconcile(ui, view),
                     Body::Budget(window) => budgets::draw_budget(ui, window),
+                    Body::CompanyInfo(form) => company_info::draw_company_info(ui, form),
                 });
             w.open = open;
         }
@@ -1494,6 +1497,17 @@ impl Shell {
             self.save_customer(index);
         }
         self.handle_selector_display();
+        let mut save_company: Option<usize> = None;
+        for (index, window) in self.windows.iter().enumerate() {
+            if let Body::CompanyInfo(form) = &window.body {
+                if form.ok_requested {
+                    save_company = Some(index);
+                }
+            }
+        }
+        if let Some(index) = save_company {
+            self.save_company_info(index);
+        }
         let mut save_budget: Option<usize> = None;
         for (index, window) in self.windows.iter().enumerate() {
             if let Body::Budget(budget) = &window.body {
@@ -1516,6 +1530,56 @@ impl Shell {
         if let Some(index) = save_settlement {
             self.save_settlement(index);
         }
+    }
+
+    /// Saves Maintain Company Information on OK.
+    pub fn save_company_info(&mut self, index: usize) {
+        let Some(Body::CompanyInfo(form)) = self.windows.get(index).map(|w| &w.body) else {
+            return;
+        };
+        let outcome = form.store(&mut self.db);
+        if let Body::CompanyInfo(form) = &mut self.windows[index].body {
+            form.ok_requested = false;
+            match outcome {
+                Ok(()) => {
+                    form.message = None;
+                    self.status.message = "Company information saved".to_string();
+                }
+                Err(message) => form.message = Some(message),
+            }
+        }
+    }
+
+    /// Types into the company information window, for tests.
+    pub fn fill_company_info_for_test(&mut self, name: &str, address: &str) {
+        for window in &mut self.windows {
+            if let Body::CompanyInfo(form) = &mut window.body {
+                form.name = name.into();
+                form.address1 = address.into();
+                form.ok_requested = true;
+            }
+        }
+        let mut index = None;
+        for (position, window) in self.windows.iter().enumerate() {
+            if matches!(&window.body, Body::CompanyInfo(_)) {
+                index = Some(position);
+            }
+        }
+        if let Some(index) = index {
+            self.save_company_info(index);
+        }
+    }
+
+    /// The company name and address the shell would print, for tests.
+    pub fn company_info_for_test(&self) -> (String, String) {
+        let name = self.db.info().map(|info| info.name).unwrap_or_default();
+        let address = self
+            .db
+            .setting("company.address1")
+            .ok()
+            .flatten()
+            .unwrap_or_default();
+        (name, address)
     }
 
     /// Saves the open budget under its name.
@@ -1896,6 +1960,22 @@ impl Shell {
         }
         if let Some(kind) = ReportKind::from_label(plain) {
             self.open_report(kind);
+            return;
+        }
+        if plain == "Company Information" {
+            let form = company_info::CompanyInfoForm::load(&self.db);
+            if !self
+                .windows
+                .iter()
+                .any(|w| w.title == "Maintain Company Information" && w.open)
+            {
+                self.windows.push(OpenWindow {
+                    title: "Maintain Company Information".to_string(),
+                    body: Body::CompanyInfo(Box::new(form)),
+                    open: true,
+                });
+            }
+            self.status.message = "Maintain Company Information".to_string();
             return;
         }
         if plain == "Budgets" {

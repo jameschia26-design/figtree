@@ -114,5 +114,9 @@
  "menu:Maintain/Budgets...": {
   "status": "built",
   "notes": "crates/figtree-app/src/budgets.rs; the Maintain Budgets window opens from this item"
+ },
+ "menu:Maintain/Company Information...": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/company_info.rs from capture p-259; name, methods on the company row, address and employer IDs in settings"
  }
 }
