@@ -1,0 +1,25 @@
+{
+ "captures": [
+  "p-167-service-no-longer-available.png",
+  "p-168-payroll-setup-required.png"
+ ],
+ "source": "captured in the offline reference",
+ "messages": [
+  {
+   "trigger": "Tasks > Payroll Entry (US payroll service retired)",
+   "text": "This service is no longer available with this version of Figtree. In order to use this service you must upgrade to the latest version of Figtree. For additional details, select the Services menu, then Obsolescence Information.",
+   "buttons": [
+    "OK"
+   ],
+   "check": "Do not display this message again."
+  },
+  {
+   "trigger": "Maintain > Payroll before setup",
+   "text": "You cannot run payroll until you complete the Payroll Set Up Wizard. Click OK to continue setting up payroll.",
+   "buttons": [
+    "OK"
+   ]
+  }
+ ],
+ "figtree_note": "Figtree shows the same shaped box for its disabled online services, with the words 'not available' and no upgrade path, because there is nothing to upgrade to."
+}

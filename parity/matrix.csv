@@ -1152,7 +1152,7 @@ screen:maintain-vendors,screen,capture,,,captured,"4 fields, 0 buttons"
 screen:menu-maintain,screen,capture,p-20-maintain-menu.png,Maintain menu (main menu bar),captured,"16 fields, 0 buttons"
 screen:menu-reports-forms,screen,capture,p-55-reports-and-forms-menu.png,Reports & Forms menu - Forms submenu,captured,"17 fields, 0 buttons"
 screen:menu-tasks,screen,capture,p-18-tasks-menu.png,Tasks menu (main menu bar),captured,"29 fields, 0 buttons"
-screen:payroll-setup-wizard,screen,capture,p-35-payroll-setup-wizard.png,Payroll Setup Wizard,captured,"7 fields, 5 buttons"
+screen:payroll-setup-wizard,screen,capture,,,captured,"0 fields, 5 buttons"
 screen:purchase-invoice,screen,capture,p-161-purchases-receive-inventory.png,,captured,"0 fields, 0 buttons"
 screen:purchase-orders-entry,screen,capture,p-63-purchase-order-entry.png,Purchase Orders,captured,"23 fields, 15 buttons"
 screen:purchases-receive-inventory,screen,capture,p-33-purchases-receive-inventory.png,Purchases/Receive Inventory,captured,"19 fields, 14 buttons"
@@ -1250,7 +1250,14 @@ cap:p-163-purchases-receive-inventory-filled.png,capture,vm,p-163-purchases-rece
 cap:p-164-invalid-gl-account-message.png,capture,vm,p-164-invalid-gl-account-message.png,invalid gl account message,captured,
 cap:p-165-purchase-bill-ready.png,capture,vm,p-165-purchase-bill-ready.png,purchase bill ready,captured,
 cap:p-166-golden-trial-balance-with-bill.png,capture,vm,p-166-golden-trial-balance-with-bill.png,golden trial balance with bill,captured,
+cap:p-167-service-no-longer-available.png,capture,vm,p-167-service-no-longer-available.png,service no longer available,captured,
+cap:p-168-payroll-setup-required.png,capture,vm,p-168-payroll-setup-required.png,payroll setup required,captured,
+cap:p-169-payroll-setup-home.png,capture,vm,p-169-payroll-setup-home.png,payroll setup home,captured,
 cap:p-17-chart-of-accounts.png,capture,vm,p-17-chart-of-accounts.png,chart of accounts,captured,
+cap:p-170-payroll-setup-options.png,capture,vm,p-170-payroll-setup-options.png,payroll setup options,captured,
+cap:p-171-payroll-setup-inhouse.png,capture,vm,p-171-payroll-setup-inhouse.png,payroll setup inhouse,captured,
+cap:p-172-payroll-setup-other-options.png,capture,vm,p-172-payroll-setup-other-options.png,payroll setup other options,captured,
+cap:p-173-payroll-setup-company-info.png,capture,vm,p-173-payroll-setup-company-info.png,payroll setup company info,captured,
 cap:p-18-tasks-menu.png,capture,vm,p-18-tasks-menu.png,tasks menu,captured,
 cap:p-19-general-journal-entry.png,capture,vm,p-19-general-journal-entry.png,general journal entry,captured,
 cap:p-20-maintain-menu.png,capture,vm,p-20-maintain-menu.png,maintain menu,captured,

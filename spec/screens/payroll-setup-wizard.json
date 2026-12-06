@@ -1,30 +1,62 @@
 {
-  "capture": "p-35-payroll-setup-wizard.png",
-  "title": "Payroll Setup Wizard",
-  "window": { "x": 41, "y": 71, "w": 742, "h": 554 },
-  "kind": "wizard",
-  "fields": [
-    { "label": "Payroll Setup Wizard", "control_type": "label", "x": 93, "y": 124, "w": 260, "h": 20, "enabled": true },
-    { "label": "Home", "control_type": "tab", "x": 55, "y": 166, "w": 167, "h": 20, "default": "selected", "enabled": true },
-    { "label": "Payroll Options", "control_type": "tab", "x": 55, "y": 198, "w": 167, "h": 20, "enabled": true },
-    { "label": "Company Information", "control_type": "tab", "x": 55, "y": 227, "w": 167, "h": 20, "enabled": true },
-    { "label": "Benefits", "control_type": "tab", "x": 55, "y": 257, "w": 167, "h": 20, "enabled": true },
-    { "label": "Taxes", "control_type": "tab", "x": 55, "y": 287, "w": 167, "h": 20, "enabled": true },
-    { "label": "Setup Complete", "control_type": "tab", "x": 55, "y": 317, "w": 167, "h": 20, "enabled": true }
+ "captures": {
+  "Home": "p-169-payroll-setup-home.png",
+  "Payroll Options": "p-170-payroll-setup-options.png",
+  "Payroll Options - In-House": "p-171-payroll-setup-inhouse.png",
+  "Other Payroll Options": "p-172-payroll-setup-other-options.png",
+  "Company Information": "p-173-payroll-setup-company-info.png"
+ },
+ "window": "Payroll Setup Wizard",
+ "source": "captured in the offline reference against the synthetic fixture company",
+ "steps": [
+  "Home",
+  "Payroll Options",
+  "Company Information",
+  "Benefits",
+  "Taxes",
+  "Setup Complete"
+ ],
+ "buttons": [
+  "Help",
+  "Cancel",
+  "Save for Later",
+  "< Back",
+  "Next >"
+ ],
+ "home_text": [
+  "The Payroll Setup Wizard walks you through entering the payroll information for your company.",
+  "Choose Payroll Options (Choose between Full Service or In-House solutions)",
+  "Enter Company Information (Federal & State Employer IDs, Pay Types, etc.)",
+  "Set Up Benefits (Vacation, Sick, Insurance Plans, Retirement, Flexible Spending Accounts, etc.)",
+  "Set Up Taxes (Select GL accounts for taxes you collected, Create local taxes)"
+ ],
+ "payroll_options": {
+  "choice": [
+   "Full Service Payroll",
+   "Do It Yourself In-House"
   ],
-  "tabs": ["Home", "Payroll Options", "Company Information", "Benefits", "Taxes", "Setup Complete"],
-  "buttons": [
-    { "label": "Help", "enabled": true },
-    { "label": "Cancel", "enabled": true },
-    { "label": "Save for Later", "enabled": true },
-    { "label": "< Back", "enabled": false },
-    { "label": "Next >", "enabled": true }
+  "in_house_choice": [
+   "Tax Update Service",
+   "Do It Yourself"
   ],
-  "notes": [
-    "Left column is a collapsible step tree with chevrons: Home (open, bold) then Payroll Options, Company Information, Benefits, Taxes, Setup Complete; only Home is expanded on entry.",
-    "Main pane repeats the wizard name as a page heading and then vendor prose listing the four setup areas; the prose is not copied.",
-    "Four-button footer plus Help: Cancel, Save for Later, < Back (disabled on step 1), Next >.",
-    "Same wizard pattern as the sales tax and year-end wizards: left step list or single-choice page, footer navigation."
-  ],
-  "unverified": ["Whether the step tree allows skipping ahead", "Where 'Save for Later' resumes from on re-entry", "Field contents of the Company Information step (Singapore payroll rules will replace the US tax steps)"]
+  "checks": [
+   "I have already ordered PeachTree Select Payroll or PeachTree Simple Payroll"
+  ]
+ },
+ "company_information_fields": [
+  "Company name (read only)",
+  "Federal Employer ID",
+  "State Employer ID",
+  "*State (required combo)",
+  "State Unemployment ID"
+ ],
+ "other_options": [
+  "Direct Deposit",
+  "E-filing (available only as a part of PeachTree Select Payroll)"
+ ],
+ "validation": [
+  "You must specify a State before continuing with payroll setup."
+ ],
+ "figtree_note": "Figtree keeps this wizard's steps, buttons and wording but the Company Information step collects Singapore identifiers (UEN, CPF submission number) instead of federal and state IDs; Benefits and Taxes follow CPF, SDL and SHG rules.",
+ "unverified": "the Benefits, Taxes and Setup Complete pages were not reached because the State field is required and the fixture company has none"
 }
