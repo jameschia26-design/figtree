@@ -10,6 +10,7 @@ pub mod employee;
 pub mod entry;
 pub mod inventory_item;
 pub mod invoice;
+pub mod jobs;
 pub mod party_defaults;
 pub mod payroll_run;
 
@@ -183,6 +184,7 @@ enum Body {
     Users(Box<users::UsersWindow>),
     WriteCheck(Box<write_checks::CheckForm>),
     Employee(Box<employee::EmployeeForm>),
+    Jobs(Box<jobs::JobsWindow>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -735,6 +737,7 @@ impl Shell {
                     Body::Users(window) => users::draw_users(ui, window),
                     Body::WriteCheck(form) => write_checks::draw_write_check(ui, form),
                     Body::Employee(form) => employee::draw_employee(ui, form),
+                    Body::Jobs(window) => jobs::draw_jobs(ui, window),
                 });
             w.open = open;
         }
@@ -2359,6 +2362,22 @@ impl Shell {
         }
         if let Some(kind) = ReportKind::from_label(plain) {
             self.open_report(kind);
+            return;
+        }
+        if plain == "Job Costs" || plain == "Jobs" {
+            if !self
+                .windows
+                .iter()
+                .any(|w| w.title == "Maintain Jobs" && w.open)
+            {
+                let window = jobs::JobsWindow::load(&self.db);
+                self.windows.push(OpenWindow {
+                    title: "Maintain Jobs".to_string(),
+                    body: Body::Jobs(Box::new(window)),
+                    open: true,
+                });
+            }
+            self.status.message = "Maintain Jobs".to_string();
             return;
         }
         if plain == "Employees/Sales Reps" {

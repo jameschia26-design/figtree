@@ -970,7 +970,7 @@ menu:Maintain/Chart of Accounts...,menu,capture,Maintain/Chart of Accounts...,Ch
 menu:Maintain/Budgets...,menu,capture,Maintain/Budgets...,Budgets...,built,crates/figtree-app/src/budgets.rs; the Maintain Budgets window opens from this item
 menu:Maintain/Inventory Items...,menu,capture,Maintain/Inventory Items...,Inventory Items...,built,"crates/figtree-app/src/inventory_item.rs from capture p-14; General tab built, other five tabs say plainly they are not built"
 menu:Maintain/Item Prices...,menu,capture,Maintain/Item Prices...,Item Prices...,captured,item
-menu:Maintain/Job Costs,menu,capture,Maintain/Job Costs,Job Costs,captured,submenu
+menu:Maintain/Job Costs,menu,capture,Maintain/Job Costs,Job Costs,built,"crates/figtree-app/src/jobs.rs from capture p-43; jobs kept in settings as a list, replaced by code"
 menu:Maintain/Fixed Assets,menu,capture,Maintain/Fixed Assets,Fixed Assets,captured,submenu
 menu:Maintain/Company Information...,menu,capture,Maintain/Company Information...,Company Information...,built,"crates/figtree-app/src/company_info.rs from capture p-259; name, methods on the company row, address and employer IDs in settings"
 menu:Maintain/Memorized Transactions,menu,capture,Maintain/Memorized Transactions,Memorized Transactions,captured,submenu

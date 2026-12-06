@@ -1,0 +1,44 @@
+{
+ "source": "Maintain Jobs in the offline reference, General tab",
+ "capture": "p-43-maintain-jobs.png",
+ "toolbar": [
+  "Close",
+  "New",
+  "List",
+  "Save",
+  "Save & New",
+  "Delete",
+  "Change ID",
+  "Reports",
+  "Attachments",
+  "Help"
+ ],
+ "tabs": [
+  "General",
+  "Estimated Expenses & Revenue",
+  "Notes"
+ ],
+ "fields": [
+  "Job ID",
+  "Description",
+  "Use phases to track job in more detail",
+  "Start Date",
+  "End Date",
+  "Inactive",
+  "Supervisor",
+  "For Customer",
+  "Job Address",
+  "City ST Zip",
+  "Country",
+  "Job Type",
+  "PO Number",
+  "Percent Complete",
+  "Job Beginning Balances",
+  "Customizable Fields: Second Contact, Special Instruct., Site Phone #, Contract Date, Work Phone #"
+ ],
+ "defaults": [
+  "Percent Complete: 0.00",
+  "Start Date and End Date are date pickers"
+ ],
+ "notes": "jobs are listed by ID; the reference keeps phases behind its own checkbox"
+}

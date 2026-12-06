@@ -138,5 +138,9 @@
  "menu:Maintain/Employees/Sales Reps...": {
   "status": "built",
   "notes": "crates/figtree-app/src/employee.rs from capture p-40; General and Pay Info tabs built, other tabs say so plainly"
+ },
+ "menu:Maintain/Job Costs": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/jobs.rs from capture p-43; jobs kept in settings as a list, replaced by code"
  }
 }
