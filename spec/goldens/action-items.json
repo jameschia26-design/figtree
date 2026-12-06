@@ -1,0 +1,40 @@
+{
+ "source": "Action Items window in the offline reference",
+ "capture": "p-34-action-items.png",
+ "toolbar": [
+  "Close",
+  "Print",
+  "Delete",
+  "Recur",
+  "Options",
+  "E-mail",
+  "Event",
+  "Alert",
+  "Help"
+ ],
+ "tabs": [
+  "Alerts",
+  "To Do",
+  "Events"
+ ],
+ "columns": [
+  "Date",
+  "Entries",
+  "Alert For",
+  "Alert Condition"
+ ],
+ "filter_line": "Filtered to display event types of no activities, selected A/R transactions, selected A/P transactions, and paychecks.",
+ "filter_choices": [
+  "All To Do's and Events"
+ ],
+ "defaults": {
+  "Date": "the system date, short form (12/5/2026)",
+  "grid heading": "the day, printed as Saturday, December 5, 2026",
+  "grid": "empty when nothing is due"
+ },
+ "validation": {
+  "none": "nothing to validate; the window only lists"
+ },
+ "posting": "none",
+ "notes": "Figtree stores no alerts or to-dos yet, so every tab is empty; the window says so instead of inventing rows"
+}

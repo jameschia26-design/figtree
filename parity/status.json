@@ -198,5 +198,13 @@
  "dlg:sppeachw.dll:145": {
   "status": "built",
   "notes": "crates/figtree-app/src/inventory_adjust.rs from captures p-215 and p-45; one balanced journal with the stock account"
+ },
+ "dlg:pawlegacy.dll:415": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/action_items.rs from capture p-34; tabs, filter line, columns and the day banner are in place, the grid stays empty because nothing records alerts yet"
+ },
+ "dlg:sppeachw.dll:415": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/action_items.rs from capture p-34; tabs, filter line, columns and the day banner are in place, the grid stays empty because nothing records alerts yet"
  }
 }

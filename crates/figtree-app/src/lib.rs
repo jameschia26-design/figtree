@@ -3,6 +3,7 @@
 //! Menu labels and structure come from `spec/menus/app.json`, screen tasks from
 //! `spec/screens/*.json`, list columns from `spec/views.json` and window layout
 //! from `spec/dialogs.json`. Nothing here is hand-written where a spec exists.
+pub mod action_items;
 pub mod budgets;
 pub mod change_period;
 pub mod company_info;
@@ -197,6 +198,7 @@ enum Body {
     ItemPrices(Box<item_prices::ItemPricesWindow>),
     ChangePeriod(Box<change_period::ChangePeriodWindow>),
     Adjust(Box<inventory_adjust::AdjustForm>),
+    ActionItems(Box<action_items::ActionItemsWindow>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -759,6 +761,7 @@ impl Shell {
                     Body::ItemPrices(window) => item_prices::draw_item_prices(ui, window),
                     Body::ChangePeriod(window) => change_period::draw_change_period(ui, window),
                     Body::Adjust(form) => inventory_adjust::draw_adjust(ui, form),
+                    Body::ActionItems(window) => action_items::draw_action_items(ui, window),
                 });
             w.open = open;
         }
@@ -1689,6 +1692,26 @@ impl Shell {
         if let Some(index) = save_settlement {
             self.save_settlement(index);
         }
+    }
+
+    /// How many rows the Action Items grid holds, for tests.
+    pub fn action_items_rows_for_test(&self) -> usize {
+        for window in &self.windows {
+            if let Body::ActionItems(form) = &window.body {
+                return form.rows().len();
+            }
+        }
+        0
+    }
+
+    /// The day banner on the Action Items grid, for tests.
+    pub fn action_items_banner_for_test(&self) -> String {
+        for window in &self.windows {
+            if let Body::ActionItems(form) = &window.body {
+                return form.banner();
+            }
+        }
+        String::new()
     }
 
     /// How many form types and forms the Forms tab holds, for tests.
@@ -2863,6 +2886,15 @@ impl Shell {
         }
         if let Some(kind) = ReportKind::from_label(plain) {
             self.open_report(kind);
+            return;
+        }
+        if plain == "Action Items" {
+            self.windows.push(OpenWindow {
+                title: "Action Items".to_string(),
+                body: Body::ActionItems(Box::default()),
+                open: true,
+            });
+            self.status.message = "Action Items".to_string();
             return;
         }
         if plain == "Inventory Adjustments" {
