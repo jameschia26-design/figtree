@@ -1,0 +1,39 @@
+{
+  "capture": "p-22-maintain-chart-of-accounts.png",
+  "title": "Maintain Chart of Accounts",
+  "window": { "x": 41, "y": 71, "w": 600, "h": 476 },
+  "kind": "dialog",
+  "fields": [
+    { "label": "Maintain Chart of Accounts", "control_type": "label", "x": 398, "y": 159, "w": 220, "h": 16, "enabled": true },
+    { "label": "*Account ID:", "control_type": "dropdown", "x": 168, "y": 190, "w": 186, "h": 21, "default": "", "enabled": true },
+    { "label": "Previous record", "control_type": "button", "x": 372, "y": 190, "w": 20, "h": 20, "enabled": true },
+    { "label": "Next record", "control_type": "button", "x": 399, "y": 190, "w": 20, "h": 20, "enabled": true },
+    { "label": "Inactive", "control_type": "checkbox", "x": 492, "y": 193, "w": 70, "h": 16, "default": "unchecked", "enabled": true },
+    { "label": "Description:", "control_type": "text", "x": 168, "y": 225, "w": 186, "h": 19, "default": "", "enabled": true },
+    { "label": "*Account Type:", "control_type": "dropdown", "x": 168, "y": 248, "w": 186, "h": 21, "default": "Cash", "enabled": true },
+    { "label": "Account Beginning Balances", "control_type": "button", "x": 455, "y": 248, "w": 119, "h": 20, "enabled": true },
+    { "label": "Period History (read-only grid: Period History / Debits / Credits / Period Activity / Running Balance)", "control_type": "grid", "x": 68, "y": 281, "w": 537, "h": 245,
+      "default": "12 monthly rows, Dec 31, 2026 back to Mar 31, 2026", "enabled": true }
+  ],
+  "tabs": [],
+  "buttons": [
+    { "label": "Close", "enabled": true },
+    { "label": "New", "enabled": true },
+    { "label": "List", "enabled": true },
+    { "label": "Save", "enabled": false },
+    { "label": "Save & New", "enabled": false },
+    { "label": "Delete", "enabled": false },
+    { "label": "Change ID", "enabled": false },
+    { "label": "Reports", "enabled": true },
+    { "label": "Help", "enabled": true }
+  ],
+  "notes": [
+    "No tabs: header fields, then a read-only period history grid that fills the lower half.",
+    "Period History rows are monthly period end dates in descending order (Dec 31, 2026 ... Mar 31, 2026), so 12 rows per one-year window.",
+    "Column edges: Period History 68-190, Debits 190-305, Credits 305-394, Period Activity 394-489, Running Balance 489-605.",
+    "Account Type drop-down shows 'Cash' for this record and 'Accounts Payable' in the p-23 capture; that pair is the only observed vocabulary.",
+    "Required markers: *Account ID and *Account Type.",
+    "Reports drop-down (not expanded here) is a quick jump to account reports."
+  ],
+  "unverified": ["Complete Account Type list", "Whether the period history grid scrolls to prior years", "Change ID rule (disabled on a new record)"]
+}

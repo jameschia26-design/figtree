@@ -1,0 +1,50 @@
+{
+  "capture": "p-16-general-journal-list.png",
+  "title": "General Journal List",
+  "window": { "x": 41, "y": 71, "w": 964, "h": 555 },
+  "kind": "list",
+  "fields": [
+    { "label": "Date Range:", "control_type": "dropdown", "x": 63, "y": 155, "w": 237, "h": 21, "default": "This Period", "enabled": true },
+    { "label": "12/01/2026 to 12/31/2026", "control_type": "label", "x": 318, "y": 157, "w": 160, "h": 14, "enabled": true },
+    { "label": "Search for:", "control_type": "text", "x": 122, "y": 190, "w": 178, "h": 21, "default": "Enter Search Text", "enabled": true },
+    { "label": "in", "control_type": "dropdown", "x": 318, "y": 190, "w": 160, "h": 21, "default": "Reference No.", "enabled": true },
+    { "label": "Search", "control_type": "button", "x": 498, "y": 190, "w": 68, "h": 21, "enabled": false },
+    { "label": "Clear Search", "control_type": "button", "x": 568, "y": 190, "w": 80, "h": 21, "enabled": false },
+    { "label": "General Journal List", "control_type": "label", "x": 810, "y": 162, "w": 160, "h": 16, "enabled": true },
+    { "label": "Reference No. /", "control_type": "grid", "x": 255, "y": 214, "w": 714, "h": 385,
+      "default": "(blank Ref) | Period 12 | 12/5/2026 | 1,250.00 | (blank)",
+      "enabled": true },
+    { "label": "Tasks", "control_type": "label", "x": 78, "y": 225, "w": 60, "h": 14, "enabled": true },
+    { "label": "View all accounts", "control_type": "label", "x": 79, "y": 242, "w": 140, "h": 14, "enabled": true },
+    { "label": "Open Account Register", "control_type": "label", "x": 79, "y": 258, "w": 150, "h": 14, "enabled": true },
+    { "label": "Open Internal Accounting Review", "control_type": "label", "x": 79, "y": 275, "w": 190, "h": 14, "enabled": true },
+    { "label": "Reports", "control_type": "label", "x": 78, "y": 308, "w": 60, "h": 14, "enabled": true },
+    { "label": "<Standard> Balance Sheet", "control_type": "label", "x": 79, "y": 321, "w": 175, "h": 14, "enabled": true },
+    { "label": "Chart of Accounts", "control_type": "label", "x": 79, "y": 338, "w": 140, "h": 14, "enabled": true },
+    { "label": "General Journal", "control_type": "label", "x": 79, "y": 355, "w": 140, "h": 14, "enabled": true },
+    { "label": "General Ledger", "control_type": "label", "x": 79, "y": 372, "w": 140, "h": 14, "enabled": true },
+    { "label": "General Ledger Trial Balance", "control_type": "label", "x": 79, "y": 389, "w": 190, "h": 14, "enabled": true },
+    { "label": "<Standard> Income Statement", "control_type": "label", "x": 79, "y": 406, "w": 180, "h": 14, "enabled": true },
+    { "label": "Banking", "control_type": "button", "x": 92, "y": 518, "w": 126, "h": 22, "enabled": true },
+    { "label": "Journal Entries Listed: 1", "control_type": "label", "x": 65, "y": 554, "w": 160, "h": 14, "enabled": true }
+  ],
+  "tabs": [],
+  "buttons": [
+    { "label": "Close", "enabled": true },
+    { "label": "New", "enabled": true },
+    { "label": "Open", "enabled": true },
+    { "label": "Print", "enabled": true },
+    { "label": "Settings", "enabled": true },
+    { "label": "Refresh", "enabled": true },
+    { "label": "Send To", "enabled": true },
+    { "label": "Banking", "enabled": true }
+  ],
+  "notes": [
+    "List-style general journal: one row per journal entry (not per line).",
+    "Grid columns: Reference No. 255-417, Period 417-505, Date 505-714, Amount 714-846, Reverse Transaction 846-969.",
+    "Only one entry exists in the synthetic company: empty reference, Period 12, 12/5/2026, amount 1,250.00, Reverse Transaction column empty.",
+    "The 'Date Range' drop-down drives the period filter; its label to the right shows the resolved date range for the chosen option.",
+    "Search 'in' options observed: Reference No.; further options not shown."
+  ],
+  "unverified": ["Other Date Range drop-down values", "Full list of 'in' search fields", "Whether Amount is the entry total (debits = credits confirmed only by the single 1,250.00 row)"]
+}

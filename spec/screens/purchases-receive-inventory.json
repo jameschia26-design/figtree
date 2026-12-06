@@ -1,0 +1,42 @@
+{
+  "capture": "p-33-purchases-receive-inventory.png",
+  "title": "Purchases/Receive Inventory",
+  "window": { "x": 41, "y": 71, "w": 810, "h": 501 },
+  "kind": "dialog",
+  "fields": [
+    { "label": "Vendor ID:", "control_type": "dropdown", "x": 96, "y": 172, "w": 190, "h": 21, "default": "", "enabled": true },
+    { "label": "Remit to:", "control_type": "dropdown", "x": 113, "y": 199, "w": 171, "h": 21, "default": "", "enabled": true },
+    { "label": "Ship to:", "control_type": "dropdown", "x": 372, "y": 199, "w": 179, "h": 21, "default": "", "enabled": true },
+    { "label": "Date:", "control_type": "date", "x": 631, "y": 199, "w": 70, "h": 21, "default": "Dec 5, 2026", "enabled": true },
+    { "label": "Invoice No.:", "control_type": "text", "x": 631, "y": 221, "w": 65, "h": 19, "default": "", "enabled": true },
+    { "label": "Drop ship", "control_type": "checkbox", "x": 624, "y": 237, "w": 90, "h": 16, "default": "unchecked", "enabled": true },
+    { "label": "Waiting on bill", "control_type": "checkbox", "x": 624, "y": 254, "w": 90, "h": 16, "default": "unchecked", "enabled": true },
+    { "label": "Customer SO No.", "control_type": "text", "x": 64, "y": 320, "w": 155, "h": 20, "default": "", "enabled": true },
+    { "label": "Customer Invoice No.", "control_type": "text", "x": 228, "y": 320, "w": 175, "h": 20, "default": "", "enabled": true },
+    { "label": "Terms", "control_type": "dropdown", "x": 455, "y": 320, "w": 155, "h": 21, "default": "", "enabled": true },
+    { "label": "Ship via", "control_type": "dropdown", "x": 525, "y": 345, "w": 90, "h": 21, "default": "Airborne", "enabled": true },
+    { "label": "A/P account", "control_type": "text", "x": 631, "y": 345, "w": 60, "h": 19, "default": "2100", "enabled": true },
+    { "label": "Apply to Purchase Order: 0.00", "control_type": "label", "x": 69, "y": 369, "w": 290, "h": 16, "enabled": true },
+    { "label": "Apply to Purchases: 0.00", "control_type": "label", "x": 372, "y": 369, "w": 260, "h": 16, "enabled": true },
+    { "label": "Quantity / Item / Description / GL Account / Unit Price / Amount / Job", "control_type": "grid", "x": 52, "y": 391, "w": 757, "h": 76, "default": "4 empty lines", "enabled": true },
+    { "label": "Other payments and credits:", "control_type": "currency", "x": 557, "y": 465, "w": 90, "h": 14, "default": "0.00", "enabled": true },
+    { "label": "Invoice total", "control_type": "currency", "x": 691, "y": 465, "w": 90, "h": 14, "default": "0.00", "enabled": true },
+    { "label": "Amount paid at purchase:", "control_type": "currency", "x": 552, "y": 479, "w": 96, "h": 19, "default": "0.00", "enabled": true },
+    { "label": "Net due", "control_type": "currency", "x": 691, "y": 479, "w": 90, "h": 14, "default": "0.00", "enabled": true }
+  ],
+  "tabs": [],
+  "buttons": [
+    { "label": "Close", "enabled": true }, { "label": "New", "enabled": true }, { "label": "List", "enabled": true },
+    { "label": "Save", "enabled": false }, { "label": "Delete", "enabled": false }, { "label": "Recur", "enabled": true },
+    { "label": "Serial No", "enabled": true }, { "label": "Note", "enabled": true }, { "label": "Journal", "enabled": true },
+    { "label": "Event", "enabled": true }, { "label": "Layout", "enabled": true }, { "label": "Reports", "enabled": true },
+    { "label": "Attach", "enabled": true }, { "label": "Help", "enabled": true }
+  ],
+  "notes": [
+    "Two red summary bars sit above the line grid: 'Apply to Purchase Order: 0.00' (left) and 'Apply to Purchases: 0.00' (right, drawn as a small title bar).",
+    "Footer stack right-aligned: Other payments and credits / Invoice total on one row, then Amount paid at purchase (input) / Net due.",
+    "Line grid is only 4 rows tall here, unlike the 6-line sales/Purchase Order grid.",
+    "Ship-to defaults to an address drop-down; the remit-to block has Name/Address Line 1/Address Line 2/City-ST-Zip/Country."
+  ],
+  "unverified": ["Behaviour of 'Waiting on bill' vs 'Drop ship' together", "Whether Amount paid at purchase opens the Payments window"]
+}

@@ -1,0 +1,40 @@
+{
+  "capture": "p-38-account-register.png",
+  "title": "Account Register",
+  "window": { "x": 41, "y": 71, "w": 756, "h": 432 },
+  "kind": "list",
+  "fields": [
+    { "label": "Cash Account:", "control_type": "dropdown", "x": 95, "y": 164, "w": 160, "h": 21, "default": "(1)", "enabled": true },
+    { "label": "Account lookup", "control_type": "button", "x": 257, "y": 164, "w": 18, "h": 21, "enabled": true },
+    { "label": "Show transactions for:", "control_type": "dropdown", "x": 563, "y": 164, "w": 170, "h": 21, "default": "This Period", "enabled": true },
+    { "label": "Edit / Date / Type / Reference / Payee-Paid By / GL Account / Memo / Payment / Receipt / Sales Tax / Balance", "control_type": "grid", "x": 52, "y": 183, "w": 733, "h": 215,
+      "default": "row 1 newly opened: Date 12/5/26, Type Payment, Reference Ref, placeholders for the rest", "enabled": true },
+    { "label": "Save (row button)", "control_type": "button", "x": 725, "y": 232, "w": 44, "h": 18, "enabled": true },
+    { "label": "Sort By:", "control_type": "dropdown", "x": 95, "y": 468, "w": 170, "h": 21, "default": "Date", "enabled": true },
+    { "label": "Total:", "control_type": "label", "x": 622, "y": 470, "w": 42, "h": 14, "enabled": true },
+    { "label": "Register total", "control_type": "currency", "x": 662, "y": 470, "w": 60, "h": 14, "default": "0.00", "enabled": true }
+  ],
+  "tabs": [],
+  "buttons": [
+    { "label": "Close", "enabled": true },
+    { "label": "New", "enabled": true },
+    { "label": "Select", "enabled": true },
+    { "label": "Memorize", "enabled": false },
+    { "label": "Refresh", "enabled": true },
+    { "label": "Print", "enabled": true },
+    { "label": "Delete", "enabled": false },
+    { "label": "Reconcile", "enabled": true },
+    { "label": "Recur", "enabled": false },
+    { "label": "Event", "enabled": false },
+    { "label": "Help", "enabled": true }
+  ],
+  "notes": [
+    "Register behaves like a spreadsheet: a fresh blank transaction row is always open for typing at the top of the grid.",
+    "Column edges: Edit 52-80, Date 80-122, Type 122-182, Reference 182-237, Payee/Paid By 237-312, GL Account 312-372, Memo 372-442, Payment 442-503, Receipt 503-563, Sales Tax 563-613, Balance 613-690 (approx, then empty grid to 785).",
+    "Column headers render as placeholder text when the row is active (grey 'Ref', 'Payee/Paid By', 'GL Account', 'Memo', 'Payment', 'Receipt').",
+    "'Cash Account' shows the current account id in parentheses: (1).",
+    "The right-hand Save button belongs to the active row, not the toolbar.",
+    "Memorize/Delete/Recur/Event greyed while the open row has no saved transaction."
+  ],
+  "unverified": ["Exact right edge of the Balance column", "Whether Sort By offers more than Date", "Meaning of the '(1)' account id placeholder (likely the seeded cash account reference)"]
+}

@@ -1,0 +1,35 @@
+{
+  "capture": "p-31-select-for-deposit.png",
+  "title": "Select for Deposit",
+  "window": { "x": 41, "y": 71, "w": 696, "h": 382 },
+  "kind": "list",
+  "fields": [
+    { "label": "Deposit", "control_type": "label", "x": 666, "y": 147, "w": 62, "h": 16, "enabled": true },
+    { "label": "Account ID:", "control_type": "text", "x": 92, "y": 177, "w": 175, "h": 21, "default": "", "enabled": true },
+    { "label": "Account lookup", "control_type": "button", "x": 269, "y": 177, "w": 18, "h": 21, "enabled": true },
+    { "label": "Deposit Ticket Date:", "control_type": "date", "x": 610, "y": 177, "w": 70, "h": 21, "default": "Dec 5, 2026", "enabled": true },
+    { "label": "Deposit Ticket ID:", "control_type": "text", "x": 610, "y": 199, "w": 55, "h": 19, "default": "1", "enabled": true },
+    { "label": "Date / Received From / Payment Method / Check-Ref No. / Amount / Deposit", "control_type": "grid", "x": 64, "y": 226, "w": 654, "h": 107, "default": "5 empty lines", "enabled": true },
+    { "label": "Total Cash", "control_type": "label", "x": 196, "y": 406, "w": 70, "h": 14, "enabled": true },
+    { "label": "Total Cash value", "control_type": "currency", "x": 262, "y": 406, "w": 40, "h": 14, "default": "0.00", "enabled": true },
+    { "label": "Total Checks", "control_type": "label", "x": 313, "y": 406, "w": 60, "h": 14, "enabled": true },
+    { "label": "Total Checks value", "control_type": "currency", "x": 355, "y": 406, "w": 40, "h": 14, "default": "0.00", "enabled": true },
+    { "label": "Total Other", "control_type": "label", "x": 394, "y": 406, "w": 55, "h": 14, "enabled": true },
+    { "label": "Total Other value", "control_type": "currency", "x": 440, "y": 406, "w": 40, "h": 14, "default": "0.00", "enabled": true },
+    { "label": "Total Deposit", "control_type": "label", "x": 511, "y": 406, "w": 65, "h": 14, "enabled": true },
+    { "label": "Total Deposit value", "control_type": "currency", "x": 565, "y": 406, "w": 50, "h": 14, "default": "0.00", "enabled": true }
+  ],
+  "tabs": [],
+  "buttons": [
+    { "label": "Close", "enabled": true }, { "label": "New", "enabled": true }, { "label": "Open", "enabled": true },
+    { "label": "Save", "enabled": false }, { "label": "Print", "enabled": true }, { "label": "Delete", "enabled": false },
+    { "label": "All", "enabled": true }, { "label": "All", "enabled": true }, { "label": "Help", "enabled": true }
+  ],
+  "notes": [
+    "Two icon buttons on the toolbar show the same word 'All'; they are most likely Select All and Unselect All - captions not legible in the capture.",
+    "Grid columns: Date 64-140, Received From 140-355, Payment Method 355-448, Check/Ref No. 448-556, Amount 556-618, Deposit 618-718.",
+    "Totals row reads Total Cash 0.00 + Total Checks 0.00 + Total Other 0.00 = Total Deposit 0.00, with the + and = rendered as plain labels.",
+    "Deposit Ticket ID defaults to 1 and increments per ticket."
+  ],
+  "unverified": ["Captions of the two 'All' toolbar buttons", "Whether Receipts' payment-method column allows free text"]
+}

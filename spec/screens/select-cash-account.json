@@ -1,0 +1,23 @@
+{
+  "capture": "p-30-receipts-select-cash-account.png",
+  "title": "Select a Cash Account",
+  "window": { "x": 370, "y": 101, "w": 288, "h": 122 },
+  "kind": "dialog",
+  "fields": [
+    { "label": "Please select a cash account to use for this transaction.", "control_type": "label", "x": 478, "y": 143, "w": 120, "h": 34, "enabled": true },
+    { "label": "Cash account", "control_type": "dropdown", "x": 488, "y": 180, "w": 110, "h": 21, "default": "", "enabled": true }
+  ],
+  "tabs": [],
+  "buttons": [
+    { "label": "OK", "enabled": true },
+    { "label": "Cancel", "enabled": true },
+    { "label": "Help", "enabled": true }
+  ],
+  "notes": [
+    "Modal prompt raised before the Receipts window opens, asking which cash account the receipts post to.",
+    "Styled as a narrow Windows dialog with a blue title bar and a small account icon at the right of the title bar.",
+    "Buttons stack vertically on the left: OK (y=142), Cancel (y=168), Help (y=193).",
+    "p-64 is the identical prompt raised from Payments, so one dialog serves both windows."
+  ],
+  "unverified": ["Whether the drop-down lists only Cash-type accounts", "Whether the last-used account is preselected"]
+}

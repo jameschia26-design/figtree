@@ -1,0 +1,41 @@
+{
+  "capture": "p-52-maintain-company-information.png",
+  "title": "Maintain Company Information",
+  "window": { "x": 233, "y": 121, "w": 565, "h": 380 },
+  "kind": "dialog",
+  "fields": [
+    { "label": "Company Name:", "control_type": "text", "x": 377, "y": 183, "w": 270, "h": 19, "default": "SYNTHETIC PARITY FIXTURE", "enabled": true },
+    { "label": "Address:", "control_type": "text", "x": 377, "y": 211, "w": 270, "h": 19, "default": "", "enabled": true },
+    { "label": "City", "control_type": "text", "x": 377, "y": 237, "w": 130, "h": 19, "default": "", "enabled": true },
+    { "label": "ST", "control_type": "text", "x": 510, "y": 237, "w": 40, "h": 19, "default": "", "enabled": true },
+    { "label": "Zip", "control_type": "text", "x": 566, "y": 237, "w": 45, "h": 19, "default": "", "enabled": true },
+    { "label": "Country:", "control_type": "text", "x": 377, "y": 271, "w": 98, "h": 19, "default": "", "enabled": true },
+    { "label": "Telephone:", "control_type": "text", "x": 377, "y": 294, "w": 162, "h": 19, "default": "", "enabled": true },
+    { "label": "Web Site:", "control_type": "text", "x": 592, "y": 294, "w": 130, "h": 19, "default": "", "enabled": true },
+    { "label": "Fax:", "control_type": "text", "x": 377, "y": 316, "w": 162, "h": 19, "default": "", "enabled": true },
+    { "label": "E-mail:", "control_type": "text", "x": 592, "y": 316, "w": 118, "h": 19, "default": "", "enabled": true },
+    { "label": "State Employer ID:", "control_type": "text", "x": 377, "y": 339, "w": 80, "h": 19, "default": "", "enabled": true },
+    { "label": "Fed Employer ID:", "control_type": "text", "x": 592, "y": 339, "w": 80, "h": 19, "default": "", "enabled": true },
+    { "label": "State Unemployment ID:", "control_type": "text", "x": 377, "y": 362, "w": 80, "h": 19, "default": "", "enabled": true },
+    { "label": "Form of Business:", "control_type": "dropdown", "x": 592, "y": 360, "w": 110, "h": 21, "default": "Corporation", "enabled": true },
+    { "label": "Directory:", "control_type": "text", "x": 377, "y": 385, "w": 390, "h": 19, "default": "[omitted - observed value contained vendor names]", "enabled": true },
+    { "label": "Posting Method:", "control_type": "dropdown", "x": 380, "y": 420, "w": 100, "h": 21, "default": "Real-time", "enabled": true },
+    { "label": "Accounting Method:", "control_type": "label", "x": 470, "y": 424, "w": 110, "h": 14, "default": "Accrual", "enabled": true },
+    { "label": "Direct Deposit:", "control_type": "dropdown", "x": 380, "y": 441, "w": 100, "h": 21, "default": "Inactive", "enabled": true },
+    { "label": "Figtree Managed Payroll:", "label_rebranded": "Figtree Managed Payroll:", "control_type": "dropdown", "x": 380, "y": 462, "w": 100, "h": 21, "default": "Inactive", "enabled": true }
+  ],
+  "tabs": [],
+  "buttons": [
+    { "label": "Cancel", "enabled": true },
+    { "label": "OK", "enabled": true },
+    { "label": "Help", "enabled": true }
+  ],
+  "notes": [
+    "Layout is a two-column label/field table: labels right-aligned, fields left-aligned in two columns.",
+    "Buttons sit stacked at the top-left (Cancel, OK, Help) rather than the usual bottom row - shown with large icon buttons.",
+    "Accounting Method renders as static text, not a drop-down.",
+    "Directory row holds the data path; the observed value contained vendor names so it is not stored.",
+    "Values shown are fixture defaults: Corporation, Real-time posting, Inactive direct deposit, Inactive managed payroll, Accrual accounting."
+  ],
+  "unverified": ["Whether Accounting Method can be switched to Cash after setup", "Full Form of Business option list", "Whether Direct Deposit / Managed Payroll values need a service subscription"]
+}

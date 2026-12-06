@@ -1,0 +1,53 @@
+{
+  "capture": "p-01-customers-list.png",
+  "title": "Customer List",
+  "window": { "x": 41, "y": 71, "w": 964, "h": 555 },
+  "kind": "list",
+  "fields": [
+    { "label": "Search for:", "control_type": "text", "x": 122, "y": 155, "w": 178, "h": 21, "default": "Enter Search Text", "enabled": true },
+    { "label": "in", "control_type": "dropdown", "x": 318, "y": 155, "w": 160, "h": 21, "default": "Customer ID", "enabled": true },
+    { "label": "Search", "control_type": "button", "x": 498, "y": 155, "w": 68, "h": 21, "enabled": false },
+    { "label": "Clear Search", "control_type": "button", "x": 568, "y": 155, "w": 80, "h": 21, "enabled": false },
+    { "label": "Customer List", "control_type": "label", "x": 852, "y": 157, "w": 130, "h": 16, "enabled": true },
+    { "label": "Customer ID /", "control_type": "grid", "x": 255, "y": 186, "w": 714, "h": 410, "default": "0 rows", "enabled": true },
+    { "label": "Tasks", "control_type": "label", "x": 78, "y": 196, "w": 60, "h": 14, "enabled": true },
+    { "label": "View sales invoices", "control_type": "label", "x": 79, "y": 219, "w": 140, "h": 14, "enabled": true },
+    { "label": "View sales orders", "control_type": "label", "x": 79, "y": 236, "w": 140, "h": 14, "enabled": true },
+    { "label": "View quotes", "control_type": "label", "x": 79, "y": 253, "w": 140, "h": 14, "enabled": true },
+    { "label": "View payments received", "control_type": "label", "x": 79, "y": 270, "w": 165, "h": 14, "enabled": true },
+    { "label": "View all jobs", "control_type": "label", "x": 79, "y": 287, "w": 140, "h": 14, "enabled": true },
+    { "label": "View item sales by customer", "control_type": "label", "x": 79, "y": 304, "w": 175, "h": 14, "enabled": true },
+    { "label": "Create sales invoice", "control_type": "label", "x": 79, "y": 321, "w": 150, "h": 14, "enabled": true },
+    { "label": "Create sales order", "control_type": "label", "x": 79, "y": 338, "w": 150, "h": 14, "enabled": true },
+    { "label": "Create quote", "control_type": "label", "x": 79, "y": 355, "w": 150, "h": 14, "enabled": true },
+    { "label": "Create receipt", "control_type": "label", "x": 79, "y": 372, "w": 150, "h": 14, "enabled": true },
+    { "label": "E-mail customer", "control_type": "label", "x": 79, "y": 389, "w": 150, "h": 14, "enabled": true },
+    { "label": "Reports", "control_type": "label", "x": 78, "y": 424, "w": 60, "h": 14, "enabled": true },
+    { "label": "Aged Receivables", "control_type": "label", "x": 79, "y": 437, "w": 130, "h": 14, "enabled": true },
+    { "label": "More Shortcuts", "control_type": "label", "x": 153, "y": 484, "w": 90, "h": 14, "enabled": true },
+    { "label": "Customers & Sales", "control_type": "button", "x": 92, "y": 518, "w": 140, "h": 22, "enabled": true },
+    { "label": "Customers Listed: 0", "control_type": "label", "x": 65, "y": 554, "w": 130, "h": 14, "enabled": true }
+  ],
+  "tabs": [],
+  "buttons": [
+    { "label": "Close", "enabled": true },
+    { "label": "New", "enabled": true },
+    { "label": "Open", "enabled": false },
+    { "label": "Print", "enabled": true },
+    { "label": "Settings", "enabled": true },
+    { "label": "Refresh", "enabled": true },
+    { "label": "Send To", "enabled": true },
+    { "label": "Outlook", "enabled": false },
+    { "label": "Search", "enabled": false },
+    { "label": "Clear Search", "enabled": false },
+    { "label": "Customers & Sales", "enabled": true }
+  ],
+  "notes": [
+    "Window is an MDI child: title bar y=71..96, menu bar (File Edit Go To Window Help) y=96..116, toolbar y=116..146, search strip y=146..178, grid 186..596, shortcut pane on the left.",
+    "Grid columns with pixel edges: Customer ID 255-360, Customer Name 360-535, Contact 535-685, Telephone 1 685-786, Type 786-874, Balance 874-969. Column header row has a sort glyph '/' after the sorted column name.",
+    "Grid is empty in the synthetic company, so 'Open' and 'Search' are disabled while no row is selected and no search text entered.",
+    "Send To shows a drop-down arrow; Outlook is a separate greyed button.",
+    "Window menu offers the standard MDI layout commands."
+  ],
+  "unverified": ["Exact grid row height (7 px gridlines suggest 20 px rows)", "Whether the 'in' drop-down offers more than Customer ID"]
+}
