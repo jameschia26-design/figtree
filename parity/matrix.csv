@@ -1,1031 +1,1022 @@
 id,kind,source,ref,name,status,notes
-dlg:IDDLG_SOSHIPTO,dialog,sppeachw.dll,IDDLG_SOSHIPTO,Ship To Address,spec,264x145
-dlg:SETUP_AR_STAX,dialog,sppeachw.dll,SETUP_AR_STAX,Inventory Item Tax Types,spec,215x103
-dlg:41,dialog,sppeachw.dll,41,,spec,500x300
-dlg:80,dialog,sppeachw.dll,80,Maintain Company Information,spec,368x225
-dlg:110,dialog,sppeachw.dll,110,Change System Date,spec,173x70
-dlg:111,dialog,sppeachw.dll,111,About Figtree,spec,387x286
-dlg:112,dialog,sppeachw.dll,112,Product License Agreement,spec,387x309
-dlg:138,dialog,sppeachw.dll,138,General Journal Entry,spec,559x291
-dlg:139,dialog,sppeachw.dll,139,Payments,spec,620x278
-dlg:140,dialog,sppeachw.dll,140,Receipts,spec,613x274
-dlg:141,dialog,sppeachw.dll,141,Purchases/Receive Inventory,spec,623x298
-dlg:142,dialog,sppeachw.dll,142,Sales/Invoicing,spec,623x291
-dlg:143,dialog,sppeachw.dll,143,Payroll Entry,spec,613x295
-dlg:144,dialog,sppeachw.dll,144,Terms Information,spec,173x64
-dlg:145,dialog,sppeachw.dll,145,Inventory Adjustments,spec,330x180
-dlg:147,dialog,sppeachw.dll,147,Void Existing Checks,spec,354x158
-dlg:148,dialog,sppeachw.dll,148,Purchase Orders,spec,560x275
-dlg:149,dialog,sppeachw.dll,149,Sales Orders,spec,560x275
-dlg:150,dialog,sppeachw.dll,150,Quotes,spec,623x280
-dlg:151,dialog,sppeachw.dll,151,Convert Quote,spec,290x75
-dlg:152,dialog,sppeachw.dll,152,Set Up Accounting Periods,spec,368x171
-dlg:153,dialog,sppeachw.dll,153,General Ledger Defaults,spec,330x212
-dlg:154,dialog,sppeachw.dll,154,Find on Report,spec,263x106
-dlg:155,dialog,sppeachw.dll,155,Report Groups,spec,328x188
-dlg:160,dialog,sppeachw.dll,160,Credit Memos,spec,623x291
-dlg:161,dialog,sppeachw.dll,161,Vendor Credit Memos,spec,623x278
-dlg:162,dialog,sppeachw.dll,162,Proposals,spec,580x275
-dlg:176,dialog,sppeachw.dll,176,Maintain Inventory Items,spec,464x295
-dlg:179,dialog,sppeachw.dll,179,Purchase Order Transactions Found,spec,220x155
-dlg:180,dialog,sppeachw.dll,180,Report Styles,spec,376x228
-dlg:188,dialog,sppeachw.dll,188,About to Print Checks,spec,175x44
-dlg:191,dialog,sppeachw.dll,191,Select a Cash Account,spec,185x62
-dlg:193,dialog,sppeachw.dll,193,Maintain Global Options,spec,443x260
-dlg:199,dialog,sppeachw.dll,199,About to Print Invoices,spec,200x80
-dlg:201,dialog,sppeachw.dll,201,Note,spec,420x214
-dlg:202,dialog,sppeachw.dll,202,Labor Distribution to Jobs,spec,500x400
-dlg:203,dialog,sppeachw.dll,203,Raise History,spec,460x175
-dlg:206,dialog,sppeachw.dll,206,About to Print Checks,spec,222x68
-dlg:210,dialog,sppeachw.dll,210,Log In,spec,210x94
-dlg:211,dialog,sppeachw.dll,211,Calculate Adjusted Gross,spec,400x252
-dlg:216,dialog,sppeachw.dll,216,Finance Charges Report,spec,213x89
-dlg:217,dialog,sppeachw.dll,217,Data Integrity Check/Repair,spec,320x240
-dlg:218,dialog,sppeachw.dll,218,Data File Statistics,spec,280x300
-dlg:219,dialog,sppeachw.dll,219,Error Detected on Customer Invoice,spec,220x200
-dlg:222,dialog,sppeachw.dll,222,,spec,273x69
-dlg:228,dialog,sppeachw.dll,228,Account Reconciliation,spec,635x253
-dlg:230,dialog,sppeachw.dll,230,,spec,385x165
-dlg:236,dialog,sppeachw.dll,236,Print Forms 1099,spec,188x94
-dlg:244,dialog,sppeachw.dll,244,Post,spec,200x158
-dlg:245,dialog,sppeachw.dll,245,,spec,392x230
-dlg:248,dialog,sppeachw.dll,248,Posting Method,spec,308x104
-dlg:249,dialog,sppeachw.dll,249,Accounting Method,spec,308x104
-dlg:250,dialog,sppeachw.dll,250,Warning,spec,200x98
-dlg:251,dialog,sppeachw.dll,251,Copying Company,spec,252x156
-dlg:252,dialog,sppeachw.dll,252,Step 2 of 3 - Copy Company Defaults,spec,368x164
-dlg:253,dialog,sppeachw.dll,253,Options - Select Information,spec,328x175
-dlg:254,dialog,sppeachw.dll,254,Retained Earnings,spec,237x93
-dlg:256,dialog,sppeachw.dll,256,Convert Company,spec,263x134
-dlg:264,dialog,sppeachw.dll,264,Initial Payroll Field Setup,spec,300x140
-dlg:265,dialog,sppeachw.dll,265,Employee Defaults,spec,440x212
-dlg:276,dialog,sppeachw.dll,276,Warning,spec,192x98
-dlg:277,dialog,sppeachw.dll,277,Select Period,spec,165x115
-dlg:278,dialog,sppeachw.dll,278,Calculate Finance Charges,spec,289x99
-dlg:279,dialog,sppeachw.dll,279,Apply Finance Charges,spec,349x129
-dlg:280,dialog,sppeachw.dll,280,Finance Charge Report Selection,spec,268x101
-dlg:281,dialog,sppeachw.dll,281,Enter New Account,spec,278x85
-dlg:282,dialog,sppeachw.dll,282,Chart of Accounts Beginning Balances,spec,405x215
-dlg:284,dialog,sppeachw.dll,284,Open,spec,273x146
-dlg:285,dialog,sppeachw.dll,285,Find,spec,210x60
-dlg:286,dialog,sppeachw.dll,286,Payment Manager,spec,405x237
-dlg:287,dialog,sppeachw.dll,287,Payment Selections,spec,230x220
-dlg:288,dialog,sppeachw.dll,288,Inventory Beginning Balances,spec,412x181
-dlg:289,dialog,sppeachw.dll,289,Job Beginning Balances,spec,365x195
-dlg:290,dialog,sppeachw.dll,290,Customer Beginning Balances,spec,413x200
-dlg:291,dialog,sppeachw.dll,291,Vendor Beginning Balances,spec,413x200
-dlg:292,dialog,sppeachw.dll,292,Change Accounting Period,spec,237x92
-dlg:293,dialog,sppeachw.dll,293,About to Print Purchase Orders,spec,200x80
-dlg:294,dialog,sppeachw.dll,294,How to Return to the Checklist,spec,282x205
-dlg:295,dialog,sppeachw.dll,295,Collection Manager,spec,405x237
-dlg:296,dialog,sppeachw.dll,296,Collection Selections,spec,230x220
-dlg:298,dialog,sppeachw.dll,298,Employee Beginning Balances,spec,419x199
-dlg:299,dialog,sppeachw.dll,299,Convert Quote,spec,290x63
-dlg:302,dialog,sppeachw.dll,302,Delete Recurring,spec,254x110
-dlg:303,dialog,sppeachw.dll,303,Change Recurring,spec,254x110
-dlg:306,dialog,sppeachw.dll,306,Job Beginning Balances,spec,355x195
-dlg:307,dialog,sppeachw.dll,307,Financial Manager,spec,423x215
-dlg:308,dialog,sppeachw.dll,308,Open an Existing Company,spec,374x150
-dlg:330,dialog,sppeachw.dll,330,Figtree,spec,530x62
-dlg:331,dialog,sppeachw.dll,331,Figtree Complete Import Defaults,spec,328x80
-dlg:332,dialog,sppeachw.dll,332,Quicken Import - Part 1 of 6,spec,300x140
-dlg:333,dialog,sppeachw.dll,333,Quicken Import - Part 2 of 6,spec,375x170
-dlg:334,dialog,sppeachw.dll,334,Quicken Import - Part 3 of 6,spec,280x160
-dlg:335,dialog,sppeachw.dll,335,Quicken Import - Part 4 of 6,spec,280x160
-dlg:336,dialog,sppeachw.dll,336,Quicken Import - Part 5 of 6,spec,280x160
-dlg:337,dialog,sppeachw.dll,337,Quicken Import - Part 6 of 6,spec,280x160
-dlg:339,dialog,sppeachw.dll,339,Figtree,spec,285x145
-dlg:340,dialog,sppeachw.dll,340,Figtree,spec,285x145
-dlg:341,dialog,sppeachw.dll,341,Update User-Maintained Payroll Formulas,spec,350x187
-dlg:342,dialog,sppeachw.dll,342,Figtree,spec,285x153
-dlg:344,dialog,sppeachw.dll,344,Figtree Payroll Solutions,spec,305x175
-dlg:348,dialog,sppeachw.dll,348,Explore a Sample Company,spec,373x150
-dlg:353,dialog,sppeachw.dll,353,Initial Payroll Field Setup,spec,300x140
-dlg:360,dialog,sppeachw.dll,360,Print Reports,spec,350x170
-dlg:361,dialog,sppeachw.dll,361,Purge Transactions,spec,250x155
-dlg:362,dialog,sppeachw.dll,362,Close Year,spec,212x163
-dlg:363,dialog,sppeachw.dll,363,Convert Quote,spec,290x87
-dlg:380,dialog,sppeachw.dll,380,Integrity Checker,spec,212x143
-dlg:381,dialog,sppeachw.dll,381,Receive Payment,spec,508x164
-dlg:387,dialog,sppeachw.dll,387,More Window,spec,200x116
-dlg:391,dialog,sppeachw.dll,391,Maintain Inventory Items,spec,464x295
-dlg:400,dialog,sppeachw.dll,400,Create Event,spec,325x210
-dlg:403,dialog,sppeachw.dll,403,Event Log,spec,375x172
-dlg:404,dialog,sppeachw.dll,404,Filter Selection,spec,390x178
-dlg:406,dialog,sppeachw.dll,406,Create Recurring Event,spec,267x81
-dlg:407,dialog,sppeachw.dll,407,Change Recurring Event,spec,240x119
-dlg:408,dialog,sppeachw.dll,408,Erase Recurring Event,spec,257x95
-dlg:409,dialog,sppeachw.dll,409,Select for Payment - Filter Selection,spec,243x229
-dlg:410,dialog,sppeachw.dll,410,Select For Payment,spec,414x239
-dlg:411,dialog,sppeachw.dll,411,Invoice #,spec,415x190
-dlg:412,dialog,sppeachw.dll,412,Reimbursable Expense,spec,375x250
-dlg:414,dialog,sppeachw.dll,414,Action Items and Event Log Options,spec,346x203
-dlg:415,dialog,sppeachw.dll,415,Action Items,spec,419x231
-dlg:416,dialog,sppeachw.dll,416,Vendor Defaults,spec,370x212
-dlg:417,dialog,sppeachw.dll,417,Customer Defaults,spec,410x212
-dlg:419,dialog,sppeachw.dll,419,Job Defaults,spec,384x206
-dlg:420,dialog,sppeachw.dll,420,Statement/Invoices Defaults,spec,308x260
-dlg:421,dialog,sppeachw.dll,421,Select Employees - Filter Selection,spec,243x215
-dlg:422,dialog,sppeachw.dll,422,Select Employees to Pay,spec,432x237
-dlg:423,dialog,sppeachw.dll,423,Select Employees to Pay - Detail,spec,420x243
-dlg:424,dialog,sppeachw.dll,424,Set Company Alerts,spec,440x282
-dlg:425,dialog,sppeachw.dll,425,Save As,spec,277x110
-dlg:427,dialog,sppeachw.dll,427,Multiple Pricing Levels,spec,210x110
-dlg:428,dialog,sppeachw.dll,428,Select Import/Export,spec,330x196
-dlg:429,dialog,sppeachw.dll,429,Figtree Complete Import AR/AP Link Accounts,spec,260x80
-dlg:430,dialog,sppeachw.dll,430,Select Import/Export,spec,330x200
-dlg:431,dialog,sppeachw.dll,431,Select a Report or Form,spec,628x386
-dlg:432,dialog,sppeachw.dll,432,Select a Report,spec,404x222
-dlg:433,dialog,sppeachw.dll,433,"Copy Reports, Financial Statements & Letter Templates",spec,331x226
-dlg:435,dialog,sppeachw.dll,435,Open,spec,268x134
-dlg:440,dialog,sppeachw.dll,440,Text,spec,310x116
-dlg:441,dialog,sppeachw.dll,441,Insert Special Code,spec,280x120
-dlg:442,dialog,sppeachw.dll,442,Column Title,spec,335x186
-dlg:443,dialog,sppeachw.dll,443,Column Description,spec,408x178
-dlg:444,dialog,sppeachw.dll,444,Select Accounts,spec,348x202
-dlg:445,dialog,sppeachw.dll,445,Line Description,spec,353x202
-dlg:446,dialog,sppeachw.dll,446,Total,spec,372x158
-dlg:452,dialog,sppeachw.dll,452,TEView1,spec,375x223
-dlg:453,dialog,sppeachw.dll,453,TEView2I,spec,375x223
-dlg:454,dialog,sppeachw.dll,454,TEView3I,spec,375x223
-dlg:455,dialog,sppeachw.dll,455,ARView5I,spec,375x223
-dlg:456,dialog,sppeachw.dll,456,ARView11I,spec,375x223
-dlg:457,dialog,sppeachw.dll,457,IVView6I,spec,375x223
-dlg:458,dialog,sppeachw.dll,458,ATView2I,spec,375x223
-dlg:459,dialog,sppeachw.dll,459,ATView3I,spec,375x223
-dlg:460,dialog,sppeachw.dll,460,ATView4I,spec,375x223
-dlg:461,dialog,sppeachw.dll,461,GLView4I,spec,375x223
-dlg:462,dialog,sppeachw.dll,462,IVView7I,spec,375x223
-dlg:463,dialog,sppeachw.dll,463,ARView12I,spec,375x223
-dlg:464,dialog,sppeachw.dll,464,ARView13I,spec,375x223
-dlg:465,dialog,sppeachw.dll,465,ARView14I,spec,375x223
-dlg:466,dialog,sppeachw.dll,466,ATView5I,spec,375x223
-dlg:467,dialog,sppeachw.dll,467,GLView1,spec,375x223
-dlg:468,dialog,sppeachw.dll,468,ATView6I,spec,375x223
-dlg:469,dialog,sppeachw.dll,469,ATView7I,spec,375x223
-dlg:470,dialog,sppeachw.dll,470,IVView8,spec,375x223
-dlg:471,dialog,sppeachw.dll,471,ATView8I,spec,375x223
-dlg:472,dialog,sppeachw.dll,472,ATView9I,spec,375x223
-dlg:473,dialog,sppeachw.dll,473,IVView8I,spec,375x223
-dlg:474,dialog,sppeachw.dll,474,IVView9,spec,375x223
-dlg:475,dialog,sppeachw.dll,475,IVView9i,spec,375x223
-dlg:476,dialog,sppeachw.dll,476,IVView12,spec,375x223
-dlg:500,dialog,sppeachw.dll,500,,spec,375x223
-dlg:501,dialog,sppeachw.dll,501,,spec,499x337
-dlg:502,dialog,sppeachw.dll,502,,spec,328x216
-dlg:503,dialog,sppeachw.dll,503,ARView1,spec,375x223
-dlg:504,dialog,sppeachw.dll,504,ARView1I,spec,375x223
-dlg:505,dialog,sppeachw.dll,505,ARView2,spec,375x223
-dlg:506,dialog,sppeachw.dll,506,ARView2I,spec,375x223
-dlg:507,dialog,sppeachw.dll,507,ARView3,spec,375x223
-dlg:508,dialog,sppeachw.dll,508,ARView3I,spec,375x223
-dlg:509,dialog,sppeachw.dll,509,ARView4,spec,375x223
-dlg:510,dialog,sppeachw.dll,510,ARView5,spec,375x223
-dlg:511,dialog,sppeachw.dll,511,ARView6,spec,375x223
-dlg:512,dialog,sppeachw.dll,512,APView1,spec,375x223
-dlg:513,dialog,sppeachw.dll,513,APView1I,spec,375x223
-dlg:514,dialog,sppeachw.dll,514,APView2,spec,375x223
-dlg:515,dialog,sppeachw.dll,515,ARView2I,spec,375x223
-dlg:516,dialog,sppeachw.dll,516,APView3,spec,375x223
-dlg:517,dialog,sppeachw.dll,517,ARView3I,spec,375x223
-dlg:518,dialog,sppeachw.dll,518,APView4,spec,375x223
-dlg:519,dialog,sppeachw.dll,519,PRView1,spec,375x223
-dlg:520,dialog,sppeachw.dll,520,PRView1,spec,375x223
-dlg:522,dialog,sppeachw.dll,522,PRView2I,spec,375x223
-dlg:523,dialog,sppeachw.dll,523,PRView3,spec,375x223
-dlg:524,dialog,sppeachw.dll,524,PRView4,spec,375x223
-dlg:525,dialog,sppeachw.dll,525,PRView5,spec,375x223
-dlg:527,dialog,sppeachw.dll,527,PRView8I,spec,375x223
-dlg:528,dialog,sppeachw.dll,528,PRView9I,spec,375x223
-dlg:529,dialog,sppeachw.dll,529,PRView7,spec,375x223
-dlg:530,dialog,sppeachw.dll,530,GLView1,spec,375x223
-dlg:531,dialog,sppeachw.dll,531,GLView1I,spec,375x223
-dlg:533,dialog,sppeachw.dll,533,GLView2I,spec,375x223
-dlg:534,dialog,sppeachw.dll,534,GLView3,spec,375x223
-dlg:535,dialog,sppeachw.dll,535,GLVIEWGL,spec,375x223
-dlg:536,dialog,sppeachw.dll,536,GLView6,spec,375x223
-dlg:537,dialog,sppeachw.dll,537,GLView7I,spec,375x223
-dlg:538,dialog,sppeachw.dll,538,GLView8,spec,375x223
-dlg:540,dialog,sppeachw.dll,540,IVView1,spec,375x223
-dlg:541,dialog,sppeachw.dll,541,IVView1I,spec,375x223
-dlg:542,dialog,sppeachw.dll,542,IVView2,spec,375x223
-dlg:543,dialog,sppeachw.dll,543,IVView2I,spec,375x223
-dlg:544,dialog,sppeachw.dll,544,IVView3,spec,375x223
-dlg:545,dialog,sppeachw.dll,545,IVView3I,spec,375x223
-dlg:546,dialog,sppeachw.dll,546,IVView4,spec,375x223
-dlg:547,dialog,sppeachw.dll,547,IVView10I,spec,375x223
-dlg:548,dialog,sppeachw.dll,548,IVView11,spec,375x223
-dlg:550,dialog,sppeachw.dll,550,JCView1,spec,375x223
-dlg:551,dialog,sppeachw.dll,551,JCView1I,spec,375x223
-dlg:552,dialog,sppeachw.dll,552,JCView2,spec,375x223
-dlg:553,dialog,sppeachw.dll,553,BRView1,spec,375x223
-dlg:555,dialog,sppeachw.dll,555,JCView4,spec,375x223
-dlg:556,dialog,sppeachw.dll,556,JCView5,spec,375x223
-dlg:557,dialog,sppeachw.dll,557,JCView6,spec,375x223
-dlg:558,dialog,sppeachw.dll,558,JCView4I,spec,375x223
-dlg:559,dialog,sppeachw.dll,559,Align Form,spec,250x113
-dlg:560,dialog,sppeachw.dll,560,FRMinv,spec,505x337
-dlg:561,dialog,sppeachw.dll,561,FRMqut,spec,505x337
-dlg:562,dialog,sppeachw.dll,562,FRMstm,spec,505x337
-dlg:563,dialog,sppeachw.dll,563,FRMclab,spec,505x337
-dlg:564,dialog,sppeachw.dll,564,FRMcol,spec,505x337
-dlg:565,dialog,sppeachw.dll,565,FRMmapc,spec,505x337
-dlg:566,dialog,sppeachw.dll,566,FRMpo,spec,505x337
-dlg:567,dialog,sppeachw.dll,567,FRM1099,spec,505x337
-dlg:568,dialog,sppeachw.dll,568,FRMvlab,spec,505x337
-dlg:569,dialog,sppeachw.dll,569,FRMprc,spec,505x337
-dlg:570,dialog,sppeachw.dll,570,FRMstqp,spec,499x337
-dlg:571,dialog,sppeachw.dll,571,FRM940,spec,499x337
-dlg:572,dialog,sppeachw.dll,572,FRM941,spec,499x337
-dlg:573,dialog,sppeachw.dll,573,FRMw2,spec,499x337
-dlg:574,dialog,sppeachw.dll,574,FRMw3,spec,499x337
-dlg:575,dialog,sppeachw.dll,575,FRMelab,spec,505x337
-dlg:576,dialog,sppeachw.dll,576,Insert Special Code ,spec,263x125
-dlg:577,dialog,sppeachw.dll,577,Alignment Options,spec,230x104
-dlg:578,dialog,sppeachw.dll,578,Copy Financial Statement Formats,spec,270x140
-dlg:579,dialog,sppeachw.dll,579,BRView2,spec,375x223
-dlg:580,dialog,sppeachw.dll,580,JCView8,spec,375x223
-dlg:581,dialog,sppeachw.dll,581,JCView7,spec,375x223
-dlg:584,dialog,sppeachw.dll,584,FRMccm,spec,505x337
-dlg:585,dialog,sppeachw.dll,585,FRMwtk,spec,505x337
-dlg:586,dialog,sppeachw.dll,586,FRM1096,spec,505x337
-dlg:589,dialog,sppeachw.dll,589,Import a File,spec,206x71
-dlg:600,dialog,sppeachw.dll,600,Edit Status Bar Text,spec,301x55
-dlg:602,dialog,sppeachw.dll,602,APView5,spec,375x223
-dlg:603,dialog,sppeachw.dll,603,APView5,spec,375x223
-dlg:604,dialog,sppeachw.dll,604,ARView8,spec,375x223
-dlg:605,dialog,sppeachw.dll,605,APView6,spec,375x223
-dlg:606,dialog,sppeachw.dll,606,ARView9,spec,375x223
-dlg:607,dialog,sppeachw.dll,607,APView5I,spec,375x223
-dlg:608,dialog,sppeachw.dll,608,ARVIEW7I,spec,375x223
-dlg:609,dialog,sppeachw.dll,609,ATView1,spec,375x223
-dlg:610,dialog,sppeachw.dll,610,ARView10,spec,375x223
-dlg:611,dialog,sppeachw.dll,611,APView8,spec,375x223
-dlg:617,dialog,sppeachw.dll,617,JCView5I,spec,375x223
-dlg:618,dialog,sppeachw.dll,618,PRView10I,spec,375x223
-dlg:619,dialog,sppeachw.dll,619,ARView15,spec,375x223
-dlg:620,dialog,sppeachw.dll,620,ARView10,spec,375x223
-dlg:621,dialog,sppeachw.dll,621,FTView1,spec,375x223
-dlg:622,dialog,sppeachw.dll,622,IVView13,spec,375x223
-dlg:623,dialog,sppeachw.dll,623,APView11,spec,375x223
-dlg:624,dialog,sppeachw.dll,624,APView12I,spec,375x223
-dlg:625,dialog,sppeachw.dll,625,APView13,spec,375x223
-dlg:626,dialog,sppeachw.dll,626,GLView9,spec,375x223
-dlg:627,dialog,sppeachw.dll,627,ARView17,spec,375x223
-dlg:628,dialog,sppeachw.dll,628,ARView17I,spec,375x223
-dlg:667,dialog,sppeachw.dll,667,Verification,spec,238x146
-dlg:728,dialog,sppeachw.dll,728,FRMso,spec,505x337
-dlg:729,dialog,sppeachw.dll,729,Markup of Invoice Items,spec,250x188
-dlg:730,dialog,sppeachw.dll,730,Figtree,spec,350x160
-dlg:731,dialog,sppeachw.dll,731,Accounting Behind the Screens,spec,389x214
-dlg:732,dialog,sppeachw.dll,732,Warning,spec,200x90
-dlg:733,dialog,sppeachw.dll,733,Maintain Item Prices - Filter Selection,spec,360x150
-dlg:734,dialog,sppeachw.dll,734,Maintain Item Prices,spec,402x255
-dlg:735,dialog,sppeachw.dll,735,Find Transactions,spec,460x292
-dlg:736,dialog,sppeachw.dll,736,Split Transaction,spec,364x189
-dlg:740,dialog,sppeachw.dll,740,FRMprop,spec,505x337
-dlg:800,dialog,sppeachw.dll,800,Select Employees - Filter Selection ,spec,243x241
-dlg:801,dialog,sppeachw.dll,801,Maintain Memorized Sales Invoices,spec,623x215
-dlg:802,dialog,sppeachw.dll,802,Maintain Memorized Payments,spec,620x240
-dlg:803,dialog,sppeachw.dll,803,Maintain Memorized Quotes,spec,623x215
-dlg:804,dialog,sppeachw.dll,804,Maintain Memorized Purchase Orders,spec,623x222
-dlg:805,dialog,sppeachw.dll,805,Maintain Memorized General Journal Entries,spec,559x215
-dlg:806,dialog,sppeachw.dll,806,Display Passwords,spec,160x146
-dlg:808,dialog,sppeachw.dll,808,Figtree Add-on,spec,278x63
-dlg:811,dialog,sppeachw.dll,811,Change ID,spec,266x64
-dlg:812,dialog,sppeachw.dll,812,Back Up Company,spec,257x122
-dlg:813,dialog,sppeachw.dll,813,BRView3,spec,375x223
-dlg:817,dialog,sppeachw.dll,817,Registration Complete,spec,350x100
-dlg:820,dialog,sppeachw.dll,820,Customize Toolbars,spec,270x210
-dlg:821,dialog,sppeachw.dll,821,Void Existing Invoice,spec,310x56
-dlg:823,dialog,sppeachw.dll,823,Register Figtree,spec,407x220
-dlg:829,dialog,sppeachw.dll,829,Figtree,spec,308x60
-dlg:836,dialog,sppeachw.dll,836,Select for Deposit,spec,461x216
-dlg:859,dialog,sppeachw.dll,859, Account Register,spec,502x245
-dlg:860,dialog,sppeachw.dll,860,Manual Matching,spec,380x260
-dlg:861,dialog,sppeachw.dll,861,Find,spec,180x70
-dlg:862,dialog,sppeachw.dll,862,Clear Checks and Bank Credits,spec,380x120
-dlg:863,dialog,sppeachw.dll,863,Build/Unbuild Assemblies,spec,520x253
-dlg:864,dialog,sppeachw.dll,864,Item Multi-Packs,spec,307x263
-dlg:865,dialog,sppeachw.dll,865,Maintain Units/Measures,spec,375x220
-dlg:866,dialog,sppeachw.dll,866,Create a New Revision,spec,414x284
-dlg:867,dialog,sppeachw.dll,867,Imported Interest,spec,319x140
-dlg:869,dialog,sppeachw.dll,869,Autoclearing Records,spec,250x66
-dlg:871,dialog,sppeachw.dll,871,Select for Electronic Payment - Filter Selection,spec,243x259
-dlg:872,dialog,sppeachw.dll,872,Select For Electronic Payment,spec,467x248
-dlg:873,dialog,sppeachw.dll,873,Register Figtree,spec,407x220
-dlg:874,dialog,sppeachw.dll,874,Register Figtree,spec,407x220
-dlg:875,dialog,sppeachw.dll,875,Registration Complete,spec,350x100
-dlg:1025,dialog,sppeachw.dll,1025,Open,spec,402x154
-dlg:1078,dialog,sppeachw.dll,1078,Figtree,spec,300x140
-dlg:1079,dialog,sppeachw.dll,1079,Figtree,spec,300x169
-dlg:1080,dialog,sppeachw.dll,1080,Figtree,spec,300x148
-dlg:1081,dialog,sppeachw.dll,1081,Figtree,spec,300x140
-dlg:1082,dialog,sppeachw.dll,1082,Figtree,spec,300x140
-dlg:2008,dialog,sppeachw.dll,2008,Create a New Company - Subsidiary Company Passwords,spec,409x160
-dlg:2011,dialog,sppeachw.dll,2011,&Passwords,spec,350x120
-dlg:2012,dialog,sppeachw.dll,2012,Co&mpanies,spec,350x120
-dlg:2014,dialog,sppeachw.dll,2014,Create a New Company - Subsidiary Companies,spec,409x160
-dlg:2201,dialog,sppeachw.dll,2201,Technical Support,spec,326x293
-dlg:2437,dialog,sppeachw.dll,2437,Archive Company,spec,416x158
-dlg:2438,dialog,sppeachw.dll,2438,Back Up Company,spec,257x139
-dlg:2439,dialog,sppeachw.dll,2439,Open Archived Company,spec,374x150
-dlg:2440,dialog,sppeachw.dll,2440,Figtree Trial Version,spec,360x145
-dlg:2448,dialog,sppeachw.dll,2448,Figtree,spec,268x93
-dlg:2451,dialog,sppeachw.dll,2451,Back Up Company,spec,257x157
-dlg:2452,dialog,sppeachw.dll,2452,Back Up Company,spec,257x139
-dlg:2596,dialog,sppeachw.dll,2596,Figtree,spec,300x115
-dlg:5880,dialog,sppeachw.dll,5880,Replace Serial Number,spec,250x135
-dlg:5890,dialog,sppeachw.dll,5890,License Replace or Add,spec,310x90
-dlg:5895,dialog,sppeachw.dll,5895,,spec,230x190
-dlg:7056,dialog,sppeachw.dll,7056,Figtree,spec,190x80
-dlg:7057,dialog,sppeachw.dll,7057,Figtree,spec,240x65
-dlg:7076,dialog,sppeachw.dll,7076,Register Tax Service,spec,389x202
-dlg:8000,dialog,sppeachw.dll,8000,Restore Wizard - Select Backup File,spec,410x156
-dlg:8001,dialog,sppeachw.dll,8001,Restore Wizard - Select Company,spec,410x156
-dlg:8002,dialog,sppeachw.dll,8002,Restore Wizard - Restore Options,spec,410x156
-dlg:8003,dialog,sppeachw.dll,8003,Restore Wizard - Confirmation,spec,410x156
-dlg:8130,dialog,sppeachw.dll,8130,Revisions,spec,480x250
-dlg:9876,dialog,sppeachw.dll,9876,Crystal Expiration,spec,300x65
-dlg:11227,dialog,sppeachw.dll,11227,Update Company To,spec,310x110
-dlg:11228,dialog,sppeachw.dll,11228,Open Company As,spec,340x143
-dlg:27440,dialog,sppeachw.dll,27440,Serial Number Entry,spec,264x290
-dlg:27441,dialog,sppeachw.dll,27441,Serial Number Selection,spec,264x290
-menu:ANALYSISMENU,menu,sppeachw.dll,ANALYSISMENU,ANALYSISMENU,spec,
-menu:CCMVOIDMENU,menu,sppeachw.dll,CCMVOIDMENU,CCMVOIDMENU,spec,
-menu:FORMSEDITMENU,menu,sppeachw.dll,FORMSEDITMENU,FORMSEDITMENU,spec,
-menu:INVVOIDMENU,menu,sppeachw.dll,INVVOIDMENU,INVVOIDMENU,spec,
-menu:JOBCOSTSMENU,menu,sppeachw.dll,JOBCOSTSMENU,JOBCOSTSMENU,spec,
-menu:JRNLLEMENU,menu,sppeachw.dll,JRNLLEMENU,JRNLLEMENU,spec,
-menu:JRNLMENU,menu,sppeachw.dll,JRNLMENU,JRNLMENU,spec,
-menu:JRNLMENUNOSTORED,menu,sppeachw.dll,JRNLMENUNOSTORED,JRNLMENUNOSTORED,spec,
-menu:JRNLMENU_NOAUH,menu,sppeachw.dll,JRNLMENU_NOAUH,JRNLMENU_NOAUH,spec,
-menu:JRNLMENU_NOAUH_NOSTORED,menu,sppeachw.dll,JRNLMENU_NOAUH_NOSTORED,JRNLMENU_NOAUH_NOSTORED,spec,
-menu:JRNLSERIALNUMBERSMENU,menu,sppeachw.dll,JRNLSERIALNUMBERSMENU,JRNLSERIALNUMBERSMENU,spec,
-menu:LISTJOBCOSTSMENU,menu,sppeachw.dll,LISTJOBCOSTSMENU,LISTJOBCOSTSMENU,spec,
-menu:MBATTACH,menu,sppeachw.dll,MBATTACH,MBATTACH,spec,
-menu:MBBANK,menu,sppeachw.dll,MBBANK,MBBANK,spec,
-menu:MBCHARTHELP,menu,sppeachw.dll,MBCHARTHELP,MBCHARTHELP,spec,
-menu:MBCLEAR,menu,sppeachw.dll,MBCLEAR,MBCLEAR,spec,
-menu:MBCUSTOMERCREDITMEMOHELP,menu,sppeachw.dll,MBCUSTOMERCREDITMEMOHELP,MBCUSTOMERCREDITMEMOHELP,spec,
-menu:MBCUSTOMERHELP,menu,sppeachw.dll,MBCUSTOMERHELP,MBCUSTOMERHELP,spec,
-menu:MBERASE,menu,sppeachw.dll,MBERASE,MBERASE,spec,
-menu:MBEXPORTREPORT,menu,sppeachw.dll,MBEXPORTREPORT,MBEXPORTREPORT,spec,
-menu:MBHELP,menu,sppeachw.dll,MBHELP,MBHELP,spec,
-menu:MBITEMLINE,menu,sppeachw.dll,MBITEMLINE,MBITEMLINE,spec,
-menu:MBITEMRETURN,menu,sppeachw.dll,MBITEMRETURN,MBITEMRETURN,spec,
-menu:MBITEMSHIP,menu,sppeachw.dll,MBITEMSHIP,MBITEMSHIP,spec,
-menu:MBLIST,menu,sppeachw.dll,MBLIST,MBLIST,spec,
-menu:MBMAINTENANCEHELP,menu,sppeachw.dll,MBMAINTENANCEHELP,MBMAINTENANCEHELP,spec,
-menu:MBMAINTENANCENOCUSTOMHELP,menu,sppeachw.dll,MBMAINTENANCENOCUSTOMHELP,MBMAINTENANCENOCUSTOMHELP,spec,
-menu:MBOPEN,menu,sppeachw.dll,MBOPEN,MBOPEN,spec,
-menu:MBPURCHASEORDERHELP,menu,sppeachw.dll,MBPURCHASEORDERHELP,MBPURCHASEORDERHELP,spec,
-menu:MBQUOTESALESORDERHELP,menu,sppeachw.dll,MBQUOTESALESORDERHELP,MBQUOTESALESORDERHELP,spec,
-menu:MBRECEIPTHELP,menu,sppeachw.dll,MBRECEIPTHELP,MBRECEIPTHELP,spec,
-menu:MBREPORTS,menu,sppeachw.dll,MBREPORTS,MBREPORTS,spec,
-menu:MBREPORTSELECTORHELP,menu,sppeachw.dll,MBREPORTSELECTORHELP,MBREPORTSELECTORHELP,spec,
-menu:MBRPTHELP,menu,sppeachw.dll,MBRPTHELP,MBRPTHELP,spec,
-menu:MBSALESINVOICINGHELP,menu,sppeachw.dll,MBSALESINVOICINGHELP,MBSALESINVOICINGHELP,spec,
-menu:MBSALESTAXHELP,menu,sppeachw.dll,MBSALESTAXHELP,MBSALESTAXHELP,spec,
-menu:MBTASKHELP,menu,sppeachw.dll,MBTASKHELP,MBTASKHELP,spec,
-menu:MBTASKNOGLHELP,menu,sppeachw.dll,MBTASKNOGLHELP,MBTASKNOGLHELP,spec,
-menu:MBVENDORHELP,menu,sppeachw.dll,MBVENDORHELP,MBVENDORHELP,spec,
-menu:MBWORKTICKETHELP,menu,sppeachw.dll,MBWORKTICKETHELP,MBWORKTICKETHELP,spec,
-menu:MENU_FRW_CONTEXT,menu,sppeachw.dll,MENU_FRW_CONTEXT,MENU_FRW_CONTEXT,spec,
-menu:MENU_FRW_CONTEXT_MULTI,menu,sppeachw.dll,MENU_FRW_CONTEXT_MULTI,MENU_FRW_CONTEXT_MULTI,spec,
-menu:MENU_FRW_TEXTBTN,menu,sppeachw.dll,MENU_FRW_TEXTBTN,MENU_FRW_TEXTBTN,spec,
-menu:MGREDITMENU,menu,sppeachw.dll,MGREDITMENU,MGREDITMENU,spec,
-menu:POSTGL,menu,sppeachw.dll,POSTGL,POSTGL,spec,
-menu:PRINTFILTER,menu,sppeachw.dll,PRINTFILTER,PRINTFILTER,spec,
-menu:PRINTFILTER_POSTAGE,menu,sppeachw.dll,PRINTFILTER_POSTAGE,PRINTFILTER_POSTAGE,spec,
-menu:PRINTRPT,menu,sppeachw.dll,PRINTRPT,PRINTRPT,spec,
-menu:PRINTRPT_POSTAGE,menu,sppeachw.dll,PRINTRPT_POSTAGE,PRINTRPT_POSTAGE,spec,
-menu:PRINTRPT_SELEMP,menu,sppeachw.dll,PRINTRPT_SELEMP,PRINTRPT_SELEMP,spec,
-menu:PRINTRPT_SELPAY,menu,sppeachw.dll,PRINTRPT_SELPAY,PRINTRPT_SELPAY,spec,
-menu:PRINTRPT_SELPB,menu,sppeachw.dll,PRINTRPT_SELPB,PRINTRPT_SELPB,spec,
-menu:PRINTRPT_SELPO,menu,sppeachw.dll,PRINTRPT_SELPO,PRINTRPT_SELPO,spec,
-menu:SELECTFORPAYMENT,menu,sppeachw.dll,SELECTFORPAYMENT,SELECTFORPAYMENT,spec,
-menu:TICKETEDITMENU,menu,sppeachw.dll,TICKETEDITMENU,TICKETEDITMENU,spec,
-menu:TICKETLINEMENU,menu,sppeachw.dll,TICKETLINEMENU,TICKETLINEMENU,spec,
-menu:TICKETLISTMENU,menu,sppeachw.dll,TICKETLISTMENU,TICKETLISTMENU,spec,
-menu:TICKETTASKMENU,menu,sppeachw.dll,TICKETTASKMENU,TICKETTASKMENU,spec,
-menu:WORKFLOWLISTMENU,menu,sppeachw.dll,WORKFLOWLISTMENU,WORKFLOWLISTMENU,spec,
-menu:WORKFLOWMENU,menu,sppeachw.dll,WORKFLOWMENU,WORKFLOWMENU,spec,
-menu:100,menu,sppeachw.dll,100,100,spec,
-menu:128,menu,sppeachw.dll,128,128,spec,
-menu:866,menu,sppeachw.dll,866,866,spec,
-menu:870,menu,sppeachw.dll,870,870,spec,
-menu:3519,menu,sppeachw.dll,3519,3519,spec,
-menu:3532,menu,sppeachw.dll,3532,3532,spec,
-menu:3535,menu,sppeachw.dll,3535,3535,spec,
-menu:3536,menu,sppeachw.dll,3536,3536,spec,
-menu:3537,menu,sppeachw.dll,3537,3537,spec,
-dlg:IDDLG_SOSHIPTO,dialog,pawlegacy.dll,IDDLG_SOSHIPTO,Ship To Address,spec,264x145
-dlg:SETUP_AR_STAX,dialog,pawlegacy.dll,SETUP_AR_STAX,Inventory Item Tax Types,spec,215x103
-dlg:41,dialog,pawlegacy.dll,41,,spec,500x300
-dlg:80,dialog,pawlegacy.dll,80,Maintain Company Information,spec,368x225
-dlg:110,dialog,pawlegacy.dll,110,Change System Date,spec,173x70
-dlg:111,dialog,pawlegacy.dll,111,About Figtree,spec,387x286
-dlg:112,dialog,pawlegacy.dll,112,Product License Agreement,spec,387x309
-dlg:138,dialog,pawlegacy.dll,138,General Journal Entry,spec,559x291
-dlg:139,dialog,pawlegacy.dll,139,Payments,spec,620x278
-dlg:140,dialog,pawlegacy.dll,140,Receipts,spec,613x274
-dlg:141,dialog,pawlegacy.dll,141,Purchases/Receive Inventory,spec,623x298
-dlg:142,dialog,pawlegacy.dll,142,Sales/Invoicing,spec,623x291
-dlg:143,dialog,pawlegacy.dll,143,Payroll Entry,spec,613x295
-dlg:144,dialog,pawlegacy.dll,144,Terms Information,spec,173x64
-dlg:145,dialog,pawlegacy.dll,145,Inventory Adjustments,spec,330x180
-dlg:147,dialog,pawlegacy.dll,147,Void Existing Checks,spec,354x158
-dlg:148,dialog,pawlegacy.dll,148,Purchase Orders,spec,560x275
-dlg:149,dialog,pawlegacy.dll,149,Sales Orders,spec,560x275
-dlg:150,dialog,pawlegacy.dll,150,Quotes,spec,623x280
-dlg:151,dialog,pawlegacy.dll,151,Convert Quote,spec,290x75
-dlg:152,dialog,pawlegacy.dll,152,Set Up Accounting Periods,spec,368x171
-dlg:153,dialog,pawlegacy.dll,153,General Ledger Defaults,spec,330x212
-dlg:154,dialog,pawlegacy.dll,154,Find on Report,spec,263x106
-dlg:155,dialog,pawlegacy.dll,155,Report Groups,spec,328x188
-dlg:160,dialog,pawlegacy.dll,160,Credit Memos,spec,623x291
-dlg:161,dialog,pawlegacy.dll,161,Vendor Credit Memos,spec,623x278
-dlg:162,dialog,pawlegacy.dll,162,Proposals,spec,580x275
-dlg:176,dialog,pawlegacy.dll,176,Maintain Inventory Items,spec,464x295
-dlg:179,dialog,pawlegacy.dll,179,Purchase Order Transactions Found,spec,220x155
-dlg:180,dialog,pawlegacy.dll,180,Report Styles,spec,376x228
-dlg:188,dialog,pawlegacy.dll,188,About to Print Checks,spec,175x44
-dlg:191,dialog,pawlegacy.dll,191,Select a Cash Account,spec,185x62
-dlg:193,dialog,pawlegacy.dll,193,Maintain Global Options,spec,443x260
-dlg:199,dialog,pawlegacy.dll,199,About to Print Invoices,spec,200x80
-dlg:201,dialog,pawlegacy.dll,201,Note,spec,420x214
-dlg:202,dialog,pawlegacy.dll,202,Labor Distribution to Jobs,spec,500x400
-dlg:203,dialog,pawlegacy.dll,203,Raise History,spec,460x175
-dlg:206,dialog,pawlegacy.dll,206,About to Print Checks,spec,222x68
-dlg:210,dialog,pawlegacy.dll,210,Log In,spec,210x94
-dlg:211,dialog,pawlegacy.dll,211,Calculate Adjusted Gross,spec,400x252
-dlg:216,dialog,pawlegacy.dll,216,Finance Charges Report,spec,213x89
-dlg:217,dialog,pawlegacy.dll,217,Data Integrity Check/Repair,spec,320x240
-dlg:218,dialog,pawlegacy.dll,218,Data File Statistics,spec,280x300
-dlg:219,dialog,pawlegacy.dll,219,Error Detected on Customer Invoice,spec,220x200
-dlg:222,dialog,pawlegacy.dll,222,,spec,273x69
-dlg:228,dialog,pawlegacy.dll,228,Account Reconciliation,spec,635x253
-dlg:230,dialog,pawlegacy.dll,230,,spec,385x165
-dlg:236,dialog,pawlegacy.dll,236,Print Forms 1099,spec,188x94
-dlg:244,dialog,pawlegacy.dll,244,Post,spec,200x158
-dlg:245,dialog,pawlegacy.dll,245,,spec,392x230
-dlg:248,dialog,pawlegacy.dll,248,Posting Method,spec,308x104
-dlg:249,dialog,pawlegacy.dll,249,Accounting Method,spec,308x104
-dlg:250,dialog,pawlegacy.dll,250,Warning,spec,200x98
-dlg:251,dialog,pawlegacy.dll,251,Copying Company,spec,252x156
-dlg:252,dialog,pawlegacy.dll,252,Step 2 of 3 - Copy Company Defaults,spec,368x164
-dlg:253,dialog,pawlegacy.dll,253,Options - Select Information,spec,328x175
-dlg:254,dialog,pawlegacy.dll,254,Retained Earnings,spec,237x93
-dlg:256,dialog,pawlegacy.dll,256,Convert Company,spec,263x134
-dlg:264,dialog,pawlegacy.dll,264,Initial Payroll Field Setup,spec,300x140
-dlg:265,dialog,pawlegacy.dll,265,Employee Defaults,spec,440x212
-dlg:276,dialog,pawlegacy.dll,276,Warning,spec,192x98
-dlg:277,dialog,pawlegacy.dll,277,Select Period,spec,165x115
-dlg:278,dialog,pawlegacy.dll,278,Calculate Finance Charges,spec,289x99
-dlg:279,dialog,pawlegacy.dll,279,Apply Finance Charges,spec,349x129
-dlg:280,dialog,pawlegacy.dll,280,Finance Charge Report Selection,spec,268x101
-dlg:281,dialog,pawlegacy.dll,281,Enter New Account,spec,278x85
-dlg:282,dialog,pawlegacy.dll,282,Chart of Accounts Beginning Balances,spec,405x215
-dlg:284,dialog,pawlegacy.dll,284,Open,spec,273x146
-dlg:285,dialog,pawlegacy.dll,285,Find,spec,210x60
-dlg:286,dialog,pawlegacy.dll,286,Payment Manager,spec,405x237
-dlg:287,dialog,pawlegacy.dll,287,Payment Selections,spec,230x220
-dlg:288,dialog,pawlegacy.dll,288,Inventory Beginning Balances,spec,412x181
-dlg:289,dialog,pawlegacy.dll,289,Job Beginning Balances,spec,365x195
-dlg:290,dialog,pawlegacy.dll,290,Customer Beginning Balances,spec,413x200
-dlg:291,dialog,pawlegacy.dll,291,Vendor Beginning Balances,spec,413x200
-dlg:292,dialog,pawlegacy.dll,292,Change Accounting Period,spec,237x92
-dlg:293,dialog,pawlegacy.dll,293,About to Print Purchase Orders,spec,200x80
-dlg:294,dialog,pawlegacy.dll,294,How to Return to the Checklist,spec,282x205
-dlg:295,dialog,pawlegacy.dll,295,Collection Manager,spec,405x237
-dlg:296,dialog,pawlegacy.dll,296,Collection Selections,spec,230x220
-dlg:298,dialog,pawlegacy.dll,298,Employee Beginning Balances,spec,419x199
-dlg:299,dialog,pawlegacy.dll,299,Convert Quote,spec,290x63
-dlg:302,dialog,pawlegacy.dll,302,Delete Recurring,spec,254x110
-dlg:303,dialog,pawlegacy.dll,303,Change Recurring,spec,254x110
-dlg:306,dialog,pawlegacy.dll,306,Job Beginning Balances,spec,355x195
-dlg:307,dialog,pawlegacy.dll,307,Financial Manager,spec,423x215
-dlg:308,dialog,pawlegacy.dll,308,Open an Existing Company,spec,374x150
-dlg:330,dialog,pawlegacy.dll,330,Figtree,spec,530x62
-dlg:331,dialog,pawlegacy.dll,331,Figtree Complete Import Defaults,spec,328x80
-dlg:332,dialog,pawlegacy.dll,332,Quicken Import - Part 1 of 6,spec,300x140
-dlg:333,dialog,pawlegacy.dll,333,Quicken Import - Part 2 of 6,spec,375x170
-dlg:334,dialog,pawlegacy.dll,334,Quicken Import - Part 3 of 6,spec,280x160
-dlg:335,dialog,pawlegacy.dll,335,Quicken Import - Part 4 of 6,spec,280x160
-dlg:336,dialog,pawlegacy.dll,336,Quicken Import - Part 5 of 6,spec,280x160
-dlg:337,dialog,pawlegacy.dll,337,Quicken Import - Part 6 of 6,spec,280x160
-dlg:339,dialog,pawlegacy.dll,339,Figtree,spec,285x145
-dlg:340,dialog,pawlegacy.dll,340,Figtree,spec,285x145
-dlg:341,dialog,pawlegacy.dll,341,Update User-Maintained Payroll Formulas,spec,350x187
-dlg:342,dialog,pawlegacy.dll,342,Figtree,spec,285x153
-dlg:344,dialog,pawlegacy.dll,344,Figtree Payroll Solutions,spec,305x175
-dlg:348,dialog,pawlegacy.dll,348,Explore a Sample Company,spec,373x150
-dlg:353,dialog,pawlegacy.dll,353,Initial Payroll Field Setup,spec,300x140
-dlg:360,dialog,pawlegacy.dll,360,Print Reports,spec,350x170
-dlg:361,dialog,pawlegacy.dll,361,Purge Transactions,spec,250x155
-dlg:362,dialog,pawlegacy.dll,362,Close Year,spec,212x163
-dlg:363,dialog,pawlegacy.dll,363,Convert Quote,spec,290x87
-dlg:380,dialog,pawlegacy.dll,380,Integrity Checker,spec,212x143
-dlg:381,dialog,pawlegacy.dll,381,Receive Payment,spec,508x164
-dlg:387,dialog,pawlegacy.dll,387,More Window,spec,200x116
-dlg:391,dialog,pawlegacy.dll,391,Maintain Inventory Items,spec,464x295
-dlg:400,dialog,pawlegacy.dll,400,Create Event,spec,325x210
-dlg:403,dialog,pawlegacy.dll,403,Event Log,spec,375x172
-dlg:404,dialog,pawlegacy.dll,404,Filter Selection,spec,390x178
-dlg:406,dialog,pawlegacy.dll,406,Create Recurring Event,spec,267x81
-dlg:407,dialog,pawlegacy.dll,407,Change Recurring Event,spec,240x119
-dlg:408,dialog,pawlegacy.dll,408,Erase Recurring Event,spec,257x95
-dlg:409,dialog,pawlegacy.dll,409,Select for Payment - Filter Selection,spec,243x229
-dlg:410,dialog,pawlegacy.dll,410,Select For Payment,spec,414x239
-dlg:411,dialog,pawlegacy.dll,411,Invoice #,spec,415x190
-dlg:412,dialog,pawlegacy.dll,412,Reimbursable Expense,spec,375x250
-dlg:414,dialog,pawlegacy.dll,414,Action Items and Event Log Options,spec,346x203
-dlg:415,dialog,pawlegacy.dll,415,Action Items,spec,419x231
-dlg:416,dialog,pawlegacy.dll,416,Vendor Defaults,spec,370x212
-dlg:417,dialog,pawlegacy.dll,417,Customer Defaults,spec,410x212
-dlg:419,dialog,pawlegacy.dll,419,Job Defaults,spec,384x206
-dlg:420,dialog,pawlegacy.dll,420,Statement/Invoices Defaults,spec,308x260
-dlg:421,dialog,pawlegacy.dll,421,Select Employees - Filter Selection,spec,243x215
-dlg:422,dialog,pawlegacy.dll,422,Select Employees to Pay,spec,432x237
-dlg:423,dialog,pawlegacy.dll,423,Select Employees to Pay - Detail,spec,420x243
-dlg:424,dialog,pawlegacy.dll,424,Set Company Alerts,spec,440x282
-dlg:425,dialog,pawlegacy.dll,425,Save As,spec,277x110
-dlg:427,dialog,pawlegacy.dll,427,Multiple Pricing Levels,spec,210x110
-dlg:428,dialog,pawlegacy.dll,428,Select Import/Export,spec,330x196
-dlg:429,dialog,pawlegacy.dll,429,Figtree Complete Import AR/AP Link Accounts,spec,260x80
-dlg:430,dialog,pawlegacy.dll,430,Select Import/Export,spec,330x200
-dlg:431,dialog,pawlegacy.dll,431,Select a Report or Form,spec,628x386
-dlg:432,dialog,pawlegacy.dll,432,Select a Report,spec,404x222
-dlg:433,dialog,pawlegacy.dll,433,"Copy Reports, Financial Statements & Letter Templates",spec,331x226
-dlg:435,dialog,pawlegacy.dll,435,Open,spec,268x134
-dlg:440,dialog,pawlegacy.dll,440,Text,spec,310x116
-dlg:441,dialog,pawlegacy.dll,441,Insert Special Code,spec,280x120
-dlg:442,dialog,pawlegacy.dll,442,Column Title,spec,335x186
-dlg:443,dialog,pawlegacy.dll,443,Column Description,spec,408x178
-dlg:444,dialog,pawlegacy.dll,444,Select Accounts,spec,348x202
-dlg:445,dialog,pawlegacy.dll,445,Line Description,spec,353x202
-dlg:446,dialog,pawlegacy.dll,446,Total,spec,372x158
-dlg:452,dialog,pawlegacy.dll,452,TEView1,spec,375x223
-dlg:453,dialog,pawlegacy.dll,453,TEView2I,spec,375x223
-dlg:454,dialog,pawlegacy.dll,454,TEView3I,spec,375x223
-dlg:455,dialog,pawlegacy.dll,455,ARView5I,spec,375x223
-dlg:456,dialog,pawlegacy.dll,456,ARView11I,spec,375x223
-dlg:457,dialog,pawlegacy.dll,457,IVView6I,spec,375x223
-dlg:458,dialog,pawlegacy.dll,458,ATView2I,spec,375x223
-dlg:459,dialog,pawlegacy.dll,459,ATView3I,spec,375x223
-dlg:460,dialog,pawlegacy.dll,460,ATView4I,spec,375x223
-dlg:461,dialog,pawlegacy.dll,461,GLView4I,spec,375x223
-dlg:462,dialog,pawlegacy.dll,462,IVView7I,spec,375x223
-dlg:463,dialog,pawlegacy.dll,463,ARView12I,spec,375x223
-dlg:464,dialog,pawlegacy.dll,464,ARView13I,spec,375x223
-dlg:465,dialog,pawlegacy.dll,465,ARView14I,spec,375x223
-dlg:466,dialog,pawlegacy.dll,466,ATView5I,spec,375x223
-dlg:467,dialog,pawlegacy.dll,467,GLView1,spec,375x223
-dlg:468,dialog,pawlegacy.dll,468,ATView6I,spec,375x223
-dlg:469,dialog,pawlegacy.dll,469,ATView7I,spec,375x223
-dlg:470,dialog,pawlegacy.dll,470,IVView8,spec,375x223
-dlg:471,dialog,pawlegacy.dll,471,ATView8I,spec,375x223
-dlg:472,dialog,pawlegacy.dll,472,ATView9I,spec,375x223
-dlg:473,dialog,pawlegacy.dll,473,IVView8I,spec,375x223
-dlg:474,dialog,pawlegacy.dll,474,IVView9,spec,375x223
-dlg:475,dialog,pawlegacy.dll,475,IVView9i,spec,375x223
-dlg:476,dialog,pawlegacy.dll,476,IVView12,spec,375x223
-dlg:500,dialog,pawlegacy.dll,500,,spec,375x223
-dlg:501,dialog,pawlegacy.dll,501,,spec,499x337
-dlg:502,dialog,pawlegacy.dll,502,,spec,328x216
-dlg:503,dialog,pawlegacy.dll,503,ARView1,spec,375x223
-dlg:504,dialog,pawlegacy.dll,504,ARView1I,spec,375x223
-dlg:505,dialog,pawlegacy.dll,505,ARView2,spec,375x223
-dlg:506,dialog,pawlegacy.dll,506,ARView2I,spec,375x223
-dlg:507,dialog,pawlegacy.dll,507,ARView3,spec,375x223
-dlg:508,dialog,pawlegacy.dll,508,ARView3I,spec,375x223
-dlg:509,dialog,pawlegacy.dll,509,ARView4,spec,375x223
-dlg:510,dialog,pawlegacy.dll,510,ARView5,spec,375x223
-dlg:511,dialog,pawlegacy.dll,511,ARView6,spec,375x223
-dlg:512,dialog,pawlegacy.dll,512,APView1,spec,375x223
-dlg:513,dialog,pawlegacy.dll,513,APView1I,spec,375x223
-dlg:514,dialog,pawlegacy.dll,514,APView2,spec,375x223
-dlg:515,dialog,pawlegacy.dll,515,ARView2I,spec,375x223
-dlg:516,dialog,pawlegacy.dll,516,APView3,spec,375x223
-dlg:517,dialog,pawlegacy.dll,517,ARView3I,spec,375x223
-dlg:518,dialog,pawlegacy.dll,518,APView4,spec,375x223
-dlg:519,dialog,pawlegacy.dll,519,PRView1,spec,375x223
-dlg:520,dialog,pawlegacy.dll,520,PRView1,spec,375x223
-dlg:522,dialog,pawlegacy.dll,522,PRView2I,spec,375x223
-dlg:523,dialog,pawlegacy.dll,523,PRView3,spec,375x223
-dlg:524,dialog,pawlegacy.dll,524,PRView4,spec,375x223
-dlg:525,dialog,pawlegacy.dll,525,PRView5,spec,375x223
-dlg:527,dialog,pawlegacy.dll,527,PRView8I,spec,375x223
-dlg:528,dialog,pawlegacy.dll,528,PRView9I,spec,375x223
-dlg:529,dialog,pawlegacy.dll,529,PRView7,spec,375x223
-dlg:530,dialog,pawlegacy.dll,530,GLView1,spec,375x223
-dlg:531,dialog,pawlegacy.dll,531,GLView1I,spec,375x223
-dlg:533,dialog,pawlegacy.dll,533,GLView2I,spec,375x223
-dlg:534,dialog,pawlegacy.dll,534,GLView3,spec,375x223
-dlg:535,dialog,pawlegacy.dll,535,GLVIEWGL,spec,375x223
-dlg:536,dialog,pawlegacy.dll,536,GLView6,spec,375x223
-dlg:537,dialog,pawlegacy.dll,537,GLView7I,spec,375x223
-dlg:538,dialog,pawlegacy.dll,538,GLView8,spec,375x223
-dlg:540,dialog,pawlegacy.dll,540,IVView1,spec,375x223
-dlg:541,dialog,pawlegacy.dll,541,IVView1I,spec,375x223
-dlg:542,dialog,pawlegacy.dll,542,IVView2,spec,375x223
-dlg:543,dialog,pawlegacy.dll,543,IVView2I,spec,375x223
-dlg:544,dialog,pawlegacy.dll,544,IVView3,spec,375x223
-dlg:545,dialog,pawlegacy.dll,545,IVView3I,spec,375x223
-dlg:546,dialog,pawlegacy.dll,546,IVView4,spec,375x223
-dlg:547,dialog,pawlegacy.dll,547,IVView10I,spec,375x223
-dlg:548,dialog,pawlegacy.dll,548,IVView11,spec,375x223
-dlg:550,dialog,pawlegacy.dll,550,JCView1,spec,375x223
-dlg:551,dialog,pawlegacy.dll,551,JCView1I,spec,375x223
-dlg:552,dialog,pawlegacy.dll,552,JCView2,spec,375x223
-dlg:553,dialog,pawlegacy.dll,553,BRView1,spec,375x223
-dlg:555,dialog,pawlegacy.dll,555,JCView4,spec,375x223
-dlg:556,dialog,pawlegacy.dll,556,JCView5,spec,375x223
-dlg:557,dialog,pawlegacy.dll,557,JCView6,spec,375x223
-dlg:558,dialog,pawlegacy.dll,558,JCView4I,spec,375x223
-dlg:559,dialog,pawlegacy.dll,559,Align Form,spec,250x113
-dlg:560,dialog,pawlegacy.dll,560,FRMinv,spec,505x337
-dlg:561,dialog,pawlegacy.dll,561,FRMqut,spec,505x337
-dlg:562,dialog,pawlegacy.dll,562,FRMstm,spec,505x337
-dlg:563,dialog,pawlegacy.dll,563,FRMclab,spec,505x337
-dlg:564,dialog,pawlegacy.dll,564,FRMcol,spec,505x337
-dlg:565,dialog,pawlegacy.dll,565,FRMmapc,spec,505x337
-dlg:566,dialog,pawlegacy.dll,566,FRMpo,spec,505x337
-dlg:567,dialog,pawlegacy.dll,567,FRM1099,spec,505x337
-dlg:568,dialog,pawlegacy.dll,568,FRMvlab,spec,505x337
-dlg:569,dialog,pawlegacy.dll,569,FRMprc,spec,505x337
-dlg:570,dialog,pawlegacy.dll,570,FRMstqp,spec,499x337
-dlg:571,dialog,pawlegacy.dll,571,FRM940,spec,499x337
-dlg:572,dialog,pawlegacy.dll,572,FRM941,spec,499x337
-dlg:573,dialog,pawlegacy.dll,573,FRMw2,spec,499x337
-dlg:574,dialog,pawlegacy.dll,574,FRMw3,spec,499x337
-dlg:575,dialog,pawlegacy.dll,575,FRMelab,spec,505x337
-dlg:576,dialog,pawlegacy.dll,576,Insert Special Code ,spec,263x125
-dlg:577,dialog,pawlegacy.dll,577,Alignment Options,spec,230x104
-dlg:578,dialog,pawlegacy.dll,578,Copy Financial Statement Formats,spec,270x140
-dlg:579,dialog,pawlegacy.dll,579,BRView2,spec,375x223
-dlg:580,dialog,pawlegacy.dll,580,JCView8,spec,375x223
-dlg:581,dialog,pawlegacy.dll,581,JCView7,spec,375x223
-dlg:584,dialog,pawlegacy.dll,584,FRMccm,spec,505x337
-dlg:585,dialog,pawlegacy.dll,585,FRMwtk,spec,505x337
-dlg:586,dialog,pawlegacy.dll,586,FRM1096,spec,505x337
-dlg:589,dialog,pawlegacy.dll,589,Import a File,spec,206x71
-dlg:600,dialog,pawlegacy.dll,600,Edit Status Bar Text,spec,301x55
-dlg:602,dialog,pawlegacy.dll,602,APView5,spec,375x223
-dlg:603,dialog,pawlegacy.dll,603,APView5,spec,375x223
-dlg:604,dialog,pawlegacy.dll,604,ARView8,spec,375x223
-dlg:605,dialog,pawlegacy.dll,605,APView6,spec,375x223
-dlg:606,dialog,pawlegacy.dll,606,ARView9,spec,375x223
-dlg:607,dialog,pawlegacy.dll,607,APView5I,spec,375x223
-dlg:608,dialog,pawlegacy.dll,608,ARVIEW7I,spec,375x223
-dlg:609,dialog,pawlegacy.dll,609,ATView1,spec,375x223
-dlg:610,dialog,pawlegacy.dll,610,ARView10,spec,375x223
-dlg:611,dialog,pawlegacy.dll,611,APView8,spec,375x223
-dlg:617,dialog,pawlegacy.dll,617,JCView5I,spec,375x223
-dlg:618,dialog,pawlegacy.dll,618,PRView10I,spec,375x223
-dlg:619,dialog,pawlegacy.dll,619,ARView15,spec,375x223
-dlg:620,dialog,pawlegacy.dll,620,ARView10,spec,375x223
-dlg:621,dialog,pawlegacy.dll,621,FTView1,spec,375x223
-dlg:622,dialog,pawlegacy.dll,622,IVView13,spec,375x223
-dlg:623,dialog,pawlegacy.dll,623,APView11,spec,375x223
-dlg:624,dialog,pawlegacy.dll,624,APView12I,spec,375x223
-dlg:625,dialog,pawlegacy.dll,625,APView13,spec,375x223
-dlg:626,dialog,pawlegacy.dll,626,GLView9,spec,375x223
-dlg:627,dialog,pawlegacy.dll,627,ARView17,spec,375x223
-dlg:628,dialog,pawlegacy.dll,628,ARView17I,spec,375x223
-dlg:667,dialog,pawlegacy.dll,667,Verification,spec,238x146
-dlg:728,dialog,pawlegacy.dll,728,FRMso,spec,505x337
-dlg:729,dialog,pawlegacy.dll,729,Markup of Invoice Items,spec,250x188
-dlg:730,dialog,pawlegacy.dll,730,Figtree,spec,350x160
-dlg:731,dialog,pawlegacy.dll,731,Accounting Behind the Screens,spec,389x214
-dlg:732,dialog,pawlegacy.dll,732,Warning,spec,200x90
-dlg:733,dialog,pawlegacy.dll,733,Maintain Item Prices - Filter Selection,spec,360x150
-dlg:734,dialog,pawlegacy.dll,734,Maintain Item Prices,spec,402x255
-dlg:735,dialog,pawlegacy.dll,735,Find Transactions,spec,460x292
-dlg:736,dialog,pawlegacy.dll,736,Split Transaction,spec,364x189
-dlg:740,dialog,pawlegacy.dll,740,FRMprop,spec,505x337
-dlg:800,dialog,pawlegacy.dll,800,Select Employees - Filter Selection ,spec,243x241
-dlg:801,dialog,pawlegacy.dll,801,Maintain Memorized Sales Invoices,spec,623x215
-dlg:802,dialog,pawlegacy.dll,802,Maintain Memorized Payments,spec,620x240
-dlg:803,dialog,pawlegacy.dll,803,Maintain Memorized Quotes,spec,623x215
-dlg:804,dialog,pawlegacy.dll,804,Maintain Memorized Purchase Orders,spec,623x222
-dlg:805,dialog,pawlegacy.dll,805,Maintain Memorized General Journal Entries,spec,559x215
-dlg:806,dialog,pawlegacy.dll,806,Display Passwords,spec,160x146
-dlg:808,dialog,pawlegacy.dll,808,Figtree Add-on,spec,278x63
-dlg:811,dialog,pawlegacy.dll,811,Change ID,spec,266x64
-dlg:812,dialog,pawlegacy.dll,812,Back Up Company,spec,257x122
-dlg:813,dialog,pawlegacy.dll,813,BRView3,spec,375x223
-dlg:817,dialog,pawlegacy.dll,817,Registration Complete,spec,350x100
-dlg:820,dialog,pawlegacy.dll,820,Customize Toolbars,spec,270x210
-dlg:821,dialog,pawlegacy.dll,821,Void Existing Invoice,spec,310x56
-dlg:823,dialog,pawlegacy.dll,823,Register Figtree,spec,407x220
-dlg:829,dialog,pawlegacy.dll,829,Figtree,spec,308x60
-dlg:836,dialog,pawlegacy.dll,836,Select for Deposit,spec,461x216
-dlg:859,dialog,pawlegacy.dll,859, Account Register,spec,502x245
-dlg:860,dialog,pawlegacy.dll,860,Manual Matching,spec,380x260
-dlg:861,dialog,pawlegacy.dll,861,Find,spec,180x70
-dlg:862,dialog,pawlegacy.dll,862,Clear Checks and Bank Credits,spec,380x120
-dlg:863,dialog,pawlegacy.dll,863,Build/Unbuild Assemblies,spec,520x253
-dlg:864,dialog,pawlegacy.dll,864,Item Multi-Packs,spec,307x263
-dlg:865,dialog,pawlegacy.dll,865,Maintain Units/Measures,spec,375x220
-dlg:866,dialog,pawlegacy.dll,866,Create a New Revision,spec,414x284
-dlg:867,dialog,pawlegacy.dll,867,Imported Interest,spec,319x140
-dlg:869,dialog,pawlegacy.dll,869,Autoclearing Records,spec,250x66
-dlg:871,dialog,pawlegacy.dll,871,Select for Electronic Payment - Filter Selection,spec,243x259
-dlg:872,dialog,pawlegacy.dll,872,Select For Electronic Payment,spec,467x248
-dlg:873,dialog,pawlegacy.dll,873,Register Figtree,spec,407x220
-dlg:874,dialog,pawlegacy.dll,874,Register Figtree,spec,407x220
-dlg:875,dialog,pawlegacy.dll,875,Registration Complete,spec,350x100
-dlg:1025,dialog,pawlegacy.dll,1025,Open,spec,402x154
-dlg:1078,dialog,pawlegacy.dll,1078,Figtree,spec,300x140
-dlg:1079,dialog,pawlegacy.dll,1079,Figtree,spec,300x169
-dlg:1080,dialog,pawlegacy.dll,1080,Figtree,spec,300x148
-dlg:1081,dialog,pawlegacy.dll,1081,Figtree,spec,300x140
-dlg:1082,dialog,pawlegacy.dll,1082,Figtree,spec,300x140
-dlg:2008,dialog,pawlegacy.dll,2008,Create a New Company - Subsidiary Company Passwords,spec,409x160
-dlg:2011,dialog,pawlegacy.dll,2011,&Passwords,spec,350x120
-dlg:2012,dialog,pawlegacy.dll,2012,Co&mpanies,spec,350x120
-dlg:2014,dialog,pawlegacy.dll,2014,Create a New Company - Subsidiary Companies,spec,409x160
-dlg:2201,dialog,pawlegacy.dll,2201,Technical Support,spec,326x293
-dlg:2437,dialog,pawlegacy.dll,2437,Archive Company,spec,416x158
-dlg:2438,dialog,pawlegacy.dll,2438,Back Up Company,spec,257x139
-dlg:2439,dialog,pawlegacy.dll,2439,Open Archived Company,spec,374x150
-dlg:2440,dialog,pawlegacy.dll,2440,Figtree Trial Version,spec,360x145
-dlg:2448,dialog,pawlegacy.dll,2448,Figtree,spec,268x93
-dlg:2451,dialog,pawlegacy.dll,2451,Back Up Company,spec,257x157
-dlg:2452,dialog,pawlegacy.dll,2452,Back Up Company,spec,257x139
-dlg:2596,dialog,pawlegacy.dll,2596,Figtree,spec,300x115
-dlg:5880,dialog,pawlegacy.dll,5880,Replace Serial Number,spec,250x135
-dlg:5890,dialog,pawlegacy.dll,5890,License Replace or Add,spec,310x90
-dlg:5895,dialog,pawlegacy.dll,5895,,spec,230x190
-dlg:7056,dialog,pawlegacy.dll,7056,Figtree,spec,190x80
-dlg:7057,dialog,pawlegacy.dll,7057,Figtree,spec,240x65
-dlg:7076,dialog,pawlegacy.dll,7076,Register Tax Service,spec,389x202
-dlg:8000,dialog,pawlegacy.dll,8000,Restore Wizard - Select Backup File,spec,410x156
-dlg:8001,dialog,pawlegacy.dll,8001,Restore Wizard - Select Company,spec,410x156
-dlg:8002,dialog,pawlegacy.dll,8002,Restore Wizard - Restore Options,spec,410x156
-dlg:8003,dialog,pawlegacy.dll,8003,Restore Wizard - Confirmation,spec,410x156
-dlg:8130,dialog,pawlegacy.dll,8130,Revisions,spec,480x250
-dlg:9876,dialog,pawlegacy.dll,9876,Crystal Expiration,spec,300x65
-dlg:11227,dialog,pawlegacy.dll,11227,Update Company To,spec,310x110
-dlg:11228,dialog,pawlegacy.dll,11228,Open Company As,spec,340x143
-dlg:27440,dialog,pawlegacy.dll,27440,Serial Number Entry,spec,264x290
-dlg:27441,dialog,pawlegacy.dll,27441,Serial Number Selection,spec,264x290
-menu:ANALYSISMENU,menu,pawlegacy.dll,ANALYSISMENU,ANALYSISMENU,spec,
-menu:CCMVOIDMENU,menu,pawlegacy.dll,CCMVOIDMENU,CCMVOIDMENU,spec,
-menu:FORMSEDITMENU,menu,pawlegacy.dll,FORMSEDITMENU,FORMSEDITMENU,spec,
-menu:INVVOIDMENU,menu,pawlegacy.dll,INVVOIDMENU,INVVOIDMENU,spec,
-menu:JOBCOSTSMENU,menu,pawlegacy.dll,JOBCOSTSMENU,JOBCOSTSMENU,spec,
-menu:JRNLLEMENU,menu,pawlegacy.dll,JRNLLEMENU,JRNLLEMENU,spec,
-menu:JRNLMENU,menu,pawlegacy.dll,JRNLMENU,JRNLMENU,spec,
-menu:JRNLMENUNOSTORED,menu,pawlegacy.dll,JRNLMENUNOSTORED,JRNLMENUNOSTORED,spec,
-menu:JRNLMENU_NOAUH,menu,pawlegacy.dll,JRNLMENU_NOAUH,JRNLMENU_NOAUH,spec,
-menu:JRNLMENU_NOAUH_NOSTORED,menu,pawlegacy.dll,JRNLMENU_NOAUH_NOSTORED,JRNLMENU_NOAUH_NOSTORED,spec,
-menu:JRNLSERIALNUMBERSMENU,menu,pawlegacy.dll,JRNLSERIALNUMBERSMENU,JRNLSERIALNUMBERSMENU,spec,
-menu:LISTJOBCOSTSMENU,menu,pawlegacy.dll,LISTJOBCOSTSMENU,LISTJOBCOSTSMENU,spec,
-menu:MBATTACH,menu,pawlegacy.dll,MBATTACH,MBATTACH,spec,
-menu:MBBANK,menu,pawlegacy.dll,MBBANK,MBBANK,spec,
-menu:MBCHARTHELP,menu,pawlegacy.dll,MBCHARTHELP,MBCHARTHELP,spec,
-menu:MBCLEAR,menu,pawlegacy.dll,MBCLEAR,MBCLEAR,spec,
-menu:MBCUSTOMERCREDITMEMOHELP,menu,pawlegacy.dll,MBCUSTOMERCREDITMEMOHELP,MBCUSTOMERCREDITMEMOHELP,spec,
-menu:MBCUSTOMERHELP,menu,pawlegacy.dll,MBCUSTOMERHELP,MBCUSTOMERHELP,spec,
-menu:MBERASE,menu,pawlegacy.dll,MBERASE,MBERASE,spec,
-menu:MBEXPORTREPORT,menu,pawlegacy.dll,MBEXPORTREPORT,MBEXPORTREPORT,spec,
-menu:MBHELP,menu,pawlegacy.dll,MBHELP,MBHELP,spec,
-menu:MBITEMLINE,menu,pawlegacy.dll,MBITEMLINE,MBITEMLINE,spec,
-menu:MBITEMRETURN,menu,pawlegacy.dll,MBITEMRETURN,MBITEMRETURN,spec,
-menu:MBITEMSHIP,menu,pawlegacy.dll,MBITEMSHIP,MBITEMSHIP,spec,
-menu:MBLIST,menu,pawlegacy.dll,MBLIST,MBLIST,spec,
-menu:MBMAINTENANCEHELP,menu,pawlegacy.dll,MBMAINTENANCEHELP,MBMAINTENANCEHELP,spec,
-menu:MBMAINTENANCENOCUSTOMHELP,menu,pawlegacy.dll,MBMAINTENANCENOCUSTOMHELP,MBMAINTENANCENOCUSTOMHELP,spec,
-menu:MBOPEN,menu,pawlegacy.dll,MBOPEN,MBOPEN,spec,
-menu:MBPURCHASEORDERHELP,menu,pawlegacy.dll,MBPURCHASEORDERHELP,MBPURCHASEORDERHELP,spec,
-menu:MBQUOTESALESORDERHELP,menu,pawlegacy.dll,MBQUOTESALESORDERHELP,MBQUOTESALESORDERHELP,spec,
-menu:MBRECEIPTHELP,menu,pawlegacy.dll,MBRECEIPTHELP,MBRECEIPTHELP,spec,
-menu:MBREPORTS,menu,pawlegacy.dll,MBREPORTS,MBREPORTS,spec,
-menu:MBREPORTSELECTORHELP,menu,pawlegacy.dll,MBREPORTSELECTORHELP,MBREPORTSELECTORHELP,spec,
-menu:MBRPTHELP,menu,pawlegacy.dll,MBRPTHELP,MBRPTHELP,spec,
-menu:MBSALESINVOICINGHELP,menu,pawlegacy.dll,MBSALESINVOICINGHELP,MBSALESINVOICINGHELP,spec,
-menu:MBSALESTAXHELP,menu,pawlegacy.dll,MBSALESTAXHELP,MBSALESTAXHELP,spec,
-menu:MBTASKHELP,menu,pawlegacy.dll,MBTASKHELP,MBTASKHELP,spec,
-menu:MBTASKNOGLHELP,menu,pawlegacy.dll,MBTASKNOGLHELP,MBTASKNOGLHELP,spec,
-menu:MBVENDORHELP,menu,pawlegacy.dll,MBVENDORHELP,MBVENDORHELP,spec,
-menu:MBWORKTICKETHELP,menu,pawlegacy.dll,MBWORKTICKETHELP,MBWORKTICKETHELP,spec,
-menu:MENU_FRW_CONTEXT,menu,pawlegacy.dll,MENU_FRW_CONTEXT,MENU_FRW_CONTEXT,spec,
-menu:MENU_FRW_CONTEXT_MULTI,menu,pawlegacy.dll,MENU_FRW_CONTEXT_MULTI,MENU_FRW_CONTEXT_MULTI,spec,
-menu:MENU_FRW_TEXTBTN,menu,pawlegacy.dll,MENU_FRW_TEXTBTN,MENU_FRW_TEXTBTN,spec,
-menu:MGREDITMENU,menu,pawlegacy.dll,MGREDITMENU,MGREDITMENU,spec,
-menu:POSTGL,menu,pawlegacy.dll,POSTGL,POSTGL,spec,
-menu:PRINTFILTER,menu,pawlegacy.dll,PRINTFILTER,PRINTFILTER,spec,
-menu:PRINTFILTER_POSTAGE,menu,pawlegacy.dll,PRINTFILTER_POSTAGE,PRINTFILTER_POSTAGE,spec,
-menu:PRINTRPT,menu,pawlegacy.dll,PRINTRPT,PRINTRPT,spec,
-menu:PRINTRPT_POSTAGE,menu,pawlegacy.dll,PRINTRPT_POSTAGE,PRINTRPT_POSTAGE,spec,
-menu:PRINTRPT_SELEMP,menu,pawlegacy.dll,PRINTRPT_SELEMP,PRINTRPT_SELEMP,spec,
-menu:PRINTRPT_SELPAY,menu,pawlegacy.dll,PRINTRPT_SELPAY,PRINTRPT_SELPAY,spec,
-menu:PRINTRPT_SELPB,menu,pawlegacy.dll,PRINTRPT_SELPB,PRINTRPT_SELPB,spec,
-menu:PRINTRPT_SELPO,menu,pawlegacy.dll,PRINTRPT_SELPO,PRINTRPT_SELPO,spec,
-menu:SELECTFORPAYMENT,menu,pawlegacy.dll,SELECTFORPAYMENT,SELECTFORPAYMENT,spec,
-menu:TICKETEDITMENU,menu,pawlegacy.dll,TICKETEDITMENU,TICKETEDITMENU,spec,
-menu:TICKETLINEMENU,menu,pawlegacy.dll,TICKETLINEMENU,TICKETLINEMENU,spec,
-menu:TICKETLISTMENU,menu,pawlegacy.dll,TICKETLISTMENU,TICKETLISTMENU,spec,
-menu:TICKETTASKMENU,menu,pawlegacy.dll,TICKETTASKMENU,TICKETTASKMENU,spec,
-menu:WORKFLOWLISTMENU,menu,pawlegacy.dll,WORKFLOWLISTMENU,WORKFLOWLISTMENU,spec,
-menu:WORKFLOWMENU,menu,pawlegacy.dll,WORKFLOWMENU,WORKFLOWMENU,spec,
-menu:100,menu,pawlegacy.dll,100,100,spec,
-menu:128,menu,pawlegacy.dll,128,128,spec,
-menu:866,menu,pawlegacy.dll,866,866,spec,
-menu:870,menu,pawlegacy.dll,870,870,spec,
-menu:3519,menu,pawlegacy.dll,3519,3519,spec,
-menu:3532,menu,pawlegacy.dll,3532,3532,spec,
-menu:3535,menu,pawlegacy.dll,3535,3535,spec,
-menu:3536,menu,pawlegacy.dll,3536,3536,spec,
-menu:3537,menu,pawlegacy.dll,3537,3537,spec,
-dlg:1000,dialog,Pchapp32.dll,1000,Print Forms:,spec,325x234
-dlg:13002,dialog,Pchapp32.dll,13002,Figtree Internet Postage,spec,252x145
-dlg:13008,dialog,Pchapp32.dll,13008,Figtree Payment Solutions,spec,278x160
-dlg:13009,dialog,Pchapp32.dll,13009,Figtree Bill Pay Service,spec,268x135
-dlg:19982,dialog,Pchapp32.dll,19982,Credit Card Address Verification,spec,434x137
-dlg:19996,dialog,Pchapp32.dll,19996,Credit Card Service Update,spec,370x134
-dlg:25003,dialog,Pchapp32.dll,25003,Printing,spec,185x103
-dlg:25009,dialog,Pchapp32.dll,25009,Current Cursor Position,spec,90x30
-dlg:25011,dialog,Pchapp32.dll,25011,Data Object Properties,spec,403x159
-dlg:25012,dialog,Pchapp32.dll,25012,Text Object Properties,spec,380x189
-dlg:25013,dialog,Pchapp32.dll,25013,Command Object,spec,194x74
-dlg:25014,dialog,Pchapp32.dll,25014,Edit Object Order,spec,365x160
-dlg:25017,dialog,Pchapp32.dll,25017,Form Designer,spec,90x30
-dlg:25018,dialog,Pchapp32.dll,25018,Modify $$$ Object,spec,260x119
-dlg:25019,dialog,Pchapp32.dll,25019,Rectangle Object Properties,spec,288x86
-dlg:25021,dialog,Pchapp32.dll,25021,Page Setup,spec,150x45
-dlg:25022,dialog,Pchapp32.dll,25022,Form Designer Warning,spec,120x60
-dlg:25023,dialog,Pchapp32.dll,25023,User Defined Paper Size,spec,150x45
-dlg:25027,dialog,Pchapp32.dll,25027,Open Picture,spec,351x159
-dlg:25030,dialog,Pchapp32.dll,25030,Insert Data Object,spec,338x118
-dlg:25031,dialog,Pchapp32.dll,25031,Line Object Properties,spec,288x93
-dlg:25032,dialog,Pchapp32.dll,25032,Group Object Properties,spec,430x230
-dlg:25033,dialog,Pchapp32.dll,25033,Number Formatting,spec,160x70
-dlg:25034,dialog,Pchapp32.dll,25034,Font,spec,298x192
-dlg:25035,dialog,Pchapp32.dll,25035,Copy Report to Excel,spec,397x306
-dlg:25036,dialog,Pchapp32.dll,25036,Print Forms: ,spec,290x167
-dlg:25037,dialog,Pchapp32.dll,25037,Preview Forms: ,spec,290x167
-dlg:25038,dialog,Pchapp32.dll,25038,Copy Report to Excel,spec,397x156
-dlg:25040,dialog,Pchapp32.dll,25040,Find ,spec,210x60
-menu:25024,menu,Pchapp32.dll,25024,25024,spec,
-menu:25025,menu,Pchapp32.dll,25025,25025,spec,
-view:APVIEW1,view,Pchapp32.dll,APVIEW1,Vendor ID,spec,238 fields
-view:APVIEW10,view,Pchapp32.dll,APVIEW10,Vendor ID,spec,112 fields
-view:APVIEW11,view,Pchapp32.dll,APVIEW11,Vendor ID,spec,29 fields
-view:APVIEW12I,view,Pchapp32.dll,APVIEW12I,Vendor ID,spec,6 fields
-view:APVIEW13,view,Pchapp32.dll,APVIEW13,Check Number,spec,14 fields
-view:APVIEW1I,view,Pchapp32.dll,APVIEW1I,Vendor ID,spec,276 fields
-view:APVIEW2,view,Pchapp32.dll,APVIEW2,Vendor ID,spec,120 fields
-view:APVIEW2I,view,Pchapp32.dll,APVIEW2I,Vendor ID,spec,63 fields
-view:APVIEW3,view,Pchapp32.dll,APVIEW3,Vendor ID,spec,68 fields
-view:APVIEW3I,view,Pchapp32.dll,APVIEW3I,Vendor ID,spec,56 fields
-view:APVIEW4,view,Pchapp32.dll,APVIEW4,Vendor ID,spec,28 fields
-view:APVIEW5,view,Pchapp32.dll,APVIEW5,Vendor ID,spec,42 fields
-view:APVIEW5I,view,Pchapp32.dll,APVIEW5I,Vendor ID,spec,55 fields
-view:APVIEW6,view,Pchapp32.dll,APVIEW6,Purchase Order Number,spec,44 fields
-view:APVIEW7,view,Pchapp32.dll,APVIEW7,Vendor ID,spec,11 fields
-view:APVIEW8,view,Pchapp32.dll,APVIEW8,Vendor ID,spec,32 fields
-view:APVIEW9,view,Pchapp32.dll,APVIEW9,Vendor ID,spec,7 fields
-view:ARVIEW1,view,Pchapp32.dll,ARVIEW1,Customer ID,spec,220 fields
-view:ARVIEW10,view,Pchapp32.dll,ARVIEW10,Bill To Contact,spec,41 fields
-view:ARVIEW11I,view,Pchapp32.dll,ARVIEW11I,Sales Tax ID,spec,12 fields
-view:ARVIEW12I,view,Pchapp32.dll,ARVIEW12I,Number,spec,3 fields
-view:ARVIEW13I,view,Pchapp32.dll,ARVIEW13I,Assign Depoist Ticket ID,spec,1 fields
-view:ARVIEW14I,view,Pchapp32.dll,ARVIEW14I,Customer ID,spec,2 fields
-view:ARVIEW15,view,Pchapp32.dll,ARVIEW15,Customer ID,spec,126 fields
-view:ARVIEW16,view,Pchapp32.dll,ARVIEW16,Customer ID,spec,3 fields
-view:ARVIEW17,view,Pchapp32.dll,ARVIEW17,Customer ID,spec,25 fields
-view:ARVIEW17I,view,Pchapp32.dll,ARVIEW17I,Customer ID,spec,18 fields
-view:ARVIEW1I,view,Pchapp32.dll,ARVIEW1I,Customer ID,spec,317 fields
-view:ARVIEW2,view,Pchapp32.dll,ARVIEW2,Customer ID,spec,89 fields
-view:ARVIEW2I,view,Pchapp32.dll,ARVIEW2I,Customer ID,spec,83 fields
-view:ARVIEW3,view,Pchapp32.dll,ARVIEW3,Customer ID,spec,65 fields
-view:ARVIEW3I,view,Pchapp32.dll,ARVIEW3I,Deposit Ticket ID,spec,66 fields
-view:ARVIEW4,view,Pchapp32.dll,ARVIEW4,Customer ID,spec,27 fields
-view:ARVIEW5,view,Pchapp32.dll,ARVIEW5,Sales Tax ID,spec,14 fields
-view:ARVIEW5I,view,Pchapp32.dll,ARVIEW5I,Sales Tax ID,spec,11 fields
-view:ARVIEW6,view,Pchapp32.dll,ARVIEW6,Vendor ID,spec,11 fields
-view:ARVIEW7,view,Pchapp32.dll,ARVIEW7,Customer ID,spec,49 fields
-view:ARVIEW7I,view,Pchapp32.dll,ARVIEW7I,Customer ID,spec,56 fields
-view:ARVIEW8,view,Pchapp32.dll,ARVIEW8,Item ID,spec,44 fields
-view:ARVIEW9,view,Pchapp32.dll,ARVIEW9,Sales Order Number,spec,45 fields
-view:ATVIEW1,view,Pchapp32.dll,ATVIEW1,Date,spec,14 fields
-view:ATVIEW2I,view,Pchapp32.dll,ATVIEW2I,Company Name,spec,30 fields
-view:ATVIEW3I,view,Pchapp32.dll,ATVIEW3I,Number,spec,4 fields
-view:ATVIEW4I,view,Pchapp32.dll,ATVIEW4I,AR Account,spec,46 fields
-view:ATVIEW5I,view,Pchapp32.dll,ATVIEW5I,Pre-Note Status,spec,4 fields
-view:ATVIEW6I,view,Pchapp32.dll,ATVIEW6I,Credit Limit,spec,22 fields
-view:ATVIEW7I,view,Pchapp32.dll,ATVIEW7I,Credit Limit,spec,21 fields
-view:ATVIEW8I,view,Pchapp32.dll,ATVIEW8I,Allow Duplicate UPC/SKU Values,spec,35 fields
-view:ATVIEW9I,view,Pchapp32.dll,ATVIEW9I,Custom Field 1 Label,spec,10 fields
-view:BRVIEW1,view,Pchapp32.dll,BRVIEW1,General Ledger Account ID,spec,20 fields
-view:BRVIEW2,view,Pchapp32.dll,BRVIEW2,Description,spec,9 fields
-view:BRVIEW3,view,Pchapp32.dll,BRVIEW3,Deposit Ticket ID,spec,17 fields
-view:BRVIEW4,view,Pchapp32.dll,BRVIEW4,Status,spec,8 fields
-view:DMVIEW001I,view,Pchapp32.dll,DMVIEW001I,Reference Number,spec,8 fields
-view:DMVIEW002I,view,Pchapp32.dll,DMVIEW002I,Reference Number,spec,9 fields
-view:DMVIEW003I,view,Pchapp32.dll,DMVIEW003I,Reference Number,spec,7 fields
-view:DMVIEW004I,view,Pchapp32.dll,DMVIEW004I,Reference Number,spec,7 fields
-view:DMVIEW005I,view,Pchapp32.dll,DMVIEW005I,Purchase Number,spec,7 fields
-view:DMVIEW006I,view,Pchapp32.dll,DMVIEW006I,Check Number,spec,7 fields
-view:DMVIEW007I,view,Pchapp32.dll,DMVIEW007I,Check Number,spec,9 fields
-view:DMVIEW008I,view,Pchapp32.dll,DMVIEW008I,Account ID,spec,5 fields
-view:DMVIEW009I,view,Pchapp32.dll,DMVIEW009I,Reference Number,spec,7 fields
-view:DMVIEW010I,view,Pchapp32.dll,DMVIEW010I,Reference Number,spec,7 fields
-view:DMVIEW011I,view,Pchapp32.dll,DMVIEW011I,Account ID,spec,7 fields
-view:DMVIEW012I,view,Pchapp32.dll,DMVIEW012I,Account ID,spec,7 fields
-view:DMVIEW013I,view,Pchapp32.dll,DMVIEW013I,Item ID,spec,7 fields
-view:DMVIEW014I,view,Pchapp32.dll,DMVIEW014I,Account ID,spec,5 fields
-view:DMVIEW015I,view,Pchapp32.dll,DMVIEW015I,Purchase No,spec,6 fields
-view:FRM1096,view,Pchapp32.dll,FRM1096,,spec,0 fields
-view:FRM1099,view,Pchapp32.dll,FRM1099,,spec,0 fields
-view:FRM940,view,Pchapp32.dll,FRM940,,spec,0 fields
-view:FRMAPC,view,Pchapp32.dll,FRMAPC,,spec,0 fields
-view:FRMCCM,view,Pchapp32.dll,FRMCCM,,spec,0 fields
-view:FRMCLAB,view,Pchapp32.dll,FRMCLAB,,spec,0 fields
-view:FRMCOL,view,Pchapp32.dll,FRMCOL,,spec,0 fields
-view:FRMELAB,view,Pchapp32.dll,FRMELAB,,spec,0 fields
-view:FRMINV,view,Pchapp32.dll,FRMINV,,spec,0 fields
-view:FRMPO,view,Pchapp32.dll,FRMPO,,spec,0 fields
-view:FRMPRC,view,Pchapp32.dll,FRMPRC,,spec,0 fields
-view:FRMPROP,view,Pchapp32.dll,FRMPROP,,spec,0 fields
-view:FRMQUT,view,Pchapp32.dll,FRMQUT,,spec,0 fields
-view:FRMSO,view,Pchapp32.dll,FRMSO,,spec,0 fields
-view:FRMSTM,view,Pchapp32.dll,FRMSTM,,spec,0 fields
-view:FRMVLAB,view,Pchapp32.dll,FRMVLAB,,spec,0 fields
-view:FRMW2,view,Pchapp32.dll,FRMW2,,spec,0 fields
-view:FRMWTK,view,Pchapp32.dll,FRMWTK,,spec,0 fields
-view:FTVIEW1,view,Pchapp32.dll,FTVIEW1,Date,spec,12 fields
-view:GLVIEW1,view,Pchapp32.dll,GLVIEW1,General Ledger Account ID,spec,13 fields
-view:GLVIEW1I,view,Pchapp32.dll,GLVIEW1I,General Ledger Account ID,spec,209 fields
-view:GLVIEW2,view,Pchapp32.dll,GLVIEW2,General Ledger Account ID,spec,28 fields
-view:GLVIEW2I,view,Pchapp32.dll,GLVIEW2I,Date,spec,17 fields
-view:GLVIEW3,view,Pchapp32.dll,GLVIEW3,Transaction Date,spec,15 fields
-view:GLVIEW4I,view,Pchapp32.dll,GLVIEW4I,Journal Hdr Postorder,spec,14 fields
-view:GLVIEW5,view,Pchapp32.dll,GLVIEW5,General Ledger Account ID,spec,12 fields
-view:GLVIEW6,view,Pchapp32.dll,GLVIEW6,Transaction Date,spec,15 fields
-view:GLVIEW7I,view,Pchapp32.dll,GLVIEW7I,Budget Name,spec,57 fields
-view:GLVIEW8,view,Pchapp32.dll,GLVIEW8,General Ledger Account ID,spec,61 fields
-view:GLVIEW9,view,Pchapp32.dll,GLVIEW9,Date,spec,78 fields
-view:IVVIEW1,view,Pchapp32.dll,IVVIEW1,Item ID,spec,162 fields
-view:IVVIEW10I,view,Pchapp32.dll,IVVIEW10I,U/M ID,spec,5 fields
-view:IVVIEW11,view,Pchapp32.dll,IVVIEW11,Item ID,spec,24 fields
-view:IVVIEW12,view,Pchapp32.dll,IVVIEW12,Shipment No.,spec,54 fields
-view:IVVIEW13,view,Pchapp32.dll,IVVIEW13,Item ID,spec,55 fields
-view:IVVIEW1I,view,Pchapp32.dll,IVVIEW1I,Item ID,spec,492 fields
-view:IVVIEW2,view,Pchapp32.dll,IVVIEW2,Transaction Date,spec,29 fields
-view:IVVIEW2I,view,Pchapp32.dll,IVVIEW2I,Assembly Item ID,spec,20 fields
-view:IVVIEW3,view,Pchapp32.dll,IVVIEW3,Item ID,spec,26 fields
-view:IVVIEW3I,view,Pchapp32.dll,IVVIEW3I,Item ID,spec,17 fields
-view:IVVIEW4,view,Pchapp32.dll,IVVIEW4,Item ID,spec,52 fields
-view:IVVIEW5,view,Pchapp32.dll,IVVIEW5,Item ID,spec,24 fields
-view:IVVIEW6I,view,Pchapp32.dll,IVVIEW6I,Number,spec,3 fields
-view:IVVIEW7I,view,Pchapp32.dll,IVVIEW7I,Number,spec,3 fields
-view:IVVIEW8,view,Pchapp32.dll,IVVIEW8,Work Ticket Number,spec,26 fields
-view:IVVIEW8I,view,Pchapp32.dll,IVVIEW8I,Assembly ID,spec,18 fields
-view:IVVIEW9,view,Pchapp32.dll,IVVIEW9,Component ID,spec,12 fields
-view:IVVIEW9I,view,Pchapp32.dll,IVVIEW9I,Assembly ID,spec,10 fields
-view:JCVIEW1,view,Pchapp32.dll,JCVIEW1,Job ID,spec,28 fields
-view:JCVIEW1I,view,Pchapp32.dll,JCVIEW1I,Job ID,spec,33 fields
-view:JCVIEW2,view,Pchapp32.dll,JCVIEW2,Job ID,spec,47 fields
-view:JCVIEW4,view,Pchapp32.dll,JCVIEW4,Phase ID,spec,5 fields
-view:JCVIEW4I,view,Pchapp32.dll,JCVIEW4I,Phase ID,spec,6 fields
-view:JCVIEW5,view,Pchapp32.dll,JCVIEW5,Cost Code ID,spec,4 fields
-view:JCVIEW5I,view,Pchapp32.dll,JCVIEW5I,Cost Code ID,spec,5 fields
-view:JCVIEW6,view,Pchapp32.dll,JCVIEW6,Job ID,spec,23 fields
-view:JCVIEW7,view,Pchapp32.dll,JCVIEW7,Job ID,spec,21 fields
-view:JCVIEW8,view,Pchapp32.dll,JCVIEW8,Job ID,spec,16 fields
-view:JCVIEW9,view,Pchapp32.dll,JCVIEW9,Customer,spec,10 fields
-view:MMCOMPANY_VIEWI,view,Pchapp32.dll,MMCOMPANY_VIEWI,Company_Name,spec,14 fields
-view:MMCUSTOMER_AGING_VIEWI,view,Pchapp32.dll,MMCUSTOMER_AGING_VIEWI,Cusomer_Balance,spec,12 fields
-view:MMCUSTOMER_BASE_VIEWI,view,Pchapp32.dll,MMCUSTOMER_BASE_VIEWI,Customer_Name,spec,23 fields
-view:MMCUSTOMER_HISTORY_VIEWI,view,Pchapp32.dll,MMCUSTOMER_HISTORY_VIEWI,Customer_Since,spec,6 fields
-view:MMCUSTOMER_SALES_VIEWI,view,Pchapp32.dll,MMCUSTOMER_SALES_VIEWI,Customer_Open_PO_Number,spec,8 fields
-view:MMCUSTOMER_SHIPPING_VIEWI,view,Pchapp32.dll,MMCUSTOMER_SHIPPING_VIEWI,Customer_Ship_Name_1,spec,27 fields
-view:MMEMPLOYEE_BASE_VIEW,view,Pchapp32.dll,MMEMPLOYEE_BASE_VIEW,Employee_Name,spec,31 fields
-view:MMVENDOR_BASE_VIEW,view,Pchapp32.dll,MMVENDOR_BASE_VIEW,Vendor_Name,spec,24 fields
-view:MMVENDOR_HISTORY_VIEW,view,Pchapp32.dll,MMVENDOR_HISTORY_VIEW,Vendor_Since,spec,5 fields
-view:MMVENDOR_PURCHASES_VIEW,view,Pchapp32.dll,MMVENDOR_PURCHASES_VIEW,Vendor_Ship_Via,spec,3 fields
-view:MMVENDOR_REMITTO_VIEW,view,Pchapp32.dll,MMVENDOR_REMITTO_VIEW,Vendor_Remit_To_1_Name,spec,27 fields
-view:PRVIEW1,view,Pchapp32.dll,PRVIEW1,Employee ID,spec,205 fields
-view:PRVIEW10I,view,Pchapp32.dll,PRVIEW10I,Paycheck GUID,spec,3 fields
-view:PRVIEW1I,view,Pchapp32.dll,PRVIEW1I,Employee ID,spec,327 fields
-view:PRVIEW1J,view,Pchapp32.dll,PRVIEW1J,EmpEE Fld21-Use Custom,spec,329 fields
-view:PRVIEW1K,view,Pchapp32.dll,PRVIEW1K,Weeks Paid-Run Bal Qtr,spec,305 fields
-view:PRVIEW1L,view,Pchapp32.dll,PRVIEW1L,Weeks Paid-Qtr mm/dd/yy,spec,244 fields
-view:PRVIEW2,view,Pchapp32.dll,PRVIEW2,Transaction Date,spec,33 fields
-view:PRVIEW2I,view,Pchapp32.dll,PRVIEW2I,Employee ID,spec,53 fields
-view:PRVIEW3,view,Pchapp32.dll,PRVIEW3,Transaction Date,spec,117 fields
-view:PRVIEW4,view,Pchapp32.dll,PRVIEW4,Employee ID,spec,9 fields
-view:PRVIEW5,view,Pchapp32.dll,PRVIEW5,Employee ID,spec,11 fields
-view:PRVIEW6,view,Pchapp32.dll,PRVIEW6,Employee ID,spec,54 fields
-view:PRVIEW7,view,Pchapp32.dll,PRVIEW7,Employee ID,spec,11 fields
-view:PRVIEW8I,view,Pchapp32.dll,PRVIEW8I,Paycheck GUID,spec,36 fields
-view:PRVIEW9I,view,Pchapp32.dll,PRVIEW9I,Pre-Note Status,spec,3 fields
-view:TEVIEW1,view,Pchapp32.dll,TEVIEW1,Employee/Vendor,spec,58 fields
-view:TEVIEW2I,view,Pchapp32.dll,TEVIEW2I,Employee/Vendor,spec,23 fields
-view:TEVIEW3I,view,Pchapp32.dll,TEVIEW3I,Employee/Vendor,spec,16 fields
-view:TSVIEW1,view,Pchapp32.dll,TSVIEW1,Not Used,spec,1 fields
+dlg:Pchapp32.dll:1000,dialog,Pchapp32.dll,1000,Print Forms:,spec,"325x234, 35 controls"
+dlg:Pchapp32.dll:13002,dialog,Pchapp32.dll,13002,Figtree Internet Postage,spec,"252x145, 7 controls"
+dlg:Pchapp32.dll:13008,dialog,Pchapp32.dll,13008,Figtree Payment Solutions,spec,"278x160, 6 controls"
+dlg:Pchapp32.dll:13009,dialog,Pchapp32.dll,13009,Figtree Bill Pay Service,spec,"268x135, 8 controls"
+dlg:Pchapp32.dll:19982,dialog,Pchapp32.dll,19982,Credit Card Address Verification,spec,"434x137, 8 controls"
+dlg:Pchapp32.dll:19996,dialog,Pchapp32.dll,19996,Credit Card Service Update,spec,"370x134, 3 controls"
+dlg:Pchapp32.dll:25003,dialog,Pchapp32.dll,25003,Printing,spec,"185x103, 9 controls"
+dlg:Pchapp32.dll:25009,dialog,Pchapp32.dll,25009,Current Cursor Position,spec,"90x30, 4 controls"
+dlg:Pchapp32.dll:25011,dialog,Pchapp32.dll,25011,Data Object Properties,spec,"403x159, 52 controls"
+dlg:Pchapp32.dll:25012,dialog,Pchapp32.dll,25012,Text Object Properties,spec,"380x189, 35 controls"
+dlg:Pchapp32.dll:25013,dialog,Pchapp32.dll,25013,Command Object,spec,"194x74, 6 controls"
+dlg:Pchapp32.dll:25014,dialog,Pchapp32.dll,25014,Edit Object Order,spec,"365x160, 13 controls"
+dlg:Pchapp32.dll:25017,dialog,Pchapp32.dll,25017,Form Designer,spec,"90x30, 1 controls"
+dlg:Pchapp32.dll:25018,dialog,Pchapp32.dll,25018,Modify $$$ Object,spec,"260x119, 21 controls"
+dlg:Pchapp32.dll:25019,dialog,Pchapp32.dll,25019,Rectangle Object Properties,spec,"288x86, 27 controls"
+dlg:Pchapp32.dll:25021,dialog,Pchapp32.dll,25021,Page Setup,spec,"150x45, 8 controls"
+dlg:Pchapp32.dll:25022,dialog,Pchapp32.dll,25022,Form Designer Warning,spec,"120x60, 4 controls"
+dlg:Pchapp32.dll:25023,dialog,Pchapp32.dll,25023,User Defined Paper Size,spec,"150x45, 8 controls"
+dlg:Pchapp32.dll:25027,dialog,Pchapp32.dll,25027,Open Picture,spec,"351x159, 16 controls"
+dlg:Pchapp32.dll:25030,dialog,Pchapp32.dll,25030,Insert Data Object,spec,"338x118, 5 controls"
+dlg:Pchapp32.dll:25031,dialog,Pchapp32.dll,25031,Line Object Properties,spec,"288x93, 24 controls"
+dlg:Pchapp32.dll:25032,dialog,Pchapp32.dll,25032,Group Object Properties,spec,"430x230, 48 controls"
+dlg:Pchapp32.dll:25033,dialog,Pchapp32.dll,25033,Number Formatting,spec,"160x70, 5 controls"
+dlg:Pchapp32.dll:25034,dialog,Pchapp32.dll,25034,Font,spec,"298x192, 21 controls"
+dlg:Pchapp32.dll:25035,dialog,Pchapp32.dll,25035,Copy Report to Excel,spec,"397x306, 19 controls"
+dlg:Pchapp32.dll:25036,dialog,Pchapp32.dll,25036,Print Forms: ,spec,"290x167, 7 controls"
+dlg:Pchapp32.dll:25037,dialog,Pchapp32.dll,25037,Preview Forms: ,spec,"290x167, 7 controls"
+dlg:Pchapp32.dll:25038,dialog,Pchapp32.dll,25038,Copy Report to Excel,spec,"397x156, 14 controls"
+dlg:Pchapp32.dll:25040,dialog,Pchapp32.dll,25040,Find ,spec,"210x60, 6 controls"
+dlg:pawlegacy.dll:1025,dialog,pawlegacy.dll,1025,Open,spec,"402x154, 15 controls"
+dlg:pawlegacy.dll:1078,dialog,pawlegacy.dll,1078,Figtree,spec,"300x140, 13 controls"
+dlg:pawlegacy.dll:1079,dialog,pawlegacy.dll,1079,Figtree,spec,"300x169, 11 controls"
+dlg:pawlegacy.dll:1080,dialog,pawlegacy.dll,1080,Figtree,spec,"300x148, 11 controls"
+dlg:pawlegacy.dll:1081,dialog,pawlegacy.dll,1081,Figtree,spec,"300x140, 11 controls"
+dlg:pawlegacy.dll:1082,dialog,pawlegacy.dll,1082,Figtree,spec,"300x140, 11 controls"
+dlg:pawlegacy.dll:110,dialog,pawlegacy.dll,110,Change System Date,spec,"173x70, 5 controls"
+dlg:pawlegacy.dll:111,dialog,pawlegacy.dll,111,About Figtree,spec,"387x286, 8 controls"
+dlg:pawlegacy.dll:112,dialog,pawlegacy.dll,112,Product License Agreement,spec,"387x309, 5 controls"
+dlg:pawlegacy.dll:11227,dialog,pawlegacy.dll,11227,Update Company To,spec,"310x110, 5 controls"
+dlg:pawlegacy.dll:11228,dialog,pawlegacy.dll,11228,Open Company As,spec,"340x143, 8 controls"
+dlg:pawlegacy.dll:138,dialog,pawlegacy.dll,138,General Journal Entry,spec,"559x291, 31 controls"
+dlg:pawlegacy.dll:139,dialog,pawlegacy.dll,139,Payments,spec,"620x278, 75 controls"
+dlg:pawlegacy.dll:140,dialog,pawlegacy.dll,140,Receipts,spec,"613x274, 76 controls"
+dlg:pawlegacy.dll:141,dialog,pawlegacy.dll,141,Purchases/Receive Inventory,spec,"623x298, 95 controls"
+dlg:pawlegacy.dll:142,dialog,pawlegacy.dll,142,Sales/Invoicing,spec,"623x291, 109 controls"
+dlg:pawlegacy.dll:143,dialog,pawlegacy.dll,143,Payroll Entry,spec,"613x295, 58 controls"
+dlg:pawlegacy.dll:144,dialog,pawlegacy.dll,144,Terms Information,spec,"173x64, 10 controls"
+dlg:pawlegacy.dll:145,dialog,pawlegacy.dll,145,Inventory Adjustments,spec,"330x180, 36 controls"
+dlg:pawlegacy.dll:147,dialog,pawlegacy.dll,147,Void Existing Checks,spec,"354x158, 8 controls"
+dlg:pawlegacy.dll:148,dialog,pawlegacy.dll,148,Purchase Orders,spec,"560x275, 73 controls"
+dlg:pawlegacy.dll:149,dialog,pawlegacy.dll,149,Sales Orders,spec,"560x275, 81 controls"
+dlg:pawlegacy.dll:150,dialog,pawlegacy.dll,150,Quotes,spec,"623x280, 80 controls"
+dlg:pawlegacy.dll:151,dialog,pawlegacy.dll,151,Convert Quote,spec,"290x75, 9 controls"
+dlg:pawlegacy.dll:152,dialog,pawlegacy.dll,152,Set Up Accounting Periods,spec,"368x171, 20 controls"
+dlg:pawlegacy.dll:153,dialog,pawlegacy.dll,153,General Ledger Defaults,spec,"330x212, 11 controls"
+dlg:pawlegacy.dll:154,dialog,pawlegacy.dll,154,Find on Report,spec,"263x106, 11 controls"
+dlg:pawlegacy.dll:155,dialog,pawlegacy.dll,155,Report Groups,spec,"328x188, 16 controls"
+dlg:pawlegacy.dll:160,dialog,pawlegacy.dll,160,Credit Memos,spec,"623x291, 83 controls"
+dlg:pawlegacy.dll:161,dialog,pawlegacy.dll,161,Vendor Credit Memos,spec,"623x278, 70 controls"
+dlg:pawlegacy.dll:162,dialog,pawlegacy.dll,162,Proposals,spec,"580x275, 82 controls"
+dlg:pawlegacy.dll:176,dialog,pawlegacy.dll,176,Maintain Inventory Items,spec,"464x295, 151 controls"
+dlg:pawlegacy.dll:179,dialog,pawlegacy.dll,179,Purchase Order Transactions Found,spec,"220x155, 5 controls"
+dlg:pawlegacy.dll:180,dialog,pawlegacy.dll,180,Report Styles,spec,"376x228, 16 controls"
+dlg:pawlegacy.dll:188,dialog,pawlegacy.dll,188,About to Print Checks,spec,"175x44, 6 controls"
+dlg:pawlegacy.dll:191,dialog,pawlegacy.dll,191,Select a Cash Account,spec,"185x62, 5 controls"
+dlg:pawlegacy.dll:193,dialog,pawlegacy.dll,193,Maintain Global Options,spec,"443x260, 93 controls"
+dlg:pawlegacy.dll:199,dialog,pawlegacy.dll,199,About to Print Invoices,spec,"200x80, 4 controls"
+dlg:pawlegacy.dll:2008,dialog,pawlegacy.dll,2008,Create a New Company - Subsidiary Company Passwords,spec,"409x160, 4 controls"
+dlg:pawlegacy.dll:201,dialog,pawlegacy.dll,201,Note,spec,"420x214, 26 controls"
+dlg:pawlegacy.dll:2011,dialog,pawlegacy.dll,2011,&Passwords,spec,"350x120, 1 controls"
+dlg:pawlegacy.dll:2012,dialog,pawlegacy.dll,2012,Co&mpanies,spec,"350x120, 8 controls"
+dlg:pawlegacy.dll:2014,dialog,pawlegacy.dll,2014,Create a New Company - Subsidiary Companies,spec,"409x160, 10 controls"
+dlg:pawlegacy.dll:202,dialog,pawlegacy.dll,202,Labor Distribution to Jobs,spec,"500x400, 22 controls"
+dlg:pawlegacy.dll:203,dialog,pawlegacy.dll,203,Raise History,spec,"460x175, 12 controls"
+dlg:pawlegacy.dll:206,dialog,pawlegacy.dll,206,About to Print Checks,spec,"222x68, 9 controls"
+dlg:pawlegacy.dll:210,dialog,pawlegacy.dll,210,Log In,spec,"210x94, 8 controls"
+dlg:pawlegacy.dll:211,dialog,pawlegacy.dll,211,Calculate Adjusted Gross,spec,"400x252, 7 controls"
+dlg:pawlegacy.dll:216,dialog,pawlegacy.dll,216,Finance Charges Report,spec,"213x89, 19 controls"
+dlg:pawlegacy.dll:217,dialog,pawlegacy.dll,217,Data Integrity Check/Repair,spec,"320x240, 30 controls"
+dlg:pawlegacy.dll:218,dialog,pawlegacy.dll,218,Data File Statistics,spec,"280x300, 6 controls"
+dlg:pawlegacy.dll:219,dialog,pawlegacy.dll,219,Error Detected on Customer Invoice,spec,"220x200, 65 controls"
+dlg:pawlegacy.dll:2201,dialog,pawlegacy.dll,2201,Technical Support,spec,"326x293, 45 controls"
+dlg:pawlegacy.dll:222,dialog,pawlegacy.dll,222,,spec,"273x69, 5 controls"
+dlg:pawlegacy.dll:228,dialog,pawlegacy.dll,228,Account Reconciliation,spec,"635x253, 82 controls"
+dlg:pawlegacy.dll:230,dialog,pawlegacy.dll,230,,spec,"385x165, 16 controls"
+dlg:pawlegacy.dll:236,dialog,pawlegacy.dll,236,Print Forms 1099,spec,"188x94, 11 controls"
+dlg:pawlegacy.dll:2437,dialog,pawlegacy.dll,2437,Archive Company,spec,"416x158, 10 controls"
+dlg:pawlegacy.dll:2438,dialog,pawlegacy.dll,2438,Back Up Company,spec,"257x139, 12 controls"
+dlg:pawlegacy.dll:2439,dialog,pawlegacy.dll,2439,Open Archived Company,spec,"374x150, 9 controls"
+dlg:pawlegacy.dll:244,dialog,pawlegacy.dll,244,Post,spec,"200x158, 14 controls"
+dlg:pawlegacy.dll:2440,dialog,pawlegacy.dll,2440,Figtree Trial Version,spec,"360x145, 6 controls"
+dlg:pawlegacy.dll:2448,dialog,pawlegacy.dll,2448,Figtree,spec,"268x93, 8 controls"
+dlg:pawlegacy.dll:245,dialog,pawlegacy.dll,245,,spec,"392x230, 3 controls"
+dlg:pawlegacy.dll:2451,dialog,pawlegacy.dll,2451,Back Up Company,spec,"257x157, 13 controls"
+dlg:pawlegacy.dll:2452,dialog,pawlegacy.dll,2452,Back Up Company,spec,"257x139, 12 controls"
+dlg:pawlegacy.dll:248,dialog,pawlegacy.dll,248,Posting Method,spec,"308x104, 11 controls"
+dlg:pawlegacy.dll:249,dialog,pawlegacy.dll,249,Accounting Method,spec,"308x104, 9 controls"
+dlg:pawlegacy.dll:250,dialog,pawlegacy.dll,250,Warning,spec,"200x98, 6 controls"
+dlg:pawlegacy.dll:251,dialog,pawlegacy.dll,251,Copying Company,spec,"252x156, 19 controls"
+dlg:pawlegacy.dll:252,dialog,pawlegacy.dll,252,Step 2 of 3 - Copy Company Defaults,spec,"368x164, 9 controls"
+dlg:pawlegacy.dll:253,dialog,pawlegacy.dll,253,Options - Select Information,spec,"328x175, 29 controls"
+dlg:pawlegacy.dll:254,dialog,pawlegacy.dll,254,Retained Earnings,spec,"237x93, 6 controls"
+dlg:pawlegacy.dll:256,dialog,pawlegacy.dll,256,Convert Company,spec,"263x134, 6 controls"
+dlg:pawlegacy.dll:2596,dialog,pawlegacy.dll,2596,Figtree,spec,"300x115, 13 controls"
+dlg:pawlegacy.dll:264,dialog,pawlegacy.dll,264,Initial Payroll Field Setup,spec,"300x140, 30 controls"
+dlg:pawlegacy.dll:265,dialog,pawlegacy.dll,265,Employee Defaults,spec,"440x212, 72 controls"
+dlg:pawlegacy.dll:27440,dialog,pawlegacy.dll,27440,Serial Number Entry,spec,"264x290, 15 controls"
+dlg:pawlegacy.dll:27441,dialog,pawlegacy.dll,27441,Serial Number Selection,spec,"264x290, 10 controls"
+dlg:pawlegacy.dll:276,dialog,pawlegacy.dll,276,Warning,spec,"192x98, 5 controls"
+dlg:pawlegacy.dll:277,dialog,pawlegacy.dll,277,Select Period,spec,"165x115, 4 controls"
+dlg:pawlegacy.dll:278,dialog,pawlegacy.dll,278,Calculate Finance Charges,spec,"289x99, 12 controls"
+dlg:pawlegacy.dll:279,dialog,pawlegacy.dll,279,Apply Finance Charges,spec,"349x129, 20 controls"
+dlg:pawlegacy.dll:280,dialog,pawlegacy.dll,280,Finance Charge Report Selection,spec,"268x101, 13 controls"
+dlg:pawlegacy.dll:281,dialog,pawlegacy.dll,281,Enter New Account,spec,"278x85, 9 controls"
+dlg:pawlegacy.dll:282,dialog,pawlegacy.dll,282,Chart of Accounts Beginning Balances,spec,"405x215, 23 controls"
+dlg:pawlegacy.dll:284,dialog,pawlegacy.dll,284,Open,spec,"273x146, 15 controls"
+dlg:pawlegacy.dll:285,dialog,pawlegacy.dll,285,Find,spec,"210x60, 6 controls"
+dlg:pawlegacy.dll:286,dialog,pawlegacy.dll,286,Payment Manager,spec,"405x237, 55 controls"
+dlg:pawlegacy.dll:287,dialog,pawlegacy.dll,287,Payment Selections,spec,"230x220, 20 controls"
+dlg:pawlegacy.dll:288,dialog,pawlegacy.dll,288,Inventory Beginning Balances,spec,"412x181, 23 controls"
+dlg:pawlegacy.dll:289,dialog,pawlegacy.dll,289,Job Beginning Balances,spec,"365x195, 26 controls"
+dlg:pawlegacy.dll:290,dialog,pawlegacy.dll,290,Customer Beginning Balances,spec,"413x200, 27 controls"
+dlg:pawlegacy.dll:291,dialog,pawlegacy.dll,291,Vendor Beginning Balances,spec,"413x200, 27 controls"
+dlg:pawlegacy.dll:292,dialog,pawlegacy.dll,292,Change Accounting Period,spec,"237x92, 10 controls"
+dlg:pawlegacy.dll:293,dialog,pawlegacy.dll,293,About to Print Purchase Orders,spec,"200x80, 6 controls"
+dlg:pawlegacy.dll:294,dialog,pawlegacy.dll,294,How to Return to the Checklist,spec,"282x205, 2 controls"
+dlg:pawlegacy.dll:295,dialog,pawlegacy.dll,295,Collection Manager,spec,"405x237, 52 controls"
+dlg:pawlegacy.dll:296,dialog,pawlegacy.dll,296,Collection Selections,spec,"230x220, 20 controls"
+dlg:pawlegacy.dll:298,dialog,pawlegacy.dll,298,Employee Beginning Balances,spec,"419x199, 26 controls"
+dlg:pawlegacy.dll:299,dialog,pawlegacy.dll,299,Convert Quote,spec,"290x63, 8 controls"
+dlg:pawlegacy.dll:302,dialog,pawlegacy.dll,302,Delete Recurring,spec,"254x110, 9 controls"
+dlg:pawlegacy.dll:303,dialog,pawlegacy.dll,303,Change Recurring,spec,"254x110, 9 controls"
+dlg:pawlegacy.dll:306,dialog,pawlegacy.dll,306,Job Beginning Balances,spec,"355x195, 26 controls"
+dlg:pawlegacy.dll:307,dialog,pawlegacy.dll,307,Financial Manager,spec,"423x215, 74 controls"
+dlg:pawlegacy.dll:308,dialog,pawlegacy.dll,308,Open an Existing Company,spec,"374x150, 8 controls"
+dlg:pawlegacy.dll:330,dialog,pawlegacy.dll,330,Figtree,spec,"530x62, 5 controls"
+dlg:pawlegacy.dll:331,dialog,pawlegacy.dll,331,Figtree Complete Import Defaults,spec,"328x80, 12 controls"
+dlg:pawlegacy.dll:332,dialog,pawlegacy.dll,332,Quicken Import - Part 1 of 6,spec,"300x140, 5 controls"
+dlg:pawlegacy.dll:333,dialog,pawlegacy.dll,333,Quicken Import - Part 2 of 6,spec,"375x170, 10 controls"
+dlg:pawlegacy.dll:334,dialog,pawlegacy.dll,334,Quicken Import - Part 3 of 6,spec,"280x160, 7 controls"
+dlg:pawlegacy.dll:335,dialog,pawlegacy.dll,335,Quicken Import - Part 4 of 6,spec,"280x160, 6 controls"
+dlg:pawlegacy.dll:336,dialog,pawlegacy.dll,336,Quicken Import - Part 5 of 6,spec,"280x160, 6 controls"
+dlg:pawlegacy.dll:337,dialog,pawlegacy.dll,337,Quicken Import - Part 6 of 6,spec,"280x160, 6 controls"
+dlg:pawlegacy.dll:339,dialog,pawlegacy.dll,339,Figtree,spec,"285x145, 7 controls"
+dlg:pawlegacy.dll:340,dialog,pawlegacy.dll,340,Figtree,spec,"285x145, 7 controls"
+dlg:pawlegacy.dll:341,dialog,pawlegacy.dll,341,Update User-Maintained Payroll Formulas,spec,"350x187, 5 controls"
+dlg:pawlegacy.dll:342,dialog,pawlegacy.dll,342,Figtree,spec,"285x153, 8 controls"
+dlg:pawlegacy.dll:344,dialog,pawlegacy.dll,344,Figtree Payroll Solutions,spec,"305x175, 8 controls"
+dlg:pawlegacy.dll:348,dialog,pawlegacy.dll,348,Explore a Sample Company,spec,"373x150, 18 controls"
+dlg:pawlegacy.dll:353,dialog,pawlegacy.dll,353,Initial Payroll Field Setup,spec,"300x140, 21 controls"
+dlg:pawlegacy.dll:360,dialog,pawlegacy.dll,360,Print Reports,spec,"350x170, 6 controls"
+dlg:pawlegacy.dll:361,dialog,pawlegacy.dll,361,Purge Transactions,spec,"250x155, 14 controls"
+dlg:pawlegacy.dll:362,dialog,pawlegacy.dll,362,Close Year,spec,"212x163, 11 controls"
+dlg:pawlegacy.dll:363,dialog,pawlegacy.dll,363,Convert Quote,spec,"290x87, 10 controls"
+dlg:pawlegacy.dll:380,dialog,pawlegacy.dll,380,Integrity Checker,spec,"212x143, 10 controls"
+dlg:pawlegacy.dll:381,dialog,pawlegacy.dll,381,Receive Payment,spec,"508x164, 29 controls"
+dlg:pawlegacy.dll:387,dialog,pawlegacy.dll,387,More Window,spec,"200x116, 6 controls"
+dlg:pawlegacy.dll:391,dialog,pawlegacy.dll,391,Maintain Inventory Items,spec,"464x295, 147 controls"
+dlg:pawlegacy.dll:400,dialog,pawlegacy.dll,400,Create Event,spec,"325x210, 44 controls"
+dlg:pawlegacy.dll:403,dialog,pawlegacy.dll,403,Event Log,spec,"375x172, 20 controls"
+dlg:pawlegacy.dll:404,dialog,pawlegacy.dll,404,Filter Selection,spec,"390x178, 29 controls"
+dlg:pawlegacy.dll:406,dialog,pawlegacy.dll,406,Create Recurring Event,spec,"267x81, 10 controls"
+dlg:pawlegacy.dll:407,dialog,pawlegacy.dll,407,Change Recurring Event,spec,"240x119, 14 controls"
+dlg:pawlegacy.dll:408,dialog,pawlegacy.dll,408,Erase Recurring Event,spec,"257x95, 11 controls"
+dlg:pawlegacy.dll:409,dialog,pawlegacy.dll,409,Select for Payment - Filter Selection,spec,"243x229, 27 controls"
+dlg:pawlegacy.dll:41,dialog,pawlegacy.dll,41,,spec,"500x300, 0 controls"
+dlg:pawlegacy.dll:410,dialog,pawlegacy.dll,410,Select For Payment,spec,"414x239, 33 controls"
+dlg:pawlegacy.dll:411,dialog,pawlegacy.dll,411,Invoice #,spec,"415x190, 23 controls"
+dlg:pawlegacy.dll:412,dialog,pawlegacy.dll,412,Reimbursable Expense,spec,"375x250, 62 controls"
+dlg:pawlegacy.dll:414,dialog,pawlegacy.dll,414,Action Items and Event Log Options,spec,"346x203, 26 controls"
+dlg:pawlegacy.dll:415,dialog,pawlegacy.dll,415,Action Items,spec,"419x231, 29 controls"
+dlg:pawlegacy.dll:416,dialog,pawlegacy.dll,416,Vendor Defaults,spec,"370x212, 76 controls"
+dlg:pawlegacy.dll:417,dialog,pawlegacy.dll,417,Customer Defaults,spec,"410x212, 108 controls"
+dlg:pawlegacy.dll:419,dialog,pawlegacy.dll,419,Job Defaults,spec,"384x206, 54 controls"
+dlg:pawlegacy.dll:420,dialog,pawlegacy.dll,420,Statement/Invoices Defaults,spec,"308x260, 43 controls"
+dlg:pawlegacy.dll:421,dialog,pawlegacy.dll,421,Select Employees - Filter Selection,spec,"243x215, 25 controls"
+dlg:pawlegacy.dll:422,dialog,pawlegacy.dll,422,Select Employees to Pay,spec,"432x237, 30 controls"
+dlg:pawlegacy.dll:423,dialog,pawlegacy.dll,423,Select Employees to Pay - Detail,spec,"420x243, 20 controls"
+dlg:pawlegacy.dll:424,dialog,pawlegacy.dll,424,Set Company Alerts,spec,"440x282, 27 controls"
+dlg:pawlegacy.dll:425,dialog,pawlegacy.dll,425,Save As,spec,"277x110, 8 controls"
+dlg:pawlegacy.dll:427,dialog,pawlegacy.dll,427,Multiple Pricing Levels,spec,"210x110, 17 controls"
+dlg:pawlegacy.dll:428,dialog,pawlegacy.dll,428,Select Import/Export,spec,"330x196, 11 controls"
+dlg:pawlegacy.dll:429,dialog,pawlegacy.dll,429,Figtree Complete Import AR/AP Link Accounts,spec,"260x80, 9 controls"
+dlg:pawlegacy.dll:430,dialog,pawlegacy.dll,430,Select Import/Export,spec,"330x200, 11 controls"
+dlg:pawlegacy.dll:431,dialog,pawlegacy.dll,431,Select a Report or Form,spec,"628x386, 55 controls"
+dlg:pawlegacy.dll:432,dialog,pawlegacy.dll,432,Select a Report,spec,"404x222, 26 controls"
+dlg:pawlegacy.dll:433,dialog,pawlegacy.dll,433,"Copy Reports, Financial Statements & Letter Templates",spec,"331x226, 17 controls"
+dlg:pawlegacy.dll:435,dialog,pawlegacy.dll,435,Open,spec,"268x134, 11 controls"
+dlg:pawlegacy.dll:440,dialog,pawlegacy.dll,440,Text,spec,"310x116, 13 controls"
+dlg:pawlegacy.dll:441,dialog,pawlegacy.dll,441,Insert Special Code,spec,"280x120, 5 controls"
+dlg:pawlegacy.dll:442,dialog,pawlegacy.dll,442,Column Title,spec,"335x186, 9 controls"
+dlg:pawlegacy.dll:443,dialog,pawlegacy.dll,443,Column Description,spec,"408x178, 61 controls"
+dlg:pawlegacy.dll:444,dialog,pawlegacy.dll,444,Select Accounts,spec,"348x202, 13 controls"
+dlg:pawlegacy.dll:445,dialog,pawlegacy.dll,445,Line Description,spec,"353x202, 24 controls"
+dlg:pawlegacy.dll:446,dialog,pawlegacy.dll,446,Total,spec,"372x158, 23 controls"
+dlg:pawlegacy.dll:452,dialog,pawlegacy.dll,452,TEView1,spec,"375x223, 73 controls"
+dlg:pawlegacy.dll:453,dialog,pawlegacy.dll,453,TEView2I,spec,"375x223, 68 controls"
+dlg:pawlegacy.dll:454,dialog,pawlegacy.dll,454,TEView3I,spec,"375x223, 68 controls"
+dlg:pawlegacy.dll:455,dialog,pawlegacy.dll,455,ARView5I,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:456,dialog,pawlegacy.dll,456,ARView11I,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:457,dialog,pawlegacy.dll,457,IVView6I,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:458,dialog,pawlegacy.dll,458,ATView2I,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:459,dialog,pawlegacy.dll,459,ATView3I,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:460,dialog,pawlegacy.dll,460,ATView4I,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:461,dialog,pawlegacy.dll,461,GLView4I,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:462,dialog,pawlegacy.dll,462,IVView7I,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:463,dialog,pawlegacy.dll,463,ARView12I,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:464,dialog,pawlegacy.dll,464,ARView13I,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:465,dialog,pawlegacy.dll,465,ARView14I,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:466,dialog,pawlegacy.dll,466,ATView5I,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:467,dialog,pawlegacy.dll,467,GLView1,spec,"375x223, 72 controls"
+dlg:pawlegacy.dll:468,dialog,pawlegacy.dll,468,ATView6I,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:469,dialog,pawlegacy.dll,469,ATView7I,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:470,dialog,pawlegacy.dll,470,IVView8,spec,"375x223, 66 controls"
+dlg:pawlegacy.dll:471,dialog,pawlegacy.dll,471,ATView8I,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:472,dialog,pawlegacy.dll,472,ATView9I,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:473,dialog,pawlegacy.dll,473,IVView8I,spec,"375x223, 66 controls"
+dlg:pawlegacy.dll:474,dialog,pawlegacy.dll,474,IVView9,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:475,dialog,pawlegacy.dll,475,IVView9i,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:476,dialog,pawlegacy.dll,476,IVView12,spec,"375x223, 66 controls"
+dlg:pawlegacy.dll:500,dialog,pawlegacy.dll,500,,spec,"375x223, 58 controls"
+dlg:pawlegacy.dll:501,dialog,pawlegacy.dll,501,,spec,"499x337, 50 controls"
+dlg:pawlegacy.dll:502,dialog,pawlegacy.dll,502,,spec,"328x216, 30 controls"
+dlg:pawlegacy.dll:503,dialog,pawlegacy.dll,503,ARView1,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:504,dialog,pawlegacy.dll,504,ARView1I,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:505,dialog,pawlegacy.dll,505,ARView2,spec,"375x223, 72 controls"
+dlg:pawlegacy.dll:506,dialog,pawlegacy.dll,506,ARView2I,spec,"375x223, 68 controls"
+dlg:pawlegacy.dll:507,dialog,pawlegacy.dll,507,ARView3,spec,"375x223, 67 controls"
+dlg:pawlegacy.dll:508,dialog,pawlegacy.dll,508,ARView3I,spec,"375x223, 68 controls"
+dlg:pawlegacy.dll:509,dialog,pawlegacy.dll,509,ARView4,spec,"375x223, 67 controls"
+dlg:pawlegacy.dll:510,dialog,pawlegacy.dll,510,ARView5,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:511,dialog,pawlegacy.dll,511,ARView6,spec,"375x223, 67 controls"
+dlg:pawlegacy.dll:512,dialog,pawlegacy.dll,512,APView1,spec,"375x223, 65 controls"
+dlg:pawlegacy.dll:513,dialog,pawlegacy.dll,513,APView1I,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:514,dialog,pawlegacy.dll,514,APView2,spec,"375x223, 70 controls"
+dlg:pawlegacy.dll:515,dialog,pawlegacy.dll,515,ARView2I,spec,"375x223, 68 controls"
+dlg:pawlegacy.dll:516,dialog,pawlegacy.dll,516,APView3,spec,"375x223, 67 controls"
+dlg:pawlegacy.dll:517,dialog,pawlegacy.dll,517,ARView3I,spec,"375x223, 68 controls"
+dlg:pawlegacy.dll:518,dialog,pawlegacy.dll,518,APView4,spec,"375x223, 67 controls"
+dlg:pawlegacy.dll:519,dialog,pawlegacy.dll,519,PRView1,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:520,dialog,pawlegacy.dll,520,PRView1,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:522,dialog,pawlegacy.dll,522,PRView2I,spec,"375x223, 68 controls"
+dlg:pawlegacy.dll:523,dialog,pawlegacy.dll,523,PRView3,spec,"375x223, 70 controls"
+dlg:pawlegacy.dll:524,dialog,pawlegacy.dll,524,PRView4,spec,"375x223, 64 controls"
+dlg:pawlegacy.dll:525,dialog,pawlegacy.dll,525,PRView5,spec,"375x223, 67 controls"
+dlg:pawlegacy.dll:527,dialog,pawlegacy.dll,527,PRView8I,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:528,dialog,pawlegacy.dll,528,PRView9I,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:529,dialog,pawlegacy.dll,529,PRView7,spec,"375x223, 71 controls"
+dlg:pawlegacy.dll:530,dialog,pawlegacy.dll,530,GLView1,spec,"375x223, 80 controls"
+dlg:pawlegacy.dll:531,dialog,pawlegacy.dll,531,GLView1I,spec,"375x223, 61 controls"
+dlg:pawlegacy.dll:533,dialog,pawlegacy.dll,533,GLView2I,spec,"375x223, 66 controls"
+dlg:pawlegacy.dll:534,dialog,pawlegacy.dll,534,GLView3,spec,"375x223, 69 controls"
+dlg:pawlegacy.dll:535,dialog,pawlegacy.dll,535,GLVIEWGL,spec,"375x223, 79 controls"
+dlg:pawlegacy.dll:536,dialog,pawlegacy.dll,536,GLView6,spec,"375x223, 68 controls"
+dlg:pawlegacy.dll:537,dialog,pawlegacy.dll,537,GLView7I,spec,"375x223, 67 controls"
+dlg:pawlegacy.dll:538,dialog,pawlegacy.dll,538,GLView8,spec,"375x223, 67 controls"
+dlg:pawlegacy.dll:540,dialog,pawlegacy.dll,540,IVView1,spec,"375x223, 69 controls"
+dlg:pawlegacy.dll:541,dialog,pawlegacy.dll,541,IVView1I,spec,"375x223, 66 controls"
+dlg:pawlegacy.dll:542,dialog,pawlegacy.dll,542,IVView2,spec,"375x223, 68 controls"
+dlg:pawlegacy.dll:543,dialog,pawlegacy.dll,543,IVView2I,spec,"375x223, 66 controls"
+dlg:pawlegacy.dll:544,dialog,pawlegacy.dll,544,IVView3,spec,"375x223, 67 controls"
+dlg:pawlegacy.dll:545,dialog,pawlegacy.dll,545,IVView3I,spec,"375x223, 66 controls"
+dlg:pawlegacy.dll:546,dialog,pawlegacy.dll,546,IVView4,spec,"375x223, 65 controls"
+dlg:pawlegacy.dll:547,dialog,pawlegacy.dll,547,IVView10I,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:548,dialog,pawlegacy.dll,548,IVView11,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:550,dialog,pawlegacy.dll,550,JCView1,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:551,dialog,pawlegacy.dll,551,JCView1I,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:552,dialog,pawlegacy.dll,552,JCView2,spec,"375x223, 72 controls"
+dlg:pawlegacy.dll:553,dialog,pawlegacy.dll,553,BRView1,spec,"375x223, 70 controls"
+dlg:pawlegacy.dll:555,dialog,pawlegacy.dll,555,JCView4,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:556,dialog,pawlegacy.dll,556,JCView5,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:557,dialog,pawlegacy.dll,557,JCView6,spec,"375x223, 65 controls"
+dlg:pawlegacy.dll:558,dialog,pawlegacy.dll,558,JCView4I,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:559,dialog,pawlegacy.dll,559,Align Form,spec,"250x113, 16 controls"
+dlg:pawlegacy.dll:560,dialog,pawlegacy.dll,560,FRMinv,spec,"505x337, 81 controls"
+dlg:pawlegacy.dll:561,dialog,pawlegacy.dll,561,FRMqut,spec,"505x337, 73 controls"
+dlg:pawlegacy.dll:562,dialog,pawlegacy.dll,562,FRMstm,spec,"505x337, 81 controls"
+dlg:pawlegacy.dll:563,dialog,pawlegacy.dll,563,FRMclab,spec,"505x337, 78 controls"
+dlg:pawlegacy.dll:564,dialog,pawlegacy.dll,564,FRMcol,spec,"505x337, 75 controls"
+dlg:pawlegacy.dll:565,dialog,pawlegacy.dll,565,FRMmapc,spec,"505x337, 65 controls"
+dlg:pawlegacy.dll:566,dialog,pawlegacy.dll,566,FRMpo,spec,"505x337, 65 controls"
+dlg:pawlegacy.dll:567,dialog,pawlegacy.dll,567,FRM1099,spec,"505x337, 64 controls"
+dlg:pawlegacy.dll:568,dialog,pawlegacy.dll,568,FRMvlab,spec,"505x337, 76 controls"
+dlg:pawlegacy.dll:569,dialog,pawlegacy.dll,569,FRMprc,spec,"505x337, 65 controls"
+dlg:pawlegacy.dll:570,dialog,pawlegacy.dll,570,FRMstqp,spec,"499x337, 66 controls"
+dlg:pawlegacy.dll:571,dialog,pawlegacy.dll,571,FRM940,spec,"499x337, 58 controls"
+dlg:pawlegacy.dll:572,dialog,pawlegacy.dll,572,FRM941,spec,"499x337, 61 controls"
+dlg:pawlegacy.dll:573,dialog,pawlegacy.dll,573,FRMw2,spec,"499x337, 54 controls"
+dlg:pawlegacy.dll:574,dialog,pawlegacy.dll,574,FRMw3,spec,"499x337, 57 controls"
+dlg:pawlegacy.dll:575,dialog,pawlegacy.dll,575,FRMelab,spec,"505x337, 57 controls"
+dlg:pawlegacy.dll:576,dialog,pawlegacy.dll,576,Insert Special Code ,spec,"263x125, 6 controls"
+dlg:pawlegacy.dll:577,dialog,pawlegacy.dll,577,Alignment Options,spec,"230x104, 7 controls"
+dlg:pawlegacy.dll:578,dialog,pawlegacy.dll,578,Copy Financial Statement Formats,spec,"270x140, 9 controls"
+dlg:pawlegacy.dll:579,dialog,pawlegacy.dll,579,BRView2,spec,"375x223, 63 controls"
+dlg:pawlegacy.dll:580,dialog,pawlegacy.dll,580,JCView8,spec,"375x223, 67 controls"
+dlg:pawlegacy.dll:581,dialog,pawlegacy.dll,581,JCView7,spec,"375x223, 71 controls"
+dlg:pawlegacy.dll:584,dialog,pawlegacy.dll,584,FRMccm,spec,"505x337, 79 controls"
+dlg:pawlegacy.dll:585,dialog,pawlegacy.dll,585,FRMwtk,spec,"505x337, 73 controls"
+dlg:pawlegacy.dll:586,dialog,pawlegacy.dll,586,FRM1096,spec,"505x337, 68 controls"
+dlg:pawlegacy.dll:5880,dialog,pawlegacy.dll,5880,Replace Serial Number,spec,"250x135, 4 controls"
+dlg:pawlegacy.dll:589,dialog,pawlegacy.dll,589,Import a File,spec,"206x71, 9 controls"
+dlg:pawlegacy.dll:5890,dialog,pawlegacy.dll,5890,License Replace or Add,spec,"310x90, 6 controls"
+dlg:pawlegacy.dll:5895,dialog,pawlegacy.dll,5895,,spec,"230x190, 50 controls"
+dlg:pawlegacy.dll:600,dialog,pawlegacy.dll,600,Edit Status Bar Text,spec,"301x55, 8 controls"
+dlg:pawlegacy.dll:602,dialog,pawlegacy.dll,602,APView5,spec,"375x223, 70 controls"
+dlg:pawlegacy.dll:603,dialog,pawlegacy.dll,603,APView5,spec,"375x223, 70 controls"
+dlg:pawlegacy.dll:604,dialog,pawlegacy.dll,604,ARView8,spec,"375x223, 64 controls"
+dlg:pawlegacy.dll:605,dialog,pawlegacy.dll,605,APView6,spec,"375x223, 67 controls"
+dlg:pawlegacy.dll:606,dialog,pawlegacy.dll,606,ARView9,spec,"375x223, 67 controls"
+dlg:pawlegacy.dll:607,dialog,pawlegacy.dll,607,APView5I,spec,"375x223, 68 controls"
+dlg:pawlegacy.dll:608,dialog,pawlegacy.dll,608,ARVIEW7I,spec,"375x223, 68 controls"
+dlg:pawlegacy.dll:609,dialog,pawlegacy.dll,609,ATView1,spec,"375x223, 66 controls"
+dlg:pawlegacy.dll:610,dialog,pawlegacy.dll,610,ARView10,spec,"375x223, 67 controls"
+dlg:pawlegacy.dll:611,dialog,pawlegacy.dll,611,APView8,spec,"375x223, 67 controls"
+dlg:pawlegacy.dll:617,dialog,pawlegacy.dll,617,JCView5I,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:618,dialog,pawlegacy.dll,618,PRView10I,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:619,dialog,pawlegacy.dll,619,ARView15,spec,"375x223, 68 controls"
+dlg:pawlegacy.dll:620,dialog,pawlegacy.dll,620,ARView10,spec,"375x223, 68 controls"
+dlg:pawlegacy.dll:621,dialog,pawlegacy.dll,621,FTView1,spec,"375x223, 68 controls"
+dlg:pawlegacy.dll:622,dialog,pawlegacy.dll,622,IVView13,spec,"375x223, 66 controls"
+dlg:pawlegacy.dll:623,dialog,pawlegacy.dll,623,APView11,spec,"375x223, 65 controls"
+dlg:pawlegacy.dll:624,dialog,pawlegacy.dll,624,APView12I,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:625,dialog,pawlegacy.dll,625,APView13,spec,"375x223, 66 controls"
+dlg:pawlegacy.dll:626,dialog,pawlegacy.dll,626,GLView9,spec,"375x223, 69 controls"
+dlg:pawlegacy.dll:627,dialog,pawlegacy.dll,627,ARView17,spec,"375x223, 58 controls"
+dlg:pawlegacy.dll:628,dialog,pawlegacy.dll,628,ARView17I,spec,"375x223, 60 controls"
+dlg:pawlegacy.dll:667,dialog,pawlegacy.dll,667,Verification,spec,"238x146, 6 controls"
+dlg:pawlegacy.dll:7056,dialog,pawlegacy.dll,7056,Figtree,spec,"190x80, 2 controls"
+dlg:pawlegacy.dll:7057,dialog,pawlegacy.dll,7057,Figtree,spec,"240x65, 4 controls"
+dlg:pawlegacy.dll:7076,dialog,pawlegacy.dll,7076,Register Tax Service,spec,"389x202, 19 controls"
+dlg:pawlegacy.dll:728,dialog,pawlegacy.dll,728,FRMso,spec,"505x337, 83 controls"
+dlg:pawlegacy.dll:729,dialog,pawlegacy.dll,729,Markup of Invoice Items,spec,"250x188, 30 controls"
+dlg:pawlegacy.dll:730,dialog,pawlegacy.dll,730,Figtree,spec,"350x160, 50 controls"
+dlg:pawlegacy.dll:731,dialog,pawlegacy.dll,731,Accounting Behind the Screens,spec,"389x214, 21 controls"
+dlg:pawlegacy.dll:732,dialog,pawlegacy.dll,732,Warning,spec,"200x90, 6 controls"
+dlg:pawlegacy.dll:733,dialog,pawlegacy.dll,733,Maintain Item Prices - Filter Selection,spec,"360x150, 5 controls"
+dlg:pawlegacy.dll:734,dialog,pawlegacy.dll,734,Maintain Item Prices,spec,"402x255, 0 controls"
+dlg:pawlegacy.dll:735,dialog,pawlegacy.dll,735,Find Transactions,spec,"460x292, 23 controls"
+dlg:pawlegacy.dll:736,dialog,pawlegacy.dll,736,Split Transaction,spec,"364x189, 14 controls"
+dlg:pawlegacy.dll:740,dialog,pawlegacy.dll,740,FRMprop,spec,"505x337, 85 controls"
+dlg:pawlegacy.dll:80,dialog,pawlegacy.dll,80,Maintain Company Information,spec,"368x225, 46 controls"
+dlg:pawlegacy.dll:800,dialog,pawlegacy.dll,800,Select Employees - Filter Selection ,spec,"243x241, 28 controls"
+dlg:pawlegacy.dll:8000,dialog,pawlegacy.dll,8000,Restore Wizard - Select Backup File,spec,"410x156, 9 controls"
+dlg:pawlegacy.dll:8001,dialog,pawlegacy.dll,8001,Restore Wizard - Select Company,spec,"410x156, 11 controls"
+dlg:pawlegacy.dll:8002,dialog,pawlegacy.dll,8002,Restore Wizard - Restore Options,spec,"410x156, 7 controls"
+dlg:pawlegacy.dll:8003,dialog,pawlegacy.dll,8003,Restore Wizard - Confirmation,spec,"410x156, 9 controls"
+dlg:pawlegacy.dll:801,dialog,pawlegacy.dll,801,Maintain Memorized Sales Invoices,spec,"623x215, 40 controls"
+dlg:pawlegacy.dll:802,dialog,pawlegacy.dll,802,Maintain Memorized Payments,spec,"620x240, 43 controls"
+dlg:pawlegacy.dll:803,dialog,pawlegacy.dll,803,Maintain Memorized Quotes,spec,"623x215, 40 controls"
+dlg:pawlegacy.dll:804,dialog,pawlegacy.dll,804,Maintain Memorized Purchase Orders,spec,"623x222, 47 controls"
+dlg:pawlegacy.dll:805,dialog,pawlegacy.dll,805,Maintain Memorized General Journal Entries,spec,"559x215, 28 controls"
+dlg:pawlegacy.dll:806,dialog,pawlegacy.dll,806,Display Passwords,spec,"160x146, 8 controls"
+dlg:pawlegacy.dll:808,dialog,pawlegacy.dll,808,Figtree Add-on,spec,"278x63, 6 controls"
+dlg:pawlegacy.dll:811,dialog,pawlegacy.dll,811,Change ID,spec,"266x64, 7 controls"
+dlg:pawlegacy.dll:812,dialog,pawlegacy.dll,812,Back Up Company,spec,"257x122, 11 controls"
+dlg:pawlegacy.dll:813,dialog,pawlegacy.dll,813,BRView3,spec,"375x223, 69 controls"
+dlg:pawlegacy.dll:8130,dialog,pawlegacy.dll,8130,Revisions,spec,"480x250, 12 controls"
+dlg:pawlegacy.dll:817,dialog,pawlegacy.dll,817,Registration Complete,spec,"350x100, 4 controls"
+dlg:pawlegacy.dll:820,dialog,pawlegacy.dll,820,Customize Toolbars,spec,"270x210, 11 controls"
+dlg:pawlegacy.dll:821,dialog,pawlegacy.dll,821,Void Existing Invoice,spec,"310x56, 15 controls"
+dlg:pawlegacy.dll:823,dialog,pawlegacy.dll,823,Register Figtree,spec,"407x220, 25 controls"
+dlg:pawlegacy.dll:829,dialog,pawlegacy.dll,829,Figtree,spec,"308x60, 5 controls"
+dlg:pawlegacy.dll:836,dialog,pawlegacy.dll,836,Select for Deposit,spec,"461x216, 36 controls"
+dlg:pawlegacy.dll:859,dialog,pawlegacy.dll,859, Account Register,spec,"502x245, 26 controls"
+dlg:pawlegacy.dll:860,dialog,pawlegacy.dll,860,Manual Matching,spec,"380x260, 20 controls"
+dlg:pawlegacy.dll:861,dialog,pawlegacy.dll,861,Find,spec,"180x70, 7 controls"
+dlg:pawlegacy.dll:862,dialog,pawlegacy.dll,862,Clear Checks and Bank Credits,spec,"380x120, 16 controls"
+dlg:pawlegacy.dll:863,dialog,pawlegacy.dll,863,Build/Unbuild Assemblies,spec,"520x253, 54 controls"
+dlg:pawlegacy.dll:864,dialog,pawlegacy.dll,864,Item Multi-Packs,spec,"307x263, 27 controls"
+dlg:pawlegacy.dll:865,dialog,pawlegacy.dll,865,Maintain Units/Measures,spec,"375x220, 17 controls"
+dlg:pawlegacy.dll:866,dialog,pawlegacy.dll,866,Create a New Revision,spec,"414x284, 26 controls"
+dlg:pawlegacy.dll:867,dialog,pawlegacy.dll,867,Imported Interest,spec,"319x140, 6 controls"
+dlg:pawlegacy.dll:869,dialog,pawlegacy.dll,869,Autoclearing Records,spec,"250x66, 2 controls"
+dlg:pawlegacy.dll:871,dialog,pawlegacy.dll,871,Select for Electronic Payment - Filter Selection,spec,"243x259, 30 controls"
+dlg:pawlegacy.dll:872,dialog,pawlegacy.dll,872,Select For Electronic Payment,spec,"467x248, 34 controls"
+dlg:pawlegacy.dll:873,dialog,pawlegacy.dll,873,Register Figtree,spec,"407x220, 25 controls"
+dlg:pawlegacy.dll:874,dialog,pawlegacy.dll,874,Register Figtree,spec,"407x220, 23 controls"
+dlg:pawlegacy.dll:875,dialog,pawlegacy.dll,875,Registration Complete,spec,"350x100, 2 controls"
+dlg:pawlegacy.dll:9876,dialog,pawlegacy.dll,9876,Crystal Expiration,spec,"300x65, 7 controls"
+dlg:pawlegacy.dll:IDDLG_SOSHIPTO,dialog,pawlegacy.dll,IDDLG_SOSHIPTO,Ship To Address,spec,"264x145, 17 controls"
+dlg:pawlegacy.dll:SETUP_AR_STAX,dialog,pawlegacy.dll,SETUP_AR_STAX,Inventory Item Tax Types,spec,"215x103, 6 controls"
+dlg:sppeachw.dll:1025,dialog,sppeachw.dll,1025,Open,spec,"402x154, 15 controls"
+dlg:sppeachw.dll:1078,dialog,sppeachw.dll,1078,Figtree,spec,"300x140, 13 controls"
+dlg:sppeachw.dll:1079,dialog,sppeachw.dll,1079,Figtree,spec,"300x169, 11 controls"
+dlg:sppeachw.dll:1080,dialog,sppeachw.dll,1080,Figtree,spec,"300x148, 11 controls"
+dlg:sppeachw.dll:1081,dialog,sppeachw.dll,1081,Figtree,spec,"300x140, 11 controls"
+dlg:sppeachw.dll:1082,dialog,sppeachw.dll,1082,Figtree,spec,"300x140, 11 controls"
+dlg:sppeachw.dll:110,dialog,sppeachw.dll,110,Change System Date,spec,"173x70, 5 controls"
+dlg:sppeachw.dll:111,dialog,sppeachw.dll,111,About Figtree,spec,"387x286, 8 controls"
+dlg:sppeachw.dll:112,dialog,sppeachw.dll,112,Product License Agreement,spec,"387x309, 5 controls"
+dlg:sppeachw.dll:11227,dialog,sppeachw.dll,11227,Update Company To,spec,"310x110, 5 controls"
+dlg:sppeachw.dll:11228,dialog,sppeachw.dll,11228,Open Company As,spec,"340x143, 8 controls"
+dlg:sppeachw.dll:138,dialog,sppeachw.dll,138,General Journal Entry,spec,"559x291, 31 controls"
+dlg:sppeachw.dll:139,dialog,sppeachw.dll,139,Payments,spec,"620x278, 75 controls"
+dlg:sppeachw.dll:140,dialog,sppeachw.dll,140,Receipts,spec,"613x274, 76 controls"
+dlg:sppeachw.dll:141,dialog,sppeachw.dll,141,Purchases/Receive Inventory,spec,"623x298, 95 controls"
+dlg:sppeachw.dll:142,dialog,sppeachw.dll,142,Sales/Invoicing,spec,"623x291, 109 controls"
+dlg:sppeachw.dll:143,dialog,sppeachw.dll,143,Payroll Entry,spec,"613x295, 58 controls"
+dlg:sppeachw.dll:144,dialog,sppeachw.dll,144,Terms Information,spec,"173x64, 10 controls"
+dlg:sppeachw.dll:145,dialog,sppeachw.dll,145,Inventory Adjustments,spec,"330x180, 36 controls"
+dlg:sppeachw.dll:147,dialog,sppeachw.dll,147,Void Existing Checks,spec,"354x158, 8 controls"
+dlg:sppeachw.dll:148,dialog,sppeachw.dll,148,Purchase Orders,spec,"560x275, 73 controls"
+dlg:sppeachw.dll:149,dialog,sppeachw.dll,149,Sales Orders,spec,"560x275, 81 controls"
+dlg:sppeachw.dll:150,dialog,sppeachw.dll,150,Quotes,spec,"623x280, 80 controls"
+dlg:sppeachw.dll:151,dialog,sppeachw.dll,151,Convert Quote,spec,"290x75, 9 controls"
+dlg:sppeachw.dll:152,dialog,sppeachw.dll,152,Set Up Accounting Periods,spec,"368x171, 20 controls"
+dlg:sppeachw.dll:153,dialog,sppeachw.dll,153,General Ledger Defaults,spec,"330x212, 11 controls"
+dlg:sppeachw.dll:154,dialog,sppeachw.dll,154,Find on Report,spec,"263x106, 11 controls"
+dlg:sppeachw.dll:155,dialog,sppeachw.dll,155,Report Groups,spec,"328x188, 16 controls"
+dlg:sppeachw.dll:160,dialog,sppeachw.dll,160,Credit Memos,spec,"623x291, 83 controls"
+dlg:sppeachw.dll:161,dialog,sppeachw.dll,161,Vendor Credit Memos,spec,"623x278, 70 controls"
+dlg:sppeachw.dll:162,dialog,sppeachw.dll,162,Proposals,spec,"580x275, 82 controls"
+dlg:sppeachw.dll:176,dialog,sppeachw.dll,176,Maintain Inventory Items,spec,"464x295, 151 controls"
+dlg:sppeachw.dll:179,dialog,sppeachw.dll,179,Purchase Order Transactions Found,spec,"220x155, 5 controls"
+dlg:sppeachw.dll:180,dialog,sppeachw.dll,180,Report Styles,spec,"376x228, 16 controls"
+dlg:sppeachw.dll:188,dialog,sppeachw.dll,188,About to Print Checks,spec,"175x44, 6 controls"
+dlg:sppeachw.dll:191,dialog,sppeachw.dll,191,Select a Cash Account,spec,"185x62, 5 controls"
+dlg:sppeachw.dll:193,dialog,sppeachw.dll,193,Maintain Global Options,spec,"443x260, 93 controls"
+dlg:sppeachw.dll:199,dialog,sppeachw.dll,199,About to Print Invoices,spec,"200x80, 4 controls"
+dlg:sppeachw.dll:2008,dialog,sppeachw.dll,2008,Create a New Company - Subsidiary Company Passwords,spec,"409x160, 4 controls"
+dlg:sppeachw.dll:201,dialog,sppeachw.dll,201,Note,spec,"420x214, 26 controls"
+dlg:sppeachw.dll:2011,dialog,sppeachw.dll,2011,&Passwords,spec,"350x120, 1 controls"
+dlg:sppeachw.dll:2012,dialog,sppeachw.dll,2012,Co&mpanies,spec,"350x120, 8 controls"
+dlg:sppeachw.dll:2014,dialog,sppeachw.dll,2014,Create a New Company - Subsidiary Companies,spec,"409x160, 10 controls"
+dlg:sppeachw.dll:202,dialog,sppeachw.dll,202,Labor Distribution to Jobs,spec,"500x400, 22 controls"
+dlg:sppeachw.dll:203,dialog,sppeachw.dll,203,Raise History,spec,"460x175, 12 controls"
+dlg:sppeachw.dll:206,dialog,sppeachw.dll,206,About to Print Checks,spec,"222x68, 9 controls"
+dlg:sppeachw.dll:210,dialog,sppeachw.dll,210,Log In,spec,"210x94, 8 controls"
+dlg:sppeachw.dll:211,dialog,sppeachw.dll,211,Calculate Adjusted Gross,spec,"400x252, 7 controls"
+dlg:sppeachw.dll:216,dialog,sppeachw.dll,216,Finance Charges Report,spec,"213x89, 19 controls"
+dlg:sppeachw.dll:217,dialog,sppeachw.dll,217,Data Integrity Check/Repair,spec,"320x240, 30 controls"
+dlg:sppeachw.dll:218,dialog,sppeachw.dll,218,Data File Statistics,spec,"280x300, 6 controls"
+dlg:sppeachw.dll:219,dialog,sppeachw.dll,219,Error Detected on Customer Invoice,spec,"220x200, 65 controls"
+dlg:sppeachw.dll:2201,dialog,sppeachw.dll,2201,Technical Support,spec,"326x293, 45 controls"
+dlg:sppeachw.dll:222,dialog,sppeachw.dll,222,,spec,"273x69, 5 controls"
+dlg:sppeachw.dll:228,dialog,sppeachw.dll,228,Account Reconciliation,spec,"635x253, 82 controls"
+dlg:sppeachw.dll:230,dialog,sppeachw.dll,230,,spec,"385x165, 16 controls"
+dlg:sppeachw.dll:236,dialog,sppeachw.dll,236,Print Forms 1099,spec,"188x94, 11 controls"
+dlg:sppeachw.dll:2437,dialog,sppeachw.dll,2437,Archive Company,spec,"416x158, 10 controls"
+dlg:sppeachw.dll:2438,dialog,sppeachw.dll,2438,Back Up Company,spec,"257x139, 12 controls"
+dlg:sppeachw.dll:2439,dialog,sppeachw.dll,2439,Open Archived Company,spec,"374x150, 9 controls"
+dlg:sppeachw.dll:244,dialog,sppeachw.dll,244,Post,spec,"200x158, 14 controls"
+dlg:sppeachw.dll:2440,dialog,sppeachw.dll,2440,Figtree Trial Version,spec,"360x145, 6 controls"
+dlg:sppeachw.dll:2448,dialog,sppeachw.dll,2448,Figtree,spec,"268x93, 8 controls"
+dlg:sppeachw.dll:245,dialog,sppeachw.dll,245,,spec,"392x230, 3 controls"
+dlg:sppeachw.dll:2451,dialog,sppeachw.dll,2451,Back Up Company,spec,"257x157, 13 controls"
+dlg:sppeachw.dll:2452,dialog,sppeachw.dll,2452,Back Up Company,spec,"257x139, 12 controls"
+dlg:sppeachw.dll:248,dialog,sppeachw.dll,248,Posting Method,spec,"308x104, 11 controls"
+dlg:sppeachw.dll:249,dialog,sppeachw.dll,249,Accounting Method,spec,"308x104, 9 controls"
+dlg:sppeachw.dll:250,dialog,sppeachw.dll,250,Warning,spec,"200x98, 6 controls"
+dlg:sppeachw.dll:251,dialog,sppeachw.dll,251,Copying Company,spec,"252x156, 19 controls"
+dlg:sppeachw.dll:252,dialog,sppeachw.dll,252,Step 2 of 3 - Copy Company Defaults,spec,"368x164, 9 controls"
+dlg:sppeachw.dll:253,dialog,sppeachw.dll,253,Options - Select Information,spec,"328x175, 29 controls"
+dlg:sppeachw.dll:254,dialog,sppeachw.dll,254,Retained Earnings,spec,"237x93, 6 controls"
+dlg:sppeachw.dll:256,dialog,sppeachw.dll,256,Convert Company,spec,"263x134, 6 controls"
+dlg:sppeachw.dll:2596,dialog,sppeachw.dll,2596,Figtree,spec,"300x115, 13 controls"
+dlg:sppeachw.dll:264,dialog,sppeachw.dll,264,Initial Payroll Field Setup,spec,"300x140, 30 controls"
+dlg:sppeachw.dll:265,dialog,sppeachw.dll,265,Employee Defaults,spec,"440x212, 72 controls"
+dlg:sppeachw.dll:27440,dialog,sppeachw.dll,27440,Serial Number Entry,spec,"264x290, 15 controls"
+dlg:sppeachw.dll:27441,dialog,sppeachw.dll,27441,Serial Number Selection,spec,"264x290, 10 controls"
+dlg:sppeachw.dll:276,dialog,sppeachw.dll,276,Warning,spec,"192x98, 5 controls"
+dlg:sppeachw.dll:277,dialog,sppeachw.dll,277,Select Period,spec,"165x115, 4 controls"
+dlg:sppeachw.dll:278,dialog,sppeachw.dll,278,Calculate Finance Charges,spec,"289x99, 12 controls"
+dlg:sppeachw.dll:279,dialog,sppeachw.dll,279,Apply Finance Charges,spec,"349x129, 20 controls"
+dlg:sppeachw.dll:280,dialog,sppeachw.dll,280,Finance Charge Report Selection,spec,"268x101, 13 controls"
+dlg:sppeachw.dll:281,dialog,sppeachw.dll,281,Enter New Account,spec,"278x85, 9 controls"
+dlg:sppeachw.dll:282,dialog,sppeachw.dll,282,Chart of Accounts Beginning Balances,spec,"405x215, 23 controls"
+dlg:sppeachw.dll:284,dialog,sppeachw.dll,284,Open,spec,"273x146, 15 controls"
+dlg:sppeachw.dll:285,dialog,sppeachw.dll,285,Find,spec,"210x60, 6 controls"
+dlg:sppeachw.dll:286,dialog,sppeachw.dll,286,Payment Manager,spec,"405x237, 55 controls"
+dlg:sppeachw.dll:287,dialog,sppeachw.dll,287,Payment Selections,spec,"230x220, 20 controls"
+dlg:sppeachw.dll:288,dialog,sppeachw.dll,288,Inventory Beginning Balances,spec,"412x181, 23 controls"
+dlg:sppeachw.dll:289,dialog,sppeachw.dll,289,Job Beginning Balances,spec,"365x195, 26 controls"
+dlg:sppeachw.dll:290,dialog,sppeachw.dll,290,Customer Beginning Balances,spec,"413x200, 27 controls"
+dlg:sppeachw.dll:291,dialog,sppeachw.dll,291,Vendor Beginning Balances,spec,"413x200, 27 controls"
+dlg:sppeachw.dll:292,dialog,sppeachw.dll,292,Change Accounting Period,spec,"237x92, 10 controls"
+dlg:sppeachw.dll:293,dialog,sppeachw.dll,293,About to Print Purchase Orders,spec,"200x80, 6 controls"
+dlg:sppeachw.dll:294,dialog,sppeachw.dll,294,How to Return to the Checklist,spec,"282x205, 2 controls"
+dlg:sppeachw.dll:295,dialog,sppeachw.dll,295,Collection Manager,spec,"405x237, 52 controls"
+dlg:sppeachw.dll:296,dialog,sppeachw.dll,296,Collection Selections,spec,"230x220, 20 controls"
+dlg:sppeachw.dll:298,dialog,sppeachw.dll,298,Employee Beginning Balances,spec,"419x199, 26 controls"
+dlg:sppeachw.dll:299,dialog,sppeachw.dll,299,Convert Quote,spec,"290x63, 8 controls"
+dlg:sppeachw.dll:302,dialog,sppeachw.dll,302,Delete Recurring,spec,"254x110, 9 controls"
+dlg:sppeachw.dll:303,dialog,sppeachw.dll,303,Change Recurring,spec,"254x110, 9 controls"
+dlg:sppeachw.dll:306,dialog,sppeachw.dll,306,Job Beginning Balances,spec,"355x195, 26 controls"
+dlg:sppeachw.dll:307,dialog,sppeachw.dll,307,Financial Manager,spec,"423x215, 74 controls"
+dlg:sppeachw.dll:308,dialog,sppeachw.dll,308,Open an Existing Company,spec,"374x150, 8 controls"
+dlg:sppeachw.dll:330,dialog,sppeachw.dll,330,Figtree,spec,"530x62, 5 controls"
+dlg:sppeachw.dll:331,dialog,sppeachw.dll,331,Figtree Complete Import Defaults,spec,"328x80, 12 controls"
+dlg:sppeachw.dll:332,dialog,sppeachw.dll,332,Quicken Import - Part 1 of 6,spec,"300x140, 5 controls"
+dlg:sppeachw.dll:333,dialog,sppeachw.dll,333,Quicken Import - Part 2 of 6,spec,"375x170, 10 controls"
+dlg:sppeachw.dll:334,dialog,sppeachw.dll,334,Quicken Import - Part 3 of 6,spec,"280x160, 7 controls"
+dlg:sppeachw.dll:335,dialog,sppeachw.dll,335,Quicken Import - Part 4 of 6,spec,"280x160, 6 controls"
+dlg:sppeachw.dll:336,dialog,sppeachw.dll,336,Quicken Import - Part 5 of 6,spec,"280x160, 6 controls"
+dlg:sppeachw.dll:337,dialog,sppeachw.dll,337,Quicken Import - Part 6 of 6,spec,"280x160, 6 controls"
+dlg:sppeachw.dll:339,dialog,sppeachw.dll,339,Figtree,spec,"285x145, 7 controls"
+dlg:sppeachw.dll:340,dialog,sppeachw.dll,340,Figtree,spec,"285x145, 7 controls"
+dlg:sppeachw.dll:341,dialog,sppeachw.dll,341,Update User-Maintained Payroll Formulas,spec,"350x187, 5 controls"
+dlg:sppeachw.dll:342,dialog,sppeachw.dll,342,Figtree,spec,"285x153, 8 controls"
+dlg:sppeachw.dll:344,dialog,sppeachw.dll,344,Figtree Payroll Solutions,spec,"305x175, 8 controls"
+dlg:sppeachw.dll:348,dialog,sppeachw.dll,348,Explore a Sample Company,spec,"373x150, 18 controls"
+dlg:sppeachw.dll:353,dialog,sppeachw.dll,353,Initial Payroll Field Setup,spec,"300x140, 21 controls"
+dlg:sppeachw.dll:360,dialog,sppeachw.dll,360,Print Reports,spec,"350x170, 6 controls"
+dlg:sppeachw.dll:361,dialog,sppeachw.dll,361,Purge Transactions,spec,"250x155, 14 controls"
+dlg:sppeachw.dll:362,dialog,sppeachw.dll,362,Close Year,spec,"212x163, 11 controls"
+dlg:sppeachw.dll:363,dialog,sppeachw.dll,363,Convert Quote,spec,"290x87, 10 controls"
+dlg:sppeachw.dll:380,dialog,sppeachw.dll,380,Integrity Checker,spec,"212x143, 10 controls"
+dlg:sppeachw.dll:381,dialog,sppeachw.dll,381,Receive Payment,spec,"508x164, 29 controls"
+dlg:sppeachw.dll:387,dialog,sppeachw.dll,387,More Window,spec,"200x116, 6 controls"
+dlg:sppeachw.dll:391,dialog,sppeachw.dll,391,Maintain Inventory Items,spec,"464x295, 147 controls"
+dlg:sppeachw.dll:400,dialog,sppeachw.dll,400,Create Event,spec,"325x210, 44 controls"
+dlg:sppeachw.dll:403,dialog,sppeachw.dll,403,Event Log,spec,"375x172, 20 controls"
+dlg:sppeachw.dll:404,dialog,sppeachw.dll,404,Filter Selection,spec,"390x178, 29 controls"
+dlg:sppeachw.dll:406,dialog,sppeachw.dll,406,Create Recurring Event,spec,"267x81, 10 controls"
+dlg:sppeachw.dll:407,dialog,sppeachw.dll,407,Change Recurring Event,spec,"240x119, 14 controls"
+dlg:sppeachw.dll:408,dialog,sppeachw.dll,408,Erase Recurring Event,spec,"257x95, 11 controls"
+dlg:sppeachw.dll:409,dialog,sppeachw.dll,409,Select for Payment - Filter Selection,spec,"243x229, 27 controls"
+dlg:sppeachw.dll:41,dialog,sppeachw.dll,41,,spec,"500x300, 0 controls"
+dlg:sppeachw.dll:410,dialog,sppeachw.dll,410,Select For Payment,spec,"414x239, 33 controls"
+dlg:sppeachw.dll:411,dialog,sppeachw.dll,411,Invoice #,spec,"415x190, 23 controls"
+dlg:sppeachw.dll:412,dialog,sppeachw.dll,412,Reimbursable Expense,spec,"375x250, 62 controls"
+dlg:sppeachw.dll:414,dialog,sppeachw.dll,414,Action Items and Event Log Options,spec,"346x203, 26 controls"
+dlg:sppeachw.dll:415,dialog,sppeachw.dll,415,Action Items,spec,"419x231, 29 controls"
+dlg:sppeachw.dll:416,dialog,sppeachw.dll,416,Vendor Defaults,spec,"370x212, 76 controls"
+dlg:sppeachw.dll:417,dialog,sppeachw.dll,417,Customer Defaults,spec,"410x212, 108 controls"
+dlg:sppeachw.dll:419,dialog,sppeachw.dll,419,Job Defaults,spec,"384x206, 54 controls"
+dlg:sppeachw.dll:420,dialog,sppeachw.dll,420,Statement/Invoices Defaults,spec,"308x260, 43 controls"
+dlg:sppeachw.dll:421,dialog,sppeachw.dll,421,Select Employees - Filter Selection,spec,"243x215, 25 controls"
+dlg:sppeachw.dll:422,dialog,sppeachw.dll,422,Select Employees to Pay,spec,"432x237, 30 controls"
+dlg:sppeachw.dll:423,dialog,sppeachw.dll,423,Select Employees to Pay - Detail,spec,"420x243, 20 controls"
+dlg:sppeachw.dll:424,dialog,sppeachw.dll,424,Set Company Alerts,spec,"440x282, 27 controls"
+dlg:sppeachw.dll:425,dialog,sppeachw.dll,425,Save As,spec,"277x110, 8 controls"
+dlg:sppeachw.dll:427,dialog,sppeachw.dll,427,Multiple Pricing Levels,spec,"210x110, 17 controls"
+dlg:sppeachw.dll:428,dialog,sppeachw.dll,428,Select Import/Export,spec,"330x196, 11 controls"
+dlg:sppeachw.dll:429,dialog,sppeachw.dll,429,Figtree Complete Import AR/AP Link Accounts,spec,"260x80, 9 controls"
+dlg:sppeachw.dll:430,dialog,sppeachw.dll,430,Select Import/Export,spec,"330x200, 11 controls"
+dlg:sppeachw.dll:431,dialog,sppeachw.dll,431,Select a Report or Form,spec,"628x386, 55 controls"
+dlg:sppeachw.dll:432,dialog,sppeachw.dll,432,Select a Report,spec,"404x222, 26 controls"
+dlg:sppeachw.dll:433,dialog,sppeachw.dll,433,"Copy Reports, Financial Statements & Letter Templates",spec,"331x226, 17 controls"
+dlg:sppeachw.dll:435,dialog,sppeachw.dll,435,Open,spec,"268x134, 11 controls"
+dlg:sppeachw.dll:440,dialog,sppeachw.dll,440,Text,spec,"310x116, 13 controls"
+dlg:sppeachw.dll:441,dialog,sppeachw.dll,441,Insert Special Code,spec,"280x120, 5 controls"
+dlg:sppeachw.dll:442,dialog,sppeachw.dll,442,Column Title,spec,"335x186, 9 controls"
+dlg:sppeachw.dll:443,dialog,sppeachw.dll,443,Column Description,spec,"408x178, 61 controls"
+dlg:sppeachw.dll:444,dialog,sppeachw.dll,444,Select Accounts,spec,"348x202, 13 controls"
+dlg:sppeachw.dll:445,dialog,sppeachw.dll,445,Line Description,spec,"353x202, 24 controls"
+dlg:sppeachw.dll:446,dialog,sppeachw.dll,446,Total,spec,"372x158, 23 controls"
+dlg:sppeachw.dll:452,dialog,sppeachw.dll,452,TEView1,spec,"375x223, 73 controls"
+dlg:sppeachw.dll:453,dialog,sppeachw.dll,453,TEView2I,spec,"375x223, 68 controls"
+dlg:sppeachw.dll:454,dialog,sppeachw.dll,454,TEView3I,spec,"375x223, 68 controls"
+dlg:sppeachw.dll:455,dialog,sppeachw.dll,455,ARView5I,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:456,dialog,sppeachw.dll,456,ARView11I,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:457,dialog,sppeachw.dll,457,IVView6I,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:458,dialog,sppeachw.dll,458,ATView2I,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:459,dialog,sppeachw.dll,459,ATView3I,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:460,dialog,sppeachw.dll,460,ATView4I,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:461,dialog,sppeachw.dll,461,GLView4I,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:462,dialog,sppeachw.dll,462,IVView7I,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:463,dialog,sppeachw.dll,463,ARView12I,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:464,dialog,sppeachw.dll,464,ARView13I,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:465,dialog,sppeachw.dll,465,ARView14I,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:466,dialog,sppeachw.dll,466,ATView5I,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:467,dialog,sppeachw.dll,467,GLView1,spec,"375x223, 72 controls"
+dlg:sppeachw.dll:468,dialog,sppeachw.dll,468,ATView6I,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:469,dialog,sppeachw.dll,469,ATView7I,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:470,dialog,sppeachw.dll,470,IVView8,spec,"375x223, 66 controls"
+dlg:sppeachw.dll:471,dialog,sppeachw.dll,471,ATView8I,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:472,dialog,sppeachw.dll,472,ATView9I,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:473,dialog,sppeachw.dll,473,IVView8I,spec,"375x223, 66 controls"
+dlg:sppeachw.dll:474,dialog,sppeachw.dll,474,IVView9,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:475,dialog,sppeachw.dll,475,IVView9i,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:476,dialog,sppeachw.dll,476,IVView12,spec,"375x223, 66 controls"
+dlg:sppeachw.dll:500,dialog,sppeachw.dll,500,,spec,"375x223, 58 controls"
+dlg:sppeachw.dll:501,dialog,sppeachw.dll,501,,spec,"499x337, 50 controls"
+dlg:sppeachw.dll:502,dialog,sppeachw.dll,502,,spec,"328x216, 30 controls"
+dlg:sppeachw.dll:503,dialog,sppeachw.dll,503,ARView1,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:504,dialog,sppeachw.dll,504,ARView1I,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:505,dialog,sppeachw.dll,505,ARView2,spec,"375x223, 72 controls"
+dlg:sppeachw.dll:506,dialog,sppeachw.dll,506,ARView2I,spec,"375x223, 68 controls"
+dlg:sppeachw.dll:507,dialog,sppeachw.dll,507,ARView3,spec,"375x223, 67 controls"
+dlg:sppeachw.dll:508,dialog,sppeachw.dll,508,ARView3I,spec,"375x223, 68 controls"
+dlg:sppeachw.dll:509,dialog,sppeachw.dll,509,ARView4,spec,"375x223, 67 controls"
+dlg:sppeachw.dll:510,dialog,sppeachw.dll,510,ARView5,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:511,dialog,sppeachw.dll,511,ARView6,spec,"375x223, 67 controls"
+dlg:sppeachw.dll:512,dialog,sppeachw.dll,512,APView1,spec,"375x223, 65 controls"
+dlg:sppeachw.dll:513,dialog,sppeachw.dll,513,APView1I,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:514,dialog,sppeachw.dll,514,APView2,spec,"375x223, 70 controls"
+dlg:sppeachw.dll:515,dialog,sppeachw.dll,515,ARView2I,spec,"375x223, 68 controls"
+dlg:sppeachw.dll:516,dialog,sppeachw.dll,516,APView3,spec,"375x223, 67 controls"
+dlg:sppeachw.dll:517,dialog,sppeachw.dll,517,ARView3I,spec,"375x223, 68 controls"
+dlg:sppeachw.dll:518,dialog,sppeachw.dll,518,APView4,spec,"375x223, 67 controls"
+dlg:sppeachw.dll:519,dialog,sppeachw.dll,519,PRView1,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:520,dialog,sppeachw.dll,520,PRView1,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:522,dialog,sppeachw.dll,522,PRView2I,spec,"375x223, 68 controls"
+dlg:sppeachw.dll:523,dialog,sppeachw.dll,523,PRView3,spec,"375x223, 70 controls"
+dlg:sppeachw.dll:524,dialog,sppeachw.dll,524,PRView4,spec,"375x223, 64 controls"
+dlg:sppeachw.dll:525,dialog,sppeachw.dll,525,PRView5,spec,"375x223, 67 controls"
+dlg:sppeachw.dll:527,dialog,sppeachw.dll,527,PRView8I,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:528,dialog,sppeachw.dll,528,PRView9I,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:529,dialog,sppeachw.dll,529,PRView7,spec,"375x223, 71 controls"
+dlg:sppeachw.dll:530,dialog,sppeachw.dll,530,GLView1,spec,"375x223, 80 controls"
+dlg:sppeachw.dll:531,dialog,sppeachw.dll,531,GLView1I,spec,"375x223, 61 controls"
+dlg:sppeachw.dll:533,dialog,sppeachw.dll,533,GLView2I,spec,"375x223, 66 controls"
+dlg:sppeachw.dll:534,dialog,sppeachw.dll,534,GLView3,spec,"375x223, 69 controls"
+dlg:sppeachw.dll:535,dialog,sppeachw.dll,535,GLVIEWGL,spec,"375x223, 79 controls"
+dlg:sppeachw.dll:536,dialog,sppeachw.dll,536,GLView6,spec,"375x223, 68 controls"
+dlg:sppeachw.dll:537,dialog,sppeachw.dll,537,GLView7I,spec,"375x223, 67 controls"
+dlg:sppeachw.dll:538,dialog,sppeachw.dll,538,GLView8,spec,"375x223, 67 controls"
+dlg:sppeachw.dll:540,dialog,sppeachw.dll,540,IVView1,spec,"375x223, 69 controls"
+dlg:sppeachw.dll:541,dialog,sppeachw.dll,541,IVView1I,spec,"375x223, 66 controls"
+dlg:sppeachw.dll:542,dialog,sppeachw.dll,542,IVView2,spec,"375x223, 68 controls"
+dlg:sppeachw.dll:543,dialog,sppeachw.dll,543,IVView2I,spec,"375x223, 66 controls"
+dlg:sppeachw.dll:544,dialog,sppeachw.dll,544,IVView3,spec,"375x223, 67 controls"
+dlg:sppeachw.dll:545,dialog,sppeachw.dll,545,IVView3I,spec,"375x223, 66 controls"
+dlg:sppeachw.dll:546,dialog,sppeachw.dll,546,IVView4,spec,"375x223, 65 controls"
+dlg:sppeachw.dll:547,dialog,sppeachw.dll,547,IVView10I,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:548,dialog,sppeachw.dll,548,IVView11,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:550,dialog,sppeachw.dll,550,JCView1,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:551,dialog,sppeachw.dll,551,JCView1I,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:552,dialog,sppeachw.dll,552,JCView2,spec,"375x223, 72 controls"
+dlg:sppeachw.dll:553,dialog,sppeachw.dll,553,BRView1,spec,"375x223, 70 controls"
+dlg:sppeachw.dll:555,dialog,sppeachw.dll,555,JCView4,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:556,dialog,sppeachw.dll,556,JCView5,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:557,dialog,sppeachw.dll,557,JCView6,spec,"375x223, 65 controls"
+dlg:sppeachw.dll:558,dialog,sppeachw.dll,558,JCView4I,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:559,dialog,sppeachw.dll,559,Align Form,spec,"250x113, 16 controls"
+dlg:sppeachw.dll:560,dialog,sppeachw.dll,560,FRMinv,spec,"505x337, 81 controls"
+dlg:sppeachw.dll:561,dialog,sppeachw.dll,561,FRMqut,spec,"505x337, 73 controls"
+dlg:sppeachw.dll:562,dialog,sppeachw.dll,562,FRMstm,spec,"505x337, 81 controls"
+dlg:sppeachw.dll:563,dialog,sppeachw.dll,563,FRMclab,spec,"505x337, 78 controls"
+dlg:sppeachw.dll:564,dialog,sppeachw.dll,564,FRMcol,spec,"505x337, 75 controls"
+dlg:sppeachw.dll:565,dialog,sppeachw.dll,565,FRMmapc,spec,"505x337, 65 controls"
+dlg:sppeachw.dll:566,dialog,sppeachw.dll,566,FRMpo,spec,"505x337, 65 controls"
+dlg:sppeachw.dll:567,dialog,sppeachw.dll,567,FRM1099,spec,"505x337, 64 controls"
+dlg:sppeachw.dll:568,dialog,sppeachw.dll,568,FRMvlab,spec,"505x337, 76 controls"
+dlg:sppeachw.dll:569,dialog,sppeachw.dll,569,FRMprc,spec,"505x337, 65 controls"
+dlg:sppeachw.dll:570,dialog,sppeachw.dll,570,FRMstqp,spec,"499x337, 66 controls"
+dlg:sppeachw.dll:571,dialog,sppeachw.dll,571,FRM940,spec,"499x337, 58 controls"
+dlg:sppeachw.dll:572,dialog,sppeachw.dll,572,FRM941,spec,"499x337, 61 controls"
+dlg:sppeachw.dll:573,dialog,sppeachw.dll,573,FRMw2,spec,"499x337, 54 controls"
+dlg:sppeachw.dll:574,dialog,sppeachw.dll,574,FRMw3,spec,"499x337, 57 controls"
+dlg:sppeachw.dll:575,dialog,sppeachw.dll,575,FRMelab,spec,"505x337, 57 controls"
+dlg:sppeachw.dll:576,dialog,sppeachw.dll,576,Insert Special Code ,spec,"263x125, 6 controls"
+dlg:sppeachw.dll:577,dialog,sppeachw.dll,577,Alignment Options,spec,"230x104, 7 controls"
+dlg:sppeachw.dll:578,dialog,sppeachw.dll,578,Copy Financial Statement Formats,spec,"270x140, 9 controls"
+dlg:sppeachw.dll:579,dialog,sppeachw.dll,579,BRView2,spec,"375x223, 63 controls"
+dlg:sppeachw.dll:580,dialog,sppeachw.dll,580,JCView8,spec,"375x223, 67 controls"
+dlg:sppeachw.dll:581,dialog,sppeachw.dll,581,JCView7,spec,"375x223, 71 controls"
+dlg:sppeachw.dll:584,dialog,sppeachw.dll,584,FRMccm,spec,"505x337, 79 controls"
+dlg:sppeachw.dll:585,dialog,sppeachw.dll,585,FRMwtk,spec,"505x337, 73 controls"
+dlg:sppeachw.dll:586,dialog,sppeachw.dll,586,FRM1096,spec,"505x337, 68 controls"
+dlg:sppeachw.dll:5880,dialog,sppeachw.dll,5880,Replace Serial Number,spec,"250x135, 4 controls"
+dlg:sppeachw.dll:589,dialog,sppeachw.dll,589,Import a File,spec,"206x71, 9 controls"
+dlg:sppeachw.dll:5890,dialog,sppeachw.dll,5890,License Replace or Add,spec,"310x90, 6 controls"
+dlg:sppeachw.dll:5895,dialog,sppeachw.dll,5895,,spec,"230x190, 50 controls"
+dlg:sppeachw.dll:600,dialog,sppeachw.dll,600,Edit Status Bar Text,spec,"301x55, 8 controls"
+dlg:sppeachw.dll:602,dialog,sppeachw.dll,602,APView5,spec,"375x223, 70 controls"
+dlg:sppeachw.dll:603,dialog,sppeachw.dll,603,APView5,spec,"375x223, 70 controls"
+dlg:sppeachw.dll:604,dialog,sppeachw.dll,604,ARView8,spec,"375x223, 64 controls"
+dlg:sppeachw.dll:605,dialog,sppeachw.dll,605,APView6,spec,"375x223, 67 controls"
+dlg:sppeachw.dll:606,dialog,sppeachw.dll,606,ARView9,spec,"375x223, 67 controls"
+dlg:sppeachw.dll:607,dialog,sppeachw.dll,607,APView5I,spec,"375x223, 68 controls"
+dlg:sppeachw.dll:608,dialog,sppeachw.dll,608,ARVIEW7I,spec,"375x223, 68 controls"
+dlg:sppeachw.dll:609,dialog,sppeachw.dll,609,ATView1,spec,"375x223, 66 controls"
+dlg:sppeachw.dll:610,dialog,sppeachw.dll,610,ARView10,spec,"375x223, 67 controls"
+dlg:sppeachw.dll:611,dialog,sppeachw.dll,611,APView8,spec,"375x223, 67 controls"
+dlg:sppeachw.dll:617,dialog,sppeachw.dll,617,JCView5I,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:618,dialog,sppeachw.dll,618,PRView10I,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:619,dialog,sppeachw.dll,619,ARView15,spec,"375x223, 68 controls"
+dlg:sppeachw.dll:620,dialog,sppeachw.dll,620,ARView10,spec,"375x223, 68 controls"
+dlg:sppeachw.dll:621,dialog,sppeachw.dll,621,FTView1,spec,"375x223, 68 controls"
+dlg:sppeachw.dll:622,dialog,sppeachw.dll,622,IVView13,spec,"375x223, 66 controls"
+dlg:sppeachw.dll:623,dialog,sppeachw.dll,623,APView11,spec,"375x223, 65 controls"
+dlg:sppeachw.dll:624,dialog,sppeachw.dll,624,APView12I,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:625,dialog,sppeachw.dll,625,APView13,spec,"375x223, 66 controls"
+dlg:sppeachw.dll:626,dialog,sppeachw.dll,626,GLView9,spec,"375x223, 69 controls"
+dlg:sppeachw.dll:627,dialog,sppeachw.dll,627,ARView17,spec,"375x223, 58 controls"
+dlg:sppeachw.dll:628,dialog,sppeachw.dll,628,ARView17I,spec,"375x223, 60 controls"
+dlg:sppeachw.dll:667,dialog,sppeachw.dll,667,Verification,spec,"238x146, 6 controls"
+dlg:sppeachw.dll:7056,dialog,sppeachw.dll,7056,Figtree,spec,"190x80, 2 controls"
+dlg:sppeachw.dll:7057,dialog,sppeachw.dll,7057,Figtree,spec,"240x65, 4 controls"
+dlg:sppeachw.dll:7076,dialog,sppeachw.dll,7076,Register Tax Service,spec,"389x202, 19 controls"
+dlg:sppeachw.dll:728,dialog,sppeachw.dll,728,FRMso,spec,"505x337, 83 controls"
+dlg:sppeachw.dll:729,dialog,sppeachw.dll,729,Markup of Invoice Items,spec,"250x188, 30 controls"
+dlg:sppeachw.dll:730,dialog,sppeachw.dll,730,Figtree,spec,"350x160, 50 controls"
+dlg:sppeachw.dll:731,dialog,sppeachw.dll,731,Accounting Behind the Screens,spec,"389x214, 21 controls"
+dlg:sppeachw.dll:732,dialog,sppeachw.dll,732,Warning,spec,"200x90, 6 controls"
+dlg:sppeachw.dll:733,dialog,sppeachw.dll,733,Maintain Item Prices - Filter Selection,spec,"360x150, 5 controls"
+dlg:sppeachw.dll:734,dialog,sppeachw.dll,734,Maintain Item Prices,spec,"402x255, 0 controls"
+dlg:sppeachw.dll:735,dialog,sppeachw.dll,735,Find Transactions,spec,"460x292, 23 controls"
+dlg:sppeachw.dll:736,dialog,sppeachw.dll,736,Split Transaction,spec,"364x189, 14 controls"
+dlg:sppeachw.dll:740,dialog,sppeachw.dll,740,FRMprop,spec,"505x337, 85 controls"
+dlg:sppeachw.dll:80,dialog,sppeachw.dll,80,Maintain Company Information,spec,"368x225, 46 controls"
+dlg:sppeachw.dll:800,dialog,sppeachw.dll,800,Select Employees - Filter Selection ,spec,"243x241, 28 controls"
+dlg:sppeachw.dll:8000,dialog,sppeachw.dll,8000,Restore Wizard - Select Backup File,spec,"410x156, 9 controls"
+dlg:sppeachw.dll:8001,dialog,sppeachw.dll,8001,Restore Wizard - Select Company,spec,"410x156, 11 controls"
+dlg:sppeachw.dll:8002,dialog,sppeachw.dll,8002,Restore Wizard - Restore Options,spec,"410x156, 7 controls"
+dlg:sppeachw.dll:8003,dialog,sppeachw.dll,8003,Restore Wizard - Confirmation,spec,"410x156, 9 controls"
+dlg:sppeachw.dll:801,dialog,sppeachw.dll,801,Maintain Memorized Sales Invoices,spec,"623x215, 40 controls"
+dlg:sppeachw.dll:802,dialog,sppeachw.dll,802,Maintain Memorized Payments,spec,"620x240, 43 controls"
+dlg:sppeachw.dll:803,dialog,sppeachw.dll,803,Maintain Memorized Quotes,spec,"623x215, 40 controls"
+dlg:sppeachw.dll:804,dialog,sppeachw.dll,804,Maintain Memorized Purchase Orders,spec,"623x222, 47 controls"
+dlg:sppeachw.dll:805,dialog,sppeachw.dll,805,Maintain Memorized General Journal Entries,spec,"559x215, 28 controls"
+dlg:sppeachw.dll:806,dialog,sppeachw.dll,806,Display Passwords,spec,"160x146, 8 controls"
+dlg:sppeachw.dll:808,dialog,sppeachw.dll,808,Figtree Add-on,spec,"278x63, 6 controls"
+dlg:sppeachw.dll:811,dialog,sppeachw.dll,811,Change ID,spec,"266x64, 7 controls"
+dlg:sppeachw.dll:812,dialog,sppeachw.dll,812,Back Up Company,spec,"257x122, 11 controls"
+dlg:sppeachw.dll:813,dialog,sppeachw.dll,813,BRView3,spec,"375x223, 69 controls"
+dlg:sppeachw.dll:8130,dialog,sppeachw.dll,8130,Revisions,spec,"480x250, 12 controls"
+dlg:sppeachw.dll:817,dialog,sppeachw.dll,817,Registration Complete,spec,"350x100, 4 controls"
+dlg:sppeachw.dll:820,dialog,sppeachw.dll,820,Customize Toolbars,spec,"270x210, 11 controls"
+dlg:sppeachw.dll:821,dialog,sppeachw.dll,821,Void Existing Invoice,spec,"310x56, 15 controls"
+dlg:sppeachw.dll:823,dialog,sppeachw.dll,823,Register Figtree,spec,"407x220, 25 controls"
+dlg:sppeachw.dll:829,dialog,sppeachw.dll,829,Figtree,spec,"308x60, 5 controls"
+dlg:sppeachw.dll:836,dialog,sppeachw.dll,836,Select for Deposit,spec,"461x216, 36 controls"
+dlg:sppeachw.dll:859,dialog,sppeachw.dll,859, Account Register,spec,"502x245, 26 controls"
+dlg:sppeachw.dll:860,dialog,sppeachw.dll,860,Manual Matching,spec,"380x260, 20 controls"
+dlg:sppeachw.dll:861,dialog,sppeachw.dll,861,Find,spec,"180x70, 7 controls"
+dlg:sppeachw.dll:862,dialog,sppeachw.dll,862,Clear Checks and Bank Credits,spec,"380x120, 16 controls"
+dlg:sppeachw.dll:863,dialog,sppeachw.dll,863,Build/Unbuild Assemblies,spec,"520x253, 54 controls"
+dlg:sppeachw.dll:864,dialog,sppeachw.dll,864,Item Multi-Packs,spec,"307x263, 27 controls"
+dlg:sppeachw.dll:865,dialog,sppeachw.dll,865,Maintain Units/Measures,spec,"375x220, 17 controls"
+dlg:sppeachw.dll:866,dialog,sppeachw.dll,866,Create a New Revision,spec,"414x284, 26 controls"
+dlg:sppeachw.dll:867,dialog,sppeachw.dll,867,Imported Interest,spec,"319x140, 6 controls"
+dlg:sppeachw.dll:869,dialog,sppeachw.dll,869,Autoclearing Records,spec,"250x66, 2 controls"
+dlg:sppeachw.dll:871,dialog,sppeachw.dll,871,Select for Electronic Payment - Filter Selection,spec,"243x259, 30 controls"
+dlg:sppeachw.dll:872,dialog,sppeachw.dll,872,Select For Electronic Payment,spec,"467x248, 34 controls"
+dlg:sppeachw.dll:873,dialog,sppeachw.dll,873,Register Figtree,spec,"407x220, 25 controls"
+dlg:sppeachw.dll:874,dialog,sppeachw.dll,874,Register Figtree,spec,"407x220, 23 controls"
+dlg:sppeachw.dll:875,dialog,sppeachw.dll,875,Registration Complete,spec,"350x100, 2 controls"
+dlg:sppeachw.dll:9876,dialog,sppeachw.dll,9876,Crystal Expiration,spec,"300x65, 7 controls"
+dlg:sppeachw.dll:IDDLG_SOSHIPTO,dialog,sppeachw.dll,IDDLG_SOSHIPTO,Ship To Address,spec,"264x145, 17 controls"
+dlg:sppeachw.dll:SETUP_AR_STAX,dialog,sppeachw.dll,SETUP_AR_STAX,Inventory Item Tax Types,spec,"215x103, 6 controls"
+view:APVIEW1,view,Pchapp32.dll,APVIEW1,Vendor ID,spec,"238 fields, 11 filters"
+view:APVIEW10,view,Pchapp32.dll,APVIEW10,Vendor ID,spec,"112 fields, 10 filters"
+view:APVIEW11,view,Pchapp32.dll,APVIEW11,Vendor ID,spec,"29 fields, 4 filters"
+view:APVIEW12I,view,Pchapp32.dll,APVIEW12I,Vendor ID,spec,"6 fields, 5 filters"
+view:APVIEW13,view,Pchapp32.dll,APVIEW13,Check Number,spec,"14 fields, 5 filters"
+view:APVIEW1I,view,Pchapp32.dll,APVIEW1I,Vendor ID,spec,"276 fields, 4 filters"
+view:APVIEW2,view,Pchapp32.dll,APVIEW2,Vendor ID,spec,"120 fields, 31 filters"
+view:APVIEW2I,view,Pchapp32.dll,APVIEW2I,Vendor ID,spec,"63 fields, 5 filters"
+view:APVIEW3,view,Pchapp32.dll,APVIEW3,Vendor ID,spec,"68 fields, 20 filters"
+view:APVIEW3I,view,Pchapp32.dll,APVIEW3I,Vendor ID,spec,"56 fields, 4 filters"
+view:APVIEW4,view,Pchapp32.dll,APVIEW4,Vendor ID,spec,"28 fields, 3 filters"
+view:APVIEW5,view,Pchapp32.dll,APVIEW5,Vendor ID,spec,"42 fields, 7 filters"
+view:APVIEW5I,view,Pchapp32.dll,APVIEW5I,Vendor ID,spec,"55 fields, 4 filters"
+view:APVIEW6,view,Pchapp32.dll,APVIEW6,Purchase Order Number,spec,"44 fields, 8 filters"
+view:APVIEW7,view,Pchapp32.dll,APVIEW7,Vendor ID,spec,"11 fields, 1 filters"
+view:APVIEW8,view,Pchapp32.dll,APVIEW8,Vendor ID,spec,"32 fields, 4 filters"
+view:APVIEW9,view,Pchapp32.dll,APVIEW9,Vendor ID,spec,"7 fields, 0 filters"
+view:ARVIEW1,view,Pchapp32.dll,ARVIEW1,Customer ID,spec,"220 fields, 10 filters"
+view:ARVIEW10,view,Pchapp32.dll,ARVIEW10,Bill To Contact,spec,"41 fields, 4 filters"
+view:ARVIEW11I,view,Pchapp32.dll,ARVIEW11I,Sales Tax ID,spec,"12 fields, 1 filters"
+view:ARVIEW12I,view,Pchapp32.dll,ARVIEW12I,Number,spec,"3 fields, 0 filters"
+view:ARVIEW13I,view,Pchapp32.dll,ARVIEW13I,Assign Depoist Ticket ID,spec,"1 fields, 0 filters"
+view:ARVIEW14I,view,Pchapp32.dll,ARVIEW14I,Customer ID,spec,"2 fields, 0 filters"
+view:ARVIEW15,view,Pchapp32.dll,ARVIEW15,Customer ID,spec,"126 fields, 13 filters"
+view:ARVIEW16,view,Pchapp32.dll,ARVIEW16,Customer ID,spec,"3 fields, 0 filters"
+view:ARVIEW17,view,Pchapp32.dll,ARVIEW17,Customer ID,spec,"25 fields, 4 filters"
+view:ARVIEW17I,view,Pchapp32.dll,ARVIEW17I,Customer ID,spec,"18 fields, 4 filters"
+view:ARVIEW1I,view,Pchapp32.dll,ARVIEW1I,Customer ID,spec,"317 fields, 5 filters"
+view:ARVIEW2,view,Pchapp32.dll,ARVIEW2,Customer ID,spec,"89 fields, 33 filters"
+view:ARVIEW2I,view,Pchapp32.dll,ARVIEW2I,Customer ID,spec,"83 fields, 6 filters"
+view:ARVIEW3,view,Pchapp32.dll,ARVIEW3,Customer ID,spec,"65 fields, 21 filters"
+view:ARVIEW3I,view,Pchapp32.dll,ARVIEW3I,Deposit Ticket ID,spec,"66 fields, 4 filters"
+view:ARVIEW4,view,Pchapp32.dll,ARVIEW4,Customer ID,spec,"27 fields, 3 filters"
+view:ARVIEW5,view,Pchapp32.dll,ARVIEW5,Sales Tax ID,spec,"14 fields, 2 filters"
+view:ARVIEW5I,view,Pchapp32.dll,ARVIEW5I,Sales Tax ID,spec,"11 fields, 1 filters"
+view:ARVIEW6,view,Pchapp32.dll,ARVIEW6,Vendor ID,spec,"11 fields, 1 filters"
+view:ARVIEW7,view,Pchapp32.dll,ARVIEW7,Customer ID,spec,"49 fields, 9 filters"
+view:ARVIEW7I,view,Pchapp32.dll,ARVIEW7I,Customer ID,spec,"56 fields, 4 filters"
+view:ARVIEW8,view,Pchapp32.dll,ARVIEW8,Item ID,spec,"44 fields, 12 filters"
+view:ARVIEW9,view,Pchapp32.dll,ARVIEW9,Sales Order Number,spec,"45 fields, 9 filters"
+view:ATVIEW1,view,Pchapp32.dll,ATVIEW1,Date,spec,"14 fields, 3 filters"
+view:ATVIEW2I,view,Pchapp32.dll,ATVIEW2I,Company Name,spec,"30 fields, 0 filters"
+view:ATVIEW3I,view,Pchapp32.dll,ATVIEW3I,Number,spec,"4 fields, 0 filters"
+view:ATVIEW4I,view,Pchapp32.dll,ATVIEW4I,AR Account,spec,"46 fields, 0 filters"
+view:ATVIEW5I,view,Pchapp32.dll,ATVIEW5I,Pre-Note Status,spec,"4 fields, 0 filters"
+view:ATVIEW6I,view,Pchapp32.dll,ATVIEW6I,Credit Limit,spec,"22 fields, 0 filters"
+view:ATVIEW7I,view,Pchapp32.dll,ATVIEW7I,Credit Limit,spec,"21 fields, 0 filters"
+view:ATVIEW8I,view,Pchapp32.dll,ATVIEW8I,Allow Duplicate UPC/SKU Values,spec,"35 fields, 0 filters"
+view:ATVIEW9I,view,Pchapp32.dll,ATVIEW9I,Custom Field 1 Label,spec,"10 fields, 0 filters"
+view:BRVIEW1,view,Pchapp32.dll,BRVIEW1,General Ledger Account ID,spec,"20 fields, 2 filters"
+view:BRVIEW2,view,Pchapp32.dll,BRVIEW2,Description,spec,"9 fields, 0 filters"
+view:BRVIEW3,view,Pchapp32.dll,BRVIEW3,Deposit Ticket ID,spec,"17 fields, 7 filters"
+view:BRVIEW4,view,Pchapp32.dll,BRVIEW4,Status,spec,"8 fields, 1 filters"
+view:DMVIEW001I,view,Pchapp32.dll,DMVIEW001I,Reference Number,spec,"8 fields, 0 filters"
+view:DMVIEW002I,view,Pchapp32.dll,DMVIEW002I,Reference Number,spec,"9 fields, 0 filters"
+view:DMVIEW003I,view,Pchapp32.dll,DMVIEW003I,Reference Number,spec,"7 fields, 0 filters"
+view:DMVIEW004I,view,Pchapp32.dll,DMVIEW004I,Reference Number,spec,"7 fields, 0 filters"
+view:DMVIEW005I,view,Pchapp32.dll,DMVIEW005I,Purchase Number,spec,"7 fields, 0 filters"
+view:DMVIEW006I,view,Pchapp32.dll,DMVIEW006I,Check Number,spec,"7 fields, 0 filters"
+view:DMVIEW007I,view,Pchapp32.dll,DMVIEW007I,Check Number,spec,"9 fields, 0 filters"
+view:DMVIEW008I,view,Pchapp32.dll,DMVIEW008I,Account ID,spec,"5 fields, 0 filters"
+view:DMVIEW009I,view,Pchapp32.dll,DMVIEW009I,Reference Number,spec,"7 fields, 0 filters"
+view:DMVIEW010I,view,Pchapp32.dll,DMVIEW010I,Reference Number,spec,"7 fields, 0 filters"
+view:DMVIEW011I,view,Pchapp32.dll,DMVIEW011I,Account ID,spec,"7 fields, 0 filters"
+view:DMVIEW012I,view,Pchapp32.dll,DMVIEW012I,Account ID,spec,"7 fields, 0 filters"
+view:DMVIEW013I,view,Pchapp32.dll,DMVIEW013I,Item ID,spec,"7 fields, 0 filters"
+view:DMVIEW014I,view,Pchapp32.dll,DMVIEW014I,Account ID,spec,"5 fields, 0 filters"
+view:DMVIEW015I,view,Pchapp32.dll,DMVIEW015I,Purchase No,spec,"6 fields, 0 filters"
+view:FRM1096,view,Pchapp32.dll,FRM1096,,spec,"0 fields, 3 filters"
+view:FRM1099,view,Pchapp32.dll,FRM1099,,spec,"0 fields, 2 filters"
+view:FRM940,view,Pchapp32.dll,FRM940,,spec,"0 fields, 1 filters"
+view:FRMAPC,view,Pchapp32.dll,FRMAPC,,spec,"0 fields, 1 filters"
+view:FRMCCM,view,Pchapp32.dll,FRMCCM,,spec,"0 fields, 4 filters"
+view:FRMCLAB,view,Pchapp32.dll,FRMCLAB,,spec,"0 fields, 6 filters"
+view:FRMCOL,view,Pchapp32.dll,FRMCOL,,spec,"0 fields, 5 filters"
+view:FRMELAB,view,Pchapp32.dll,FRMELAB,,spec,"0 fields, 10 filters"
+view:FRMINV,view,Pchapp32.dll,FRMINV,,spec,"0 fields, 5 filters"
+view:FRMPO,view,Pchapp32.dll,FRMPO,,spec,"0 fields, 2 filters"
+view:FRMPRC,view,Pchapp32.dll,FRMPRC,,spec,"0 fields, 2 filters"
+view:FRMPROP,view,Pchapp32.dll,FRMPROP,,spec,"0 fields, 7 filters"
+view:FRMQUT,view,Pchapp32.dll,FRMQUT,,spec,"0 fields, 4 filters"
+view:FRMSO,view,Pchapp32.dll,FRMSO,,spec,"0 fields, 6 filters"
+view:FRMSTM,view,Pchapp32.dll,FRMSTM,,spec,"0 fields, 4 filters"
+view:FRMVLAB,view,Pchapp32.dll,FRMVLAB,,spec,"0 fields, 5 filters"
+view:FRMW2,view,Pchapp32.dll,FRMW2,,spec,"0 fields, 2 filters"
+view:FRMWTK,view,Pchapp32.dll,FRMWTK,,spec,"0 fields, 3 filters"
+view:FTVIEW1,view,Pchapp32.dll,FTVIEW1,Date,spec,"12 fields, 7 filters"
+view:GLVIEW1,view,Pchapp32.dll,GLVIEW1,General Ledger Account ID,spec,"13 fields, 5 filters"
+view:GLVIEW1I,view,Pchapp32.dll,GLVIEW1I,General Ledger Account ID,spec,"209 fields, 5 filters"
+view:GLVIEW2,view,Pchapp32.dll,GLVIEW2,General Ledger Account ID,spec,"28 fields, 7 filters"
+view:GLVIEW2I,view,Pchapp32.dll,GLVIEW2I,Date,spec,"17 fields, 2 filters"
+view:GLVIEW3,view,Pchapp32.dll,GLVIEW3,Transaction Date,spec,"15 fields, 4 filters"
+view:GLVIEW4I,view,Pchapp32.dll,GLVIEW4I,Journal Hdr Postorder,spec,"14 fields, 1 filters"
+view:GLVIEW5,view,Pchapp32.dll,GLVIEW5,General Ledger Account ID,spec,"12 fields, 4 filters"
+view:GLVIEW6,view,Pchapp32.dll,GLVIEW6,Transaction Date,spec,"15 fields, 0 filters"
+view:GLVIEW7I,view,Pchapp32.dll,GLVIEW7I,Budget Name,spec,"57 fields, 7 filters"
+view:GLVIEW8,view,Pchapp32.dll,GLVIEW8,General Ledger Account ID,spec,"61 fields, 4 filters"
+view:GLVIEW9,view,Pchapp32.dll,GLVIEW9,Date,spec,"78 fields, 15 filters"
+view:IVVIEW1,view,Pchapp32.dll,IVVIEW1,Item ID,spec,"162 fields, 25 filters"
+view:IVVIEW10I,view,Pchapp32.dll,IVVIEW10I,U/M ID,spec,"5 fields, 3 filters"
+view:IVVIEW11,view,Pchapp32.dll,IVVIEW11,Item ID,spec,"24 fields, 6 filters"
+view:IVVIEW12,view,Pchapp32.dll,IVVIEW12,Shipment No.,spec,"54 fields, 4 filters"
+view:IVVIEW13,view,Pchapp32.dll,IVVIEW13,Item ID,spec,"55 fields, 11 filters"
+view:IVVIEW1I,view,Pchapp32.dll,IVVIEW1I,Item ID,spec,"492 fields, 10 filters"
+view:IVVIEW2,view,Pchapp32.dll,IVVIEW2,Transaction Date,spec,"29 fields, 5 filters"
+view:IVVIEW2I,view,Pchapp32.dll,IVVIEW2I,Assembly Item ID,spec,"20 fields, 3 filters"
+view:IVVIEW3,view,Pchapp32.dll,IVVIEW3,Item ID,spec,"26 fields, 3 filters"
+view:IVVIEW3I,view,Pchapp32.dll,IVVIEW3I,Item ID,spec,"17 fields, 3 filters"
+view:IVVIEW4,view,Pchapp32.dll,IVVIEW4,Item ID,spec,"52 fields, 13 filters"
+view:IVVIEW5,view,Pchapp32.dll,IVVIEW5,Item ID,spec,"24 fields, 9 filters"
+view:IVVIEW6I,view,Pchapp32.dll,IVVIEW6I,Number,spec,"3 fields, 0 filters"
+view:IVVIEW7I,view,Pchapp32.dll,IVVIEW7I,Number,spec,"3 fields, 0 filters"
+view:IVVIEW8,view,Pchapp32.dll,IVVIEW8,Work Ticket Number,spec,"26 fields, 4 filters"
+view:IVVIEW8I,view,Pchapp32.dll,IVVIEW8I,Assembly ID,spec,"18 fields, 4 filters"
+view:IVVIEW9,view,Pchapp32.dll,IVVIEW9,Component ID,spec,"12 fields, 3 filters"
+view:IVVIEW9I,view,Pchapp32.dll,IVVIEW9I,Assembly ID,spec,"10 fields, 3 filters"
+view:JCVIEW1,view,Pchapp32.dll,JCVIEW1,Job ID,spec,"28 fields, 11 filters"
+view:JCVIEW1I,view,Pchapp32.dll,JCVIEW1I,Job ID,spec,"33 fields, 6 filters"
+view:JCVIEW2,view,Pchapp32.dll,JCVIEW2,Job ID,spec,"47 fields, 9 filters"
+view:JCVIEW4,view,Pchapp32.dll,JCVIEW4,Phase ID,spec,"5 fields, 4 filters"
+view:JCVIEW4I,view,Pchapp32.dll,JCVIEW4I,Phase ID,spec,"6 fields, 4 filters"
+view:JCVIEW5,view,Pchapp32.dll,JCVIEW5,Cost Code ID,spec,"4 fields, 4 filters"
+view:JCVIEW5I,view,Pchapp32.dll,JCVIEW5I,Cost Code ID,spec,"5 fields, 4 filters"
+view:JCVIEW6,view,Pchapp32.dll,JCVIEW6,Job ID,spec,"23 fields, 8 filters"
+view:JCVIEW7,view,Pchapp32.dll,JCVIEW7,Job ID,spec,"21 fields, 5 filters"
+view:JCVIEW8,view,Pchapp32.dll,JCVIEW8,Job ID,spec,"16 fields, 6 filters"
+view:JCVIEW9,view,Pchapp32.dll,JCVIEW9,Customer,spec,"10 fields, 0 filters"
+view:MMCOMPANY_VIEWI,view,Pchapp32.dll,MMCOMPANY_VIEWI,Company_Name,spec,"14 fields, 0 filters"
+view:MMCUSTOMER_AGING_VIEWI,view,Pchapp32.dll,MMCUSTOMER_AGING_VIEWI,Cusomer_Balance,spec,"12 fields, 3 filters"
+view:MMCUSTOMER_BASE_VIEWI,view,Pchapp32.dll,MMCUSTOMER_BASE_VIEWI,Customer_Name,spec,"23 fields, 14 filters"
+view:MMCUSTOMER_HISTORY_VIEWI,view,Pchapp32.dll,MMCUSTOMER_HISTORY_VIEWI,Customer_Since,spec,"6 fields, 1 filters"
+view:MMCUSTOMER_SALES_VIEWI,view,Pchapp32.dll,MMCUSTOMER_SALES_VIEWI,Customer_Open_PO_Number,spec,"8 fields, 4 filters"
+view:MMCUSTOMER_SHIPPING_VIEWI,view,Pchapp32.dll,MMCUSTOMER_SHIPPING_VIEWI,Customer_Ship_Name_1,spec,"27 fields, 2 filters"
+view:MMEMPLOYEE_BASE_VIEW,view,Pchapp32.dll,MMEMPLOYEE_BASE_VIEW,Employee_Name,spec,"31 fields, 13 filters"
+view:MMVENDOR_BASE_VIEW,view,Pchapp32.dll,MMVENDOR_BASE_VIEW,Vendor_Name,spec,"24 fields, 12 filters"
+view:MMVENDOR_HISTORY_VIEW,view,Pchapp32.dll,MMVENDOR_HISTORY_VIEW,Vendor_Since,spec,"5 fields, 1 filters"
+view:MMVENDOR_PURCHASES_VIEW,view,Pchapp32.dll,MMVENDOR_PURCHASES_VIEW,Vendor_Ship_Via,spec,"3 fields, 3 filters"
+view:MMVENDOR_REMITTO_VIEW,view,Pchapp32.dll,MMVENDOR_REMITTO_VIEW,Vendor_Remit_To_1_Name,spec,"27 fields, 2 filters"
+view:PRVIEW1,view,Pchapp32.dll,PRVIEW1,Employee ID,spec,"205 fields, 11 filters"
+view:PRVIEW10I,view,Pchapp32.dll,PRVIEW10I,Paycheck GUID,spec,"3 fields, 0 filters"
+view:PRVIEW1I,view,Pchapp32.dll,PRVIEW1I,Employee ID,spec,"327 fields, 6 filters"
+view:PRVIEW1J,view,Pchapp32.dll,PRVIEW1J,EmpEE Fld21-Use Custom,spec,"329 fields, 0 filters"
+view:PRVIEW1K,view,Pchapp32.dll,PRVIEW1K,Weeks Paid-Run Bal Qtr,spec,"305 fields, 0 filters"
+view:PRVIEW1L,view,Pchapp32.dll,PRVIEW1L,Weeks Paid-Qtr mm/dd/yy,spec,"244 fields, 0 filters"
+view:PRVIEW2,view,Pchapp32.dll,PRVIEW2,Transaction Date,spec,"33 fields, 6 filters"
+view:PRVIEW2I,view,Pchapp32.dll,PRVIEW2I,Employee ID,spec,"53 fields, 5 filters"
+view:PRVIEW3,view,Pchapp32.dll,PRVIEW3,Transaction Date,spec,"117 fields, 11 filters"
+view:PRVIEW4,view,Pchapp32.dll,PRVIEW4,Employee ID,spec,"9 fields, 3 filters"
+view:PRVIEW5,view,Pchapp32.dll,PRVIEW5,Employee ID,spec,"11 fields, 4 filters"
+view:PRVIEW6,view,Pchapp32.dll,PRVIEW6,Employee ID,spec,"54 fields, 1 filters"
+view:PRVIEW7,view,Pchapp32.dll,PRVIEW7,Employee ID,spec,"11 fields, 3 filters"
+view:PRVIEW8I,view,Pchapp32.dll,PRVIEW8I,Paycheck GUID,spec,"36 fields, 0 filters"
+view:PRVIEW9I,view,Pchapp32.dll,PRVIEW9I,Pre-Note Status,spec,"3 fields, 0 filters"
+view:TEVIEW1,view,Pchapp32.dll,TEVIEW1,Employee/Vendor,spec,"58 fields, 13 filters"
+view:TEVIEW2I,view,Pchapp32.dll,TEVIEW2I,Employee/Vendor,spec,"23 fields, 5 filters"
+view:TEVIEW3I,view,Pchapp32.dll,TEVIEW3I,Employee/Vendor,spec,"16 fields, 5 filters"
+view:TSVIEW1,view,Pchapp32.dll,TSVIEW1,Not Used,spec,"1 fields, 0 filters"
+form:APC01130.FRM,form,Data1.cab,APC01130.FRM,"ANSI Compliant Format.  Use for A/P, includes accounts payab",spec,60 items
+form:APC01132.FRM,form,Data1.cab,APC01132.FRM,"ANSI Compliant Format.  Use for A/P, includes accounts payab",spec,111 items
+form:APC01133.FRM,form,Data1.cab,APC01133.FRM,ANSI Compliant Format. Use with preprinted laser A/P checks.,spec,139 items
+form:APC01134.FRM,form,Data1.cab,APC01134.FRM,ANSI Compliant Format. Use with preprinted 7-inch continuous,spec,74 items
+form:APD01000.FRM,form,Data1.cab,APD01000.FRM,ANSI Compliant Format.  Includes full accounts payable item ,spec,84 items
+form:APD01001.FRM,form,Data1.cab,APD01001.FRM,ANSI Compliant Format.  Includes full accounts payable item ,spec,157 items
+form:CCM01031.FRM,form,Data1.cab,CCM01031.FRM,Use with plain paper.,spec,138 items
+form:CCM01032.FRM,form,Data1.cab,CCM01032.FRM,This credit memo can be printed on plain paper and prints fa,spec,143 items
+form:CLB01001.FRM,form,Data1.cab,CLB01001.FRM,Prints mailing labels using the bill to address of customers,spec,10 items
+form:CLB01002.FRM,form,Data1.cab,CLB01002.FRM,Prints customer labels using the bill to address. 30 labels ,spec,30 items
+form:CLB01030.FRM,form,Data1.cab,CLB01030.FRM,Prints the #1 Ship To Address for customers.,spec,10 items
+form:CLB01031.FRM,form,Data1.cab,CLB01031.FRM,Use these labels with continuous feed labels.,spec,1 items
+form:COL01001.FRM,form,Data1.cab,COL01001.FRM,Prints collection letters with firm tone for customers with ,spec,15 items
+form:COL01002.FRM,form,Data1.cab,COL01002.FRM,Prints collection letters with medium tone for customers wit,spec,15 items
+form:COL01003.FRM,form,Data1.cab,COL01003.FRM,Prints collection letters for customers with accounts that a,spec,14 items
+form:COL01004.FRM,form,Data1.cab,COL01004.FRM,Prints collection letters for customers with accounts more t,spec,14 items
+form:COL01005.FRM,form,Data1.cab,COL01005.FRM,Prints collection letters with soft tone for customers with ,spec,14 items
+form:DEP01000.FRM,form,Data1.cab,DEP01000.FRM,Enter deposits into Figtree as usual then automatically prin,spec,112 items
+form:ELB01001.FRM,form,Data1.cab,ELB01001.FRM,Prints mailing labels for employees that were entered in mai,spec,10 items
+form:ELB01002.FRM,form,Data1.cab,ELB01002.FRM,Prints mailing labels for employees in a standard 3 x 10 lab,spec,30 items
+form:INV01031.FRM,form,Data1.cab,INV01031.FRM,Use with plain paper.,spec,151 items
+form:INV01032.FRM,form,Data1.cab,INV01032.FRM,Use with preprinted invoice forms that include ship to addre,spec,133 items
+form:INV01033.FRM,form,Data1.cab,INV01033.FRM,Prints on plain paper. No ship to address or ship via fields,spec,145 items
+form:INV01034.FRM,form,Data1.cab,INV01034.FRM,This can be printed on plain paper and prints faster than ot,spec,167 items
+form:INV01037.FRM,form,Data1.cab,INV01037.FRM,"Use service invoices when invoicing for services only, not i",spec,53 items
+form:INV01039.FRM,form,Data1.cab,INV01039.FRM,Use with plain paper and Service Invoice entry screen.,spec,82 items
+form:INV01042.FRM,form,Data1.cab,INV01042.FRM,Use with Plain Paper. Includes Freight.,spec,153 items
+form:INV01043.FRM,form,Data1.cab,INV01043.FRM,Use with preprinted forms that include ship to address and f,spec,130 items
+form:INV01044.FRM,form,Data1.cab,INV01044.FRM,This can be printed on plain paper and prints faster than ot,spec,154 items
+form:INV01048.FRM,form,Data1.cab,INV01048.FRM,Print negative invoices (credits) on this form.  Form is ide,spec,143 items
+form:INV01049.FRM,form,Data1.cab,INV01049.FRM,Print negative invoices (credits) on this form -- can be pri,spec,143 items
+form:RCP01002.FRM,form,Data1.cab,RCP01002.FRM,Perforated for easy tearing and consecutively numbered to en,spec,146 items
+form:STM01030.FRM,form,Data1.cab,STM01030.FRM,Use Figtree form POLS21 (laser) or POS21 (continuous). Compa,spec,179 items
+form:STM01031.FRM,form,Data1.cab,STM01031.FRM,Use with plain paper.,spec,194 items
+form:STM01032.FRM,form,Data1.cab,STM01032.FRM,Use to print Statements with plain paper. This format prints,spec,211 items
+form:VLB01000.FRM,form,Data1.cab,VLB01000.FRM,Prints labels for your vendor's billing address.,spec,10 items
+form:VLB01002.FRM,form,Data1.cab,VLB01002.FRM,Prints vendor address labels in a standard 3 x 10 label form,spec,30 items
+form:VLB01030.FRM,form,Data1.cab,VLB01030.FRM,"Use this with continuous feed labels (1"")",spec,1 items
+cap:p-01-customers-list.png,capture,vm,p-01-customers-list.png,customers list,captured,
+cap:p-02-employees-payroll-home.png,capture,vm,p-02-employees-payroll-home.png,employees payroll home,captured,
+cap:p-03-maintain-customer-general.png,capture,vm,p-03-maintain-customer-general.png,maintain customer general,captured,
+cap:p-04-maintain-customer-contacts.png,capture,vm,p-04-maintain-customer-contacts.png,maintain customer contacts,captured,
+cap:p-05-maintain-customer-addresses.png,capture,vm,p-05-maintain-customer-addresses.png,maintain customer addresses,captured,
+cap:p-06-maintain-customer-history.png,capture,vm,p-06-maintain-customer-history.png,maintain customer history,captured,
+cap:p-07-maintain-customer-salesinfo.png,capture,vm,p-07-maintain-customer-salesinfo.png,maintain customer salesinfo,captured,
+cap:p-08-maintain-customer-paymentcredit.png,capture,vm,p-08-maintain-customer-paymentcredit.png,maintain customer paymentcredit,captured,
+cap:p-09-vendor-list.png,capture,vm,p-09-vendor-list.png,vendor list,captured,
+cap:p-10-maintain-vendor-general.png,capture,vm,p-10-maintain-vendor-general.png,maintain vendor general,captured,
+cap:p-11-maintain-vendor-addresses.png,capture,vm,p-11-maintain-vendor-addresses.png,maintain vendor addresses,captured,
+cap:p-12-maintain-vendor-history.png,capture,vm,p-12-maintain-vendor-history.png,maintain vendor history,captured,
+cap:p-13-maintain-vendor-purchaseinfo.png,capture,vm,p-13-maintain-vendor-purchaseinfo.png,maintain vendor purchaseinfo,captured,
+cap:p-14-maintain-item.png,capture,vm,p-14-maintain-item.png,maintain item,captured,
+cap:p-15-company-home.png,capture,vm,p-15-company-home.png,company home,captured,
+cap:p-16-general-journal-list.png,capture,vm,p-16-general-journal-list.png,general journal list,captured,
+cap:p-17-chart-of-accounts.png,capture,vm,p-17-chart-of-accounts.png,chart of accounts,captured,
+cap:p-18-tasks-menu.png,capture,vm,p-18-tasks-menu.png,tasks menu,captured,
+cap:p-19-general-journal-entry.png,capture,vm,p-19-general-journal-entry.png,general journal entry,captured,
+cap:p-20-maintain-menu.png,capture,vm,p-20-maintain-menu.png,maintain menu,captured,
+cap:p-21-sales-requires-ar-account.png,capture,vm,p-21-sales-requires-ar-account.png,sales requires ar account,captured,
+cap:p-22-maintain-chart-of-accounts.png,capture,vm,p-22-maintain-chart-of-accounts.png,maintain chart of accounts,captured,
+cap:p-23-account-types.png,capture,vm,p-23-account-types.png,account types,captured,
+cap:p-24-account-reconciliation.png,capture,vm,p-24-account-reconciliation.png,account reconciliation,captured,
+cap:p-25-options-menu.png,capture,vm,p-25-options-menu.png,options menu,captured,
+cap:p-26-account-types-full.png,capture,vm,p-26-account-types-full.png,account types full,captured,
+cap:p-27-tasks-menu-clean.png,capture,vm,p-27-tasks-menu-clean.png,tasks menu clean,captured,
+cap:p-28-tasks-shipments-submenu.png,capture,vm,p-28-tasks-shipments-submenu.png,tasks shipments submenu,captured,
+cap:p-29-service-obsolescence-nag.png,capture,vm,p-29-service-obsolescence-nag.png,service obsolescence nag,captured,
+cap:p-30-receipts-select-cash-account.png,capture,vm,p-30-receipts-select-cash-account.png,receipts select cash account,captured,
+cap:p-31-select-for-deposit.png,capture,vm,p-31-select-for-deposit.png,select for deposit,captured,
+cap:p-32-tasks-bills-submenu.png,capture,vm,p-32-tasks-bills-submenu.png,tasks bills submenu,captured,
+cap:p-33-purchases-receive-inventory.png,capture,vm,p-33-purchases-receive-inventory.png,purchases receive inventory,captured,
+cap:p-34-action-items.png,capture,vm,p-34-action-items.png,action items,captured,
+cap:p-35-payroll-setup-wizard.png,capture,vm,p-35-payroll-setup-wizard.png,payroll setup wizard,captured,
+cap:p-36-customer-defaults.png,capture,vm,p-36-customer-defaults.png,customer defaults,captured,
+cap:p-37-payroll-setup-required.png,capture,vm,p-37-payroll-setup-required.png,payroll setup required,captured,
+cap:p-38-account-register.png,capture,vm,p-38-account-register.png,account register,captured,
+cap:p-39-employee-setup-gate.png,capture,vm,p-39-employee-setup-gate.png,employee setup gate,captured,
+cap:p-40-maintain-employee-general.png,capture,vm,p-40-maintain-employee-general.png,maintain employee general,captured,
+cap:p-41-tasks-system-submenu.png,capture,vm,p-41-tasks-system-submenu.png,tasks system submenu,captured,
+cap:p-42-time-tickets.png,capture,vm,p-42-time-tickets.png,time tickets,captured,
+cap:p-43-maintain-jobs.png,capture,vm,p-43-maintain-jobs.png,maintain jobs,captured,
+cap:p-44-build-unbuild-assemblies.png,capture,vm,p-44-build-unbuild-assemblies.png,build unbuild assemblies,captured,
+cap:p-45-inventory-adjustments.png,capture,vm,p-45-inventory-adjustments.png,inventory adjustments,captured,
+cap:p-46-tasks-write-letters-submenu.png,capture,vm,p-46-tasks-write-letters-submenu.png,tasks write letters submenu,captured,
+cap:p-47-select-report-or-form-clean.png,capture,vm,p-47-select-report-or-form-clean.png,select report or form clean,captured,
+cap:p-48-audit-trail-report-output.png,capture,vm,p-48-audit-trail-report-output.png,audit trail report output,captured,
+cap:p-49-select-report-forms-tab.png,capture,vm,p-49-select-report-forms-tab.png,select report forms tab,captured,
+cap:p-50-item-prices-no-items.png,capture,vm,p-50-item-prices-no-items.png,item prices no items,captured,
+cap:p-51-maintain-default-information-submenu.png,capture,vm,p-51-maintain-default-information-submenu.png,maintain default information submenu,captured,
+cap:p-52-maintain-company-information.png,capture,vm,p-52-maintain-company-information.png,maintain company information,captured,
+cap:p-53-maintain-users-submenu.png,capture,vm,p-53-maintain-users-submenu.png,maintain users submenu,captured,
+cap:p-54-general-journal-entry-clean.png,capture,vm,p-54-general-journal-entry-clean.png,general journal entry clean,captured,
+cap:p-55-reports-and-forms-menu.png,capture,vm,p-55-reports-and-forms-menu.png,reports and forms menu,captured,
+cap:p-56-report-groups-empty.png,capture,vm,p-56-report-groups-empty.png,report groups empty,captured,
+cap:p-57-tasks-quotes-submenu.png,capture,vm,p-57-tasks-quotes-submenu.png,tasks quotes submenu,captured,
+cap:p-58-change-accounting-period.png,capture,vm,p-58-change-accounting-period.png,change accounting period,captured,
+cap:p-59-analysis-menu.png,capture,vm,p-59-analysis-menu.png,analysis menu,captured,
+cap:p-60-year-end-wizard-welcome.png,capture,vm,p-60-year-end-wizard-welcome.png,year end wizard welcome,captured,
+cap:p-61-year-end-cancel-prompt.png,capture,vm,p-61-year-end-cancel-prompt.png,year end cancel prompt,captured,
+cap:p-62-services-menu.png,capture,vm,p-62-services-menu.png,services menu,captured,
+cap:p-63-purchase-order-entry.png,capture,vm,p-63-purchase-order-entry.png,purchase order entry,captured,
+cap:p-64-payments-cash-account-prompt.png,capture,vm,p-64-payments-cash-account-prompt.png,payments cash account prompt,captured,
+cap:p-65-payroll-entry-service-obsolete.png,capture,vm,p-65-payroll-entry-service-obsolete.png,payroll entry service obsolete,captured,
+cap:p-66-payroll-wizard-options.png,capture,vm,p-66-payroll-wizard-options.png,payroll wizard options,captured,
+cap:p-67-payroll-wizard-inhouse-options.png,capture,vm,p-67-payroll-wizard-inhouse-options.png,payroll wizard inhouse options,captured,
+cap:p-68-payroll-wizard-other-options.png,capture,vm,p-68-payroll-wizard-other-options.png,payroll wizard other options,captured,
+cap:p-69-payroll-wizard-company-info.png,capture,vm,p-69-payroll-wizard-company-info.png,payroll wizard company info,captured,
+cap:p-70-payroll-wizard-state-required.png,capture,vm,p-70-payroll-wizard-state-required.png,payroll wizard state required,captured,
+cap:p-71-payroll-wizard-cancel-prompt.png,capture,vm,p-71-payroll-wizard-cancel-prompt.png,payroll wizard cancel prompt,captured,
+cap:p-72-maintain-budgets.png,capture,vm,p-72-maintain-budgets.png,maintain budgets,captured,
+cap:p-73-budgets-file-menu.png,capture,vm,p-73-budgets-file-menu.png,budgets file menu,captured,
+cap:p-74-sales-tax-wizard.png,capture,vm,p-74-sales-tax-wizard.png,sales tax wizard,captured,
+cap:p-75-maintain-fixed-assets-disabled.png,capture,vm,p-75-maintain-fixed-assets-disabled.png,maintain fixed assets disabled,captured,
+cap:p-76-memorized-transactions-submenu.png,capture,vm,p-76-memorized-transactions-submenu.png,memorized transactions submenu,captured,
+cap:p-77-general-journal-coach-tip.png,capture,vm,p-77-general-journal-coach-tip.png,general journal coach tip,captured,
+cap:p-78-calculate-finance-charges.png,capture,vm,p-78-calculate-finance-charges.png,calculate finance charges,captured,
+cap:p-79-void-existing-checks.png,capture,vm,p-79-void-existing-checks.png,void existing checks,captured,
+cap:p-80-time-expense-submenu.png,capture,vm,p-80-time-expense-submenu.png,time expense submenu,captured,
+cap:p-81-weekly-timesheet.png,capture,vm,p-81-weekly-timesheet.png,weekly timesheet,captured,
+cap:p-82-select-for-purchase-orders.png,capture,vm,p-82-select-for-purchase-orders.png,select for purchase orders,captured,
+cap:p-83-select-for-payment-submenu.png,capture,vm,p-83-select-for-payment-submenu.png,select for payment submenu,captured,
+cap:p-84-cash-flow-manager.png,capture,vm,p-84-cash-flow-manager.png,cash flow manager,captured,
+cap:p-85-services-menu.png,capture,vm,p-85-services-menu.png,services menu,captured,
+cap:p-86-crystal-reports-group.png,capture,vm,p-86-crystal-reports-group.png,crystal reports group,captured,
+cap:p-87-inventory-group-reports.png,capture,vm,p-87-inventory-group-reports.png,inventory group reports,captured,
+cap:p-88-financial-statements-reports.png,capture,vm,p-88-financial-statements-reports.png,financial statements reports,captured,
+cap:p-89-crystal-design-blocked.png,capture,vm,p-89-crystal-design-blocked.png,crystal design blocked,captured,
+cap:p-90-income-statement-output.png,capture,vm,p-90-income-statement-output.png,income statement output,captured,
+cap:p-91-balance-sheet-output.png,capture,vm,p-91-balance-sheet-output.png,balance sheet output,captured,
+cap:p-92-forms-tab-credit-memos.png,capture,vm,p-92-forms-tab-credit-memos.png,forms tab credit memos,captured,
+cap:p-93-forms-tab-invoices.png,capture,vm,p-93-forms-tab-invoices.png,forms tab invoices,captured,
