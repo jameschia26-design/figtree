@@ -128,6 +128,9 @@ pub fn ar_receipt(
 
 /// Vendor bill: credit AP for the total, debit purchases or inventory for the
 /// net, and the tax account for recoverable tax.
+// A bill needs the document header, the vendor, the net, the tax split and the
+// destination account; grouping them into a struct would only move the noise.
+#[allow(clippy::too_many_arguments)]
 pub fn ap_bill(
     accounts: &PostingAccounts,
     date: &str,
