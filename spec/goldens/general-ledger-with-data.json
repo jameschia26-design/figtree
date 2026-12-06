@@ -1,0 +1,30 @@
+{
+ "source": "General Ledger displayed in the offline reference",
+ "capture": "p-250-general-ledger.png",
+ "header": [
+  "SYNTHETIC PARITY FIXTURE",
+  "General Ledger",
+  "For the Period From Dec 1, 2026 to Dec 31, 2026"
+ ],
+ "filter_line": "Filter Criteria includes: Report order is by ID. Report is printed with shortened descriptions and in Detail Format.",
+ "columns": [
+  "Account ID",
+  "Date",
+  "Reference",
+  "Jnl",
+  "Trans Description",
+  "Debit Amt",
+  "Credit Amt",
+  "Balance"
+ ],
+ "second_header_row": [
+  "Account Description"
+ ],
+ "per_account": [
+  "Beginning Balance row dated the period start",
+  "transaction rows with the Jnl code",
+  "Current Period Change row with period totals",
+  "Ending Balance row dated the period end with the closing balance"
+ ],
+ "notes": "credit balances print negative in the Balance column (Accounts Payable shows -500.00); journal codes are GJ1/GJ3 for general journal, SJ for a sales invoice and PJ for a vendor bill"
+}

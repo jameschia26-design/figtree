@@ -134,3 +134,33 @@ fn aged_receivables_shows_the_fixture_invoice_in_the_first_bucket() {
     assert!(text.contains("Customer ID"), "{text}");
     assert!(text.contains("Bill To Contact"), "{text}");
 }
+
+#[test]
+fn the_chart_of_accounts_report_prints_the_reference_chart() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Select a Report or Form...")));
+    shell.select_report_for_test("General Ledger", "Chart of Accounts");
+    assert_eq!(
+        shell.display_selected_report_for_test(),
+        "Displaying Chart of Accounts"
+    );
+    let text = shell.report_text_for_test("Chart of Accounts");
+    assert!(text.contains("Cash on Hand"), "{text}");
+    assert!(text.contains("Equity-doesn't close"), "{text}");
+    assert!(text.contains("Accounts Receivable"), "{text}");
+}
+
+#[test]
+fn the_cash_account_register_runs_a_balance_from_the_general_journal() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Select a Report or Form...")));
+    shell.select_report_for_test("General Ledger", "Cash Account Register");
+    assert_eq!(
+        shell.display_selected_report_for_test(),
+        "Displaying Cash Account Register"
+    );
+    let text = shell.report_text_for_test("Cash Account Register");
+    assert!(text.contains("1010 - Cash on Hand"), "{text}");
+    assert!(text.contains("5,000.00"), "{text}");
+    assert!(text.contains("3,000.00"), "{text}");
+}

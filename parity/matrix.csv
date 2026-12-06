@@ -1152,10 +1152,10 @@ report:Financial Statements/<Standard> Stmnt Changes,report,vm,Financial Stateme
 report:General Ledger/Account Variance,report,vm,General Ledger,Account Variance,spec,"Actual amount, budget amount, variance amount, and variance percent for the peri"
 report:General Ledger/Account Variance-Dual Budgets,report,vm,General Ledger,Account Variance-Dual Budgets,spec,"Actual amount, budget amount, variance amount, and variance percent for two budg"
 report:General Ledger/Budget,report,vm,General Ledger,Budget,spec,Budget amounts for the period and year-to-date.
-report:General Ledger/Cash Account Register,report,vm,General Ledger,Cash Account Register,spec,Transactions in a cash account including a running balance.
-report:General Ledger/Chart of Accounts,report,vm,General Ledger,Chart of Accounts,spec,"General ledger account numbers, descriptions, and account type."
+report:General Ledger/Cash Account Register,report,vm,General Ledger,Cash Account Register,built,spec/goldens/cash-account-register.json
+report:General Ledger/Chart of Accounts,report,vm,General Ledger,Chart of Accounts,built,spec/goldens/chart-of-accounts.json; reference account-type wording in kind_label
 report:General Ledger/General Journal,report,vm,General Ledger,General Journal,spec,Posted general ledger transactions displayed in journal format (showing debits a
-report:General Ledger/General Ledger,report,vm,General Ledger,General Ledger,spec,Transactions in each account for the date or period range you select.
+report:General Ledger/General Ledger,report,vm,General Ledger,General Ledger,built,spec/goldens/general-ledger-with-data.json; per-account beginning/ending balance structure still to fold into general_ledger
 report:General Ledger/General Ledger Trial Balance,report,vm,General Ledger,General Ledger Trial Balance,spec,Account balances as of the date or period you select.
 report:General Ledger/Transaction Detail Report,report,vm,General Ledger,Transaction Detail Report,spec,All transactions matching your search criteria.
 report:General Ledger/Working Trial Balance,report,vm,General Ledger,Working Trial Balance,spec,Worksheet to make adjustments to account balances.
@@ -1519,7 +1519,12 @@ cap:p-244-invoice-register-with-invoice-options.png,capture,vm,p-244-invoice-reg
 cap:p-245-customer-ledgers-with-invoice.png,capture,vm,p-245-customer-ledgers-with-invoice.png,customer ledgers with invoice,captured,
 cap:p-246-customer-ledgers-with-invoice-options.png,capture,vm,p-246-customer-ledgers-with-invoice-options.png,customer ledgers with invoice options,captured,
 cap:p-247-cash-receipts-journal-options.png,capture,vm,p-247-cash-receipts-journal-options.png,cash receipts journal options,captured,
+cap:p-248-chart-of-accounts.png,capture,vm,p-248-chart-of-accounts.png,chart of accounts,captured,
+cap:p-249-cash-account-register.png,capture,vm,p-249-cash-account-register.png,cash account register,captured,
 cap:p-25-options-menu.png,capture,vm,p-25-options-menu.png,options menu,captured,
+cap:p-250-general-ledger.png,capture,vm,p-250-general-ledger.png,general ledger,captured,
+cap:p-251-chart-of-accounts-options.png,capture,vm,p-251-chart-of-accounts-options.png,chart of accounts options,captured,
+cap:p-252-general-ledger-options.png,capture,vm,p-252-general-ledger-options.png,general ledger options,captured,
 cap:p-26-account-types-full.png,capture,vm,p-26-account-types-full.png,account types full,captured,
 cap:p-27-tasks-menu-clean.png,capture,vm,p-27-tasks-menu-clean.png,tasks menu clean,captured,
 cap:p-28-tasks-shipments-submenu.png,capture,vm,p-28-tasks-shipments-submenu.png,tasks shipments submenu,captured,

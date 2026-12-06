@@ -231,6 +231,8 @@ pub enum ReportKind {
     CustomerList,
     CustomerLedgers,
     InvoiceRegister,
+    ChartOfAccounts,
+    CashAccountRegister,
     CashRequirements,
     CashReceiptsJournal,
 }
@@ -252,6 +254,8 @@ impl ReportKind {
             Self::CustomerList => "Customer List",
             Self::CustomerLedgers => "Customer Ledgers",
             Self::InvoiceRegister => "Invoice Register",
+            Self::ChartOfAccounts => "Chart of Accounts",
+            Self::CashAccountRegister => "Cash Account Register",
             Self::CashReceiptsJournal => "Cash Receipts Journal",
             Self::CashRequirements => "Cash Requirements",
         }
@@ -285,6 +289,10 @@ impl ReportKind {
             Some(Self::CustomerLedgers)
         } else if l.contains("invoice register") {
             Some(Self::InvoiceRegister)
+        } else if l.contains("chart of accounts") {
+            Some(Self::ChartOfAccounts)
+        } else if l.contains("cash account register") {
+            Some(Self::CashAccountRegister)
         } else if l.contains("cash receipts journal") {
             Some(Self::CashReceiptsJournal)
         } else if l.contains("cash requirements") {
@@ -1820,6 +1828,56 @@ impl Shell {
         rows
     }
 
+    /// The first cash account's ID and description, as the register prints it.
+    fn cash_account_label(&self) -> String {
+        self.db
+            .chart()
+            .ok()
+            .and_then(|chart| {
+                chart
+                    .accounts()
+                    .iter()
+                    .find(|a| a.kind == figtree_core::account::AccountType::Cash)
+                    .map(|a| format!("{} - {}", a.number, a.description))
+            })
+            .unwrap_or_default()
+    }
+
+    /// Cash movements in the first cash account, with a running balance.
+    fn cash_register_rows(&self) -> Vec<figtree_reports::lists::CashRegisterRow> {
+        let Ok(chart) = self.db.chart() else {
+            return Vec::new();
+        };
+        let Some(cash) = chart
+            .accounts()
+            .iter()
+            .find(|a| a.kind == figtree_core::account::AccountType::Cash)
+        else {
+            return Vec::new();
+        };
+        let mut balance = figtree_core::money::Cents::ZERO;
+        let mut rows = Vec::new();
+        for entry in self.db.journals().unwrap_or_default() {
+            for row in &entry.rows {
+                if row.account != cash.number {
+                    continue;
+                }
+                balance += row.debit - row.credit;
+                rows.push(figtree_reports::lists::CashRegisterRow {
+                    date: entry.date.clone(),
+                    reference: entry.reference.clone(),
+                    kind: "Gen. Jml.".into(),
+                    payee: String::new(),
+                    memo: entry.description.clone(),
+                    payment: row.credit,
+                    receipt: row.debit,
+                    balance,
+                });
+            }
+        }
+        rows
+    }
+
     /// Every sales invoice in the period, for the Invoice Register.
     fn invoice_register_rows(&self) -> Vec<figtree_reports::lists::InvoiceRegisterRow> {
         let parties = self.db.parties().unwrap_or_default();
@@ -2024,6 +2082,17 @@ impl Shell {
             ReportKind::VendorList => Ok(figtree_reports::lists::vendor_list(
                 &company,
                 &self.party_list_rows(true),
+            )),
+            ReportKind::ChartOfAccounts => Ok(figtree_reports::lists::chart_of_accounts(
+                &company,
+                "Dec 31, 2026",
+                &chart,
+            )),
+            ReportKind::CashAccountRegister => Ok(figtree_reports::lists::cash_account_register(
+                &company,
+                "For the Period From Dec 1, 2026 to Dec 31, 2026",
+                &self.cash_account_label(),
+                &self.cash_register_rows(),
             )),
             ReportKind::InvoiceRegister => Ok(figtree_reports::lists::invoice_register(
                 &company,
@@ -2234,7 +2303,7 @@ fn demo_company() -> figtree_store::CompanyDb {
         true,
     )
     .expect("company");
-    // The fixture company's own chart, as captured in p-133.
+    // The fixture company's own chart, as captured in p-248.
     for (n, d, k) in [
         ("1010", "Cash on Hand", AccountType::Cash),
         ("1020", "Checking Account", AccountType::Cash),
@@ -2249,7 +2318,13 @@ fn demo_company() -> figtree_store::CompanyDb {
             AccountType::AccountsReceivable,
         ),
         ("1200", "Inventory", AccountType::Inventory),
+        ("1400", "Prepaid Expenses", AccountType::OtherCurrentAssets),
         ("1500", "Property and Equipment", AccountType::FixedAssets),
+        (
+            "1900",
+            "Accum. Depreciation - Property and Equipment",
+            AccountType::AccumulatedDepreciation,
+        ),
         ("2000", "Accounts Payable", AccountType::AccountsPayable),
         (
             "2310",
@@ -2257,40 +2332,111 @@ fn demo_company() -> figtree_store::CompanyDb {
             AccountType::OtherCurrentLiabilities,
         ),
         (
+            "2320",
+            "Deductions Payable",
+            AccountType::OtherCurrentLiabilities,
+        ),
+        (
+            "2330",
+            "Federal Payroll Taxes Payable",
+            AccountType::OtherCurrentLiabilities,
+        ),
+        ("2340", "FUTA Payable", AccountType::OtherCurrentLiabilities),
+        (
+            "2350",
+            "State Payroll Taxes Payable",
+            AccountType::OtherCurrentLiabilities,
+        ),
+        ("2360", "SUTA Payable", AccountType::OtherCurrentLiabilities),
+        (
+            "2370",
+            "Local Taxes Payable",
+            AccountType::OtherCurrentLiabilities,
+        ),
+        (
+            "2380",
+            "Income Taxes Payable",
+            AccountType::OtherCurrentLiabilities,
+        ),
+        (
+            "2400",
+            "Customer Deposits",
+            AccountType::OtherCurrentLiabilities,
+        ),
+        (
+            "2500",
+            "Current Portion Long-Term Debt",
+            AccountType::OtherCurrentLiabilities,
+        ),
+        (
+            "2700",
+            "Long Term Debt-Noncurrent",
+            AccountType::LongTermLiabilities,
+        ),
+        (
             "3910",
             "Retained Earnings",
             AccountType::EquityRetainedEarnings,
         ),
         ("3920", "Paid-In Capital", AccountType::EquityDoesntClose),
+        ("3930", "Common Stock", AccountType::EquityDoesntClose),
+        ("3940", "Dividends Paid", AccountType::EquityGetsClosed),
         ("4000", "Professional Fees", AccountType::Income),
+        ("4050", "Sales of Materials", AccountType::Income),
+        ("4100", "Interest Income", AccountType::Income),
+        ("4200", "Finance Charge Income", AccountType::Income),
+        ("4300", "Other Income", AccountType::Income),
         ("5000", "Cost of Sales", AccountType::CostOfSales),
+        ("6000", "Payroll Expense", AccountType::Expenses),
     ] {
         db.add_account(&Chart::new_account(n, d, k))
             .expect("account");
     }
-    let entry = JournalEntry {
+    //  Capital and the equipment purchase the reference's own ledger shows.
+    let capital = JournalEntry {
         id: uuid::Uuid::new_v4(),
         date: "12/05/26".into(),
         period: Period::new(2026, 12),
-        reference: String::new(),
-        description: "Synthetic funding".into(),
+        reference: "GJ1".into(),
+        description: "Capital".into(),
         reversing: false,
         rows: vec![
             JournalRow::debit(
-                "1000",
-                "Synthetic funding",
-                Cents::from_str_amount("1250.00").unwrap(),
+                "1010",
+                "Capital",
+                Cents::from_str_amount("5000.00").unwrap(),
             ),
             JournalRow::credit(
-                "3000",
-                "Synthetic funding",
-                Cents::from_str_amount("1250.00").unwrap(),
+                "3920",
+                "Capital",
+                Cents::from_str_amount("5000.00").unwrap(),
             ),
         ],
         posted: true,
     };
-    db.save_journal(&entry).expect("journal");
-
+    db.save_journal(&capital).expect("capital");
+    let equipment = JournalEntry {
+        id: uuid::Uuid::new_v4(),
+        date: "12/15/26".into(),
+        period: Period::new(2026, 12),
+        reference: "GJ3".into(),
+        description: "Cash paid".into(),
+        reversing: false,
+        rows: vec![
+            JournalRow::debit(
+                "1500",
+                "Equipment bought",
+                Cents::from_str_amount("2000.00").unwrap(),
+            ),
+            JournalRow::credit(
+                "1010",
+                "Cash paid",
+                Cents::from_str_amount("2000.00").unwrap(),
+            ),
+        ],
+        posted: true,
+    };
+    db.save_journal(&equipment).expect("equipment");
     //  Subledger and payroll rows so the list windows have something to show.
     use figtree_core::arap::{Party, Terms};
     use figtree_store::subledger::{PartyKind, PartyRecord};

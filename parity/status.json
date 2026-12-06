@@ -62,5 +62,17 @@
  "report:Accounts Receivable/Invoice Register": {
   "status": "built",
   "notes": "spec/goldens/invoice-register.json; footer is Total not Report Total"
+ },
+ "report:General Ledger/Chart of Accounts": {
+  "status": "built",
+  "notes": "spec/goldens/chart-of-accounts.json; reference account-type wording in kind_label"
+ },
+ "report:General Ledger/Cash Account Register": {
+  "status": "built",
+  "notes": "spec/goldens/cash-account-register.json"
+ },
+ "report:General Ledger/General Ledger": {
+  "status": "built",
+  "notes": "spec/goldens/general-ledger-with-data.json; per-account beginning/ending balance structure still to fold into general_ledger"
  }
 }

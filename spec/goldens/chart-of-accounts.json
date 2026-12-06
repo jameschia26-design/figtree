@@ -1,0 +1,37 @@
+{
+ "source": "Chart of Accounts displayed in the offline reference",
+ "capture": "p-248-chart-of-accounts.png",
+ "header": [
+  "SYNTHETIC PARITY FIXTURE",
+  "Chart of Accounts",
+  "As of Dec 31, 2026"
+ ],
+ "filter_line": "Filter Criteria includes: Report order is by ID. Report is printed with Accounts having Zero Amounts and in Detail Format.",
+ "columns": [
+  "Account ID",
+  "Account Description",
+  "Active?",
+  "Account Type"
+ ],
+ "rows_sample": [
+  [
+   "1010",
+   "Cash on Hand",
+   "Yes",
+   "Cash"
+  ],
+  [
+   "3920",
+   "Paid-In Capital",
+   "Yes",
+   "Equity-doesn't close"
+  ],
+  [
+   "2310",
+   "Sales Tax Payable",
+   "Yes",
+   "Other Current Liabilities"
+  ]
+ ],
+ "notes": "the account type wording is the reference's own: Equity-doesn't close, Equity-gets closed, Accumulated Depreciation, and the prepayables are Other Current Liabilities"
+}

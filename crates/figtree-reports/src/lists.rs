@@ -286,6 +286,67 @@ mod tests {
     }
 
     #[test]
+    fn the_chart_of_accounts_prints_the_reference_account_type_wording() {
+        use figtree_core::account::{AccountType, Chart};
+        let mut chart = Chart::default();
+        chart
+            .add(Chart::new_account(
+                "1010",
+                "Cash on Hand",
+                AccountType::Cash,
+            ))
+            .expect("account");
+        chart
+            .add(Chart::new_account(
+                "3920",
+                "Paid-In Capital",
+                AccountType::EquityDoesntClose,
+            ))
+            .expect("account");
+        let out = chart_of_accounts("SYNTHETIC PARITY FIXTURE", "Dec 31, 2026", &chart);
+        let text = out.render_text().lines.join("\n");
+        assert!(text.contains("Cash on Hand"), "{text}");
+        assert!(text.contains("Equity-doesn't close"), "{text}");
+        assert!(text.contains("As of Dec 31, 2026"), "{text}");
+    }
+
+    #[test]
+    fn the_cash_register_totals_payments_and_receipts_separately() {
+        let out = cash_account_register(
+            "SYNTHETIC PARITY FIXTURE",
+            "For the Period From Dec 1, 2026 to Dec 31, 2026",
+            "1010 - Cash on Hand",
+            &[
+                CashRegisterRow {
+                    date: "12/5/26".into(),
+                    reference: "GJ1".into(),
+                    kind: "Gen. Jml.".into(),
+                    payee: String::new(),
+                    memo: String::new(),
+                    payment: Cents::ZERO,
+                    receipt: Cents::from_cents(500_000),
+                    balance: Cents::from_cents(500_000),
+                },
+                CashRegisterRow {
+                    date: "12/15/26".into(),
+                    reference: "GJ3".into(),
+                    kind: "Gen. Jml.".into(),
+                    payee: String::new(),
+                    memo: String::new(),
+                    payment: Cents::from_cents(200_000),
+                    receipt: Cents::ZERO,
+                    balance: Cents::from_cents(300_000),
+                },
+            ],
+        );
+        let text = out.render_text().lines.join("\n");
+        assert!(text.contains("1010 - Cash on Hand"), "{text}");
+        assert!(text.contains("2,000.00"), "{text}");
+        assert!(text.contains("5,000.00"), "{text}");
+        assert!(text.contains("3,000.00"), "{text}");
+    }
+
+    #[test]
     fn cash_requirements_is_dated_as_of_and_totals_the_money_columns() {
         let out = cash_requirements(
             "SYNTHETIC PARITY FIXTURE",
@@ -311,4 +372,138 @@ mod tests {
             .unwrap();
         assert!(text.lines().nth(header + 1).unwrap().trim() == "Vendor");
     }
+}
+
+/// The Chart of Accounts report (capture p-248): one line per account with its
+/// active flag and the reference's own account-type wording.
+pub fn chart_of_accounts(
+    company: &str,
+    as_of: &str,
+    chart: &figtree_core::account::Chart,
+) -> Report {
+    let columns = vec![
+        money_column("Account ID", 12, Align::Left, false),
+        money_column("Account Description", 34, Align::Left, false),
+        money_column("Active?", 8, Align::Left, false),
+        money_column("Account Type", 26, Align::Left, false),
+    ];
+    let mut out = Report::new(
+        vec![
+            company.to_string(),
+            "Chart of Accounts".to_string(),
+            format!("As of {as_of}"),
+            "Filter Criteria includes: Report order is by ID. Report is printed with Accounts having \
+             Zero Amounts and in Detail Format."
+                .to_string(),
+        ],
+        columns,
+    );
+    if chart.accounts().is_empty() {
+        out.note = Some("This report contains no data.".to_string());
+        return out;
+    }
+    for account in chart.accounts() {
+        out.row(vec![
+            Cell::text(account.number.clone()),
+            Cell::text(account.description.clone()),
+            Cell::text(if account.inactive { "No" } else { "Yes" }),
+            Cell::text(kind_label(account.kind)),
+        ]);
+    }
+    out
+}
+
+/// The reference's account-type wording, read off capture p-248.
+pub fn kind_label(kind: figtree_core::account::AccountType) -> &'static str {
+    use figtree_core::account::AccountType as T;
+    match kind {
+        T::Cash => "Cash",
+        T::AccountsReceivable => "Accounts Receivable",
+        T::ReceivableRetainage => "Receivable Retainage",
+        T::OtherAssets => "Other Assets",
+        T::PayableRetainage => "Payable Retainage",
+        T::Inventory => "Inventory",
+        T::OtherCurrentAssets => "Other Current Assets",
+        T::FixedAssets => "Fixed Assets",
+        T::AccumulatedDepreciation => "Accumulated Depreciation",
+        T::AccountsPayable => "Accounts Payable",
+        T::OtherCurrentLiabilities => "Other Current Liabilities",
+        T::LongTermLiabilities => "Long Term Liabilities",
+        T::EquityRetainedEarnings => "Equity-Retained Earnings",
+        T::EquityDoesntClose => "Equity-doesn't close",
+        T::EquityGetsClosed => "Equity-gets closed",
+        T::Income => "Income",
+        T::CostOfSales => "Cost of Sales",
+        T::Expenses => "Expenses",
+    }
+}
+
+/// One line of the Cash Account Register (capture p-249).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CashRegisterRow {
+    pub date: String,
+    pub reference: String,
+    /// "Gen. Jml." for a general journal entry, as the reference prints it.
+    pub kind: String,
+    pub payee: String,
+    pub memo: String,
+    pub payment: Cents,
+    pub receipt: Cents,
+    pub balance: Cents,
+}
+
+pub fn cash_account_register(
+    company: &str,
+    period_label: &str,
+    account_label: &str,
+    rows: &[CashRegisterRow],
+) -> Report {
+    let columns = vec![
+        money_column("Date", 10, Align::Left, false),
+        money_column("Reference", 12, Align::Left, false),
+        money_column("Type", 10, Align::Left, false),
+        money_column("Payee/Paid By", 18, Align::Left, false),
+        money_column("Memo", 30, Align::Left, false),
+        money_column("Payment Amt", 13, Align::Right, true),
+        money_column("Receipt Amt", 13, Align::Right, true),
+        money_column("Balance", 13, Align::Right, true),
+    ];
+    let mut out = Report::new(
+        vec![
+            company.to_string(),
+            "Cash Account Register".to_string(),
+            period_label.to_string(),
+            account_label.to_string(),
+            "Filter Criteria includes: Report order is by Transaction Date.".to_string(),
+        ],
+        columns,
+    );
+    let mut payments = Cents::ZERO;
+    let mut receipts = Cents::ZERO;
+    for row in rows {
+        out.row(vec![
+            Cell::text(row.date.clone()),
+            Cell::text(row.reference.clone()),
+            Cell::text(row.kind.clone()),
+            Cell::text(row.payee.clone()),
+            Cell::text(row.memo.clone()),
+            money_cell(row.payment),
+            money_cell(row.receipt),
+            money_cell(row.balance),
+        ]);
+        payments += row.payment;
+        receipts += row.receipt;
+    }
+    // The reference's footer is "Total" for this report too.
+    out.total(vec![
+        Cell::text("Total"),
+        Cell::text(""),
+        Cell::text(""),
+        Cell::text(""),
+        Cell::text(""),
+        money_cell(payments),
+        money_cell(receipts),
+        Cell::text(""),
+    ]);
+    out
 }

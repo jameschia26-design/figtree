@@ -1,0 +1,45 @@
+{
+ "source": "Cash Account Register displayed in the offline reference with general journal activity",
+ "capture": "p-249-cash-account-register.png",
+ "header": [
+  "SYNTHETIC PARITY FIXTURE",
+  "Cash Account Register",
+  "For the Period From Dec 1, 2026 to Dec 31, 2026",
+  "1010 - Cash on Hand"
+ ],
+ "filter_line": "Filter Criteria includes: Report order is by Transaction Date.",
+ "columns": [
+  "Date",
+  "Reference",
+  "Type",
+  "Payee/Paid By",
+  "Memo",
+  "Payment Amt",
+  "Receipt Amt",
+  "Balance"
+ ],
+ "rows": [
+  [
+   "12/5/26",
+   "GJ1",
+   "Gen. Jml.",
+   "",
+   "",
+   "",
+   "5,000.00",
+   "5,000.00"
+  ],
+  [
+   "12/15/26",
+   "GJ3",
+   "Gen. Jml.",
+   "",
+   "",
+   "2,000.00",
+   "",
+   "3,000.00"
+  ]
+ ],
+ "footer": "Total",
+ "notes": "the account ID and description form a fourth header line; the footer is Total with double underlines on both money columns"
+}
