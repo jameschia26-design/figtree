@@ -38,6 +38,7 @@ fn main() -> anyhow::Result<()> {
     let mut harness = egui_kittest::Harness::builder()
         .with_size(size)
         .build_ui(move |ui| render_dialog_traced(ui, &d, scale, &mut sink.lock().unwrap()));
+    figtree_ui::theme::apply_scaled(&harness.ctx, scale);
     harness.run();
     let img = harness.render().map_err(|e| anyhow::anyhow!(e))?;
     if let Some(dir) = out.parent() {
@@ -77,6 +78,7 @@ fn render_all(spec: &str, dir: &std::path::Path, scale: f32) -> anyhow::Result<(
             let mut harness = egui_kittest::Harness::builder()
                 .with_size(size)
                 .build_ui(move |ui| figtree_ui::render_dialog(ui, &d, scale));
+            figtree_ui::theme::apply_scaled(&harness.ctx, scale);
             harness.run();
             harness.render().map(|img| {
                 let name = id.replace([':', '.', '/', '\\'], "_");

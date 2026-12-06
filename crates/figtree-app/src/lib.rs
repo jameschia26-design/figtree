@@ -123,7 +123,10 @@ pub fn main() -> eframe::Result<()> {
     eframe::run_native(
         "Figtree",
         options,
-        Box::new(|_cc| Ok(Box::new(Shell::default()))),
+        Box::new(|cc| {
+            figtree_ui::theme::apply(&cc.egui_ctx);
+            Ok(Box::new(Shell::default()))
+        }),
     )
 }
 

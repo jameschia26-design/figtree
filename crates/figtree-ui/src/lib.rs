@@ -5,6 +5,8 @@
 
 use serde::Deserialize;
 
+pub mod theme;
+
 /// Win32 horizontal dialog base unit (`GetDialogBaseUnits` = 6x13 for the
 /// classic MS Sans Serif 8pt dialog font).
 pub const BASE_X: f32 = 6.0;
@@ -65,18 +67,18 @@ pub struct Palette {
 impl Default for Palette {
     fn default() -> Self {
         Self {
-            face: egui::Color32::from_rgb(0xD4, 0xD0, 0xC8),
-            light: egui::Color32::from_rgb(0xFF, 0xFF, 0xFF),
-            shadow: egui::Color32::from_rgb(0x80, 0x80, 0x80),
-            dark: egui::Color32::from_rgb(0x40, 0x40, 0x40),
-            field: egui::Color32::from_rgb(0xFF, 0xFF, 0xFF),
-            text: egui::Color32::from_rgb(0x00, 0x00, 0x00),
+            face: theme::FACE,
+            light: theme::LIGHT,
+            shadow: theme::SHADOW,
+            dark: theme::DARK,
+            field: theme::FIELD,
+            text: theme::TEXT,
         }
     }
 }
 
 fn font(scale: f32) -> egui::FontId {
-    egui::FontId::proportional(11.0 * scale)
+    theme::dialog_font(scale)
 }
 
 /// Control rectangles actually drawn, in dialog units: (id, x, y, w, h).
@@ -328,12 +330,13 @@ fn draw_control(painter: &egui::Painter, p: &Palette, c: &Control, r: egui::Rect
                 }
                 // Body rows: horizontal rules only, columns are drawn above.
                 let body = egui::Rect::from_min_max(egui::pos2(r.left(), hdr.bottom()), r.max);
-                let rh = 13.0 * scale;
+                let m = theme::DialogMetrics::at(scale);
+                let rh = m.row_height;
                 let mut y = body.top() + rh;
                 while y < body.bottom() {
                     painter.line_segment(
                         [egui::pos2(body.left(), y), egui::pos2(body.right(), y)],
-                        (1.0, egui::Color32::from_rgb(0xE0, 0xE0, 0xE0)),
+                        (m.border_width, m.grid_line),
                     );
                     y += rh;
                 }
