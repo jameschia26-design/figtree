@@ -7,6 +7,7 @@ pub mod budgets;
 pub mod company_info;
 pub mod customer;
 pub mod entry;
+pub mod inventory_item;
 pub mod invoice;
 pub mod party_defaults;
 pub mod payroll_run;
@@ -168,6 +169,7 @@ enum Body {
     Reconcile(Box<reconcile::ReconcileView>),
     Budget(Box<budgets::BudgetWindow>),
     CompanyInfo(Box<company_info::CompanyInfoForm>),
+    Item(Box<inventory_item::ItemForm>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -715,6 +717,7 @@ impl Shell {
                     Body::Reconcile(view) => reconcile::draw_reconcile(ui, view),
                     Body::Budget(window) => budgets::draw_budget(ui, window),
                     Body::CompanyInfo(form) => company_info::draw_company_info(ui, form),
+                    Body::Item(form) => inventory_item::draw_item(ui, form),
                 });
             w.open = open;
         }
@@ -1497,6 +1500,17 @@ impl Shell {
             self.save_customer(index);
         }
         self.handle_selector_display();
+        let mut save_item: Option<usize> = None;
+        for (index, window) in self.windows.iter().enumerate() {
+            if let Body::Item(form) = &window.body {
+                if form.save_requested {
+                    save_item = Some(index);
+                }
+            }
+        }
+        if let Some(index) = save_item {
+            self.save_item_form(index);
+        }
         let mut save_company: Option<usize> = None;
         for (index, window) in self.windows.iter().enumerate() {
             if let Body::CompanyInfo(form) = &window.body {
@@ -1530,6 +1544,66 @@ impl Shell {
         if let Some(index) = save_settlement {
             self.save_settlement(index);
         }
+    }
+
+    /// Saves the item window.
+    pub fn save_item_form(&mut self, index: usize) {
+        let Some(Body::Item(form)) = self.windows.get(index).map(|w| &w.body) else {
+            return;
+        };
+        let outcome = form.store(&mut self.db);
+        if let Body::Item(form) = &mut self.windows[index].body {
+            form.save_requested = false;
+            match outcome {
+                Ok(()) => {
+                    form.message = None;
+                    self.status.message = "Item saved".to_string();
+                }
+                Err(message) => form.message = Some(message),
+            }
+        }
+    }
+
+    /// Types into the item window and saves it, for tests.
+    pub fn save_item_for_test(&mut self, id: &str, description: &str, gl_sales: &str) -> String {
+        for window in &mut self.windows {
+            if let Body::Item(form) = &mut window.body {
+                form.id = id.into();
+                form.description = description.into();
+                form.gl_sales_account = gl_sales.into();
+                form.save_requested = true;
+            }
+        }
+        let mut index = None;
+        for (position, window) in self.windows.iter().enumerate() {
+            if matches!(&window.body, Body::Item(_)) {
+                index = Some(position);
+            }
+        }
+        let Some(index) = index else {
+            return String::new();
+        };
+        self.save_item_form(index);
+        match &self.windows[index].body {
+            Body::Item(form) => form.message.clone().unwrap_or_default(),
+            _ => String::new(),
+        }
+    }
+
+    /// The saved item's description and sales account, for tests.
+    pub fn item_for_test(&self, id: &str) -> (String, String) {
+        let description = self
+            .db
+            .item(id)
+            .map(|item| item.description)
+            .unwrap_or_default();
+        let sales = self
+            .db
+            .setting(&format!("item.{id}.gl_sales"))
+            .ok()
+            .flatten()
+            .unwrap_or_default();
+        (description, sales)
     }
 
     /// Saves Maintain Company Information on OK.
@@ -1960,6 +2034,22 @@ impl Shell {
         }
         if let Some(kind) = ReportKind::from_label(plain) {
             self.open_report(kind);
+            return;
+        }
+        if plain == "Inventory Items" {
+            let form = inventory_item::ItemForm::new();
+            if !self
+                .windows
+                .iter()
+                .any(|w| w.title == "Maintain Inventory Items" && w.open)
+            {
+                self.windows.push(OpenWindow {
+                    title: "Maintain Inventory Items".to_string(),
+                    body: Body::Item(Box::new(form)),
+                    open: true,
+                });
+            }
+            self.status.message = "Maintain Inventory Items".to_string();
             return;
         }
         if plain == "Company Information" {

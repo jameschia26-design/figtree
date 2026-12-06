@@ -968,7 +968,7 @@ menu:Maintain/Employees/Sales Reps...,menu,capture,Maintain/Employees/Sales Reps
 menu:Maintain/Payroll,menu,capture,Maintain/Payroll,Payroll,captured,submenu
 menu:Maintain/Chart of Accounts...,menu,capture,Maintain/Chart of Accounts...,Chart of Accounts...,captured,item
 menu:Maintain/Budgets...,menu,capture,Maintain/Budgets...,Budgets...,built,crates/figtree-app/src/budgets.rs; the Maintain Budgets window opens from this item
-menu:Maintain/Inventory Items...,menu,capture,Maintain/Inventory Items...,Inventory Items...,captured,item
+menu:Maintain/Inventory Items...,menu,capture,Maintain/Inventory Items...,Inventory Items...,built,"crates/figtree-app/src/inventory_item.rs from capture p-14; General tab built, other five tabs say plainly they are not built"
 menu:Maintain/Item Prices...,menu,capture,Maintain/Item Prices...,Item Prices...,captured,item
 menu:Maintain/Job Costs,menu,capture,Maintain/Job Costs,Job Costs,captured,submenu
 menu:Maintain/Fixed Assets,menu,capture,Maintain/Fixed Assets,Fixed Assets,captured,submenu

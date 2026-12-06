@@ -118,5 +118,9 @@
  "menu:Maintain/Company Information...": {
   "status": "built",
   "notes": "crates/figtree-app/src/company_info.rs from capture p-259; name, methods on the company row, address and employer IDs in settings"
+ },
+ "menu:Maintain/Inventory Items...": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/inventory_item.rs from capture p-14; General tab built, other five tabs say plainly they are not built"
  }
 }
