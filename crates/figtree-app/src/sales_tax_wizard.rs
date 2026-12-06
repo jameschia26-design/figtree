@@ -249,9 +249,11 @@ mod tests {
 
     #[test]
     fn a_rate_becomes_basis_points_and_tax_on_an_amount() {
-        let mut tax = SalesTax::default();
-        tax.name = "Synthetic Sales Tax".into();
-        tax.rate = "7.25".into();
+        let tax = SalesTax {
+            name: "Synthetic Sales Tax".into(),
+            rate: "7.25".into(),
+            ..SalesTax::default()
+        };
         assert_eq!(tax.basis_points(), Ok(725));
         assert_eq!(
             tax.tax_on(Cents::from_cents(100_000)).expect("tax"),
