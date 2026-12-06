@@ -1093,6 +1093,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "figtree-forms"
+version = "0.0.0"
+dependencies = [
+ "figtree-core",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "figtree-parity"
 version = "0.0.0"
 dependencies = [
