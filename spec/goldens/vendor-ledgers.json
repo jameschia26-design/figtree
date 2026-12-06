@@ -1,0 +1,60 @@
+{
+ "source": "Vendor Ledgers displayed in the offline reference, synthetic fixture company",
+ "captures": {
+  "report": "p-226-vendor-ledgers.png",
+  "options": "p-227-vendor-ledgers-options.png"
+ },
+ "header": [
+  "SYNTHETIC PARITY FIXTURE",
+  "Vendor Ledgers",
+  "For the Period From Dec 1, 2026 to Dec 31, 2026"
+ ],
+ "filter_line": "Filter Criteria includes: Report order is by ID.",
+ "columns": [
+  "Vendor ID",
+  "Date",
+  "Trans No",
+  "Type",
+  "Paid",
+  "Debit Amt",
+  "Credit Amt",
+  "Balance"
+ ],
+ "rows": [
+  [
+   "SYN-V1",
+   "12/12/26",
+   "B-1",
+   "PJ",
+   "",
+   "",
+   "500.00",
+   "500.00"
+  ],
+  [
+   "Synthetic Vendor One",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "report_total": {
+  "credit": "500.00",
+  "balance": "500.00"
+ },
+ "rules": [
+  "the party's name prints beneath its ID and spans past that column",
+  "the Type column carries the source journal's short name: PJ for the purchase journal",
+  "an empty money column stays blank"
+ ],
+ "options_defaults": {
+  "Date": "This Period",
+  "From": "Dec 1, 2026",
+  "To": "Dec 31, 2026",
+  "Sort by": "Date"
+ }
+}

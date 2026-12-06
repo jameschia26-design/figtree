@@ -727,6 +727,82 @@ pub fn aged_report(
     out
 }
 
+/// One line of a vendor or customer ledger, as the reference prints it.
+pub struct LedgerRow {
+    pub party_id: String,
+    pub party_name: String,
+    pub date: String,
+    pub reference: String,
+    /// The source journal's short name, "PJ" for the purchase journal.
+    pub kind: String,
+    pub debit: Cents,
+    pub credit: Cents,
+    pub balance: Cents,
+}
+
+/// Vendor Ledgers or Customer Ledgers: one row per transaction with the party's
+/// name beneath, then a Report Total (capture p-226-vendor-ledgers.png).
+pub fn party_ledger(company: &str, title: &str, period: &str, rows: &[LedgerRow]) -> Report {
+    let columns = vec![
+        money_column("Vendor ID", 22, Align::Left, false),
+        money_column("Date", 10, Align::Left, false),
+        money_column("Trans No", 10, Align::Left, false),
+        money_column("Type", 8, Align::Left, false),
+        money_column("Paid", 8, Align::Left, false),
+        money_column("Debit Amt", 12, Align::Right, true),
+        money_column("Credit Amt", 12, Align::Right, true),
+        money_column("Balance", 12, Align::Right, true),
+    ];
+    let mut out = Report::new(
+        vec![
+            company.to_string(),
+            title.to_string(),
+            period.to_string(),
+            "Filter Criteria includes: Report order is by ID.".to_string(),
+        ],
+        columns,
+    );
+    let mut debit = Cents::ZERO;
+    let mut credit = Cents::ZERO;
+    let mut balance = Cents::ZERO;
+    for row in rows {
+        out.row(vec![
+            Cell::text(row.party_id.clone()),
+            Cell::text(row.date.clone()),
+            Cell::text(row.reference.clone()),
+            Cell::text(row.kind.clone()),
+            Cell::text(""),
+            money_cell(row.debit),
+            money_cell(row.credit),
+            money_cell(row.balance),
+        ]);
+        out.row(vec![
+            Cell::text(row.party_name.clone()),
+            Cell::text(""),
+            Cell::text(""),
+            Cell::text(""),
+            Cell::text(""),
+            Cell::text(""),
+            Cell::text(""),
+            Cell::text(""),
+        ]);
+        debit += row.debit;
+        credit += row.credit;
+        balance = row.balance;
+    }
+    out.total(vec![
+        Cell::text("Report Total"),
+        Cell::text(""),
+        Cell::text(""),
+        Cell::text(""),
+        Cell::text(""),
+        money_cell(debit),
+        money_cell(credit),
+        money_cell(balance),
+    ]);
+    out
+}
+
 /// One double-entry line of a journal-format report, as the reference prints it.
 pub struct JournalLineRow {
     pub date: String,
