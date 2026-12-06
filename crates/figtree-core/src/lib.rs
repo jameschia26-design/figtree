@@ -9,3 +9,4 @@ pub mod inventory;
 pub mod journal;
 pub mod money;
 pub mod period;
+pub mod sales_tax;
