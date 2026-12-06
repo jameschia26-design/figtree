@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import struct
 import sys
 
@@ -199,14 +200,14 @@ def load_rules() -> list[dict]:
 
 # Fixed-schema record facts (see note in spec/forms.json).
 FONT_RE = re.compile(rb"[\x03\x07]\x02\x01.([\x20-\x7e]{2,30})\x00")
-ALIGN_RE = re.compile(rb"\x04(Left|Center)") + b"|" + rb"\x05Right"
+ALIGN_RE = re.compile(rb"\x04(Left|Center|Right)")
 BOX_RE = re.compile(rb"\x80([\x00-\xff]{16})")
 
 
 def pascal_strings(data: bytes, limit: int) -> list[str]:
     """Read length-prefixed (1-byte) strings from the start of data."""
     out, p = [], 0
-    while p < limit:
+    while p < limit and p < len(data):
         n = data[p]
         if n == 0 or p + 1 + n > len(data):
             break
@@ -285,9 +286,10 @@ def extract(path: str, rules: list[dict]) -> dict:
                 "0x80-tagged int32 geometry. Coordinates are negative in Y and "
                 "probably measured from the page bottom or a 1/100-inch canvas.",
     }
-    for m in re.finditer(rb"\x04(?:Text|Data)", body):
-        end = body.find(b"\x04", m.end())
-        seg = body[m.start(): end if end > 0 else len(body)]
+    starts = [m.start() for m in re.finditer(rb"\x04(?:Text|Data)", body)]
+    for i, start in enumerate(starts):
+        end = starts[i + 1] if i + 1 < len(starts) else len(body)
+        seg = body[start:end]
         item = parse_item(seg)
         if item:
             fact["items"].append(item)

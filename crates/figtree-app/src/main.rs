@@ -2,6 +2,7 @@
 //!
 //! Menu labels and structure come from `spec/menus.json`, extracted from the
 //! reference templates. Nothing here is hand-written where a spec exists.
+use figtree_ui::Dialog;
 use serde::Deserialize;
 
 #[derive(Debug, Clone, Deserialize)]
@@ -46,14 +47,38 @@ fn main() -> eframe::Result<()> {
     )
 }
 
+/// Screens whose template is known, keyed by the menu label that opens them.
+/// Phase 4 grows this table until every menu entry opens its window.
+const SCREENS: [(&str, &str); 6] = [
+    ("General Journal Entry...", "sppeachw.dll:138"),
+    ("Payments...", "sppeachw.dll:139"),
+    ("Receipts...", "sppeachw.dll:140"),
+    ("Purchases/Receive Inventory...", "sppeachw.dll:141"),
+    ("Sales/Invoicing...", "sppeachw.dll:142"),
+    ("Payroll Entry...", "sppeachw.dll:143"),
+];
+
+struct OpenWindow {
+    title: String,
+    dialog: Dialog,
+    open: bool,
+}
+
 struct Shell {
     menus: Vec<MenuItem>,
     centre: usize,
+    windows: Vec<OpenWindow>,
+    status: String,
 }
 
 impl Default for Shell {
     fn default() -> Self {
-        Self { menus: load_menus(), centre: 0 }
+        Self {
+            menus: load_menus(),
+            centre: 0,
+            windows: Vec::new(),
+            status: "Ready".into(),
+        }
     }
 }
 
@@ -74,8 +99,14 @@ impl eframe::App for Shell {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         egui::TopBottomPanel::top("menubar").show(ctx, |ui| {
             egui::menu::bar(ui, |ui| {
+                let mut open: Option<String> = None;
                 for top in &self.menus {
-                    ui.menu_button(clean(&top.text), |ui| draw_menu(ui, &top.items));
+                    ui.menu_button(clean(&top.text), |ui| {
+                        open = draw_menu(ui, &top.items);
+                    });
+                }
+                if let Some(label) = open {
+                    self.open_screen(&label);
                 }
             });
         });
@@ -85,6 +116,8 @@ impl eframe::App for Shell {
                 ui.label("Figtree");
                 ui.separator();
                 ui.label("Period 12, December 2026");
+                ui.separator();
+                ui.label(&self.status);
             });
         });
 
@@ -105,23 +138,68 @@ impl eframe::App for Shell {
             ui.separator();
             ui.label("Task map for this centre is rendered from its captured layout.");
         });
+
+        for w in self.windows.iter_mut().filter(|w| w.open) {
+            let mut open = w.open;
+            egui::Window::new(&w.title)
+                .open(&mut open)
+                .resizable(false)
+                .show(ctx, |ui| figtree_ui::render_dialog(ui, &w.dialog, 1.0));
+            w.open = open;
+        }
     }
 }
 
-fn draw_menu(ui: &mut egui::Ui, items: &[MenuItem]) {
+impl Shell {
+    fn open_screen(&mut self, label: &str) {
+        let plain = label.trim();
+        if let Some((_, id)) = SCREENS.iter().find(|(l, _)| plain.starts_with(l.trim_end_matches("...")) || plain == *l) {
+            if self.windows.iter().any(|w| w.dialog.title == title_of(id)) {
+                return;
+            }
+            match Dialog::from_spec("spec/dialogs.json", id) {
+                Ok(dialog) => {
+                    self.status = format!("Opened {label}");
+                    self.windows.push(OpenWindow {
+                        title: dialog.title.clone(),
+                        dialog,
+                        open: true,
+                    });
+                }
+                Err(e) => self.status = format!("Template missing for {label}: {e}"),
+            }
+        } else {
+            self.status = format!("{label} is not wired to a window yet");
+        }
+    }
+}
+
+fn title_of(id: &str) -> String {
+    Dialog::from_spec("spec/dialogs.json", id)
+        .map(|d| d.title)
+        .unwrap_or_default()
+}
+
+/// Returns the label the user clicked, if any.
+fn draw_menu(ui: &mut egui::Ui, items: &[MenuItem]) -> Option<String> {
+    let mut clicked = None;
     for item in items {
         if item.text.is_empty() {
             ui.separator();
         } else if item.popup {
-            ui.menu_button(clean(&item.text), |ui| draw_menu(ui, &item.items));
-        } else {
-            let mut button = ui.add_enabled(!item.greyed, egui::Button::new(clean(&item.text)));
-            if item.text.contains('\t') {
-                button = button;
-            }
-            let _ = button;
+            ui.menu_button(clean(&item.text), |ui| {
+                if let Some(label) = draw_menu(ui, &item.items) {
+                    clicked = Some(label);
+                }
+            });
+        } else if ui
+            .add_enabled(!item.greyed, egui::Button::new(clean(&item.text)))
+            .clicked()
+        {
+            clicked = Some(clean(&item.text));
         }
     }
+    clicked
 }
 
 /// Menu text carries an ampersand mnemonic and a tab-separated shortcut.

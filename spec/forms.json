@@ -1,0 +1,762 @@
+{
+ "APC01130.FRM": {
+  "source": "Data1.cab!Apc01130.frm",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 23037
+   }
+  ],
+  "description": "ANSI Compliant Format.  Use for A/P, includes accounts payable headings. Use Figtree forms PAM60 or MP98. Compatible with envelope CE15149.",
+  "form_type": "OCR Multi-Purp AP Continuous",
+  "version": "13.00",
+  "page": {
+   "width_units": 850,
+   "height_units": 1100,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "APC01132.FRM": {
+  "source": "Data1.cab!Apc01132.frm",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 40044
+   }
+  ],
+  "description": "ANSI Compliant Format.  Use for A/P, includes accounts payable headings. Use Figtree forms PALM60 or LMP98. Compatible with envelope CE15.",
+  "form_type": "OCR Multi-Purpose AP Laser",
+  "version": "13.00",
+  "page": {
+   "width_units": 850,
+   "height_units": 1100,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "APC01133.FRM": {
+  "source": "Data1.cab!Apc01133.frm",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 50678
+   }
+  ],
+  "description": "ANSI Compliant Format. Use with preprinted laser A/P checks. Use Figtree forms PWLA60 or LAP98. Compatible with envelope CE15.",
+  "form_type": "OCR AP Laser Preprinted",
+  "version": "13.00",
+  "page": {
+   "width_units": 850,
+   "height_units": 1100,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "APC01134.FRM": {
+  "source": "Data1.cab!Apc01134.frm",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 28437
+   }
+  ],
+  "description": "ANSI Compliant Format. Use with preprinted 7-inch continuous A/P checks. Use Figtree forms PWA60 or AP98. Compatible with envelope CE15149.",
+  "form_type": "OCR AP Preprinted Continuous",
+  "version": "13.00",
+  "page": {
+   "width_units": 850,
+   "height_units": 1100,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "APD01000.FRM": {
+  "source": "Data1.cab!Apd01000.frm",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 32893
+   }
+  ],
+  "description": "ANSI Compliant Format.  Includes full accounts payable item detail. Use Figtree forms PAM60 or MP98. Compatible with envelope CE15149.",
+  "form_type": "OCR Multi-Purp AP Detail Cont",
+  "version": "13.00",
+  "page": {
+   "width_units": 850,
+   "height_units": 1100,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "APD01001.FRM": {
+  "source": "Data1.cab!Apd01001.frm",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 55747
+   }
+  ],
+  "description": "ANSI Compliant Format.  Includes full accounts payable item detail. Use Figtree forms PALM60 or LMP98. Compatible with envelope CE15.",
+  "form_type": "OCR Multi-Purp AP Detail Laser",
+  "version": "13.00",
+  "page": {
+   "width_units": 850,
+   "height_units": 1100,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "CCM01031.FRM": {
+  "source": "Data1.cab!CCM01031.FRM",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 50318
+   }
+  ],
+  "description": "Use with plain paper.",
+  "form_type": "Credit Memo",
+  "version": "13.00",
+  "page": {
+   "width_units": 849,
+   "height_units": 1099,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "CCM01032.FRM": {
+  "source": "Data1.cab!CCM01032.FRM",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 51704
+   }
+  ],
+  "description": "This credit memo can be printed on plain paper and prints faster than other plain paper forms.",
+  "form_type": "Credit Memo Continuous",
+  "version": "13.00",
+  "page": {
+   "width_units": 849,
+   "height_units": 1099,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "CLB01001.FRM": {
+  "source": "Data1.cab!CLB01001.FRM",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 7620
+   }
+  ],
+  "description": "Prints mailing labels using the bill to address of customers.",
+  "form_type": "Customer Labels 1 x 10",
+  "version": "13.00",
+  "page": {
+   "width_units": 850,
+   "height_units": 1100,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "CLB01030.FRM": {
+  "source": "Data1.cab!CLB01030.FRM",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 7660
+   }
+  ],
+  "description": "Prints the #1 Ship To Address for customers.",
+  "form_type": "Customer Shipping Addr Labels",
+  "version": "13.00",
+  "page": {
+   "width_units": 850,
+   "height_units": 1100,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "CLB01031.FRM": {
+  "source": "Data1.cab!CLB01031.FRM",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 1562
+   }
+  ],
+  "description": "Use these labels with continuous feed labels.",
+  "form_type": "Customer Labels Continuous",
+  "version": "13.00",
+  "page": {
+   "width_units": 850,
+   "height_units": 1100,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "COL01001.FRM": {
+  "source": "Data1.cab!COL01001.FRM",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 7007
+   }
+  ],
+  "description": "Prints collection letters with firm tone for customers with accounts that are 61-90 days overdue.",
+  "form_type": "Overdue 61-90 Days - Firm",
+  "version": "13.00",
+  "page": {
+   "width_units": 849,
+   "height_units": 1099,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "COL01002.FRM": {
+  "source": "Data1.cab!COL01002.FRM",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 7003
+   }
+  ],
+  "description": "Prints collection letters with medium tone for customers with accounts that are 31-60 days overdue.",
+  "form_type": "Overdue 31-60 Days - Medium",
+  "version": "13.00",
+  "page": {
+   "width_units": 849,
+   "height_units": 1099,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "COL01003.FRM": {
+  "source": "Data1.cab!COL01003.FRM",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 7197
+   }
+  ],
+  "description": "Prints collection letters for customers with accounts that are more than 90 days overdue.",
+  "form_type": "Overdue >90 Days",
+  "version": "13.00",
+  "page": {
+   "width_units": 849,
+   "height_units": 1099,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "COL01004.FRM": {
+  "source": "Data1.cab!COL01004.FRM",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 7245
+   }
+  ],
+  "description": "Prints collection letters for customers with accounts more than 90 days overdue and warns that their account will soon be turned over to a collection agency.",
+  "form_type": "Overdue >90 Days - Coll Agency",
+  "version": "13.00",
+  "page": {
+   "width_units": 849,
+   "height_units": 1099,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "COL01005.FRM": {
+  "source": "Data1.cab!COL01005.FRM",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 6690
+   }
+  ],
+  "description": "Prints collection letters with soft tone for customers with accounts that are less than 30 days overdue.",
+  "form_type": "Overdue < 30 Days - Soft",
+  "version": "13.00",
+  "page": {
+   "width_units": 849,
+   "height_units": 1099,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "CLB01002.FRM": {
+  "source": "Data1.cab!Clb01002.frm",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 21073
+   }
+  ],
+  "description": "Prints customer labels using the bill to address. 30 labels per page. Order BL-50 from Figtree Checks and Forms.",
+  "form_type": "Customer Labels 3 x 10",
+  "version": "13.00",
+  "page": {
+   "width_units": 850,
+   "height_units": 1100,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "DEP01000.FRM": {
+  "source": "Data1.cab!DEP01000.FRM",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 42533
+   }
+  ],
+  "description": "Enter deposits into Figtree as usual then automatically print the deposit information on these preprinted Deposit tickets. Use Figtree form LDTPI.",
+  "form_type": "Deposit Ticket",
+  "version": "13.00",
+  "page": {
+   "width_units": 850,
+   "height_units": 1100,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "ELB01001.FRM": {
+  "source": "Data1.cab!ELB01001.FRM",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 7635
+   }
+  ],
+  "description": "Prints mailing labels for employees that were entered in maintain employees.",
+  "form_type": "Employee Labels 1 x 10",
+  "version": "13.00",
+  "page": {
+   "width_units": 850,
+   "height_units": 1100,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "ELB01002.FRM": {
+  "source": "Data1.cab!Elb01002.frm",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 21029
+   }
+  ],
+  "description": "Prints mailing labels for employees in a standard 3 x 10 label format.",
+  "form_type": "Employee Labels 3 x 10",
+  "version": "13.00",
+  "page": {
+   "width_units": 850,
+   "height_units": 1100,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "INV01031.FRM": {
+  "source": "Data1.cab!INV01031.FRM",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 55562
+   }
+  ],
+  "description": "Use with plain paper.",
+  "form_type": "Invoice",
+  "version": "13.00",
+  "page": {
+   "width_units": 849,
+   "height_units": 1099,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "INV01032.FRM": {
+  "source": "Data1.cab!INV01032.FRM",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 48118
+   }
+  ],
+  "description": "Use with preprinted invoice forms that include ship to address. Use Figtree forms POLI21 (laser) or POI21 (continuous). Compatible with envelope CE18.",
+  "form_type": "Invoice w/ Ship To Preprinted",
+  "version": "13.00",
+  "page": {
+   "width_units": 850,
+   "height_units": 1100,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "INV01033.FRM": {
+  "source": "Data1.cab!INV01033.FRM",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 53612
+   }
+  ],
+  "description": "Prints on plain paper. No ship to address or ship via fields.",
+  "form_type": "Service Invoice w/ Item Detail",
+  "version": "13.00",
+  "page": {
+   "width_units": 849,
+   "height_units": 1099,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "INV01034.FRM": {
+  "source": "Data1.cab!INV01034.FRM",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 59332
+   }
+  ],
+  "description": "This can be printed on plain paper and prints faster than other plain paper forms.",
+  "form_type": "Invoice Continuous",
+  "version": "13.00",
+  "page": {
+   "width_units": 849,
+   "height_units": 1099,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "INV01037.FRM": {
+  "source": "Data1.cab!INV01037.FRM",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 21377
+   }
+  ],
+  "description": "Use service invoices when invoicing for services only, not inventory. Use Figtree forms POLI22 (laser) or POI22 (continuous). Compatible with envelope CE16.",
+  "form_type": "Service Invoice Preprinted",
+  "version": "13.00",
+  "page": {
+   "width_units": 850,
+   "height_units": 1100,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "INV01039.FRM": {
+  "source": "Data1.cab!INV01039.FRM",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 32401
+   }
+  ],
+  "description": "Use with plain paper and Service Invoice entry screen.",
+  "form_type": "Service Invoice",
+  "version": "13.00",
+  "page": {
+   "width_units": 849,
+   "height_units": 1099,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "INV01042.FRM": {
+  "source": "Data1.cab!INV01042.FRM",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 56333
+   }
+  ],
+  "description": "Use with Plain Paper. Includes Freight.",
+  "form_type": "Invoice w/ Freight",
+  "version": "13.00",
+  "page": {
+   "width_units": 849,
+   "height_units": 1099,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "INV01043.FRM": {
+  "source": "Data1.cab!INV01043.FRM",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 46902
+   }
+  ],
+  "description": "Use with preprinted forms that include ship to address and freight. Use Figtree forms POLI21 (laser) or POI21 (continuous). Compatible with envelope CE18.",
+  "form_type": "Invoice w/ Ship To & Freight",
+  "version": "13.00",
+  "page": {
+   "width_units": 850,
+   "height_units": 1100,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "INV01044.FRM": {
+  "source": "Data1.cab!INV01044.FRM",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 55445
+   }
+  ],
+  "description": "This can be printed on plain paper and prints faster than other plain paper forms.",
+  "form_type": "Invoice w/Freight Continuous",
+  "version": "13.00",
+  "page": {
+   "width_units": 849,
+   "height_units": 1099,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "INV01048.FRM": {
+  "source": "Data1.cab!INV01048.FRM",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 52441
+   }
+  ],
+  "description": "Print negative invoices (credits) on this form.  Form is ideal for laser printers.  Print credits entered on the Credit Memos window on the Credit Memo forms.",
+  "form_type": "Negative Invoice",
+  "version": "13.00",
+  "page": {
+   "width_units": 849,
+   "height_units": 1099,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "INV01049.FRM": {
+  "source": "Data1.cab!INV01049.FRM",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 51852
+   }
+  ],
+  "description": "Print negative invoices (credits) on this form -- can be printed on plain paper.   Print credits entered on the Credit Memos window on the Credit Memo forms.",
+  "form_type": "Negative Invoice Continuous",
+  "version": "13.00",
+  "page": {
+   "width_units": 849,
+   "height_units": 1099,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "RCP01002.FRM": {
+  "source": "Data1.cab!RCP01002.FRM",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 51486
+   }
+  ],
+  "description": "Perforated for easy tearing and consecutively numbered to ensure an accurate audit trail. Use Figtree form POLG25, laser only.",
+  "form_type": "Multi-Purpose 2 Stub Receipt",
+  "version": "13.00",
+  "page": {
+   "width_units": 850,
+   "height_units": 1100,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "STM01030.FRM": {
+  "source": "Data1.cab!STM01030.FRM",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 63278
+   }
+  ],
+  "description": "Use Figtree form POLS21 (laser) or POS21 (continuous). Compatible with envelope CE18.",
+  "form_type": "Statement Preprinted",
+  "version": "13.00",
+  "page": {
+   "width_units": 850,
+   "height_units": 1100,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "STM01031.FRM": {
+  "source": "Data1.cab!STM01031.FRM",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 69363
+   }
+  ],
+  "description": "Use with plain paper.",
+  "form_type": "Statement",
+  "version": "13.00",
+  "page": {
+   "width_units": 849,
+   "height_units": 1099,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "STM01032.FRM": {
+  "source": "Data1.cab!Stm01032.frm",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 73610
+   }
+  ],
+  "description": "Use to print Statements with plain paper. This format prints faster than the plain statement.",
+  "form_type": "Statement Continuous",
+  "version": "13.00",
+  "page": {
+   "width_units": 850,
+   "height_units": 1100,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "VLB01000.FRM": {
+  "source": "Data1.cab!VLB01000.FRM",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 7547
+   }
+  ],
+  "description": "Prints labels for your vendor's billing address.",
+  "form_type": "Vendor Labels 1 x 10",
+  "version": "13.00",
+  "page": {
+   "width_units": 850,
+   "height_units": 1100,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "VLB01030.FRM": {
+  "source": "Data1.cab!VLB01030.FRM",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 1552
+   }
+  ],
+  "description": "Use this with continuous feed labels (1\")",
+  "form_type": "Vendor Labels Continuous",
+  "version": "13.00",
+  "page": {
+   "width_units": 850,
+   "height_units": 1100,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ },
+ "VLB01002.FRM": {
+  "source": "Data1.cab!Vlb01002.frm",
+  "streams": [
+   {
+    "name": "Contents",
+    "size": 20842
+   }
+  ],
+  "description": "Prints vendor address labels in a standard 3 x 10 label format.",
+  "form_type": "Vendor Labels 3 x 10",
+  "version": "13.00",
+  "page": {
+   "width_units": 850,
+   "height_units": 1100,
+   "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"
+  },
+  "items": [],
+  "confidence": "hypothesis",
+  "note": "CFB stream 'Contents' is a fixed-order record serialisation. Header: 4 Pascal strings (description, 13.00, form name, 13.00). Objects start with 0x04 'Text'/'Data', name, i32, layer, code, text/format, colour, alignment, font height/weight/face, then 0x80-tagged int32 geometry. Coordinates are negative in Y and probably measured from the page bottom or a 1/100-inch canvas."
+ }
+}
