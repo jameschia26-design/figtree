@@ -357,6 +357,19 @@
     "Help"
    ],
    "posting": "a new vendor takes these terms and accounts until the record overrides them"
+  },
+  "pawlegacy.dll:item-prices": {
+   "capture": "p-201-item-prices-no-items.png",
+   "message": "No items exist for this company.",
+   "buttons": [
+    "OK",
+    "Help"
+   ],
+   "note": "a service company with no inventory items gets this box before the window opens"
+  },
+  "pawlegacy.dll:inventory-items": {
+   "capture": "p-202-inventory-items-window-open.png",
+   "note": "the window opens behind the main window; the taskbar button brings it forward"
   }
  }
 }
