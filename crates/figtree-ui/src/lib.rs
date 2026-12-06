@@ -117,6 +117,25 @@ pub fn render_dialog_traced(ui: &mut egui::Ui, dlg: &Dialog, scale: f32, drawn: 
     }
 }
 
+/// Toolbar buttons carry internal resource names; the captions the user sees
+/// were read from the reference captures (see parity/matrix.csv).
+pub fn toolbar_caption(text: &str) -> &str {
+    match text {
+        "NewEdit" => "New",
+        "MBList&i" | "MBListi" => "List",
+        "PostGL&S" | "PostGLS" => "Save",
+        "mbDelete" => "Delete",
+        "Recur&U" => "Recur",
+        "MBITEMLINE" => "Row",
+        "MBReports" => "Reports",
+        "MBBank" => "Banking",
+        "MBClear" => "Clear",
+        "MBErase" => "Erase",
+        "MBSerial" => "Serial",
+        other => other,
+    }
+}
+
 fn z_key(c: &Control) -> (u8, u32) {
     let layer = match c.class.as_str() {
         "ABD_ToolBackGnd" => 0,
@@ -179,11 +198,12 @@ fn draw_control(painter: &egui::Painter, p: &Palette, c: &Control, r: egui::Rect
             return;
         }
         raised(r);
-        if !c.text.is_empty() {
+        let caption = toolbar_caption(&c.text).replace('&', "");
+        if !caption.is_empty() {
             painter.text(
-                r.shrink(2.0 * scale).center(),
-                egui::Align2::CENTER_CENTER,
-                c.text.replace('&', ""),
+                egui::pos2(r.center().x, r.bottom() + 2.0),
+                egui::Align2::CENTER_TOP,
+                caption,
                 font(scale),
                 p.text,
             );
