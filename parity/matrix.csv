@@ -714,7 +714,7 @@ dlg:sppeachw.dll:821,dialog,sppeachw.dll,821,Void Existing Invoice,spec,"310x56,
 dlg:sppeachw.dll:823,dialog,sppeachw.dll,823,Register Figtree,spec,"407x220, 25 controls"
 dlg:sppeachw.dll:829,dialog,sppeachw.dll,829,Figtree,spec,"308x60, 5 controls"
 dlg:sppeachw.dll:836,dialog,sppeachw.dll,836,Select for Deposit,spec,"461x216, 36 controls"
-dlg:sppeachw.dll:859,dialog,sppeachw.dll,859, Account Register,spec,"502x245, 26 controls"
+dlg:sppeachw.dll:859,dialog,sppeachw.dll,859, Account Register,built,"crates/figtree-app/src/register.rs from capture p-206; read-only, running balance and Total"
 dlg:sppeachw.dll:860,dialog,sppeachw.dll,860,Manual Matching,spec,"380x260, 20 controls"
 dlg:sppeachw.dll:861,dialog,sppeachw.dll,861,Find,spec,"180x70, 7 controls"
 dlg:sppeachw.dll:862,dialog,sppeachw.dll,862,Clear Checks and Bank Credits,spec,"380x120, 16 controls"

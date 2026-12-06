@@ -9,6 +9,7 @@ pub mod invoice;
 pub mod party_defaults;
 pub mod payroll_run;
 pub mod payroll_setup;
+pub mod register;
 pub mod restore;
 pub mod selector;
 pub mod settlement;
@@ -160,6 +161,7 @@ enum Body {
     Selector(Box<selector::SelectorState>),
     Settlement(Box<settlement::SettlementForm>),
     CashPrompt(Box<settlement::CashPrompt>),
+    Register(Box<register::RegisterView>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -701,6 +703,9 @@ impl Shell {
                     }
                     Body::Settlement(form) => settlement::draw_settlement(ui, form),
                     Body::CashPrompt(prompt) => settlement::draw_cash_prompt(ui, prompt),
+                    Body::Register(view) => {
+                        register::draw_register(ui, &view.account, &view.description, &view.rows)
+                    }
                 });
             w.open = open;
         }
@@ -1199,6 +1204,34 @@ impl Shell {
                 .retain(|window| !matches!(&window.body, Body::CashPrompt(_)));
             self.open_settlement_with(kind, number, description);
         }
+    }
+
+    /// The register window's lines, for tests.
+    pub fn register_text_for_test(&self) -> String {
+        self.windows
+            .iter()
+            .find_map(|window| match &window.body {
+                Body::Register(view) => Some(
+                    view.rows
+                        .iter()
+                        .map(|row| {
+                            format!(
+                                "{} {} {} {} {} {} {}",
+                                row.date,
+                                row.kind,
+                                row.reference,
+                                row.gl_account,
+                                row.payment.display(),
+                                row.receipt.display(),
+                                row.balance.display()
+                            )
+                        })
+                        .collect::<Vec<_>>()
+                        .join("\n"),
+                ),
+                _ => None,
+            })
+            .unwrap_or_default()
     }
 
     /// Types into the open settlement window, for tests.
@@ -1740,6 +1773,32 @@ impl Shell {
         }
         if let Some(kind) = ReportKind::from_label(plain) {
             self.open_report(kind);
+            return;
+        }
+        if plain == "Account Register" {
+            let (number, description) = self
+                .db
+                .chart()
+                .ok()
+                .and_then(|chart| {
+                    chart
+                        .accounts()
+                        .iter()
+                        .find(|a| a.kind == figtree_core::account::AccountType::Cash)
+                        .map(|a| (a.number.clone(), a.description.clone()))
+                })
+                .unwrap_or_default();
+            let entries = self.db.journals().unwrap_or_default();
+            let view = register::RegisterView::new(number, description, &entries);
+            let title = format!("Account Register - {}", view.description);
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                self.windows.push(OpenWindow {
+                    title,
+                    body: Body::Register(Box::new(view)),
+                    open: true,
+                });
+            }
+            self.status.message = "Account Register".to_string();
             return;
         }
         if plain == "Receipts" || plain == "Payments" {

@@ -1,0 +1,65 @@
+{
+ "source": "Account Register window in the offline reference on account 1010",
+ "capture": "p-206-account-register.png",
+ "toolbar": [
+  "Close",
+  "New",
+  "Select",
+  "Memorize",
+  "Refresh",
+  "Print",
+  "Delete",
+  "Reconcile",
+  "Recur",
+  "Event",
+  "Help"
+ ],
+ "header": [
+  "Cash Account 1010 Cash on Hand",
+  "Show transactions for: This Period"
+ ],
+ "columns": [
+  "Edit",
+  "Date",
+  "Type",
+  "Reference",
+  "Payee/Paid By",
+  "GL Account",
+  "Memo",
+  "Payment",
+  "Receipt",
+  "Sales Tax",
+  "Balance"
+ ],
+ "rows": [
+  [
+   "12/5/2026",
+   "Gen. Jml.",
+   "GJ1",
+   "",
+   "3920",
+   "",
+   "",
+   "5,000.00",
+   "",
+   "5,000.00"
+  ],
+  [
+   "12/15/2026",
+   "Gen. Jml.",
+   "GJ3",
+   "",
+   "1500",
+   "",
+   "2,000.00",
+   "",
+   "",
+   "3,000.00"
+  ]
+ ],
+ "footer": [
+  "Sort By: Date",
+  "Total: 3,000.00"
+ ],
+ "notes": "the GL Account column shows the other side of the entry, not the cash account; the window also carries a blank entry row with its own Save button, which our read-only register does not yet offer"
+}
