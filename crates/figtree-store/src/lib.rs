@@ -13,7 +13,7 @@ pub mod payroll;
 pub mod subledger;
 pub use subledger::{DocumentKind, DocumentRecord, ItemMove, MoveKind, PartyKind, PartyRecord};
 
-const SCHEMA_VERSION: i64 = 3;
+const SCHEMA_VERSION: i64 = 4;
 
 pub const MIGRATIONS: &[&str] = &[
     // v1
@@ -144,6 +144,14 @@ pub const MIGRATIONS: &[&str] = &[
        journal_id TEXT
      );
      CREATE INDEX payslip_run ON payslip(run_date, employee_id);",
+    // v4 — every typed field of the maintain windows, kept as the label the
+    // reference uses so a later schema change can migrate on wording.
+    "CREATE TABLE party_field (
+       party_id TEXT NOT NULL REFERENCES party(id) ON DELETE CASCADE,
+       label TEXT NOT NULL,
+       value TEXT NOT NULL,
+       PRIMARY KEY (party_id, label)
+     );",
 ];
 
 #[derive(Debug, thiserror::Error)]

@@ -585,3 +585,58 @@ fn save_document_in(tx: &Connection, record: &DocumentRecord) -> Result<(), Stor
     change(tx, "party_document", &document.id.to_string())?;
     Ok(())
 }
+
+/// One typed field of a maintain window, keyed by the reference's label.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PartyField {
+    pub party_id: Uuid,
+    pub label: String,
+    pub value: String,
+}
+
+impl CompanyDb {
+    /// Replaces every stored field for one party inside a transaction, so a
+    /// window save never leaves half of a customer behind.
+    pub fn save_party_fields(
+        &mut self,
+        party_id: Uuid,
+        fields: &std::collections::BTreeMap<String, String>,
+    ) -> Result<(), StoreError> {
+        let tx = self.conn.unchecked_transaction()?;
+        tx.execute(
+            "DELETE FROM party_field WHERE party_id=?1",
+            params![party_id.to_string()],
+        )?;
+        for (label, value) in fields {
+            if value.trim().is_empty() {
+                continue;
+            }
+            tx.execute(
+                "INSERT INTO party_field(party_id,label,value) VALUES(?1,?2,?3)",
+                params![party_id.to_string(), label, value],
+            )?;
+        }
+        change(&tx, "party_field", &party_id.to_string())?;
+        tx.commit()?;
+        Ok(())
+    }
+
+    /// Stored fields for one party, in label order.
+    pub fn party_fields(
+        &self,
+        party_id: Uuid,
+    ) -> Result<std::collections::BTreeMap<String, String>, StoreError> {
+        let mut stmt = self
+            .conn
+            .prepare("SELECT label, value FROM party_field WHERE party_id=?1 ORDER BY label")?;
+        let rows = stmt.query_map(params![party_id.to_string()], |r| {
+            Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?))
+        })?;
+        let mut out = std::collections::BTreeMap::new();
+        for row in rows {
+            let (label, value) = row?;
+            out.insert(label, value);
+        }
+        Ok(out)
+    }
+}

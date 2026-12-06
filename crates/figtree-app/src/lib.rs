@@ -663,7 +663,13 @@ impl Shell {
                     },
                     inactive: form.inactive,
                 };
-                match self.db.save_party(&record) {
+                let party_id = record.party.id;
+                let fields = form.fields.clone();
+                match self
+                    .db
+                    .save_party(&record)
+                    .and_then(|()| self.db.save_party_fields(party_id, &fields))
+                {
                     Ok(()) => {
                         self.status.message = format!("Saved customer {}", form.id.trim());
                         form.error = None;
