@@ -227,6 +227,7 @@ def page_facts(stream: bytes, after_header: int) -> dict:
         w, h = vals[i], vals[i + 1]
         if 100 < w < 10**6 and -10**6 < h < -100 and abs(w) > 0.3 * abs(h):
             return {"width_units": w, "height_units": -h,
+                    "orientation": "landscape" if w > -h else "portrait",
                     "unit_note": "raw form units; 1/100 inch for Letter forms like 849x1099"}
     return {}
 
@@ -280,13 +281,11 @@ def parse_item(seg: bytes) -> dict | None:
         h = struct.unpack("<i", hm.group(1))[0]
         if -200 < h < 0:
             item["font_height"] = -h
-            item["font_height_unit"] = "device pixels (hypothesis, LOGFONT-style)"
     box = _box(seg)
     if box:
         item["rect"] = {"x": box[0], "y": box[1], "w": box[2], "h": box[3],
                         "unit": "raw form units (Y negative; origin unconfirmed)"}
     item["confidence"] = "hypothesis"
-    item["note"] = "record decoded from fixed field order; geometry/units inferred"
     return item
 
 
@@ -312,7 +311,9 @@ def extract(path: str, rules: list[dict]) -> dict:
                 "Objects start with 0x04 'Text'/'Data', name, i32, layer, code, "
                 "text/format, colour, alignment, font height/weight/face, then "
                 "0x80-tagged int32 geometry. Coordinates are negative in Y and "
-                "probably measured from the page bottom or a 1/100-inch canvas.",
+                "probably measured from the page bottom or a 1/100-inch canvas. "
+                "font_height is a LOGFONT-style negative pixel height; the exact "
+                "font header bytes (e.g. 03 02 01 22) are not fully decoded.",
     }
     starts = [m.start() for m in re.finditer(rb"\x04(?:Text|Data)", body)]
     for i, start in enumerate(starts):

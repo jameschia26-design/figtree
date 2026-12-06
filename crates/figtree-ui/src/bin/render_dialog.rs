@@ -8,6 +8,7 @@ use std::{path::PathBuf, sync::Arc};
 
 fn main() -> anyhow::Result<()> {
     let mut spec = "spec/dialogs.json".to_string();
+    let mut all = false;
     let mut id = "sppeachw.dll:138".to_string();
     let mut out = PathBuf::from("out/dialog.png");
     let mut scale = 1.0f32;
@@ -20,8 +21,12 @@ fn main() -> anyhow::Result<()> {
             "--out" => out = PathBuf::from(args.next().expect("--out value")),
             "--scale" => scale = args.next().expect("--scale value").parse()?,
             "--inventory" => inventory = Some(PathBuf::from(args.next().expect("--inventory value"))),
+            "--all" => all = true,
             other => anyhow::bail!("unknown argument {other}"),
         }
+    }
+    if all {
+        return render_all(&spec, &out, scale);
     }
     let dlg = Dialog::from_spec(&spec, &id)?;
     let size = egui::vec2(dlu_x(dlg.cx, scale), dlu_y(dlg.cy, scale));
@@ -50,5 +55,37 @@ fn main() -> anyhow::Result<()> {
         img.width(),
         img.height()
     );
+    Ok(())
+}
+
+/// Render every template, so a broken parse shows up as a failed render.
+fn render_all(spec: &str, dir: &std::path::Path, scale: f32) -> anyhow::Result<()> {
+    let raw = std::fs::read_to_string(spec)?;
+    let all: std::collections::BTreeMap<String, Dialog> = serde_json::from_str(&raw)?;
+    std::fs::create_dir_all(dir)?;
+    let mut failed = 0;
+    for (id, dlg) in &all {
+        if dlg.cx <= 0 || dlg.cy <= 0 || dlg.cx > 1400 || dlg.cy > 1000 {
+            // Menus and toplevel frames are drawn by the shell, not here.
+            continue;
+        }
+        let size = egui::vec2(dlu_x(dlg.cx, scale), dlu_y(dlg.cy, scale));
+        let d = dlg.clone();
+        let ok = std::panic::catch_unwind(|| {
+            let mut harness = egui_kittest::Harness::builder()
+                .with_size(size)
+                .build_ui(move |ui| figtree_ui::render_dialog(ui, &d, scale));
+            harness.run();
+            harness.render().map(|img| {
+                let name = id.replace([':', '.', '/', '\\'], "_");
+                let _ = img.save(dir.join(format!("{name}.png")));
+            })
+        });
+        if ok.is_err() {
+            failed += 1;
+            eprintln!("render failed: {id}");
+        }
+    }
+    println!("rendered {} templates, {failed} failed", all.len());
     Ok(())
 }
