@@ -1,0 +1,339 @@
+//! Payroll Setup Wizard. The reference's six steps and wording are kept
+//! (`spec/screens/payroll-setup-wizard.json`); the identifiers collected are
+//! Singapore's, and every rate is the operator's to set.
+pub const STEPS: [&str; 6] = [
+    "Home",
+    "Payroll Options",
+    "Company Information",
+    "Benefits",
+    "Taxes",
+    "Setup Complete",
+];
+
+/// Which in-house payroll option the operator picked. Figtree has one engine,
+/// so both stay available and neither changes behaviour; the choice is recorded
+/// because the reference records it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum PayrollOption {
+    #[default]
+    InHouse,
+    InHouseWithoutUpdates,
+}
+
+/// Everything the wizard collects. Defaults are Singapore's published figures
+/// for the current year, and every one of them is editable.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PayrollSettings {
+    pub uen: String,
+    pub cpf_submission_no: String,
+    pub option: PayrollOption,
+    pub employee_cpf_percent: String,
+    pub employer_cpf_percent: String,
+    pub sdl_percent: String,
+    pub sdl_minimum: String,
+    pub sdl_maximum: String,
+    pub shg_rates: String,
+}
+
+impl Default for PayrollSettings {
+    fn default() -> Self {
+        Self {
+            uen: String::new(),
+            cpf_submission_no: String::new(),
+            option: PayrollOption::InHouse,
+            employee_cpf_percent: "20".into(),
+            employer_cpf_percent: "17".into(),
+            sdl_percent: "0.25".into(),
+            sdl_minimum: "2.00".into(),
+            sdl_maximum: "11.25".into(),
+            shg_rates: "2.00, 3.50, 5.00, 7.50, 11.00".into(),
+        }
+    }
+}
+
+impl PayrollSettings {
+    /// The company's UEN is the one field payroll cannot run without.
+    pub fn validate(&self) -> Result<(), String> {
+        if self.uen.trim().is_empty() {
+            return Err("You must specify a UEN before continuing with payroll setup.".to_string());
+        }
+        for (text, what) in [
+            (&self.employee_cpf_percent, "employee CPF percentage"),
+            (&self.employer_cpf_percent, "employer CPF percentage"),
+            (&self.sdl_percent, "SDL percentage"),
+        ] {
+            if text.trim().parse::<f64>().is_err() {
+                return Err(format!("The {what} must be a number."));
+            }
+        }
+        Ok(())
+    }
+
+    /// Keys and values as they are stored, so a reload restores the wizard.
+    pub fn to_settings(&self) -> Vec<(String, String)> {
+        vec![
+            ("payroll.uen".into(), self.uen.clone()),
+            (
+                "payroll.cpf_submission_no".into(),
+                self.cpf_submission_no.clone(),
+            ),
+            (
+                "payroll.option".into(),
+                match self.option {
+                    PayrollOption::InHouse => "in-house",
+                    PayrollOption::InHouseWithoutUpdates => "in-house-without-updates",
+                }
+                .into(),
+            ),
+            (
+                "payroll.employee_cpf_percent".into(),
+                self.employee_cpf_percent.clone(),
+            ),
+            (
+                "payroll.employer_cpf_percent".into(),
+                self.employer_cpf_percent.clone(),
+            ),
+            ("payroll.sdl_percent".into(), self.sdl_percent.clone()),
+            ("payroll.sdl_minimum".into(), self.sdl_minimum.clone()),
+            ("payroll.sdl_maximum".into(), self.sdl_maximum.clone()),
+            ("payroll.shg_rates".into(), self.shg_rates.clone()),
+        ]
+    }
+
+    /// Rebuilds the form from stored settings, keeping the defaults for keys the
+    /// company does not have yet.
+    pub fn apply(&mut self, stored: &[(String, String)]) {
+        for (key, value) in stored {
+            match key.as_str() {
+                "payroll.uen" => self.uen = value.clone(),
+                "payroll.cpf_submission_no" => self.cpf_submission_no = value.clone(),
+                "payroll.option" => {
+                    self.option = if value == "in-house-without-updates" {
+                        PayrollOption::InHouseWithoutUpdates
+                    } else {
+                        PayrollOption::InHouse
+                    }
+                }
+                "payroll.employee_cpf_percent" => self.employee_cpf_percent = value.clone(),
+                "payroll.employer_cpf_percent" => self.employer_cpf_percent = value.clone(),
+                "payroll.sdl_percent" => self.sdl_percent = value.clone(),
+                "payroll.sdl_minimum" => self.sdl_minimum = value.clone(),
+                "payroll.sdl_maximum" => self.sdl_maximum = value.clone(),
+                "payroll.shg_rates" => self.shg_rates = value.clone(),
+                _ => {}
+            }
+        }
+    }
+}
+
+/// State of the wizard window.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Wizard {
+    pub step: usize,
+    pub settings: PayrollSettings,
+    pub error: Option<String>,
+    pub save_requested: bool,
+    pub cancel_requested: bool,
+}
+
+impl Wizard {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    pub fn step_name(&self) -> &'static str {
+        STEPS[self.step.min(STEPS.len() - 1)]
+    }
+
+    pub fn next(&mut self) {
+        if let Err(message) = self.validate_step() {
+            self.error = Some(message);
+            return;
+        }
+        self.error = None;
+        if self.step + 1 < STEPS.len() {
+            self.step += 1;
+        }
+    }
+
+    pub fn back(&mut self) {
+        self.error = None;
+        self.step = self.step.saturating_sub(1);
+    }
+
+    fn validate_step(&self) -> Result<(), String> {
+        match self.step {
+            2 => {
+                if self.settings.uen.trim().is_empty() {
+                    return Err(
+                        "You must specify a UEN before continuing with payroll setup.".to_string(),
+                    );
+                }
+                Ok(())
+            }
+            4 => self.settings.validate(),
+            _ => Ok(()),
+        }
+    }
+
+    /// Finishes the wizard on its last step.
+    pub fn finish(&mut self) {
+        if self.step + 1 == STEPS.len() {
+            match self.settings.validate() {
+                Ok(()) => self.save_requested = true,
+                Err(message) => self.error = Some(message),
+            }
+        } else {
+            self.next();
+        }
+    }
+}
+
+/// Draws the wizard: the step list on the left, the step's body on the right,
+/// and the reference's five buttons along the bottom.
+pub fn draw_wizard(ui: &mut egui::Ui, wizard: &mut Wizard) {
+    ui.heading("Payroll Setup Wizard");
+    ui.separator();
+    ui.horizontal_top(|ui| {
+        ui.vertical(|ui| {
+            for (index, step) in STEPS.iter().enumerate() {
+                if ui
+                    .selectable_label(wizard.step == index, format!("> {step}"))
+                    .clicked()
+                {
+                    wizard.step = index;
+                }
+            }
+        });
+        ui.separator();
+        ui.vertical(|ui| {
+            match wizard.step {
+                0 => {
+                    ui.label("The Payroll Setup Wizard walks you through entering the payroll information for your company.");
+                    ui.label("Choose Payroll Options, Company Information, Benefits, Taxes, then Setup Complete.");
+                }
+                1 => {
+                    ui.label("Payroll Options");
+                    ui.radio_value(&mut wizard.settings.option, PayrollOption::InHouse, "Do It Yourself In-House");
+                    ui.radio_value(&mut wizard.settings.option, PayrollOption::InHouseWithoutUpdates, "Do It Yourself");
+                }
+                2 => {
+                    ui.label("Company Information");
+                    egui::Grid::new("company-info").show(ui, |ui| {
+                        ui.label("Company name");
+                        ui.label("(the open company)");
+                        ui.end_row();
+                        ui.label("UEN");
+                        ui.add(egui::TextEdit::singleline(&mut wizard.settings.uen).desired_width(140.0));
+                        ui.end_row();
+                        ui.label("CPF submission number");
+                        ui.add(
+                            egui::TextEdit::singleline(&mut wizard.settings.cpf_submission_no)
+                                .desired_width(140.0),
+                        );
+                        ui.end_row();
+                    });
+                    ui.label("* = required field");
+                }
+                3 => {
+                    ui.label("Benefits");
+                    ui.label("CPF, SDL and SHG are statutory; any further benefit is added to an employee's pay.");
+                }
+                4 => {
+                    ui.label("Taxes");
+                    egui::Grid::new("payroll-rates").show(ui, |ui| {
+                        for (label, value) in [
+                            ("Employee CPF percent", &mut wizard.settings.employee_cpf_percent),
+                            ("Employer CPF percent", &mut wizard.settings.employer_cpf_percent),
+                            ("SDL percent", &mut wizard.settings.sdl_percent),
+                            ("SDL minimum", &mut wizard.settings.sdl_minimum),
+                            ("SDL maximum", &mut wizard.settings.sdl_maximum),
+                            ("SHG rates by age band", &mut wizard.settings.shg_rates),
+                        ] {
+                            ui.label(label);
+                            ui.add(egui::TextEdit::singleline(value).desired_width(120.0));
+                            ui.end_row();
+                        }
+                    });
+                }
+                _ => {
+                    ui.label("Setup Complete");
+                    ui.label("The payroll settings above are saved when you click Save for Later or finish.");
+                }
+            }
+            if let Some(error) = &wizard.error {
+                ui.colored_label(egui::Color32::from_rgb(0x9b, 0x1c, 0x1c), error);
+            }
+        });
+    });
+    ui.separator();
+    ui.horizontal(|ui| {
+        if ui.button("Cancel").clicked() {
+            wizard.cancel_requested = true;
+        }
+        if ui.button("Save for Later").clicked() {
+            wizard.save_requested = true;
+        }
+        if ui
+            .add_enabled(wizard.step > 0, egui::Button::new("< Back"))
+            .clicked()
+        {
+            wizard.back();
+        }
+        if ui.button("Next >").clicked() {
+            wizard.finish();
+        }
+    });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_wizard_keeps_the_reference_steps() {
+        let mut wizard = Wizard::new();
+        assert_eq!(wizard.step_name(), "Home");
+        wizard.next();
+        assert_eq!(wizard.step_name(), "Payroll Options");
+        wizard.back();
+        assert_eq!(wizard.step_name(), "Home");
+        assert_eq!(STEPS.len(), 6);
+    }
+
+    #[test]
+    fn a_company_cannot_leave_company_information_without_a_uen() {
+        let mut wizard = Wizard::new();
+        wizard.step = 2;
+        wizard.next();
+        assert_eq!(wizard.step, 2, "the step stays put");
+        assert!(wizard.error.as_deref().unwrap_or_default().contains("UEN"));
+        wizard.settings.uen = "202612345A".into();
+        wizard.next();
+        assert_eq!(wizard.step, 3);
+        assert!(wizard.error.is_none());
+    }
+
+    #[test]
+    fn every_rate_survives_a_save_and_reload() {
+        let mut settings = PayrollSettings::default();
+        settings.uen = "202612345A".into();
+        settings.employee_cpf_percent = "19".into();
+        let stored = settings.to_settings();
+        let mut reloaded = PayrollSettings::default();
+        reloaded.apply(&stored);
+        assert_eq!(reloaded.uen, "202612345A");
+        assert_eq!(reloaded.employee_cpf_percent, "19");
+        assert_eq!(reloaded.sdl_maximum, settings.sdl_maximum);
+    }
+
+    #[test]
+    fn a_rate_that_is_not_a_number_is_refused() {
+        let mut settings = PayrollSettings::default();
+        settings.uen = "202612345A".into();
+        settings.sdl_percent = "quarter".into();
+        assert!(settings.validate().is_err());
+        settings.sdl_percent = "0.25".into();
+        assert!(settings.validate().is_ok());
+    }
+}

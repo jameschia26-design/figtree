@@ -354,6 +354,30 @@ impl CompanyDb {
 
     /// Company identity and accounting settings, for the status bar and the
     /// period checks.
+    /// Company settings that are not part of the company row, kept as text in
+    /// the same store so the payroll wizard and any future screen can add their
+    /// own keys without a schema change.
+    pub fn set_setting(&self, key: &str, value: &str) -> Result<(), StoreError> {
+        self.conn.execute(
+            "INSERT INTO meta(key,value) VALUES(?1,?2)
+             ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+            params![format!("setting.{key}"), value],
+        )?;
+        Ok(())
+    }
+
+    /// One stored setting, if the company has it.
+    pub fn setting(&self, key: &str) -> Result<Option<String>, StoreError> {
+        Ok(self
+            .conn
+            .query_row(
+                "SELECT value FROM meta WHERE key=?1",
+                params![format!("setting.{key}")],
+                |r| r.get::<_, String>(0),
+            )
+            .ok())
+    }
+
     pub fn info(&self) -> Result<CompanyInfo, StoreError> {
         let row = self.conn.query_row(
             "SELECT id,name,fiscal_start_month,current_year,current_month,accrual,posting_method

@@ -405,3 +405,29 @@ fn the_purchase_window_keeps_a_gl_account_column_and_the_invoice_a_tax_column() 
         "GL Account"
     );
 }
+
+#[test]
+fn the_payroll_wizard_opens_and_saves_through_the_company_file() {
+    let mut shell = Shell::default();
+    let item = MenuItem {
+        text: "Payroll...".into(),
+        greyed: false,
+        popup: false,
+        kind: "item".into(),
+        items: Vec::new(),
+        captured: true,
+        source: String::new(),
+    };
+    assert!(shell.open_menu_item(&item));
+    assert_eq!(
+        shell.window_titles(),
+        vec!["Payroll Setup Wizard".to_string()]
+    );
+    shell.set_payroll_uen_for_test("202612345A");
+    shell.save_payroll_for_test();
+    assert_eq!(shell.status_message(), "Payroll settings saved");
+    assert_eq!(
+        shell.payroll_setting_for_test("payroll.uen").as_deref(),
+        Some("202612345A")
+    );
+}

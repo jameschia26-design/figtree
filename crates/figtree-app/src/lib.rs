@@ -6,6 +6,7 @@
 pub mod customer;
 pub mod entry;
 pub mod invoice;
+pub mod payroll_setup;
 pub mod restore;
 pub mod status;
 
@@ -148,6 +149,7 @@ enum Body {
     Restore(RestoreState),
     Customer(Box<customer::CustomerForm>),
     Invoice(Box<invoice::InvoiceForm>),
+    PayrollSetup(Box<payroll_setup::Wizard>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -612,6 +614,7 @@ impl Shell {
                     Body::Restore(state) => draw_restore(ui, state),
                     Body::Customer(form) => customer::draw_customer(ui, form),
                     Body::Invoice(form) => invoice::draw_invoice(ui, form),
+                    Body::PayrollSetup(wizard) => payroll_setup::draw_wizard(ui, wizard),
                 });
             w.open = open;
         }
@@ -643,6 +646,17 @@ impl Shell {
         }
         if let Some(index) = save_invoice {
             self.save_invoice(index);
+        }
+        let mut save_payroll: Option<usize> = None;
+        for (index, w) in self.windows.iter().enumerate() {
+            if let Body::PayrollSetup(wizard) = &w.body {
+                if wizard.save_requested {
+                    save_payroll = Some(index);
+                }
+            }
+        }
+        if let Some(index) = save_payroll {
+            self.save_payroll_setup(index);
         }
         if let Some(index) = save_customer {
             self.save_customer(index);
@@ -678,6 +692,25 @@ impl Shell {
         let today = figtree_core::arap::Date::parse("2026-12-31")
             .unwrap_or_else(|_| figtree_core::arap::Date::parse("2026-01-01").expect("a date"));
         status::build(&chart, &entries, &documents, &parties, today)
+    }
+
+    /// Stores every payroll setting the wizard collected.
+    fn save_payroll_setup(&mut self, index: usize) {
+        let Body::PayrollSetup(wizard) = &mut self.windows[index].body else {
+            return;
+        };
+        wizard.save_requested = false;
+        let settings = wizard.settings.clone();
+        for (key, value) in settings.to_settings() {
+            if let Err(e) = self.db.set_setting(&key, &value) {
+                wizard.error = Some(e.to_string());
+                return;
+            }
+        }
+        wizard.error = None;
+        wizard.cancel_requested = true;
+        self.status.message = "Payroll settings saved".to_string();
+        self.windows[index].open = false;
     }
 
     /// Posts the invoice or purchase window to the ledger. The party must
@@ -791,6 +824,36 @@ impl Shell {
         self.status.message.clone()
     }
 
+    /// Types the UEN into the open payroll wizard.
+    pub fn set_payroll_uen_for_test(&mut self, uen: &str) {
+        for w in &mut self.windows {
+            if let Body::PayrollSetup(wizard) = &mut w.body {
+                wizard.settings.uen = uen.into();
+            }
+        }
+    }
+
+    /// Saves the open payroll wizard, as clicking Save for Later does.
+    pub fn save_payroll_for_test(&mut self) {
+        for w in &mut self.windows {
+            if let Body::PayrollSetup(wizard) = &mut w.body {
+                wizard.save_requested = true;
+            }
+        }
+        let index = self
+            .windows
+            .iter()
+            .position(|w| matches!(w.body, Body::PayrollSetup(_)));
+        if let Some(index) = index {
+            self.save_payroll_setup(index);
+        }
+    }
+
+    /// One stored payroll setting, for tests.
+    pub fn payroll_setting_for_test(&self, key: &str) -> Option<String> {
+        self.db.setting(key).ok().flatten()
+    }
+
     /// Sets the third grid column of the open window, which is the GL account
     /// on a purchase and the tax flag on an invoice.
     pub fn set_invoice_account_for_test(&mut self, value: &str) {
@@ -862,6 +925,17 @@ impl Shell {
         }
         if let Some(index) = save_invoice {
             self.save_invoice(index);
+        }
+        let mut save_payroll: Option<usize> = None;
+        for (index, w) in self.windows.iter().enumerate() {
+            if let Body::PayrollSetup(wizard) = &w.body {
+                if wizard.save_requested {
+                    save_payroll = Some(index);
+                }
+            }
+        }
+        if let Some(index) = save_payroll {
+            self.save_payroll_setup(index);
         }
         if let Some(index) = save_customer {
             self.save_customer(index);
@@ -1040,6 +1114,28 @@ impl Shell {
         }
         if let Some(kind) = ReportKind::from_label(plain) {
             self.open_report(kind);
+            return;
+        }
+        if plain == "Payroll Setup" || plain == "Payroll" || plain == "Set Up Payroll" {
+            if self
+                .windows
+                .iter()
+                .any(|w| w.title == "Payroll Setup Wizard" && w.open)
+            {
+                return;
+            }
+            let mut wizard = payroll_setup::Wizard::new();
+            for key in payroll_setup::PayrollSettings::default().to_settings() {
+                if let Ok(Some(value)) = self.db.setting(&key.0) {
+                    wizard.settings.apply(&[(key.0, value)]);
+                }
+            }
+            self.windows.push(OpenWindow {
+                title: "Payroll Setup Wizard".to_string(),
+                body: Body::PayrollSetup(Box::new(wizard)),
+                open: true,
+            });
+            self.status.message = "Payroll Setup Wizard".to_string();
             return;
         }
         if plain == "Sales/Invoicing" || plain == "Purchases/Receive Inventory" {
