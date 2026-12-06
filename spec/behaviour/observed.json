@@ -757,6 +757,89 @@
     "Help"
    ],
    "posting": "the saved deposit adds the total to the chosen bank account"
+  },
+  "sppeachw.dll:148": {
+   "capture": "p-213-purchase-orders.png",
+   "title_bar": "Purchase Orders; window label reads Purchase Order",
+   "defaults": {
+    "Vendor ID": "blank",
+    "Date": "the system date",
+    "Good thru": "thirty days after the order date",
+    "PO No.": "blank",
+    "Close PO": "unchecked",
+    "Drop ship": "unchecked",
+    "Discount amount": "0.00",
+    "Ship via": "Airborne",
+    "A/P account": "2000",
+    "Purchase order total": "0.00"
+   },
+   "columns": [
+    "Quantity",
+    "Received",
+    "Item",
+    "Description",
+    "GL Account",
+    "Unit Price",
+    "Amount",
+    "Job"
+   ],
+   "toolbar": [
+    "Close",
+    "New",
+    "List",
+    "Save",
+    "Print",
+    "E-mail",
+    "Delete",
+    "Row",
+    "AutoFill",
+    "Note",
+    "Journal",
+    "Event",
+    "Layout",
+    "Reports",
+    "Help"
+   ],
+   "posting": "an order posts nothing until it is received or converted to a bill"
+  },
+  "sppeachw.dll:161": {
+   "capture": "p-214-vendor-credit-memos.png",
+   "title_bar": "Vendor Credit Memos; window label reads Vendor Credit Memo",
+   "defaults": {
+    "Vendor ID": "blank",
+    "Date": "the system date",
+    "Credit No.": "blank",
+    "A/P account": "2000",
+    "Apply to Invoice No.": "0.00",
+    "Apply to Purchases": "0.00",
+    "Other applied payments": "0.00",
+    "Credit applied to invoice": "0.00",
+    "Credit total": "0.00",
+    "Net credit due": "0.00"
+   },
+   "columns": [
+    "Quantity",
+    "Item",
+    "Description",
+    "GL Account",
+    "Unit Price",
+    "Amount",
+    "Job"
+   ],
+   "toolbar": [
+    "Close",
+    "New",
+    "List",
+    "Save",
+    "Delete",
+    "Row",
+    "Serial No",
+    "Note",
+    "Journal",
+    "Reports",
+    "Help"
+   ],
+   "posting": "a saved vendor credit reduces Accounts Payable"
   }
  }
 }

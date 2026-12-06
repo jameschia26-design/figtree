@@ -2,9 +2,9 @@
  "row_count": 1552,
  "counts": {
   "screenshot": {
-   "proven": 324,
+   "proven": 326,
    "n/a": 0,
-   "gap": 1228
+   "gap": 1226
   },
   "tab_order": {
    "proven": 738,
@@ -12,9 +12,9 @@
    "gap": 63
   },
   "defaults": {
-   "proven": 32,
+   "proven": 34,
    "n/a": 1008,
-   "gap": 512
+   "gap": 510
   },
   "validation": {
    "proven": 3,
@@ -27,9 +27,9 @@
    "gap": 68
   },
   "posting": {
-   "proven": 20,
+   "proven": 22,
    "n/a": 1353,
-   "gap": 179
+   "gap": 177
   }
  },
  "gaps": [
@@ -486,7 +486,6 @@
    "id": "dlg:pawlegacy.dll:161",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -2976,9 +2975,7 @@
    "id": "dlg:sppeachw.dll:148",
    "kind": "dialog",
    "missing": [
-    "defaults",
-    "validation",
-    "posting"
+    "validation"
    ]
   },
   {
@@ -3043,10 +3040,7 @@
    "id": "dlg:sppeachw.dll:161",
    "kind": "dialog",
    "missing": [
-    "screenshot",
-    "defaults",
-    "validation",
-    "posting"
+    "validation"
    ]
   },
   {
@@ -12094,7 +12088,7 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-82-select-for-purchase-orders.png"
+     "p-213-purchase-orders.png"
     ],
     "tab_order": [
      "proven",
@@ -12363,8 +12357,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-214-vendor-credit-memos.png"
     ],
     "tab_order": [
      "proven",
@@ -22654,15 +22648,15 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-82-select-for-purchase-orders.png"
+     "p-213-purchase-orders.png"
     ],
     "tab_order": [
      "proven",
      "50 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-213-purchase-orders.png"
     ],
     "validation": [
      "gap",
@@ -22673,8 +22667,8 @@
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-213-purchase-orders.png"
     ]
    }
   },
@@ -22923,16 +22917,16 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-214-vendor-credit-memos.png"
     ],
     "tab_order": [
      "proven",
      "45 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-214-vendor-credit-memos.png"
     ],
     "validation": [
      "gap",
@@ -22943,8 +22937,8 @@
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-214-vendor-credit-memos.png"
     ]
    }
   },

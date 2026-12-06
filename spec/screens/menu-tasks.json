@@ -1,47 +1,296 @@
 {
-  "capture": "p-18-tasks-menu.png",
-  "title": "Tasks menu (main menu bar)",
-  "window": { "x": 4, "y": 3, "w": 1015, "h": 738 },
-  "kind": "nav",
-  "fields": [
-    { "label": "Tasks (menu bar)", "control_type": "tab", "x": 148, "y": 33, "w": 40, "h": 16, "default": "open", "enabled": true },
-    { "label": "Quotes/Sales Orders/Proposals", "control_type": "button", "x": 148, "y": 51, "w": 196, "h": 17, "enabled": true },
-    { "label": "Sales/Invoicing...", "control_type": "button", "x": 148, "y": 75, "w": 196, "h": 17, "enabled": true },
-    { "label": "Shipments", "control_type": "button", "x": 148, "y": 92, "w": 196, "h": 17, "enabled": true },
-    { "label": "Receipts...", "control_type": "button", "x": 148, "y": 109, "w": 196, "h": 17, "enabled": true },
-    { "label": "Finance Charge...", "control_type": "button", "x": 148, "y": 126, "w": 196, "h": 17, "enabled": true },
-    { "label": "Select for Deposit...", "control_type": "button", "x": 148, "y": 143, "w": 196, "h": 17, "enabled": true },
-    { "label": "Credit Memos...", "control_type": "button", "x": 148, "y": 160, "w": 196, "h": 17, "enabled": true },
-    { "label": "Select for Purchase Orders...", "control_type": "button", "x": 148, "y": 189, "w": 196, "h": 17, "enabled": true },
-    { "label": "Purchase Orders...", "control_type": "button", "x": 148, "y": 206, "w": 196, "h": 17, "enabled": true },
-    { "label": "Purchases/Receive Inventory...", "control_type": "button", "x": 148, "y": 223, "w": 196, "h": 17, "enabled": true },
-    { "label": "Bills", "control_type": "button", "x": 148, "y": 240, "w": 196, "h": 17, "enabled": true },
-    { "label": "Select for Payment", "control_type": "button", "x": 148, "y": 257, "w": 196, "h": 17, "enabled": true },
-    { "label": "Payments...", "control_type": "button", "x": 148, "y": 274, "w": 196, "h": 17, "enabled": true },
-    { "label": "Write Checks...", "control_type": "button", "x": 148, "y": 291, "w": 196, "h": 17, "enabled": true },
-    { "label": "Transmit Electronic Payments...", "control_type": "button", "x": 148, "y": 308, "w": 196, "h": 17, "enabled": false },
-    { "label": "Vendor Credit Memos...", "control_type": "button", "x": 148, "y": 325, "w": 196, "h": 17, "enabled": true },
-    { "label": "Account Register...", "control_type": "button", "x": 148, "y": 344, "w": 196, "h": 17, "enabled": true },
-    { "label": "Time/Expense", "control_type": "button", "x": 148, "y": 363, "w": 196, "h": 17, "enabled": true },
-    { "label": "Select for Payroll Entry...", "control_type": "button", "x": 148, "y": 382, "w": 196, "h": 17, "enabled": true },
-    { "label": "Payroll Entry...", "control_type": "button", "x": 148, "y": 399, "w": 196, "h": 17, "enabled": true },
-    { "label": "General Journal Entry...", "control_type": "button", "x": 148, "y": 416, "w": 196, "h": 17, "enabled": true },
-    { "label": "Inventory Adjustments...", "control_type": "button", "x": 148, "y": 442, "w": 196, "h": 17, "enabled": true },
-    { "label": "Assemblies...", "control_type": "button", "x": 148, "y": 476, "w": 196, "h": 17, "enabled": true },
-    { "label": "Account Reconciliation...", "control_type": "button", "x": 148, "y": 503, "w": 196, "h": 17, "enabled": true },
-    { "label": "Void Checks...", "control_type": "button", "x": 148, "y": 520, "w": 196, "h": 17, "enabled": true },
-    { "label": "Write Letters", "control_type": "button", "x": 148, "y": 542, "w": 196, "h": 17, "enabled": true },
-    { "label": "Action Items...", "control_type": "button", "x": 148, "y": 563, "w": 196, "h": 17, "enabled": true },
-    { "label": "System", "control_type": "button", "x": 148, "y": 580, "w": 196, "h": 17, "enabled": true }
-  ],
-  "tabs": [],
-  "buttons": [],
-  "notes": [
-    "Menu bar order: File, Edit, Lists, Maintain, Tasks, Analysis, Options, Reports & Forms, Services, Window, Help.",
-    "Three separators divide Tasks into sales/AR, purchasing/AP, and general ledger/system groups.",
-    "Items with a trailing chevron open submenus: Quotes/Sales Orders/Proposals, Shipments, Time/Expense, Write Letters, System.",
-    "Ellipsis marks items that open a window; items without ellipsis (Shipments, Bills, Select for Payment, Time/Expense, Write Letters, System) are submenus.",
-    "Transmit Electronic Payments is greyed (online service switched off)."
-  ],
-  "unverified": ["Enabled state of most items could not be distinguished from the menu render beyond the one clearly greyed entry"]
+ "capture": "p-18-tasks-menu.png",
+ "title": "Tasks menu (main menu bar)",
+ "window": {
+  "x": 4,
+  "y": 3,
+  "w": 1015,
+  "h": 738
+ },
+ "kind": "nav",
+ "fields": [
+  {
+   "label": "Tasks (menu bar)",
+   "control_type": "tab",
+   "x": 148,
+   "y": 33,
+   "w": 40,
+   "h": 16,
+   "default": "open",
+   "enabled": true
+  },
+  {
+   "label": "Quotes/Sales Orders/Proposals",
+   "control_type": "button",
+   "x": 148,
+   "y": 51,
+   "w": 196,
+   "h": 17,
+   "enabled": true
+  },
+  {
+   "label": "Sales/Invoicing...",
+   "control_type": "button",
+   "x": 148,
+   "y": 75,
+   "w": 196,
+   "h": 17,
+   "enabled": true
+  },
+  {
+   "label": "Shipments",
+   "control_type": "button",
+   "x": 148,
+   "y": 92,
+   "w": 196,
+   "h": 17,
+   "enabled": true
+  },
+  {
+   "label": "Receipts...",
+   "control_type": "button",
+   "x": 148,
+   "y": 109,
+   "w": 196,
+   "h": 17,
+   "enabled": true
+  },
+  {
+   "label": "Finance Charge...",
+   "control_type": "button",
+   "x": 148,
+   "y": 126,
+   "w": 196,
+   "h": 17,
+   "enabled": true
+  },
+  {
+   "label": "Select for Deposit...",
+   "control_type": "button",
+   "x": 148,
+   "y": 143,
+   "w": 196,
+   "h": 17,
+   "enabled": true
+  },
+  {
+   "label": "Credit Memos...",
+   "control_type": "button",
+   "x": 148,
+   "y": 160,
+   "w": 196,
+   "h": 17,
+   "enabled": true
+  },
+  {
+   "label": "Select for Purchase Orders...",
+   "control_type": "button",
+   "x": 148,
+   "y": 189,
+   "w": 196,
+   "h": 17,
+   "enabled": true
+  },
+  {
+   "label": "Purchase Orders...",
+   "control_type": "button",
+   "x": 148,
+   "y": 206,
+   "w": 196,
+   "h": 17,
+   "enabled": true
+  },
+  {
+   "label": "Purchases/Receive Inventory...",
+   "control_type": "button",
+   "x": 148,
+   "y": 223,
+   "w": 196,
+   "h": 17,
+   "enabled": true
+  },
+  {
+   "label": "Bills",
+   "control_type": "button",
+   "x": 148,
+   "y": 240,
+   "w": 196,
+   "h": 17,
+   "enabled": true
+  },
+  {
+   "label": "Select for Payment",
+   "control_type": "button",
+   "x": 148,
+   "y": 257,
+   "w": 196,
+   "h": 17,
+   "enabled": true
+  },
+  {
+   "label": "Payments...",
+   "control_type": "button",
+   "x": 148,
+   "y": 274,
+   "w": 196,
+   "h": 17,
+   "enabled": true
+  },
+  {
+   "label": "Write Checks...",
+   "control_type": "button",
+   "x": 148,
+   "y": 291,
+   "w": 196,
+   "h": 17,
+   "enabled": true
+  },
+  {
+   "label": "Transmit Electronic Payments...",
+   "control_type": "button",
+   "x": 148,
+   "y": 308,
+   "w": 196,
+   "h": 17,
+   "enabled": false
+  },
+  {
+   "label": "Vendor Credit Memos...",
+   "control_type": "button",
+   "x": 148,
+   "y": 325,
+   "w": 196,
+   "h": 17,
+   "enabled": true
+  },
+  {
+   "label": "Account Register...",
+   "control_type": "button",
+   "x": 148,
+   "y": 344,
+   "w": 196,
+   "h": 17,
+   "enabled": true
+  },
+  {
+   "label": "Time/Expense",
+   "control_type": "button",
+   "x": 148,
+   "y": 363,
+   "w": 196,
+   "h": 17,
+   "enabled": true
+  },
+  {
+   "label": "Select for Payroll Entry...",
+   "control_type": "button",
+   "x": 148,
+   "y": 382,
+   "w": 196,
+   "h": 17,
+   "enabled": true
+  },
+  {
+   "label": "Payroll Entry...",
+   "control_type": "button",
+   "x": 148,
+   "y": 399,
+   "w": 196,
+   "h": 17,
+   "enabled": true
+  },
+  {
+   "label": "General Journal Entry...",
+   "control_type": "button",
+   "x": 148,
+   "y": 416,
+   "w": 196,
+   "h": 17,
+   "enabled": true
+  },
+  {
+   "label": "Inventory Adjustments...",
+   "control_type": "button",
+   "x": 148,
+   "y": 442,
+   "w": 196,
+   "h": 17,
+   "enabled": true
+  },
+  {
+   "label": "Assemblies...",
+   "control_type": "button",
+   "x": 148,
+   "y": 476,
+   "w": 196,
+   "h": 17,
+   "enabled": true
+  },
+  {
+   "label": "Account Reconciliation...",
+   "control_type": "button",
+   "x": 148,
+   "y": 503,
+   "w": 196,
+   "h": 17,
+   "enabled": true
+  },
+  {
+   "label": "Void Checks...",
+   "control_type": "button",
+   "x": 148,
+   "y": 520,
+   "w": 196,
+   "h": 17,
+   "enabled": true
+  },
+  {
+   "label": "Write Letters",
+   "control_type": "button",
+   "x": 148,
+   "y": 542,
+   "w": 196,
+   "h": 17,
+   "enabled": true
+  },
+  {
+   "label": "Action Items...",
+   "control_type": "button",
+   "x": 148,
+   "y": 563,
+   "w": 196,
+   "h": 17,
+   "enabled": true
+  },
+  {
+   "label": "System",
+   "control_type": "button",
+   "x": 148,
+   "y": 580,
+   "w": 196,
+   "h": 17,
+   "enabled": true
+  }
+ ],
+ "tabs": [],
+ "buttons": [],
+ "notes": [
+  "Menu bar order: File, Edit, Lists, Maintain, Tasks, Analysis, Options, Reports & Forms, Services, Window, Help.",
+  "Three separators divide Tasks into sales/AR, purchasing/AP, and general ledger/system groups.",
+  "Items with a trailing chevron open submenus: Quotes/Sales Orders/Proposals, Shipments, Time/Expense, Write Letters, System.",
+  "Ellipsis marks items that open a window; items without ellipsis (Shipments, Bills, Select for Payment, Time/Expense, Write Letters, System) are submenus.",
+  "Transmit Electronic Payments is greyed (online service switched off)."
+ ],
+ "unverified": [
+  "Enabled state of most items could not be distinguished from the menu render beyond the one clearly greyed entry"
+ ],
+ "submenus": {
+  "Bills": [
+   "Enter Bills...",
+   "Pay Bills..."
+  ]
+ },
+ "observations": [
+  "Select for Payment sits directly below the Bills submenu, so a click in that row can open the Bills submenu instead of the item"
+ ]
 }
