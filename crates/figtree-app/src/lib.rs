@@ -147,20 +147,11 @@ enum Body {
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
 /// the operator typed.
+#[derive(Default)]
 pub struct RestoreState {
     pub path: String,
     pub wizard: restore::RestoreWizard,
     pub error: Option<String>,
-}
-
-impl Default for RestoreState {
-    fn default() -> Self {
-        Self {
-            path: String::new(),
-            wizard: restore::RestoreWizard::default(),
-            error: None,
-        }
-    }
 }
 
 fn draw_restore(ui: &mut egui::Ui, state: &mut RestoreState) {

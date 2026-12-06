@@ -181,6 +181,26 @@ impl RestoreWizard {
     }
 }
 
+/// Reads a `.ptb` backup without touching it and returns what the reader
+/// proved: one entry per company file and the tables it could page through.
+pub fn read_backup(path: &std::path::Path) -> Result<Vec<BackupCompany>, WizardError> {
+    let backup =
+        figtree_ptb::Ptb::open(path).map_err(|e| WizardError::Unreadable(e.to_string()))?;
+    let summary = backup.summary();
+    let readable = summary.iter().filter(|t| t.records > 0).count();
+    // The archive holds one company; its name lives in COMPANY.DAT, which the
+    // decoder does not prove yet, so the file name stands in for it.
+    let name = path
+        .file_stem()
+        .map(|s| s.to_string_lossy().into_owned())
+        .unwrap_or_else(|| "Backup".to_string());
+    Ok(vec![BackupCompany {
+        name,
+        period: format!("{} tables", summary.len()),
+        tables: readable,
+    }])
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -260,24 +280,4 @@ mod tests {
         w.select(0);
         assert!(w.summary().contains("read-only"));
     }
-}
-
-/// Reads a `.ptb` backup without touching it and returns what the reader
-/// proved: one entry per company file and the tables it could page through.
-pub fn read_backup(path: &std::path::Path) -> Result<Vec<BackupCompany>, WizardError> {
-    let backup =
-        figtree_ptb::Ptb::open(path).map_err(|e| WizardError::Unreadable(e.to_string()))?;
-    let summary = backup.summary();
-    let readable = summary.iter().filter(|t| t.records > 0).count();
-    // The archive holds one company; its name lives in COMPANY.DAT, which the
-    // decoder does not prove yet, so the file name stands in for it.
-    let name = path
-        .file_stem()
-        .map(|s| s.to_string_lossy().into_owned())
-        .unwrap_or_else(|| "Backup".to_string());
-    Ok(vec![BackupCompany {
-        name,
-        period: format!("{} tables", summary.len()),
-        tables: readable,
-    }])
 }
