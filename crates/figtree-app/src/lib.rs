@@ -131,6 +131,41 @@ enum Body {
     List(ListState),
 }
 
+/// Stock reports the shell can build from the posted journal.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ReportKind {
+    TrialBalance,
+    BalanceSheet,
+    IncomeStatement,
+    GeneralLedger,
+}
+
+impl ReportKind {
+    pub fn title(self) -> &'static str {
+        match self {
+            Self::TrialBalance => "General Ledger Trial Balance",
+            Self::BalanceSheet => "Balance Sheet",
+            Self::IncomeStatement => "Income Statement",
+            Self::GeneralLedger => "General Ledger",
+        }
+    }
+
+    pub fn from_label(label: &str) -> Option<Self> {
+        let l = label.to_ascii_lowercase();
+        if l.contains("trial balance") {
+            Some(Self::TrialBalance)
+        } else if l.contains("balance sheet") {
+            Some(Self::BalanceSheet)
+        } else if l.contains("income statement") {
+            Some(Self::IncomeStatement)
+        } else if l.contains("general ledger") {
+            Some(Self::GeneralLedger)
+        } else {
+            None
+        }
+    }
+}
+
 struct OpenWindow {
     title: String,
     body: Body,
@@ -480,8 +515,8 @@ impl Shell {
 
     fn open_screen(&mut self, label: &str) {
         let plain = trim_label(label);
-        if plain.contains("Trial Balance") {
-            self.open_trial_balance();
+        if let Some(kind) = ReportKind::from_label(plain) {
+            self.open_report(kind);
             return;
         }
         if let Some((_, view)) = LISTS.iter().find(|(l, _)| plain == trim_label(l)) {
@@ -547,51 +582,54 @@ impl Shell {
         }
     }
 
-    fn open_trial_balance(&mut self) {
-        let cols = vec![
-            Column {
-                title: "ID".into(),
-                width: 10,
-                align: figtree_reports::Align::Left,
-                money: false,
-            },
-            Column {
-                title: "Description".into(),
-                width: 30,
-                align: figtree_reports::Align::Left,
-                money: false,
-            },
-            Column {
-                title: "Debit".into(),
-                width: 14,
-                align: figtree_reports::Align::Right,
-                money: true,
-            },
-            Column {
-                title: "Credit".into(),
-                width: 14,
-                align: figtree_reports::Align::Right,
-                money: true,
-            },
-        ];
+    /// Opens one of the stock reports from the posted journal.
+    fn open_report(&mut self, kind: ReportKind) {
         let chart = self.db.chart().unwrap_or_default();
         let entries = self.db.journals().unwrap_or_default();
-        let rows = figtree_reports::trial_balance_rows(&chart, &entries);
-        let page = figtree_reports::render_text(
-            "SYNTHETIC PARITY FIXTURE",
-            "General Ledger Trial Balance",
-            "As of Dec 31, 2026",
-            &cols,
-            &rows,
-        );
-        self.windows
-            .retain(|w| w.title != "General Ledger Trial Balance");
-        self.windows.push(OpenWindow {
-            title: "General Ledger Trial Balance".into(),
-            body: Body::Report(page.lines),
-            open: true,
-        });
-        self.status.message = "Trial balance from the posted journal".into();
+        let info = self.db.info().ok();
+        let company = info
+            .as_ref()
+            .map(|i| i.name.clone())
+            .unwrap_or_else(|| "Figtree".into());
+        let as_of = "As of Dec 31, 2026";
+        let period_label = "Period 12, Dec 2026";
+        let period = figtree_core::period::Period::new(2026, 12);
+        let report = match kind {
+            ReportKind::TrialBalance => {
+                figtree_reports::trial_balance_report(&company, as_of, &chart, &entries)
+            }
+            ReportKind::BalanceSheet => {
+                figtree_reports::balance_sheet(&company, as_of, &chart, &entries)
+            }
+            ReportKind::IncomeStatement => Ok(figtree_reports::income_statement(
+                &company,
+                period_label,
+                &chart,
+                &entries,
+            )),
+            ReportKind::GeneralLedger => Ok(figtree_reports::general_ledger(
+                &company,
+                period_label,
+                &chart,
+                &entries,
+                period,
+                false,
+            )),
+        };
+        let title = kind.title().to_string();
+        match report {
+            Ok(report) => {
+                let page = report.render_text();
+                self.windows.retain(|w| w.title != title);
+                self.windows.push(OpenWindow {
+                    title,
+                    body: Body::Report(page.lines),
+                    open: true,
+                });
+                self.status.message = format!("{} from the posted journal", kind.title());
+            }
+            Err(e) => self.status.message = format!("{} not available: {e}", kind.title()),
+        }
     }
 }
 

@@ -125,3 +125,56 @@ fn no_vendor_name_survives() {
     assert!(!all.contains("Peachtree"), "{all}");
     assert!(!all.contains("Sage"));
 }
+
+#[test]
+fn report_labels_map_to_the_stock_reports() {
+    use figtree_app::ReportKind;
+    assert_eq!(
+        ReportKind::from_label("Trial Balance"),
+        Some(ReportKind::TrialBalance)
+    );
+    assert_eq!(
+        ReportKind::from_label("Balance Sheet"),
+        Some(ReportKind::BalanceSheet)
+    );
+    assert_eq!(
+        ReportKind::from_label("Income Statement"),
+        Some(ReportKind::IncomeStatement)
+    );
+    assert_eq!(
+        ReportKind::from_label("General Ledger"),
+        Some(ReportKind::GeneralLedger)
+    );
+    assert_eq!(ReportKind::from_label("General Journal Entry"), None);
+}
+
+#[test]
+fn opening_a_report_creates_its_window_from_the_posted_journal() {
+    let mut shell = Shell::default();
+    let before = shell.window_count();
+    let item = MenuItem {
+        text: "Trial Balance".into(),
+        greyed: false,
+        popup: false,
+        kind: "item".into(),
+        items: Vec::new(),
+    };
+    assert!(shell.open_menu_item(&item));
+    assert_eq!(shell.window_count(), before + 1);
+    assert!(shell.status_message().contains("Trial Balance"));
+}
+
+#[test]
+fn a_label_with_no_window_does_not_open_one() {
+    let mut shell = Shell::default();
+    let before = shell.window_count();
+    let item = MenuItem {
+        text: "Nonexistent Thing...".into(),
+        greyed: false,
+        popup: false,
+        kind: "item".into(),
+        items: Vec::new(),
+    };
+    shell.open_menu_item(&item);
+    assert_eq!(shell.window_count(), before);
+}
