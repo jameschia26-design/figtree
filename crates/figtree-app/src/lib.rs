@@ -2419,6 +2419,28 @@ fn demo_company() -> figtree_store::CompanyDb {
         posted: true,
     };
     db.save_journal(&capital).expect("capital");
+    let sale_on_account = JournalEntry {
+        id: uuid::Uuid::new_v4(),
+        date: "12/10/26".into(),
+        period: Period::new(2026, 12),
+        reference: "GJ2".into(),
+        description: "Sale on account".into(),
+        reversing: false,
+        rows: vec![
+            JournalRow::debit(
+                "1100",
+                "Sale on account",
+                Cents::from_str_amount("1250.00").unwrap(),
+            ),
+            JournalRow::credit(
+                "4000",
+                "Sale on account",
+                Cents::from_str_amount("1250.00").unwrap(),
+            ),
+        ],
+        posted: true,
+    };
+    db.save_journal(&sale_on_account).expect("sale");
     let equipment = JournalEntry {
         id: uuid::Uuid::new_v4(),
         date: "12/15/26".into(),

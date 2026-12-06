@@ -164,3 +164,21 @@ fn the_cash_account_register_runs_a_balance_from_the_general_journal() {
     assert!(text.contains("5,000.00"), "{text}");
     assert!(text.contains("3,000.00"), "{text}");
 }
+
+#[test]
+fn the_trial_balance_reproduces_the_reference_figures_to_the_cent() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Select a Report or Form...")));
+    shell.select_report_for_test("General Ledger", "General Ledger Trial Balance");
+    assert_eq!(
+        shell.display_selected_report_for_test(),
+        "Displaying General Ledger Trial Balance"
+    );
+    let text = shell.report_text_for_test("General Ledger Trial Balance");
+    for expected in [
+        "3,000.00", "2,250.00", "2,000.00", "500.00", "5,000.00", "7,750.00",
+    ] {
+        assert!(text.contains(expected), "missing {expected} in\n{text}");
+    }
+    assert!(text.contains("Total:"), "{text}");
+}

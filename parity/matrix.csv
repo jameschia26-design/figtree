@@ -1156,7 +1156,7 @@ report:General Ledger/Cash Account Register,report,vm,General Ledger,Cash Accoun
 report:General Ledger/Chart of Accounts,report,vm,General Ledger,Chart of Accounts,built,spec/goldens/chart-of-accounts.json; reference account-type wording in kind_label
 report:General Ledger/General Journal,report,vm,General Ledger,General Journal,spec,Posted general ledger transactions displayed in journal format (showing debits a
 report:General Ledger/General Ledger,report,vm,General Ledger,General Ledger,built,spec/goldens/general-ledger-with-data.json; per-account beginning/ending balance structure still to fold into general_ledger
-report:General Ledger/General Ledger Trial Balance,report,vm,General Ledger,General Ledger Trial Balance,spec,Account balances as of the date or period you select.
+report:General Ledger/General Ledger Trial Balance,report,vm,General Ledger,General Ledger Trial Balance,built,spec/goldens/trial-balance.json reproduced to the cent; test in tests/report_selector.rs
 report:General Ledger/Transaction Detail Report,report,vm,General Ledger,Transaction Detail Report,spec,All transactions matching your search criteria.
 report:General Ledger/Working Trial Balance,report,vm,General Ledger,Working Trial Balance,spec,Worksheet to make adjustments to account balances.
 report:Accounts Receivable/Aged Receivables,report,vm,Accounts Receivable,Aged Receivables,built,spec/goldens/aged-receivables-with-invoice.json; aged_report_detail with stacked party headers
@@ -1525,6 +1525,8 @@ cap:p-25-options-menu.png,capture,vm,p-25-options-menu.png,options menu,captured
 cap:p-250-general-ledger.png,capture,vm,p-250-general-ledger.png,general ledger,captured,
 cap:p-251-chart-of-accounts-options.png,capture,vm,p-251-chart-of-accounts-options.png,chart of accounts options,captured,
 cap:p-252-general-ledger-options.png,capture,vm,p-252-general-ledger-options.png,general ledger options,captured,
+cap:p-253-trial-balance-with-data.png,capture,vm,p-253-trial-balance-with-data.png,trial balance with data,captured,
+cap:p-254-trial-balance-options.png,capture,vm,p-254-trial-balance-options.png,trial balance options,captured,
 cap:p-26-account-types-full.png,capture,vm,p-26-account-types-full.png,account types full,captured,
 cap:p-27-tasks-menu-clean.png,capture,vm,p-27-tasks-menu-clean.png,tasks menu clean,captured,
 cap:p-28-tasks-shipments-submenu.png,capture,vm,p-28-tasks-shipments-submenu.png,tasks shipments submenu,captured,

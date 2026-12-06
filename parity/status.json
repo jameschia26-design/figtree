@@ -74,5 +74,9 @@
  "report:General Ledger/General Ledger": {
   "status": "built",
   "notes": "spec/goldens/general-ledger-with-data.json; per-account beginning/ending balance structure still to fold into general_ledger"
+ },
+ "report:General Ledger/General Ledger Trial Balance": {
+  "status": "built",
+  "notes": "spec/goldens/trial-balance.json reproduced to the cent; test in tests/report_selector.rs"
  }
 }
