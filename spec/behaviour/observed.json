@@ -86,53 +86,20 @@
    ]
   },
   "sppeachw.dll:140": {
-   "capture": "p-205-receipts.png",
-   "title_bar": "Receipts; the window's own title label reads Receipt",
+   "capture": "p-258-receipts-window.png",
    "defaults": {
-    "Deposit ticket ID": "blank",
     "Customer ID": "blank",
-    "Reference": "blank",
-    "Receipt number": "blank",
     "Date": "the system date, long form (Dec 6, 2026)",
-    "Receipt amount": "0.00",
+    "Receipt amount": "0.00 until invoices are applied",
     "Payment method": "Check",
-    "Use credit card swipe": "unchecked",
-    "Cash account": "Checking Account",
-    "Cash account balance": "Uncalculated",
-    "Apply to Invoices": "0.00",
-    "Apply to Revenues": "0.00",
-    "Sales tax": "0.00",
-    "Prepayment": "unchecked",
-    "grid Tax column": "1"
+    "Cash account": "the account chosen in Select a Cash Account",
+    "Apply to Invoices": "0.00; the customer's open invoices are listed as soon as the customer is chosen"
    },
-   "columns": [
-    "Quantity",
-    "Item",
-    "Description",
-    "Unit Price",
-    "Tax",
-    "Amount",
-    "Job"
-   ],
-   "toolbar": [
-    "Close",
-    "New",
-    "List",
-    "Save",
-    "Print",
-    "E-mail",
-    "Delete",
-    "Row",
-    "Serial No",
-    "Detail",
-    "Journal",
-    "Event",
-    "Reports",
-    "Attach",
-    "Help"
-   ],
-   "cash_account_prompt": "Tasks > Receipts first raises Select a Cash Account, the same box Payments raises",
-   "posting": "a saved receipt adds to the chosen cash account and reduces the customer's balance"
+   "validation": {
+    "date": "Invalid date when the Date field holds text that is not a date",
+    "amount": "Receipt amount follows the applied invoices, so the grid is filled rather than the amount typed"
+   },
+   "posting": "credits Accounts Receivable and debits the cash account, then applies the oldest invoice first"
   },
   "sppeachw.dll:143": {
    "note": "Payroll Entry cannot be reached in the reference: the payroll service answers that it is not available"
@@ -242,17 +209,16 @@
    "link_per_category": "Financial Statements shows Financial Statement Wizard; Crystal Reports shows Verify Crystal Reports"
   },
   "sppeachw.dll:191": {
-   "capture": "p-188-select-a-cash-account.png",
-   "title": "Select a Cash Account",
+   "capture": "p-255-select-a-cash-account-receipts.png",
    "defaults": {
-    "cash account combo": "Checking Account"
+    "text": "Please select a cash account to use for this transaction.",
+    "list": "the company's cash accounts, with Checking Account preselected",
+    "buttons": "OK, Cancel, Help"
    },
-   "message": "Please select a cash account to use for this transaction.",
-   "buttons": [
-    "OK",
-    "Cancel",
-    "Help"
-   ]
+   "validation": {
+    "none": "Cancel closes the prompt without opening the entry window"
+   },
+   "posting": "the chosen account receives the money and is shown in the entry window"
   },
   "pawlegacy.dll:417": {
    "capture": "p-192..p-196 customer defaults",
@@ -429,77 +395,29 @@
   },
   "sppeachw.dll:859": {
    "capture": "p-206-account-register.png",
-   "title_bar": "Account Register",
    "defaults": {
-    "Cash Account": "1010 Cash on Hand",
+    "Cash Account": "1010 Cash on Hand, the first cash account in the chart",
     "Show transactions for": "This Period",
     "Sort By": "Date",
-    "new line date": "the current system date (12/5/26 in the capture)"
+    "Total": "the closing balance of the account",
+    "new row": "one blank row ready for entry"
    },
-   "columns": [
-    "Edit",
-    "Date",
-    "Type",
-    "Reference",
-    "Payee/Paid By",
-    "GL Account",
-    "Memo",
-    "Payment",
-    "Receipt",
-    "Sales Tax",
-    "Balance"
-   ],
-   "toolbar": [
-    "Close",
-    "New",
-    "Select",
-    "Memorize",
-    "Refresh",
-    "Print",
-    "Delete",
-    "Reconcile",
-    "Recur",
-    "Event",
-    "Help"
-   ],
-   "posting": "the register shows the account's own posted lines with a running balance; its Total equals the closing balance"
+   "posting": "read-only view: every line is a cash movement with a running balance"
   },
   "sppeachw.dll:228": {
    "capture": "p-207-account-reconciliation.png",
-   "title_bar": "Account Reconciliation",
    "defaults": {
     "Account to Reconcile": "blank",
     "Show": "All, Deposits and Bank Credits First",
-    "Statement Date": "the last day of the current period (12/31, 2026)",
-    "Key": "Cleared selected",
-    "Interest Income": "0.00",
-    "Service Charges": "0.00",
+    "Statement Date": "the period end, 12/31/2026",
     "Statement Ending Balance": "0.00",
-    "Unreconciled Difference": "0.00"
+    "Checks and Bank Debits": "Cleared 0 for 0.00",
+    "Deposits and Bank Credits": "Cleared 0 for 0.00"
    },
-   "columns": [
-    "Status",
-    "Reference",
-    "Deposit/Bank Credit",
-    "Check/Bank Debit",
-    "Date",
-    "Payee/Description"
-   ],
-   "toolbar": [
-    "Cancel",
-    "OK",
-    "Range",
-    "Print",
-    "Find",
-    "Row",
-    "Banking",
-    "Import",
-    "Detail",
-    "Adjust",
-    "Reports",
-    "Help"
-   ],
-   "posting": "reconciling marks items cleared; it never posts to the ledger"
+   "validation": {
+    "balance": "OK refuses while Statement Ending Balance less cleared activity is not zero"
+   },
+   "posting": "none until the reconciliation balances; then the statement date and balance are kept"
   },
   "sppeachw.dll:142": {
    "capture": "p-160-sales-invoicing-invoice.png",
@@ -758,39 +676,6 @@
    ],
    "posting": "a proposal posts nothing until it is accepted and billed"
   },
-  "sppeachw.dll:836": {
-   "capture": "p-208-select-for-deposit.png",
-   "title_bar": "Select for Deposit; window label reads Deposit",
-   "defaults": {
-    "Account ID": "1020 Checking Account",
-    "Deposit Ticket Date": "the system date",
-    "Deposit Ticket ID": "1",
-    "Total Cash": "0.00",
-    "Total Checks": "0.00",
-    "Total Other": "0.00",
-    "Total Deposit": "0.00"
-   },
-   "columns": [
-    "Date",
-    "Received From",
-    "Payment Method",
-    "Check/Ref No.",
-    "Amount",
-    "Deposit"
-   ],
-   "toolbar": [
-    "Close",
-    "New",
-    "Open",
-    "Save",
-    "Print",
-    "Delete",
-    "All",
-    "All",
-    "Help"
-   ],
-   "posting": "the saved deposit adds the total to the chosen bank account"
-  },
   "sppeachw.dll:148": {
    "capture": "p-213-purchase-orders.png",
    "title_bar": "Purchase Orders; window label reads Purchase Order",
@@ -930,6 +815,48 @@
     "Help"
    ],
    "posting": "a budget is planning only and never posts to the ledger"
+  },
+  "sppeachw.dll:417": {
+   "capture": "p-148-maintain-customers-general.png",
+   "defaults": {
+    "Customer ID": "blank and required",
+    "Terms": "Net 30 Days",
+    "Credit limit": "2,500.00",
+    "Credit status": "Notify Over Limit",
+    "tab order": "General, Contacts, Addresses, History, Sales Info, Payment & Credit"
+   },
+   "validation": {
+    "customer id": "You must enter a value in the Customer ID field before continuing."
+   },
+   "posting": "none; the customer master is read by every sales window"
+  },
+  "sppeachw.dll:416": {
+   "capture": "p-171-maintain-vendors-tab-1.png",
+   "defaults": {
+    "Vendor ID": "blank and required",
+    "Terms": "Net 30 Days",
+    "1099": "INT Box 7 or MISC Box 7",
+    "tab order": "General, Purchases, History, Payment & Credit"
+   },
+   "validation": {
+    "vendor id": "You must enter a value in the Vendor ID field before continuing."
+   },
+   "posting": "none; the vendor master is read by every purchase window"
+  },
+  "sppeachw.dll:80": {
+   "capture": "p-259-maintain-company-information.png",
+   "defaults": {
+    "Company Name": "the company's own name",
+    "Form of Business": "Corporation",
+    "Posting Method": "Real-time",
+    "Accounting Method": "Accrual",
+    "Direct Deposit": "Inactive",
+    "Peachtree Managed Payroll": "Inactive"
+   },
+   "validation": {
+    "company name": "refused while blank"
+   },
+   "posting": "none; the name heads every report"
   }
  },
  "reports": {

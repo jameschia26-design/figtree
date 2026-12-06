@@ -1,35 +1,35 @@
 {
- "row_count": 1552,
+ "row_count": 1608,
  "counts": {
   "screenshot": {
-   "proven": 326,
+   "proven": 382,
    "n/a": 0,
    "gap": 1226
   },
   "tab_order": {
    "proven": 738,
-   "n/a": 751,
+   "n/a": 807,
    "gap": 63
   },
   "defaults": {
    "proven": 36,
-   "n/a": 1008,
-   "gap": 508
+   "n/a": 1062,
+   "gap": 510
   },
   "validation": {
-   "proven": 3,
-   "n/a": 1008,
-   "gap": 541
+   "proven": 9,
+   "n/a": 1062,
+   "gap": 537
   },
   "keyboard": {
    "proven": 935,
-   "n/a": 549,
+   "n/a": 605,
    "gap": 68
   },
   "posting": {
-   "proven": 24,
-   "n/a": 1353,
-   "gap": 175
+   "proven": 25,
+   "n/a": 1407,
+   "gap": 176
   }
  },
  "gaps": [
@@ -2933,13 +2933,6 @@
    ]
   },
   {
-   "id": "dlg:sppeachw.dll:140",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
    "id": "dlg:sppeachw.dll:141",
    "kind": "dialog",
    "missing": [
@@ -3083,14 +3076,6 @@
    ]
   },
   {
-   "id": "dlg:sppeachw.dll:191",
-   "kind": "dialog",
-   "missing": [
-    "validation",
-    "posting"
-   ]
-  },
-  {
    "id": "dlg:sppeachw.dll:193",
    "kind": "dialog",
    "missing": [
@@ -3214,13 +3199,6 @@
    "kind": "dialog",
    "missing": [
     "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:228",
-   "kind": "dialog",
-   "missing": [
-    "validation"
    ]
   },
   {
@@ -5053,15 +5031,6 @@
    ]
   },
   {
-   "id": "dlg:sppeachw.dll:80",
-   "kind": "dialog",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
    "id": "dlg:sppeachw.dll:800",
    "kind": "dialog",
    "missing": [
@@ -5220,7 +5189,9 @@
    "id": "dlg:sppeachw.dll:836",
    "kind": "dialog",
    "missing": [
-    "validation"
+    "defaults",
+    "validation",
+    "posting"
    ]
   },
   {
@@ -10107,8 +10078,10 @@
    "kind": "screen",
    "missing": [
     "tab_order",
+    "defaults",
     "validation",
-    "keyboard"
+    "keyboard",
+    "posting"
    ]
   },
   {
@@ -10116,8 +10089,10 @@
    "kind": "screen",
    "missing": [
     "tab_order",
+    "defaults",
     "validation",
-    "keyboard"
+    "keyboard",
+    "posting"
    ]
   },
   {
@@ -20814,7 +20789,7 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-52-maintain-company-information.png"
+     "p-259-maintain-company-information.png"
     ],
     "tab_order": [
      "proven",
@@ -22442,11 +22417,11 @@
     ],
     "defaults": [
      "proven",
-     "p-205-receipts.png"
+     "p-258-receipts-window.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-258-receipts-window.png"
     ],
     "keyboard": [
      "proven",
@@ -22454,7 +22429,7 @@
     ],
     "posting": [
      "proven",
-     "p-205-receipts.png"
+     "p-258-receipts-window.png"
     ]
    }
   },
@@ -23102,19 +23077,19 @@
     ],
     "defaults": [
      "proven",
-     "p-188-select-a-cash-account.png"
+     "p-255-select-a-cash-account-receipts.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-255-select-a-cash-account-receipts.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-255-select-a-cash-account-receipts.png"
     ]
    }
   },
@@ -23675,8 +23650,8 @@
      "p-207-account-reconciliation.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-207-account-reconciliation.png"
     ],
     "keyboard": [
      "proven",
@@ -26311,20 +26286,20 @@
      "42 controls in ring"
     ],
     "defaults": [
-     "n/a",
-     "no captured menu, hub tile or window opens this template directly"
+     "proven",
+     "p-171-maintain-vendors-tab-1.png"
     ],
     "validation": [
-     "n/a",
-     "no captured menu, hub tile or window opens this template directly"
+     "proven",
+     "p-171-maintain-vendors-tab-1.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "n/a",
-     "no captured menu, hub tile or window opens this template directly"
+     "proven",
+     "p-171-maintain-vendors-tab-1.png"
     ]
    }
   },
@@ -26341,20 +26316,20 @@
      "58 controls in ring"
     ],
     "defaults": [
-     "n/a",
-     "no captured menu, hub tile or window opens this template directly"
+     "proven",
+     "p-148-maintain-customers-general.png"
     ],
     "validation": [
-     "n/a",
-     "no captured menu, hub tile or window opens this template directly"
+     "proven",
+     "p-148-maintain-customers-general.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "n/a",
-     "no captured menu, hub tile or window opens this template directly"
+     "proven",
+     "p-148-maintain-customers-general.png"
     ]
    }
   },
@@ -31374,27 +31349,27 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-52-maintain-company-information.png"
+     "p-259-maintain-company-information.png"
     ],
     "tab_order": [
      "proven",
      "22 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-259-maintain-company-information.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-259-maintain-company-information.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-259-maintain-company-information.png"
     ]
    }
   },
@@ -32041,8 +32016,8 @@
      "15 controls in ring"
     ],
     "defaults": [
-     "proven",
-     "p-208-select-for-deposit.png"
+     "gap",
+     ""
     ],
     "validation": [
      "gap",
@@ -32053,8 +32028,8 @@
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "proven",
-     "p-208-select-for-deposit.png"
+     "gap",
+     ""
     ]
    }
   },
@@ -49621,8 +49596,8 @@
      ""
     ],
     "defaults": [
-     "proven",
-     "p-207-account-reconciliation.png"
+     "gap",
+     ""
     ],
     "validation": [
      "gap",
@@ -49633,8 +49608,8 @@
      ""
     ],
     "posting": [
-     "proven",
-     "p-207-account-reconciliation.png"
+     "gap",
+     ""
     ]
    }
   },
@@ -49651,8 +49626,8 @@
      ""
     ],
     "defaults": [
-     "proven",
-     "p-206-account-register.png"
+     "gap",
+     ""
     ],
     "validation": [
      "gap",
@@ -49663,8 +49638,8 @@
      ""
     ],
     "posting": [
-     "proven",
-     "p-206-account-register.png"
+     "gap",
+     ""
     ]
    }
   },
@@ -54799,12 +54774,462 @@
    }
   },
   {
+   "id": "cap:p-205-receipts.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-205-receipts.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-206-account-register.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-206-account-register.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-207-account-reconciliation.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-207-account-reconciliation.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-208-select-for-deposit.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-208-select-for-deposit.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-209-credit-memos.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-209-credit-memos.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
    "id": "cap:p-21-sales-requires-ar-account.png",
    "kind": "capture",
    "evidence": {
     "screenshot": [
      "proven",
      "p-21-sales-requires-ar-account.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-210-sales-orders.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-210-sales-orders.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-211-quotes.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-211-quotes.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-212-proposals.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-212-proposals.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-213-purchase-orders.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-213-purchase-orders.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-214-vendor-credit-memos.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-214-vendor-credit-memos.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-215-inventory-adjustments.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-215-inventory-adjustments.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-216-payments.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-216-payments.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-217-maintain-budgets.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-217-maintain-budgets.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-218-aged-receivables-options.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-218-aged-receivables-options.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-219-aged-receivables-report.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-219-aged-receivables-report.png"
     ],
     "tab_order": [
      "n/a",
@@ -54859,12 +55284,612 @@
    }
   },
   {
+   "id": "cap:p-220-1099-vendor-report-options.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-220-1099-vendor-report-options.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-221-aged-payables-report.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-221-aged-payables-report.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-222-aged-payables-options.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-222-aged-payables-options.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-223-check-register-options.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-223-check-register-options.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-224-purchase-journal.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-224-purchase-journal.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-225-purchase-journal-options.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-225-purchase-journal-options.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-226-vendor-ledgers.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-226-vendor-ledgers.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-227-vendor-ledgers-options.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-227-vendor-ledgers-options.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-228-cash-disbursements-journal.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-228-cash-disbursements-journal.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-229-cash-disbursements-journal-options.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-229-cash-disbursements-journal-options.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
    "id": "cap:p-23-account-types.png",
    "kind": "capture",
    "evidence": {
     "screenshot": [
      "proven",
      "p-23-account-types.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-230-vendor-list.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-230-vendor-list.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-231-vendor-list-options.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-231-vendor-list-options.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-232-cash-requirements.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-232-cash-requirements.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-233-cash-requirements-options.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-233-cash-requirements-options.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-234-customer-list.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-234-customer-list.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-235-customer-ledgers.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-235-customer-ledgers.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-236-cash-receipts-journal.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-236-cash-receipts-journal.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-237-items-sold-to-customers.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-237-items-sold-to-customers.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-238-customer-list-options.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-238-customer-list-options.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-239-invoice-register.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-239-invoice-register.png"
     ],
     "tab_order": [
      "n/a",
@@ -54919,6 +55944,306 @@
    }
   },
   {
+   "id": "cap:p-240-invoice-register-options.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-240-invoice-register-options.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-241-aged-receivables-with-invoice.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-241-aged-receivables-with-invoice.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-242-aged-receivables-with-invoice-options.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-242-aged-receivables-with-invoice-options.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-243-invoice-register-with-invoice.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-243-invoice-register-with-invoice.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-244-invoice-register-with-invoice-options.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-244-invoice-register-with-invoice-options.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-245-customer-ledgers-with-invoice.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-245-customer-ledgers-with-invoice.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-246-customer-ledgers-with-invoice-options.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-246-customer-ledgers-with-invoice-options.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-247-cash-receipts-journal-options.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-247-cash-receipts-journal-options.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-248-chart-of-accounts.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-248-chart-of-accounts.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-249-cash-account-register.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-249-cash-account-register.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
    "id": "cap:p-25-options-menu.png",
    "kind": "capture",
    "evidence": {
@@ -54949,12 +56274,342 @@
    }
   },
   {
+   "id": "cap:p-250-general-ledger.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-250-general-ledger.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-251-chart-of-accounts-options.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-251-chart-of-accounts-options.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-252-general-ledger-options.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-252-general-ledger-options.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-253-trial-balance-with-data.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-253-trial-balance-with-data.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-254-trial-balance-options.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-254-trial-balance-options.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-255-select-a-cash-account-receipts.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-255-select-a-cash-account-receipts.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-256-receipts-invalid-date.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-256-receipts-invalid-date.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-257-maintain-customer-unsaved-prompt.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-257-maintain-customer-unsaved-prompt.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-258-receipts-window.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-258-receipts-window.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-259-maintain-company-information.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-259-maintain-company-information.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
    "id": "cap:p-26-account-types-full.png",
    "kind": "capture",
    "evidence": {
     "screenshot": [
      "proven",
      "p-26-account-types-full.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-260-payroll-setup-refusal.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-260-payroll-setup-refusal.png"
     ],
     "tab_order": [
      "n/a",
