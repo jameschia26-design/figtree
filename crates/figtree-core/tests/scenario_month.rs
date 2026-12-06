@@ -12,10 +12,7 @@ use figtree_core::inventory::{CostingMethod, Inventory, Qty};
 use figtree_core::journal::{trial_balance, JournalEntry};
 use figtree_core::money::Cents;
 use figtree_core::period::{FiscalYear, Period};
-use figtree_core::posting::{
-    ap_bill, ap_payment, ar_invoice, ar_receipt, cost_of_sales, inventory_adjustment,
-    PostingAccounts,
-};
+use figtree_core::posting::{ap_bill, ap_payment, ar_invoice, cost_of_sales, PostingAccounts};
 use figtree_core::sales_tax::{InvoiceLine, Jurisdiction, TaxBreakdown, TaxCode};
 use uuid::Uuid;
 
@@ -154,11 +151,11 @@ fn one_month_of_trading_then_year_end() {
         )
         .unwrap(),
     );
-    let stock_item = stock.item_mut("SKU-1").unwrap();
-    let cost = stock_item
+    let cost = stock
+        .item_mut("SKU-1")
+        .unwrap()
         .issue("12/10/26", Qty::from_thousandths(40_000), None)
         .unwrap();
-    drop(stock_item);
     assert_eq!(cost, cents(48_000));
     entries.push(cost_of_sales(&accts, "12/10/26", period, "INV-1", "SKU-1", cost).unwrap());
     let _ = lot;
