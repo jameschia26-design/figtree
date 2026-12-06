@@ -78,3 +78,42 @@ fn an_empty_register_still_prints_its_totals() {
     assert!(text.contains("Payroll Register"));
     assert!(text.contains("Total"));
 }
+
+#[test]
+fn the_aged_report_uses_the_reference_wording_and_columns() {
+    let vendor = Party::new("Synthetic Vendor One", Terms::net(30));
+    let as_of = Date::parse("2026-12-31").unwrap();
+    let docs = vec![Document::new(
+        vendor.id,
+        Date::parse("2026-12-06").unwrap(),
+        &Terms::net(30),
+        cents(50_000),
+    )];
+    let report = aging(&docs, std::slice::from_ref(&vendor), as_of);
+    let out = aged_report(
+        "SYNTHETIC PARITY FIXTURE",
+        "Aged Payables",
+        "Dec 31, 2026",
+        &report,
+    );
+    let heads: Vec<&str> = out.columns.iter().map(|c| c.title.as_str()).collect();
+    assert_eq!(
+        heads,
+        [
+            "Name",
+            "Invoice/CM #",
+            "0 - 30",
+            "31 - 60",
+            "61 - 90",
+            "Over 90 days",
+            "Amount Due"
+        ]
+    );
+    assert!(out
+        .titles
+        .iter()
+        .any(|t| t.starts_with("Filter Criteria includes")));
+    let text = out.render_text().lines.join("\n");
+    assert!(text.contains("Report Total"), "{text}");
+    assert!(text.contains("500.00"), "{text}");
+}

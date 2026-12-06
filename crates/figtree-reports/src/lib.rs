@@ -693,7 +693,10 @@ pub fn income_statement(
 }
 
 /// Aged receivables or payables, one row per party plus the bucket totals.
-/// The same layout serves both sides; only the title changes.
+///
+/// The wording and columns follow the reference's own report (capture
+/// p-221-aged-payables-report.png): four age columns, the last one holding
+/// everything beyond 90 days, and a "Report Total" foot.
 pub fn aged_report(
     company: &str,
     title: &str,
@@ -701,40 +704,43 @@ pub fn aged_report(
     report: &figtree_core::arap::AgingReport,
 ) -> Report {
     let columns = vec![
-        money_column("Name", 34, Align::Left, false),
-        money_column("Current", 14, Align::Right, true),
-        money_column("31-60", 14, Align::Right, true),
-        money_column("61-90", 14, Align::Right, true),
-        money_column("91-120", 14, Align::Right, true),
-        money_column("Over 120", 14, Align::Right, true),
-        money_column("Total", 14, Align::Right, true),
+        money_column("Name", 30, Align::Left, false),
+        money_column("Invoice/CM #", 12, Align::Left, false),
+        money_column("0 - 30", 13, Align::Right, true),
+        money_column("31 - 60", 13, Align::Right, true),
+        money_column("61 - 90", 13, Align::Right, true),
+        money_column("Over 90 days", 14, Align::Right, true),
+        money_column("Amount Due", 13, Align::Right, true),
     ];
     let mut out = Report::new(
         vec![
             company.to_string(),
             title.to_string(),
             format!("As of {as_of}"),
+            "Filter Criteria includes: 1) Includes Drop Shipments. Report order is by ID. \
+             Report is printed in Detail Format."
+                .to_string(),
         ],
         columns,
     );
     for row in &report.rows {
         out.row(vec![
             Cell::text(row.name.clone()),
+            Cell::text(""),
             Cell::amount(row.buckets.current),
             Cell::amount(row.buckets.days_31_60),
             Cell::amount(row.buckets.days_61_90),
-            Cell::amount(row.buckets.days_91_120),
-            Cell::amount(row.buckets.over_120),
+            Cell::amount(row.buckets.days_91_120 + row.buckets.over_120),
             Cell::amount(row.total),
         ]);
     }
     out.total(vec![
-        Cell::text("Total"),
+        Cell::text("Report Total"),
+        Cell::text(""),
         Cell::amount(report.totals.current),
         Cell::amount(report.totals.days_31_60),
         Cell::amount(report.totals.days_61_90),
-        Cell::amount(report.totals.days_91_120),
-        Cell::amount(report.totals.over_120),
+        Cell::amount(report.totals.days_91_120 + report.totals.over_120),
         Cell::amount(report.total),
     ]);
     out
