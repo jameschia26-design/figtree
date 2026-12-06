@@ -58,9 +58,12 @@ pub const SCREENS: [(&str, &str); 12] = [
 
 /// Lists opened from the navigation centres, with the VIEW that supplies their
 /// columns. Titles match the capture label that opens them.
-pub const LISTS: [(&str, &str); 4] = [
+pub const LISTS: [(&str, &str); 7] = [
     ("Chart of Accounts", "GLVIEW1"),
+    ("Customers", "ARVIEW1"),
+    ("Vendors", "APVIEW2"),
     ("Employees", "PRVIEW1"),
+    ("General Journal", "GLVIEW2"),
     ("1099s", "APVIEW1"),
     ("Time and Expense Tickets", "TEVIEW1"),
 ];
@@ -569,8 +572,9 @@ impl Shell {
     /// Rows for the lists that have data in the synthetic company. The other
     /// lists are wired but empty until their modules record rows.
     fn rows_for(&self, label: &str) -> Vec<Vec<String>> {
-        if label == "Chart of Accounts" {
-            self.db
+        match label {
+            "Chart of Accounts" => self
+                .db
                 .chart()
                 .unwrap_or_default()
                 .accounts()
@@ -583,13 +587,57 @@ impl Shell {
                         if a.inactive { "Yes" } else { "No" }.to_string(),
                     ]
                 })
-                .collect()
-        } else {
-            Vec::new()
+                .collect(),
+            "Customers" | "Vendors" => self
+                .db
+                .parties()
+                .unwrap_or_default()
+                .into_iter()
+                .filter(|p| {
+                    let customer = p.kind == figtree_store::subledger::PartyKind::Customer;
+                    (label == "Customers") == customer
+                })
+                .map(|p| {
+                    vec![
+                        p.party.name.clone(),
+                        format!("{}", p.party.terms.net_days),
+                        p.party
+                            .credit_limit
+                            .map(|c| c.display())
+                            .unwrap_or_default(),
+                        if p.inactive { "Inactive" } else { "Active" }.to_string(),
+                    ]
+                })
+                .collect(),
+            "Employees" => self
+                .db
+                .employees()
+                .unwrap_or_default()
+                .into_iter()
+                .map(|e| {
+                    vec![
+                        e.code,
+                        e.name,
+                        e.residency,
+                        e.base_wage.display(),
+                        if e.active { "Active" } else { "Inactive" }.into(),
+                    ]
+                })
+                .collect(),
+            "General Journal" => self
+                .db
+                .journals()
+                .unwrap_or_default()
+                .into_iter()
+                .map(|j| {
+                    let debit = j.totals().0.display();
+                    vec![j.date, j.reference, j.description, debit]
+                })
+                .collect(),
+            _ => Vec::new(),
         }
     }
 
-    /// Opens one of the stock reports from the posted journal.
     fn open_report(&mut self, kind: ReportKind) {
         let chart = self.db.chart().unwrap_or_default();
         let entries = self.db.journals().unwrap_or_default();
@@ -791,6 +839,37 @@ fn demo_company() -> figtree_store::CompanyDb {
         posted: true,
     };
     db.save_journal(&entry).expect("journal");
+
+    //  Subledger and payroll rows so the list windows have something to show.
+    use figtree_core::arap::{Party, Terms};
+    use figtree_store::subledger::{PartyKind, PartyRecord};
+    for (name, kind, terms) in [
+        ("Synthetic Customer", PartyKind::Customer, Terms::net(30)),
+        ("Synthetic Vendor", PartyKind::Vendor, Terms::net(15)),
+    ] {
+        let party = Party::new(name, terms);
+        db.save_party(&PartyRecord {
+            party,
+            kind,
+            inactive: false,
+        })
+        .expect("party");
+    }
+    for (code, name, wage) in [
+        ("E001", "Synthetic Employee One", 300_000),
+        ("E002", "Synthetic Employee Two", 250_000),
+    ] {
+        db.save_employee(&figtree_store::payroll::Employee {
+            id: uuid::Uuid::new_v4(),
+            code: code.into(),
+            name: name.into(),
+            birth_year: 1990,
+            residency: "SC".into(),
+            base_wage: Cents::from_cents(wage),
+            active: true,
+        })
+        .expect("employee");
+    }
     db
 }
 

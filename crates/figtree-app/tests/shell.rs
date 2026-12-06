@@ -191,3 +191,30 @@ fn a_label_with_no_window_does_not_open_one() {
     shell.open_menu_item(&item);
     assert_eq!(shell.window_count(), before);
 }
+
+#[test]
+fn list_windows_have_columns_for_every_registered_list() {
+    for (label, view) in figtree_app::LISTS {
+        let cols = view_columns(view);
+        assert!(!cols.is_empty(), "{label} has no columns for VIEW {view}");
+    }
+}
+
+#[test]
+fn the_demo_company_fills_the_subledger_lists() {
+    let mut shell = Shell::default();
+    for label in ["Customers", "Vendors", "Employees", "Chart of Accounts"] {
+        let item = MenuItem {
+            text: label.into(),
+            greyed: false,
+            popup: false,
+            kind: "item".into(),
+            items: Vec::new(),
+            captured: true,
+            source: String::new(),
+        };
+        let before = shell.window_count();
+        assert!(shell.open_menu_item(&item), "{label} should open");
+        assert!(shell.window_count() > before, "{label} opened no window");
+    }
+}
