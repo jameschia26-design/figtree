@@ -30,13 +30,14 @@
  "header": [
   "SYNTHETIC PARITY FIXTURE",
   "General Ledger",
-  "For the Period From Dec 1, 2026 to Dec 31, 2026"
+  "For the Period From Dec 1, 2026 to Dec 31, 2026",
+  "Filter Criteria includes: Report order is by ID. Report is printed with shortened descriptions and in Detail Format."
  ],
  "columns": [
-  "Account ID / Account Description",
+  "Account ID",
   "Date",
   "Reference",
-  "Jrnl",
+  "Jnl",
   "Trans Description",
   "Debit Amt",
   "Credit Amt",
@@ -116,5 +117,11 @@
   "the first column holds the account id on the first line and the description under it; long descriptions are shortened",
   "a journal with no code prints GEN; the Jrnl column keeps its header whether or not it carries a value"
  ],
- "unverified": "the report's continuation pages were not captured"
+ "unverified": "the report's continuation pages were not captured",
+ "second_header_row": [
+  "Account Description"
+ ],
+ "beginning_label": "Beginning Balance",
+ "ending_label": "Ending Balance",
+ "current_period_label": "Current Period Change"
 }

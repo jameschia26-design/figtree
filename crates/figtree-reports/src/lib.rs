@@ -507,72 +507,54 @@ pub fn trial_balance_report(
     Ok(report)
 }
 
-fn gl_balance_line(label: &str, amount: Cents) -> Vec<Cell> {
-    vec![
-        Cell::text(""),
-        Cell::text(""),
-        Cell::text(label),
-        Cell::text(""),
-        Cell::text(""),
-        Cell::amount(amount),
-    ]
+/// General Ledger detail for `period`, one block per account with postings.
+/// The four heading strings every general ledger page carries.
+#[derive(Debug, Clone, Copy)]
+pub struct LedgerHeading<'a> {
+    pub company: &'a str,
+    pub period_label: &'a str,
+    pub period_start: &'a str,
+    pub period_end: &'a str,
 }
 
-/// General Ledger detail for `period`, one block per account with postings.
 pub fn general_ledger(
-    company: &str,
-    period_label: &str,
+    heading: LedgerHeading<'_>,
     chart: &Chart,
     entries: &[JournalEntry],
     period: Period,
     include_zero: bool,
 ) -> Report {
     let columns = vec![
-        Column {
-            title: "Date".into(),
-            width: 10,
-            align: Align::Left,
-            money: false,
-        },
-        Column {
-            title: "Reference".into(),
-            width: 20,
-            align: Align::Left,
-            money: false,
-        },
-        Column {
-            title: "Description".into(),
-            width: 40,
-            align: Align::Left,
-            money: false,
-        },
-        Column {
-            title: "Debit Amt".into(),
-            width: 15,
-            align: Align::Right,
-            money: true,
-        },
-        Column {
-            title: "Credit Amt".into(),
-            width: 15,
-            align: Align::Right,
-            money: true,
-        },
-        Column {
-            title: "Balance".into(),
-            width: 15,
-            align: Align::Right,
-            money: true,
-        },
+        money_column("Account ID", 19, Align::Left, false),
+        money_column("Date", 10, Align::Left, false),
+        money_column("Reference", 12, Align::Left, false),
+        money_column("Jnl", 6, Align::Left, false),
+        money_column("Trans Description", 30, Align::Left, false),
+        money_column("Debit Amt", 12, Align::Right, true),
+        money_column("Credit Amt", 12, Align::Right, true),
+        money_column("Balance", 12, Align::Right, true),
     ];
     let mut report = Report::new(
         vec![
-            company.to_string(),
+            heading.company.to_string(),
             "General Ledger".into(),
-            period_label.to_string(),
+            heading.period_label.to_string(),
+            "Filter Criteria includes: Report order is by ID. Report is printed with shortened \
+             descriptions and in Detail Format."
+                .to_string(),
         ],
         columns,
     );
+    // The description of the account sits under its ID, as in capture p-250.
+    report.extra_header.push(vec![
+        Cell::text("Account Description"),
+        Cell::text(""),
+        Cell::text(""),
+        Cell::text(""),
+        Cell::text(""),
+        Cell::text(""),
+        Cell::text(""),
+    ]);
     for account in chart.accounts() {
         let mut opening = Cents::ZERO;
         let mut postings: Vec<(&JournalEntry, &figtree_core::journal::JournalRow)> = Vec::new();
@@ -590,32 +572,83 @@ pub fn general_ledger(
         }
         postings
             .sort_by(|a, b| (a.0.period, a.0.date.as_str()).cmp(&(b.0.period, b.0.date.as_str())));
-        report.row(vec![Cell::text(format!(
-            "{}  {}",
-            account.number, account.description
-        ))]);
-        report.row(gl_balance_line("Opening Balance", opening));
+        report.row(vec![Cell::text(account.number.clone())]);
+        report.row(vec![Cell::text(account.description.clone())]);
+        report.row(vec![
+            Cell::text(""),
+            Cell::text(heading.period_start.to_string()),
+            Cell::text(""),
+            Cell::text(""),
+            Cell::text("Beginning Balance"),
+            Cell::text(""),
+            Cell::text(""),
+            money_cell(opening),
+        ]);
         let mut balance = opening;
+        let mut period_debit = Cents::ZERO;
+        let mut period_credit = Cents::ZERO;
         for (entry, row) in postings {
             balance += net(row);
+            period_debit += row.debit;
+            period_credit += row.credit;
             let description = if row.description.is_empty() {
                 entry.description.clone()
             } else {
                 row.description.clone()
             };
             report.row(vec![
+                Cell::text(""),
                 Cell::text(entry.date.clone()),
                 Cell::text(entry.reference.clone()),
+                Cell::text(journal_code(entry)),
                 Cell::text(description),
-                Cell::amount(row.debit),
-                Cell::amount(row.credit),
-                Cell::amount(balance),
+                money_cell(row.debit),
+                money_cell(row.credit),
+                money_cell(balance),
             ]);
         }
-        report.total(gl_balance_line("Closing Balance", balance));
+        report.row(vec![
+            Cell::text(""),
+            Cell::text(""),
+            Cell::text(""),
+            Cell::text(""),
+            Cell::text(""),
+            Cell::text("Current Period Change"),
+            money_cell(period_debit),
+            money_cell(period_credit),
+            money_cell(balance),
+        ]);
+        report.row(vec![
+            Cell::text(""),
+            Cell::text(heading.period_end.to_string()),
+            Cell::text(""),
+            Cell::text(""),
+            Cell::text("Ending Balance"),
+            Cell::text(""),
+            Cell::text(""),
+            money_cell(balance),
+        ]);
         report.row(Vec::new());
     }
     report
+}
+
+/// The reference's journal code for an entry: SJ for a sales invoice, PJ for a
+/// vendor bill, GEN where the source journal is not recorded.
+fn journal_code(entry: &JournalEntry) -> String {
+    let reference = entry.reference.trim_start();
+    if reference.to_ascii_uppercase().starts_with("INV") {
+        "SJ".into()
+    } else if reference.to_ascii_uppercase().starts_with('B') && reference.contains('-') {
+        "PJ".into()
+    } else {
+        entry
+            .reference
+            .chars()
+            .take(2)
+            .collect::<String>()
+            .to_ascii_uppercase()
+    }
 }
 
 /// Balance sheet; current-period earnings sit in equity so it balances.

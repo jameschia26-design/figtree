@@ -2153,8 +2153,12 @@ impl Shell {
                 &[],
             )),
             ReportKind::GeneralLedger => Ok(figtree_reports::general_ledger(
-                &company,
-                period_label,
+                figtree_reports::LedgerHeading {
+                    company: &company,
+                    period_label,
+                    period_start: "12/1/26",
+                    period_end: "12/31/26",
+                },
                 &chart,
                 &entries,
                 period,

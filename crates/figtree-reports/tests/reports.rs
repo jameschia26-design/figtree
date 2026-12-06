@@ -5,7 +5,7 @@ use figtree_core::money::Cents;
 use figtree_core::period::Period;
 use figtree_reports::{
     balance_sheet, general_ledger, income_statement, trial_balance_report, Align, Cell, Column,
-    Report, ReportError,
+    LedgerHeading, Report, ReportError,
 };
 use uuid::Uuid;
 
@@ -179,18 +179,22 @@ fn general_ledger_runs_the_balance_from_the_opening_figure() {
         )),
     ];
     let report = general_ledger(
-        "SYNTHETIC PARITY FIXTURE",
-        "For the Period Dec 2026",
+        LedgerHeading {
+            company: "SYNTHETIC PARITY FIXTURE",
+            period_label: "For the Period Dec 2026",
+            period_start: "12/1/26",
+            period_end: "12/31/26",
+        },
         &chart,
         &entries,
         period(),
         false,
     );
     let lines = report.render_text().lines;
-    assert!(line_with(&lines, "Opening Balance").ends_with("4,000.00"));
+    assert!(line_with(&lines, "Beginning Balance").ends_with("4,000.00"));
     assert!(line_with(&lines, "December funding").ends_with("10,000.00"));
     assert!(line_with(&lines, "Cash sale").ends_with("11,000.00"));
-    assert!(line_with(&lines, "Closing Balance").ends_with("11,000.00"));
+    assert!(line_with(&lines, "Ending Balance").ends_with("11,000.00"));
 }
 
 #[test]
@@ -198,8 +202,12 @@ fn general_ledger_omits_accounts_without_activity() {
     let chart = company();
     let entries = trading_entries();
     let quiet = general_ledger(
-        "SYNTHETIC PARITY FIXTURE",
-        "For the Period Dec 2026",
+        LedgerHeading {
+            company: "SYNTHETIC PARITY FIXTURE",
+            period_label: "For the Period Dec 2026",
+            period_start: "12/1/26",
+            period_end: "12/31/26",
+        },
         &chart,
         &entries,
         period(),
@@ -207,8 +215,12 @@ fn general_ledger_omits_accounts_without_activity() {
     );
     assert!(!quiet.render_text().lines.iter().any(|l| l.contains("3100")));
     let verbose = general_ledger(
-        "SYNTHETIC PARITY FIXTURE",
-        "For the Period Dec 2026",
+        LedgerHeading {
+            company: "SYNTHETIC PARITY FIXTURE",
+            period_label: "For the Period Dec 2026",
+            period_start: "12/1/26",
+            period_end: "12/31/26",
+        },
         &chart,
         &entries,
         period(),
