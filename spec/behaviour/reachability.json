@@ -1,0 +1,3667 @@
+{
+ "Pchapp32.dll:1000": {
+  "title": "Print Forms:",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "Pchapp32.dll:13002": {
+  "title": "Figtree Internet Postage",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "Pchapp32.dll:13008": {
+  "title": "Figtree Payment Solutions",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "Pchapp32.dll:13009": {
+  "title": "Figtree Bill Pay Service",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "Pchapp32.dll:19982": {
+  "title": "Credit Card Address Verification",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "Pchapp32.dll:19996": {
+  "title": "Credit Card Service Update",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "Pchapp32.dll:25003": {
+  "title": "Printing",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "Pchapp32.dll:25009": {
+  "title": "Current Cursor Position",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "Pchapp32.dll:25011": {
+  "title": "Data Object Properties",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "Pchapp32.dll:25012": {
+  "title": "Text Object Properties",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "Pchapp32.dll:25013": {
+  "title": "Command Object",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "Pchapp32.dll:25014": {
+  "title": "Edit Object Order",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "Pchapp32.dll:25017": {
+  "title": "Form Designer",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "Pchapp32.dll:25018": {
+  "title": "Modify $$$ Object",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "Pchapp32.dll:25019": {
+  "title": "Rectangle Object Properties",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "Pchapp32.dll:25021": {
+  "title": "Page Setup",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "Pchapp32.dll:25022": {
+  "title": "Form Designer Warning",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "Pchapp32.dll:25023": {
+  "title": "User Defined Paper Size",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "Pchapp32.dll:25027": {
+  "title": "Open Picture",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "Pchapp32.dll:25030": {
+  "title": "Insert Data Object",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "Pchapp32.dll:25031": {
+  "title": "Line Object Properties",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "Pchapp32.dll:25032": {
+  "title": "Group Object Properties",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "Pchapp32.dll:25033": {
+  "title": "Number Formatting",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "Pchapp32.dll:25034": {
+  "title": "Font",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "Pchapp32.dll:25035": {
+  "title": "Copy Report to Excel",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "Pchapp32.dll:25036": {
+  "title": "Print Forms: ",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "Pchapp32.dll:25037": {
+  "title": "Preview Forms: ",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "Pchapp32.dll:25038": {
+  "title": "Copy Report to Excel",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "Pchapp32.dll:25040": {
+  "title": "Find ",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:1025": {
+  "title": "Open",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:1078": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:1079": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:1080": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:1081": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:1082": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:110": {
+  "title": "Change System Date",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:111": {
+  "title": "About Figtree",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:112": {
+  "title": "Product License Agreement",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:11227": {
+  "title": "Update Company To",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:11228": {
+  "title": "Open Company As",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:138": {
+  "title": "General Journal Entry",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:139": {
+  "title": "Payments",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:140": {
+  "title": "Receipts",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:141": {
+  "title": "Purchases/Receive Inventory",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:142": {
+  "title": "Sales/Invoicing",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:143": {
+  "title": "Payroll Entry",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:144": {
+  "title": "Terms Information",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:145": {
+  "title": "Inventory Adjustments",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:147": {
+  "title": "Void Existing Checks",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:148": {
+  "title": "Purchase Orders",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:149": {
+  "title": "Sales Orders",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:150": {
+  "title": "Quotes",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:151": {
+  "title": "Convert Quote",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:152": {
+  "title": "Set Up Accounting Periods",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:153": {
+  "title": "General Ledger Defaults",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:154": {
+  "title": "Find on Report",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:155": {
+  "title": "Report Groups",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:160": {
+  "title": "Credit Memos",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:161": {
+  "title": "Vendor Credit Memos",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:162": {
+  "title": "Proposals",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:176": {
+  "title": "Maintain Inventory Items",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:179": {
+  "title": "Purchase Order Transactions Found",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:180": {
+  "title": "Report Styles",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:188": {
+  "title": "About to Print Checks",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:191": {
+  "title": "Select a Cash Account",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:193": {
+  "title": "Maintain Global Options",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:199": {
+  "title": "About to Print Invoices",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:2008": {
+  "title": "Create a New Company - Subsidiary Company Passwords",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:201": {
+  "title": "Note",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:2011": {
+  "title": "&Passwords",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:2012": {
+  "title": "Co&mpanies",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:2014": {
+  "title": "Create a New Company - Subsidiary Companies",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:202": {
+  "title": "Labor Distribution to Jobs",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:203": {
+  "title": "Raise History",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:206": {
+  "title": "About to Print Checks",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:210": {
+  "title": "Log In",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:211": {
+  "title": "Calculate Adjusted Gross",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:216": {
+  "title": "Finance Charges Report",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:217": {
+  "title": "Data Integrity Check/Repair",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:218": {
+  "title": "Data File Statistics",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:219": {
+  "title": "Error Detected on Customer Invoice",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:2201": {
+  "title": "Technical Support",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:222": {
+  "title": "",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:228": {
+  "title": "Account Reconciliation",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:230": {
+  "title": "",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:236": {
+  "title": "Print Forms 1099",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:2437": {
+  "title": "Archive Company",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:2438": {
+  "title": "Back Up Company",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:2439": {
+  "title": "Open Archived Company",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:244": {
+  "title": "Post",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:2440": {
+  "title": "Figtree Trial Version",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:2448": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:245": {
+  "title": "",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:2451": {
+  "title": "Back Up Company",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:2452": {
+  "title": "Back Up Company",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:248": {
+  "title": "Posting Method",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:249": {
+  "title": "Accounting Method",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:250": {
+  "title": "Warning",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:251": {
+  "title": "Copying Company",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:252": {
+  "title": "Step 2 of 3 - Copy Company Defaults",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:253": {
+  "title": "Options - Select Information",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:254": {
+  "title": "Retained Earnings",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:256": {
+  "title": "Convert Company",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:2596": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:264": {
+  "title": "Initial Payroll Field Setup",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:265": {
+  "title": "Employee Defaults",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:27440": {
+  "title": "Serial Number Entry",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:27441": {
+  "title": "Serial Number Selection",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:276": {
+  "title": "Warning",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:277": {
+  "title": "Select Period",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:278": {
+  "title": "Calculate Finance Charges",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:279": {
+  "title": "Apply Finance Charges",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:280": {
+  "title": "Finance Charge Report Selection",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:281": {
+  "title": "Enter New Account",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:282": {
+  "title": "Chart of Accounts Beginning Balances",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:284": {
+  "title": "Open",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:285": {
+  "title": "Find",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:286": {
+  "title": "Payment Manager",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:287": {
+  "title": "Payment Selections",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:288": {
+  "title": "Inventory Beginning Balances",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:289": {
+  "title": "Job Beginning Balances",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:290": {
+  "title": "Customer Beginning Balances",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:291": {
+  "title": "Vendor Beginning Balances",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:292": {
+  "title": "Change Accounting Period",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:293": {
+  "title": "About to Print Purchase Orders",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:294": {
+  "title": "How to Return to the Checklist",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:295": {
+  "title": "Collection Manager",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:296": {
+  "title": "Collection Selections",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:298": {
+  "title": "Employee Beginning Balances",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:299": {
+  "title": "Convert Quote",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:302": {
+  "title": "Delete Recurring",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:303": {
+  "title": "Change Recurring",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:306": {
+  "title": "Job Beginning Balances",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:307": {
+  "title": "Financial Manager",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:308": {
+  "title": "Open an Existing Company",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:330": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:331": {
+  "title": "Figtree Complete Import Defaults",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:332": {
+  "title": "Quicken Import - Part 1 of 6",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:333": {
+  "title": "Quicken Import - Part 2 of 6",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:334": {
+  "title": "Quicken Import - Part 3 of 6",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:335": {
+  "title": "Quicken Import - Part 4 of 6",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:336": {
+  "title": "Quicken Import - Part 5 of 6",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:337": {
+  "title": "Quicken Import - Part 6 of 6",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:339": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:340": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:341": {
+  "title": "Update User-Maintained Payroll Formulas",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:342": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:344": {
+  "title": "Figtree Payroll Solutions",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:348": {
+  "title": "Explore a Sample Company",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:353": {
+  "title": "Initial Payroll Field Setup",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:360": {
+  "title": "Print Reports",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:361": {
+  "title": "Purge Transactions",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:362": {
+  "title": "Close Year",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:363": {
+  "title": "Convert Quote",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:380": {
+  "title": "Integrity Checker",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:381": {
+  "title": "Receive Payment",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:387": {
+  "title": "More Window",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:391": {
+  "title": "Maintain Inventory Items",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:400": {
+  "title": "Create Event",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:403": {
+  "title": "Event Log",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:404": {
+  "title": "Filter Selection",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:406": {
+  "title": "Create Recurring Event",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:407": {
+  "title": "Change Recurring Event",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:408": {
+  "title": "Erase Recurring Event",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:409": {
+  "title": "Select for Payment - Filter Selection",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:41": {
+  "title": "",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:410": {
+  "title": "Select For Payment",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:411": {
+  "title": "Invoice #",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:412": {
+  "title": "Reimbursable Expense",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:414": {
+  "title": "Action Items and Event Log Options",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:415": {
+  "title": "Action Items",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:416": {
+  "title": "Vendor Defaults",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:417": {
+  "title": "Customer Defaults",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:419": {
+  "title": "Job Defaults",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:420": {
+  "title": "Statement/Invoices Defaults",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:421": {
+  "title": "Select Employees - Filter Selection",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:422": {
+  "title": "Select Employees to Pay",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:423": {
+  "title": "Select Employees to Pay - Detail",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:424": {
+  "title": "Set Company Alerts",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:425": {
+  "title": "Save As",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:427": {
+  "title": "Multiple Pricing Levels",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:428": {
+  "title": "Select Import/Export",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:429": {
+  "title": "Figtree Complete Import AR/AP Link Accounts",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:430": {
+  "title": "Select Import/Export",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:431": {
+  "title": "Select a Report or Form",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:432": {
+  "title": "Select a Report",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:433": {
+  "title": "Copy Reports, Financial Statements & Letter Templates",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:435": {
+  "title": "Open",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:440": {
+  "title": "Text",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:441": {
+  "title": "Insert Special Code",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:442": {
+  "title": "Column Title",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:443": {
+  "title": "Column Description",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:444": {
+  "title": "Select Accounts",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:445": {
+  "title": "Line Description",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:446": {
+  "title": "Total",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:452": {
+  "title": "TEView1",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:453": {
+  "title": "TEView2I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:454": {
+  "title": "TEView3I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:455": {
+  "title": "ARView5I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:456": {
+  "title": "ARView11I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:457": {
+  "title": "IVView6I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:458": {
+  "title": "ATView2I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:459": {
+  "title": "ATView3I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:460": {
+  "title": "ATView4I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:461": {
+  "title": "GLView4I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:462": {
+  "title": "IVView7I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:463": {
+  "title": "ARView12I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:464": {
+  "title": "ARView13I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:465": {
+  "title": "ARView14I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:466": {
+  "title": "ATView5I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:467": {
+  "title": "GLView1",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:468": {
+  "title": "ATView6I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:469": {
+  "title": "ATView7I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:470": {
+  "title": "IVView8",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:471": {
+  "title": "ATView8I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:472": {
+  "title": "ATView9I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:473": {
+  "title": "IVView8I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:474": {
+  "title": "IVView9",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:475": {
+  "title": "IVView9i",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:476": {
+  "title": "IVView12",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:500": {
+  "title": "",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:501": {
+  "title": "",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:502": {
+  "title": "",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:503": {
+  "title": "ARView1",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:504": {
+  "title": "ARView1I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:505": {
+  "title": "ARView2",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:506": {
+  "title": "ARView2I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:507": {
+  "title": "ARView3",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:508": {
+  "title": "ARView3I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:509": {
+  "title": "ARView4",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:510": {
+  "title": "ARView5",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:511": {
+  "title": "ARView6",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:512": {
+  "title": "APView1",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:513": {
+  "title": "APView1I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:514": {
+  "title": "APView2",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:515": {
+  "title": "ARView2I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:516": {
+  "title": "APView3",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:517": {
+  "title": "ARView3I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:518": {
+  "title": "APView4",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:519": {
+  "title": "PRView1",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:520": {
+  "title": "PRView1",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:522": {
+  "title": "PRView2I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:523": {
+  "title": "PRView3",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:524": {
+  "title": "PRView4",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:525": {
+  "title": "PRView5",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:527": {
+  "title": "PRView8I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:528": {
+  "title": "PRView9I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:529": {
+  "title": "PRView7",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:530": {
+  "title": "GLView1",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:531": {
+  "title": "GLView1I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:533": {
+  "title": "GLView2I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:534": {
+  "title": "GLView3",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:535": {
+  "title": "GLVIEWGL",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:536": {
+  "title": "GLView6",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:537": {
+  "title": "GLView7I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:538": {
+  "title": "GLView8",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:540": {
+  "title": "IVView1",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:541": {
+  "title": "IVView1I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:542": {
+  "title": "IVView2",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:543": {
+  "title": "IVView2I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:544": {
+  "title": "IVView3",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:545": {
+  "title": "IVView3I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:546": {
+  "title": "IVView4",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:547": {
+  "title": "IVView10I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:548": {
+  "title": "IVView11",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:550": {
+  "title": "JCView1",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:551": {
+  "title": "JCView1I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:552": {
+  "title": "JCView2",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:553": {
+  "title": "BRView1",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:555": {
+  "title": "JCView4",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:556": {
+  "title": "JCView5",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:557": {
+  "title": "JCView6",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:558": {
+  "title": "JCView4I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:559": {
+  "title": "Align Form",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:560": {
+  "title": "FRMinv",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:561": {
+  "title": "FRMqut",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:562": {
+  "title": "FRMstm",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:563": {
+  "title": "FRMclab",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:564": {
+  "title": "FRMcol",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:565": {
+  "title": "FRMmapc",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:566": {
+  "title": "FRMpo",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:567": {
+  "title": "FRM1099",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:568": {
+  "title": "FRMvlab",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:569": {
+  "title": "FRMprc",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:570": {
+  "title": "FRMstqp",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:571": {
+  "title": "FRM940",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:572": {
+  "title": "FRM941",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:573": {
+  "title": "FRMw2",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:574": {
+  "title": "FRMw3",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:575": {
+  "title": "FRMelab",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:576": {
+  "title": "Insert Special Code ",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:577": {
+  "title": "Alignment Options",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:578": {
+  "title": "Copy Financial Statement Formats",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:579": {
+  "title": "BRView2",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:580": {
+  "title": "JCView8",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:581": {
+  "title": "JCView7",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:584": {
+  "title": "FRMccm",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:585": {
+  "title": "FRMwtk",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:586": {
+  "title": "FRM1096",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:5880": {
+  "title": "Replace Serial Number",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:589": {
+  "title": "Import a File",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:5890": {
+  "title": "License Replace or Add",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:5895": {
+  "title": "",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:600": {
+  "title": "Edit Status Bar Text",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:602": {
+  "title": "APView5",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:603": {
+  "title": "APView5",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:604": {
+  "title": "ARView8",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:605": {
+  "title": "APView6",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:606": {
+  "title": "ARView9",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:607": {
+  "title": "APView5I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:608": {
+  "title": "ARVIEW7I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:609": {
+  "title": "ATView1",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:610": {
+  "title": "ARView10",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:611": {
+  "title": "APView8",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:617": {
+  "title": "JCView5I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:618": {
+  "title": "PRView10I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:619": {
+  "title": "ARView15",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:620": {
+  "title": "ARView10",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:621": {
+  "title": "FTView1",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:622": {
+  "title": "IVView13",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:623": {
+  "title": "APView11",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:624": {
+  "title": "APView12I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:625": {
+  "title": "APView13",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:626": {
+  "title": "GLView9",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:627": {
+  "title": "ARView17",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:628": {
+  "title": "ARView17I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:667": {
+  "title": "Verification",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:7056": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:7057": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:7076": {
+  "title": "Register Tax Service",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:728": {
+  "title": "FRMso",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:729": {
+  "title": "Markup of Invoice Items",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:730": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:731": {
+  "title": "Accounting Behind the Screens",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:732": {
+  "title": "Warning",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:733": {
+  "title": "Maintain Item Prices - Filter Selection",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:734": {
+  "title": "Maintain Item Prices",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:735": {
+  "title": "Find Transactions",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:736": {
+  "title": "Split Transaction",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:740": {
+  "title": "FRMprop",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:80": {
+  "title": "Maintain Company Information",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:800": {
+  "title": "Select Employees - Filter Selection ",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:8000": {
+  "title": "Restore Wizard - Select Backup File",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:8001": {
+  "title": "Restore Wizard - Select Company",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:8002": {
+  "title": "Restore Wizard - Restore Options",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:8003": {
+  "title": "Restore Wizard - Confirmation",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:801": {
+  "title": "Maintain Memorized Sales Invoices",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:802": {
+  "title": "Maintain Memorized Payments",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:803": {
+  "title": "Maintain Memorized Quotes",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:804": {
+  "title": "Maintain Memorized Purchase Orders",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:805": {
+  "title": "Maintain Memorized General Journal Entries",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:806": {
+  "title": "Display Passwords",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:808": {
+  "title": "Figtree Add-on",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:811": {
+  "title": "Change ID",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:812": {
+  "title": "Back Up Company",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:813": {
+  "title": "BRView3",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:8130": {
+  "title": "Revisions",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:817": {
+  "title": "Registration Complete",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:820": {
+  "title": "Customize Toolbars",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:821": {
+  "title": "Void Existing Invoice",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:823": {
+  "title": "Register Figtree",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:829": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:836": {
+  "title": "Select for Deposit",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:859": {
+  "title": " Account Register",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:860": {
+  "title": "Manual Matching",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:861": {
+  "title": "Find",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "pawlegacy.dll:862": {
+  "title": "Clear Checks and Bank Credits",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:863": {
+  "title": "Build/Unbuild Assemblies",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:864": {
+  "title": "Item Multi-Packs",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:865": {
+  "title": "Maintain Units/Measures",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:866": {
+  "title": "Create a New Revision",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:867": {
+  "title": "Imported Interest",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:869": {
+  "title": "Autoclearing Records",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:871": {
+  "title": "Select for Electronic Payment - Filter Selection",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:872": {
+  "title": "Select For Electronic Payment",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:873": {
+  "title": "Register Figtree",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:874": {
+  "title": "Register Figtree",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:875": {
+  "title": "Registration Complete",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:9876": {
+  "title": "Crystal Expiration",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:IDDLG_SOSHIPTO": {
+  "title": "Ship To Address",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "pawlegacy.dll:SETUP_AR_STAX": {
+  "title": "Inventory Item Tax Types",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:1025": {
+  "title": "Open",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:1078": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:1079": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:1080": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:1081": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:1082": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:110": {
+  "title": "Change System Date",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:111": {
+  "title": "About Figtree",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:112": {
+  "title": "Product License Agreement",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:11227": {
+  "title": "Update Company To",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:11228": {
+  "title": "Open Company As",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:138": {
+  "title": "General Journal Entry",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:139": {
+  "title": "Payments",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:140": {
+  "title": "Receipts",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:141": {
+  "title": "Purchases/Receive Inventory",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:142": {
+  "title": "Sales/Invoicing",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:143": {
+  "title": "Payroll Entry",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:144": {
+  "title": "Terms Information",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:145": {
+  "title": "Inventory Adjustments",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:147": {
+  "title": "Void Existing Checks",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:148": {
+  "title": "Purchase Orders",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:149": {
+  "title": "Sales Orders",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:150": {
+  "title": "Quotes",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:151": {
+  "title": "Convert Quote",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:152": {
+  "title": "Set Up Accounting Periods",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:153": {
+  "title": "General Ledger Defaults",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:154": {
+  "title": "Find on Report",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:155": {
+  "title": "Report Groups",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:160": {
+  "title": "Credit Memos",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:161": {
+  "title": "Vendor Credit Memos",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:162": {
+  "title": "Proposals",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:176": {
+  "title": "Maintain Inventory Items",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:179": {
+  "title": "Purchase Order Transactions Found",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:180": {
+  "title": "Report Styles",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:188": {
+  "title": "About to Print Checks",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:191": {
+  "title": "Select a Cash Account",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:193": {
+  "title": "Maintain Global Options",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:199": {
+  "title": "About to Print Invoices",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:2008": {
+  "title": "Create a New Company - Subsidiary Company Passwords",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:201": {
+  "title": "Note",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:2011": {
+  "title": "&Passwords",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:2012": {
+  "title": "Co&mpanies",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:2014": {
+  "title": "Create a New Company - Subsidiary Companies",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:202": {
+  "title": "Labor Distribution to Jobs",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:203": {
+  "title": "Raise History",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:206": {
+  "title": "About to Print Checks",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:210": {
+  "title": "Log In",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:211": {
+  "title": "Calculate Adjusted Gross",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:216": {
+  "title": "Finance Charges Report",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:217": {
+  "title": "Data Integrity Check/Repair",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:218": {
+  "title": "Data File Statistics",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:219": {
+  "title": "Error Detected on Customer Invoice",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:2201": {
+  "title": "Technical Support",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:222": {
+  "title": "",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:228": {
+  "title": "Account Reconciliation",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:230": {
+  "title": "",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:236": {
+  "title": "Print Forms 1099",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:2437": {
+  "title": "Archive Company",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:2438": {
+  "title": "Back Up Company",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:2439": {
+  "title": "Open Archived Company",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:244": {
+  "title": "Post",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:2440": {
+  "title": "Figtree Trial Version",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:2448": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:245": {
+  "title": "",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:2451": {
+  "title": "Back Up Company",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:2452": {
+  "title": "Back Up Company",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:248": {
+  "title": "Posting Method",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:249": {
+  "title": "Accounting Method",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:250": {
+  "title": "Warning",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:251": {
+  "title": "Copying Company",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:252": {
+  "title": "Step 2 of 3 - Copy Company Defaults",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:253": {
+  "title": "Options - Select Information",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:254": {
+  "title": "Retained Earnings",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:256": {
+  "title": "Convert Company",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:2596": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:264": {
+  "title": "Initial Payroll Field Setup",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:265": {
+  "title": "Employee Defaults",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:27440": {
+  "title": "Serial Number Entry",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:27441": {
+  "title": "Serial Number Selection",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:276": {
+  "title": "Warning",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:277": {
+  "title": "Select Period",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:278": {
+  "title": "Calculate Finance Charges",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:279": {
+  "title": "Apply Finance Charges",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:280": {
+  "title": "Finance Charge Report Selection",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:281": {
+  "title": "Enter New Account",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:282": {
+  "title": "Chart of Accounts Beginning Balances",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:284": {
+  "title": "Open",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:285": {
+  "title": "Find",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:286": {
+  "title": "Payment Manager",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:287": {
+  "title": "Payment Selections",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:288": {
+  "title": "Inventory Beginning Balances",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:289": {
+  "title": "Job Beginning Balances",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:290": {
+  "title": "Customer Beginning Balances",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:291": {
+  "title": "Vendor Beginning Balances",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:292": {
+  "title": "Change Accounting Period",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:293": {
+  "title": "About to Print Purchase Orders",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:294": {
+  "title": "How to Return to the Checklist",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:295": {
+  "title": "Collection Manager",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:296": {
+  "title": "Collection Selections",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:298": {
+  "title": "Employee Beginning Balances",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:299": {
+  "title": "Convert Quote",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:302": {
+  "title": "Delete Recurring",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:303": {
+  "title": "Change Recurring",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:306": {
+  "title": "Job Beginning Balances",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:307": {
+  "title": "Financial Manager",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:308": {
+  "title": "Open an Existing Company",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:330": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:331": {
+  "title": "Figtree Complete Import Defaults",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:332": {
+  "title": "Quicken Import - Part 1 of 6",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:333": {
+  "title": "Quicken Import - Part 2 of 6",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:334": {
+  "title": "Quicken Import - Part 3 of 6",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:335": {
+  "title": "Quicken Import - Part 4 of 6",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:336": {
+  "title": "Quicken Import - Part 5 of 6",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:337": {
+  "title": "Quicken Import - Part 6 of 6",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:339": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:340": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:341": {
+  "title": "Update User-Maintained Payroll Formulas",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:342": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:344": {
+  "title": "Figtree Payroll Solutions",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:348": {
+  "title": "Explore a Sample Company",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:353": {
+  "title": "Initial Payroll Field Setup",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:360": {
+  "title": "Print Reports",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:361": {
+  "title": "Purge Transactions",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:362": {
+  "title": "Close Year",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:363": {
+  "title": "Convert Quote",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:380": {
+  "title": "Integrity Checker",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:381": {
+  "title": "Receive Payment",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:387": {
+  "title": "More Window",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:391": {
+  "title": "Maintain Inventory Items",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:400": {
+  "title": "Create Event",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:403": {
+  "title": "Event Log",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:404": {
+  "title": "Filter Selection",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:406": {
+  "title": "Create Recurring Event",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:407": {
+  "title": "Change Recurring Event",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:408": {
+  "title": "Erase Recurring Event",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:409": {
+  "title": "Select for Payment - Filter Selection",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:41": {
+  "title": "",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:410": {
+  "title": "Select For Payment",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:411": {
+  "title": "Invoice #",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:412": {
+  "title": "Reimbursable Expense",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:414": {
+  "title": "Action Items and Event Log Options",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:415": {
+  "title": "Action Items",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:416": {
+  "title": "Vendor Defaults",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:417": {
+  "title": "Customer Defaults",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:419": {
+  "title": "Job Defaults",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:420": {
+  "title": "Statement/Invoices Defaults",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:421": {
+  "title": "Select Employees - Filter Selection",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:422": {
+  "title": "Select Employees to Pay",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:423": {
+  "title": "Select Employees to Pay - Detail",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:424": {
+  "title": "Set Company Alerts",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:425": {
+  "title": "Save As",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:427": {
+  "title": "Multiple Pricing Levels",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:428": {
+  "title": "Select Import/Export",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:429": {
+  "title": "Figtree Complete Import AR/AP Link Accounts",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:430": {
+  "title": "Select Import/Export",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:431": {
+  "title": "Select a Report or Form",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:432": {
+  "title": "Select a Report",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:433": {
+  "title": "Copy Reports, Financial Statements & Letter Templates",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:435": {
+  "title": "Open",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:440": {
+  "title": "Text",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:441": {
+  "title": "Insert Special Code",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:442": {
+  "title": "Column Title",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:443": {
+  "title": "Column Description",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:444": {
+  "title": "Select Accounts",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:445": {
+  "title": "Line Description",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:446": {
+  "title": "Total",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:452": {
+  "title": "TEView1",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:453": {
+  "title": "TEView2I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:454": {
+  "title": "TEView3I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:455": {
+  "title": "ARView5I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:456": {
+  "title": "ARView11I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:457": {
+  "title": "IVView6I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:458": {
+  "title": "ATView2I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:459": {
+  "title": "ATView3I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:460": {
+  "title": "ATView4I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:461": {
+  "title": "GLView4I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:462": {
+  "title": "IVView7I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:463": {
+  "title": "ARView12I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:464": {
+  "title": "ARView13I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:465": {
+  "title": "ARView14I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:466": {
+  "title": "ATView5I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:467": {
+  "title": "GLView1",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:468": {
+  "title": "ATView6I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:469": {
+  "title": "ATView7I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:470": {
+  "title": "IVView8",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:471": {
+  "title": "ATView8I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:472": {
+  "title": "ATView9I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:473": {
+  "title": "IVView8I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:474": {
+  "title": "IVView9",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:475": {
+  "title": "IVView9i",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:476": {
+  "title": "IVView12",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:500": {
+  "title": "",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:501": {
+  "title": "",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:502": {
+  "title": "",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:503": {
+  "title": "ARView1",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:504": {
+  "title": "ARView1I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:505": {
+  "title": "ARView2",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:506": {
+  "title": "ARView2I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:507": {
+  "title": "ARView3",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:508": {
+  "title": "ARView3I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:509": {
+  "title": "ARView4",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:510": {
+  "title": "ARView5",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:511": {
+  "title": "ARView6",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:512": {
+  "title": "APView1",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:513": {
+  "title": "APView1I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:514": {
+  "title": "APView2",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:515": {
+  "title": "ARView2I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:516": {
+  "title": "APView3",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:517": {
+  "title": "ARView3I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:518": {
+  "title": "APView4",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:519": {
+  "title": "PRView1",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:520": {
+  "title": "PRView1",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:522": {
+  "title": "PRView2I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:523": {
+  "title": "PRView3",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:524": {
+  "title": "PRView4",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:525": {
+  "title": "PRView5",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:527": {
+  "title": "PRView8I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:528": {
+  "title": "PRView9I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:529": {
+  "title": "PRView7",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:530": {
+  "title": "GLView1",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:531": {
+  "title": "GLView1I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:533": {
+  "title": "GLView2I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:534": {
+  "title": "GLView3",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:535": {
+  "title": "GLVIEWGL",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:536": {
+  "title": "GLView6",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:537": {
+  "title": "GLView7I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:538": {
+  "title": "GLView8",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:540": {
+  "title": "IVView1",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:541": {
+  "title": "IVView1I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:542": {
+  "title": "IVView2",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:543": {
+  "title": "IVView2I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:544": {
+  "title": "IVView3",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:545": {
+  "title": "IVView3I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:546": {
+  "title": "IVView4",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:547": {
+  "title": "IVView10I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:548": {
+  "title": "IVView11",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:550": {
+  "title": "JCView1",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:551": {
+  "title": "JCView1I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:552": {
+  "title": "JCView2",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:553": {
+  "title": "BRView1",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:555": {
+  "title": "JCView4",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:556": {
+  "title": "JCView5",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:557": {
+  "title": "JCView6",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:558": {
+  "title": "JCView4I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:559": {
+  "title": "Align Form",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:560": {
+  "title": "FRMinv",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:561": {
+  "title": "FRMqut",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:562": {
+  "title": "FRMstm",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:563": {
+  "title": "FRMclab",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:564": {
+  "title": "FRMcol",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:565": {
+  "title": "FRMmapc",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:566": {
+  "title": "FRMpo",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:567": {
+  "title": "FRM1099",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:568": {
+  "title": "FRMvlab",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:569": {
+  "title": "FRMprc",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:570": {
+  "title": "FRMstqp",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:571": {
+  "title": "FRM940",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:572": {
+  "title": "FRM941",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:573": {
+  "title": "FRMw2",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:574": {
+  "title": "FRMw3",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:575": {
+  "title": "FRMelab",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:576": {
+  "title": "Insert Special Code ",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:577": {
+  "title": "Alignment Options",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:578": {
+  "title": "Copy Financial Statement Formats",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:579": {
+  "title": "BRView2",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:580": {
+  "title": "JCView8",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:581": {
+  "title": "JCView7",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:584": {
+  "title": "FRMccm",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:585": {
+  "title": "FRMwtk",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:586": {
+  "title": "FRM1096",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:5880": {
+  "title": "Replace Serial Number",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:589": {
+  "title": "Import a File",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:5890": {
+  "title": "License Replace or Add",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:5895": {
+  "title": "",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:600": {
+  "title": "Edit Status Bar Text",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:602": {
+  "title": "APView5",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:603": {
+  "title": "APView5",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:604": {
+  "title": "ARView8",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:605": {
+  "title": "APView6",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:606": {
+  "title": "ARView9",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:607": {
+  "title": "APView5I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:608": {
+  "title": "ARVIEW7I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:609": {
+  "title": "ATView1",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:610": {
+  "title": "ARView10",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:611": {
+  "title": "APView8",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:617": {
+  "title": "JCView5I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:618": {
+  "title": "PRView10I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:619": {
+  "title": "ARView15",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:620": {
+  "title": "ARView10",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:621": {
+  "title": "FTView1",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:622": {
+  "title": "IVView13",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:623": {
+  "title": "APView11",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:624": {
+  "title": "APView12I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:625": {
+  "title": "APView13",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:626": {
+  "title": "GLView9",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:627": {
+  "title": "ARView17",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:628": {
+  "title": "ARView17I",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:667": {
+  "title": "Verification",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:7056": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:7057": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:7076": {
+  "title": "Register Tax Service",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:728": {
+  "title": "FRMso",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:729": {
+  "title": "Markup of Invoice Items",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:730": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:731": {
+  "title": "Accounting Behind the Screens",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:732": {
+  "title": "Warning",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:733": {
+  "title": "Maintain Item Prices - Filter Selection",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:734": {
+  "title": "Maintain Item Prices",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:735": {
+  "title": "Find Transactions",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:736": {
+  "title": "Split Transaction",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:740": {
+  "title": "FRMprop",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:80": {
+  "title": "Maintain Company Information",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:800": {
+  "title": "Select Employees - Filter Selection ",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:8000": {
+  "title": "Restore Wizard - Select Backup File",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:8001": {
+  "title": "Restore Wizard - Select Company",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:8002": {
+  "title": "Restore Wizard - Restore Options",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:8003": {
+  "title": "Restore Wizard - Confirmation",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:801": {
+  "title": "Maintain Memorized Sales Invoices",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:802": {
+  "title": "Maintain Memorized Payments",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:803": {
+  "title": "Maintain Memorized Quotes",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:804": {
+  "title": "Maintain Memorized Purchase Orders",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:805": {
+  "title": "Maintain Memorized General Journal Entries",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:806": {
+  "title": "Display Passwords",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:808": {
+  "title": "Figtree Add-on",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:811": {
+  "title": "Change ID",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:812": {
+  "title": "Back Up Company",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:813": {
+  "title": "BRView3",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:8130": {
+  "title": "Revisions",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:817": {
+  "title": "Registration Complete",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:820": {
+  "title": "Customize Toolbars",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:821": {
+  "title": "Void Existing Invoice",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:823": {
+  "title": "Register Figtree",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:829": {
+  "title": "Figtree",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:836": {
+  "title": "Select for Deposit",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:859": {
+  "title": " Account Register",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:860": {
+  "title": "Manual Matching",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:861": {
+  "title": "Find",
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
+ },
+ "sppeachw.dll:862": {
+  "title": "Clear Checks and Bank Credits",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:863": {
+  "title": "Build/Unbuild Assemblies",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:864": {
+  "title": "Item Multi-Packs",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:865": {
+  "title": "Maintain Units/Measures",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:866": {
+  "title": "Create a New Revision",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:867": {
+  "title": "Imported Interest",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:869": {
+  "title": "Autoclearing Records",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:871": {
+  "title": "Select for Electronic Payment - Filter Selection",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:872": {
+  "title": "Select For Electronic Payment",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:873": {
+  "title": "Register Figtree",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:874": {
+  "title": "Register Figtree",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:875": {
+  "title": "Registration Complete",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:9876": {
+  "title": "Crystal Expiration",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:IDDLG_SOSHIPTO": {
+  "title": "Ship To Address",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ },
+ "sppeachw.dll:SETUP_AR_STAX": {
+  "title": "Inventory Item Tax Types",
+  "reachable": false,
+  "reason": "no captured menu, hub tile or window opens this template directly"
+ }
+}

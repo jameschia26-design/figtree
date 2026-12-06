@@ -39,3 +39,15 @@ that was never opened stays a gap.
 Phase 2 contract names — screenshot, tab order, defaults, validation wording,
 keyboard behaviour, posting effect — and writes `coverage.json` with the gaps
 listed by id. Gaps stay gaps until a capture proves them.
+
+## Reachability
+
+`reachability.json` splits the 733 dialog templates into 125 a user can open and
+608 that only a running window raises (prompts, wizard pages, pickers). The test
+is whether the template's title words appear in a captured menu item, a hub tile
+or a captured window title. An internal template still has a tab order and a
+keyboard ring from its own resources; its defaults, error wording and posting
+effect belong to the window that raises it, so they are marked not applicable
+there rather than filled with guesses.
+
+Regenerate with `python3 tools/spec/reachability.py`.

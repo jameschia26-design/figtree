@@ -26,6 +26,7 @@ CAPTURES = sorted(
     p.name for p in (Path.home() / "projects/peachtree-vm/captures").glob("p-*.png")
 )
 behaviour = load("behaviour/dialogs.json", {})
+reach = load("behaviour/reachability.json", {})
 observed = load("behaviour/observed.json", {}).get("dialogs", {})
 shortcuts = load("menus/shortcuts.json", {}).get("shortcuts", {})
 screens = {}
@@ -97,7 +98,13 @@ def evidence(row):
     elif kind == "capture":
         for element in ELEMENTS[1:]:
             out[element] = ("n/a", "a capture is the screenshot")
-    elif kind in {"view", "form", "report", "report-category", "list", "workflow"}:
+    elif kind == "report":
+        options = load("goldens/report-options-defaults.json", {}).get("defaults", {})
+        if row["name"] in options:
+            out["defaults"] = ("proven", "spec/goldens/report-options-defaults.json")
+        out["tab_order"] = out["keyboard"] = ("n/a", "report, not a dialog")
+        out["posting"] = ("n/a", "reads the ledger, does not post")
+    elif kind in {"view", "form", "report-category", "list", "workflow"}:
         if kind == "workflow":
             doc = load("behaviour/workflows.json", {"workflows": []})
             match = [w for w in doc["workflows"] if w["name"].lower().replace(" ", "-") == ref]
@@ -109,7 +116,10 @@ def evidence(row):
             out["tab_order"] = out["keyboard"] = ("n/a", f"{kind}, not a dialog")
             out["posting"] = ("n/a", "no ledger effect of its own")
     elif kind == "dialog":
-        pass
+        info = reach.get(f"{row['source']}:{ref}")
+        if info is not None and not info["reachable"] and not seen:
+            for element in ("defaults", "validation", "posting"):
+                out[element] = ("n/a", info["reason"])
     return out
 
 
@@ -127,7 +137,7 @@ for row in matrix:
                  "evidence": {e: list(v) for e, v in score.items()}})
 
 (SPEC / "behaviour" / "coverage.json").write_text(json.dumps(
-    {"rows": len(matrix), "counts": counts, "gaps": gaps}, indent=1))
+    {"row_count": len(matrix), "counts": counts, "gaps": gaps, "scores": rows}, indent=1))
 print(f"rows {len(matrix)}")
 for element in ELEMENTS:
     c = counts[element]

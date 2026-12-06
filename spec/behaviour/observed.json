@@ -370,6 +370,63 @@
   "pawlegacy.dll:inventory-items": {
    "capture": "p-202-inventory-items-window-open.png",
    "note": "the window opens behind the main window; the taskbar button brings it forward"
+  },
+  "pawlegacy.dll:chart-of-accounts": {
+   "capture": "p-203-maintain-chart-of-accounts.png",
+   "title_bar": "Maintain Chart of Accounts",
+   "defaults": {
+    "Account ID": "blank",
+    "Description": "blank",
+    "Account Type": "Cash",
+    "Inactive": "unchecked",
+    "Period History": "current period first, then each earlier period back to the fiscal year start"
+   },
+   "fields": [
+    "*Account ID",
+    "Description",
+    "*Account Type",
+    "Inactive",
+    "Account Beginning Balances"
+   ],
+   "columns": [
+    "Period History",
+    "Debits",
+    "Credits",
+    "Period Activity",
+    "Running Balance"
+   ],
+   "toolbar": [
+    "Close",
+    "New",
+    "List",
+    "Save",
+    "Save & New",
+    "Delete",
+    "Change ID",
+    "Reports"
+   ],
+   "posting": "each saved account becomes selectable in every account box; the account type decides its normal side"
+  },
+  "pawlegacy.dll:salestaxes-wizard": {
+   "capture": "p-204-set-up-sales-taxes-wizard.png",
+   "title_bar": "Set Up Sales Taxes",
+   "defaults": {
+    "choice": "Set up a new sales tax",
+    "Back": "disabled"
+   },
+   "choices": [
+    "Set up a new sales tax",
+    "Edit an existing sales tax or sales tax agency",
+    "Delete a sales tax or sales tax agency",
+    "View all sales taxes and associated agencies",
+    "Close the sales tax wizard"
+   ],
+   "buttons": [
+    "Help",
+    "Cancel",
+    "< Back",
+    "Next >"
+   ]
   }
  }
 }

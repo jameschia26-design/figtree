@@ -166,6 +166,9 @@ pub struct InvoiceForm {
     pub date: String,
     pub number: String,
     pub customer_po: String,
+    /// The purchase window's own two order references (capture p-161).
+    pub customer_so: String,
+    pub customer_invoice: String,
     pub ship_via: String,
     pub ship_date: String,
     pub terms: String,
@@ -197,6 +200,8 @@ impl InvoiceForm {
             date: String::new(),
             number: String::new(),
             customer_po: String::new(),
+            customer_so: String::new(),
+            customer_invoice: String::new(),
             ship_via: "Airborne".into(),
             ship_date: String::new(),
             terms: String::new(),
@@ -305,6 +310,10 @@ pub fn draw_invoice(ui: &mut egui::Ui, form: &mut InvoiceForm) {
             ui.label("Sales rep");
             ui.add(egui::TextEdit::singleline(&mut form.sales_rep).desired_width(90.0));
         } else {
+            ui.label("Customer SO No.");
+            ui.add(egui::TextEdit::singleline(&mut form.customer_so).desired_width(80.0));
+            ui.label("Cust. Invoice No.");
+            ui.add(egui::TextEdit::singleline(&mut form.customer_invoice).desired_width(80.0));
             ui.label("A/P account");
             ui.add(egui::TextEdit::singleline(&mut form.ap_account).desired_width(60.0));
             ui.checkbox(&mut form.waiting_on_bill, "Waiting on bill");
@@ -500,6 +509,11 @@ mod account_tests {
 
 #[cfg(test)]
 mod tests {
+    /// The purchase window's starting values, as the reference shows them.
+    fn form_defaults() -> InvoiceForm {
+        InvoiceForm::new(Kind::Purchase)
+    }
+
     use super::*;
 
     #[test]
@@ -511,6 +525,10 @@ mod tests {
         assert!(!Kind::Purchase.toolbar().contains(&"Print"));
         assert_eq!(Kind::Sales.caption(), "Invoice");
         assert_eq!(Kind::Purchase.caption(), "Purchase");
+        assert_eq!(form_defaults().ap_account, "2000");
+        assert_eq!(form_defaults().ship_via, "Airborne");
+        assert!(!form_defaults().waiting_on_bill);
+        assert!(form_defaults().customer_so.is_empty());
     }
 
     #[test]
