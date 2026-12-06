@@ -126,5 +126,9 @@
  "menu:Tasks/Payroll Entry...": {
   "status": "built",
   "notes": "refuses until the payroll wizard is saved, wording from capture p-260, then posts the pay run"
+ },
+ "menu:Maintain/Sales Taxes...": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/sales_tax_wizard.rs from capture p-204; five choices, Back dead on page one, tax saved with its rate"
  }
 }

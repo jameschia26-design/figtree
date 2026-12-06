@@ -975,7 +975,7 @@ menu:Maintain/Fixed Assets,menu,capture,Maintain/Fixed Assets,Fixed Assets,captu
 menu:Maintain/Company Information...,menu,capture,Maintain/Company Information...,Company Information...,built,"crates/figtree-app/src/company_info.rs from capture p-259; name, methods on the company row, address and employer IDs in settings"
 menu:Maintain/Memorized Transactions,menu,capture,Maintain/Memorized Transactions,Memorized Transactions,captured,submenu
 menu:Maintain/Default Information,menu,capture,Maintain/Default Information,Default Information,captured,submenu
-menu:Maintain/Sales Taxes...,menu,capture,Maintain/Sales Taxes...,Sales Taxes...,captured,item
+menu:Maintain/Sales Taxes...,menu,capture,Maintain/Sales Taxes...,Sales Taxes...,built,"crates/figtree-app/src/sales_tax_wizard.rs from capture p-204; five choices, Back dead on page one, tax saved with its rate"
 menu:Maintain/Users,menu,capture,Maintain/Users,Users,captured,submenu
 menu:Maintain/Users/My User...,menu,capture,Maintain/Users/My User...,My User...,captured,item
 menu:Maintain/Users/Change My Password...,menu,capture,Maintain/Users/Change My Password...,Change My Password...,captured,item

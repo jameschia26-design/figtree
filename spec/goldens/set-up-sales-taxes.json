@@ -1,0 +1,28 @@
+{
+ "source": "Set Up Sales Taxes wizard, first page, in the offline reference",
+ "capture": "p-204-set-up-sales-taxes-wizard.png",
+ "title": "Set Up Sales Taxes",
+ "heading": "Sales Taxes",
+ "body": [
+  "Sales taxes are amounts charged by a state, county, locality or other agency on items that you sell to your customers. Most service-based businesses do not collect sales taxes.",
+  "If you sell items, you will need to set up how these sales taxes are calculated.",
+  "What would you like to do?"
+ ],
+ "choices": [
+  "Set up a new sales tax",
+  "Edit an existing sales tax or sales tax agency",
+  "Delete a sales tax or sales tax agency",
+  "View all sales taxes and associated agencies",
+  "Close the sales tax wizard"
+ ],
+ "buttons": [
+  "Help",
+  "Cancel",
+  "< Back",
+  "Next >"
+ ],
+ "state_captured": [
+  "Set up a new sales tax is selected",
+  "Back is greyed on the first page"
+ ]
+}

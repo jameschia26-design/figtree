@@ -20,6 +20,7 @@ pub mod payroll_setup;
 pub mod reconcile;
 pub mod register;
 pub mod restore;
+pub mod sales_tax_wizard;
 pub mod selector;
 pub mod settlement;
 pub mod status;
@@ -175,6 +176,7 @@ enum Body {
     Budget(Box<budgets::BudgetWindow>),
     CompanyInfo(Box<company_info::CompanyInfoForm>),
     Item(Box<inventory_item::ItemForm>),
+    SalesTax(Box<sales_tax_wizard::TaxWizard>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -723,6 +725,7 @@ impl Shell {
                     Body::Budget(window) => budgets::draw_budget(ui, window),
                     Body::CompanyInfo(form) => company_info::draw_company_info(ui, form),
                     Body::Item(form) => inventory_item::draw_item(ui, form),
+                    Body::SalesTax(wizard) => sales_tax_wizard::draw_tax_wizard(ui, wizard),
                 });
             w.open = open;
         }
@@ -1510,6 +1513,17 @@ impl Shell {
             self.save_customer(index);
         }
         self.handle_selector_display();
+        let mut save_tax: Option<usize> = None;
+        for (index, window) in self.windows.iter().enumerate() {
+            if let Body::SalesTax(wizard) = &window.body {
+                if wizard.save_requested {
+                    save_tax = Some(index);
+                }
+            }
+        }
+        if let Some(index) = save_tax {
+            self.save_sales_tax(index);
+        }
         let mut save_item: Option<usize> = None;
         for (index, window) in self.windows.iter().enumerate() {
             if let Body::Item(form) = &window.body {
@@ -1554,6 +1568,57 @@ impl Shell {
         if let Some(index) = save_settlement {
             self.save_settlement(index);
         }
+    }
+
+    /// Saves the sales tax the wizard built.
+    pub fn save_sales_tax(&mut self, index: usize) {
+        let Some(Body::SalesTax(wizard)) = self.windows.get(index).map(|w| &w.body) else {
+            return;
+        };
+        let outcome = wizard.store(&mut self.db);
+        if let Body::SalesTax(wizard) = &mut self.windows[index].body {
+            wizard.save_requested = false;
+            match outcome {
+                Ok(()) => {
+                    wizard.message = None;
+                    self.status.message = "Sales tax saved".to_string();
+                }
+                Err(message) => wizard.message = Some(message),
+            }
+        }
+    }
+
+    /// Builds a tax in the wizard and saves it, for tests.
+    pub fn save_sales_tax_for_test(&mut self, name: &str, rate: &str) -> String {
+        for window in &mut self.windows {
+            if let Body::SalesTax(wizard) = &mut window.body {
+                wizard.step_choice = false;
+                wizard.tax.name = name.into();
+                wizard.tax.rate = rate.into();
+                wizard.save_requested = true;
+            }
+        }
+        let mut index = None;
+        for (position, window) in self.windows.iter().enumerate() {
+            if matches!(&window.body, Body::SalesTax(_)) {
+                index = Some(position);
+            }
+        }
+        let Some(index) = index else {
+            return String::new();
+        };
+        self.save_sales_tax(index);
+        match &self.windows[index].body {
+            Body::SalesTax(wizard) => wizard.message.clone().unwrap_or_default(),
+            _ => String::new(),
+        }
+    }
+
+    /// A stored sales tax's rate, for tests.
+    pub fn sales_tax_rate_for_test(&self, name: &str) -> String {
+        sales_tax_wizard::TaxWizard::load(&self.db, name)
+            .map(|tax| tax.rate)
+            .unwrap_or_default()
     }
 
     /// Saves the item window.
@@ -2044,6 +2109,21 @@ impl Shell {
         }
         if let Some(kind) = ReportKind::from_label(plain) {
             self.open_report(kind);
+            return;
+        }
+        if plain == "Sales Taxes" {
+            if !self
+                .windows
+                .iter()
+                .any(|w| w.title == "Set Up Sales Taxes" && w.open)
+            {
+                self.windows.push(OpenWindow {
+                    title: "Set Up Sales Taxes".to_string(),
+                    body: Body::SalesTax(Box::new(sales_tax_wizard::TaxWizard::new())),
+                    open: true,
+                });
+            }
+            self.status.message = "Set Up Sales Taxes".to_string();
             return;
         }
         if plain == "Inventory Items" {
