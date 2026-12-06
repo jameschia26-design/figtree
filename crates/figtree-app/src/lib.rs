@@ -5,6 +5,7 @@
 //! from `spec/dialogs.json`. Nothing here is hand-written where a spec exists.
 pub mod entry;
 pub mod restore;
+pub mod status;
 
 use figtree_reports::Column;
 use figtree_ui::Dialog;
@@ -496,6 +497,9 @@ impl eframe::App for Shell {
         egui::CentralPanel::default().show(ctx, |ui| {
             ui.heading(NAV[self.centre]);
             ui.separator();
+            if self.centre == 0 {
+                draw_business_status(ui, &self.status_page());
+            }
             let entries = centre_entries(&self.menus, self.centre);
             let mut open = None;
             for entry in &entries {
@@ -552,6 +556,29 @@ impl eframe::App for Shell {
 }
 
 impl Shell {
+    /// Business Status figures for the open company, built from its ledger.
+    pub fn status_page(&self) -> status::BusinessStatus {
+        let chart = self.db.chart().unwrap_or_default();
+        let entries = self.db.journals().unwrap_or_default();
+        let documents: Vec<figtree_core::arap::Document> = self
+            .db
+            .documents()
+            .unwrap_or_default()
+            .into_iter()
+            .map(|record| record.document)
+            .collect();
+        let parties: Vec<figtree_core::arap::Party> = self
+            .db
+            .parties()
+            .unwrap_or_default()
+            .into_iter()
+            .map(|record| record.party)
+            .collect();
+        let today = figtree_core::arap::Date::parse("2026-12-31")
+            .unwrap_or_else(|_| figtree_core::arap::Date::parse("2026-01-01").expect("a date"));
+        status::build(&chart, &entries, &documents, &parties, today)
+    }
+
     fn menu_bar(&mut self, ui: &mut egui::Ui) {
         egui::MenuBar::new().ui(ui, |ui| {
             let mut open: Option<String> = None;
@@ -1111,4 +1138,89 @@ fn rebrand() -> &'static figtree_forms::rebrand::Rebrand {
 fn mnemonic_key(label: &str) -> Option<egui::Key> {
     let c = label.chars().find(|c| c.is_ascii_alphabetic())?;
     egui::Key::from_name(&c.to_ascii_uppercase().to_string())
+}
+
+/// The Business Status panels, laid out as the reference page groups them.
+fn draw_business_status(ui: &mut egui::Ui, status: &status::BusinessStatus) {
+    egui::ScrollArea::vertical()
+        .id_salt("business-status")
+        .max_height(260.0)
+        .show(ui, |ui| {
+            egui::Grid::new("account-balances")
+                .num_columns(3)
+                .striped(true)
+                .show(ui, |ui| {
+                    ui.strong("Account Description");
+                    ui.strong("Account ID");
+                    ui.strong("Balance");
+                    ui.end_row();
+                    for row in &status.balances {
+                        ui.label(&row.description);
+                        ui.label(&row.account);
+                        ui.monospace(row.balance.display());
+                        ui.end_row();
+                    }
+                });
+
+            ui.add_space(6.0);
+            egui::Grid::new("revenue-ytd")
+                .num_columns(2)
+                .striped(true)
+                .show(ui, |ui| {
+                    ui.strong("Revenue: Year to Date");
+                    ui.label("");
+                    ui.end_row();
+                    for (label, value) in [
+                        ("Total Revenue", status.revenue.total_revenue),
+                        ("Cost of Sales", status.revenue.cost_of_sales),
+                        ("Gross Profit", status.revenue.gross_profit),
+                        ("Expenses", status.revenue.expenses),
+                        ("Net Income", status.revenue.net_income),
+                    ] {
+                        ui.label(label);
+                        ui.monospace(value.display());
+                        ui.end_row();
+                    }
+                });
+
+            ui.add_space(6.0);
+            ui.strong("Customers Who Owe Money");
+            for row in &status.customers_who_owe {
+                ui.horizontal(|ui| {
+                    ui.label(&row.name);
+                    ui.monospace(row.amount.display());
+                });
+            }
+            if status.customers_who_owe.is_empty() {
+                ui.label("No open customer balances.");
+            }
+
+            ui.add_space(6.0);
+            ui.strong("Vendors to Pay");
+            for row in &status.vendors_to_pay {
+                ui.horizontal(|ui| {
+                    ui.label(&row.name);
+                    ui.monospace(row.amount.display());
+                });
+            }
+            if status.vendors_to_pay.is_empty() {
+                ui.label("No open vendor balances.");
+            }
+
+            ui.add_space(6.0);
+            ui.strong("Aged Receivables");
+            for (label, value) in [
+                ("0 - 30", status.aged_receivables.current),
+                ("31 - 60", status.aged_receivables.days_31_60),
+                ("61 - 90", status.aged_receivables.days_61_90),
+                ("91 - 120", status.aged_receivables.days_91_120),
+                ("Over 120", status.aged_receivables.over_120),
+            ] {
+                ui.horizontal(|ui| {
+                    ui.label(label);
+                    ui.monospace(value.display());
+                });
+            }
+            ui.separator();
+        });
 }
