@@ -11,7 +11,7 @@ use figtree_core::close::close_year;
 use figtree_core::inventory::{CostingMethod, Inventory, Qty};
 use figtree_core::journal::{trial_balance, JournalEntry};
 use figtree_core::money::Cents;
-use figtree_core::period::{FiscalYear, Period, PeriodSettings};
+use figtree_core::period::{FiscalYear, Period};
 use figtree_core::posting::{
     ap_bill, ap_payment, ar_invoice, ar_receipt, cost_of_sales, inventory_adjustment,
     PostingAccounts,
