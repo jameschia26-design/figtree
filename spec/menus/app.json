@@ -1,5 +1,5 @@
 {
- "source": "transcriptions of captures/p-*.png (synthetic fixture); no vendor files copied",
+ "source": "transcriptions of captures/p-*.png (synthetic fixture); no vendor files copied; labels rebranded per spec/menus/README.md",
  "menubar": [
   {
    "text": "File",
@@ -23,6 +23,7 @@
    "text": "Maintain",
    "kind": "submenu",
    "captured": true,
+   "source": "~/projects/peachtree-vm/captures/p-20-maintain-menu.png",
    "items": [
     {
      "text": "Customers/Prospects...",
@@ -40,13 +41,13 @@
      "captured": true
     },
     {
-     "text": "",
-     "kind": "separator"
-    },
-    {
      "text": "Payroll",
      "kind": "submenu",
      "captured": false
+    },
+    {
+     "text": "",
+     "kind": "separator"
     },
     {
      "text": "Chart of Accounts...",
@@ -98,12 +99,102 @@
     {
      "text": "Memorized Transactions",
      "kind": "submenu",
-     "captured": false
+     "captured": true,
+     "items": [
+      {
+       "text": "Quotes...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Sales Invoices...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "",
+       "kind": "separator"
+      },
+      {
+       "text": "Purchase Orders...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Payments...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "",
+       "kind": "separator"
+      },
+      {
+       "text": "General Journal Entries...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Inventory Transactions...",
+       "kind": "item",
+       "captured": true
+      }
+     ]
     },
     {
      "text": "Default Information",
      "kind": "submenu",
-     "captured": false
+     "captured": true,
+     "items": [
+      {
+       "text": "Customers...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Vendors...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Employees...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Payroll Setup Wizard",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "",
+       "kind": "separator"
+      },
+      {
+       "text": "Inventory Items...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Jobs...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Statement/Invoices...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "",
+       "kind": "separator"
+      },
+      {
+       "text": "General Ledger...",
+       "kind": "item",
+       "captured": true
+      }
+     ]
     },
     {
      "text": "",
@@ -115,48 +206,108 @@
      "captured": true
     },
     {
-     "text": "Users...",
-     "kind": "item",
-     "captured": true
+     "text": "Users",
+     "kind": "submenu",
+     "captured": true,
+     "items": [
+      {
+       "text": "My User...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Change My Password...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Setup Security...",
+       "kind": "item",
+       "captured": true
+      }
+     ]
     }
-   ],
-   "source": "captures: Maintain menu"
+   ]
   },
   {
    "text": "Tasks",
    "captured": true,
-   "source": "captures/p-27-tasks-menu-clean.png",
+   "source": "~/projects/peachtree-vm/captures/p-27-tasks-menu-clean.png",
    "items": [
     {
      "text": "Quotes/Sales Orders/Proposals",
      "kind": "submenu",
-     "captured": false
+     "captured": true,
+     "items": [
+      {
+       "text": "Quotes...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Sales Orders...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Proposals...",
+       "kind": "item",
+       "captured": true
+      }
+     ]
     },
     {
      "text": "Sales/Invoicing...",
-     "kind": "item"
+     "kind": "item",
+     "captured": true
     },
     {
      "text": "Shipments",
      "kind": "submenu",
-     "captured": false
+     "captured": true,
+     "items": [
+      {
+       "text": "Shipments",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Track A Package",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "UPS.com",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Shipping Registration Wizard",
+       "kind": "item",
+       "captured": true
+      }
+     ]
     },
     {
      "text": "Receipts...",
-     "kind": "item"
+     "kind": "item",
+     "captured": true
     },
     {
      "text": "Finance Charge...",
-     "kind": "item"
+     "kind": "item",
+     "captured": true
     },
     {
      "text": "Select for Deposit...",
      "kind": "item",
+     "captured": true,
      "disabled": true
     },
     {
      "text": "Credit Memos...",
-     "kind": "item"
+     "kind": "item",
+     "captured": true
     },
     {
      "text": "",
@@ -164,42 +315,73 @@
     },
     {
      "text": "Select for Purchase Orders...",
-     "kind": "item"
+     "kind": "item",
+     "captured": true
     },
     {
      "text": "Purchase Orders...",
-     "kind": "item"
+     "kind": "item",
+     "captured": true
     },
     {
      "text": "Purchases/Receive Inventory...",
-     "kind": "item"
+     "kind": "item",
+     "captured": true
     },
     {
      "text": "Bills",
      "kind": "submenu",
-     "captured": false
+     "captured": true,
+     "items": [
+      {
+       "text": "Enter Bills...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Pay Bills...",
+       "kind": "item",
+       "captured": true
+      }
+     ]
     },
     {
      "text": "Select for Payment",
      "kind": "submenu",
-     "captured": false
+     "captured": true,
+     "items": [
+      {
+       "text": "Paper Checks...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Electronic Payments...",
+       "kind": "item",
+       "captured": true
+      }
+     ]
     },
     {
      "text": "Payments...",
-     "kind": "item"
+     "kind": "item",
+     "captured": true
     },
     {
      "text": "Write Checks...",
-     "kind": "item"
+     "kind": "item",
+     "captured": true
     },
     {
      "text": "Transmit Electronic Payments...",
      "kind": "item",
+     "captured": true,
      "disabled": true
     },
     {
      "text": "Vendor Credit Memos...",
-     "kind": "item"
+     "kind": "item",
+     "captured": true
     },
     {
      "text": "",
@@ -207,7 +389,8 @@
     },
     {
      "text": "Account Register...",
-     "kind": "item"
+     "kind": "item",
+     "captured": true
     },
     {
      "text": "",
@@ -216,15 +399,34 @@
     {
      "text": "Time/Expense",
      "kind": "submenu",
-     "captured": false
+     "captured": true,
+     "items": [
+      {
+       "text": "Time Tickets...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Weekly Timesheet...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Expense Tickets...",
+       "kind": "item",
+       "captured": true
+      }
+     ]
     },
     {
      "text": "Select for Payroll Entry...",
-     "kind": "item"
+     "kind": "item",
+     "captured": true
     },
     {
      "text": "Payroll Entry...",
-     "kind": "item"
+     "kind": "item",
+     "captured": true
     },
     {
      "text": "",
@@ -232,7 +434,8 @@
     },
     {
      "text": "General Journal Entry...",
-     "kind": "item"
+     "kind": "item",
+     "captured": true
     },
     {
      "text": "",
@@ -240,7 +443,8 @@
     },
     {
      "text": "Inventory Adjustments...",
-     "kind": "item"
+     "kind": "item",
+     "captured": true
     },
     {
      "text": "Assemblies...",
@@ -253,20 +457,40 @@
     },
     {
      "text": "Account Reconciliation...",
-     "kind": "item"
+     "kind": "item",
+     "captured": true
     },
     {
      "text": "Void Checks...",
-     "kind": "item"
+     "kind": "item",
+     "captured": true
     },
     {
      "text": "Write Letters",
      "kind": "submenu",
-     "captured": false
+     "captured": true,
+     "items": [
+      {
+       "text": "Customer Letters...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Employee Letters...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Vendor Letters...",
+       "kind": "item",
+       "captured": true
+      }
+     ]
     },
     {
      "text": "Action Items...",
-     "kind": "item"
+     "kind": "item",
+     "captured": true
     },
     {
      "text": "",
@@ -275,60 +499,157 @@
     {
      "text": "System",
      "kind": "submenu",
-     "captured": false
+     "captured": true,
+     "items": [
+      {
+       "text": "Post...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Unpost...",
+       "kind": "item",
+       "captured": true,
+       "disabled": true
+      },
+      {
+       "text": "",
+       "kind": "separator"
+      },
+      {
+       "text": "Change Accounting Period",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "",
+       "kind": "separator"
+      },
+      {
+       "text": "Year-End Wizard",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "",
+       "kind": "separator"
+      },
+      {
+       "text": "Purge Wizard",
+       "kind": "item",
+       "captured": true
+      }
+     ]
     }
    ]
   },
   {
    "text": "Analysis",
    "kind": "submenu",
-   "captured": false,
-   "items": []
+   "captured": true,
+   "source": "~/projects/peachtree-vm/captures/p-59-analysis-menu.png",
+   "items": [
+    {
+     "text": "Cash Flow Manager...",
+     "kind": "item",
+     "captured": true,
+     "disabled": true
+    },
+    {
+     "text": "Collection Manager...",
+     "kind": "item",
+     "captured": true,
+     "disabled": true
+    },
+    {
+     "text": "Payment Manager...",
+     "kind": "item",
+     "captured": true,
+     "disabled": true
+    },
+    {
+     "text": "Financial Manager...",
+     "kind": "item",
+     "captured": true,
+     "disabled": true
+    },
+    {
+     "text": "",
+     "kind": "separator"
+    },
+    {
+     "text": "Business Analytics",
+     "kind": "submenu",
+     "captured": false
+    }
+   ]
   },
   {
    "text": "Options",
    "kind": "submenu",
-   "captured": false,
-   "items": []
-  },
-  {
-   "text": "Reports & Forms",
-   "kind": "submenu",
-   "captured": false,
+   "captured": true,
+   "source": "~/projects/peachtree-vm/captures/p-25-options-menu.png",
    "items": [
     {
-     "text": "Forms",
+     "text": "Global...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "Change System Date...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "Define Internet Connection...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "",
+     "kind": "separator"
+    },
+    {
+     "text": "Start with Last Opened Company",
+     "kind": "item",
+     "captured": true,
+     "checked": true
+    },
+    {
+     "text": "",
+     "kind": "separator"
+    },
+    {
+     "text": "Default Information",
      "kind": "submenu",
      "captured": true,
-     "source": "captures: Reports & Forms > Forms",
      "items": [
       {
-       "text": "Accounts Receivable...",
+       "text": "Customers...",
        "kind": "item",
        "captured": true
       },
       {
-       "text": "Accounts Payable...",
+       "text": "Vendors...",
        "kind": "item",
        "captured": true
       },
       {
-       "text": "Payroll...",
+       "text": "Employees...",
        "kind": "item",
        "captured": true
       },
       {
-       "text": "General Ledger...",
+       "text": "Payroll Setup Wizard",
        "kind": "item",
        "captured": true
       },
       {
-       "text": "Financial Statements...",
-       "kind": "item",
-       "captured": true
+       "text": "",
+       "kind": "separator"
       },
       {
-       "text": "Inventory...",
+       "text": "Inventory Items...",
        "kind": "item",
        "captured": true
       },
@@ -338,17 +659,7 @@
        "captured": true
       },
       {
-       "text": "Account Reconciliation...",
-       "kind": "item",
-       "captured": true
-      },
-      {
-       "text": "Time/Expense...",
-       "kind": "item",
-       "captured": true
-      },
-      {
-       "text": "Company...",
+       "text": "Statement/Invoices...",
        "kind": "item",
        "captured": true
       },
@@ -357,36 +668,7 @@
        "kind": "separator"
       },
       {
-       "text": "Crystal Reports...",
-       "kind": "item",
-       "captured": true
-      },
-      {
-       "text": "Internal Accounting Review...",
-       "kind": "item",
-       "captured": true
-      },
-      {
-       "text": "Daily Register...",
-       "kind": "item",
-       "captured": true
-      },
-      {
-       "text": "",
-       "kind": "separator"
-      },
-      {
-       "text": "Report Groups...",
-       "kind": "item",
-       "captured": true
-      },
-      {
-       "text": "Report Styles...",
-       "kind": "item",
-       "captured": true
-      },
-      {
-       "text": "Crystal Report Designer...",
+       "text": "General Ledger...",
        "kind": "item",
        "captured": true
       }
@@ -395,10 +677,253 @@
    ]
   },
   {
+   "text": "Reports & Forms",
+   "kind": "submenu",
+   "captured": true,
+   "source": "~/projects/peachtree-vm/captures/p-55-reports-and-forms-menu.png",
+   "items": [
+    {
+     "text": "Forms",
+     "kind": "submenu",
+     "captured": true,
+     "items": [
+      {
+       "text": "Invoices and Packing Slips...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Checks...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Payroll Checks...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "",
+       "kind": "separator"
+      },
+      {
+       "text": "Credit Memos...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Customer Labels and Letters...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Customer Statements...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Employee Labels and Letters...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Purchase Orders...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Receipts and Deposits...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Sales Orders, Proposals, and Quotes...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Tax Forms...",
+       "kind": "item",
+       "captured": true
+      },
+      {
+       "text": "Vendor Labels and Letters...",
+       "kind": "item",
+       "captured": true
+      }
+     ]
+    },
+    {
+     "text": "",
+     "kind": "separator"
+    },
+    {
+     "text": "Accounts Receivable...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "Accounts Payable...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "Payroll...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "General Ledger...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "Financial Statements...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "Inventory...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "Jobs...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "Account Reconciliation...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "Time/Expense...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "Company...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "Crystal Reports...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "Internal Accounting Review...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "Daily Register...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "",
+     "kind": "separator"
+    },
+    {
+     "text": "Report Groups...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "Report Styles...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "",
+     "kind": "separator"
+    },
+    {
+     "text": "Crystal Report Designer...",
+     "kind": "item",
+     "captured": true
+    }
+   ]
+  },
+  {
    "text": "Services",
    "kind": "submenu",
-   "captured": false,
-   "items": []
+   "captured": true,
+   "source": "~/projects/peachtree-vm/captures/p-85-services-menu.png",
+   "items": [
+    {
+     "text": "Check for Updates...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "My Figtree Account...",
+     "kind": "item",
+     "captured": true
+    },
+    {
+     "text": "",
+     "kind": "separator"
+    },
+    {
+     "text": "Credit Card Processing...",
+     "kind": "item",
+     "captured": true,
+     "disabled": true
+    },
+    {
+     "text": "Bill Pay...",
+     "kind": "item",
+     "captured": true,
+     "disabled": true
+    },
+    {
+     "text": "Remote Access...",
+     "kind": "item",
+     "captured": true,
+     "disabled": true
+    },
+    {
+     "text": "Web Site Creation & Storefront...",
+     "kind": "item",
+     "captured": true,
+     "disabled": true
+    },
+    {
+     "text": "",
+     "kind": "separator"
+    },
+    {
+     "text": "Obsolescence Information...",
+     "kind": "item",
+     "captured": true,
+     "disabled": true
+    },
+    {
+     "text": "",
+     "kind": "separator"
+    },
+    {
+     "text": "Figtree Web Transaction Center...",
+     "kind": "item",
+     "captured": true,
+     "disabled": true
+    },
+    {
+     "text": "PeachSync Wizard...",
+     "kind": "item",
+     "captured": true,
+     "disabled": true
+    },
+    {
+     "text": "Figtree Resource Center...",
+     "kind": "item",
+     "captured": true,
+     "disabled": true
+    }
+   ]
   },
   {
    "text": "Window",

@@ -4,6 +4,7 @@
 //! documented in its help (`spec/behaviour/`). Amounts are integer cents.
 pub mod account;
 pub mod arap;
+pub mod bankrec;
 pub mod close;
 pub mod inventory;
 pub mod journal;
