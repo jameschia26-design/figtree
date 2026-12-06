@@ -25,3 +25,17 @@ extracted, but which control raises which message is only proven where a capture
 shows it.
 
 Regenerate with `python3 tools/spec/messages.py`.
+
+## Observed behaviour
+
+`observed.json` holds what the reference's own screens prove: the defaults a
+field starts with, the message a bad entry raises, and what saving does to the
+ledger. Each entry names the capture. Nothing is written from memory; a window
+that was never opened stays a gap.
+
+## Coverage
+
+`python3 tools/spec/coverage.py` scores every matrix row on the six things the
+Phase 2 contract names — screenshot, tab order, defaults, validation wording,
+keyboard behaviour, posting effect — and writes `coverage.json` with the gaps
+listed by id. Gaps stay gaps until a capture proves them.

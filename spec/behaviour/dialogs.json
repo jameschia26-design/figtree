@@ -559,7 +559,10 @@
      "Sample Data"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "NOBORDER",
+    "BORDER"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -683,7 +686,9 @@
      "Sample Text"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "INSERTFD&D"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -814,7 +819,10 @@
    "enter": "no default button",
    "escape": "Cancel",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "MOVEUP",
+    "MOVEDN"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -1536,7 +1544,10 @@
      "Field Settings:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "MOVEUP",
+    "MOVEDN"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -2754,7 +2765,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Help",
    "escape": "Close",
    "mnemonics": {
     "D": [
@@ -2767,7 +2778,15 @@
      "Reverse Transaction"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "NewEdit",
+    "MBList&i",
+    "PostGL&S",
+    "mbDelete",
+    "Recur&U",
+    "MBITEMLINE",
+    "MBReports"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -3035,7 +3054,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Transmit",
    "escape": "Close",
    "mnemonics": {
     "B": [
@@ -3052,7 +3071,18 @@
     ]
    },
    "unlabelled_buttons": [
-    "PRINTFILTER_POSTAGE"
+    "NewEdit",
+    "MBLIST&i",
+    "PostGL&S",
+    "PRINTFILTER_POSTAGE",
+    "MBERASE",
+    "Recur&U",
+    "MBITEMLINE",
+    "mbDetail",
+    "AUH",
+    "MBReports",
+    "MBAttach",
+    "$"
    ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
@@ -3336,7 +3366,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Serial",
    "escape": "Close",
    "mnemonics": {
     "B": [
@@ -3362,7 +3392,21 @@
      "Sales tax:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "NewEdit",
+    "MBList&i",
+    "PostGL&S",
+    "PRINTRPT",
+    "EMAIL",
+    "mbDelete",
+    "MBITEMLINE",
+    "mbDetail",
+    "AUH",
+    "MBReports",
+    "MBAttach",
+    "CCButton&T",
+    "$"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -3710,7 +3754,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Serial",
    "escape": "Close",
    "mnemonics": {
     "A": [
@@ -3730,7 +3774,21 @@
      "Drop ship"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "NewEdit",
+    "MBLIST&i",
+    "PostGL&S",
+    "mbDelete",
+    "Recur&U",
+    "MBITEMLINE",
+    "MBITEMSHIP",
+    "AUH",
+    "TEMPLATE",
+    "MBReports",
+    "MBAttach",
+    "RChev",
+    "RChev"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -4113,7 +4171,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Broadcast",
    "escape": "Close",
    "mnemonics": {
     "C": [
@@ -4140,7 +4198,24 @@
     ]
    },
    "unlabelled_buttons": [
-    "PRINTFILTER_POSTAGE"
+    "NewEdit",
+    "MBLIST&i",
+    "PostGL&S",
+    "PRINTFILTER_POSTAGE",
+    "EMAIL",
+    "MBERASE",
+    "Recur&U",
+    "MBITEMLINE",
+    "MBITEMSHIP",
+    "MBBILL",
+    "AUH",
+    "TEMPLATE",
+    "MBReports",
+    "MBAttach",
+    "RChev",
+    "RChev",
+    "RChev",
+    "RChev"
    ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
@@ -4324,7 +4399,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Jobsj",
    "escape": "Close",
    "mnemonics": {
     "A": [
@@ -4343,7 +4418,18 @@
      "Employee ID:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "NewEdit",
+    "MBList&i",
+    "PostGL&S",
+    "PRINTFILTER",
+    "MBERASE",
+    "AUH",
+    "MBReports",
+    "MBAttach",
+    "RChev",
+    "$"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -4520,7 +4606,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Serial",
    "escape": "Close",
    "mnemonics": {
     "A": [
@@ -4546,7 +4632,12 @@
      "Unit cost:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "NewEdit",
+    "MBList&i",
+    "PostGL&S",
+    "mbDelete"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -4872,7 +4963,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Noten",
    "escape": "Close",
    "mnemonics": {
     "A": [
@@ -4895,7 +4986,20 @@
      "Terms"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "NewEdit",
+    "MBLIST&i",
+    "PostGL&S",
+    "PRINTFILTER",
+    "EMAIL",
+    "mbDelete",
+    "MBITEMLINE",
+    "AUTOFILL",
+    "AUH",
+    "TEMPLATE",
+    "MBReports",
+    "RChev"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -5168,7 +5272,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Noten",
    "escape": "Close",
    "mnemonics": {
     "B": [
@@ -5199,7 +5303,19 @@
      "Sales tax:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "NewEdit",
+    "MBLIST&i",
+    "PostGL&S",
+    "PRINTFILTER",
+    "EMAIL",
+    "mbDelete",
+    "MBITEMLINE",
+    "AUH",
+    "TEMPLATE",
+    "MBReports",
+    "RChev"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -5497,7 +5613,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Noten",
    "escape": "Close",
    "mnemonics": {
     "C": [
@@ -5518,7 +5634,20 @@
      "Sales tax:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "NewEdit",
+    "MBLIST&i",
+    "PostGL&S",
+    "PRINTFILTER",
+    "EMAIL",
+    "mbDelete",
+    "CONVERT&t",
+    "MBITEMLINE",
+    "AUH",
+    "TEMPLATE",
+    "MBReports",
+    "RChev"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -5637,7 +5766,7 @@
    }
   ],
   "keyboard": {
-   "enter": "HelpH",
+   "enter": "no default button",
    "escape": "CancelC",
    "mnemonics": {
     "A": [
@@ -5656,7 +5785,11 @@
      "Next Fiscal Year Accounting Periods"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "OK&O",
+    "Cancel&C",
+    "Help&H"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -5883,14 +6016,18 @@
    }
   ],
   "keyboard": {
-   "enter": "SaveS",
+   "enter": "Help",
    "escape": "Close",
    "mnemonics": {
     "T": [
      "Report Index:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Add&A",
+    "Remove&R",
+    "Save&S"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -6173,7 +6310,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Serial",
    "escape": "Close",
    "mnemonics": {
     "C": [
@@ -6190,8 +6327,18 @@
     ]
    },
    "unlabelled_buttons": [
+    "NewEdit",
+    "MBLIST&i",
+    "PostGL&S",
     "PRINTFILTER_POSTAGE",
-    "MBITEMRETURN"
+    "EMAIL",
+    "MBERASE",
+    "MBITEMLINE",
+    "MBITEMRETURN",
+    "AUH",
+    "MBReports",
+    "RChev",
+    "RChev"
    ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
@@ -6435,7 +6582,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Serial",
    "escape": "Close",
    "mnemonics": {
     "D": [
@@ -6443,7 +6590,16 @@
     ]
    },
    "unlabelled_buttons": [
-    "MBITEMRETURN"
+    "NewEdit",
+    "MBLIST&i",
+    "PostGL&S",
+    "mbDelete",
+    "MBITEMLINE",
+    "MBITEMRETURN",
+    "AUH",
+    "MBReports",
+    "RChev",
+    "RChev"
    ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
@@ -6722,7 +6878,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Noten",
    "escape": "Close",
    "mnemonics": {
     "B": [
@@ -6753,7 +6909,19 @@
      "Sales tax:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "NewEdit",
+    "MBLIST&i",
+    "PostGL&S",
+    "PRINTFILTER",
+    "EMAIL",
+    "mbDelete",
+    "MBITEMLINE",
+    "AUH",
+    "TEMPLATE",
+    "MBReports",
+    "RChev"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -7217,7 +7385,14 @@
      "Item Tax Type:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Save&S",
+    "ChangeID",
+    "mbDetail",
+    "Note&N",
+    "MBReports",
+    "MBAttach"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -7328,7 +7503,9 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Save&S"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -7850,7 +8027,9 @@
      "Payroll Entry"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "CustomDictionary&D"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -8017,7 +8196,10 @@
      "Print on customer statements:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -8238,10 +8420,14 @@
    }
   ],
   "keyboard": {
-   "enter": "MBITEMLINE",
+   "enter": "Help",
    "escape": "CancelC",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O",
+    "MBITEMLINE"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -8289,10 +8475,14 @@
    }
   ],
   "keyboard": {
-   "enter": "MBITEMLINE",
+   "enter": "Help",
    "escape": "CancelC",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O",
+    "MBITEMLINE"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -8982,7 +9172,11 @@
      "Country:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Save&S",
+    "PrintRpt",
+    "EMAIL"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -9205,7 +9399,7 @@
    }
   ],
   "keyboard": {
-   "enter": "ChevronUp",
+   "enter": "Range",
    "escape": "CANCELC",
    "mnemonics": {
     "A": [
@@ -9240,7 +9434,18 @@
      "Service Charges:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "ChevronUp",
+    "ChevronDown",
+    "CANCEL&C",
+    "OK&O",
+    "PrintRpt",
+    "MBCLEAR",
+    "MBBANK",
+    "ACCTRECIMPORT&P",
+    "Detail&D",
+    "MBReports"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -9288,10 +9493,14 @@
    }
   ],
   "keyboard": {
-   "enter": "MBITEMLINE",
+   "enter": "Help",
    "escape": "CancelC",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O",
+    "MBITEMLINE"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -10181,14 +10390,18 @@
    }
   ],
   "keyboard": {
-   "enter": "OptionsP",
+   "enter": "Help",
    "escape": "CancelC",
    "mnemonics": {
     "I": [
      "Copy Information From:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O",
+    "Options&P"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -11277,10 +11490,13 @@
    }
   ],
   "keyboard": {
-   "enter": "OKO",
+   "enter": "Ne",
    "escape": "CancelC",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -11595,7 +11811,7 @@
    }
   ],
   "keyboard": {
-   "enter": "EVENTVV",
+   "enter": "Graph",
    "escape": "Close",
    "mnemonics": {
     "A": [
@@ -11608,7 +11824,19 @@
      "Days Past Due"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "EVENTV&V",
+    "PYMTSL&S",
+    "PRINTRPT",
+    "VendorN",
+    "Detail&D",
+    "CHECK&C",
+    "&0",
+    "&1",
+    "&2",
+    "&3",
+    "&4"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -11794,7 +12022,7 @@
    }
   ],
   "keyboard": {
-   "enter": "OKO",
+   "enter": "Find",
    "escape": "CancelC",
    "mnemonics": {
     "Q": [
@@ -11807,7 +12035,10 @@
      "Unit Cost"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -11895,10 +12126,12 @@
    }
   ],
   "keyboard": {
-   "enter": "SaveS",
+   "enter": "Find",
    "escape": "Close",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Save&S"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -11998,15 +12231,10 @@
   "keyboard": {
    "enter": "Find",
    "escape": "Close",
-   "mnemonics": {
-    "B": [
-     "B"
-    ],
-    "V": [
-     "V"
-    ]
-   },
-   "unlabelled_buttons": [],
+   "mnemonics": {},
+   "unlabelled_buttons": [
+    "Save&S"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -12106,15 +12334,10 @@
   "keyboard": {
    "enter": "Find",
    "escape": "Close",
-   "mnemonics": {
-    "B": [
-     "B"
-    ],
-    "P": [
-     "P"
-    ]
-   },
-   "unlabelled_buttons": [],
+   "mnemonics": {},
+   "unlabelled_buttons": [
+    "Save&S"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -12421,7 +12644,7 @@
    }
   ],
   "keyboard": {
-   "enter": "EVENTVV",
+   "enter": "Graph",
    "escape": "Close",
    "mnemonics": {
     "A": [
@@ -12431,7 +12654,19 @@
      "Display:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "EVENTV&V",
+    "COLLSL&S",
+    "PRINTRPT",
+    "CSTMR",
+    "Detail&D",
+    "COLLET&L",
+    "&0",
+    "&1",
+    "&2",
+    "&3",
+    "&4"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -12644,7 +12879,9 @@
      "Employee ID"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Save&S"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -12875,10 +13112,12 @@
    }
   ],
   "keyboard": {
-   "enter": "SaveS",
+   "enter": "Find",
    "escape": "Close",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Save&S"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -13024,7 +13263,9 @@
     ]
    },
    "unlabelled_buttons": [
-    "Profitability"
+    "PRINTRPT",
+    "NUMERIC",
+    "SSHEET"
    ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
@@ -14143,7 +14384,11 @@
      "Receipt Amount:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O",
+    "CCButton&T"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -14647,7 +14892,11 @@
      "Item Tax Type:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Save&S",
+    "mbDetail",
+    "Note&N"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -14800,7 +15049,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Recuru",
    "escape": "Close",
    "mnemonics": {
     "A": [
@@ -14825,7 +15074,13 @@
      "Event Type:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "NewEdit",
+    "MBOPEN",
+    "Save&S",
+    "mbDelete",
+    "mbDetail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -14893,7 +15148,7 @@
    }
   ],
   "keyboard": {
-   "enter": "EVENTVV",
+   "enter": "Help",
    "escape": "Close",
    "mnemonics": {
     "B": [
@@ -14909,7 +15164,11 @@
      "To:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "EVENTV&V",
+    "PRINTRPT",
+    "FILTER"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -15079,7 +15338,8 @@
     ]
    },
    "unlabelled_buttons": [
-    "CANCELNOMNEMONIC"
+    "CANCELNOMNEMONIC",
+    "OK&O"
    ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
@@ -15468,7 +15728,7 @@
    }
   ],
   "keyboard": {
-   "enter": "INVSELCl",
+   "enter": "CLEAR",
    "escape": "Close",
    "mnemonics": {
     "A": [
@@ -15482,7 +15742,11 @@
     ]
    },
    "unlabelled_buttons": [
-    "PRINTRPT_SELPAY"
+    "INVSELC&l",
+    "PRINTRPT_SELPAY",
+    "UNCLEAR",
+    "Detail&D",
+    "$"
    ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
@@ -15527,7 +15791,9 @@
      "Date Due"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "OK&O"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -15680,7 +15946,7 @@
    }
   ],
   "keyboard": {
-   "enter": "EXPMAR",
+   "enter": "Help",
    "escape": "CancelC",
    "mnemonics": {
     "N": [
@@ -15694,7 +15960,17 @@
      "Consolidate By:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O",
+    "EXPMAR",
+    "REMMAR",
+    "USETIC",
+    "NOBTIC",
+    "UUSEALL",
+    "UNOBALL",
+    "DETAIL&D"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -15797,15 +16073,6 @@
    "mnemonics": {
     "D": [
      "Display Action Items each time a new company is opened"
-    ],
-    "T": [
-     "T"
-    ],
-    "U": [
-     "U"
-    ],
-    "V": [
-     "V"
     ]
    },
    "unlabelled_buttons": [],
@@ -15926,14 +16193,19 @@
    }
   ],
   "keyboard": {
-   "enter": "PRINTRPT",
+   "enter": "Erase",
    "escape": "Close",
    "mnemonics": {
     "A": [
      "Date:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "PRINTRPT",
+    "OPTIONALERT&P",
+    "EMAIL",
+    "EVENTV&V"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -17056,7 +17328,10 @@
     ]
    },
    "unlabelled_buttons": [
-    "PRINTRPT_SELEMP"
+    "PRINTRPT_SELEMP",
+    "UNCLEAR",
+    "Detail&D",
+    "$"
    ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
@@ -17113,7 +17388,10 @@
    "enter": "Help",
    "escape": "CancelC",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -17221,7 +17499,7 @@
    }
   ],
   "keyboard": {
-   "enter": "OKO",
+   "enter": "Help",
    "escape": "CANCELNOMNEMONIC",
    "mnemonics": {
     "B": [
@@ -17253,7 +17531,12 @@
     ]
    },
    "unlabelled_buttons": [
-    "CANCELNOMNEMONIC"
+    "CANCELNOMNEMONIC",
+    "OK&O",
+    "MBITEMLINE",
+    "BlowUp",
+    "BlowUp",
+    "BlowUp"
    ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
@@ -17464,7 +17747,10 @@
    "enter": "Erase",
    "escape": "Close",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "IMPORT&P",
+    "EXPORT&X"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -17576,7 +17862,10 @@
    "enter": "Erase",
    "escape": "Close",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "IMPORT&P",
+    "EXPORT&X"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -17790,7 +18079,16 @@
     "SEPARATOR_BAR",
     "SEPARATOR_BAR",
     "SEPARATOR_BAR",
-    "SEPARATOR_BAR"
+    "SEPARATOR_BAR",
+    "PRINTRPTUNDERLINE&P",
+    "DISPLAY&D",
+    "DSN&D",
+    "OPTN",
+    "COLUMNS2",
+    "FONTS",
+    "MBEXPORTREPORT&N",
+    "STYLES&S",
+    "Copy2&C"
    ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
@@ -17894,7 +18192,7 @@
    }
   ],
   "keyboard": {
-   "enter": "GroupG",
+   "enter": "Erase",
    "escape": "Close",
    "mnemonics": {
     "A": [
@@ -17904,7 +18202,18 @@
      "Report List:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "FinWiz&W",
+    "MMWiz&P",
+    "Group&G",
+    "PRINTRPTUNDERLINE&P",
+    "MM&L",
+    "PRVW&V",
+    "MBEXPORTREPORT&N",
+    "DSN&D",
+    "STYLES&S",
+    "Copy2&C"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -17999,7 +18308,9 @@
      "Report or Financial Statement to Copy:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Copy2&C"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -18144,7 +18455,10 @@
      "Text to Print"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "INSSPEC",
+    "BLOWUP"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -18243,7 +18557,10 @@
      "Column Title Font:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "BLOWUP",
+    "INSSPEC"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -18445,7 +18762,16 @@
      "Ratio"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "BLOWUP",
+    "BLOWUP",
+    "BLOWUP",
+    "BLOWUP",
+    "BLOWUP",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "INSSPEC"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -18604,7 +18930,9 @@
      "Account Range"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "BLOWUP"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -18713,7 +19041,9 @@
      "Total Level"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "BLOWUP"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -18999,7 +19329,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -19265,7 +19601,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -19531,7 +19873,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -19771,7 +20119,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -20006,7 +20360,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -20241,7 +20601,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -20476,7 +20842,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -20711,7 +21083,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -20946,7 +21324,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -21186,7 +21570,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -21421,7 +21811,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -21656,7 +22052,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -21891,7 +22293,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -22126,7 +22534,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -22361,7 +22775,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -22642,7 +23062,13 @@
      "Include Accounts with Zero Amounts"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -22877,7 +23303,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -23112,7 +23544,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -23370,7 +23808,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -23605,7 +24049,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -23840,7 +24290,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -24098,7 +24554,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -24338,7 +24800,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -24578,7 +25046,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -24836,7 +25310,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -25068,7 +25548,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -25234,7 +25720,11 @@
    "enter": "Actions",
    "escape": "Cancel",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -25609,7 +26099,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -25849,7 +26345,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -26134,7 +26636,13 @@
      "Truncate Long Description"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -26400,7 +26908,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -26667,7 +27181,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -26933,7 +27453,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -27196,7 +27722,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -27436,7 +27968,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -27697,7 +28235,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -27956,7 +28500,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -28196,7 +28746,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -28476,7 +29032,13 @@
      "Truncate Long Description"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -28742,7 +29304,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -29009,7 +29577,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -29275,7 +29849,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -29538,7 +30118,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -29778,7 +30364,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -30018,7 +30610,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -30284,7 +30882,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -30561,7 +31165,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -30817,7 +31427,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -31087,7 +31703,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -31322,7 +31944,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -31557,7 +32185,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -31834,7 +32468,13 @@
      "Tax:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -32155,7 +32795,13 @@
      "Include Accounts with Zero Amounts"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -32403,7 +33049,13 @@
      "Include Accounts with Zero Amounts"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -32661,7 +33313,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -32941,7 +33599,13 @@
      "Include Accounts with Zero Amounts"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -33254,7 +33918,13 @@
      "Include Accounts with Zero Amounts"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -33520,7 +34190,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -33786,7 +34462,13 @@
      "Include Accounts with Zero Amounts"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -34052,7 +34734,13 @@
      "Include Accounts with Zero Amounts"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -34328,7 +35016,13 @@
      "Truncate Long Description"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -34586,7 +35280,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -34858,7 +35558,13 @@
      "Truncate Long Description"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -35116,7 +35822,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -35379,7 +36091,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -35637,7 +36355,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -35898,7 +36622,13 @@
      "Truncate Long Description"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -36138,7 +36868,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -36378,7 +37114,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -36618,7 +37360,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -36858,7 +37606,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -37145,7 +37899,13 @@
      "Include Jobs with Zero Amounts"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -37416,7 +38176,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -37656,7 +38422,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -37896,7 +38668,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -38157,7 +38935,13 @@
      "Include Jobs with Zero Amounts"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -38397,7 +39181,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -38717,10 +39507,6 @@
      "Number the first invoice:",
      "Numbered:"
     ],
-    "O": [
-     "through",
-     "through"
-    ],
     "T": [
      "Use this form:"
     ],
@@ -38731,7 +39517,11 @@
      "Type:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -38974,7 +39764,11 @@
      "Type:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -39248,7 +40042,11 @@
      "Type:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -39509,7 +40307,11 @@
      "Zip code:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -39757,7 +40559,11 @@
      "Type:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -39974,7 +40780,11 @@
      "Cash Account:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -40191,7 +41001,11 @@
      "Include purchase orders through:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -40408,7 +41222,11 @@
      "Year:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -40661,7 +41479,11 @@
      "Zip code:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -40878,7 +41700,11 @@
      "Cash account:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -41106,7 +41932,11 @@
      "SUI previously paid this quarter"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -41305,7 +42135,11 @@
      "FUTA deposited for the year:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -41512,7 +42346,11 @@
      "Total deposits for quarter:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -41695,7 +42533,11 @@
      "Filter Range:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -41883,7 +42725,11 @@
      "Filter Range:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -42071,7 +42917,11 @@
      "Use this form:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -42465,7 +43315,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -42732,7 +43588,13 @@
      "Include Jobs with Zero Amounts"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -43014,7 +43876,13 @@
      "Include Jobs with Zero Amounts"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -43263,10 +44131,6 @@
      "Number the first credit memo:",
      "Reprint:"
     ],
-    "O": [
-     "through",
-     "through"
-    ],
     "T": [
      "Use this form:"
     ],
@@ -43277,7 +44141,11 @@
      "Type:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -43517,7 +44385,11 @@
      "Include work tickets from:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -43750,7 +44622,11 @@
      "Year:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -44408,7 +45284,13 @@
      "Truncate Long Description"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -44688,7 +45570,13 @@
      "Truncate Long Description"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -44950,7 +45838,13 @@
      "Truncate Long Description"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -45216,7 +46110,13 @@
      "Truncate Transaction Description"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -45482,7 +46382,13 @@
      "Truncate Transaction Description"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -45748,7 +46654,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -46014,7 +46926,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -46272,7 +47190,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -46536,7 +47460,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -46800,7 +47730,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -47040,7 +47976,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -47275,7 +48217,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -47544,7 +48492,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -47813,7 +48767,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -48081,7 +49041,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -48348,7 +49314,13 @@
      "Truncate Long Description"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -48616,7 +49588,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -48856,7 +49834,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -49114,7 +50098,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -49388,7 +50378,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -49620,7 +50616,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -49860,7 +50862,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -50274,9 +51282,6 @@
     "N": [
      "Sales order number:"
     ],
-    "O": [
-     "through"
-    ],
     "T": [
      "Use this form:"
     ],
@@ -50287,7 +51292,11 @@
      "Type:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -50439,7 +51448,9 @@
    "enter": "Help",
    "escape": "no cancel button",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "OK&O"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -50500,7 +51511,10 @@
    "enter": "Help",
    "escape": "CancelC",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -50670,14 +51684,17 @@
    }
   ],
   "keyboard": {
-   "enter": "PRINTRPT",
+   "enter": "Resets",
    "escape": "Close",
    "mnemonics": {
     "A": [
      "Date:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "PRINTRPT",
+    "Detail&D"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -50728,7 +51745,10 @@
    "enter": "Add",
    "escape": "CancelC",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -51005,9 +52025,6 @@
     "N": [
      "Proposal number:"
     ],
-    "O": [
-     "through"
-    ],
     "T": [
      "Use this form:"
     ],
@@ -51018,7 +52035,11 @@
      "Type:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -51186,7 +52207,10 @@
      "City, ST Zip:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -51663,7 +52687,10 @@
      "Drop Ship"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Save&S",
+    "MBITEMLINE"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -51818,7 +52845,10 @@
      "Transaction ID:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Save&S",
+    "MBITEMLINE"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -51992,7 +53022,10 @@
      "Drop Ship"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Save&S",
+    "MBITEMLINE"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -52190,7 +53223,10 @@
      "Drop Ship"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Save&S",
+    "MBITEMLINE"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -52301,7 +53337,10 @@
      "Reverse Transaction"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Save&S",
+    "MBITEMLINE"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -52781,7 +53820,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -52834,10 +53879,15 @@
    }
   ],
   "keyboard": {
-   "enter": "EDITRV",
+   "enter": "Help",
    "escape": "Close",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "EDITRV",
+    "MBDelete",
+    "RE",
+    "SORTRV"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -53068,12 +54118,10 @@
   "keyboard": {
    "enter": "no default button",
    "escape": "no cancel button",
-   "mnemonics": {
-    "L": [
-     "L"
-    ]
-   },
-   "unlabelled_buttons": [],
+   "mnemonics": {},
+   "unlabelled_buttons": [
+    "&L"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -53166,7 +54214,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Erase",
    "escape": "Close",
    "mnemonics": {
     "A": [
@@ -53179,7 +54227,12 @@
      "Account ID:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "NewEdit",
+    "MBOpen",
+    "PostGL&s",
+    "PRINTRPT"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -53292,7 +54345,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Reconcile",
    "escape": "Close",
    "mnemonics": {
     "A": [
@@ -53305,7 +54358,17 @@
      "Show transactions for:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "NewEdit",
+    "MBSELECT",
+    "SAVEMEM",
+    "REFRSH",
+    "PRINTRPT",
+    "MBERASE",
+    "EVENT",
+    "&t",
+    "SaveFloating&S"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -53407,7 +54470,7 @@
    }
   ],
   "keyboard": {
-   "enter": "FINDNEXT",
+   "enter": "Help",
    "escape": "CANCELC",
    "mnemonics": {
     "F": [
@@ -53417,7 +54480,10 @@
      "Match Case"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "CANCEL&C",
+    "FINDNEXT"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -53619,7 +54685,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Serial",
    "escape": "Close",
    "mnemonics": {
     "A": [
@@ -53644,7 +54710,13 @@
      "Supervisor:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "NewEdit",
+    "MBOpen",
+    "PostGL&S",
+    "mbDelete",
+    "MBReports"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -53747,7 +54819,10 @@
      "Stocking U/M:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -53838,7 +54913,10 @@
      "Number of Stocking Units:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Save&S",
+    "ChangeID&I"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -53911,7 +54989,7 @@
    }
   ],
   "keyboard": {
-   "enter": "SaveAs",
+   "enter": "Help",
    "escape": "Close",
    "mnemonics": {
     "A": [
@@ -53939,7 +55017,10 @@
      "Move Up"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "PostGL&S",
+    "SaveAs"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -53980,7 +55061,10 @@
    "enter": "Help",
    "escape": "CancelC",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -54220,7 +55304,7 @@
    }
   ],
   "keyboard": {
-   "enter": "INVSELCl",
+   "enter": "Transmit",
    "escape": "Close",
    "mnemonics": {
     "A": [
@@ -54234,7 +55318,11 @@
     ]
    },
    "unlabelled_buttons": [
-    "PRINTRPT_SELPAY"
+    "INVSELC&l",
+    "PRINTRPT_SELPAY",
+    "UNCLEAR",
+    "Detail&D",
+    "$"
    ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
@@ -55276,7 +56364,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Help",
    "escape": "Close",
    "mnemonics": {
     "D": [
@@ -55289,7 +56377,15 @@
      "Reverse Transaction"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "NewEdit",
+    "MBList&i",
+    "PostGL&S",
+    "mbDelete",
+    "Recur&U",
+    "MBITEMLINE",
+    "MBReports"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -55557,7 +56653,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Transmit",
    "escape": "Close",
    "mnemonics": {
     "B": [
@@ -55574,7 +56670,18 @@
     ]
    },
    "unlabelled_buttons": [
-    "PRINTFILTER_POSTAGE"
+    "NewEdit",
+    "MBLIST&i",
+    "PostGL&S",
+    "PRINTFILTER_POSTAGE",
+    "MBERASE",
+    "Recur&U",
+    "MBITEMLINE",
+    "mbDetail",
+    "AUH",
+    "MBReports",
+    "MBAttach",
+    "$"
    ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
@@ -55858,7 +56965,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Serial",
    "escape": "Close",
    "mnemonics": {
     "B": [
@@ -55884,7 +56991,21 @@
      "Sales tax:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "NewEdit",
+    "MBList&i",
+    "PostGL&S",
+    "PRINTRPT",
+    "EMAIL",
+    "mbDelete",
+    "MBITEMLINE",
+    "mbDetail",
+    "AUH",
+    "MBReports",
+    "MBAttach",
+    "CCButton&T",
+    "$"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -56232,7 +57353,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Serial",
    "escape": "Close",
    "mnemonics": {
     "A": [
@@ -56252,7 +57373,21 @@
      "Drop ship"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "NewEdit",
+    "MBLIST&i",
+    "PostGL&S",
+    "mbDelete",
+    "Recur&U",
+    "MBITEMLINE",
+    "MBITEMSHIP",
+    "AUH",
+    "TEMPLATE",
+    "MBReports",
+    "MBAttach",
+    "RChev",
+    "RChev"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -56635,7 +57770,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Broadcast",
    "escape": "Close",
    "mnemonics": {
     "C": [
@@ -56662,7 +57797,24 @@
     ]
    },
    "unlabelled_buttons": [
-    "PRINTFILTER_POSTAGE"
+    "NewEdit",
+    "MBLIST&i",
+    "PostGL&S",
+    "PRINTFILTER_POSTAGE",
+    "EMAIL",
+    "MBERASE",
+    "Recur&U",
+    "MBITEMLINE",
+    "MBITEMSHIP",
+    "MBBILL",
+    "AUH",
+    "TEMPLATE",
+    "MBReports",
+    "MBAttach",
+    "RChev",
+    "RChev",
+    "RChev",
+    "RChev"
    ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
@@ -56846,7 +57998,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Jobsj",
    "escape": "Close",
    "mnemonics": {
     "A": [
@@ -56865,7 +58017,18 @@
      "Employee ID:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "NewEdit",
+    "MBList&i",
+    "PostGL&S",
+    "PRINTFILTER",
+    "MBERASE",
+    "AUH",
+    "MBReports",
+    "MBAttach",
+    "RChev",
+    "$"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -57042,7 +58205,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Serial",
    "escape": "Close",
    "mnemonics": {
     "A": [
@@ -57068,7 +58231,12 @@
      "Unit cost:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "NewEdit",
+    "MBList&i",
+    "PostGL&S",
+    "mbDelete"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -57394,7 +58562,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Noten",
    "escape": "Close",
    "mnemonics": {
     "A": [
@@ -57417,7 +58585,20 @@
      "Terms"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "NewEdit",
+    "MBLIST&i",
+    "PostGL&S",
+    "PRINTFILTER",
+    "EMAIL",
+    "mbDelete",
+    "MBITEMLINE",
+    "AUTOFILL",
+    "AUH",
+    "TEMPLATE",
+    "MBReports",
+    "RChev"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -57690,7 +58871,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Noten",
    "escape": "Close",
    "mnemonics": {
     "B": [
@@ -57721,7 +58902,19 @@
      "Sales tax:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "NewEdit",
+    "MBLIST&i",
+    "PostGL&S",
+    "PRINTFILTER",
+    "EMAIL",
+    "mbDelete",
+    "MBITEMLINE",
+    "AUH",
+    "TEMPLATE",
+    "MBReports",
+    "RChev"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -58019,7 +59212,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Noten",
    "escape": "Close",
    "mnemonics": {
     "C": [
@@ -58040,7 +59233,20 @@
      "Sales tax:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "NewEdit",
+    "MBLIST&i",
+    "PostGL&S",
+    "PRINTFILTER",
+    "EMAIL",
+    "mbDelete",
+    "CONVERT&t",
+    "MBITEMLINE",
+    "AUH",
+    "TEMPLATE",
+    "MBReports",
+    "RChev"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -58159,7 +59365,7 @@
    }
   ],
   "keyboard": {
-   "enter": "HelpH",
+   "enter": "no default button",
    "escape": "CancelC",
    "mnemonics": {
     "A": [
@@ -58178,7 +59384,11 @@
      "Next Fiscal Year Accounting Periods"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "OK&O",
+    "Cancel&C",
+    "Help&H"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -58405,14 +59615,18 @@
    }
   ],
   "keyboard": {
-   "enter": "SaveS",
+   "enter": "Help",
    "escape": "Close",
    "mnemonics": {
     "T": [
      "Report Index:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Add&A",
+    "Remove&R",
+    "Save&S"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -58695,7 +59909,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Serial",
    "escape": "Close",
    "mnemonics": {
     "C": [
@@ -58712,8 +59926,18 @@
     ]
    },
    "unlabelled_buttons": [
+    "NewEdit",
+    "MBLIST&i",
+    "PostGL&S",
     "PRINTFILTER_POSTAGE",
-    "MBITEMRETURN"
+    "EMAIL",
+    "MBERASE",
+    "MBITEMLINE",
+    "MBITEMRETURN",
+    "AUH",
+    "MBReports",
+    "RChev",
+    "RChev"
    ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
@@ -58957,7 +60181,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Serial",
    "escape": "Close",
    "mnemonics": {
     "D": [
@@ -58965,7 +60189,16 @@
     ]
    },
    "unlabelled_buttons": [
-    "MBITEMRETURN"
+    "NewEdit",
+    "MBLIST&i",
+    "PostGL&S",
+    "mbDelete",
+    "MBITEMLINE",
+    "MBITEMRETURN",
+    "AUH",
+    "MBReports",
+    "RChev",
+    "RChev"
    ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
@@ -59244,7 +60477,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Noten",
    "escape": "Close",
    "mnemonics": {
     "B": [
@@ -59275,7 +60508,19 @@
      "Sales tax:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "NewEdit",
+    "MBLIST&i",
+    "PostGL&S",
+    "PRINTFILTER",
+    "EMAIL",
+    "mbDelete",
+    "MBITEMLINE",
+    "AUH",
+    "TEMPLATE",
+    "MBReports",
+    "RChev"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -59739,7 +60984,14 @@
      "Item Tax Type:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Save&S",
+    "ChangeID",
+    "mbDetail",
+    "Note&N",
+    "MBReports",
+    "MBAttach"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -59850,7 +61102,9 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Save&S"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -60372,7 +61626,9 @@
      "Payroll Entry"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "CustomDictionary&D"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -60539,7 +61795,10 @@
      "Print on customer statements:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -60760,10 +62019,14 @@
    }
   ],
   "keyboard": {
-   "enter": "MBITEMLINE",
+   "enter": "Help",
    "escape": "CancelC",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O",
+    "MBITEMLINE"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -60811,10 +62074,14 @@
    }
   ],
   "keyboard": {
-   "enter": "MBITEMLINE",
+   "enter": "Help",
    "escape": "CancelC",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O",
+    "MBITEMLINE"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -61504,7 +62771,11 @@
      "Country:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Save&S",
+    "PrintRpt",
+    "EMAIL"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -61727,7 +62998,7 @@
    }
   ],
   "keyboard": {
-   "enter": "ChevronUp",
+   "enter": "Range",
    "escape": "CANCELC",
    "mnemonics": {
     "A": [
@@ -61762,7 +63033,18 @@
      "Service Charges:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "ChevronUp",
+    "ChevronDown",
+    "CANCEL&C",
+    "OK&O",
+    "PrintRpt",
+    "MBCLEAR",
+    "MBBANK",
+    "ACCTRECIMPORT&P",
+    "Detail&D",
+    "MBReports"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -61810,10 +63092,14 @@
    }
   ],
   "keyboard": {
-   "enter": "MBITEMLINE",
+   "enter": "Help",
    "escape": "CancelC",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O",
+    "MBITEMLINE"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -62703,14 +63989,18 @@
    }
   ],
   "keyboard": {
-   "enter": "OptionsP",
+   "enter": "Help",
    "escape": "CancelC",
    "mnemonics": {
     "I": [
      "Copy Information From:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O",
+    "Options&P"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -63799,10 +65089,13 @@
    }
   ],
   "keyboard": {
-   "enter": "OKO",
+   "enter": "Ne",
    "escape": "CancelC",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -64117,7 +65410,7 @@
    }
   ],
   "keyboard": {
-   "enter": "EVENTVV",
+   "enter": "Graph",
    "escape": "Close",
    "mnemonics": {
     "A": [
@@ -64130,7 +65423,19 @@
      "Days Past Due"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "EVENTV&V",
+    "PYMTSL&S",
+    "PRINTRPT",
+    "VendorN",
+    "Detail&D",
+    "CHECK&C",
+    "&0",
+    "&1",
+    "&2",
+    "&3",
+    "&4"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -64316,7 +65621,7 @@
    }
   ],
   "keyboard": {
-   "enter": "OKO",
+   "enter": "Find",
    "escape": "CancelC",
    "mnemonics": {
     "Q": [
@@ -64329,7 +65634,10 @@
      "Unit Cost"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -64417,10 +65725,12 @@
    }
   ],
   "keyboard": {
-   "enter": "SaveS",
+   "enter": "Find",
    "escape": "Close",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Save&S"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -64520,15 +65830,10 @@
   "keyboard": {
    "enter": "Find",
    "escape": "Close",
-   "mnemonics": {
-    "B": [
-     "B"
-    ],
-    "V": [
-     "V"
-    ]
-   },
-   "unlabelled_buttons": [],
+   "mnemonics": {},
+   "unlabelled_buttons": [
+    "Save&S"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -64628,15 +65933,10 @@
   "keyboard": {
    "enter": "Find",
    "escape": "Close",
-   "mnemonics": {
-    "B": [
-     "B"
-    ],
-    "P": [
-     "P"
-    ]
-   },
-   "unlabelled_buttons": [],
+   "mnemonics": {},
+   "unlabelled_buttons": [
+    "Save&S"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -64943,7 +66243,7 @@
    }
   ],
   "keyboard": {
-   "enter": "EVENTVV",
+   "enter": "Graph",
    "escape": "Close",
    "mnemonics": {
     "A": [
@@ -64953,7 +66253,19 @@
      "Display:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "EVENTV&V",
+    "COLLSL&S",
+    "PRINTRPT",
+    "CSTMR",
+    "Detail&D",
+    "COLLET&L",
+    "&0",
+    "&1",
+    "&2",
+    "&3",
+    "&4"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -65166,7 +66478,9 @@
      "Employee ID"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Save&S"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -65397,10 +66711,12 @@
    }
   ],
   "keyboard": {
-   "enter": "SaveS",
+   "enter": "Find",
    "escape": "Close",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Save&S"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -65546,7 +66862,9 @@
     ]
    },
    "unlabelled_buttons": [
-    "Profitability"
+    "PRINTRPT",
+    "NUMERIC",
+    "SSHEET"
    ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
@@ -66665,7 +67983,11 @@
      "Receipt Amount:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O",
+    "CCButton&T"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -67169,7 +68491,11 @@
      "Item Tax Type:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Save&S",
+    "mbDetail",
+    "Note&N"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -67322,7 +68648,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Recuru",
    "escape": "Close",
    "mnemonics": {
     "A": [
@@ -67347,7 +68673,13 @@
      "Event Type:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "NewEdit",
+    "MBOPEN",
+    "Save&S",
+    "mbDelete",
+    "mbDetail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -67415,7 +68747,7 @@
    }
   ],
   "keyboard": {
-   "enter": "EVENTVV",
+   "enter": "Help",
    "escape": "Close",
    "mnemonics": {
     "B": [
@@ -67431,7 +68763,11 @@
      "To:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "EVENTV&V",
+    "PRINTRPT",
+    "FILTER"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -67601,7 +68937,8 @@
     ]
    },
    "unlabelled_buttons": [
-    "CANCELNOMNEMONIC"
+    "CANCELNOMNEMONIC",
+    "OK&O"
    ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
@@ -67990,7 +69327,7 @@
    }
   ],
   "keyboard": {
-   "enter": "INVSELCl",
+   "enter": "CLEAR",
    "escape": "Close",
    "mnemonics": {
     "A": [
@@ -68004,7 +69341,11 @@
     ]
    },
    "unlabelled_buttons": [
-    "PRINTRPT_SELPAY"
+    "INVSELC&l",
+    "PRINTRPT_SELPAY",
+    "UNCLEAR",
+    "Detail&D",
+    "$"
    ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
@@ -68049,7 +69390,9 @@
      "Date Due"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "OK&O"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -68202,7 +69545,7 @@
    }
   ],
   "keyboard": {
-   "enter": "EXPMAR",
+   "enter": "Help",
    "escape": "CancelC",
    "mnemonics": {
     "N": [
@@ -68216,7 +69559,17 @@
      "Consolidate By:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O",
+    "EXPMAR",
+    "REMMAR",
+    "USETIC",
+    "NOBTIC",
+    "UUSEALL",
+    "UNOBALL",
+    "DETAIL&D"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -68319,15 +69672,6 @@
    "mnemonics": {
     "D": [
      "Display Action Items each time a new company is opened"
-    ],
-    "T": [
-     "T"
-    ],
-    "U": [
-     "U"
-    ],
-    "V": [
-     "V"
     ]
    },
    "unlabelled_buttons": [],
@@ -68448,14 +69792,19 @@
    }
   ],
   "keyboard": {
-   "enter": "PRINTRPT",
+   "enter": "Erase",
    "escape": "Close",
    "mnemonics": {
     "A": [
      "Date:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "PRINTRPT",
+    "OPTIONALERT&P",
+    "EMAIL",
+    "EVENTV&V"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -69578,7 +70927,10 @@
     ]
    },
    "unlabelled_buttons": [
-    "PRINTRPT_SELEMP"
+    "PRINTRPT_SELEMP",
+    "UNCLEAR",
+    "Detail&D",
+    "$"
    ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
@@ -69635,7 +70987,10 @@
    "enter": "Help",
    "escape": "CancelC",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -69743,7 +71098,7 @@
    }
   ],
   "keyboard": {
-   "enter": "OKO",
+   "enter": "Help",
    "escape": "CANCELNOMNEMONIC",
    "mnemonics": {
     "B": [
@@ -69775,7 +71130,12 @@
     ]
    },
    "unlabelled_buttons": [
-    "CANCELNOMNEMONIC"
+    "CANCELNOMNEMONIC",
+    "OK&O",
+    "MBITEMLINE",
+    "BlowUp",
+    "BlowUp",
+    "BlowUp"
    ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
@@ -69986,7 +71346,10 @@
    "enter": "Erase",
    "escape": "Close",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "IMPORT&P",
+    "EXPORT&X"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -70098,7 +71461,10 @@
    "enter": "Erase",
    "escape": "Close",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "IMPORT&P",
+    "EXPORT&X"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -70312,7 +71678,16 @@
     "SEPARATOR_BAR",
     "SEPARATOR_BAR",
     "SEPARATOR_BAR",
-    "SEPARATOR_BAR"
+    "SEPARATOR_BAR",
+    "PRINTRPTUNDERLINE&P",
+    "DISPLAY&D",
+    "DSN&D",
+    "OPTN",
+    "COLUMNS2",
+    "FONTS",
+    "MBEXPORTREPORT&N",
+    "STYLES&S",
+    "Copy2&C"
    ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
@@ -70416,7 +71791,7 @@
    }
   ],
   "keyboard": {
-   "enter": "GroupG",
+   "enter": "Erase",
    "escape": "Close",
    "mnemonics": {
     "A": [
@@ -70426,7 +71801,18 @@
      "Report List:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "FinWiz&W",
+    "MMWiz&P",
+    "Group&G",
+    "PRINTRPTUNDERLINE&P",
+    "MM&L",
+    "PRVW&V",
+    "MBEXPORTREPORT&N",
+    "DSN&D",
+    "STYLES&S",
+    "Copy2&C"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -70521,7 +71907,9 @@
      "Report or Financial Statement to Copy:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Copy2&C"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -70666,7 +72054,10 @@
      "Text to Print"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "INSSPEC",
+    "BLOWUP"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -70765,7 +72156,10 @@
      "Column Title Font:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "BLOWUP",
+    "INSSPEC"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -70967,7 +72361,16 @@
      "Ratio"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "BLOWUP",
+    "BLOWUP",
+    "BLOWUP",
+    "BLOWUP",
+    "BLOWUP",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "INSSPEC"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -71126,7 +72529,9 @@
      "Account Range"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "BLOWUP"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -71235,7 +72640,9 @@
      "Total Level"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "BLOWUP"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -71521,7 +72928,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -71787,7 +73200,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -72053,7 +73472,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -72293,7 +73718,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -72528,7 +73959,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -72763,7 +74200,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -72998,7 +74441,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -73233,7 +74682,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -73468,7 +74923,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -73708,7 +75169,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -73943,7 +75410,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -74178,7 +75651,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -74413,7 +75892,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -74648,7 +76133,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -74883,7 +76374,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -75164,7 +76661,13 @@
      "Include Accounts with Zero Amounts"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -75399,7 +76902,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -75634,7 +77143,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -75892,7 +77407,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -76127,7 +77648,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -76362,7 +77889,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -76620,7 +78153,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -76860,7 +78399,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -77100,7 +78645,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -77358,7 +78909,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -77590,7 +79147,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -77756,7 +79319,11 @@
    "enter": "Actions",
    "escape": "Cancel",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -78131,7 +79698,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -78371,7 +79944,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -78656,7 +80235,13 @@
      "Truncate Long Description"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -78922,7 +80507,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -79189,7 +80780,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -79455,7 +81052,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -79718,7 +81321,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -79958,7 +81567,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -80219,7 +81834,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -80478,7 +82099,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -80718,7 +82345,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -80998,7 +82631,13 @@
      "Truncate Long Description"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -81264,7 +82903,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -81531,7 +83176,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -81797,7 +83448,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -82060,7 +83717,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -82300,7 +83963,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -82540,7 +84209,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -82806,7 +84481,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -83083,7 +84764,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -83339,7 +85026,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -83609,7 +85302,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -83844,7 +85543,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -84079,7 +85784,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -84356,7 +86067,13 @@
      "Tax:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -84677,7 +86394,13 @@
      "Include Accounts with Zero Amounts"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -84925,7 +86648,13 @@
      "Include Accounts with Zero Amounts"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -85183,7 +86912,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -85463,7 +87198,13 @@
      "Include Accounts with Zero Amounts"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -85776,7 +87517,13 @@
      "Include Accounts with Zero Amounts"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -86042,7 +87789,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -86308,7 +88061,13 @@
      "Include Accounts with Zero Amounts"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -86574,7 +88333,13 @@
      "Include Accounts with Zero Amounts"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -86850,7 +88615,13 @@
      "Truncate Long Description"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -87108,7 +88879,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -87380,7 +89157,13 @@
      "Truncate Long Description"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -87638,7 +89421,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -87901,7 +89690,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -88159,7 +89954,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -88420,7 +90221,13 @@
      "Truncate Long Description"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -88660,7 +90467,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -88900,7 +90713,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -89140,7 +90959,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -89380,7 +91205,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -89667,7 +91498,13 @@
      "Include Jobs with Zero Amounts"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -89938,7 +91775,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -90178,7 +92021,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -90418,7 +92267,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -90679,7 +92534,13 @@
      "Include Jobs with Zero Amounts"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -90919,7 +92780,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -91239,10 +93106,6 @@
      "Number the first invoice:",
      "Numbered:"
     ],
-    "O": [
-     "through",
-     "through"
-    ],
     "T": [
      "Use this form:"
     ],
@@ -91253,7 +93116,11 @@
      "Type:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -91496,7 +93363,11 @@
      "Type:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -91770,7 +93641,11 @@
      "Type:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -92031,7 +93906,11 @@
      "Zip code:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -92279,7 +94158,11 @@
      "Type:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -92496,7 +94379,11 @@
      "Cash Account:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -92713,7 +94600,11 @@
      "Include purchase orders through:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -92930,7 +94821,11 @@
      "Year:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -93183,7 +95078,11 @@
      "Zip code:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -93400,7 +95299,11 @@
      "Cash account:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -93628,7 +95531,11 @@
      "SUI previously paid this quarter"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -93827,7 +95734,11 @@
      "FUTA deposited for the year:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -94034,7 +95945,11 @@
      "Total deposits for quarter:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -94217,7 +96132,11 @@
      "Filter Range:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -94405,7 +96324,11 @@
      "Filter Range:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -94593,7 +96516,11 @@
      "Use this form:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -94987,7 +96914,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -95254,7 +97187,13 @@
      "Include Jobs with Zero Amounts"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -95536,7 +97475,13 @@
      "Include Jobs with Zero Amounts"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -95785,10 +97730,6 @@
      "Number the first credit memo:",
      "Reprint:"
     ],
-    "O": [
-     "through",
-     "through"
-    ],
     "T": [
      "Use this form:"
     ],
@@ -95799,7 +97740,11 @@
      "Type:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -96039,7 +97984,11 @@
      "Include work tickets from:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -96272,7 +98221,11 @@
      "Year:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -96930,7 +98883,13 @@
      "Truncate Long Description"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -97210,7 +99169,13 @@
      "Truncate Long Description"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -97472,7 +99437,13 @@
      "Truncate Long Description"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -97738,7 +99709,13 @@
      "Truncate Transaction Description"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -98004,7 +99981,13 @@
      "Truncate Transaction Description"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -98270,7 +100253,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -98536,7 +100525,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -98794,7 +100789,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -99058,7 +101059,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -99322,7 +101329,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -99562,7 +101575,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -99797,7 +101816,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -100066,7 +102091,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -100335,7 +102366,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -100603,7 +102640,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -100870,7 +102913,13 @@
      "Truncate Long Description"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -101138,7 +103187,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -101378,7 +103433,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -101636,7 +103697,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -101910,7 +103977,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -102142,7 +104215,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -102382,7 +104461,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -102796,9 +104881,6 @@
     "N": [
      "Sales order number:"
     ],
-    "O": [
-     "through"
-    ],
     "T": [
      "Use this form:"
     ],
@@ -102809,7 +104891,11 @@
      "Type:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -102961,7 +105047,9 @@
    "enter": "Help",
    "escape": "no cancel button",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "OK&O"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -103022,7 +105110,10 @@
    "enter": "Help",
    "escape": "CancelC",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -103192,14 +105283,17 @@
    }
   ],
   "keyboard": {
-   "enter": "PRINTRPT",
+   "enter": "Resets",
    "escape": "Close",
    "mnemonics": {
     "A": [
      "Date:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "PRINTRPT",
+    "Detail&D"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -103250,7 +105344,10 @@
    "enter": "Add",
    "escape": "CancelC",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -103527,9 +105624,6 @@
     "N": [
      "Proposal number:"
     ],
-    "O": [
-     "through"
-    ],
     "T": [
      "Use this form:"
     ],
@@ -103540,7 +105634,11 @@
      "Type:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "RefreshBtn",
+    "blowup",
+    "&Print/E-mail"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -103708,7 +105806,10 @@
      "City, ST Zip:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -104185,7 +106286,10 @@
      "Drop Ship"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Save&S",
+    "MBITEMLINE"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -104340,7 +106444,10 @@
      "Transaction ID:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Save&S",
+    "MBITEMLINE"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -104514,7 +106621,10 @@
      "Drop Ship"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Save&S",
+    "MBITEMLINE"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -104712,7 +106822,10 @@
      "Drop Ship"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Save&S",
+    "MBITEMLINE"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -104823,7 +106936,10 @@
      "Reverse Transaction"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Save&S",
+    "MBITEMLINE"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -105303,7 +107419,13 @@
      "Style:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "SHOWALL&A",
+    "SHOWNONE&N",
+    "MOVEUPF&U",
+    "MOVEDOWNF&D",
+    "BlowUp"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -105356,10 +107478,15 @@
    }
   ],
   "keyboard": {
-   "enter": "EDITRV",
+   "enter": "Help",
    "escape": "Close",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "EDITRV",
+    "MBDelete",
+    "RE",
+    "SORTRV"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -105590,12 +107717,10 @@
   "keyboard": {
    "enter": "no default button",
    "escape": "no cancel button",
-   "mnemonics": {
-    "L": [
-     "L"
-    ]
-   },
-   "unlabelled_buttons": [],
+   "mnemonics": {},
+   "unlabelled_buttons": [
+    "&L"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -105688,7 +107813,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Erase",
    "escape": "Close",
    "mnemonics": {
     "A": [
@@ -105701,7 +107826,12 @@
      "Account ID:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "NewEdit",
+    "MBOpen",
+    "PostGL&s",
+    "PRINTRPT"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -105814,7 +107944,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Reconcile",
    "escape": "Close",
    "mnemonics": {
     "A": [
@@ -105827,7 +107957,17 @@
      "Show transactions for:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "NewEdit",
+    "MBSELECT",
+    "SAVEMEM",
+    "REFRSH",
+    "PRINTRPT",
+    "MBERASE",
+    "EVENT",
+    "&t",
+    "SaveFloating&S"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -105929,7 +108069,7 @@
    }
   ],
   "keyboard": {
-   "enter": "FINDNEXT",
+   "enter": "Help",
    "escape": "CANCELC",
    "mnemonics": {
     "F": [
@@ -105939,7 +108079,10 @@
      "Match Case"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "CANCEL&C",
+    "FINDNEXT"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -106141,7 +108284,7 @@
    }
   ],
   "keyboard": {
-   "enter": "NewEdit",
+   "enter": "Serial",
    "escape": "Close",
    "mnemonics": {
     "A": [
@@ -106166,7 +108309,13 @@
      "Supervisor:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "NewEdit",
+    "MBOpen",
+    "PostGL&S",
+    "mbDelete",
+    "MBReports"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -106269,7 +108418,10 @@
      "Stocking U/M:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -106360,7 +108512,10 @@
      "Number of Stocking Units:"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Save&S",
+    "ChangeID&I"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -106433,7 +108588,7 @@
    }
   ],
   "keyboard": {
-   "enter": "SaveAs",
+   "enter": "Help",
    "escape": "Close",
    "mnemonics": {
     "A": [
@@ -106461,7 +108616,10 @@
      "Move Up"
     ]
    },
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "PostGL&S",
+    "SaveAs"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -106502,7 +108660,10 @@
    "enter": "Help",
    "escape": "CancelC",
    "mnemonics": {},
-   "unlabelled_buttons": [],
+   "unlabelled_buttons": [
+    "Cancel&C",
+    "OK&O"
+   ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },
   "defaults": "gap: template carries no default values",
@@ -106742,7 +108903,7 @@
    }
   ],
   "keyboard": {
-   "enter": "INVSELCl",
+   "enter": "Transmit",
    "escape": "Close",
    "mnemonics": {
     "A": [
@@ -106756,7 +108917,11 @@
     ]
    },
    "unlabelled_buttons": [
-    "PRINTRPT_SELPAY"
+    "INVSELC&l",
+    "PRINTRPT_SELPAY",
+    "UNCLEAR",
+    "Detail&D",
+    "$"
    ],
    "source": "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
   },

@@ -42,11 +42,24 @@ def mnemonic(text):
 
 
 CAPTIONED = {"STATIC", "CPTCHECKBOX", "ABD_CHECK", "BUTTON"}
+CAPTION_WORDS = {
+    "close", "help", "ok", "new", "save", "delete", "print", "cancel", "list", "post",
+    "reports", "add", "edit", "done", "next", "back", "finish", "yes", "no", "apply",
+    "search", "find", "clear", "lookup", "zoom", "undo", "view", "refresh", "select",
+    "copy", "up", "down", "enable", "disable", "apply", "restore", "remove",
+}
 
 
 def drawn_label(text):
     """True when the template text is a caption rather than a resource name."""
-    return bool(text) and (" " in text or ":" in text or "&" in text or len(text) < 12)
+    plain = text.replace("&", "").strip()
+    if not plain:
+        return False
+    if " " in plain or ":" in plain or plain.lower() in CAPTION_WORDS:
+        return True
+    # A resource name such as NewEdit or PostGLS has capitals after the first
+    # letter; a caption such as Close or Cancel does not.
+    return plain[0].isupper() and plain[1:].islower()
 
 
 def keyboard(controls):
