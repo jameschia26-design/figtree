@@ -20,11 +20,6 @@ struct MenuItem {
     items: Vec<MenuItem>,
 }
 
-#[derive(Debug, Clone, Deserialize)]
-struct Menu {
-    items: Vec<MenuItem>,
-}
-
 /// The seven navigation centres, in the order the reference shell shows them.
 const NAV: [&str; 7] = [
     "Business Status",
@@ -138,7 +133,7 @@ fn load_menus() -> Vec<MenuItem> {
 impl eframe::App for Shell {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         egui::TopBottomPanel::top("menubar").show(ctx, |ui| {
-            egui::menu::bar(ui, |ui| {
+            egui::MenuBar::new().ui(ui, |ui| {
                 let mut open: Option<String> = None;
                 for top in &self.menus {
                     ui.menu_button(clean(&top.text), |ui| {
@@ -204,7 +199,10 @@ impl Shell {
             self.open_trial_balance();
             return;
         }
-        if let Some((_, id)) = SCREENS.iter().find(|(l, _)| plain.starts_with(l.trim_end_matches("...")) || plain == *l) {
+        if let Some((_, id)) = SCREENS
+            .iter()
+            .find(|(l, _)| plain.starts_with(l.trim_end_matches("...")) || plain == *l)
+        {
             if self.windows.iter().any(|w| w.title == title_of(id)) {
                 return;
             }
@@ -228,10 +226,30 @@ impl Shell {
 impl Shell {
     fn open_trial_balance(&mut self) {
         let cols = vec![
-            Column { title: "ID".into(), width: 10, align: figtree_reports::Align::Left, money: false },
-            Column { title: "Description".into(), width: 30, align: figtree_reports::Align::Left, money: false },
-            Column { title: "Debit".into(), width: 14, align: figtree_reports::Align::Right, money: true },
-            Column { title: "Credit".into(), width: 14, align: figtree_reports::Align::Right, money: true },
+            Column {
+                title: "ID".into(),
+                width: 10,
+                align: figtree_reports::Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Description".into(),
+                width: 30,
+                align: figtree_reports::Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Debit".into(),
+                width: 14,
+                align: figtree_reports::Align::Right,
+                money: true,
+            },
+            Column {
+                title: "Credit".into(),
+                width: 14,
+                align: figtree_reports::Align::Right,
+                money: true,
+            },
         ];
         let chart = self.db.chart().unwrap_or_default();
         let entries = self.db.journals().unwrap_or_default();
@@ -243,7 +261,8 @@ impl Shell {
             &cols,
             &rows,
         );
-        self.windows.retain(|w| w.title != "General Ledger Trial Balance");
+        self.windows
+            .retain(|w| w.title != "General Ledger Trial Balance");
         self.windows.push(OpenWindow {
             title: "General Ledger Trial Balance".into(),
             body: Body::Report(page.lines),
@@ -272,9 +291,14 @@ fn demo_company() -> figtree_store::CompanyDb {
     for (n, d, k) in [
         ("1000", "Synthetic Cash", AccountType::Cash),
         ("3000", "Synthetic Capital", AccountType::EquityDoesntClose),
-        ("3100", "Synthetic Retained Earnings", AccountType::EquityRetainedEarnings),
+        (
+            "3100",
+            "Synthetic Retained Earnings",
+            AccountType::EquityRetainedEarnings,
+        ),
     ] {
-        db.add_account(&Chart::new_account(n, d, k)).expect("account");
+        db.add_account(&Chart::new_account(n, d, k))
+            .expect("account");
     }
     let entry = JournalEntry {
         id: uuid::Uuid::new_v4(),
@@ -284,8 +308,16 @@ fn demo_company() -> figtree_store::CompanyDb {
         description: "Synthetic funding".into(),
         reversing: false,
         rows: vec![
-            JournalRow::debit("1000", "Synthetic funding", Cents::from_str_amount("1250.00").unwrap()),
-            JournalRow::credit("3000", "Synthetic funding", Cents::from_str_amount("1250.00").unwrap()),
+            JournalRow::debit(
+                "1000",
+                "Synthetic funding",
+                Cents::from_str_amount("1250.00").unwrap(),
+            ),
+            JournalRow::credit(
+                "3000",
+                "Synthetic funding",
+                Cents::from_str_amount("1250.00").unwrap(),
+            ),
         ],
         posted: true,
     };

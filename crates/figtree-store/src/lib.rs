@@ -106,14 +106,19 @@ impl CompanyDb {
         )?;
         let found: i64 = self
             .conn
-            .query_row("SELECT value FROM meta WHERE key='schema_version'", [], |r| {
-                r.get::<_, String>(0)
-            })
+            .query_row(
+                "SELECT value FROM meta WHERE key='schema_version'",
+                [],
+                |r| r.get::<_, String>(0),
+            )
             .ok()
             .and_then(|v| v.parse().ok())
             .unwrap_or(0);
         if found > SCHEMA_VERSION {
-            return Err(StoreError::SchemaTooNew { found, expected: SCHEMA_VERSION });
+            return Err(StoreError::SchemaTooNew {
+                found,
+                expected: SCHEMA_VERSION,
+            });
         }
         if found < SCHEMA_VERSION {
             let tx = self.conn.unchecked_transaction()?;
@@ -167,7 +172,9 @@ impl CompanyDb {
     }
 
     pub fn company_name(&self) -> Result<String, StoreError> {
-        Ok(self.conn.query_row("SELECT name FROM company LIMIT 1", [], |r| r.get(0))?)
+        Ok(self
+            .conn
+            .query_row("SELECT name FROM company LIMIT 1", [], |r| r.get(0))?)
     }
 
     pub fn add_account(&mut self, account: &Account) -> Result<(), StoreError> {
@@ -268,7 +275,8 @@ impl CompanyDb {
         let mut stmt = self.conn.prepare(
             "SELECT id,date,year,month,reference,description,reversing,posted FROM journal ORDER BY date, id",
         )?;
-        let heads: Vec<(String, String, i32, u8, String, String, bool, bool)> = stmt
+        type Head = (String, String, i32, u8, String, String, bool, bool);
+        let heads: Vec<Head> = stmt
             .query_map([], |r| {
                 Ok((
                     r.get(0)?,
@@ -314,15 +322,24 @@ impl CompanyDb {
     }
 
     pub fn audit_count(&self) -> Result<i64, StoreError> {
-        Ok(self.conn.query_row("SELECT count(*) FROM audit", [], |r| r.get(0))?)
+        Ok(self
+            .conn
+            .query_row("SELECT count(*) FROM audit", [], |r| r.get(0))?)
     }
 
     pub fn change_count(&self) -> Result<i64, StoreError> {
-        Ok(self.conn.query_row("SELECT count(*) FROM change_log", [], |r| r.get(0))?)
+        Ok(self
+            .conn
+            .query_row("SELECT count(*) FROM change_log", [], |r| r.get(0))?)
     }
 }
 
-fn audit(tx: &rusqlite::Transaction<'_>, action: &str, subject: &str, detail: &str) -> Result<(), StoreError> {
+fn audit(
+    tx: &rusqlite::Transaction<'_>,
+    action: &str,
+    subject: &str,
+    detail: &str,
+) -> Result<(), StoreError> {
     tx.execute(
         "INSERT INTO audit(action,subject,detail) VALUES(?1,?2,?3)",
         params![action, subject, detail],
@@ -337,12 +354,21 @@ mod tests {
 
     fn company() -> CompanyDb {
         let mut db = CompanyDb::open_memory().unwrap();
-        db.create_company("SYNTHETIC PARITY FIXTURE", &PeriodSettings::new(1, Period::new(2026, 12)), true, true)
-            .unwrap();
+        db.create_company(
+            "SYNTHETIC PARITY FIXTURE",
+            &PeriodSettings::new(1, Period::new(2026, 12)),
+            true,
+            true,
+        )
+        .unwrap();
         for (n, d, k) in [
             ("1000", "Synthetic Cash", AccountType::Cash),
             ("3000", "Synthetic Capital", AccountType::EquityDoesntClose),
-            ("3100", "Synthetic Retained Earnings", AccountType::EquityRetainedEarnings),
+            (
+                "3100",
+                "Synthetic Retained Earnings",
+                AccountType::EquityRetainedEarnings,
+            ),
         ] {
             db.add_account(&Chart::new_account(n, d, k)).unwrap();
         }
@@ -360,12 +386,25 @@ mod tests {
             description: "Synthetic funding".into(),
             reversing: false,
             rows: vec![
-                JournalRow::debit("1000", "Synthetic funding", Cents::from_str_amount("1250.00").unwrap()),
-                JournalRow::credit("3000", "Synthetic funding", Cents::from_str_amount("1250.00").unwrap()),
+                JournalRow::debit(
+                    "1000",
+                    "Synthetic funding",
+                    Cents::from_str_amount("1250.00").unwrap(),
+                ),
+                JournalRow::credit(
+                    "3000",
+                    "Synthetic funding",
+                    Cents::from_str_amount("1250.00").unwrap(),
+                ),
             ],
             posted: true,
         };
-        validate(&entry, &db.chart().unwrap(), &PeriodSettings::new(1, Period::new(2026, 12))).unwrap();
+        validate(
+            &entry,
+            &db.chart().unwrap(),
+            &PeriodSettings::new(1, Period::new(2026, 12)),
+        )
+        .unwrap();
         db.save_journal(&entry).unwrap();
         let loaded = db.journals().unwrap();
         assert_eq!(loaded.len(), 1);

@@ -148,13 +148,7 @@ fn z_key(c: &Control) -> (u8, u32) {
 
 fn draw_control(painter: &egui::Painter, p: &Palette, c: &Control, r: egui::Rect, scale: f32) {
     let label = |r: egui::Rect, align: egui::Align2| {
-        painter.text(
-            align.pos_in_rect(&r),
-            align,
-            &c.text,
-            font(scale),
-            p.text,
-        );
+        painter.text(align.pos_in_rect(&r), align, &c.text, font(scale), p.text);
     };
     let raised = |r: egui::Rect| {
         painter.rect_filled(r, 0.0, p.face);
@@ -183,8 +177,7 @@ fn draw_control(painter: &egui::Painter, p: &Palette, c: &Control, r: egui::Rect
     let is_checkbox = class == "CPTCheckbox" || class == "ABD_Check";
 
     if class.to_ascii_uppercase().contains("BUTTON") {
-        let is_check = c.style & 0x0000_000F == 0x0000_0002
-            || c.style & 0x0000_000F == 0x0000_0003;
+        let is_check = c.style & 0x0000_000F == 0x0000_0002 || c.style & 0x0000_000F == 0x0000_0003;
         if is_check {
             let g = egui::Rect::from_min_size(r.min, egui::vec2(r.height(), r.height()));
             sunken(g);
@@ -250,10 +243,10 @@ fn draw_control(painter: &egui::Painter, p: &Palette, c: &Control, r: egui::Rect
             );
         }
         "Button" => {
-            let is_check = c.style & 0x0000_000F == 0x0000_0002
-                || c.style & 0x0000_000F == 0x0000_0003;
-            let is_radio = c.style & 0x0000_000F == 0x0000_0004
-                || c.style & 0x0000_000F == 0x0000_0009;
+            let is_check =
+                c.style & 0x0000_000F == 0x0000_0002 || c.style & 0x0000_000F == 0x0000_0003;
+            let is_radio =
+                c.style & 0x0000_000F == 0x0000_0004 || c.style & 0x0000_000F == 0x0000_0009;
             if is_check || is_radio {
                 // Glyph box then caption, caption is the control text.
                 let g = egui::Rect::from_min_size(r.min, egui::vec2(r.height(), r.height()));
@@ -263,7 +256,10 @@ fn draw_control(painter: &egui::Painter, p: &Palette, c: &Control, r: egui::Rect
                 } else {
                     sunken(g);
                     painter.line_segment(
-                        [g.left_top() + g.size() * 0.2, g.left_bottom() + g.size() * 0.2],
+                        [
+                            g.left_top() + g.size() * 0.2,
+                            g.left_bottom() + g.size() * 0.2,
+                        ],
                         (1.5, p.text),
                     );
                 }
@@ -298,13 +294,7 @@ fn draw_control(painter: &egui::Painter, p: &Palette, c: &Control, r: egui::Rect
                 egui::Align2::LEFT_TOP
             };
             let text = c.text.replace('&', "");
-            painter.text(
-                align.pos_in_rect(&r),
-                align,
-                &text,
-                font(scale),
-                p.text,
-            );
+            painter.text(align.pos_in_rect(&r), align, &text, font(scale), p.text);
         }
         "ComboBox" => {
             sunken(r);

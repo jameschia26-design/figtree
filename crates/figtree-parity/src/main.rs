@@ -30,7 +30,7 @@ fn main() -> ExitCode {
 
 fn run() -> Result<ExitCode> {
     let mut args = std::env::args().skip(1);
-    let cmd = args.next().unwrap_or_else(|| usage());
+    let cmd = args.next().unwrap_or_else(usage);
     let rest: Vec<String> = args.collect();
     match cmd.as_str() {
         "diff" => {
@@ -43,8 +43,7 @@ fn run() -> Result<ExitCode> {
             };
             let crop = match flag(&rest, "--crop") {
                 Some(c) => {
-                    let p: Vec<u32> =
-                        c.split(',').filter_map(|n| n.trim().parse().ok()).collect();
+                    let p: Vec<u32> = c.split(',').filter_map(|n| n.trim().parse().ok()).collect();
                     anyhow::ensure!(p.len() == 4, "--crop needs x,y,w,h");
                     Some((p[0], p[1], p[2], p[3]))
                 }
@@ -186,7 +185,14 @@ fn align(a_path: &str, b_path: &str) -> Result<Align> {
             while x <= bw - sw {
                 let mae = window_mae(&a, &b, scale, x, y);
                 if best.as_ref().is_none_or(|b| mae < b.mae) {
-                    best = Some(Align { scale, x, y, iw: aw, ih: ah, mae });
+                    best = Some(Align {
+                        scale,
+                        x,
+                        y,
+                        iw: aw,
+                        ih: ah,
+                        mae,
+                    });
                 }
                 x += 8;
             }
@@ -209,7 +215,14 @@ fn align(a_path: &str, b_path: &str) -> Result<Align> {
                 }
                 let mae = window_mae(&a, &b, s, x, y);
                 if mae < best.mae {
-                    best = Align { scale: s, x, y, iw: aw, ih: ah, mae };
+                    best = Align {
+                        scale: s,
+                        x,
+                        y,
+                        iw: aw,
+                        ih: ah,
+                        mae,
+                    };
                 }
             }
         }
@@ -248,7 +261,9 @@ fn window_mae(a: &image::GrayImage, b: &image::GrayImage, scale: f32, ox: i32, o
 fn compare_controls(spec: &str, id: &str, inventory: &str) -> Result<ExitCode> {
     let spec_raw = std::fs::read_to_string(spec)?;
     let all: serde_json::Value = serde_json::from_str(&spec_raw)?;
-    let dlg = all.get(id).with_context(|| format!("dialog {id} not in {spec}"))?;
+    let dlg = all
+        .get(id)
+        .with_context(|| format!("dialog {id} not in {spec}"))?;
     let want: Vec<(u64, i64, i64, i64, i64)> = dlg["controls"]
         .as_array()
         .context("controls")?

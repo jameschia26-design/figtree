@@ -147,8 +147,7 @@ impl Chart {
         if self.get(&account.number).is_some() {
             return Err(ChartError::Duplicate(account.number));
         }
-        if account.kind == AccountType::EquityRetainedEarnings
-            && self.retained_earnings().is_some()
+        if account.kind == AccountType::EquityRetainedEarnings && self.retained_earnings().is_some()
         {
             return Err(ChartError::RetainedEarningsExists);
         }
@@ -157,11 +156,7 @@ impl Chart {
         Ok(())
     }
 
-    pub fn new_account(
-        number: &str,
-        description: &str,
-        kind: AccountType,
-    ) -> Account {
+    pub fn new_account(number: &str, description: &str, kind: AccountType) -> Account {
         Account {
             id: Uuid::new_v4(),
             number: number.trim().to_string(),
@@ -194,10 +189,13 @@ mod tests {
     fn only_one_retained_earnings_account_is_allowed() {
         let mut chart = Chart::default();
         chart
-            .add(Chart::new_account("3100", "Retained Earnings", AccountType::EquityRetainedEarnings))
+            .add(Chart::new_account(
+                "3100",
+                "Retained Earnings",
+                AccountType::EquityRetainedEarnings,
+            ))
             .unwrap();
-        let second =
-            Chart::new_account("3200", "Another", AccountType::EquityRetainedEarnings);
+        let second = Chart::new_account("3200", "Another", AccountType::EquityRetainedEarnings);
         assert_eq!(chart.add(second), Err(ChartError::RetainedEarningsExists));
     }
 

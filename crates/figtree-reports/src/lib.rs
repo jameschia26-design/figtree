@@ -44,7 +44,12 @@ impl Column {
     /// two-decimal, matching the reference report output.
     pub fn from_view(field: &ViewField) -> Self {
         let money = matches!(field.r#type.as_str(), "REAL_2" | "DECIMAL" | "MONEY");
-        let width = field.width.trim().parse::<usize>().unwrap_or(12).clamp(4, 60);
+        let width = field
+            .width
+            .trim()
+            .parse::<usize>()
+            .unwrap_or(12)
+            .clamp(4, 60);
         Self {
             title: field.title.clone(),
             width,
@@ -77,7 +82,11 @@ pub fn render_text(
     rows: &[Vec<String>],
 ) -> ReportPage {
     let mut lines = Vec::new();
-    let width: usize = columns.iter().map(|c| c.width + 1).sum::<usize>().saturating_sub(1);
+    let width: usize = columns
+        .iter()
+        .map(|c| c.width + 1)
+        .sum::<usize>()
+        .saturating_sub(1);
     let centre = |text: &str| {
         let pad = width.saturating_sub(text.chars().count()) / 2;
         format!("{}{}", " ".repeat(pad), text)
@@ -86,7 +95,10 @@ pub fn render_text(
     lines.push(centre(title));
     lines.push(centre(period));
     lines.push(String::new());
-    lines.push(join_row(columns, &columns.iter().map(|c| c.title.clone()).collect::<Vec<_>>()));
+    lines.push(join_row(
+        columns,
+        &columns.iter().map(|c| c.title.clone()).collect::<Vec<_>>(),
+    ));
     lines.push("-".repeat(width));
     for row in rows {
         lines.push(join_row(columns, row));
@@ -166,10 +178,26 @@ mod tests {
     #[test]
     fn money_columns_are_right_aligned_and_formatted() {
         let cols = vec![
-            Column { title: "Account".into(), width: 8, align: Align::Left, money: false },
-            Column { title: "Debit".into(), width: 12, align: Align::Right, money: true },
+            Column {
+                title: "Account".into(),
+                width: 8,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Debit".into(),
+                width: 12,
+                align: Align::Right,
+                money: true,
+            },
         ];
-        let page = render_text("SYNTHETIC PARITY FIXTURE", "General Ledger Trial Balance", "As of Dec 31, 2026", &cols, &[vec!["1000".into(), "1250.00".into()]]);
+        let page = render_text(
+            "SYNTHETIC PARITY FIXTURE",
+            "General Ledger Trial Balance",
+            "As of Dec 31, 2026",
+            &cols,
+            &[vec!["1000".into(), "1250.00".into()]],
+        );
         let row = page.lines.last().unwrap();
         assert!(row.ends_with("1,250.00"), "{row}");
         assert_eq!(row.find("1000"), Some(0));
@@ -178,8 +206,20 @@ mod tests {
     #[test]
     fn trial_balance_rows_match_the_company_ledger() {
         let mut chart = Chart::default();
-        chart.add(Chart::new_account("1000", "Synthetic Cash", AccountType::Cash)).unwrap();
-        chart.add(Chart::new_account("3000", "Synthetic Capital", AccountType::EquityDoesntClose)).unwrap();
+        chart
+            .add(Chart::new_account(
+                "1000",
+                "Synthetic Cash",
+                AccountType::Cash,
+            ))
+            .unwrap();
+        chart
+            .add(Chart::new_account(
+                "3000",
+                "Synthetic Capital",
+                AccountType::EquityDoesntClose,
+            ))
+            .unwrap();
         let entry = JournalEntry {
             id: Uuid::new_v4(),
             date: "12/05/26".into(),
@@ -188,8 +228,16 @@ mod tests {
             description: "Synthetic funding".into(),
             reversing: false,
             rows: vec![
-                JournalRow::debit("1000", "funding", Cents::from_str_amount("1250.00").unwrap()),
-                JournalRow::credit("3000", "funding", Cents::from_str_amount("1250.00").unwrap()),
+                JournalRow::debit(
+                    "1000",
+                    "funding",
+                    Cents::from_str_amount("1250.00").unwrap(),
+                ),
+                JournalRow::credit(
+                    "3000",
+                    "funding",
+                    Cents::from_str_amount("1250.00").unwrap(),
+                ),
             ],
             posted: true,
         };

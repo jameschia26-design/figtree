@@ -64,7 +64,7 @@ impl Cents {
         let mut out = String::new();
         let digits = whole.to_string();
         for (i, ch) in digits.chars().enumerate() {
-            if i > 0 && (digits.len() - i) % 3 == 0 {
+            if i > 0 && (digits.len() - i).is_multiple_of(3) {
                 out.push(',');
             }
             out.push(ch);
@@ -123,17 +123,32 @@ mod tests {
 
     #[test]
     fn parses_and_formats_like_peachtree() {
-        assert_eq!(Cents::from_str_amount("1250").unwrap().display(), "1,250.00");
-        assert_eq!(Cents::from_str_amount("1250.5").unwrap().display(), "1,250.50");
+        assert_eq!(
+            Cents::from_str_amount("1250").unwrap().display(),
+            "1,250.00"
+        );
+        assert_eq!(
+            Cents::from_str_amount("1250.5").unwrap().display(),
+            "1,250.50"
+        );
         assert_eq!(Cents::from_str_amount("0.07").unwrap().display(), "0.07");
-        assert_eq!(Cents::from_str_amount("-1,234.56").unwrap().display(), "-1,234.56");
+        assert_eq!(
+            Cents::from_str_amount("-1,234.56").unwrap().display(),
+            "-1,234.56"
+        );
         assert_eq!(Cents::from_str_amount(".5").unwrap().display(), "0.50");
-        assert_eq!(Cents::from_str_amount("1000000").unwrap().display(), "1,000,000.00");
+        assert_eq!(
+            Cents::from_str_amount("1000000").unwrap().display(),
+            "1,000,000.00"
+        );
     }
 
     #[test]
     fn rejects_bad_amounts() {
-        assert_eq!(Cents::from_str_amount("1.234"), Err(MoneyError::TooManyDecimals));
+        assert_eq!(
+            Cents::from_str_amount("1.234"),
+            Err(MoneyError::TooManyDecimals)
+        );
         assert_eq!(Cents::from_str_amount("abc"), Err(MoneyError::Invalid));
         assert_eq!(Cents::from_str_amount(""), Err(MoneyError::Empty));
     }

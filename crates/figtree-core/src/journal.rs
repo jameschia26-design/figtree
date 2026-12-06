@@ -94,7 +94,11 @@ pub fn company_can_save(chart: &Chart) -> Result<(), PostError> {
     }
 }
 
-pub fn validate(entry: &JournalEntry, chart: &Chart, periods: &PeriodSettings) -> Result<(), PostError> {
+pub fn validate(
+    entry: &JournalEntry,
+    chart: &Chart,
+    periods: &PeriodSettings,
+) -> Result<(), PostError> {
     company_can_save(chart)?;
     if entry.rows.is_empty() {
         return Err(PostError::Empty);
@@ -104,7 +108,9 @@ pub fn validate(entry: &JournalEntry, chart: &Chart, periods: &PeriodSettings) -
         return Err(PostError::OutOfBalance(oob));
     }
     if !periods.is_open(entry.period) {
-        return Err(PostError::Period(PeriodError::Closed { period: entry.period }));
+        return Err(PostError::Period(PeriodError::Closed {
+            period: entry.period,
+        }));
     }
     for row in &entry.rows {
         let account = chart
@@ -181,7 +187,11 @@ mod tests {
     fn company() -> (Chart, PeriodSettings) {
         let mut chart = Chart::default();
         chart
-            .add(Chart::new_account("1000", "Synthetic Cash", AccountType::Cash))
+            .add(Chart::new_account(
+                "1000",
+                "Synthetic Cash",
+                AccountType::Cash,
+            ))
             .unwrap();
         chart
             .add(Chart::new_account(
@@ -203,8 +213,16 @@ mod tests {
             description: "Synthetic funding".into(),
             reversing: false,
             rows: vec![
-                JournalRow::debit("1000", "Synthetic funding", Cents::from_str_amount("1250.00").unwrap()),
-                JournalRow::credit("3000", "Synthetic funding", Cents::from_str_amount("1250.00").unwrap()),
+                JournalRow::debit(
+                    "1000",
+                    "Synthetic funding",
+                    Cents::from_str_amount("1250.00").unwrap(),
+                ),
+                JournalRow::credit(
+                    "3000",
+                    "Synthetic funding",
+                    Cents::from_str_amount("1250.00").unwrap(),
+                ),
             ],
             posted: false,
         }

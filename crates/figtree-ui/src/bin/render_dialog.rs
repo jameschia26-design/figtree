@@ -20,7 +20,9 @@ fn main() -> anyhow::Result<()> {
             "--id" => id = args.next().expect("--id value"),
             "--out" => out = PathBuf::from(args.next().expect("--out value")),
             "--scale" => scale = args.next().expect("--scale value").parse()?,
-            "--inventory" => inventory = Some(PathBuf::from(args.next().expect("--inventory value"))),
+            "--inventory" => {
+                inventory = Some(PathBuf::from(args.next().expect("--inventory value")))
+            }
             "--all" => all = true,
             other => anyhow::bail!("unknown argument {other}"),
         }

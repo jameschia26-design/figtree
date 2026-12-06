@@ -5,7 +5,7 @@ edition.workspace = true
 license.workspace = true
 
 [dependencies]
-eframe = { version = "0.32", default-features = false, features = ["glow", "default_fonts", "wayland", "x11"] }
+eframe = { version = "0.32", default-features = false, features = ["glow", "default_fonts", "wayland", "x11", "accesskit"] }
 egui = "0.32"
 figtree-core = { path = "../figtree-core" }
 figtree-reports = { path = "../figtree-reports" }

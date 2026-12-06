@@ -14,7 +14,10 @@ pub struct Period {
 
 impl Period {
     pub fn new(year: i32, month: u8) -> Self {
-        Self { year: FiscalYear(year), month }
+        Self {
+            year: FiscalYear(year),
+            month,
+        }
     }
 }
 
