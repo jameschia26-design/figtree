@@ -142,6 +142,71 @@ enum Body {
     Entry(entry::EntryState),
     Report(Vec<String>),
     List(ListState),
+    Restore(RestoreState),
+}
+
+/// The Restore Wizard as the shell holds it: the wizard itself plus the path
+/// the operator typed.
+pub struct RestoreState {
+    pub path: String,
+    pub wizard: restore::RestoreWizard,
+    pub error: Option<String>,
+}
+
+impl Default for RestoreState {
+    fn default() -> Self {
+        Self {
+            path: String::new(),
+            wizard: restore::RestoreWizard::default(),
+            error: None,
+        }
+    }
+}
+
+fn draw_restore(ui: &mut egui::Ui, state: &mut RestoreState) {
+    ui.heading(state.wizard.step().title());
+    ui.horizontal(|ui| {
+        ui.label("Backup file:");
+        ui.text_edit_singleline(&mut state.path);
+    });
+    if ui.button("Open backup").clicked() {
+        state.error = None;
+        match restore::read_backup(std::path::Path::new(state.path.trim())) {
+            Ok(companies) => {
+                let path = state.path.trim().to_string();
+                state.wizard.set_backup(&path, companies);
+            }
+            Err(e) => state.error = Some(e.to_string()),
+        }
+    }
+    if let Some(error) = &state.error {
+        ui.colored_label(egui::Color32::RED, error);
+    }
+    let selected_name = state.wizard.selected().map(|c| c.name.clone());
+    let mut pick: Option<usize> = None;
+    for (i, company) in state.wizard.companies().iter().enumerate() {
+        let selected = selected_name.as_deref() == Some(company.name.as_str());
+        let label = format!("{} ({})", company.name, company.period);
+        if ui.selectable_label(selected, label).clicked() {
+            pick = Some(i);
+        }
+    }
+    if let Some(i) = pick {
+        state.wizard.select(i);
+    }
+    ui.separator();
+    ui.horizontal(|ui| {
+        if ui.button("Back").clicked() {
+            state.wizard.back();
+        }
+        if ui.button("Next").clicked() {
+            match state.wizard.advance() {
+                Ok(_) => state.error = None,
+                Err(e) => state.error = Some(e.to_string()),
+            }
+        }
+    });
+    ui.label(state.wizard.summary());
 }
 
 /// Stock reports the shell can build from the posted journal.
@@ -482,6 +547,7 @@ impl eframe::App for Shell {
                         }
                     }
                     Body::List(list) => draw_list(ui, list),
+                    Body::Restore(state) => draw_restore(ui, state),
                 });
             w.open = open;
         }
@@ -550,6 +616,18 @@ impl Shell {
 
     fn open_screen(&mut self, label: &str) {
         let plain = trim_label(label);
+        if plain.eq_ignore_ascii_case("Restore") {
+            if self.windows.iter().any(|w| w.title == "Restore" && w.open) {
+                return;
+            }
+            self.windows.push(OpenWindow {
+                title: "Restore".to_string(),
+                body: Body::Restore(RestoreState::default()),
+                open: true,
+            });
+            self.status.message = "Restore: choose a backup file".to_string();
+            return;
+        }
         if let Some(kind) = ReportKind::from_label(plain) {
             self.open_report(kind);
             return;

@@ -5,7 +5,15 @@
    "text": "File",
    "kind": "submenu",
    "captured": false,
-   "items": []
+   "items": [
+    {
+     "text": "Restore...",
+     "kind": "item",
+     "captured": false,
+     "source": "help-derived: the reference's File menu holds Restore; not yet transcribed from a capture",
+     "items": []
+    }
+   ]
   },
   {
    "text": "Edit",
