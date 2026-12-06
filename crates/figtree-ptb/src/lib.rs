@@ -1,0 +1,526 @@
+//! Read-only reader for Peachtree `.ptb` backup containers.
+//!
+//! A `.ptb` is a plain ZIP of Btrieve `.DAT` files, forms and reports. This
+//! crate opens the container, reads the page layout of each `.DAT`, and
+//! decodes the records as far as `spec/ptb-format.md` documents it. Anything
+//! not proven there fails closed: no guess is ever reported as data.
+//!
+//! The importer never writes to the source file: everything is read into
+//! memory, and only counts and mapped fields leave this crate.
+
+use std::collections::BTreeMap;
+use std::fmt;
+
+/// Bytes at the start of every `.DAT` file.
+pub const FILE_MAGIC: [u8; 2] = [0x46, 0x43];
+/// Btrieve page header length in bytes.
+pub const PAGE_HEADER_LEN: usize = 16;
+/// Slot-table entry meaning "free slot".
+pub const FREE_SLOT: u16 = 0xffff;
+/// Offset of the page-size word inside the file header.
+const PAGE_SIZE_AT: usize = 42;
+
+#[derive(Debug)]
+pub enum PtbError {
+    Io(std::io::Error),
+    Zip(String),
+    UnknownContainer,
+    BadFile(&'static str),
+    BadPage(&'static str),
+    UnknownPageSize(u16),
+}
+
+impl fmt::Display for PtbError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Io(e) => write!(f, "io: {e}"),
+            PtbError::Zip(m) => write!(f, "zip: {m}"),
+            Self::UnknownContainer => write!(f, "not a .ptb container"),
+            Self::BadFile(m) => write!(f, "bad file: {m}"),
+            Self::BadPage(m) => write!(f, "bad page: {m}"),
+            Self::UnknownPageSize(v) => write!(f, "unknown page size {v}"),
+        }
+    }
+}
+
+impl std::error::Error for PtbError {}
+
+impl From<std::io::Error> for PtbError {
+    fn from(e: std::io::Error) -> Self {
+        Self::Io(e)
+    }
+}
+
+/// A `.ptb` container: the members it holds, decompressed in memory.
+pub struct Ptb {
+    members: BTreeMap<String, Vec<u8>>,
+}
+
+impl Ptb {
+    pub fn open(path: &std::path::Path) -> Result<Self, PtbError> {
+        let file = std::fs::File::open(path)?;
+        let mut zip = zip::ZipArchive::new(file).map_err(|e| PtbError::Zip(e.to_string()))?;
+        let mut members = BTreeMap::new();
+        for i in 0..zip.len() {
+            let mut entry = zip.by_index(i).map_err(|e| PtbError::Zip(e.to_string()))?;
+            let name = entry.name().to_string();
+            let mut data = Vec::with_capacity(entry.size() as usize);
+            std::io::Read::read_to_end(&mut entry, &mut data)?;
+            members.insert(name, data);
+        }
+        if members.is_empty() {
+            return Err(PtbError::UnknownContainer);
+        }
+        Ok(Self { members })
+    }
+
+    /// Names of the backup's members, sorted.
+    pub fn names(&self) -> impl Iterator<Item = &str> {
+        self.members.keys().map(String::as_str)
+    }
+
+    /// Names of the data files, in the order the reference keeps them.
+    pub fn tables(&self) -> Vec<&str> {
+        self.members
+            .keys()
+            .map(String::as_str)
+            .filter(|n| n.to_ascii_uppercase().ends_with(".DAT"))
+            .collect()
+    }
+
+    /// One member's bytes.
+    pub fn member(&self, name: &str) -> Option<&[u8]> {
+        self.members.get(name).map(Vec::as_slice)
+    }
+
+    /// Reads one table. Unknown tables still parse; only the record layout is
+    /// shared, and any page that does not check out is skipped, not guessed.
+    pub fn table(&self, name: &str) -> Result<Dat<'_>, PtbError> {
+        let bytes = self
+            .member(name)
+            .ok_or(PtbError::BadFile("no such member"))?;
+        Dat::parse(name, bytes)
+    }
+}
+
+/// A field inside a record: identifier, flags and raw payload.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Field {
+    pub tag: u16,
+    pub flags: u8,
+    pub data: Vec<u8>,
+}
+
+/// One Btrieve record.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Record {
+    pub number: u16,
+    pub flags: u16,
+    pub key_id: u16,
+    pub fields: Vec<Field>,
+}
+
+impl Record {
+    pub fn field(&self, tag: u16) -> Option<&Field> {
+        self.fields.iter().find(|f| f.tag == tag)
+    }
+
+    /// First text field for a tag, decoded as UTF-8 lossily.
+    pub fn text(&self, tag: u16) -> Option<String> {
+        self.field(tag)
+            .map(|f| String::from_utf8_lossy(&f.data).trim_end().to_string())
+    }
+
+    /// Little-endian integer field.
+    pub fn int(&self, tag: u16) -> Option<i64> {
+        let f = self.field(tag)?;
+        Some(signed_le(&f.data))
+    }
+}
+
+fn signed_le(data: &[u8]) -> i64 {
+    let mut buf = [0u8; 8];
+    let n = data.len().min(8);
+    buf[..n].copy_from_slice(&data[..n]);
+    let wide = i64::from_le_bytes(buf);
+    match n {
+        1 => (data[0] as i8) as i64,
+        2 => i16::from_le_bytes([buf[0], buf[1]]) as i64,
+        4 => i32::from_le_bytes([buf[0], buf[1], buf[2], buf[3]]) as i64,
+        _ => wide,
+    }
+}
+
+/// A parsed `.DAT` table.
+#[derive(Debug)]
+pub struct Dat<'a> {
+    pub name: String,
+    pub page_size: usize,
+    pub pages: usize,
+    /// Pages that looked like data pages and passed the framing check.
+    pub data_pages: usize,
+    /// Pages skipped because the framing did not check out.
+    pub skipped_pages: usize,
+    /// Records dropped because their framing did not check out.
+    pub bad_records: usize,
+    pub records: Vec<Record>,
+    raw: &'a [u8],
+}
+
+impl<'a> Dat<'a> {
+    pub fn parse(name: &str, raw: &'a [u8]) -> Result<Self, PtbError> {
+        if raw.len() < PAGE_SIZE_AT + 2 {
+            return Err(PtbError::BadFile("file header too short"));
+        }
+        if raw[0..2] != FILE_MAGIC {
+            return Err(PtbError::BadFile("bad magic"));
+        }
+        let page_size = u16::from_le_bytes([raw[PAGE_SIZE_AT], raw[PAGE_SIZE_AT + 1]]) as usize;
+        if !(512..=65_536).contains(&page_size) || !page_size.is_power_of_two() {
+            return Err(PtbError::UnknownPageSize(page_size as u16));
+        }
+        let pages = raw.len() / page_size;
+        let mut records = Vec::new();
+        let mut data_pages = 0;
+        let mut skipped_pages = 0;
+        let mut bad_records = 0;
+        for page in 0..pages {
+            match page_records(raw, page * page_size, page_size) {
+                Some((mut recs, bad)) => {
+                    data_pages += 1;
+                    bad_records += bad;
+                    records.append(&mut recs);
+                }
+                None => skipped_pages += 1,
+            }
+        }
+        Ok(Self {
+            name: name.to_string(),
+            page_size,
+            pages,
+            data_pages,
+            skipped_pages,
+            bad_records,
+            records,
+            raw,
+        })
+    }
+
+    /// Bytes past the last record on each page, as a diagnostic for unknown
+    /// layouts. Small fixed padding means the framing is right.
+    pub fn trailing_padding(&self) -> Vec<usize> {
+        let mut out = Vec::new();
+        for page in 0..self.pages {
+            let base = page * self.page_size;
+            let Some(slots) = slot_offsets(self.raw, base, self.page_size) else {
+                continue;
+            };
+            let Some(&last) = slots.last() else {
+                continue;
+            };
+            let end = self.page_size - slots.len() * 2;
+            if let Some(record_end) = record_end(self.raw, base + last, base + end) {
+                out.push(base + end - record_end);
+            }
+        }
+        out
+    }
+}
+
+/// Slot table of one page: record offsets in ascending order.
+fn slot_offsets(raw: &[u8], base: usize, page_size: usize) -> Option<Vec<usize>> {
+    let page = raw.get(base..base + page_size)?;
+    let count = u16::from_le_bytes([*page.get(14)?, *page.get(15)?]) as usize;
+    if count == 0 || count * 2 + PAGE_HEADER_LEN > page_size {
+        return None;
+    }
+    let table_at = page_size - count * 2;
+    let mut slots = Vec::with_capacity(count);
+    for i in 0..count {
+        let at = table_at + i * 2;
+        let offset = u16::from_le_bytes([page[at], page[at + 1]]);
+        if offset == FREE_SLOT {
+            continue;
+        }
+        let offset = offset as usize;
+        if offset < PAGE_HEADER_LEN || offset >= table_at {
+            return None;
+        }
+        slots.push(offset);
+    }
+    if slots.is_empty() {
+        return None;
+    }
+    slots.sort_unstable();
+    Some(slots)
+}
+
+/// Records of one page, plus how many were dropped. A page whose slot table
+/// does not check out yields `None`; a single bad record only drops itself.
+fn page_records(raw: &[u8], base: usize, page_size: usize) -> Option<(Vec<Record>, usize)> {
+    let slots = slot_offsets(raw, base, page_size)?;
+    let limit = base + page_size - slots.len() * 2;
+    let mut records = Vec::with_capacity(slots.len());
+    let mut bad = 0;
+    for (i, &start) in slots.iter().enumerate() {
+        let end = slots.get(i + 1).map_or(limit, |&next| base + next);
+        match parse_record(raw, base + start, end) {
+            Ok(record) => records.push(record),
+            Err(_) => bad += 1,
+        }
+    }
+    Some((records, bad))
+}
+
+fn parse_record(raw: &[u8], start: usize, end: usize) -> Result<Record, PtbError> {
+    let mut p = start;
+    let field = |at: usize| -> Result<u16, PtbError> {
+        raw.get(at..at + 2)
+            .map(|b| u16::from_le_bytes([b[0], b[1]]))
+            .ok_or(PtbError::BadPage("short record header"))
+    };
+    let number = field(p)?;
+    let flags = field(p + 2)?;
+    let key_id = field(p + 4)?;
+    p += 6;
+    let key_len = field(p)? as usize;
+    p += 2 + key_len;
+    let mut fields = Vec::new();
+    while p + 5 <= end {
+        let tag = field(p)?;
+        let flags = *raw
+            .get(p + 2)
+            .ok_or(PtbError::BadPage("short field header"))?;
+        let len = field(p + 3)? as usize;
+        if p + 5 + len > end {
+            return Err(PtbError::BadPage("field runs past its record"));
+        }
+        fields.push(Field {
+            tag,
+            flags,
+            data: raw[p + 5..p + 5 + len].to_vec(),
+        });
+        p += 5 + len;
+    }
+    Ok(Record {
+        number,
+        flags,
+        key_id,
+        fields,
+    })
+}
+
+fn record_end(raw: &[u8], start: usize, end: usize) -> Option<usize> {
+    let mut p = start;
+    let key_len = u16::from_le_bytes([*raw.get(p + 6)?, *raw.get(p + 7)?]) as usize;
+    p += 8 + key_len;
+    while p + 5 <= end {
+        let len = u16::from_le_bytes([*raw.get(p + 3)?, *raw.get(p + 4)?]) as usize;
+        p += 5 + len;
+    }
+    Some(p.min(end))
+}
+
+/// One chart-of-accounts row, as far as the proven tag map allows.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct BackupAccount {
+    pub number: String,
+    pub description: String,
+}
+
+/// Field tags proven for `CHART.DAT` against the synthetic and real files.
+const CHART_NUMBER_TAG: u16 = 2;
+const CHART_DESCRIPTION_TAG: u16 = 10;
+
+impl Ptb {
+    /// Accounts in the backup's chart, in record order.
+    ///
+    /// Only records whose number field looks like a chart account and whose
+    /// description is printable text are returned; the rest are left alone.
+    pub fn accounts(&self) -> Result<Vec<BackupAccount>, PtbError> {
+        let dat = self.table("CHART.DAT")?;
+        Ok(dat
+            .records
+            .iter()
+            .filter_map(|r| {
+                let number = r.text(CHART_NUMBER_TAG)?;
+                let description = r.text(CHART_DESCRIPTION_TAG)?;
+                if !looks_like_account_number(&number) || !looks_like_text(&description) {
+                    return None;
+                }
+                Some(BackupAccount {
+                    number,
+                    description,
+                })
+            })
+            .collect())
+    }
+}
+
+/// A chart account number: digits, dashes and dots only, at least two digits.
+fn looks_like_account_number(s: &str) -> bool {
+    let digits = s.chars().filter(char::is_ascii_digit).count();
+    digits >= 2
+        && s.len() <= 20
+        && s.chars()
+            .all(|c| c.is_ascii_digit() || c == '-' || c == '.' || c == ' ')
+}
+
+/// Printable text, so a binary blob is never reported as a description.
+fn looks_like_text(s: &str) -> bool {
+    !s.is_empty()
+        && s.len() <= 120
+        && s.chars()
+            .all(|c| c.is_ascii_graphic() || c == ' ' || !c.is_ascii())
+}
+
+/// Summary of one table, for the inspect report.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TableSummary {
+    pub name: String,
+    pub page_size: usize,
+    pub records: usize,
+    pub skipped_pages: usize,
+    pub bad_records: usize,
+}
+
+impl Ptb {
+    /// Counts only: no field value ever leaves this summary.
+    pub fn summary(&self) -> Vec<TableSummary> {
+        self.tables()
+            .into_iter()
+            .filter_map(|name| {
+                let dat = self.table(name).ok()?;
+                Some(TableSummary {
+                    name: dat.name,
+                    page_size: dat.page_size,
+                    records: dat.records.len(),
+                    skipped_pages: dat.skipped_pages,
+                    bad_records: dat.bad_records,
+                })
+            })
+            .collect()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Minimal `.DAT` builder: page 0 is the file header (as in the real
+    /// files), the records go on page 1.
+    fn synthetic_dat(page_size: usize, records: &[Vec<(u16, &[u8])>]) -> Vec<u8> {
+        let mut file = vec![0u8; page_size * 2];
+        file[0..2].copy_from_slice(&FILE_MAGIC);
+        file[PAGE_SIZE_AT] = (page_size & 0xff) as u8;
+        file[PAGE_SIZE_AT + 1] = (page_size >> 8) as u8;
+        let base = page_size;
+        let count = records.len();
+        let table_at = base + page_size - count * 2;
+        let mut at = base + PAGE_HEADER_LEN;
+        for (i, fields) in records.iter().enumerate() {
+            let offset = at - base;
+            let slot = table_at + i * 2;
+            file[slot] = (offset & 0xff) as u8;
+            file[slot + 1] = (offset >> 8) as u8;
+            let number = (i + 1) as u16;
+            file[at..at + 2].copy_from_slice(&number.to_le_bytes());
+            file[at + 2..at + 4].copy_from_slice(&0u16.to_le_bytes());
+            file[at + 4..at + 6].copy_from_slice(&0u16.to_le_bytes());
+            file[at + 6..at + 8].copy_from_slice(&0u16.to_le_bytes());
+            at += 8;
+            for (tag, data) in fields {
+                file[at..at + 2].copy_from_slice(&tag.to_le_bytes());
+                file[at + 2] = 0;
+                file[at + 3..at + 5].copy_from_slice(&(data.len() as u16).to_le_bytes());
+                file[at + 5..at + 5 + data.len()].copy_from_slice(data);
+                at += 5 + data.len();
+            }
+        }
+        file[base + 14..base + 16].copy_from_slice(&(count as u16).to_le_bytes());
+        file
+    }
+
+    #[test]
+    fn a_page_of_records_decodes_with_its_fields() {
+        let dat = synthetic_dat(
+            512,
+            &[
+                vec![(2, b"1000".as_slice()), (10, b"Cash".as_slice())],
+                vec![(2, b"1100".as_slice()), (10, b"Bank".as_slice())],
+            ],
+        );
+        let table = Dat::parse("CHART.DAT", &dat).unwrap();
+        assert_eq!(table.page_size, 512);
+        assert_eq!(table.records.len(), 2);
+        assert_eq!(table.records[0].text(2).unwrap(), "1000");
+        assert_eq!(table.records[1].text(10).unwrap(), "Bank");
+        assert_eq!(table.records[0].number, 1);
+    }
+
+    #[test]
+    fn the_page_size_comes_from_the_file_header() {
+        for size in [1024usize, 2048, 4096] {
+            let dat = synthetic_dat(size, &[vec![(2, b"x".as_slice())]]);
+            let table = Dat::parse("CHART.DAT", &dat).unwrap();
+            assert_eq!(table.page_size, size);
+        }
+    }
+
+    #[test]
+    fn a_bad_magic_is_refused() {
+        let mut dat = synthetic_dat(512, &[vec![(2, b"x".as_slice())]]);
+        dat[0] = 0;
+        assert!(matches!(
+            Dat::parse("CHART.DAT", &dat),
+            Err(PtbError::BadFile(_))
+        ));
+    }
+
+    #[test]
+    fn an_impossible_page_size_is_refused() {
+        let mut dat = synthetic_dat(512, &[vec![(2, b"x".as_slice())]]);
+        dat[PAGE_SIZE_AT] = 0x34;
+        dat[PAGE_SIZE_AT + 1] = 0x12; // 0x1234, not a power of two
+        assert!(matches!(
+            Dat::parse("CHART.DAT", &dat),
+            Err(PtbError::UnknownPageSize(_))
+        ));
+    }
+
+    #[test]
+    fn a_field_running_past_its_record_is_refused() {
+        let mut dat = synthetic_dat(512, &[vec![(2, b"abcd".as_slice())]]);
+        let at = 512 + PAGE_HEADER_LEN + 8 + 3; // the field's length word
+        dat[at] = 0xff;
+        dat[at + 1] = 0xff;
+        // The record is dropped, not guessed at, and the page still counts as
+        // read so one bad record cannot hide its neighbours.
+        let table = Dat::parse("CHART.DAT", &dat).unwrap();
+        assert!(table.records.is_empty());
+        assert_eq!(table.bad_records, 1);
+        assert_eq!(table.data_pages, 1);
+    }
+
+    #[test]
+    fn a_page_without_a_slot_table_is_skipped_not_guessed() {
+        let dat = synthetic_dat(512, &[vec![(2, b"x".as_slice())]]);
+        let table = Dat::parse("CHART.DAT", &dat).unwrap();
+        assert_eq!(table.records.len(), 1);
+        assert!(table.skipped_pages >= 1, "the empty page must be skipped");
+    }
+
+    #[test]
+    fn integers_decode_at_their_own_width() {
+        let dat = synthetic_dat(
+            512,
+            &[vec![
+                (5, 300i16.to_le_bytes().as_slice()),
+                (6, (-4200i32).to_le_bytes().as_slice()),
+            ]],
+        );
+        let table = Dat::parse("CHART.DAT", &dat).unwrap();
+        assert_eq!(table.records[0].int(5), Some(300));
+        assert_eq!(table.records[0].int(6), Some(-4200));
+    }
+}
