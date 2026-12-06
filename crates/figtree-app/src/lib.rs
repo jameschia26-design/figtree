@@ -656,7 +656,11 @@ impl Shell {
             Ok(()) => {
                 let record = figtree_store::subledger::PartyRecord {
                     party: form.to_party(),
-                    kind: figtree_store::subledger::PartyKind::Customer,
+                    kind: if form.vendor {
+                        figtree_store::subledger::PartyKind::Vendor
+                    } else {
+                        figtree_store::subledger::PartyKind::Customer
+                    },
                     inactive: form.inactive,
                 };
                 match self.db.save_party(&record) {
@@ -755,16 +759,28 @@ impl Shell {
             self.open_report(kind);
             return;
         }
-        if plain == "Customers/Prospects" {
-            if self.windows.iter().any(|w| w.title == "Maintain Customers") {
+        if plain == "Customers/Prospects"
+            || plain == "Vendors" && !self.windows.iter().any(|w| w.title == "Vendors")
+        {
+            let vendor = plain == "Vendors";
+            let title = if vendor {
+                "Maintain Vendors"
+            } else {
+                "Maintain Customers"
+            };
+            if self.windows.iter().any(|w| w.title == title) {
                 return;
             }
+            let form = customer::CustomerForm {
+                vendor,
+                ..customer::CustomerForm::empty()
+            };
             self.windows.push(OpenWindow {
-                title: "Maintain Customers".to_string(),
-                body: Body::Customer(Box::new(customer::CustomerForm::empty())),
+                title: title.to_string(),
+                body: Body::Customer(Box::new(form)),
                 open: true,
             });
-            self.status.message = "Maintain Customers".to_string();
+            self.status.message = title.to_string();
             return;
         }
         if let Some((_, view)) = LISTS.iter().find(|(l, _)| plain == trim_label(l)) {

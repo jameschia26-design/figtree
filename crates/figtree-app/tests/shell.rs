@@ -313,3 +313,32 @@ fn a_customer_needs_an_id_before_it_is_saved() {
     );
     assert!(form.validate().is_err());
 }
+
+#[test]
+fn the_vendor_window_carries_four_tabs_where_the_customer_has_six() {
+    use figtree_app::customer::{CustomerForm, VENDOR_TABS};
+    let customer = CustomerForm::empty();
+    assert_eq!(customer.tabs().len(), 6);
+    assert_eq!(customer.tabs()[5], "Payment & Credit");
+    let vendor = CustomerForm {
+        vendor: true,
+        ..CustomerForm::empty()
+    };
+    assert_eq!(vendor.tabs(), VENDOR_TABS.to_vec());
+    assert_eq!(vendor.tabs()[1], "Addresses");
+    assert_eq!(vendor.fields()[0], "Contact:");
+    assert!(!vendor.fields().contains(&"Bill to contact:"));
+
+    let mut shell = Shell::default();
+    let item = MenuItem {
+        text: "Vendors...".into(),
+        greyed: false,
+        popup: false,
+        kind: "item".into(),
+        items: Vec::new(),
+        captured: true,
+        source: String::new(),
+    };
+    assert!(shell.open_menu_item(&item));
+    assert_eq!(shell.window_titles(), vec!["Maintain Vendors".to_string()]);
+}

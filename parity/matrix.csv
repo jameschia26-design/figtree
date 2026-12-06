@@ -1148,6 +1148,7 @@ screen:maintain-customers,screen,capture,,,captured,"6 fields, 0 buttons"
 screen:maintain-employees-general,screen,capture,p-40-maintain-employee-general.png,Maintain Employees & Sales Reps,captured,"29 fields, 13 buttons"
 screen:maintain-inventory-items-general,screen,capture,p-14-maintain-item.png,Maintain Inventory Items,captured,"29 fields, 11 buttons"
 screen:maintain-vendors-general,screen,capture,p-10-maintain-vendor-general.png,Maintain Vendors,captured,"24 fields, 13 buttons"
+screen:maintain-vendors,screen,capture,,,captured,"4 fields, 0 buttons"
 screen:menu-maintain,screen,capture,p-20-maintain-menu.png,Maintain menu (main menu bar),captured,"16 fields, 0 buttons"
 screen:menu-reports-forms,screen,capture,p-55-reports-and-forms-menu.png,Reports & Forms menu - Forms submenu,captured,"17 fields, 0 buttons"
 screen:menu-tasks,screen,capture,p-18-tasks-menu.png,Tasks menu (main menu bar),captured,"29 fields, 0 buttons"
@@ -1233,6 +1234,12 @@ cap:p-150-maintain-customers-addresses.png,capture,vm,p-150-maintain-customers-a
 cap:p-151-maintain-customers-history.png,capture,vm,p-151-maintain-customers-history.png,maintain customers history,captured,
 cap:p-152-maintain-customers-sales-info.png,capture,vm,p-152-maintain-customers-sales-info.png,maintain customers sales info,captured,
 cap:p-153-maintain-customers-payment-credit.png,capture,vm,p-153-maintain-customers-payment-credit.png,maintain customers payment credit,captured,
+cap:p-154-setup-payroll-prompt.png,capture,vm,p-154-setup-payroll-prompt.png,setup payroll prompt,captured,
+cap:p-155-maintain-employees-general.png,capture,vm,p-155-maintain-employees-general.png,maintain employees general,captured,
+cap:p-156-maintain-vendors-general.png,capture,vm,p-156-maintain-vendors-general.png,maintain vendors general,captured,
+cap:p-157-maintain-vendors-addresses.png,capture,vm,p-157-maintain-vendors-addresses.png,maintain vendors addresses,captured,
+cap:p-158-maintain-vendors-history.png,capture,vm,p-158-maintain-vendors-history.png,maintain vendors history,captured,
+cap:p-159-maintain-vendors-purchase-info.png,capture,vm,p-159-maintain-vendors-purchase-info.png,maintain vendors purchase info,captured,
 cap:p-16-general-journal-list.png,capture,vm,p-16-general-journal-list.png,general journal list,captured,
 cap:p-17-chart-of-accounts.png,capture,vm,p-17-chart-of-accounts.png,chart of accounts,captured,
 cap:p-18-tasks-menu.png,capture,vm,p-18-tasks-menu.png,tasks menu,captured,

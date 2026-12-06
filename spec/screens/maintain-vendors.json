@@ -1,0 +1,133 @@
+{
+ "captures": {
+  "General": "p-156-maintain-vendors-general.png",
+  "Addresses": "p-157-maintain-vendors-addresses.png",
+  "History": "p-158-maintain-vendors-history.png",
+  "Purchase Info": "p-159-maintain-vendors-purchase-info.png"
+ },
+ "window": "Maintain Vendors",
+ "title_right": "Maintain Vendors",
+ "source": "captured in the offline reference against the synthetic fixture company",
+ "toolbar": [
+  "Close",
+  "New",
+  "List",
+  "Save",
+  "Save & New",
+  "Delete",
+  "Change ID (disabled)",
+  "Event",
+  "Log",
+  "Letters",
+  "Reports",
+  "Attachments"
+ ],
+ "header": [
+  "*Vendor ID combo with back and forward buttons",
+  "Name",
+  "Inactive"
+ ],
+ "tabs": [
+  "General",
+  "Addresses",
+  "History",
+  "Purchase Info"
+ ],
+ "fields": {
+  "General": {
+   "Contact": "text",
+   "Account Number": "text",
+   "Mailing Address": "text",
+   "City, ST, Zip": "text, text, text",
+   "Country": "combo",
+   "Copy to Remit To Address 1": "button",
+   "Vendor Type": "combo",
+   "1099 Type": "combo (default None)",
+   "*Expense Account": "combo, required",
+   "Telephone 1": "text",
+   "Telephone 2": "text",
+   "Fax": "text",
+   "E-mail": "text with lookup button",
+   "Web Site": "text with lookup button",
+   "Customizable Fields": [
+    "1. Office Manager",
+    "2. Account Rep",
+    "3. Special Note",
+    "4. (empty)",
+    "5. (disabled)"
+   ],
+   "link": "Customize these fields for your business"
+  },
+  "Addresses": {
+   "header": [
+    "Mailing Address:"
+   ],
+   "copy": [
+    "Copy Mailing Address to: combo (Remit to Address 1)",
+    "Copy"
+   ],
+   "Address Defaults": [
+    "Select default addresses for the following transactions:",
+    "Payments: combo (Mailing Address)",
+    "Purchase Orders: combo (Mailing Address)",
+    "Shipments: combo (Mailing Address)"
+   ],
+   "grid": [
+    "Remit to",
+    "Recipient",
+    "Address Line 1",
+    "Address Line 2",
+    "City",
+    "ST",
+    "Zip Code",
+    "Country"
+   ],
+   "grid_rows": "eleven visible numbered rows"
+  },
+  "History": {
+   "fields": [
+    "Vendor Since: date combo (Dec 6, 2026)",
+    "Last Invoice Date: date combo",
+    "Last Invoice Amount: 0.00",
+    "Last Payment Date: date combo",
+    "Last Payment Amount: 0.00"
+   ],
+   "grid": [
+    "Period",
+    "Payments",
+    "Purchases"
+   ],
+   "periods": "thirteen rows from Dec 31, 2026 back to Jan 31, 2026, newest first",
+   "button": "Vendor Beginning Balances"
+  },
+  "Purchase Info": {
+   "Purchase Defaults": [
+    "Purchase Rep: combo",
+    "Tax ID Number: text",
+    "Ship Via: combo (Airborne)",
+    "Customize the ship methods link"
+   ],
+   "Form Options": [
+    "Batch Delivery Method: Paper form / E-mail",
+    "E-mail purchase rep when using batch processing to send forms (check)",
+    "Replace Item ID with: U/PC/SKU (disabled) / Part Number (disabled)"
+   ],
+   "Terms and Credit": [
+    "Use default terms combo",
+    "terms summary block"
+   ],
+   "terms_summary_example": [
+    "Net due in 30 days",
+    "Discount in 0 days",
+    "Discount Percent: 0.00 %",
+    "Credit Limit: $5,000.00"
+   ]
+  }
+ },
+ "behaviour": [
+  "the vendor window carries four tabs where the customer window carries six",
+  "the vendor terms summary says \"Discount in 0 days\" where the customer's says \"Discount: 0 days\", and its default credit limit is 5,000.00 against the customer's 2,500.00",
+  "the vendor address grid has Remit to and Recipient columns in place of the customer's Ship to column"
+ ],
+ "unverified": "no vendor has been saved yet, so save and delete refusals are not captured"
+}

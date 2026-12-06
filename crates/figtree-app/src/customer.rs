@@ -5,6 +5,53 @@ use std::collections::BTreeMap;
 use figtree_core::arap::{Party, Terms};
 use figtree_core::money::Cents;
 
+pub const VENDOR_TABS: [&str; 4] = ["General", "Addresses", "History", "Purchase Info"];
+
+/// Vendor text fields per tab (capture p-156 … p-159).
+pub fn vendor_fields(tab: usize) -> &'static [&'static str] {
+    match tab {
+        0 => &[
+            "Contact:",
+            "Account Number:",
+            "Mailing Address:",
+            "City, ST, Zip:",
+            "Country:",
+            "Vendor Type:",
+            "1099 Type:",
+            "*Expense Account:",
+            "Telephone 1:",
+            "Telephone 2:",
+            "Fax:",
+            "E-mail:",
+            "Web Site:",
+            "1. Office Manager",
+            "2. Account Rep",
+            "3. Special Note",
+            "4. (empty)",
+        ],
+        1 => &[
+            "Mailing Address:",
+            "Copy Mailing Address to:",
+            "Payments:",
+            "Purchase Orders:",
+            "Shipments:",
+        ],
+        2 => &[
+            "Vendor Since:",
+            "Last Invoice Date:",
+            "Last Invoice Amount:",
+            "Last Payment Date:",
+            "Last Payment Amount:",
+        ],
+        _ => &[
+            "Purchase Rep:",
+            "Tax ID Number:",
+            "Ship Via:",
+            "Use default terms:",
+        ],
+    }
+}
+
 pub const TABS: [&str; 6] = [
     "General",
     "Contacts",
@@ -116,6 +163,8 @@ pub struct CustomerForm {
     pub prospect: bool,
     pub inactive: bool,
     pub tab: usize,
+    /// A vendor window carries four tabs and its own field set.
+    pub vendor: bool,
     pub fields: BTreeMap<String, String>,
     pub checks: Vec<String>,
     pub error: Option<String>,
@@ -143,6 +192,24 @@ impl CustomerForm {
 
     fn err(&self, message: &str) -> Result<(), String> {
         Err(message.to_string())
+    }
+
+    /// Tab captions for this window's kind.
+    pub fn tabs(&self) -> Vec<&'static str> {
+        if self.vendor {
+            VENDOR_TABS.to_vec()
+        } else {
+            TABS.to_vec()
+        }
+    }
+
+    /// Field captions for the selected tab.
+    pub fn fields(&self) -> &'static [&'static str] {
+        if self.vendor {
+            vendor_fields(self.tab)
+        } else {
+            tab_fields(self.tab)
+        }
     }
 
     pub fn field(&self, label: &str) -> &str {
@@ -203,7 +270,12 @@ pub fn draw_customer(ui: &mut egui::Ui, form: &mut CustomerForm) {
     });
     ui.separator();
     ui.horizontal(|ui| {
-        for (index, tab) in TABS.iter().enumerate() {
+        let tabs = if form.vendor {
+            VENDOR_TABS.to_vec()
+        } else {
+            TABS.to_vec()
+        };
+        for (index, tab) in tabs.iter().enumerate() {
             if ui.selectable_label(form.tab == index, *tab).clicked() {
                 form.tab = index;
             }
@@ -219,7 +291,7 @@ pub fn draw_customer(ui: &mut egui::Ui, form: &mut CustomerForm) {
         });
     }
     egui::ScrollArea::vertical().show(ui, |ui| {
-        for label in tab_fields(form.tab) {
+        for label in form.fields() {
             ui.horizontal(|ui| {
                 ui.label(*label);
                 let mut value = form.fields.get(*label).cloned().unwrap_or_default();
@@ -231,7 +303,7 @@ pub fn draw_customer(ui: &mut egui::Ui, form: &mut CustomerForm) {
                 }
             });
         }
-        if form.tab == 5 {
+        if !form.vendor && form.tab == 5 {
             ui.separator();
             for line in [
                 "Net due in 30 days",
