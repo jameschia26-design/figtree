@@ -1292,6 +1292,13 @@ workflow:reconcile-a-bank-account,workflow,spec/behaviour/reconcile-a-bank-accou
 workflow:choose-a-report-and-change-its-options,workflow,spec/behaviour/choose-a-report-and-change-its-options.json,p-175..p-186 Select a Report or Form and report option windows,choose-a-report-and-change-its-options,captured,"6 steps, 2 checks"
 workflow:open-a-window-from-a-navigation-centre,workflow,spec/behaviour/open-a-window-from-a-navigation-centre.json,p-115..p-122 hub captures,open-a-window-from-a-navigation-centre,captured,"4 steps, 2 checks"
 workflow:use-an-online-service,workflow,spec/behaviour/use-an-online-service.json,p-148-service-unavailable.png,use-an-online-service,captured,"2 steps, 1 checks"
+shortcut:File/Open Company...,shortcut,capture,File/Open Company...,Ctrl+O,captured,accelerator read off the menu capture
+shortcut:File/New Company...,shortcut,capture,File/New Company...,Ctrl+N,captured,accelerator read off the menu capture
+shortcut:File/Print...,shortcut,capture,File/Print...,Ctrl+P,captured,accelerator read off the menu capture
+shortcut:File/Back Up...,shortcut,capture,File/Back Up...,Ctrl+B,captured,accelerator read off the menu capture
+shortcut:File/Restore...,shortcut,capture,File/Restore...,Ctrl+R,captured,accelerator read off the menu capture
+shortcut:Edit/Find Transactions...,shortcut,capture,Edit/Find Transactions...,Ctrl+F,captured,accelerator read off the menu capture
+shortcut:Help/Figtree Help,shortcut,capture,Help/Figtree Help,F1,captured,accelerator read off the menu capture
 screen:account-reconciliation,screen,capture,p-24-account-reconciliation.png,Account Reconciliation,captured,"23 fields, 12 buttons"
 screen:account-register,screen,capture,p-38-account-register.png,Account Register,captured,"8 fields, 11 buttons"
 screen:accounts-list,screen,capture,p-17-chart-of-accounts.png,Account List,captured,"21 fields, 8 buttons"

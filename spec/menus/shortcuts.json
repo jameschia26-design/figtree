@@ -1,0 +1,40 @@
+{
+ "source": "Read off the menu captures in the offline reference (company open), captures p-110 File, p-111 Edit, p-112 Lists, p-113 Window, p-114 Help, p-124 Reports & Forms, p-134 Tasks, p-136 Options, p-147 Maintain, p-85 Services, p-59 Analysis",
+ "captures": {
+  "File": "p-110-file-menu-company.png",
+  "Edit": "p-111-edit-menu.png",
+  "Lists": "p-112-lists-menu.png",
+  "Window": "p-113-window-menu.png",
+  "Help": "p-114-help-menu.png",
+  "Reports & Forms": "p-124-reports-forms-menu-company.png",
+  "Tasks": "p-134-tasks-menu-company.png",
+  "Options": "p-136-options-menu-company.png",
+  "Maintain": "p-147-maintain-menu-company.png",
+  "Services": "p-85-services-menu.png",
+  "Analysis": "p-59-analysis-menu.png"
+ },
+ "shortcuts": {
+  "File/Open Company...": "Ctrl+O",
+  "File/New Company...": "Ctrl+N",
+  "File/Print...": "Ctrl+P",
+  "File/Back Up...": "Ctrl+B",
+  "File/Restore...": "Ctrl+R",
+  "Edit/Find Transactions...": "Ctrl+F",
+  "Help/Figtree Help": "F1"
+ },
+ "observed": {
+  "Exit": "has no accelerator text in the reference's File menu",
+  "Lists": "whole menu carries no accelerators",
+  "Tasks": "whole menu carries no accelerators",
+  "Maintain": "whole menu carries no accelerators",
+  "Options": "whole menu carries no accelerators",
+  "Reports & Forms": "whole menu carries no accelerators",
+  "Analysis": "whole menu carries no accelerators",
+  "Services": "whole menu carries no accelerators",
+  "Window": "only Close All, no accelerator",
+  "File/Open Previous Company": "no accelerator",
+  "File/Open Company As...": "no accelerator",
+  "File/Close Company": "no accelerator"
+ },
+ "rebrand": "Help/Peachtree Accounting Help becomes Help/Figtree Help; About Peachtree Accounting becomes About Figtree Accounting"
+}

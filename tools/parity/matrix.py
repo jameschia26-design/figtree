@@ -135,6 +135,12 @@ def rows():
     for name, source, note, status in workflows():
         yield [f"workflow:{name}", "workflow", f"spec/behaviour/{name}.json", source,
                name, status, note]
+    shortcut_path = os.path.join(SPEC, "menus", "shortcuts.json")
+    if os.path.exists(shortcut_path):
+        doc = json.load(open(shortcut_path))
+        for path, keys in doc.get("shortcuts", {}).items():
+            yield [f"shortcut:{path}", "shortcut", "capture", path, keys, "captured",
+                   "accelerator read off the menu capture"]
     screen_dir = os.path.join(SPEC, "screens")
     if os.path.isdir(screen_dir):
         for name in sorted(os.listdir(screen_dir)):

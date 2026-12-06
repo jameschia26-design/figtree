@@ -27,6 +27,64 @@ def focusable(control):
     return cls not in {"STATIC", "PAW_FOLDERBORDER", "ABD_TOOLBACKGND", "ABD_LINE"}
 
 
+def mnemonic(text):
+    """The Alt key letter the label advertises, ignoring an escaped ampersand."""
+    i = 0
+    while i < len(text) - 1:
+        if text[i] == "&":
+            if text[i + 1] == "&":
+                i += 2
+                continue
+            letter = text[i + 1].upper()
+            return letter if letter.isalnum() else None
+        i += 1
+    return None
+
+
+CAPTIONED = {"STATIC", "CPTCHECKBOX", "ABD_CHECK", "BUTTON"}
+
+
+def drawn_label(text):
+    """True when the template text is a caption rather than a resource name."""
+    return bool(text) and (" " in text or ":" in text or "&" in text or len(text) < 12)
+
+
+def keyboard(controls):
+    default = None
+    escape = None
+    mnemonics = {}
+    for c in controls:
+        cls = c["class"].upper()
+        text = c.get("text", "")
+        is_button = "BUTTON" in cls
+        if is_button or cls in CAPTIONED:
+            if (
+                is_button
+                and c.get("style", 0) & 0x1
+                and c["id"] not in (1, 2, 7)
+                and drawn_label(text)
+            ):
+                default = default or rebranded(text.replace("&", ""))
+            if is_button and (c["id"] in (2, 7) or text.replace("&", "").lower() == "cancel"):
+                escape = escape or rebranded(text.replace("&", ""))
+        if cls in CAPTIONED and drawn_label(text):
+            letter = mnemonic(text)
+            if letter:
+                mnemonics.setdefault(letter, []).append(rebranded(text.replace("&", "")))
+    return {
+        "enter": default or "no default button",
+        "escape": escape or "no cancel button",
+        "mnemonics": dict(sorted(mnemonics.items())),
+        "unlabelled_buttons": [
+            c["text"]
+            for c in controls
+            if "BUTTON" in c["class"].upper() and c.get("text") and not drawn_label(c["text"])
+        ],
+        "source": "captions and button styles in the template; a button whose text is a "
+        "resource name draws its caption at run time, so its wording comes from the capture",
+    }
+
+
 out = {}
 for dialog_id, dialog in dialogs.items():
     controls = dialog["controls"]
@@ -43,6 +101,7 @@ for dialog_id, dialog in dialogs.items():
             for c in controls
             if focusable(c)
         ],
+        "keyboard": keyboard(controls),
         "defaults": "gap: template carries no default values",
         "validation": "gap: wording lives in spec/strings.json; which message each field raises is not proven yet",
         "posting": "gap: posting effect per dialog is not proven yet",
