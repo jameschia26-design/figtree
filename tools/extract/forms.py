@@ -231,19 +231,43 @@ def page_facts(stream: bytes, after_header: int) -> dict:
     return {}
 
 
+def _pstr(data: bytes, p: int):
+    """One length-prefixed string; returns (text, next_offset) or (None, p)."""
+    if p >= len(data):
+        return None, p
+    n = data[p]
+    raw = data[p + 1 : p + 1 + n]
+    if n == 0 or len(raw) != n or not all(0x20 <= c < 0x7F for c in raw):
+        return None, p
+    return raw.decode("latin-1"), p + 1 + n
+
+
+def _box(seg: bytes):
+    """Last 0x80-tagged int32 quad in a record; treated as the item rect."""
+    best = None
+    for m in BOX_RE.finditer(seg):
+        a, b, c, d = struct.unpack("<4i", m.group(1))
+        w, h = abs(a - c), abs(b - d)
+        if 0 < w < 5000 and 0 < h < 5000 and -5000 < b < 5000 and -5000 < d < 5000:
+            best = (min(a, c), min(b, d), w, h)
+    return best
+
+
 def parse_item(seg: bytes) -> dict | None:
-    strs = pascal_strings(seg, 80)
-    if len(strs) < 3:
+    kind, p = _pstr(seg, 0)
+    name, p = _pstr(seg, p)
+    if not kind or not name:
         return None
-    item = {"kind": "text" if strs[0] == "Text" else "data", "name": strs[1]}
-    # schema: [kind][name][i32][layer][code][text-or-format]
-    n = 1 + len(strs[0]) + 1 + len(strs[1]) + 4
-    rest = pascal_strings(seg[n:], 80)
-    if len(rest) >= 3:
-        item["layer"] = rest[0]
-        item["code"] = rest[1]
-        item["text"] = rest[2] if item["kind"] == "text" else None
-        item["format"] = rest[2] if item["kind"] == "data" else None
+    p += 4  # i32 field between name and layer
+    layer, p = _pstr(seg, p)
+    code, p = _pstr(seg, p)
+    text, p = _pstr(seg, p)
+    item = {"kind": "text" if kind == "Text" else "data", "name": name,
+            "layer": layer, "code": code}
+    if item["kind"] == "text":
+        item["text"] = text
+    else:
+        item["format"] = text
     m = ALIGN_RE.search(seg)
     if m:
         item["align"] = (m.group(1) or b"Right").decode()
@@ -257,6 +281,10 @@ def parse_item(seg: bytes) -> dict | None:
         if -200 < h < 0:
             item["font_height"] = -h
             item["font_height_unit"] = "device pixels (hypothesis, LOGFONT-style)"
+    box = _box(seg)
+    if box:
+        item["rect"] = {"x": box[0], "y": box[1], "w": box[2], "h": box[3],
+                        "unit": "raw form units (Y negative; origin unconfirmed)"}
     item["confidence"] = "hypothesis"
     item["note"] = "record decoded from fixed field order; geometry/units inferred"
     return item
@@ -276,8 +304,8 @@ def extract(path: str, rules: list[dict]) -> dict:
         "description": rebrand(hdr[0], rules) if hdr else None,
         "form_type": name,
         "version": hdr[3] if len(hdr) >= 4 else None,
-        "page": page_facts(body, sum(1 + len(s) for s in hdr)),
         "items": [],
+        "page": page_facts(body, sum(1 + len(s) for s in hdr)),
         "confidence": "hypothesis",
         "note": "CFB stream 'Contents' is a fixed-order record serialisation. "
                 "Header: 4 Pascal strings (description, 13.00, form name, 13.00). "
