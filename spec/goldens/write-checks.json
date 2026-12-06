@@ -1,0 +1,39 @@
+{
+ "source": "Write Checks window in the offline reference",
+ "capture": "p-189-write-checks.png",
+ "toolbar": [
+  "Close",
+  "New",
+  "List",
+  "Save",
+  "Print",
+  "Delete",
+  "Recur",
+  "Journal",
+  "Event",
+  "Reports",
+  "Help"
+ ],
+ "fields": [
+  "Electronic payment (greyed)",
+  "company name",
+  "Check number",
+  "Date",
+  "Vendor ID",
+  "Dollars $",
+  "Cash account",
+  "Pay to the order of: Mail To/Name, Address Line 1, Address Line 2, City ST Zip, Country",
+  "Memo",
+  "Expense account",
+  "Split",
+  "Description",
+  "Job"
+ ],
+ "defaults": [
+  "Date: Dec 6, 2026",
+  "Dollars: 0.00",
+  "Cash account: 1020 Checking Account",
+  "Cash account balance: Uncalculated until a cash account is chosen"
+ ],
+ "notes": "the cheque posts to the expense account and out of the cash account; Save is refused without an expense account"
+}

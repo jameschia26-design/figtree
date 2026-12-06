@@ -97,7 +97,7 @@
  },
  "dlg:sppeachw.dll:139": {
   "status": "built",
-  "notes": "crates/figtree-app/src/settlement.rs; posts a payment and applies the oldest bill"
+  "notes": "Write Checks built in crates/figtree-app/src/write_checks.rs from capture p-189; posts a balanced cheque. The Payments window settles bills (settlement.rs)."
  },
  "dlg:sppeachw.dll:191": {
   "status": "built",

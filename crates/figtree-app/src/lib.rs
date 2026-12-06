@@ -25,6 +25,7 @@ pub mod selector;
 pub mod settlement;
 pub mod status;
 pub mod users;
+pub mod write_checks;
 
 use figtree_reports::Column;
 use figtree_ui::Dialog;
@@ -179,6 +180,7 @@ enum Body {
     Item(Box<inventory_item::ItemForm>),
     SalesTax(Box<sales_tax_wizard::TaxWizard>),
     Users(Box<users::UsersWindow>),
+    WriteCheck(Box<write_checks::CheckForm>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -729,6 +731,7 @@ impl Shell {
                     Body::Item(form) => inventory_item::draw_item(ui, form),
                     Body::SalesTax(wizard) => sales_tax_wizard::draw_tax_wizard(ui, wizard),
                     Body::Users(window) => users::draw_users(ui, window),
+                    Body::WriteCheck(form) => write_checks::draw_write_check(ui, form),
                 });
             w.open = open;
         }
@@ -1516,6 +1519,17 @@ impl Shell {
             self.save_customer(index);
         }
         self.handle_selector_display();
+        let mut save_check: Option<usize> = None;
+        for (index, window) in self.windows.iter().enumerate() {
+            if let Body::WriteCheck(form) = &window.body {
+                if form.save_requested {
+                    save_check = Some(index);
+                }
+            }
+        }
+        if let Some(index) = save_check {
+            self.save_check(index);
+        }
         let mut users_action: Option<(usize, bool)> = None;
         for (index, window) in self.windows.iter().enumerate() {
             if let Body::Users(users_window) = &window.body {
@@ -1583,6 +1597,87 @@ impl Shell {
         }
         if let Some(index) = save_settlement {
             self.save_settlement(index);
+        }
+    }
+
+    /// The first cash account's number and description.
+    fn cash_account_labels(&self) -> (String, String) {
+        self.db
+            .chart()
+            .ok()
+            .and_then(|chart| {
+                chart
+                    .accounts()
+                    .iter()
+                    .find(|a| a.kind == figtree_core::account::AccountType::Cash)
+                    .map(|a| (a.number.clone(), a.description.clone()))
+            })
+            .unwrap_or_default()
+    }
+
+    /// Saves the cheque window: one balanced journal, or the refusal.
+    pub fn save_check(&mut self, index: usize) {
+        let Some(Body::WriteCheck(form)) = self.windows.get(index).map(|w| &w.body) else {
+            return;
+        };
+        let Ok(period) = self
+            .db
+            .period_for(figtree_core::arap::Date::today())
+            .or_else(|_| {
+                Ok::<_, figtree_store::StoreError>(figtree_core::period::Period::new(2026, 12))
+            })
+        else {
+            return;
+        };
+        let outcome = form.entry(period).and_then(|entry| {
+            self.db
+                .save_journal(&entry)
+                .map_err(|error| error.to_string())
+        });
+        if let Body::WriteCheck(form) = &mut self.windows[index].body {
+            form.save_requested = false;
+            match outcome {
+                Ok(_) => {
+                    form.message = None;
+                    form.check_number.clear();
+                    form.dollars.clear();
+                    self.status.message = "Check posted".to_string();
+                }
+                Err(message) => form.message = Some(message),
+            }
+        }
+    }
+
+    /// Types into the cheque window and saves it, for tests.
+    pub fn save_check_for_test(
+        &mut self,
+        number: &str,
+        payee: &str,
+        expense: &str,
+        dollars: &str,
+    ) -> String {
+        for window in &mut self.windows {
+            if let Body::WriteCheck(form) = &mut window.body {
+                form.check_number = number.into();
+                form.payee_name = payee.into();
+                form.expense_account = expense.into();
+                form.dollars = dollars.into();
+                form.save_requested = true;
+            }
+        }
+        let mut index = None;
+        for (position, window) in self.windows.iter().enumerate() {
+            if matches!(&window.body, Body::WriteCheck(_)) {
+                index = Some(position);
+            }
+        }
+        let Some(index) = index else {
+            return String::new();
+        };
+        self.save_check(index);
+        match &self.windows[index].body {
+            Body::WriteCheck(form) => form.message.clone().unwrap_or_default(),
+            _ => String::new(),
         }
     }
 
@@ -2188,6 +2283,23 @@ impl Shell {
         }
         if let Some(kind) = ReportKind::from_label(plain) {
             self.open_report(kind);
+            return;
+        }
+        if plain == "Write Checks" {
+            let (number, description) = self.cash_account_labels();
+            let form = write_checks::CheckForm::new(number, description);
+            if !self
+                .windows
+                .iter()
+                .any(|w| w.title == "Write Checks" && w.open)
+            {
+                self.windows.push(OpenWindow {
+                    title: "Write Checks".to_string(),
+                    body: Body::WriteCheck(Box::new(form)),
+                    open: true,
+                });
+            }
+            self.status.message = "Write Checks".to_string();
             return;
         }
         if plain == "Users" {
