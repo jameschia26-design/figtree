@@ -802,6 +802,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "figtree-reports"
+version = "0.0.0"
+dependencies = [
+ "figtree-core",
+ "serde",
+ "serde_json",
+ "uuid",
+]
+
+[[package]]
 name = "figtree-store"
 version = "0.0.0"
 dependencies = [
