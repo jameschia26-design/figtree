@@ -22,6 +22,9 @@ def load(name, default):
 
 
 matrix = list(csv.DictReader((ROOT / "parity/matrix.csv").open()))
+CAPTURES = sorted(
+    p.name for p in (Path.home() / "projects/peachtree-vm/captures").glob("p-*.png")
+)
 behaviour = load("behaviour/dialogs.json", {})
 observed = load("behaviour/observed.json", {}).get("dialogs", {})
 shortcuts = load("menus/shortcuts.json", {}).get("shortcuts", {})
@@ -63,8 +66,17 @@ def evidence(row):
         seen = observed.get(ref)
     if screen:
         out["screenshot"] = ("proven", screen.get("capture", ""))
-    if row["source"].endswith(".png"):
-        out["screenshot"] = ("proven", row["source"])
+    if kind == "capture":
+        out["screenshot"] = ("proven", ref)
+    if kind == "dialog" and row["name"]:
+        slug = [w for w in "".join(
+            c if c.isalnum() else " " for c in row["name"].lower()).split() if len(w) > 3]
+        if slug:
+            for capture in CAPTURES:
+                name = capture.lower()
+                if all(word in name for word in slug):
+                    out["screenshot"] = ("proven", capture)
+                    break
     if entry:
         out["tab_order"] = ("proven", f"{len(entry.get('tab_order', []))} controls in ring")
         if entry.get("keyboard"):

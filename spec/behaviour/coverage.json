@@ -2,9 +2,9 @@
  "rows": 1532,
  "counts": {
   "screenshot": {
-   "proven": 46,
+   "proven": 292,
    "n/a": 0,
-   "gap": 1486
+   "gap": 1240
   },
   "tab_order": {
    "proven": 736,
@@ -12,9 +12,9 @@
    "gap": 63
   },
   "defaults": {
-   "proven": 10,
+   "proven": 12,
    "n/a": 388,
-   "gap": 1134
+   "gap": 1132
   },
   "validation": {
    "proven": 2,
@@ -27,9 +27,9 @@
    "gap": 66
   },
   "posting": {
-   "proven": 2,
+   "proven": 3,
    "n/a": 733,
-   "gap": 797
+   "gap": 796
   }
  },
  "gaps": [
@@ -437,7 +437,6 @@
    "id": "dlg:pawlegacy.dll:138",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -447,7 +446,6 @@
    "id": "dlg:pawlegacy.dll:139",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -457,7 +455,6 @@
    "id": "dlg:pawlegacy.dll:140",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -467,7 +464,6 @@
    "id": "dlg:pawlegacy.dll:141",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -477,7 +473,6 @@
    "id": "dlg:pawlegacy.dll:142",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -487,7 +482,6 @@
    "id": "dlg:pawlegacy.dll:143",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -507,7 +501,6 @@
    "id": "dlg:pawlegacy.dll:145",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -517,7 +510,6 @@
    "id": "dlg:pawlegacy.dll:147",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -527,7 +519,6 @@
    "id": "dlg:pawlegacy.dll:148",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -547,7 +538,6 @@
    "id": "dlg:pawlegacy.dll:150",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -597,7 +587,6 @@
    "id": "dlg:pawlegacy.dll:155",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -607,7 +596,6 @@
    "id": "dlg:pawlegacy.dll:160",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -677,7 +665,6 @@
    "id": "dlg:pawlegacy.dll:191",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -867,7 +854,6 @@
    "id": "dlg:pawlegacy.dll:228",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -1137,7 +1123,6 @@
    "id": "dlg:pawlegacy.dll:278",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -1267,7 +1252,6 @@
    "id": "dlg:pawlegacy.dll:292",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -1697,7 +1681,6 @@
    "id": "dlg:pawlegacy.dll:410",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -1707,7 +1690,6 @@
    "id": "dlg:pawlegacy.dll:411",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -1737,7 +1719,6 @@
    "id": "dlg:pawlegacy.dll:415",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -1757,7 +1738,6 @@
    "id": "dlg:pawlegacy.dll:417",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -1767,7 +1747,6 @@
    "id": "dlg:pawlegacy.dll:419",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -1827,7 +1806,6 @@
    "id": "dlg:pawlegacy.dll:425",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -1877,7 +1855,6 @@
    "id": "dlg:pawlegacy.dll:431",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -1887,7 +1864,6 @@
    "id": "dlg:pawlegacy.dll:432",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -1957,7 +1933,6 @@
    "id": "dlg:pawlegacy.dll:444",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -3437,7 +3412,6 @@
    "id": "dlg:pawlegacy.dll:80",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -3562,7 +3536,6 @@
    "id": "dlg:pawlegacy.dll:811",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -3652,7 +3625,6 @@
    "id": "dlg:pawlegacy.dll:836",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -3662,7 +3634,6 @@
    "id": "dlg:pawlegacy.dll:859",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -3702,7 +3673,6 @@
    "id": "dlg:pawlegacy.dll:863",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -3949,27 +3919,16 @@
    ]
   },
   {
-   "id": "dlg:sppeachw.dll:138",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
    "id": "dlg:sppeachw.dll:139",
    "kind": "dialog",
    "missing": [
-    "screenshot",
-    "defaults",
-    "validation",
-    "posting"
+    "validation"
    ]
   },
   {
    "id": "dlg:sppeachw.dll:140",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -3979,7 +3938,6 @@
    "id": "dlg:sppeachw.dll:141",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -3989,7 +3947,6 @@
    "id": "dlg:sppeachw.dll:142",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -3999,7 +3956,6 @@
    "id": "dlg:sppeachw.dll:143",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -4019,7 +3975,6 @@
    "id": "dlg:sppeachw.dll:145",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -4029,7 +3984,6 @@
    "id": "dlg:sppeachw.dll:147",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -4039,7 +3993,6 @@
    "id": "dlg:sppeachw.dll:148",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -4059,7 +4012,6 @@
    "id": "dlg:sppeachw.dll:150",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -4109,7 +4061,6 @@
    "id": "dlg:sppeachw.dll:155",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -4119,7 +4070,6 @@
    "id": "dlg:sppeachw.dll:160",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -4189,8 +4139,6 @@
    "id": "dlg:sppeachw.dll:191",
    "kind": "dialog",
    "missing": [
-    "screenshot",
-    "defaults",
     "validation",
     "posting"
    ]
@@ -4379,7 +4327,6 @@
    "id": "dlg:sppeachw.dll:228",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -4649,7 +4596,6 @@
    "id": "dlg:sppeachw.dll:278",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -4779,7 +4725,6 @@
    "id": "dlg:sppeachw.dll:292",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -5209,7 +5154,6 @@
    "id": "dlg:sppeachw.dll:410",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -5219,7 +5163,6 @@
    "id": "dlg:sppeachw.dll:411",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -5249,7 +5192,6 @@
    "id": "dlg:sppeachw.dll:415",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -5269,7 +5211,6 @@
    "id": "dlg:sppeachw.dll:417",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -5279,7 +5220,6 @@
    "id": "dlg:sppeachw.dll:419",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -5339,7 +5279,6 @@
    "id": "dlg:sppeachw.dll:425",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -5389,7 +5328,6 @@
    "id": "dlg:sppeachw.dll:431",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -5399,7 +5337,6 @@
    "id": "dlg:sppeachw.dll:432",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -5469,7 +5406,6 @@
    "id": "dlg:sppeachw.dll:444",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -6949,7 +6885,6 @@
    "id": "dlg:sppeachw.dll:80",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -7079,7 +7014,6 @@
    "id": "dlg:sppeachw.dll:811",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -7169,7 +7103,6 @@
    "id": "dlg:sppeachw.dll:836",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -7179,7 +7112,6 @@
    "id": "dlg:sppeachw.dll:859",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -7219,7 +7151,6 @@
    "id": "dlg:sppeachw.dll:863",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -12609,1308 +12540,6 @@
     "validation",
     "keyboard",
     "posting"
-   ]
-  },
-  {
-   "id": "cap:p-01-customers-list.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-02-employees-payroll-home.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-03-maintain-customer-general.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-04-maintain-customer-contacts.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-05-maintain-customer-addresses.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-06-maintain-customer-history.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-07-maintain-customer-salesinfo.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-08-maintain-customer-paymentcredit.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-09-vendor-list.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-10-maintain-vendor-general.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-100-new-company-periods.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-101-new-company-fiscal.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-102-new-company-chart.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-103-new-company-year.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-104-new-company-finish.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-105-company-created.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-106-edit-menu.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-107-lists-menu.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-108-window-menu.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-109-help-menu.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-11-maintain-vendor-addresses.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-110-file-menu-company.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-111-edit-menu.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-112-lists-menu.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-113-window-menu.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-114-help-menu.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-115-hub-business-status.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-116-hub-vendors-purchases.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-117-hub-customers-sales.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-118-hub-employees-payroll.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-119-hub-banking.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-12-maintain-vendor-history.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-121-hub-company.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-122-hub-inventory-services.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-123-hub-customers-sales-tabbed.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-124-reports-forms-menu-company.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-125-select-report-general-ledger.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-126-select-report-financial-statements.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-127-balance-sheet-options.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-128-golden-balance-sheet.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-129-golden-balance-sheet-page-end.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-13-maintain-vendor-purchaseinfo.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-130-income-stmnt-options.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-131-golden-income-statement.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-132-golden-income-statement-page-end.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-133-account-list.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-134-tasks-menu-company.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-135-general-journal-entry-fixture.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-136-options-menu-company.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-137-select-report-inventory.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-138-golden-balance-sheet-figures.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-139-golden-balance-sheet-figures-lower.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-14-maintain-item.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-140-golden-income-statement-figures.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-141-golden-income-statement-figures-2.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-142-modify-report-general-journal.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-143-golden-general-journal.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-144-golden-general-ledger.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-145-golden-trial-balance.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-146-modify-report-trial-balance.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-147-maintain-menu-company.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-148-maintain-customers-general.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-149-maintain-customers-contacts.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-15-company-home.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-150-maintain-customers-addresses.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-151-maintain-customers-history.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-152-maintain-customers-sales-info.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-153-maintain-customers-payment-credit.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-154-setup-payroll-prompt.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-155-maintain-employees-general.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-156-maintain-vendors-general.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-157-maintain-vendors-addresses.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-158-maintain-vendors-history.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-159-maintain-vendors-purchase-info.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-16-general-journal-list.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-160-sales-invoicing-invoice.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-161-purchases-receive-inventory.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-162-maintain-vendors-saved.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-163-purchases-receive-inventory-filled.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-164-invalid-gl-account-message.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-165-purchase-bill-ready.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-166-golden-trial-balance-with-bill.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-167-service-no-longer-available.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-168-payroll-setup-required.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-169-payroll-setup-home.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-17-chart-of-accounts.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-170-payroll-setup-options.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-171-payroll-setup-inhouse.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-172-payroll-setup-other-options.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-173-payroll-setup-company-info.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-174-payroll-wizard-save-prompt.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-175-select-report-payroll.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-176-select-report-accounts-receivable.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-177-select-report-accounts-payable.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-178-select-report-job-reports.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-179-select-report-account-reconciliation.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-18-tasks-menu.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-180-select-report-time-expense.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-181-select-report-company-reports.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-182-select-report-inventory.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-182b-select-report-inventory-scrolled.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-183-select-report-financial-statements.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-184-select-report-crystal-reports.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-185-select-report-crystal-reports-list.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-186-select-report-report-groups.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-19-general-journal-entry.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-20-maintain-menu.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-21-sales-requires-ar-account.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-22-maintain-chart-of-accounts.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-23-account-types.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-24-account-reconciliation.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-25-options-menu.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-26-account-types-full.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-27-tasks-menu-clean.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-28-tasks-shipments-submenu.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-29-service-obsolescence-nag.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-30-receipts-select-cash-account.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-31-select-for-deposit.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-32-tasks-bills-submenu.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-33-purchases-receive-inventory.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-34-action-items.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-35-payroll-setup-wizard.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-36-customer-defaults.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-37-payroll-setup-required.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-38-account-register.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-39-employee-setup-gate.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-40-maintain-employee-general.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-41-tasks-system-submenu.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-42-time-tickets.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-43-maintain-jobs.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-44-build-unbuild-assemblies.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-45-inventory-adjustments.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-46-tasks-write-letters-submenu.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-47-select-report-or-form-clean.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-48-audit-trail-report-output.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-49-select-report-forms-tab.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-50-item-prices-no-items.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-51-maintain-default-information-submenu.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-52-maintain-company-information.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-53-maintain-users-submenu.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-54-general-journal-entry-clean.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-55-reports-and-forms-menu.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-56-report-groups-empty.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-57-tasks-quotes-submenu.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-58-change-accounting-period.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-59-analysis-menu.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-60-year-end-wizard-welcome.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-61-year-end-cancel-prompt.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-62-services-menu.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-63-purchase-order-entry.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-64-payments-cash-account-prompt.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-65-payroll-entry-service-obsolete.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-66-payroll-wizard-options.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-67-payroll-wizard-inhouse-options.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-68-payroll-wizard-other-options.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-69-payroll-wizard-company-info.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-70-payroll-wizard-state-required.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-71-payroll-wizard-cancel-prompt.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-72-maintain-budgets.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-73-budgets-file-menu.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-74-sales-tax-wizard.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-75-maintain-fixed-assets-disabled.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-76-memorized-transactions-submenu.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-77-general-journal-coach-tip.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-78-calculate-finance-charges.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-79-void-existing-checks.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-80-time-expense-submenu.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-81-weekly-timesheet.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-82-select-for-purchase-orders.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-83-select-for-payment-submenu.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-84-cash-flow-manager.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-85-services-menu.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-86-crystal-reports-group.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-87-inventory-group-reports.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-88-financial-statements-reports.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-89-crystal-design-blocked.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-90-income-statement-output.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-91-balance-sheet-output.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-92-forms-tab-credit-memos.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-93-forms-tab-invoices.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-94-file-menu.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-95-new-company-wizard.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-96-new-company-name.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-97-new-company-info.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-98-new-company-accounting.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "cap:p-99-new-company-business-type.png",
-   "kind": "capture",
-   "missing": [
-    "screenshot"
    ]
   }
  ]

@@ -20,7 +20,37 @@
    "keyboard": "the grid takes Tab across Account, Description, Debit, Credit, Job"
   },
   "sppeachw.dll:139": {
-   "note": "Payments window shares the invoice window's shape; not captured with values"
+   "capture": "p-189-write-checks.png",
+   "title_bar": "Write Checks; the window's own title label reads Payment, and the template's title is Payments, so the caption is set at run time and differs per command",
+   "defaults": {
+    "Electronic payment": "unchecked",
+    "Check number": "blank",
+    "Date": "the system date, long form (Dec 6, 2026)",
+    "Cash account": "1020 Checking Account",
+    "Cash account balance": "Uncalculated",
+    "Vendor ID": "blank",
+    "Pay to the order of": "blank",
+    "Dollars": "0.00",
+    "Memo": "blank",
+    "Expense account": "blank",
+    "Description": "blank",
+    "Job": "blank"
+   },
+   "toolbar": [
+    "Close",
+    "New",
+    "List",
+    "Save",
+    "Print",
+    "Delete",
+    "Recur",
+    "Journal",
+    "Event",
+    "Reports",
+    "Help"
+   ],
+   "posting": "a saved payment reduces the cash account and the vendor's balance",
+   "note": "Tasks > Payments... first raises Select a Cash Account, so the window never opens without a cash account chosen"
   },
   "sppeachw.dll:140": {
    "note": "Receipts window shares the invoice window's shape; not captured with values"
@@ -211,6 +241,19 @@
     "toolbar": "Close, Delete, Group, Print, Display, Options, Columns, Fonts, Send To, Styles, Copy, Help; Design appears for Financial Statements and Inventory"
    },
    "link_per_category": "Financial Statements shows Financial Statement Wizard; Crystal Reports shows Verify Crystal Reports"
+  },
+  "sppeachw.dll:191": {
+   "capture": "p-188-select-a-cash-account.png",
+   "title": "Select a Cash Account",
+   "defaults": {
+    "cash account combo": "Checking Account"
+   },
+   "message": "Please select a cash account to use for this transaction.",
+   "buttons": [
+    "OK",
+    "Cancel",
+    "Help"
+   ]
   }
  }
 }
