@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/figtree-core", "crates/figtree-ui", "crates/figtree-parity", "crates/figtree-app", "crates/figtree-store", "crates/figtree-reports"]
+members = ["crates/figtree-core", "crates/figtree-ui", "crates/figtree-parity", "crates/figtree-app", "crates/figtree-store", "crates/figtree-reports", "crates/figtree-payroll"]
 
 [workspace.package]
 version = "0.0.0"
