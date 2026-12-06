@@ -1,0 +1,26 @@
+{
+ "capture": "p-121-hub-company.png",
+ "title": "Company",
+ "window": "navigation centre",
+ "kind": "hub",
+ "fields": [
+  "Company Tasks tiles: Setup Guide, Users, Chart of Accounts, Analysis Tools",
+  "Data Maintenance: Back up your company data, Automate your backup process, Restore a backup, Verify that company files are not missing or damaged, Archive old company data, Purge unused or inactive data, Import/Export data from other applications",
+  "Check for Peachtree Updates; Year-End Wizard; General Journal Entry; Synchronize Peachtree Data on the Web; Reports; Business Analytics",
+  "Recently Used Financial Stmts: Std Income Stmt, Std Balance Sheet, Std Income 2 yrs, Std Income/Budget, Std GL Account Summary, each with View and Print",
+  "Company Reports: General Ledger, Audit Trail Report, Find Transactions Report, Daily Register, Internal Accounting Review, each with View and Print",
+  "Revenue: Year to Date chart with Total Revenue, Cost of Sales, Gross Profit, Expenses, Net Income",
+  "Company Information: State Employer ID, Fed Employer ID, State Unemployment ID, Form Of Business, Directory, Posting Method, Direct Deposit, Payroll Service, Accounting Method, Audit Trail; link Edit Company Information",
+  "toolbar: Hide, Refresh, System Date, Period, Make this the default page; footer link View All Company Reports"
+ ],
+ "tabs": [
+  "Company home"
+ ],
+ "buttons": [
+  "Hide",
+  "Refresh",
+  "Print"
+ ],
+ "notes": "Transcribed from capture p-121 of the synthetic fixture company.",
+ "unverified": "the check-for-updates and web-sync entries are online services, which Figtree shows but disables"
+}

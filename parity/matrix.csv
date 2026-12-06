@@ -1133,6 +1133,8 @@ screen:employees-payroll-home,screen,capture,p-02-employees-payroll-home.png,Emp
 screen:general-journal-entry,screen,capture,p-54-general-journal-entry-clean.png,General Journal Entry,captured,"11 fields, 9 buttons"
 screen:general-journal-list,screen,capture,p-16-general-journal-list.png,General Journal List,captured,"21 fields, 8 buttons"
 screen:hub-business-status,screen,capture,p-115-hub-business-status.png,Business Status,captured,"8 fields, 3 buttons"
+screen:hub-company,screen,capture,p-121-hub-company.png,Company,captured,"8 fields, 3 buttons"
+screen:hub-customers-sales,screen,capture,p-117-hub-customers-sales.png,Customers & Sales,captured,"5 fields, 3 buttons"
 screen:hub-vendors-purchases,screen,capture,p-116-hub-vendors-purchases.png,Vendors & Purchases,captured,"7 fields, 3 buttons"
 screen:inventory-adjustments,screen,capture,p-45-inventory-adjustments.png,Inventory Adjustments,captured,"13 fields, 7 buttons"
 screen:maintain-chart-of-accounts,screen,capture,p-22-maintain-chart-of-accounts.png,Maintain Chart of Accounts,captured,"9 fields, 9 buttons"
@@ -1187,11 +1189,19 @@ cap:p-113-window-menu.png,capture,vm,p-113-window-menu.png,window menu,captured,
 cap:p-114-help-menu.png,capture,vm,p-114-help-menu.png,help menu,captured,
 cap:p-115-hub-business-status.png,capture,vm,p-115-hub-business-status.png,hub business status,captured,
 cap:p-116-hub-vendors-purchases.png,capture,vm,p-116-hub-vendors-purchases.png,hub vendors purchases,captured,
+cap:p-117-hub-customers-sales.png,capture,vm,p-117-hub-customers-sales.png,hub customers sales,captured,
 cap:p-117-hub-inventory-services.png,capture,vm,p-117-hub-inventory-services.png,hub inventory services,captured,
 cap:p-118-hub-employees-payroll.png,capture,vm,p-118-hub-employees-payroll.png,hub employees payroll,captured,
+cap:p-118-hub-inventory-services.png,capture,vm,p-118-hub-inventory-services.png,hub inventory services,captured,
 cap:p-119-hub-banking.png,capture,vm,p-119-hub-banking.png,hub banking,captured,
+cap:p-119-hub-employees-payroll.png,capture,vm,p-119-hub-employees-payroll.png,hub employees payroll,captured,
 cap:p-12-maintain-vendor-history.png,capture,vm,p-12-maintain-vendor-history.png,maintain vendor history,captured,
+cap:p-120-hub-banking.png,capture,vm,p-120-hub-banking.png,hub banking,captured,
 cap:p-120-hub-company.png,capture,vm,p-120-hub-company.png,hub company,captured,
+cap:p-121-hub-company.png,capture,vm,p-121-hub-company.png,hub company,captured,
+cap:p-122-hub-inventory-services.png,capture,vm,p-122-hub-inventory-services.png,hub inventory services,captured,
+cap:p-123-hub-employees-payroll.png,capture,vm,p-123-hub-employees-payroll.png,hub employees payroll,captured,
+cap:p-124-hub-banking.png,capture,vm,p-124-hub-banking.png,hub banking,captured,
 cap:p-13-maintain-vendor-purchaseinfo.png,capture,vm,p-13-maintain-vendor-purchaseinfo.png,maintain vendor purchaseinfo,captured,
 cap:p-14-maintain-item.png,capture,vm,p-14-maintain-item.png,maintain item,captured,
 cap:p-15-company-home.png,capture,vm,p-15-company-home.png,company home,captured,

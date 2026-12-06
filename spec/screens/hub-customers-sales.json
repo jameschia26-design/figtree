@@ -1,0 +1,24 @@
+{
+ "capture": "p-117-hub-customers-sales.png",
+ "title": "Customers & Sales",
+ "window": "navigation centre",
+ "kind": "hub",
+ "fields": [
+  "tab strip: Customers & Sales, Customer Management",
+  "tiles: Customers, Jobs, Sales Taxes",
+  "workflow tiles: Quotes and Proposals, Time and Expense Tickets, Sales Orders, Sales Invoices, Finance Charges, Receive Money, Bank Deposits",
+  "footer tiles: Customer Statements, Credits and Returns, Reports",
+  "toolbar: Hide, Refresh, System Date, Period, Make this the default page"
+ ],
+ "tabs": [
+  "Customers & Sales",
+  "Customer Management"
+ ],
+ "buttons": [
+  "Hide",
+  "Refresh",
+  "Print"
+ ],
+ "notes": "Transcribed from capture p-117 of the synthetic fixture company. Tile artwork is redrawn, never copied.",
+ "unverified": "right-hand panels of this page are below the fold in the capture"
+}
