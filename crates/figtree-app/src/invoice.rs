@@ -1,0 +1,413 @@
+//! Sales invoice and purchase windows. Columns, captions and totals follow the
+//! captured reference (`spec/screens/sales-invoice.json`, `purchase-invoice.json`).
+use figtree_core::money::Cents;
+
+/// The two windows differ in a handful of columns and buttons; one model serves
+/// both, as the reference does.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Kind {
+    Sales,
+    Purchase,
+}
+
+impl Kind {
+    pub fn title(self) -> &'static str {
+        match self {
+            Kind::Sales => "Sales/Invoicing",
+            Kind::Purchase => "Purchases/Receive Inventory",
+        }
+    }
+
+    pub fn caption(self) -> &'static str {
+        match self {
+            Kind::Sales => "Invoice",
+            Kind::Purchase => "Purchase",
+        }
+    }
+
+    pub fn banner(self) -> &'static str {
+        match self {
+            Kind::Sales => "Apply to Sales: 0.00",
+            Kind::Purchase => "Apply to Purchases: 0.00",
+        }
+    }
+
+    pub fn toolbar(self) -> Vec<&'static str> {
+        match self {
+            Kind::Sales => vec![
+                "Close",
+                "New",
+                "List",
+                "Save",
+                "Print",
+                "E-mail",
+                "Delete",
+                "Recur",
+                "Broadcast",
+                "Row",
+                "Serial No",
+                "Note",
+                "Journal",
+                "Event",
+                "Layout",
+                "Reports",
+                "Attach",
+                "Help",
+            ],
+            Kind::Purchase => vec![
+                "Close",
+                "New",
+                "List",
+                "Save",
+                "Delete",
+                "Recur",
+                "Row",
+                "Serial No",
+                "Note",
+                "Journal",
+                "Event",
+                "Layout",
+                "Reports",
+                "Attach",
+                "Help",
+            ],
+        }
+    }
+
+    /// The line grid: the invoice collects Tax where the purchase collects a GL
+    /// account (capture p-160 against p-161).
+    pub fn columns(self) -> Vec<&'static str> {
+        match self {
+            Kind::Sales => vec![
+                "Quantity",
+                "Item",
+                "Description",
+                "Unit Price",
+                "Tax",
+                "Amount",
+                "Job",
+            ],
+            Kind::Purchase => vec![
+                "Quantity",
+                "Item",
+                "Description",
+                "GL Account",
+                "Unit Price",
+                "Amount",
+                "Job",
+            ],
+        }
+    }
+}
+
+/// One line of the grid. Every number stays as typed text until it can be read.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Line {
+    pub quantity: String,
+    pub item: String,
+    pub description: String,
+    pub unit_price: String,
+    pub third: String,
+}
+
+impl Line {
+    fn qty(&self) -> i64 {
+        parse_units(&self.quantity).unwrap_or(0)
+    }
+
+    fn price(&self) -> Cents {
+        Cents::from_str_amount(&self.unit_price).unwrap_or(Cents::ZERO)
+    }
+
+    /// Quantity times unit price, in cents. A quantity with decimals is read as
+    /// hundredths, the way the grid shows it.
+    pub fn amount(&self) -> Cents {
+        Cents::from_cents(self.qty().saturating_mul(self.price().cents()) / 100)
+    }
+
+    pub fn is_blank(&self) -> bool {
+        self.item.trim().is_empty()
+            && self.description.trim().is_empty()
+            && self.quantity.trim().is_empty()
+            && self.unit_price.trim().is_empty()
+    }
+}
+
+fn parse_units(text: &str) -> Option<i64> {
+    let cleaned: String = text.chars().filter(|c| *c != ',').collect();
+    let (whole, fraction) = match cleaned.split_once('.') {
+        Some((w, f)) => (w, f),
+        None => (cleaned.as_str(), ""),
+    };
+    let whole: i64 = if whole.is_empty() {
+        0
+    } else {
+        whole.parse().ok()?
+    };
+    let mut fraction = fraction.to_string();
+    fraction.truncate(2);
+    while fraction.len() < 2 {
+        fraction.push('0');
+    }
+    Some(whole * 100 + fraction.parse::<i64>().ok()?)
+}
+
+/// Header and lines of one invoice or purchase.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct InvoiceForm {
+    pub kind: Kind,
+    pub party: String,
+    pub date: String,
+    pub number: String,
+    pub customer_po: String,
+    pub ship_via: String,
+    pub ship_date: String,
+    pub terms: String,
+    pub sales_rep: String,
+    pub ap_account: String,
+    pub drop_ship: bool,
+    pub waiting_on_bill: bool,
+    pub lines: Vec<Line>,
+    pub tax: String,
+    pub freight: String,
+    pub other_credits: String,
+    pub paid: String,
+    pub error: Option<String>,
+    pub save_requested: bool,
+    pub close_requested: bool,
+}
+
+impl Default for InvoiceForm {
+    fn default() -> Self {
+        Self::new(Kind::Sales)
+    }
+}
+
+impl InvoiceForm {
+    pub fn new(kind: Kind) -> Self {
+        Self {
+            kind,
+            party: String::new(),
+            date: String::new(),
+            number: String::new(),
+            customer_po: String::new(),
+            ship_via: "Airborne".into(),
+            ship_date: String::new(),
+            terms: String::new(),
+            sales_rep: String::new(),
+            ap_account: "2000".into(),
+            drop_ship: false,
+            waiting_on_bill: false,
+            lines: vec![Line::default(); 8],
+            tax: String::new(),
+            freight: String::new(),
+            other_credits: String::new(),
+            paid: String::new(),
+            error: None,
+            save_requested: false,
+            close_requested: false,
+        }
+    }
+
+    fn money(text: &str) -> Cents {
+        Cents::from_str_amount(text).unwrap_or(Cents::ZERO)
+    }
+
+    pub fn line_total(&self) -> Cents {
+        self.lines
+            .iter()
+            .filter(|l| !l.is_blank())
+            .fold(Cents::ZERO, |sum, l| sum + l.amount())
+    }
+
+    /// Invoice total as the footer shows it: lines plus tax and freight, less
+    /// other applied credits.
+    pub fn invoice_total(&self) -> Cents {
+        self.line_total() + Self::money(&self.tax) + Self::money(&self.freight)
+            - Self::money(&self.other_credits)
+    }
+
+    pub fn net_due(&self) -> Cents {
+        self.invoice_total() - Self::money(&self.paid)
+    }
+
+    /// A window cannot be saved without a party and at least one line.
+    pub fn validate(&self) -> Result<(), String> {
+        let party = if self.kind == Kind::Sales {
+            "Customer ID"
+        } else {
+            "Vendor ID"
+        };
+        if self.party.trim().is_empty() {
+            return Err(format!(
+                "You must enter a value in the {party} field before continuing."
+            ));
+        }
+        if self.lines.iter().all(Line::is_blank) {
+            return Err("You must enter at least one line before continuing.".to_string());
+        }
+        if self.date.trim().is_empty() {
+            return Err("You must enter a value in the Date field before continuing.".to_string());
+        }
+        Ok(())
+    }
+}
+
+/// Draws the window in the reference's arrangement: toolbar, party block, the
+/// two header rows, the line grid and the footer totals.
+pub fn draw_invoice(ui: &mut egui::Ui, form: &mut InvoiceForm) {
+    ui.horizontal(|ui| {
+        for caption in form.kind.toolbar() {
+            let enabled = !matches!(
+                caption,
+                "Broadcast" | "Serial No" | "Note" | "Event" | "Layout" | "Attach"
+            );
+            if ui
+                .add_enabled(enabled, egui::Button::new(caption))
+                .clicked()
+            {
+                match caption {
+                    "Close" => form.close_requested = true,
+                    "Save" => form.save_requested = true,
+                    "New" => *form = InvoiceForm::new(form.kind),
+                    _ => {}
+                }
+            }
+        }
+    });
+    ui.separator();
+    ui.horizontal(|ui| {
+        let party = if form.kind == Kind::Sales {
+            "Customer ID:"
+        } else {
+            "Vendor ID:"
+        };
+        ui.label(party);
+        ui.add(egui::TextEdit::singleline(&mut form.party).desired_width(120.0));
+        ui.separator();
+        ui.label("Date:");
+        ui.add(egui::TextEdit::singleline(&mut form.date).desired_width(80.0));
+        ui.label("Invoice No.");
+        ui.add(egui::TextEdit::singleline(&mut form.number).desired_width(90.0));
+    });
+    ui.horizontal(|ui| {
+        ui.label("Terms");
+        ui.add(egui::TextEdit::singleline(&mut form.terms).desired_width(70.0));
+        ui.label("Ship via");
+        ui.add(egui::TextEdit::singleline(&mut form.ship_via).desired_width(90.0));
+        if form.kind == Kind::Sales {
+            ui.label("Sales rep");
+            ui.add(egui::TextEdit::singleline(&mut form.sales_rep).desired_width(90.0));
+        } else {
+            ui.label("A/P account");
+            ui.add(egui::TextEdit::singleline(&mut form.ap_account).desired_width(60.0));
+            ui.checkbox(&mut form.waiting_on_bill, "Waiting on bill");
+        }
+        ui.checkbox(&mut form.drop_ship, "Drop ship");
+    });
+    ui.separator();
+    ui.label(form.kind.banner());
+    let columns = form.kind.columns();
+    egui::Grid::new(("invoice", form.kind.caption()))
+        .striped(true)
+        .show(ui, |ui| {
+            for column in &columns {
+                ui.strong(*column);
+            }
+            ui.end_row();
+            for line in form.lines.iter_mut() {
+                ui.add(egui::TextEdit::singleline(&mut line.quantity).desired_width(50.0));
+                ui.add(egui::TextEdit::singleline(&mut line.item).desired_width(70.0));
+                ui.add(egui::TextEdit::singleline(&mut line.description).desired_width(180.0));
+                ui.add(egui::TextEdit::singleline(&mut line.third).desired_width(50.0));
+                ui.add(egui::TextEdit::singleline(&mut line.unit_price).desired_width(70.0));
+                ui.label(line.amount().display());
+                ui.label("");
+                ui.end_row();
+            }
+        });
+    ui.separator();
+    egui::Grid::new(("invoice-totals", form.kind.caption())).show(ui, |ui| {
+        ui.label("Sales tax");
+        ui.add(egui::TextEdit::singleline(&mut form.tax).desired_width(70.0));
+        ui.end_row();
+        ui.label("Freight");
+        ui.add(egui::TextEdit::singleline(&mut form.freight).desired_width(70.0));
+        ui.end_row();
+        ui.label("Other applied credits");
+        ui.add(egui::TextEdit::singleline(&mut form.other_credits).desired_width(70.0));
+        ui.end_row();
+        ui.label("Invoice total");
+        ui.label(form.invoice_total().display());
+        ui.end_row();
+        ui.label("Amount paid at sale");
+        ui.add(egui::TextEdit::singleline(&mut form.paid).desired_width(70.0));
+        ui.end_row();
+        ui.label("Net due");
+        ui.label(form.net_due().display());
+        ui.end_row();
+    });
+    if let Some(error) = &form.error {
+        ui.colored_label(egui::Color32::from_rgb(0x9b, 0x1c, 0x1c), error);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_two_windows_keep_their_own_columns_and_buttons() {
+        assert!(Kind::Sales.columns().contains(&"Tax"));
+        assert!(!Kind::Sales.columns().contains(&"GL Account"));
+        assert!(Kind::Purchase.columns().contains(&"GL Account"));
+        assert!(Kind::Sales.toolbar().contains(&"Print"));
+        assert!(!Kind::Purchase.toolbar().contains(&"Print"));
+        assert_eq!(Kind::Sales.caption(), "Invoice");
+        assert_eq!(Kind::Purchase.caption(), "Purchase");
+    }
+
+    #[test]
+    fn line_amounts_follow_quantity_times_price() {
+        let mut line = Line {
+            quantity: "3".into(),
+            unit_price: "1,250.50".into(),
+            ..Line::default()
+        };
+        assert_eq!(line.amount(), Cents::from_cents(375_150));
+        line.quantity = "2.5".into();
+        line.unit_price = "10.00".into();
+        assert_eq!(line.amount(), Cents::from_cents(2_500));
+    }
+
+    #[test]
+    fn totals_add_tax_and_freight_and_deduct_credits_and_payment() {
+        let mut form = InvoiceForm::new(Kind::Sales);
+        form.lines[0] = Line {
+            quantity: "2".into(),
+            item: "SYN-1".into(),
+            description: "Synthetic item".into(),
+            unit_price: "500.00".into(),
+            third: "1".into(),
+        };
+        form.tax = "60.00".into();
+        form.freight = "15.00".into();
+        form.other_credits = "5.00".into();
+        form.paid = "100.00".into();
+        assert_eq!(form.line_total(), Cents::from_cents(100_000));
+        assert_eq!(form.invoice_total(), Cents::from_cents(107_000));
+        assert_eq!(form.net_due(), Cents::from_cents(97_000));
+    }
+
+    #[test]
+    fn a_window_needs_a_party_a_date_and_one_line() {
+        let mut form = InvoiceForm::new(Kind::Purchase);
+        assert!(form.validate().is_err());
+        form.party = "SYN-VENDOR".into();
+        form.date = "12/31/26".into();
+        form.lines[0].description = "Synthetic purchase".into();
+        form.lines[0].quantity = "1".into();
+        form.lines[0].unit_price = "10.00".into();
+        assert!(form.validate().is_ok());
+    }
+}

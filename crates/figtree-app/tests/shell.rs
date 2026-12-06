@@ -368,3 +368,40 @@ fn the_vendor_form_is_filled_from_the_vendor_record() {
     let fields = shell.open_party_form_fields().expect("vendor window");
     assert!(fields.contains_key("Contact:"), "vendors use Contact:");
 }
+
+#[test]
+fn the_two_entry_windows_open_from_the_tasks_menu() {
+    let mut shell = Shell::default();
+    for (label, title) in [
+        ("Sales/Invoicing...", "Sales/Invoicing"),
+        (
+            "Purchases/Receive Inventory...",
+            "Purchases/Receive Inventory",
+        ),
+    ] {
+        let item = MenuItem {
+            text: label.into(),
+            greyed: false,
+            popup: false,
+            kind: "item".into(),
+            items: Vec::new(),
+            captured: true,
+            source: String::new(),
+        };
+        assert!(shell.open_menu_item(&item), "{label}");
+        assert!(
+            shell.window_titles().iter().any(|t| t == title),
+            "{title} not opened"
+        );
+    }
+}
+
+#[test]
+fn the_purchase_window_keeps_a_gl_account_column_and_the_invoice_a_tax_column() {
+    use figtree_app::invoice::{InvoiceForm, Kind};
+    assert_eq!(InvoiceForm::new(Kind::Sales).kind.columns()[4], "Tax");
+    assert_eq!(
+        InvoiceForm::new(Kind::Purchase).kind.columns()[3],
+        "GL Account"
+    );
+}

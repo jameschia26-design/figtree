@@ -5,6 +5,7 @@
 //! from `spec/dialogs.json`. Nothing here is hand-written where a spec exists.
 pub mod customer;
 pub mod entry;
+pub mod invoice;
 pub mod restore;
 pub mod status;
 
@@ -146,6 +147,7 @@ enum Body {
     List(ListState),
     Restore(RestoreState),
     Customer(Box<customer::CustomerForm>),
+    Invoice(Box<invoice::InvoiceForm>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -609,6 +611,7 @@ impl Shell {
                     Body::List(list) => draw_list(ui, list),
                     Body::Restore(state) => draw_restore(ui, state),
                     Body::Customer(form) => customer::draw_customer(ui, form),
+                    Body::Invoice(form) => invoice::draw_invoice(ui, form),
                 });
             w.open = open;
         }
@@ -845,6 +848,24 @@ impl Shell {
         }
         if let Some(kind) = ReportKind::from_label(plain) {
             self.open_report(kind);
+            return;
+        }
+        if plain == "Sales/Invoicing" || plain == "Purchases/Receive Inventory" {
+            let kind = if plain == "Sales/Invoicing" {
+                invoice::Kind::Sales
+            } else {
+                invoice::Kind::Purchase
+            };
+            let title = kind.title().to_string();
+            if self.windows.iter().any(|w| w.title == title && w.open) {
+                return;
+            }
+            self.windows.push(OpenWindow {
+                title: title.clone(),
+                body: Body::Invoice(Box::new(invoice::InvoiceForm::new(kind))),
+                open: true,
+            });
+            self.status.message = title;
             return;
         }
         if plain == "Customers/Prospects"
