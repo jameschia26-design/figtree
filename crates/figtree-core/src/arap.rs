@@ -32,6 +32,41 @@ impl Date {
         Ok(Self { year, month, day })
     }
 
+    /// The machine's own date, so a window can start on today as the reference
+    /// does.
+    pub fn today() -> Self {
+        let seconds = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_secs() as i64)
+            .unwrap_or(0);
+        // Howard Hinnant's civil-from-days, valid for every year since 1970.
+        let days = seconds.div_euclid(86_400);
+        let z = days + 719_468;
+        let era = z.div_euclid(146_097);
+        let doe = z - era * 146_097;
+        let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+        let y = yoe + era * 400;
+        let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+        let mp = (5 * doy + 2) / 153;
+        let d = doy - (153 * mp + 2) / 5 + 1;
+        let m = if mp < 10 { mp + 3 } else { mp - 9 };
+        Self {
+            year: (y + i64::from(m <= 2)) as i32,
+            month: m as u8,
+            day: d as u8,
+        }
+    }
+
+    /// The reference's short form in the journal window: `M/D/YY`.
+    pub fn us_short(self) -> String {
+        format!("{}/{}/{:02}", self.month, self.day, self.year % 100)
+    }
+
+    /// The reference's long form in the invoice windows: `M/D/YYYY`.
+    pub fn us_long(self) -> String {
+        format!("{}/{}/{}", self.month, self.day, self.year)
+    }
+
     pub fn add_days(self, days: i64) -> Self {
         Self::from_day_number(self.day_number() + days)
     }

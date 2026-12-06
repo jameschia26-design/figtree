@@ -197,7 +197,7 @@ impl InvoiceForm {
         Self {
             kind,
             party: String::new(),
-            date: String::new(),
+            date: figtree_core::arap::Date::today().us_long(),
             number: String::new(),
             customer_po: String::new(),
             customer_so: String::new(),

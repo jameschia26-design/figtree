@@ -43,7 +43,7 @@ impl Default for JournalDraft {
 impl JournalDraft {
     pub fn new() -> Self {
         Self {
-            date: String::new(),
+            date: figtree_core::arap::Date::today().us_short(),
             reference: String::new(),
             description: String::new(),
             reversing: false,
