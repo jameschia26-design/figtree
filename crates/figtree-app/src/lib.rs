@@ -6,6 +6,7 @@
 pub mod customer;
 pub mod entry;
 pub mod invoice;
+pub mod party_defaults;
 pub mod payroll_run;
 pub mod payroll_setup;
 pub mod restore;
@@ -152,6 +153,8 @@ enum Body {
     Invoice(Box<invoice::InvoiceForm>),
     PayrollSetup(Box<payroll_setup::Wizard>),
     PayRun(Box<payroll_run::PayRunForm>),
+    CustomerDefaults(Box<party_defaults::CustomerDefaults>, usize),
+    VendorDefaults(Box<party_defaults::VendorDefaults>, usize),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -283,6 +286,8 @@ impl ListState {
 }
 
 pub struct Shell {
+    /// A defaults window's unsaved state, kept so a test can drive it.
+    pending_defaults: Option<party_defaults::CustomerDefaults>,
     menus: Vec<MenuItem>,
     centre: usize,
     windows: Vec<OpenWindow>,
@@ -295,6 +300,7 @@ impl Default for Shell {
         let db = demo_company();
         let info = db.info().expect("company row");
         Self {
+            pending_defaults: None,
             menus: load_menus(),
             centre: 0,
             windows: Vec::new(),
@@ -618,6 +624,12 @@ impl Shell {
                     Body::Invoice(form) => invoice::draw_invoice(ui, form),
                     Body::PayrollSetup(wizard) => payroll_setup::draw_wizard(ui, wizard),
                     Body::PayRun(form) => payroll_run::draw_pay_run(ui, form),
+                    Body::CustomerDefaults(defaults, tab) => {
+                        party_defaults::draw_customer(ui, tab, defaults);
+                    }
+                    Body::VendorDefaults(defaults, tab) => {
+                        party_defaults::draw_vendor(ui, tab, defaults);
+                    }
                 });
             w.open = open;
         }
@@ -890,6 +902,41 @@ impl Shell {
         }
         self.save_all_for_test();
         self.status.message.clone()
+    }
+
+    /// Sets the customer defaults through the open window, then saves them.
+    pub fn set_customer_defaults_for_test(&mut self, credit_limit: &str, net_days: &str) {
+        let mut defaults = party_defaults::load_customer(&self.db);
+        defaults.credit_limit =
+            figtree_core::money::Cents::from_str_amount(credit_limit).unwrap_or_default();
+        defaults.net_days = net_days.into();
+        let _ = party_defaults::save_customer(&self.db, &mut defaults);
+    }
+
+    /// The stored credit limit and net days, as the window would show them.
+    pub fn customer_defaults_for_test(&self) -> (String, String) {
+        let defaults = party_defaults::load_customer(&self.db);
+        (defaults.net_days, defaults.credit_limit.display())
+    }
+
+    /// Replaces the stored sales account with the given text.
+    pub fn set_customer_defaults_gl_for_test(&mut self, gl_sales: &str) {
+        let mut defaults = party_defaults::load_customer(&self.db);
+        defaults.gl_sales = gl_sales.into();
+        self.pending_defaults = Some(defaults);
+    }
+
+    /// Saves whatever `set_customer_defaults_gl_for_test` left, returning the message.
+    pub fn save_customer_defaults_for_test(&mut self) -> String {
+        let Some(mut defaults) = self.pending_defaults.take() else {
+            return String::new();
+        };
+        let saved = party_defaults::save_customer(&self.db, &mut defaults);
+        if saved {
+            String::new()
+        } else {
+            defaults.error.unwrap_or_default()
+        }
     }
 
     /// Types the pay-through date into the open Pay Employees window.
@@ -1238,6 +1285,40 @@ impl Shell {
         }
         if let Some(kind) = ReportKind::from_label(plain) {
             self.open_report(kind);
+            return;
+        }
+        if plain == "Default Information/Customers" || plain == "Customer Defaults" {
+            if self
+                .windows
+                .iter()
+                .any(|w| w.title == "Customer Defaults" && w.open)
+            {
+                return;
+            }
+            let defaults = party_defaults::load_customer(&self.db);
+            self.windows.push(OpenWindow {
+                title: "Customer Defaults".to_string(),
+                body: Body::CustomerDefaults(Box::new(defaults), 0),
+                open: true,
+            });
+            self.status.message = "Customer Defaults".to_string();
+            return;
+        }
+        if plain == "Default Information/Vendors" || plain == "Vendor Defaults" {
+            if self
+                .windows
+                .iter()
+                .any(|w| w.title == "Vendor Defaults" && w.open)
+            {
+                return;
+            }
+            let defaults = party_defaults::load_vendor(&self.db);
+            self.windows.push(OpenWindow {
+                title: "Vendor Defaults".to_string(),
+                body: Body::VendorDefaults(Box::new(defaults), 0),
+                open: true,
+            });
+            self.status.message = "Vendor Defaults".to_string();
             return;
         }
         if plain == "Pay Employees" || plain == "Payroll Entry" {
@@ -1802,9 +1883,17 @@ fn draw_menu(ui: &mut egui::Ui, items: &[MenuItem]) -> Option<String> {
         if item.text.is_empty() || item.kind == "separator" {
             ui.separator();
         } else if item.popup || item.kind == "submenu" {
-            ui.menu_button(clean(&item.text), |ui| {
+            let parent = clean(&item.text);
+            ui.menu_button(&parent, |ui| {
                 if let Some(label) = draw_menu(ui, &item.items) {
-                    clicked = Some(label);
+                    // Only the Default Information submenu needs its parent in
+                    // the label: its items are named Customers and Vendors, the
+                    // same words the Lists menu uses for the list windows.
+                    clicked = Some(if parent == "Default Information" {
+                        format!("{parent}/{label}")
+                    } else {
+                        label
+                    });
                 }
             });
         } else if ui
