@@ -123,8 +123,8 @@
   "status": "built",
   "notes": "crates/figtree-app/src/inventory_item.rs from capture p-14; General tab built, other five tabs say plainly they are not built"
  },
- "menu:Tasks/Pay Employees...": {
+ "menu:Tasks/Payroll Entry...": {
   "status": "built",
-  "notes": "refuses until the wizard is saved, wording from capture p-260, then posts the pay run"
+  "notes": "refuses until the payroll wizard is saved, wording from capture p-260, then posts the pay run"
  }
 }

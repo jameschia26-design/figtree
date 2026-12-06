@@ -1014,7 +1014,7 @@ menu:Tasks/Vendor Credit Memos...,menu,capture,Tasks/Vendor Credit Memos...,Vend
 menu:Tasks/Account Register...,menu,capture,Tasks/Account Register...,Account Register...,captured,item
 menu:Tasks/Time/Expense,menu,capture,Tasks/Time/Expense,Time/Expense,captured,submenu
 menu:Tasks/Select for Payroll Entry...,menu,capture,Tasks/Select for Payroll Entry...,Select for Payroll Entry...,captured,item
-menu:Tasks/Payroll Entry...,menu,capture,Tasks/Payroll Entry...,Payroll Entry...,captured,item
+menu:Tasks/Payroll Entry...,menu,capture,Tasks/Payroll Entry...,Payroll Entry...,built,"refuses until the payroll wizard is saved, wording from capture p-260, then posts the pay run"
 menu:Tasks/General Journal Entry...,menu,capture,Tasks/General Journal Entry...,General Journal Entry...,captured,item
 menu:Tasks/Inventory Adjustments...,menu,capture,Tasks/Inventory Adjustments...,Inventory Adjustments...,captured,item
 menu:Tasks/Assemblies...,menu,capture,Tasks/Assemblies...,Assemblies...,captured,submenu
