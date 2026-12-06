@@ -316,9 +316,11 @@ mod tests {
 
     #[test]
     fn every_rate_survives_a_save_and_reload() {
-        let mut settings = PayrollSettings::default();
-        settings.uen = "202612345A".into();
-        settings.employee_cpf_percent = "19".into();
+        let settings = PayrollSettings {
+            uen: "202612345A".into(),
+            employee_cpf_percent: "19".into(),
+            ..PayrollSettings::default()
+        };
         let stored = settings.to_settings();
         let mut reloaded = PayrollSettings::default();
         reloaded.apply(&stored);
@@ -329,9 +331,11 @@ mod tests {
 
     #[test]
     fn a_rate_that_is_not_a_number_is_refused() {
-        let mut settings = PayrollSettings::default();
-        settings.uen = "202612345A".into();
-        settings.sdl_percent = "quarter".into();
+        let mut settings = PayrollSettings {
+            uen: "202612345A".into(),
+            sdl_percent: "quarter".into(),
+            ..PayrollSettings::default()
+        };
         assert!(settings.validate().is_err());
         settings.sdl_percent = "0.25".into();
         assert!(settings.validate().is_ok());
