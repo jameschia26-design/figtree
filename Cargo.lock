@@ -1096,6 +1096,7 @@ dependencies = [
  "egui_kittest",
  "figtree-core",
  "figtree-forms",
+ "figtree-payroll",
  "figtree-ptb",
  "figtree-reports",
  "figtree-store",

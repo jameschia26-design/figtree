@@ -130,6 +130,8 @@ impl PayrollSettings {
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Wizard {
     pub step: usize,
+    /// The pay period the rates are checked against.
+    pub period: (i32, u32),
     pub settings: PayrollSettings,
     pub error: Option<String>,
     pub save_requested: bool,
@@ -138,7 +140,10 @@ pub struct Wizard {
 
 impl Wizard {
     pub fn new() -> Self {
-        Self::default()
+        Self {
+            period: (2026, 12),
+            ..Self::default()
+        }
     }
 
     pub fn step_name(&self) -> &'static str {
@@ -259,6 +264,11 @@ pub fn draw_wizard(ui: &mut egui::Ui, wizard: &mut Wizard) {
                 _ => {
                     ui.label("Setup Complete");
                     ui.label("The payroll settings above are saved when you click Save for Later or finish.");
+                }
+            }
+            if wizard.step == 4 {
+                for warning in crate::payroll_run::rate_warnings(&wizard.settings, wizard.period.0, wizard.period.1) {
+                    ui.colored_label(egui::Color32::from_rgb(0x8a, 0x5a, 0x00), warning);
                 }
             }
             if let Some(error) = &wizard.error {

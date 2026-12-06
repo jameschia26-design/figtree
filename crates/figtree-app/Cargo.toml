@@ -12,6 +12,7 @@ figtree-reports = { path = "../figtree-reports" }
 figtree-store = { path = "../figtree-store" }
 figtree-ptb = { path = "../figtree-ptb" }
 figtree-forms = { path = "../figtree-forms" }
+figtree-payroll = { path = "../figtree-payroll" }
 uuid = { version = "1", features = ["v4"] }
 figtree-ui = { path = "../figtree-ui" }
 serde = { version = "1", features = ["derive"] }

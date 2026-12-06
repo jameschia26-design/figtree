@@ -6,6 +6,7 @@
 pub mod customer;
 pub mod entry;
 pub mod invoice;
+pub mod payroll_run;
 pub mod payroll_setup;
 pub mod restore;
 pub mod status;
@@ -1125,6 +1126,9 @@ impl Shell {
                 return;
             }
             let mut wizard = payroll_setup::Wizard::new();
+            if let Ok(info) = self.db.info() {
+                wizard.period = (info.current_year, u32::from(info.current_month));
+            }
             for key in payroll_setup::PayrollSettings::default().to_settings() {
                 if let Ok(Some(value)) = self.db.setting(&key.0) {
                     wizard.settings.apply(&[(key.0, value)]);

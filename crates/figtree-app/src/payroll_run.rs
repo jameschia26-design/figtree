@@ -1,0 +1,196 @@
+//! Running a pay period through the statutory tables, and checking the rates
+//! typed into the setup wizard against the table in force for that period.
+//!
+//! The tables are authoritative: they are effective-dated and cited in
+//! `spec/payroll-sg.md`. A figure typed into the wizard is compared with them,
+//! and any difference is reported rather than silently applied, so a company can
+//! never pay the wrong CPF by accident.
+use figtree_core::money::Cents;
+use figtree_payroll::cpf::{calculate_cpf, CpfRequest};
+use figtree_payroll::rates::{CpfTable, Residency};
+use figtree_payroll::sdl::calculate_sdl;
+use figtree_payroll::shg::{calculate_shg, ShgOverride};
+
+use crate::payroll_setup::PayrollSettings;
+
+/// What one employee is paid and what the statutes take.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct PayslipTotals {
+    pub gross: Cents,
+    pub employee_cpf: Cents,
+    pub employer_cpf: Cents,
+    pub sdl: Cents,
+    pub shg_employee: Cents,
+    pub shg_employer: Cents,
+    pub net_pay: Cents,
+}
+
+impl PayslipTotals {
+    /// What the pay run costs the company: gross plus the employer's share.
+    pub fn employer_cost(&self) -> Cents {
+        self.gross + self.employer_cpf + self.sdl + self.shg_employer
+    }
+}
+
+/// One employee's inputs for a period.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct EmployeePay {
+    pub residency: Residency,
+    pub birth_year: i32,
+    pub race: String,
+    pub religion: String,
+    pub shg: ShgOverride,
+    pub ow_wages: Cents,
+    pub aw_wages: Cents,
+    pub ytd_ow_subject: Cents,
+    pub ytd_aw_paid: Cents,
+}
+
+/// Runs one employee through CPF, SDL and SHG.
+pub fn run_pay(employee: &EmployeePay, period_year: i32, period_month: u32) -> PayslipTotals {
+    let cpf = calculate_cpf(&CpfRequest {
+        residency: employee.residency,
+        pr_full_cpf_opt_in: false,
+        birth_year: employee.birth_year,
+        period_year,
+        period_month,
+        ow_wages: employee.ow_wages,
+        aw_wages: employee.aw_wages,
+        ytd_ow_subject: employee.ytd_ow_subject,
+        ytd_aw_paid: employee.ytd_aw_paid,
+    });
+    let gross = employee.ow_wages + employee.aw_wages;
+    let shg = calculate_shg(
+        gross,
+        employee.residency,
+        &employee.race,
+        &employee.religion,
+        employee.shg,
+    );
+    let employee_cpf = cpf.employee_total();
+    // SHG is an employee-only contribution in Singapore; there is no employer
+    // share, so the field stays zero.
+    let shg_employee = shg.amount;
+    PayslipTotals {
+        gross,
+        employee_cpf,
+        employer_cpf: cpf.employer_total(),
+        sdl: calculate_sdl(gross, period_year, period_month),
+        shg_employee,
+        shg_employer: Cents::ZERO,
+        net_pay: gross - employee_cpf - shg_employee,
+    }
+}
+
+/// Differences between the rates typed into the wizard and the statutory table
+/// in force for the period. Empty means the wizard agrees with statute.
+pub fn rate_warnings(settings: &PayrollSettings, year: i32, month: u32) -> Vec<String> {
+    let table = CpfTable::for_period(year, month);
+    let sdl = figtree_payroll::rates::sdl_table(year, month);
+    let mut warnings = Vec::new();
+    let standard = table.standard[0];
+    let typed_employee = settings.employee_cpf_percent.trim().parse::<f64>();
+    let typed_employer = settings.employer_cpf_percent.trim().parse::<f64>();
+    let table_employee = f64::from(standard.employee_bp) / 100.0;
+    let table_employer = f64::from(standard.employer_bp) / 100.0;
+    if let Ok(typed) = typed_employee {
+        if (typed - table_employee).abs() > 0.005 {
+            warnings.push(format!(
+                "Employee CPF is typed as {typed:.2}% but the table in force for {year}-{month:02} says {table_employee:.2}%; the table is used."
+            ));
+        }
+    }
+    if let Ok(typed) = typed_employer {
+        if (typed - table_employer).abs() > 0.005 {
+            warnings.push(format!(
+                "Employer CPF is typed as {typed:.2}% but the table in force says {table_employer:.2}%; the table is used."
+            ));
+        }
+    }
+    if let Ok(typed) = settings.sdl_percent.trim().parse::<f64>() {
+        let table_sdl = f64::from(sdl.rate_bp) / 100.0;
+        if (typed - table_sdl).abs() > 0.005 {
+            warnings.push(format!(
+                "SDL is typed as {typed:.2}% but the table in force says {table_sdl:.2}%; the table is used."
+            ));
+        }
+    }
+    warnings
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn employee(birth_year: i32, wage: i64) -> EmployeePay {
+        EmployeePay {
+            residency: Residency::Citizen,
+            birth_year,
+            race: "Chinese".into(),
+            religion: String::new(),
+            shg: ShgOverride::Auto,
+            ow_wages: Cents::from_cents(wage),
+            aw_wages: Cents::ZERO,
+            ytd_ow_subject: Cents::ZERO,
+            ytd_aw_paid: Cents::ZERO,
+        }
+    }
+
+    #[test]
+    fn a_three_thousand_wage_pays_the_published_statutory_amounts() {
+        let totals = run_pay(&employee(1990, 300_000), 2026, 12);
+        assert_eq!(totals.gross, Cents::from_cents(300_000));
+        assert_eq!(
+            totals.employee_cpf,
+            Cents::from_cents(60_000),
+            "20% of 3,000"
+        );
+        assert_eq!(
+            totals.employer_cpf,
+            Cents::from_cents(51_000),
+            "17% of 3,000"
+        );
+        assert_eq!(totals.sdl, Cents::from_cents(750), "0.25% of 3,000");
+        assert_eq!(
+            totals.net_pay,
+            Cents::from_cents(300_000 - 60_000 - totals.shg_employee.cents())
+        );
+        assert!(
+            totals.shg_employee.cents() > 0,
+            "a citizen with no opt-out pays SHG"
+        );
+    }
+
+    #[test]
+    fn a_foreigner_pays_no_cpf_but_the_company_still_pays_sdl() {
+        let mut pay = employee(1990, 300_000);
+        pay.residency = Residency::EmploymentPass;
+        pay.shg = ShgOverride::NoFund;
+        let totals = run_pay(&pay, 2026, 12);
+        assert_eq!(totals.employee_cpf, Cents::ZERO);
+        assert_eq!(totals.employer_cpf, Cents::ZERO);
+        assert_eq!(totals.sdl, Cents::from_cents(750));
+        assert_eq!(totals.net_pay, Cents::from_cents(300_000));
+    }
+
+    #[test]
+    fn the_default_wizard_rates_agree_with_the_table() {
+        let settings = PayrollSettings::default();
+        assert!(rate_warnings(&settings, 2026, 12).is_empty());
+    }
+
+    #[test]
+    fn a_typed_rate_that_disagrees_is_reported_and_never_applied() {
+        let settings = PayrollSettings {
+            employee_cpf_percent: "19".into(),
+            ..PayrollSettings::default()
+        };
+        let warnings = rate_warnings(&settings, 2026, 12);
+        assert_eq!(warnings.len(), 1, "{warnings:?}");
+        assert!(warnings[0].contains("19.00%"));
+        assert!(warnings[0].contains("the table is used"));
+        // The run itself still follows statute.
+        let totals = run_pay(&employee(1990, 300_000), 2026, 12);
+        assert_eq!(totals.employee_cpf, Cents::from_cents(60_000));
+    }
+}
