@@ -9,7 +9,10 @@ use figtree_core::period::{Period, PeriodSettings};
 use rusqlite::{params, Connection};
 use uuid::Uuid;
 
-const SCHEMA_VERSION: i64 = 1;
+mod subledger;
+pub use subledger::{DocumentKind, DocumentRecord, ItemMove, MoveKind, PartyKind, PartyRecord};
+
+const SCHEMA_VERSION: i64 = 2;
 
 pub const MIGRATIONS: &[&str] = &[
     // v1
@@ -64,6 +67,57 @@ pub const MIGRATIONS: &[&str] = &[
        at TEXT NOT NULL DEFAULT (datetime('now'))
      );
      CREATE INDEX change_log_entity ON change_log(entity, entity_id);",
+    // v2
+    "CREATE TABLE party (
+       id TEXT PRIMARY KEY,
+       name TEXT NOT NULL,
+       kind TEXT NOT NULL,
+       net_days INTEGER NOT NULL,
+       discount_days INTEGER NOT NULL,
+       discount_percent INTEGER NOT NULL,
+       credit_limit INTEGER,
+       inactive INTEGER NOT NULL DEFAULT 0
+     );
+     CREATE TABLE party_document (
+       id TEXT PRIMARY KEY,
+       party_id TEXT NOT NULL REFERENCES party(id),
+       kind TEXT NOT NULL,
+       date TEXT NOT NULL,
+       due_date TEXT NOT NULL,
+       amount INTEGER NOT NULL,
+       paid INTEGER NOT NULL DEFAULT 0,
+       net_days INTEGER NOT NULL,
+       discount_days INTEGER NOT NULL,
+       discount_percent INTEGER NOT NULL
+     );
+     CREATE TABLE payment (
+       id TEXT PRIMARY KEY,
+       party_id TEXT NOT NULL REFERENCES party(id),
+       date TEXT NOT NULL,
+       amount INTEGER NOT NULL
+     );
+     CREATE TABLE party_application (
+       payment_id TEXT NOT NULL REFERENCES payment(id) ON DELETE CASCADE,
+       document_id TEXT NOT NULL REFERENCES party_document(id) ON DELETE CASCADE,
+       amount INTEGER NOT NULL,
+       PRIMARY KEY (payment_id, document_id)
+     );
+     CREATE TABLE item (
+       id TEXT PRIMARY KEY,
+       description TEXT NOT NULL,
+       method TEXT NOT NULL,
+       on_hand INTEGER NOT NULL,
+       value INTEGER NOT NULL
+     );
+     CREATE TABLE item_move (
+       id INTEGER PRIMARY KEY AUTOINCREMENT,
+       item_id TEXT NOT NULL REFERENCES item(id) ON DELETE CASCADE,
+       date TEXT NOT NULL,
+       kind TEXT NOT NULL,
+       qty INTEGER NOT NULL,
+       cost INTEGER NOT NULL,
+       lot INTEGER
+     );",
 ];
 
 #[derive(Debug, thiserror::Error)]
@@ -76,6 +130,16 @@ pub enum StoreError {
     NoAccount(String),
     #[error("schema version {found} is newer than this build ({expected})")]
     SchemaTooNew { found: i64, expected: i64 },
+    #[error(transparent)]
+    Arap(#[from] figtree_core::arap::ArapError),
+    #[error(transparent)]
+    Inventory(#[from] figtree_core::inventory::InventoryError),
+    #[error("{0} value {1:?} is not recognised")]
+    BadValue(&'static str, String),
+    #[error("party {0} not found")]
+    NoParty(Uuid),
+    #[error("item {0} not found")]
+    NoItem(String),
 }
 
 /// One company file.
