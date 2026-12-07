@@ -6153,7 +6153,7 @@ impl Shell {
             return;
         }
         if plain == "Data Verification" || plain == "Data Verification..." {
-            let title = "Data Verification".to_string();
+            let title = data_verification::TITLE.to_string();
             if !self.windows.iter().any(|w| w.title == title && w.open) {
                 self.windows.push(OpenWindow {
                     title: title.clone(),
