@@ -1,4 +1,8 @@
 {
+ "behaviour:Tasks > System > Post": {
+  "notes": "greyed in the reference (capture 2026-12-07 Tasks > System submenu); the menu now greys it too, so nothing opens",
+  "status": "built"
+ },
  "cap:p-220-1099-vendor-report-options.png": {
   "notes": "built: Modify Report - 1099 Vendor Report, crates/figtree-app/src/modify_report.rs",
   "status": "captured"

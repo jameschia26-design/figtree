@@ -793,7 +793,8 @@
       {
        "text": "Post...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "greyed": true
       },
       {
        "text": "Unpost...",
