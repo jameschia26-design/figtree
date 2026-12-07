@@ -52,6 +52,33 @@ pub struct EmployeeForm {
     pub religion: String,
     pub shg_override: String,
     pub base_wage: String,
+    /// General tab extras the reference draws beside the address block.
+    pub ssn: String,
+    pub custom: [String; 5],
+    /// Additional Info tab: emergency contact and employment details.
+    pub emergency_name: String,
+    pub emergency_relationship: String,
+    pub emergency_phone1: String,
+    pub emergency_phone2: String,
+    pub marital_status: String,
+    pub gender: String,
+    pub job_title: String,
+    pub job_code: String,
+    pub division: String,
+    pub location: String,
+    pub department: String,
+    pub supervisor: String,
+    pub employment_status: String,
+    pub hired: String,
+    pub terminated: String,
+    pub rehired: String,
+    /// Pay Info tab.
+    pub pay_method: String,
+    pub pay_frequency: String,
+    pub rate_bill: String,
+    pub hours_per_period: String,
+    pub eligible_health: bool,
+    pub w2_electronic: bool,
     #[serde(skip)]
     pub tab: usize,
     #[serde(skip)]
@@ -94,6 +121,30 @@ impl EmployeeForm {
             religion: String::new(),
             shg_override: "Auto".into(),
             base_wage: "0.00".into(),
+            ssn: String::new(),
+            custom: Default::default(),
+            emergency_name: String::new(),
+            emergency_relationship: String::new(),
+            emergency_phone1: String::new(),
+            emergency_phone2: String::new(),
+            marital_status: String::new(),
+            gender: String::new(),
+            job_title: String::new(),
+            job_code: String::new(),
+            division: String::new(),
+            location: String::new(),
+            department: String::new(),
+            supervisor: String::new(),
+            employment_status: String::new(),
+            hired: String::new(),
+            terminated: String::new(),
+            rehired: String::new(),
+            pay_method: "Hourly - Hours per Period".into(),
+            pay_frequency: "Weekly".into(),
+            rate_bill: "0.00".into(),
+            hours_per_period: "40.00".into(),
+            eligible_health: false,
+            w2_electronic: false,
             tab: 0,
             save_requested: false,
             message: None,
@@ -125,9 +176,35 @@ impl EmployeeForm {
             (&mut form.mobile_phone, "mobile_phone"),
             (&mut form.employee_type, "employee_type"),
             (&mut form.kind, "kind"),
+            (&mut form.ssn, "ssn"),
+            (&mut form.emergency_name, "emergency_name"),
+            (&mut form.emergency_relationship, "emergency_relationship"),
+            (&mut form.emergency_phone1, "emergency_phone1"),
+            (&mut form.emergency_phone2, "emergency_phone2"),
+            (&mut form.marital_status, "marital_status"),
+            (&mut form.gender, "gender"),
+            (&mut form.job_title, "job_title"),
+            (&mut form.job_code, "job_code"),
+            (&mut form.division, "division"),
+            (&mut form.location, "location"),
+            (&mut form.department, "department"),
+            (&mut form.supervisor, "supervisor"),
+            (&mut form.employment_status, "employment_status"),
+            (&mut form.hired, "hired"),
+            (&mut form.terminated, "terminated"),
+            (&mut form.rehired, "rehired"),
+            (&mut form.pay_method, "pay_method"),
+            (&mut form.pay_frequency, "pay_frequency"),
+            (&mut form.rate_bill, "rate_bill"),
+            (&mut form.hours_per_period, "hours_per_period"),
         ] {
             if let Ok(Some(value)) = db.setting(&format!("employee.{code}.{name}")) {
                 *field = value;
+            }
+        }
+        for (index, slot) in form.custom.iter_mut().enumerate() {
+            if let Ok(Some(value)) = db.setting(&format!("employee.{code}.custom{index}")) {
+                *slot = value;
             }
         }
         form
@@ -195,6 +272,13 @@ impl EmployeeForm {
         let employee = self.employee()?;
         db.save_employee(&employee)
             .map_err(|error| error.to_string())?;
+        for (index, value) in self.custom.iter().enumerate() {
+            db.set_setting(
+                &format!("employee.{}.custom{index}", self.code.trim()),
+                value,
+            )
+            .map_err(|error| error.to_string())?;
+        }
         for (value, name) in [
             (&self.address, "address"),
             (&self.city, "city"),
@@ -208,6 +292,27 @@ impl EmployeeForm {
             (&self.mobile_phone, "mobile_phone"),
             (&self.employee_type, "employee_type"),
             (&self.kind, "kind"),
+            (&self.ssn, "ssn"),
+            (&self.emergency_name, "emergency_name"),
+            (&self.emergency_relationship, "emergency_relationship"),
+            (&self.emergency_phone1, "emergency_phone1"),
+            (&self.emergency_phone2, "emergency_phone2"),
+            (&self.marital_status, "marital_status"),
+            (&self.gender, "gender"),
+            (&self.job_title, "job_title"),
+            (&self.job_code, "job_code"),
+            (&self.division, "division"),
+            (&self.location, "location"),
+            (&self.department, "department"),
+            (&self.supervisor, "supervisor"),
+            (&self.employment_status, "employment_status"),
+            (&self.hired, "hired"),
+            (&self.terminated, "terminated"),
+            (&self.rehired, "rehired"),
+            (&self.pay_method, "pay_method"),
+            (&self.pay_frequency, "pay_frequency"),
+            (&self.rate_bill, "rate_bill"),
+            (&self.hours_per_period, "hours_per_period"),
         ] {
             db.set_setting(&format!("employee.{}.{name}", self.code.trim()), value)
                 .map_err(|error| error.to_string())?;
@@ -216,27 +321,60 @@ impl EmployeeForm {
     }
 }
 
+/// The window's toolbar, left to right (capture p-387).
+pub const TOOLBAR: [&str; 13] = [
+    "Close",
+    "New",
+    "List",
+    "Save",
+    "Save & New",
+    "Delete",
+    "Change ID",
+    "Event",
+    "Log",
+    "Letters",
+    "Reports",
+    "Attachments",
+    "Help",
+];
+
+pub const HEADING: &str = "Maintain Employees & Sales Reps";
+pub const PHOTO_LABEL: &str = "Add Photo";
+pub const BEGINNING_BALANCES: &str = "Employee Beginning Balances";
+pub const CUSTOMIZE_FIELDS: &str = "Customize these fields for your business";
+pub const CUSTOMIZE_STATUSES: &str = "Customize statuses";
+
 pub fn draw_employee(ui: &mut egui::Ui, form: &mut EmployeeForm) {
-    egui::Grid::new("employee-head")
-        .num_columns(2)
-        .show(ui, |ui| {
-            ui.label("Employee ID");
-            ui.text_edit_singleline(&mut form.code);
-            ui.end_row();
-            ui.label("Name");
-            ui.horizontal(|ui| {
-                ui.text_edit_singleline(&mut form.first);
-                ui.text_edit_singleline(&mut form.middle);
-                ui.text_edit_singleline(&mut form.last);
-                ui.text_edit_singleline(&mut form.suffix);
-                ui.text_edit_singleline(&mut form.nickname);
-            });
-            ui.end_row();
-        });
+    ui.set_max_width(780.0);
     ui.horizontal(|ui| {
+        for label in TOOLBAR {
+            let _ = ui.button(label);
+        }
+    });
+    ui.heading(HEADING);
+    ui.horizontal(|ui| {
+        ui.label("*Employee ID");
+        ui.text_edit_singleline(&mut form.code);
+        let _ = ui.button("<");
+        let _ = ui.button(">");
+    });
+    ui.horizontal(|ui| {
+        ui.label("Name:");
+        for (hint, field) in [
+            ("First", &mut form.first),
+            ("MI", &mut form.middle),
+            ("Last", &mut form.last),
+            ("Suffix", &mut form.suffix),
+            ("Nickname", &mut form.nickname),
+        ] {
+            ui.add(
+                egui::TextEdit::singleline(field)
+                    .hint_text(hint)
+                    .desired_width(90.0),
+            );
+        }
         for kind in ["Employee", "Sales Rep", "Both"] {
-            let selected = form.kind == kind;
-            if ui.radio(selected, kind).clicked() {
+            if ui.radio(form.kind == kind, kind).clicked() {
                 form.kind = kind.to_string();
             }
         }
@@ -249,58 +387,9 @@ pub fn draw_employee(ui: &mut egui::Ui, form: &mut EmployeeForm) {
         }
     });
     match form.tab {
-        0 => {
-            egui::Grid::new("employee-general")
-                .num_columns(2)
-                .show(ui, |ui| {
-                    for (label, field) in [
-                        ("Address", &mut form.address),
-                        ("City", &mut form.city),
-                        ("State", &mut form.state),
-                        ("Zip", &mut form.zip),
-                        ("Country", &mut form.country),
-                        ("E-mail", &mut form.email),
-                        ("E-mail 2", &mut form.email2),
-                        ("Home phone", &mut form.home_phone),
-                        ("Work phone", &mut form.work_phone),
-                        ("Mobile phone", &mut form.mobile_phone),
-                        ("Type", &mut form.employee_type),
-                    ] {
-                        ui.label(label);
-                        ui.text_edit_singleline(field);
-                        ui.end_row();
-                    }
-                });
-        }
-        2 => {
-            egui::Grid::new("employee-pay")
-                .num_columns(2)
-                .show(ui, |ui| {
-                    for (label, field) in [
-                        ("Birth year", &mut form.birth_year),
-                        ("Residency", &mut form.residency),
-                        ("Race", &mut form.race),
-                        ("Religion", &mut form.religion),
-                        ("Base wage", &mut form.base_wage),
-                    ] {
-                        ui.label(label);
-                        ui.text_edit_singleline(field);
-                        ui.end_row();
-                    }
-                });
-            // The fund the reference lets you pick, or Auto to route by race
-            // and religion.
-            ui.horizontal(|ui| {
-                ui.label("SHG");
-                egui::ComboBox::from_id_salt("employee-shg")
-                    .selected_text(form.shg_override.clone())
-                    .show_ui(ui, |ui| {
-                        for choice in ["Auto", "None", "CDAC", "SINDA", "ECF", "MBMF"] {
-                            ui.selectable_value(&mut form.shg_override, choice.to_string(), choice);
-                        }
-                    });
-            });
-        }
+        0 => draw_general(ui, form),
+        1 => draw_additional(ui, form),
+        2 => draw_pay(ui, form),
         _ => {
             ui.label(format!("The {} tab is not built yet.", TABS[form.tab]));
         }
@@ -311,6 +400,261 @@ pub fn draw_employee(ui: &mut egui::Ui, form: &mut EmployeeForm) {
     if ui.button("Save").clicked() {
         form.save_requested = true;
     }
+}
+
+fn draw_general(ui: &mut egui::Ui, form: &mut EmployeeForm) {
+    ui.horizontal_top(|ui| {
+        ui.vertical(|ui| {
+            egui::Grid::new("employee-general-left")
+                .num_columns(2)
+                .show(ui, |ui| {
+                    for (label, field) in [
+                        ("Address", &mut form.address),
+                        ("City, ST, Zip", &mut form.city),
+                        ("Country", &mut form.country),
+                        ("E-mail", &mut form.email),
+                        ("E-mail 2", &mut form.email2),
+                    ] {
+                        ui.label(label);
+                        ui.text_edit_singleline(field);
+                        ui.end_row();
+                    }
+                });
+        });
+        ui.vertical(|ui| {
+            egui::Grid::new("employee-general-right")
+                .num_columns(2)
+                .show(ui, |ui| {
+                    for (label, field) in [
+                        ("Home phone", &mut form.home_phone),
+                        ("Work phone", &mut form.work_phone),
+                        ("Mobile phone", &mut form.mobile_phone),
+                        ("Social Security No.", &mut form.ssn),
+                        ("Type", &mut form.employee_type),
+                    ] {
+                        ui.label(label);
+                        ui.text_edit_singleline(field);
+                        ui.end_row();
+                    }
+                });
+            egui::Frame::group(ui.style()).show(ui, |ui| {
+                ui.vertical(|ui| {
+                    ui.set_min_size(egui::vec2(120.0, 90.0));
+                    let _ = ui.button(PHOTO_LABEL);
+                });
+            });
+            let _ = ui.button(BEGINNING_BALANCES);
+        });
+    });
+    ui.group(|ui| {
+        ui.vertical(|ui| {
+            ui.label("Customizable Fields");
+            egui::Grid::new("employee-custom")
+                .num_columns(4)
+                .min_col_width(70.0)
+                .show(ui, |ui| {
+                    let mut fields = form.custom.iter_mut();
+                    for row in 0..3 {
+                        for column in 0..2 {
+                            let number = row * 2 + column + 1;
+                            ui.label(format!("{number}."));
+                            match fields.next() {
+                                Some(field) => {
+                                    ui.text_edit_singleline(field);
+                                }
+                                None => {
+                                    ui.label("");
+                                }
+                            }
+                        }
+                        ui.end_row();
+                    }
+                });
+            let _ = ui.link(CUSTOMIZE_FIELDS);
+        });
+    });
+}
+
+fn draw_additional(ui: &mut egui::Ui, form: &mut EmployeeForm) {
+    ui.horizontal_top(|ui| {
+        egui::Frame::group(ui.style()).show(ui, |ui| {
+            ui.vertical(|ui| {
+                ui.label("Emergency Contact");
+                egui::Grid::new("employee-emergency")
+                    .num_columns(2)
+                    .show(ui, |ui| {
+                        for (label, field) in [
+                            ("Name", &mut form.emergency_name),
+                            ("Relationship", &mut form.emergency_relationship),
+                            ("Phone 1", &mut form.emergency_phone1),
+                            ("Phone 2", &mut form.emergency_phone2),
+                        ] {
+                            ui.label(label);
+                            ui.text_edit_singleline(field);
+                            ui.end_row();
+                        }
+                    });
+            });
+        });
+        egui::Frame::group(ui.style()).show(ui, |ui| {
+            ui.vertical(|ui| {
+                ui.label("Demographic Information");
+                egui::Grid::new("employee-demographic")
+                    .num_columns(2)
+                    .show(ui, |ui| {
+                        ui.label("Birth date");
+                        ui.text_edit_singleline(&mut form.birth_year);
+                        ui.end_row();
+                        ui.label("Marital status");
+                        ui.text_edit_singleline(&mut form.marital_status);
+                        ui.end_row();
+                        ui.label("Gender");
+                        ui.text_edit_singleline(&mut form.gender);
+                        ui.end_row();
+                        // The reference calls this Ethnic origin; Figtree keeps
+                        // the label because SHG routing reads it.
+                        ui.label("Ethnic origin");
+                        egui::ComboBox::from_id_salt("employee-race")
+                            .selected_text(if form.race.is_empty() {
+                                "No selection".to_string()
+                            } else {
+                                form.race.clone()
+                            })
+                            .show_ui(ui, |ui| {
+                                for choice in ["Chinese", "Malay", "Indian", "Eurasian"] {
+                                    ui.selectable_value(&mut form.race, choice.to_string(), choice);
+                                }
+                            });
+                        ui.end_row();
+                        // Singapore needs religion for the self-help fund; the
+                        // reference has no such field.
+                        ui.label("Religion");
+                        ui.text_edit_singleline(&mut form.religion);
+                        ui.end_row();
+                    });
+            });
+        });
+    });
+    egui::Frame::group(ui.style()).show(ui, |ui| {
+        ui.vertical(|ui| {
+            ui.label("Employment Details");
+            ui.horizontal_top(|ui| {
+                egui::Grid::new("employee-employment-left")
+                    .num_columns(2)
+                    .show(ui, |ui| {
+                        for (label, field) in [
+                            ("Job title", &mut form.job_title),
+                            ("Job code", &mut form.job_code),
+                            ("Division", &mut form.division),
+                            ("Location", &mut form.location),
+                            ("Department", &mut form.department),
+                            ("Supervisor", &mut form.supervisor),
+                        ] {
+                            ui.label(label);
+                            ui.text_edit_singleline(field);
+                            ui.end_row();
+                        }
+                    });
+                egui::Grid::new("employee-employment-right")
+                    .num_columns(2)
+                    .show(ui, |ui| {
+                        for (label, field) in [
+                            ("Employment status", &mut form.employment_status),
+                            ("Hired", &mut form.hired),
+                            ("Terminated", &mut form.terminated),
+                            ("Rehired", &mut form.rehired),
+                        ] {
+                            ui.label(label);
+                            ui.text_edit_singleline(field);
+                            ui.end_row();
+                        }
+                    });
+                let _ = ui.link(CUSTOMIZE_STATUSES);
+            });
+        });
+    });
+}
+
+fn draw_pay(ui: &mut egui::Ui, form: &mut EmployeeForm) {
+    egui::Grid::new("employee-pay-head")
+        .num_columns(4)
+        .show(ui, |ui| {
+            ui.label("Pay Method");
+            egui::ComboBox::from_id_salt("employee-pay-method")
+                .selected_text(form.pay_method.clone())
+                .show_ui(ui, |ui| {
+                    for choice in [
+                        "Hourly - Hours per Period",
+                        "Salary",
+                        "Hourly - Hourly Rate",
+                        "Commission",
+                    ] {
+                        ui.selectable_value(&mut form.pay_method, choice.to_string(), choice);
+                    }
+                });
+            ui.label("Pay Frequency");
+            egui::ComboBox::from_id_salt("employee-pay-frequency")
+                .selected_text(form.pay_frequency.clone())
+                .show_ui(ui, |ui| {
+                    for choice in ["Weekly", "Biweekly", "Semimonthly", "Monthly"] {
+                        ui.selectable_value(&mut form.pay_frequency, choice.to_string(), choice);
+                    }
+                });
+            ui.end_row();
+            ui.label("Rate Used To Bill Customer");
+            ui.text_edit_singleline(&mut form.rate_bill);
+            ui.label("Hours Per Pay Period");
+            ui.text_edit_singleline(&mut form.hours_per_period);
+            ui.end_row();
+        });
+    egui::Grid::new("employee-pay-types")
+        .num_columns(4)
+        .striped(true)
+        .show(ui, |ui| {
+            for heading in ["Pay Type", "Use Defaults", "Account", "Hourly Pay Rate"] {
+                ui.strong(heading);
+            }
+            ui.end_row();
+            for name in ["Regular", "Overtime", ""] {
+                ui.label(name);
+                let mut used = true;
+                ui.checkbox(&mut used, "");
+                ui.label("");
+                ui.label(if name.is_empty() { "" } else { "0.00" });
+                ui.end_row();
+            }
+        });
+    ui.horizontal(|ui| {
+        let _ = ui.button("Performance Reviews");
+        let _ = ui.button("Raise History");
+    });
+    ui.checkbox(&mut form.eligible_health, "Eligible for health insurance");
+    ui.checkbox(&mut form.w2_electronic, "Receives W-2 electronically");
+    ui.separator();
+    // Singapore pay details the statutes read.
+    egui::Grid::new("employee-pay-sg")
+        .num_columns(2)
+        .show(ui, |ui| {
+            for (label, field) in [
+                ("Birth year", &mut form.birth_year),
+                ("Residency", &mut form.residency),
+                ("Base wage", &mut form.base_wage),
+            ] {
+                ui.label(label);
+                ui.text_edit_singleline(field);
+                ui.end_row();
+            }
+        });
+    ui.horizontal(|ui| {
+        ui.label("SHG");
+        egui::ComboBox::from_id_salt("employee-shg")
+            .selected_text(form.shg_override.clone())
+            .show_ui(ui, |ui| {
+                for choice in ["Auto", "None", "CDAC", "SINDA", "ECF", "MBMF"] {
+                    ui.selectable_value(&mut form.shg_override, choice.to_string(), choice);
+                }
+            });
+    });
 }
 
 #[cfg(test)]
