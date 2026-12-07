@@ -61,7 +61,7 @@ pub fn templates(module: &str) -> Vec<(&'static str, &'static str)> {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ImportExport {
     pub module: usize,
     pub template: usize,
@@ -69,17 +69,6 @@ pub struct ImportExport {
     pub export_requested: bool,
     #[serde(skip)]
     pub message: Option<String>,
-}
-
-impl Default for ImportExport {
-    fn default() -> Self {
-        Self {
-            module: 0,
-            template: 0,
-            export_requested: false,
-            message: None,
-        }
-    }
 }
 
 impl ImportExport {
