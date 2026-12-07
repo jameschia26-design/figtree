@@ -1,5 +1,5 @@
 id,kind,source,ref,name,status,notes
-dlg:Pchapp32.dll:1000,dialog,Pchapp32.dll,1000,Print Forms:,spec,"325x234, 35 controls"
+dlg:Pchapp32.dll:1000,dialog,Pchapp32.dll,1000,Print Forms:,built,"capture p-575: the window Write Checks' Print opens, with its form group (first check number, form name, copies, replace), printer group and Print/Print Preview/Print Sample/Form Design/Cancel/Help buttons; crates/figtree-app/src/print_form.rs. A print with no printer answers with the captured p-578 words."
 dlg:Pchapp32.dll:13002,dialog,Pchapp32.dll,13002,Figtree Internet Postage,spec,"252x145, 7 controls"
 dlg:Pchapp32.dll:13008,dialog,Pchapp32.dll,13008,Figtree Payment Solutions,spec,"278x160, 6 controls"
 dlg:Pchapp32.dll:13009,dialog,Pchapp32.dll,13009,Figtree Bill Pay Service,spec,"268x135, 8 controls"
@@ -1881,6 +1881,9 @@ cap:p-571-payments-serial-line-required.png,capture,vm,p-571-payments-serial-lin
 cap:p-572-payments-vendor-lookup.png,capture,vm,p-572-payments-vendor-lookup.png,payments vendor lookup,captured,
 cap:p-573-sales-invoice-list.png,capture,vm,p-573-sales-invoice-list.png,sales invoice list,captured,
 cap:p-574-payments-close-prompt-yes-no-cancel.png,capture,vm,p-574-payments-close-prompt-yes-no-cancel.png,payments close prompt yes no cancel,captured,
+cap:p-575-print-forms-disbursement-checks.png,capture,vm,p-575-print-forms-disbursement-checks.png,print forms disbursement checks,captured,
+cap:p-577-activation-error-printer.png,capture,vm,p-577-activation-error-printer.png,activation error printer,captured,
+cap:p-578-form-printing-canceled-printer-error.png,capture,vm,p-578-form-printing-canceled-printer-error.png,form printing canceled printer error,captured,
 cap:p-58-change-accounting-period.png,capture,vm,p-58-change-accounting-period.png,change accounting period,captured,
 cap:p-59-analysis-menu.png,capture,vm,p-59-analysis-menu.png,analysis menu,captured,
 cap:p-60-year-end-wizard-welcome.png,capture,vm,p-60-year-end-wizard-welcome.png,year end wizard welcome,captured,

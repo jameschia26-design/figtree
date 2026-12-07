@@ -38,6 +38,7 @@ pub mod orders;
 pub mod party_defaults;
 pub mod payroll_formulas;
 pub mod payroll_run;
+pub mod print_form;
 
 /// The reference's own sentence when payroll is not set up yet.
 pub const PAYROLL_SETUP_REFUSAL: &str =
@@ -224,6 +225,7 @@ enum Body {
     CashPrompt(Box<settlement::CashPrompt>),
     Register(Box<register::RegisterView>),
     ListWindow(Box<lists_window::ListWindow>),
+    PrintForm(Box<print_form::PrintForm>),
     Reconcile(Box<reconcile::ReconcileView>),
     Budget(Box<budgets::BudgetWindow>),
     CompanyInfo(Box<company_info::CompanyInfoForm>),
@@ -1351,6 +1353,7 @@ impl Shell {
                 Body::CashPrompt(prompt) => settlement::draw_cash_prompt(ui, prompt),
                 Body::Register(view) => register::draw_register(ui, view),
                 Body::ListWindow(list) => list.draw(ui),
+                Body::PrintForm(form) => form.draw(ui),
                 Body::Reconcile(view) => reconcile::draw_reconcile(ui, view),
                 Body::Budget(window) => budgets::draw_budget(ui, window),
                 Body::CompanyInfo(form) => company_info::draw_company_info(ui, form),
@@ -1458,6 +1461,7 @@ impl Shell {
         self.handle_columns_editor();
         self.raise_crystal_notice();
         self.handle_settlement_close();
+        self.handle_write_check_print();
         // The cash account prompt hands over to the entry window on OK.
         let prompted: Option<(settlement::Kind, String, String)> =
             self.windows.iter().find_map(|window| match &window.body {
@@ -7471,6 +7475,106 @@ impl Shell {
             }
         } else {
             self.windows[index].open = false;
+        }
+    }
+
+    /// Write Checks' Print opens Print Forms (capture p-575); Cancel shuts it.
+    pub fn handle_write_check_print(&mut self) {
+        let mut print: Option<String> = None;
+        let mut close = false;
+        for window in &mut self.windows {
+            match &mut window.body {
+                Body::WriteCheck(form) => {
+                    if form.print_requested {
+                        form.print_requested = false;
+                        print = Some(form.check_number.trim().to_string());
+                    }
+                    if form.close_requested {
+                        form.close_requested = false;
+                        close = true;
+                    }
+                }
+                Body::PrintForm(form) if form.close_requested => {
+                    form.close_requested = false;
+                    window.open = false;
+                }
+                _ => {}
+            }
+        }
+        if close {
+            for window in &mut self.windows {
+                if matches!(&window.body, Body::WriteCheck(_)) {
+                    window.open = false;
+                }
+            }
+        }
+        if let Some(number) = print {
+            if !self
+                .windows
+                .iter()
+                .any(|window| window.title == print_form::TITLE && window.open)
+            {
+                let form = print_form::PrintForm {
+                    first_check_number: number,
+                    ..print_form::PrintForm::default()
+                };
+                self.windows.push(OpenWindow {
+                    title: print_form::TITLE.to_string(),
+                    body: Body::PrintForm(Box::new(form)),
+                    open: true,
+                });
+            }
+            self.status.message = print_form::TITLE.to_string();
+        }
+    }
+
+    /// Fills a Write Checks draft, for tests.
+    pub fn set_write_check_for_test(&mut self, vendor: &str, dollars: &str, expense: &str) {
+        for window in &mut self.windows {
+            if let Body::WriteCheck(form) = &mut window.body {
+                form.vendor = vendor.to_string();
+                form.dollars = dollars.to_string();
+                form.expense_account = expense.to_string();
+            }
+        }
+    }
+
+    /// Presses Write Checks' Print button, for tests.
+    pub fn press_write_check_print_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::WriteCheck(form) = &mut window.body {
+                form.print_requested = true;
+            }
+        }
+        self.handle_write_check_print();
+    }
+
+    /// The Print Forms window's drawn text, for tests.
+    pub fn print_form_text_for_test(&self) -> String {
+        self.windows
+            .iter()
+            .find_map(|window| match &window.body {
+                Body::PrintForm(form) => Some(format!(
+                    "{}\n{}\n{}\n{}\n{}\n{}\n{}",
+                    print_form::TITLE,
+                    form.first_check_number,
+                    form.form,
+                    form.copies,
+                    form.replace_item_id,
+                    form.printer_name,
+                    form.message.clone().unwrap_or_default()
+                )),
+                _ => None,
+            })
+            .unwrap_or_default()
+    }
+
+    /// Presses the Print Forms window's Print button, for tests.
+    pub fn press_print_form_print_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::PrintForm(form) = &mut window.body {
+                form.print();
+            }
         }
     }
 

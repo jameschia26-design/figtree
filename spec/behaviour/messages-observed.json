@@ -114,6 +114,12 @@
    "note": "Payments: Close on a typed transaction; Yes, No and Cancel, no tick",
    "source": "captures p-570-payments-close-unsaved-prompt.png, p-574-payments-close-prompt-yes-no-cancel.png",
    "text": "The transaction edited has been changed. Do you want to save it?"
+  },
+  {
+   "kind": "error",
+   "note": "Print Forms: printing with an unlicensed printer driver",
+   "source": "capture p-578-form-printing-canceled-printer-error.png",
+   "text": "Form printing canceled because of printer error."
   }
  ]
 }

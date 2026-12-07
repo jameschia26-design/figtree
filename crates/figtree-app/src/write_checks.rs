@@ -28,6 +28,9 @@ pub struct CheckForm {
     pub description: String,
     pub job: String,
     pub save_requested: bool,
+    /// The toolbar's Print and Close (captures p-575 and p-576).
+    pub print_requested: bool,
+    pub close_requested: bool,
     pub message: Option<String>,
 }
 
@@ -52,6 +55,8 @@ impl CheckForm {
             description: String::new(),
             job: String::new(),
             save_requested: false,
+            print_requested: false,
+            close_requested: false,
             message: None,
         }
     }
@@ -111,7 +116,35 @@ impl CheckForm {
     }
 }
 
+/// The toolbar the reference's Write Checks window carries (capture p-575).
+pub const TOOLBAR: [&str; 12] = [
+    "Close", "New", "List", "Save", "Print", "Delete", "Recur", "Journal", "Event", "Reports",
+    "Attach", "Help",
+];
+
 pub fn draw_write_check(ui: &mut egui::Ui, form: &mut CheckForm) {
+    ui.horizontal(|ui| {
+        for caption in TOOLBAR {
+            let enabled = !matches!(caption, "Recur" | "Attach");
+            if ui
+                .add_enabled(enabled, egui::Button::new(caption))
+                .clicked()
+            {
+                match caption {
+                    "Close" => form.close_requested = true,
+                    "Save" => form.save_requested = true,
+                    "Print" => form.print_requested = true,
+                    "New" => {
+                        *form = CheckForm::new(
+                            form.cash_account_number.clone(),
+                            form.cash_account.clone(),
+                        )
+                    }
+                    _ => {}
+                }
+            }
+        }
+    });
     egui::Grid::new("check-head").num_columns(2).show(ui, |ui| {
         ui.label("Check number");
         ui.text_edit_singleline(&mut form.check_number);

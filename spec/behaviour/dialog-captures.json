@@ -1,4 +1,8 @@
 {
+ "dlg:Pchapp32.dll:1000": {
+  "capture": "p-575-print-forms-disbursement-checks.png",
+  "note": "Write Checks > Print; job window p-576; printer refusal p-578"
+ },
  "dlg:Pchapp32.dll:25040": {
   "capture": "p-565-find-transactions-results.png",
   "defaults": true,

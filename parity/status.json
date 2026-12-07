@@ -187,6 +187,10 @@
   "notes": "crates/figtree-app/src/payroll_formulas.rs from captures p-336 to p-339",
   "status": "built"
  },
+ "dlg:Pchapp32.dll:1000": {
+  "notes": "capture p-575: the window Write Checks' Print opens, with its form group (first check number, form name, copies, replace), printer group and Print/Print Preview/Print Sample/Form Design/Cancel/Help buttons; crates/figtree-app/src/print_form.rs. A print with no printer answers with the captured p-578 words.",
+  "status": "built"
+ },
  "dlg:Pchapp32.dll:1025": {
   "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
   "status": "built"
