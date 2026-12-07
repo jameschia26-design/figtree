@@ -11,7 +11,6 @@ use serde::{Deserialize, Serialize};
 
 pub const TITLE: &str = "Open Company";
 pub const COMPANIES: &str = "Companies:";
-pub const COLUMNS: [&str; 3] = ["Company Name", "Last Used", "Directory"];
 pub const DIRECTORIES: &str = "Directories:";
 pub const DRIVES: &str = "Drives:";
 pub const LIST_TYPE: &str = "List Companies of Type:";
