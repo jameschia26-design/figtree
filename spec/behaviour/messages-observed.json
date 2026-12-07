@@ -90,6 +90,12 @@
    "note": "File > Archive Company and File > Open Archived Company, while a company is open",
    "source": "capture p-556-archive-company-warning.png",
    "text": "This will close the current company."
+  },
+  {
+   "kind": "error",
+   "note": "Payments: Save with no vendor chosen",
+   "source": "capture p-560-payments-vendor-name-required.png",
+   "text": "You must enter a Vendor Name."
   }
  ]
 }

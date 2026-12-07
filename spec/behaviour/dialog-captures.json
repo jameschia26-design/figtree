@@ -6,6 +6,12 @@
   "capture": "p-360-open-company.png",
   "defaults": true
  },
+ "dlg:pawlegacy.dll:139": {
+  "capture": "p-558-payments-window.png",
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-560-payments-vendor-name-required.png"
+ },
  "dlg:pawlegacy.dll:176": {
   "capture": "p-202-inventory-items-window-open.png"
  },
@@ -91,6 +97,12 @@
  "dlg:sppeachw.dll:1025": {
   "capture": "p-360-open-company.png",
   "defaults": true
+ },
+ "dlg:sppeachw.dll:139": {
+  "capture": "p-558-payments-window.png",
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-560-payments-vendor-name-required.png"
  },
  "dlg:sppeachw.dll:176": {
   "capture": "p-202-inventory-items-window-open.png"

@@ -6087,6 +6087,14 @@ impl Shell {
         let reference = form.reference.trim().to_string();
         let date_text = form.date.trim().to_string();
         let cash = form.cash_account_number.clone();
+        // Capture p-560: Payments asks for the vendor before it looks at the
+        // amount, and says "Vendor Name" even though the label reads Vendor ID.
+        if kind == settlement::Kind::Payment && party_code.is_empty() {
+            if let Body::Settlement(form) = &mut self.windows[index].body {
+                form.error = Some("You must enter a Vendor Name.".to_string());
+            }
+            return;
+        }
         let amount = match form.parsed_amount() {
             Ok(amount) => amount,
             Err(message) => {

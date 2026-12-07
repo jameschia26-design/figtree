@@ -17,9 +17,9 @@
    "gap": 3
   },
   "validation": {
-   "proven": 73,
+   "proven": 75,
    "n/a": 1805,
-   "gap": 27
+   "gap": 25
   },
   "keyboard": {
    "proven": 935,
@@ -43,13 +43,6 @@
   },
   {
    "id": "dlg:pawlegacy.dll:1025",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:139",
    "kind": "dialog",
    "missing": [
     "validation"
@@ -186,13 +179,6 @@
   },
   {
    "id": "dlg:sppeachw.dll:1025",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:139",
    "kind": "dialog",
    "missing": [
     "validation"
@@ -1528,7 +1514,7 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-187-service-unavailable-electronic-payments.png"
+     "p-558-payments-window.png"
     ],
     "tab_order": [
      "proven",
@@ -1536,11 +1522,11 @@
     ],
     "defaults": [
      "proven",
-     "p-189-write-checks.png"
+     "p-558-payments-window.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-558-payments-window.png"
     ],
     "keyboard": [
      "proven",
@@ -12088,7 +12074,7 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-187-service-unavailable-electronic-payments.png"
+     "p-558-payments-window.png"
     ],
     "tab_order": [
      "proven",
@@ -12096,11 +12082,11 @@
     ],
     "defaults": [
      "proven",
-     "p-189-write-checks.png"
+     "p-558-payments-window.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-558-payments-window.png"
     ],
     "keyboard": [
      "proven",
