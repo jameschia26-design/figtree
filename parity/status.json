@@ -44,7 +44,7 @@
   "status": "built"
  },
  "dialog:modify-report": {
-  "notes": "crates/figtree-app/src/modify_report.rs from capture p-146; the GL reports open it",
+  "notes": "crates/figtree-app/src/modify_report.rs from capture p-146; the trial balance window's as-of choice and zero-amount tick reach the report",
   "status": "built"
  },
  "dialog:new-company-wizard": {

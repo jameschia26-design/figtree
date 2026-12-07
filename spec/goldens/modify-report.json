@@ -54,7 +54,11 @@
  ],
  "gaps": [
   "the Columns and Fonts editors",
-  "applying the filters and the zero-amount tick to the printed report"
+  "applying the account filters to the printed report"
  ],
- "posting": "none"
+ "posting": "none",
+ "built_here": [
+  "the window",
+  "the trial balance's zero-amount tick now decides whether quiet accounts print"
+ ]
 }

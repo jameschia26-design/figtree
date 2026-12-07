@@ -4808,6 +4808,26 @@ impl Shell {
 
     /// Answers the selector's Display button: a report we can build opens, the
     /// rest say plainly that they are not built yet.
+    /// Stores what a Modify Report window was set to, then closes it.
+    fn apply_modify_report(&mut self, index: usize) {
+        let Some(Body::ModifyReport(window)) = self.windows.get(index).map(|w| &w.body) else {
+            return;
+        };
+        if window.kind == modify_report::Kind::TrialBalance {
+            let value = if window.zero_amounts { "Yes" } else { "No" };
+            let _ = self.db.set_setting("report.gl.zero_amounts", value);
+        }
+        if let Some(window) = self.windows.get_mut(index) {
+            window.open = false;
+        }
+        let title = self
+            .windows
+            .get(index)
+            .map(|window| window.title.clone())
+            .unwrap_or_default();
+        self.status.message = format!("{title} options saved");
+    }
+
     /// Stores what the aged report's options window was set to, then closes it
     /// so Display runs with those choices.
     fn apply_aged_options(&mut self, index: usize) {
@@ -4843,6 +4863,26 @@ impl Shell {
         self.status.message = format!("{} options saved", side.title());
     }
 
+    /// Ticks or clears the zero-amount tick in the open Modify Report, for tests.
+    pub fn set_modify_zero_amounts_for_test(&mut self, ticked: bool) {
+        for window in &mut self.windows {
+            if let Body::ModifyReport(options) = &mut window.body {
+                options.zero_amounts = ticked;
+            }
+        }
+    }
+
+    /// Presses OK on the open Modify Report, for tests.
+    pub fn press_modify_options_ok_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::ModifyReport(options) = &mut window.body {
+                options.ok_requested = true;
+            }
+        }
+        let ctx = egui::Context::default();
+        let _ = ctx.run(egui::RawInput::default(), |ctx| self.ui(ctx));
+    }
+
     /// Types an as-of date into the open aged options window, for tests.
     pub fn set_aged_as_of_for_test(&mut self, text: &str) {
         for window in &mut self.windows {
@@ -4866,6 +4906,13 @@ impl Shell {
     /// Opens the chosen report's Options window, as the selector's Options
     /// button does (capture p-127).
     fn handle_selector_options(&mut self) {
+        let modify_ok = self.windows.iter().position(|window| match &window.body {
+            Body::ModifyReport(window) => window.ok_requested,
+            _ => false,
+        });
+        if let Some(index) = modify_ok {
+            self.apply_modify_report(index);
+        }
         let aged_ok = self.windows.iter().position(|window| match &window.body {
             Body::AgedOptions(window) => window.ok_requested,
             _ => false,
@@ -6849,7 +6896,22 @@ impl Shell {
         let period = figtree_core::period::Period::new(year, month);
         let report = match kind {
             ReportKind::TrialBalance => {
-                figtree_reports::trial_balance_report(&company, as_of, &chart, &entries)
+                // The window's zero-amount tick decides whether quiet accounts
+                // are printed (capture p-146).
+                let include_zero = self
+                    .db
+                    .setting("report.gl.zero_amounts")
+                    .ok()
+                    .flatten()
+                    .map(|value| value == "Yes")
+                    .unwrap_or(true);
+                figtree_reports::trial_balance_report_with(
+                    &company,
+                    as_of,
+                    &chart,
+                    &entries,
+                    include_zero,
+                )
             }
             ReportKind::BalanceSheet => {
                 figtree_reports::balance_sheet(&company, as_of, &chart, &entries)

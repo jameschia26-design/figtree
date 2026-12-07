@@ -413,3 +413,36 @@ fn statements_use_the_reference_headings() {
         assert!(text.contains(heading), "balance sheet is missing {heading}");
     }
 }
+
+#[test]
+fn the_zero_amount_tick_leaves_quiet_accounts_out_of_the_trial_balance() {
+    use figtree_core::account::{AccountType, Chart};
+    use figtree_core::money::Cents;
+    let mut chart = Chart::default();
+    chart
+        .add(Chart::new_account(
+            "1100",
+            "Accounts Receivable",
+            AccountType::AccountsReceivable,
+        ))
+        .expect("account");
+    chart
+        .add(Chart::new_account("4000", "Sales", AccountType::Income))
+        .expect("account");
+    let entries: Vec<figtree_core::journal::JournalEntry> = Vec::new();
+    let full =
+        figtree_reports::trial_balance_report("ACME", "As of Dec 31, 2026", &chart, &entries)
+            .expect("report");
+    let quiet = figtree_reports::trial_balance_report_with(
+        "ACME",
+        "As of Dec 31, 2026",
+        &chart,
+        &entries,
+        false,
+    )
+    .expect("report");
+    let full_rows = full.lines.len();
+    let quiet_rows = quiet.lines.len();
+    assert!(full_rows > quiet_rows, "the tick adds the quiet accounts");
+    let _ = Cents::ZERO;
+}

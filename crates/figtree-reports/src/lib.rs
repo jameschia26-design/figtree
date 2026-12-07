@@ -451,6 +451,19 @@ pub fn trial_balance_report(
     chart: &Chart,
     entries: &[JournalEntry],
 ) -> Result<Report, ReportError> {
+    trial_balance_report_with(company, as_of, chart, entries, true)
+}
+
+/// The same report with the report window's "Include accounts with zero
+/// amounts" tick (capture p-146). Unticked, an account with no balance and no
+/// postings is left out.
+pub fn trial_balance_report_with(
+    company: &str,
+    as_of: &str,
+    chart: &Chart,
+    entries: &[JournalEntry],
+    include_zero: bool,
+) -> Result<Report, ReportError> {
     let mut debit = Cents::ZERO;
     let mut credit = Cents::ZERO;
     for entry in entries.iter().filter(|e| e.posted) {
@@ -500,14 +513,44 @@ pub fn trial_balance_report(
     // three entries move 8,250.00 each way but the total reads 6,250.00).
     let mut debit_total = Cents::ZERO;
     let mut credit_total = Cents::ZERO;
-    for row in trial_balance(chart, entries) {
-        debit_total += row.debit;
-        credit_total += row.credit;
+    // The tick decides whether an account with no balance and no postings is
+    // printed at all (capture p-146).
+    let mut rows: Vec<(String, String, Cents)> = Vec::new();
+    for account in chart.accounts() {
+        let mut balance = Cents::ZERO;
+        let mut posted = false;
+        for entry in entries.iter().filter(|entry| entry.posted) {
+            for line in &entry.rows {
+                if line.account == account.number {
+                    posted = true;
+                    balance += net(line);
+                }
+            }
+        }
+        if balance.is_zero() && !posted && !include_zero {
+            continue;
+        }
+        rows.push((account.number.clone(), account.description.clone(), balance));
+    }
+    rows.sort_by(|a, b| a.0.cmp(&b.0));
+    for (number, description, balance) in rows {
+        let debit = if balance > Cents::ZERO {
+            balance
+        } else {
+            Cents::ZERO
+        };
+        let credit = if balance < Cents::ZERO {
+            -balance
+        } else {
+            Cents::ZERO
+        };
+        debit_total += debit;
+        credit_total += credit;
         report.row(vec![
-            Cell::text(row.account),
-            Cell::text(row.description),
-            Cell::amount(row.debit),
-            Cell::amount(row.credit),
+            Cell::text(number),
+            Cell::text(description),
+            Cell::amount(debit),
+            Cell::amount(credit),
         ]);
     }
     report.total(vec![

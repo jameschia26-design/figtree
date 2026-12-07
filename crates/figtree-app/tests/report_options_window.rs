@@ -54,3 +54,17 @@ fn the_trial_balance_opens_the_captured_modify_report_window() {
         .window_titles()
         .contains(&"Modify Report - General Ledger Trial Balance".to_string()));
 }
+
+#[test]
+fn the_trial_balance_zero_amount_tick_reaches_the_report() {
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("General Ledger"));
+    shell.select_report_for_test("General Ledger", "General Ledger Trial Balance");
+    shell.press_selector_options_for_test();
+    shell.set_modify_zero_amounts_for_test(true);
+    shell.press_modify_options_ok_for_test();
+    assert_eq!(
+        shell.setting_for_test("report.gl.zero_amounts").as_deref(),
+        Some("Yes")
+    );
+}
