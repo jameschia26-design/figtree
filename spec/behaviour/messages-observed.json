@@ -38,6 +38,11 @@
     "p-50-item-prices-no-items.png"
    ],
    "note": "shown instead of the Item Prices window when the company holds no items"
+  },
+  {
+   "text": "No tax was selected for the report.",
+   "source": "p-474-pr-payroll-tax-report-no-tax-selected.png",
+   "context": "Select a Report or Form > Payroll > Payroll Tax Report, Display, with no tax chosen"
   }
  ]
 }

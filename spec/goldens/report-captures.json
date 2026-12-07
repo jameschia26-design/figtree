@@ -50,6 +50,18 @@
   "Vendor List": "p-461-ap-vendor-list.png",
   "Vendor Management Detail": "p-462-ap-vendor-management-detail.png",
   "Vendor Master File List": "p-463-ap-vendor-master-file-list.png",
-  "Vendor Transaction History": "p-464-ap-vendor-transaction-history.png"
+  "Vendor Transaction History": "p-464-ap-vendor-transaction-history.png",
+  "Current Earnings Report": "p-465-pr-current-earnings-report.png",
+  "Employee Compensation Report": "p-466-pr-employee-compensation-report.png",
+  "Employee List": "p-467-pr-employee-list.png",
+  "Exception Report": "p-468-pr-exception-report.png",
+  "Payroll Check Register": "p-469-pr-payroll-check-register.png",
+  "Payroll Journal": "p-470-pr-payroll-journal.png",
+  "Payroll Register": "p-471-pr-payroll-register.png",
+  "Payroll Tax Report": "p-472-pr-payroll-tax-report.png",
+  "Quarterly Earnings Report": "p-473-pr-quarterly-earnings-report.png",
+  "Tax Liability Report": "p-475-pr-tax-liability-report.png",
+  "Vacation and Sick Time Report": "p-476-pr-vacation-and-sick-time-report.png",
+  "Yearly Earnings Report": "p-477-pr-yearly-earnings-report.png"
  }
 }

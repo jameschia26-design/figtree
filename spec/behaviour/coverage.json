@@ -2,9 +2,9 @@
  "row_count": 1774,
  "counts": {
   "screenshot": {
-   "proven": 821,
+   "proven": 833,
    "n/a": 813,
-   "gap": 140
+   "gap": 128
   },
   "tab_order": {
    "proven": 733,
@@ -12,9 +12,9 @@
    "gap": 0
   },
   "defaults": {
-   "proven": 129,
+   "proven": 141,
    "n/a": 1450,
-   "gap": 195
+   "gap": 183
   },
   "validation": {
    "proven": 61,
@@ -1158,8 +1158,6 @@
    "id": "report:Payroll/Current Earnings Report",
    "kind": "report",
    "missing": [
-    "screenshot",
-    "defaults",
     "validation"
    ]
   },
@@ -1167,8 +1165,6 @@
    "id": "report:Payroll/Employee Compensation Report",
    "kind": "report",
    "missing": [
-    "screenshot",
-    "defaults",
     "validation"
    ]
   },
@@ -1176,8 +1172,6 @@
    "id": "report:Payroll/Employee List",
    "kind": "report",
    "missing": [
-    "screenshot",
-    "defaults",
     "validation"
    ]
   },
@@ -1185,8 +1179,6 @@
    "id": "report:Payroll/Exception Report",
    "kind": "report",
    "missing": [
-    "screenshot",
-    "defaults",
     "validation"
    ]
   },
@@ -1194,8 +1186,6 @@
    "id": "report:Payroll/Payroll Check Register",
    "kind": "report",
    "missing": [
-    "screenshot",
-    "defaults",
     "validation"
    ]
   },
@@ -1203,8 +1193,6 @@
    "id": "report:Payroll/Payroll Journal",
    "kind": "report",
    "missing": [
-    "screenshot",
-    "defaults",
     "validation"
    ]
   },
@@ -1212,8 +1200,6 @@
    "id": "report:Payroll/Payroll Register",
    "kind": "report",
    "missing": [
-    "screenshot",
-    "defaults",
     "validation"
    ]
   },
@@ -1221,8 +1207,6 @@
    "id": "report:Payroll/Payroll Tax Report",
    "kind": "report",
    "missing": [
-    "screenshot",
-    "defaults",
     "validation"
    ]
   },
@@ -1230,8 +1214,6 @@
    "id": "report:Payroll/Quarterly Earnings Report",
    "kind": "report",
    "missing": [
-    "screenshot",
-    "defaults",
     "validation"
    ]
   },
@@ -1239,8 +1221,6 @@
    "id": "report:Payroll/Tax Liability Report",
    "kind": "report",
    "missing": [
-    "screenshot",
-    "defaults",
     "validation"
    ]
   },
@@ -1248,8 +1228,6 @@
    "id": "report:Payroll/Vacation and Sick Time Report",
    "kind": "report",
    "missing": [
-    "screenshot",
-    "defaults",
     "validation"
    ]
   },
@@ -1257,8 +1235,6 @@
    "id": "report:Payroll/Yearly Earnings Report",
    "kind": "report",
    "missing": [
-    "screenshot",
-    "defaults",
     "validation"
    ]
   },
@@ -38301,16 +38277,16 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-465-pr-current-earnings-report.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-465-pr-current-earnings-report.png"
     ],
     "validation": [
      "gap",
@@ -38331,16 +38307,16 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-466-pr-employee-compensation-report.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-466-pr-employee-compensation-report.png"
     ],
     "validation": [
      "gap",
@@ -38361,16 +38337,16 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-467-pr-employee-list.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-467-pr-employee-list.png"
     ],
     "validation": [
      "gap",
@@ -38391,16 +38367,16 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-468-pr-exception-report.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-468-pr-exception-report.png"
     ],
     "validation": [
      "gap",
@@ -38421,16 +38397,16 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-469-pr-payroll-check-register.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-469-pr-payroll-check-register.png"
     ],
     "validation": [
      "gap",
@@ -38451,16 +38427,16 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-470-pr-payroll-journal.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-470-pr-payroll-journal.png"
     ],
     "validation": [
      "gap",
@@ -38481,16 +38457,16 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-471-pr-payroll-register.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-471-pr-payroll-register.png"
     ],
     "validation": [
      "gap",
@@ -38511,16 +38487,16 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-472-pr-payroll-tax-report.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-472-pr-payroll-tax-report.png"
     ],
     "validation": [
      "gap",
@@ -38541,16 +38517,16 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-473-pr-quarterly-earnings-report.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-473-pr-quarterly-earnings-report.png"
     ],
     "validation": [
      "gap",
@@ -38571,16 +38547,16 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-475-pr-tax-liability-report.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-475-pr-tax-liability-report.png"
     ],
     "validation": [
      "gap",
@@ -38601,16 +38577,16 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-476-pr-vacation-and-sick-time-report.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-476-pr-vacation-and-sick-time-report.png"
     ],
     "validation": [
      "gap",
@@ -38631,16 +38607,16 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-477-pr-yearly-earnings-report.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-477-pr-yearly-earnings-report.png"
     ],
     "validation": [
      "gap",
