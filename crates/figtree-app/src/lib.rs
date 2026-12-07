@@ -1101,8 +1101,8 @@ impl Shell {
             .into_iter()
             .map(|record| record.party)
             .collect();
-        let today = figtree_core::arap::Date::parse("2026-12-31")
-            .unwrap_or_else(|_| figtree_core::arap::Date::parse("2026-01-01").expect("a date"));
+        // The system date is the company's own (Change System Date stores it).
+        let today = figtree_core::arap::Date::today();
         status::build(&chart, &entries, &documents, &parties, today)
     }
 
@@ -6631,11 +6631,14 @@ impl Shell {
                         .map(|a| (a.number.clone(), a.description.clone()))
                 })
                 .unwrap_or_default();
-            let mut view = reconcile::ReconcileView::new(
-                number.clone(),
-                description.clone(),
-                "12/31/2026".to_string(),
-            );
+            let (year, month) = self
+                .db
+                .info()
+                .map(|info| (info.current_year, info.current_month))
+                .unwrap_or((2026, 12));
+            let statement_date = report_dates(year, month).3;
+            let mut view =
+                reconcile::ReconcileView::new(number.clone(), description.clone(), statement_date);
             view.lines = register::register_rows(&self.db.journals().unwrap_or_default(), &number)
                 .into_iter()
                 .zip(0..)
