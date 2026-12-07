@@ -13,7 +13,7 @@ pub mod payroll;
 pub mod subledger;
 pub use subledger::{DocumentKind, DocumentRecord, ItemMove, MoveKind, PartyKind, PartyRecord};
 
-const SCHEMA_VERSION: i64 = 6;
+const SCHEMA_VERSION: i64 = 7;
 
 pub const MIGRATIONS: &[&str] = &[
     // v1
@@ -159,6 +159,19 @@ pub const MIGRATIONS: &[&str] = &[
     "ALTER TABLE employee ADD COLUMN race TEXT NOT NULL DEFAULT '';
      ALTER TABLE employee ADD COLUMN religion TEXT NOT NULL DEFAULT '';
      ALTER TABLE employee ADD COLUMN shg_override TEXT NOT NULL DEFAULT '';",
+    // v7: the item lines of an invoice or bill, so the item reports can print
+    // what was sold and bought, line by line.
+    "CREATE TABLE document_line (
+       document_id TEXT NOT NULL,
+       line_no INTEGER NOT NULL,
+       item TEXT NOT NULL DEFAULT '',
+       description TEXT NOT NULL DEFAULT '',
+       quantity TEXT NOT NULL DEFAULT '',
+       unit_price TEXT NOT NULL DEFAULT '',
+       amount_cents INTEGER NOT NULL,
+       account TEXT NOT NULL DEFAULT '',
+       PRIMARY KEY (document_id, line_no)
+     );",
 ];
 
 #[derive(Debug, thiserror::Error)]

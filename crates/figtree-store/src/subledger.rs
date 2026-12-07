@@ -782,3 +782,78 @@ impl CompanyDb {
         Ok(out)
     }
 }
+
+/// One item line of an invoice or bill, as it was typed into the grid.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DocumentLineRecord {
+    pub document_id: Uuid,
+    pub line_no: i64,
+    pub item: String,
+    pub description: String,
+    pub quantity: String,
+    pub unit_price: String,
+    pub amount: Cents,
+    pub account: String,
+}
+
+impl CompanyDb {
+    /// Replaces the stored lines of one document. Lines are part of the record,
+    /// so the write is one transaction and leaves an audit row.
+    pub fn save_document_lines(
+        &mut self,
+        document_id: Uuid,
+        lines: &[DocumentLineRecord],
+    ) -> Result<(), StoreError> {
+        let tx = self.conn.transaction()?;
+        tx.execute(
+            "DELETE FROM document_line WHERE document_id=?1",
+            params![document_id.to_string()],
+        )?;
+        for line in lines {
+            tx.execute(
+                "INSERT INTO document_line(document_id,line_no,item,description,quantity,
+                                           unit_price,amount_cents,account)
+                 VALUES(?1,?2,?3,?4,?5,?6,?7,?8)",
+                params![
+                    line.document_id.to_string(),
+                    line.line_no,
+                    line.item,
+                    line.description,
+                    line.quantity,
+                    line.unit_price,
+                    line.amount.cents(),
+                    line.account
+                ],
+            )?;
+        }
+        audit(&tx, "save", "document_line", &document_id.to_string())?;
+        tx.commit()?;
+        Ok(())
+    }
+
+    /// Every stored item line, in document and line order.
+    pub fn document_lines(&self) -> Result<Vec<DocumentLineRecord>, StoreError> {
+        let mut stmt = self.conn.prepare(
+            "SELECT document_id,line_no,item,description,quantity,unit_price,amount_cents,account
+             FROM document_line ORDER BY document_id, line_no",
+        )?;
+        let rows = stmt.query_map([], |row| {
+            Ok(DocumentLineRecord {
+                document_id: Uuid::parse_str(&text(row, 0)?)
+                    .map_err(|_| rusqlite::Error::InvalidQuery)?,
+                line_no: row.get(1)?,
+                item: text(row, 2)?,
+                description: text(row, 3)?,
+                quantity: text(row, 4)?,
+                unit_price: text(row, 5)?,
+                amount: Cents::from_cents(row.get(6)?),
+                account: text(row, 7)?,
+            })
+        })?;
+        let mut out = Vec::new();
+        for row in rows {
+            out.push(row?);
+        }
+        Ok(out)
+    }
+}

@@ -377,6 +377,8 @@ pub enum ReportKind {
     SalesBackorder,
     ProposalReport,
     PicklistReport,
+    ItemsSold,
+    ItemsPurchased,
     EmployeeCompensation,
     VacationSick,
     ExceptionReport,
@@ -458,6 +460,8 @@ impl ReportKind {
             Self::SalesBackorder => "Sales Backorder Report",
             Self::ProposalReport => "Proposal Report",
             Self::PicklistReport => "Picklist Report",
+            Self::ItemsSold => "Items Sold to Customers",
+            Self::ItemsPurchased => "Items Purchased from Vendors",
             Self::EmployeeCompensation => "Employee Compensation Report",
             Self::VacationSick => "Vacation and Sick Time Report",
             Self::ExceptionReport => "Exception Report",
@@ -535,6 +539,8 @@ impl ReportKind {
             "sales backorder report" => return Some(Self::SalesBackorder),
             "proposal report" => return Some(Self::ProposalReport),
             "picklist report" => return Some(Self::PicklistReport),
+            "items sold to customers" => return Some(Self::ItemsSold),
+            "items purchased from vendors" => return Some(Self::ItemsPurchased),
             "employee compensation report" => return Some(Self::EmployeeCompensation),
             "vacation and sick time report" => return Some(Self::VacationSick),
             "exception report" => return Some(Self::ExceptionReport),
@@ -1507,6 +1513,30 @@ impl Shell {
         };
         match result {
             Ok(()) => {
+                // The grid's lines belong to the document, so they are stored
+                // with it for the item reports.
+                let lines: Vec<figtree_store::subledger::DocumentLineRecord> = form
+                    .lines
+                    .iter()
+                    .filter(|line| !line.is_blank())
+                    .enumerate()
+                    .map(
+                        |(index, line)| figtree_store::subledger::DocumentLineRecord {
+                            document_id: document.document.id,
+                            line_no: index as i64 + 1,
+                            item: line.item.trim().to_string(),
+                            description: line.description.trim().to_string(),
+                            quantity: line.quantity.trim().to_string(),
+                            unit_price: line.unit_price.trim().to_string(),
+                            amount: line.amount(),
+                            account: line.third.trim().to_string(),
+                        },
+                    )
+                    .collect();
+                if let Err(error) = self.db.save_document_lines(document.document.id, &lines) {
+                    form.error = Some(error.to_string());
+                    return;
+                }
                 self.status.message = format!(
                     "Posted {} {} for {}",
                     form.kind.caption(),
@@ -8438,6 +8468,53 @@ impl Shell {
                     &monthly,
                 ))
             }
+            ReportKind::ItemsSold | ReportKind::ItemsPurchased => {
+                let sold = matches!(kind, ReportKind::ItemsSold);
+                let parties = self.db.parties().unwrap_or_default();
+                let documents = self.db.documents().unwrap_or_default();
+                let lines = self.db.document_lines().unwrap_or_default();
+                let mut rows = Vec::new();
+                for line in &lines {
+                    let Some(document) = documents
+                        .iter()
+                        .find(|document| document.document.id == line.document_id)
+                    else {
+                        continue;
+                    };
+                    let is_sale = document.kind == figtree_store::subledger::DocumentKind::Invoice;
+                    if is_sale != sold {
+                        continue;
+                    }
+                    let date = document.document.date;
+                    if date.year != year || date.month != month {
+                        continue;
+                    }
+                    let Some(party) = parties
+                        .iter()
+                        .find(|party| party.party.id == document.document.party)
+                    else {
+                        continue;
+                    };
+                    rows.push(figtree_reports::lists::ItemLineRow {
+                        party_id: self.party_code(party, !sold),
+                        party_name: party.party.name.clone(),
+                        item: line.item.clone(),
+                        description: line.description.clone(),
+                        quantity: quantity_thousandths(&line.quantity),
+                        amount: line.amount,
+                        cost: figtree_core::money::Cents::ZERO,
+                    });
+                }
+                if sold {
+                    Ok(figtree_reports::lists::items_sold(
+                        &company, &for_period, &rows,
+                    ))
+                } else {
+                    Ok(figtree_reports::lists::items_purchased(
+                        &company, &for_period, &rows,
+                    ))
+                }
+            }
             ReportKind::ProposalReport | ReportKind::PicklistReport => {
                 let window = orders::OrdersWindow::load(&self.db);
                 let wanted = if matches!(kind, ReportKind::ProposalReport) {
@@ -10024,6 +10101,22 @@ fn rebrand() -> &'static figtree_forms::rebrand::Rebrand {
         figtree_forms::rebrand::Rebrand::from_json(&raw)
             .unwrap_or_else(|_| figtree_forms::rebrand::Rebrand::from_pairs(std::iter::empty()))
     })
+}
+
+/// A typed quantity as thousandths, so a half unit is 500 and a whole one 1000.
+fn quantity_thousandths(text: &str) -> i64 {
+    let cleaned: String = text.chars().filter(|c| *c != ',').collect();
+    let (whole, fraction) = match cleaned.split_once('.') {
+        Some((whole, fraction)) => (whole, fraction),
+        None => (cleaned.as_str(), ""),
+    };
+    let whole: i64 = whole.trim().parse().unwrap_or(0);
+    let mut fraction = fraction.to_string();
+    fraction.truncate(3);
+    while fraction.len() < 3 {
+        fraction.push('0');
+    }
+    whole * 1000 + fraction.parse::<i64>().unwrap_or(0)
 }
 
 /// Keyboard mnemonic: the first letter of the menu label, as `Alt+F` opens File.

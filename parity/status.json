@@ -1019,6 +1019,10 @@
   "notes": "options window built in modify_report.rs from p-223: date range, sort Date, five filters, stored under report.filters.check-register",
   "status": "built"
  },
+ "report:Accounts Payable/Items Purchased from Vendors": {
+  "notes": "capture p-455: vendor, item, quantity and amount per line, with the report totals. Invoice and bill lines are stored with the document (schema v7).",
+  "status": "built"
+ },
  "report:Accounts Payable/Purchase Journal": {
   "notes": "spec/goldens/purchase-journal.json; options window built in modify_report.rs from p-225 with the captured starting filters",
   "status": "built"
@@ -1089,6 +1093,10 @@
  },
  "report:Accounts Receivable/Invoice Register": {
   "notes": "spec/goldens/invoice-register.json; footer is Total not Report Total",
+  "status": "built"
+ },
+ "report:Accounts Receivable/Items Sold to Customers": {
+  "notes": "capture p-442: customer, item, quantity, amount, cost of sales, gross profit and margin, with the report totals. Cost prints zero until item costing is carried on the invoice lines; declared.",
   "status": "built"
  },
  "report:Accounts Receivable/Picklist Report": {

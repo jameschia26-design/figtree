@@ -1415,3 +1415,161 @@ pub fn order_register(
     }
     report
 }
+
+/// One item line on the Items Sold or Items Purchased report (captures p-442
+/// and p-455).
+pub struct ItemLineRow {
+    pub party_id: String,
+    pub party_name: String,
+    pub item: String,
+    pub description: String,
+    pub quantity: i64,
+    pub amount: Cents,
+    pub cost: Cents,
+}
+
+/// `Items Sold to Customers`: quantity, amount, cost, profit and margin per
+/// customer item line, then the report totals.
+pub fn items_sold(company: &str, period: &str, rows: &[ItemLineRow]) -> Report {
+    let columns = vec![
+        Column {
+            title: String::new(),
+            width: 22,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Item ID".into(),
+            width: 20,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Qty".into(),
+            width: 9,
+            align: Align::Right,
+            money: false,
+        },
+        Column {
+            title: "Amount".into(),
+            width: 12,
+            align: Align::Right,
+            money: true,
+        },
+        Column {
+            title: "Cost of Sales".into(),
+            width: 14,
+            align: Align::Right,
+            money: true,
+        },
+        Column {
+            title: "Gross Profit".into(),
+            width: 13,
+            align: Align::Right,
+            money: true,
+        },
+        Column {
+            title: "Gross Margin".into(),
+            width: 13,
+            align: Align::Right,
+            money: false,
+        },
+    ];
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Items Sold to Customers".into(),
+            period.to_string(),
+        ],
+        columns,
+    );
+    report.titles.push(
+        "Filter Criteria includes: Report order is by Customer ID, Item ID. Report is printed in Detail Format."
+            .into(),
+    );
+    let mut totals = [Cents::ZERO; 3];
+    for row in rows {
+        let profit = row.amount - row.cost;
+        totals[0] += row.amount;
+        totals[1] += row.cost;
+        totals[2] += profit;
+        report.row(vec![
+            Cell::text(format!("{}\n{}", row.party_id, row.party_name)),
+            Cell::text(format!("{}\n{}", row.item, row.description)),
+            Cell::text(qty_text(row.quantity)),
+            Cell::amount(row.amount),
+            Cell::amount(row.cost),
+            Cell::amount(profit),
+            Cell::text(crate::percent(profit, row.amount)),
+        ]);
+    }
+    report.subtotal(vec![
+        Cell::text("Report Totals"),
+        Cell::text(""),
+        Cell::text(qty_text(rows.iter().map(|row| row.quantity).sum::<i64>())),
+        Cell::amount(totals[0]),
+        Cell::amount(totals[1]),
+        Cell::amount(totals[2]),
+        Cell::text(crate::percent(totals[2], totals[0])),
+    ]);
+    report
+}
+
+/// `Items Purchased from Vendors`: quantity and amount per vendor item line.
+pub fn items_purchased(company: &str, period: &str, rows: &[ItemLineRow]) -> Report {
+    let columns = vec![
+        Column {
+            title: String::new(),
+            width: 22,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Item ID".into(),
+            width: 24,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Qty".into(),
+            width: 10,
+            align: Align::Right,
+            money: false,
+        },
+        Column {
+            title: "Amount".into(),
+            width: 14,
+            align: Align::Right,
+            money: true,
+        },
+    ];
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Items Purchased from Vendors".into(),
+            period.to_string(),
+        ],
+        columns,
+    );
+    report.titles.push(
+        "Filter Criteria includes: Report order is by Vendor ID, Item ID. Report is printed in Detail Format."
+            .into(),
+    );
+    let mut total = Cents::ZERO;
+    for row in rows {
+        total += row.amount;
+        report.row(vec![
+            Cell::text(format!("{}\n{}", row.party_id, row.party_name)),
+            Cell::text(format!("{}\n{}", row.item, row.description)),
+            Cell::text(qty_text(row.quantity)),
+            Cell::amount(row.amount),
+        ]);
+    }
+    report.subtotal(vec![
+        Cell::text("Report Totals"),
+        Cell::text(""),
+        Cell::text(qty_text(rows.iter().map(|row| row.quantity).sum::<i64>())),
+        Cell::amount(total),
+    ]);
+    report
+}
