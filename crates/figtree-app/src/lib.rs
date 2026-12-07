@@ -403,6 +403,8 @@ pub enum ReportKind {
     TaxLiability,
     InventoryAdjustmentJournal,
     InventoryProfitability,
+    CostOfGoodsJournal,
+    FindTransactionsReport,
     JobMasterFileList,
     JobRegister,
     JobLedger,
@@ -552,6 +554,8 @@ impl ReportKind {
             Self::TaxLiability => "Tax Liability Report",
             Self::InventoryAdjustmentJournal => "Inventory Adjustment Journal",
             Self::InventoryProfitability => "Inventory Profitability Report",
+            Self::CostOfGoodsJournal => "Cost of Goods Sold Journal",
+            Self::FindTransactionsReport => "Find Transactions Report",
             Self::JobMasterFileList => "Job Master File List",
             Self::JobRegister => "Job Register",
             Self::JobLedger => "Job Ledger",
@@ -662,6 +666,10 @@ impl ReportKind {
             Some(Self::InventoryAdjustmentJournal)
         } else if l == "inventory profitability report" {
             Some(Self::InventoryProfitability)
+        } else if l == "cost of goods sold journal" {
+            Some(Self::CostOfGoodsJournal)
+        } else if l == "find transactions report" {
+            Some(Self::FindTransactionsReport)
         } else if l == "job master file list" {
             Some(Self::JobMasterFileList)
         } else if l == "job register" {
@@ -1707,6 +1715,13 @@ impl Shell {
                 form.lines[0].description = "Synthetic line".into();
             }
         }
+    }
+
+    /// Sets an item's cost of sales account, as Maintain Inventory Items would.
+    pub fn db_set_item_cost_of_sales_for_test(&mut self, item: &str, account: &str) {
+        let _ = self
+            .db
+            .set_setting(&format!("item.{item}.gl_cost_of_sales"), account);
     }
 
     /// Sets an item's last unit cost, as Maintain Inventory Items would.
@@ -9847,6 +9862,83 @@ impl Shell {
                 ))
             }
 
+            ReportKind::CostOfGoodsJournal => {
+                let items = self.db.items().unwrap_or_default();
+                let documents = self.db.documents().unwrap_or_default();
+                let mut rows = Vec::new();
+                for line in self.db.document_lines().unwrap_or_default() {
+                    if line.cost <= figtree_core::money::Cents::ZERO {
+                        continue;
+                    }
+                    let Some(document) = documents
+                        .iter()
+                        .find(|document| document.document.id == line.document_id)
+                    else {
+                        continue;
+                    };
+                    if document.kind != figtree_store::subledger::DocumentKind::Invoice {
+                        continue;
+                    }
+                    let date = document.document.date;
+                    if date.year != year || date.month != month {
+                        continue;
+                    }
+                    let account = self
+                        .db
+                        .setting(&format!("item.{}.gl_cost_of_sales", line.item))
+                        .ok()
+                        .flatten()
+                        .unwrap_or_default();
+                    rows.push(figtree_reports::lists::AdjustmentLine {
+                        date: date.us_short(),
+                        account,
+                        reference: document.number.clone(),
+                        quantity: line.quantity.clone(),
+                        description: line.description.clone(),
+                        debit: line.cost,
+                        credit: figtree_core::money::Cents::ZERO,
+                    });
+                }
+                rows.sort_by(|a, b| a.date.cmp(&b.date));
+                Ok(figtree_reports::lists::cost_of_goods_journal(
+                    &company,
+                    &for_period,
+                    &rows,
+                ))
+            }
+            ReportKind::FindTransactionsReport => {
+                let mut rows = Vec::new();
+                for entry in self.db.journals().unwrap_or_default() {
+                    let Some(date) = figtree_core::arap::Date::parse(&entry.date).ok() else {
+                        continue;
+                    };
+                    if date.year != year || date.month != month {
+                        continue;
+                    }
+                    // A transaction's amount is its debit side, as the register
+                    // prints it.
+                    let amount = entry
+                        .rows
+                        .iter()
+                        .fold(figtree_core::money::Cents::ZERO, |sum, row| {
+                            sum + row.debit
+                        });
+                    rows.push(figtree_reports::lists::FoundRow {
+                        date: entry.date.clone(),
+                        kind: entry.description.clone(),
+                        reference: entry.reference.clone(),
+                        id: String::new(),
+                        name: String::new(),
+                        amount,
+                    });
+                }
+                rows.sort_by(|a, b| a.date.cmp(&b.date));
+                Ok(figtree_reports::lists::find_transactions(
+                    &company,
+                    &for_period,
+                    &rows,
+                ))
+            }
             ReportKind::InventoryProfitability => {
                 let items = self.db.items().unwrap_or_default();
                 let documents = self.db.documents().unwrap_or_default();

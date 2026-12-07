@@ -1151,6 +1151,10 @@
   "notes": "figtree_reports::audit_trail from capture p-48, fed by the store's audit_rows; date and time come from the audit stamp",
   "status": "built"
  },
+ "report:Company/Find Transactions Report": {
+  "notes": "capture p-525: the transactions a search found, by date, with type, reference and amount and the total. ID and Name print blank because journals carry neither on the header yet; declared.",
+  "status": "built"
+ },
  "report:Crystal Reports/Aged Payables v2008": {
   "notes": "blocked in the reference build (p-531); Figtree answers with the captured refusal.",
   "status": "built"
@@ -1257,6 +1261,10 @@
  },
  "report:Inventory/Buyer Report": {
   "notes": "capture p-481: item, description, buyer ID and the preferred vendor, with the no-data message.",
+  "status": "built"
+ },
+ "report:Inventory/Cost of Goods Sold Journal": {
+  "notes": "capture p-483: the cost side of each sale by date, with the item's cost of sales account, invoice reference, quantity and the debit and credit columns, with the total. Cost comes from each invoice line's stored item cost.",
   "status": "built"
  },
  "report:Inventory/Inventory Adjustment Journal": {
@@ -1411,7 +1419,7 @@
   "notes": "capture p-503: who recorded each ticket, with employee or vendor, ticket date, type, item and amount.",
   "status": "built"
  },
- "report:Time/Expense Reports/Tickets Used in Sales Invoicing": {
+ "report:Time/Expense Reports/Tickets Used in Invoicing": {
   "notes": "capture p-504: only tickets applied to an invoice, with the invoice number; the invoice number is not carried on the ticket yet, so it prints blank until invoicing links back.",
   "status": "built"
  },

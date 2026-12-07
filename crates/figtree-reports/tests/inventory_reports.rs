@@ -182,3 +182,34 @@ fn the_inventory_profitability_report_prints_cost_and_profit() {
     assert!(text.contains("200.00"), "{text}");
     assert!(text.contains("40.00"), "{text}");
 }
+
+#[test]
+fn the_cost_of_goods_journal_prints_the_cost_side_of_a_sale() {
+    use figtree_core::money::Cents;
+    use figtree_reports::lists::{cost_of_goods_journal, AdjustmentLine};
+    let report = cost_of_goods_journal(
+        "SYNTHETIC PARITY FIXTURE",
+        "For the Period From Dec 1, 2026 to Dec 31, 2026",
+        &[AdjustmentLine {
+            date: "12/7/26".into(),
+            account: "5000".into(),
+            reference: "INV-1".into(),
+            quantity: "4".into(),
+            description: "Synthetic line".into(),
+            debit: Cents::from_cents(12_000),
+            credit: Cents::ZERO,
+        }],
+    );
+    let text = report.render_text().lines.join("\n");
+    for title in [
+        "Cost of Goods Sold Journal",
+        "GL Acct ID",
+        "Reference",
+        "Debit Amount",
+        "Credit Amount",
+        "Total",
+    ] {
+        assert!(text.contains(title), "{title} missing:\n{text}");
+    }
+    assert!(text.contains("120.00"), "{text}");
+}
