@@ -763,6 +763,10 @@
   "notes": "capture p-557: the three test choices and Start; built in crates/figtree-app/src/data_verification.rs",
   "status": "built"
  },
+ "dlg:sppeachw.dll:731": {
+  "notes": "capture p-584: Accounting Behind the Screens, the window Write Checks' Journal opens, with its Date and Check Number, the Cash Disbursements Journal tab, Account No./Description/Debit/Credit and the totals; crates/figtree-app/src/journal_behind.rs. The Description column names the account.",
+  "status": "built"
+ },
  "dlg:sppeachw.dll:734": {
   "notes": "crates/figtree-app/src/item_prices.rs from capture p-201",
   "status": "built"
@@ -989,6 +993,10 @@
  },
  "list:Sales Invoice List": {
   "notes": "capture p-573: the Sales/Invoicing List button opens it with customer, invoice number, period, date, status, total and net due, plus the date range, search row and Customers & Sales sidebar. crates/figtree-app/src/lists_window.rs",
+  "status": "built"
+ },
+ "list:Write Checks List": {
+  "notes": "capture p-582: the Write Checks List button opens it with vendor ID, check number, period, date and amount (with a dollar sign), the date range, search row and Vendors & Purchases sidebar. crates/figtree-app/src/lists_window.rs",
   "status": "built"
  },
  "list:general-journal-entries": {

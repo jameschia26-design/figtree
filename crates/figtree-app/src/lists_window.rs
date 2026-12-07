@@ -176,6 +176,25 @@ pub fn payment_list(rows: Vec<Vec<String>>, date_range: &str) -> ListWindow {
     }
 }
 
+/// The Write Checks List the Write Checks List button opens (p-582).
+pub fn write_checks_list(rows: Vec<Vec<String>>, date_range: &str) -> ListWindow {
+    ListWindow {
+        title: "Write Checks List".to_string(),
+        counted: "Checks".to_string(),
+        columns: ["Vendor ID", "Check No.", "Period", "Date", "Amount"]
+            .iter()
+            .map(|c| (*c).to_string())
+            .collect(),
+        rows,
+        date_range: date_range.to_string(),
+        search_field: "Vendor ID".to_string(),
+        search: String::new(),
+        sidebar_centre: "Vendors & Purchases".to_string(),
+        tasks: PURCHASES_TASKS.iter().map(|t| (*t).to_string()).collect(),
+        reports: PURCHASES_REPORTS.iter().map(|t| (*t).to_string()).collect(),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

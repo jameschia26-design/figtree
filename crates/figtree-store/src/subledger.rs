@@ -322,6 +322,40 @@ impl CompanyDb {
         Ok(entry.id)
     }
 
+    /// Writes one payment row where the posting does not write its own, as a
+    /// written check does (capture p-582 lists them).
+    #[allow(clippy::too_many_arguments)]
+    pub fn insert_payment(
+        &self,
+        kind: &str,
+        party: Uuid,
+        number: &str,
+        date: &str,
+        period: i64,
+        amount: Cents,
+        cash_account: &str,
+        memo: &str,
+    ) -> Result<Uuid, StoreError> {
+        let id = Uuid::new_v4();
+        self.conn.execute(
+            "INSERT INTO payment
+             (id,kind,party_id,number,date,period,amount,cash_account,memo)
+             VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9)",
+            params![
+                id.to_string(),
+                kind,
+                party.to_string(),
+                number,
+                date,
+                period,
+                amount.cents(),
+                cash_account,
+                memo
+            ],
+        )?;
+        Ok(id)
+    }
+
     /// Fills in the columns the Payment List prints on the row the posting
     /// already wrote (p-559).
     #[allow(clippy::too_many_arguments)]

@@ -32,6 +32,7 @@ pub mod invoice;
 pub mod item_prices;
 pub mod job_costs;
 pub mod jobs;
+pub mod journal_behind;
 pub mod journal_list;
 pub mod lists_window;
 pub mod orders;
@@ -227,6 +228,7 @@ enum Body {
     ListWindow(Box<lists_window::ListWindow>),
     PrintForm(Box<print_form::PrintForm>),
     PrintJob(Box<print_form::PrintJob>),
+    JournalBehind(Box<journal_behind::BehindWindow>),
     Reconcile(Box<reconcile::ReconcileView>),
     Budget(Box<budgets::BudgetWindow>),
     CompanyInfo(Box<company_info::CompanyInfoForm>),
@@ -1356,6 +1358,7 @@ impl Shell {
                 Body::ListWindow(list) => list.draw(ui),
                 Body::PrintForm(form) => form.draw(ui),
                 Body::PrintJob(job) => job.draw(ui),
+                Body::JournalBehind(window) => window.draw(ui),
                 Body::Reconcile(view) => reconcile::draw_reconcile(ui, view),
                 Body::Budget(window) => budgets::draw_budget(ui, window),
                 Body::CompanyInfo(form) => company_info::draw_company_info(ui, form),
@@ -1464,6 +1467,8 @@ impl Shell {
         self.raise_crystal_notice();
         self.handle_settlement_close();
         self.handle_write_check_print();
+        self.handle_write_check_list();
+        self.handle_write_check_journal();
         self.handle_print_job();
         // The cash account prompt hands over to the entry window on OK.
         let prompted: Option<(settlement::Kind, String, String)> =
@@ -6180,15 +6185,54 @@ impl Shell {
         else {
             return;
         };
+        let vendor_code = if form.vendor.trim().is_empty() {
+            form.payee_name.trim().to_string()
+        } else {
+            form.vendor.trim().to_string()
+        };
+        let number = form.check_number.trim().to_string();
+        let amount = form.dollars.trim().to_string();
+        let cash = form.cash_account_number.clone();
+        let memo = form.memo.trim().to_string();
         let outcome = form.entry(period).and_then(|entry| {
             self.db
                 .save_journal(&entry)
                 .map_err(|error| error.to_string())
         });
+        let party_id = self
+            .db
+            .parties()
+            .unwrap_or_default()
+            .into_iter()
+            .find(|record| {
+                self.party_code(record, true) == vendor_code || record.party.name == vendor_code
+            })
+            .map(|record| record.party.id);
         if let Body::WriteCheck(form) = &mut self.windows[index].body {
             form.save_requested = false;
             match outcome {
                 Ok(_) => {
+                    // A written check leaves a row for the Write Checks List
+                    // (capture p-582).
+                    if let Some(party) = party_id {
+                        let cents = figtree_core::money::Cents::from_str_amount(&amount)
+                            .unwrap_or(figtree_core::money::Cents::ZERO);
+                        let _ = self.db.insert_payment(
+                            "check",
+                            party,
+                            &number,
+                            &format!(
+                                "{:04}-{:02}-{:02}",
+                                figtree_core::arap::Date::today().year,
+                                figtree_core::arap::Date::today().month,
+                                figtree_core::arap::Date::today().day
+                            ),
+                            i64::from(figtree_core::arap::Date::today().month),
+                            cents,
+                            &cash,
+                            &memo,
+                        );
+                    }
                     form.message = None;
                     form.check_number.clear();
                     form.dollars.clear();
@@ -7674,6 +7718,203 @@ impl Shell {
         self.windows
             .iter()
             .any(|window| matches!(&window.body, Body::PrintJob(_)) && window.open)
+    }
+
+    /// Write Checks' List opens the Write Checks List (capture p-582).
+    pub fn handle_write_check_list(&mut self) {
+        let wanted = self.windows.iter().position(|window| match &window.body {
+            Body::WriteCheck(form) => form.list_requested,
+            _ => false,
+        });
+        let Some(index) = wanted else {
+            return;
+        };
+        if let Body::WriteCheck(form) = &mut self.windows[index].body {
+            form.list_requested = false;
+        }
+        self.open_write_checks_list();
+    }
+
+    /// Every party's customer and vendor code, for tests.
+    pub fn party_codes_for_test(&self) -> Vec<(String, String, String)> {
+        self.db
+            .parties()
+            .unwrap_or_default()
+            .into_iter()
+            .map(|record| {
+                (
+                    record.party.name.clone(),
+                    self.party_code(&record, false),
+                    self.party_code(&record, true),
+                )
+            })
+            .collect()
+    }
+
+    /// Opens the Write Checks List with the written checks on it.
+    pub fn open_write_checks_list(&mut self) {
+        let parties = self.db.parties().unwrap_or_default();
+        let mut rows: Vec<Vec<String>> = Vec::new();
+        for payment in self
+            .db
+            .payments()
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|payment| payment.kind == "check")
+        {
+            let code = parties
+                .iter()
+                .find(|record| record.party.id == payment.party)
+                .map(|record| self.party_code(record, true))
+                .unwrap_or_default();
+            rows.push(vec![
+                code,
+                payment.number.clone(),
+                payment.period.to_string(),
+                full_us_date(&payment.date),
+                format!("${}", payment.amount.display()),
+            ]);
+        }
+        let list = lists_window::write_checks_list(rows, &self.current_period_range());
+        let title = list.title.clone();
+        if !self.windows.iter().any(|w| w.title == title && w.open) {
+            self.windows.push(OpenWindow {
+                title: title.clone(),
+                body: Body::ListWindow(Box::new(list)),
+                open: true,
+            });
+        }
+        self.status.message = title;
+    }
+
+    /// Presses Write Checks' List button, for tests.
+    pub fn press_write_check_list_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::WriteCheck(form) = &mut window.body {
+                form.list_requested = true;
+            }
+        }
+        self.handle_write_check_list();
+    }
+
+    /// Write Checks' Journal opens Accounting Behind the Screens (p-584).
+    pub fn handle_write_check_journal(&mut self) {
+        let wanted = self.windows.iter().position(|window| match &window.body {
+            Body::WriteCheck(form) => form.journal_requested,
+            _ => false,
+        });
+        let Some(index) = wanted else {
+            let closing = self.windows.iter().position(|window| match &window.body {
+                Body::JournalBehind(window) => window.close_requested,
+                _ => false,
+            });
+            if let Some(index) = closing {
+                self.windows[index].open = false;
+            }
+            return;
+        };
+        let (date, number, entry) = match &mut self.windows[index].body {
+            Body::WriteCheck(form) => {
+                form.journal_requested = false;
+                let period = self
+                    .db
+                    .period_for(figtree_core::arap::Date::today())
+                    .unwrap_or(figtree_core::period::Period::new(2026, 12));
+                (
+                    form.date.clone(),
+                    form.check_number.trim().to_string(),
+                    form.entry(period).ok(),
+                )
+            }
+            _ => return,
+        };
+        // The window's Description column names the account, not the entry
+        // (capture p-584).
+        let chart = self.db.chart().unwrap_or_default();
+        let account_name = |number: &str| {
+            chart
+                .accounts()
+                .iter()
+                .find(|account| account.number == number)
+                .map(|account| account.description.clone())
+        };
+        let rows = entry
+            .map(|entry| {
+                entry
+                    .rows
+                    .iter()
+                    .map(|line| journal_behind::BehindRow {
+                        account: line.account.clone(),
+                        description: account_name(&line.account)
+                            .unwrap_or_else(|| line.description.clone()),
+                        debit: if line.debit.cents() == 0 {
+                            String::new()
+                        } else {
+                            line.debit.display()
+                        },
+                        credit: if line.credit.cents() == 0 {
+                            String::new()
+                        } else {
+                            line.credit.display()
+                        },
+                    })
+                    .collect()
+            })
+            .unwrap_or_default();
+        if !self
+            .windows
+            .iter()
+            .any(|window| window.title == journal_behind::TITLE && window.open)
+        {
+            self.windows.push(OpenWindow {
+                title: journal_behind::TITLE.to_string(),
+                body: Body::JournalBehind(Box::new(journal_behind::BehindWindow {
+                    date,
+                    check_number: number,
+                    rows,
+                    close_requested: false,
+                })),
+                open: true,
+            });
+        }
+        self.status.message = journal_behind::TITLE.to_string();
+    }
+
+    /// Presses Write Checks' Journal button, for tests.
+    pub fn press_write_check_journal_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::WriteCheck(form) = &mut window.body {
+                form.journal_requested = true;
+            }
+        }
+        self.handle_write_check_journal();
+    }
+
+    /// The Accounting Behind the Screens text, for tests.
+    pub fn journal_behind_text_for_test(&self) -> String {
+        self.windows
+            .iter()
+            .find_map(|window| match &window.body {
+                Body::JournalBehind(window) => {
+                    let (debit, credit) = window.totals();
+                    let mut text = format!(
+                        "{}\n{}\n{}",
+                        journal_behind::TITLE,
+                        window.date,
+                        window.check_number
+                    );
+                    for row in &window.rows {
+                        text.push_str(&format!(
+                            "\n{}|{}|{}|{}",
+                            row.account, row.description, row.debit, row.credit
+                        ));
+                    }
+                    text.push_str(&format!("\ntotals {debit} {credit}"));
+                    Some(text)
+                }
+                _ => None,
+            })
+            .unwrap_or_default()
     }
 
     fn menu_bar(&mut self, ui: &mut egui::Ui) {
@@ -12329,6 +12570,14 @@ pub const RETIRED_SERVICES: [&str; 16] = [
 ];
 
 /// True when the window holds a record that has not been saved yet.
+/// "12/7/2026": the list windows print the year in full (capture p-582).
+fn full_us_date(text: &str) -> String {
+    let year = text.get(0..4).unwrap_or("2026");
+    let month = text.get(5..7).unwrap_or("01").trim_start_matches('0');
+    let day = text.get(8..10).unwrap_or("01").trim_start_matches('0');
+    format!("{month}/{day}/{year}")
+}
+
 fn draft_dirty(body: &Body) -> bool {
     match body {
         Body::PayrollFormulas(window) => {

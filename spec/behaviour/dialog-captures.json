@@ -184,6 +184,7 @@
   "more_validation_captures": [
    "p-571-payments-serial-line-required.png"
   ],
+  "recurring_capture": "p-583-create-recurring-payments.png",
   "validation": true,
   "validation_capture": "p-560-payments-vendor-name-required.png"
  },
@@ -282,6 +283,10 @@
   "defaults": true,
   "validation": true,
   "validation_capture": "p-557-data-verification-last-checked.png"
+ },
+ "dlg:sppeachw.dll:731": {
+  "capture": "p-584-accounting-behind-the-screens.png",
+  "note": "Write Checks > Journal"
  },
  "dlg:sppeachw.dll:736": {
   "capture": "p-545-split-transaction.png"

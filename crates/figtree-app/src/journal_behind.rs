@@ -1,0 +1,115 @@
+//! Accounting Behind the Screens, the window a transaction window's Journal
+//! button opens (capture p-584): date, check number, the journal tab's grid and
+//! its totals.
+
+pub const TITLE: &str = "Accounting Behind the Screens";
+pub const JOURNAL_TAB: &str = "Cash Disbursements Journal";
+pub const COLUMNS: [&str; 4] = ["Account No.", "Description", "Debit", "Credit"];
+
+/// One line of the journal the window shows.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct BehindRow {
+    pub account: String,
+    pub description: String,
+    pub debit: String,
+    pub credit: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct BehindWindow {
+    pub date: String,
+    pub check_number: String,
+    pub rows: Vec<BehindRow>,
+    pub close_requested: bool,
+}
+
+impl BehindWindow {
+    /// The totals line under the grid.
+    pub fn totals(&self) -> (String, String) {
+        let sum = |pick: fn(&BehindRow) -> &String| {
+            let cents: i64 = self
+                .rows
+                .iter()
+                .map(|row| {
+                    figtree_core::money::Cents::from_str_amount(pick(row))
+                        .unwrap_or(figtree_core::money::Cents::ZERO)
+                        .cents()
+                })
+                .sum();
+            figtree_core::money::Cents::from_cents(cents).display()
+        };
+        (sum(|row| &row.debit), sum(|row| &row.credit))
+    }
+
+    pub fn draw(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal(|ui| {
+            if ui.button("Cancel").clicked() {
+                self.close_requested = true;
+            }
+            let _ = ui.button("OK");
+            let _ = ui.button("Help");
+        });
+        ui.horizontal(|ui| {
+            ui.label("Date:");
+            ui.label(self.date.clone());
+        });
+        ui.horizontal(|ui| {
+            ui.label("Check Number:");
+            ui.label(self.check_number.clone());
+        });
+        ui.separator();
+        ui.label(JOURNAL_TAB);
+        egui::Grid::new("behind-the-screens")
+            .num_columns(4)
+            .striped(true)
+            .show(ui, |ui| {
+                for column in COLUMNS {
+                    ui.strong(column);
+                }
+                ui.end_row();
+                for row in &self.rows {
+                    ui.label(&row.account);
+                    ui.label(&row.description);
+                    ui.label(&row.debit);
+                    ui.label(&row.credit);
+                    ui.end_row();
+                }
+                let (debit, credit) = self.totals();
+                ui.strong("Totals:");
+                ui.label("");
+                ui.label(debit);
+                ui.label(credit);
+                ui.end_row();
+            });
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_totals_add_both_columns() {
+        let window = BehindWindow {
+            rows: vec![
+                BehindRow {
+                    account: "5000".into(),
+                    description: "Cost of Sales".into(),
+                    debit: "500.00".into(),
+                    credit: String::new(),
+                },
+                BehindRow {
+                    account: "1020".into(),
+                    description: "Checking Account".into(),
+                    debit: String::new(),
+                    credit: "500.00".into(),
+                },
+            ],
+            ..BehindWindow::default()
+        };
+        assert_eq!(
+            window.totals(),
+            ("500.00".to_string(), "500.00".to_string())
+        );
+    }
+}

@@ -31,6 +31,10 @@ pub struct CheckForm {
     /// The toolbar's Print and Close (captures p-575 and p-576).
     pub print_requested: bool,
     pub close_requested: bool,
+    /// The toolbar's List opens the Write Checks List (capture p-582) and its
+    /// Journal the Accounting Behind the Screens window (p-584).
+    pub list_requested: bool,
+    pub journal_requested: bool,
     pub message: Option<String>,
 }
 
@@ -57,6 +61,8 @@ impl CheckForm {
             save_requested: false,
             print_requested: false,
             close_requested: false,
+            list_requested: false,
+            journal_requested: false,
             message: None,
         }
     }
@@ -134,6 +140,8 @@ pub fn draw_write_check(ui: &mut egui::Ui, form: &mut CheckForm) {
                     "Close" => form.close_requested = true,
                     "Save" => form.save_requested = true,
                     "Print" => form.print_requested = true,
+                    "List" => form.list_requested = true,
+                    "Journal" => form.journal_requested = true,
                     "New" => {
                         *form = CheckForm::new(
                             form.cash_account_number.clone(),

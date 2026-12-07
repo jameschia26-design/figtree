@@ -684,7 +684,7 @@ dlg:sppeachw.dll:7076,dialog,sppeachw.dll,7076,Register Tax Service,spec,"389x20
 dlg:sppeachw.dll:728,dialog,sppeachw.dll,728,FRMso,spec,"505x337, 83 controls"
 dlg:sppeachw.dll:729,dialog,sppeachw.dll,729,Markup of Invoice Items,spec,"250x188, 30 controls"
 dlg:sppeachw.dll:730,dialog,sppeachw.dll,730,Figtree,spec,"350x160, 50 controls"
-dlg:sppeachw.dll:731,dialog,sppeachw.dll,731,Accounting Behind the Screens,spec,"389x214, 21 controls"
+dlg:sppeachw.dll:731,dialog,sppeachw.dll,731,Accounting Behind the Screens,built,"capture p-584: Accounting Behind the Screens, the window Write Checks' Journal opens, with its Date and Check Number, the Cash Disbursements Journal tab, Account No./Description/Debit/Credit and the totals; crates/figtree-app/src/journal_behind.rs. The Description column names the account."
 dlg:sppeachw.dll:732,dialog,sppeachw.dll,732,Warning,spec,"200x90, 6 controls"
 dlg:sppeachw.dll:733,dialog,sppeachw.dll,733,Maintain Item Prices - Filter Selection,spec,"360x150, 5 controls"
 dlg:sppeachw.dll:734,dialog,sppeachw.dll,734,Maintain Item Prices,built,crates/figtree-app/src/item_prices.rs from capture p-201
@@ -1274,6 +1274,7 @@ list:Inventory Items,list,capture,p-167-maintain-inventory-items.png,Inventory I
 list:Action Items,list,capture,p-165-action-items.png,Action Items,built,"task list, spec/screens/action-items.json"
 list:Sales Invoice List,list,capture,p-573-sales-invoice-list.png,Sales Invoice List,built,"capture p-573: the Sales/Invoicing List button opens it with customer, invoice number, period, date, status, total and net due, plus the date range, search row and Customers & Sales sidebar. crates/figtree-app/src/lists_window.rs"
 list:Payment List,list,capture,p-559-payment-list.png,Payment List,built,"capture p-559: the Payments List button opens it with customer or vendor, check number, period, date and amount, plus the search row and Vendors & Purchases sidebar. crates/figtree-app/src/lists_window.rs"
+list:Write Checks List,list,capture,p-582-write-checks-list.png,Write Checks List,built,"capture p-582: the Write Checks List button opens it with vendor ID, check number, period, date and amount (with a dollar sign), the date range, search row and Vendors & Purchases sidebar. crates/figtree-app/src/lists_window.rs"
 workflow:post-a-general-journal-entry,workflow,spec/behaviour/post-a-general-journal-entry.json,p-54-general-journal-entry-clean.png,post-a-general-journal-entry,captured,"6 steps, 3 checks"
 workflow:enter-a-sales-invoice,workflow,spec/behaviour/enter-a-sales-invoice.json,p-131..p-134 sales invoice series,enter-a-sales-invoice,captured,"5 steps, 2 checks"
 workflow:enter-a-vendor-bill,workflow,spec/behaviour/enter-a-vendor-bill.json,p-135..p-140 purchase series,enter-a-vendor-bill,captured,"5 steps, 2 checks"
@@ -1887,6 +1888,9 @@ cap:p-578-form-printing-canceled-printer-error.png,capture,vm,p-578-form-printin
 cap:p-579-select-form.png,capture,vm,p-579-select-form.png,select form,captured,
 cap:p-58-change-accounting-period.png,capture,vm,p-58-change-accounting-period.png,change accounting period,captured,
 cap:p-580-form-selector-help.png,capture,vm,p-580-form-selector-help.png,form selector help,captured,
+cap:p-582-write-checks-list.png,capture,vm,p-582-write-checks-list.png,write checks list,captured,
+cap:p-583-create-recurring-payments.png,capture,vm,p-583-create-recurring-payments.png,create recurring payments,captured,
+cap:p-584-accounting-behind-the-screens.png,capture,vm,p-584-accounting-behind-the-screens.png,accounting behind the screens,captured,
 cap:p-59-analysis-menu.png,capture,vm,p-59-analysis-menu.png,analysis menu,captured,
 cap:p-60-year-end-wizard-welcome.png,capture,vm,p-60-year-end-wizard-welcome.png,year end wizard welcome,captured,
 cap:p-61-year-end-cancel-prompt.png,capture,vm,p-61-year-end-cancel-prompt.png,year end cancel prompt,captured,
