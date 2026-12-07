@@ -20,6 +20,9 @@
  "dlg:pawlegacy.dll:139": {
   "capture": "p-569-payments-applied-invoice.png",
   "defaults": true,
+  "more_validation_captures": [
+   "p-571-payments-serial-line-required.png"
+  ],
   "validation": true,
   "validation_capture": "p-560-payments-vendor-name-required.png"
  },
@@ -164,6 +167,9 @@
  "dlg:sppeachw.dll:139": {
   "capture": "p-569-payments-applied-invoice.png",
   "defaults": true,
+  "more_validation_captures": [
+   "p-571-payments-serial-line-required.png"
+  ],
   "validation": true,
   "validation_capture": "p-560-payments-vendor-name-required.png"
  },

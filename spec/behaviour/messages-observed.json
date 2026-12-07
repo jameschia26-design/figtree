@@ -102,6 +102,12 @@
    "note": "Payments: Close after editing the transaction",
    "source": "capture p-570-payments-close-unsaved-prompt.png",
    "text": "The transaction edited has been changed. Do you want to save it?"
+  },
+  {
+   "kind": "information",
+   "note": "Payments: Serial No pressed with no serialized item line selected",
+   "source": "capture p-571-payments-serial-line-required.png",
+   "text": "Please select a line that contains a Serialized Stock or Serialized Assembly item before selecting the Serial Number button."
   }
  ]
 }

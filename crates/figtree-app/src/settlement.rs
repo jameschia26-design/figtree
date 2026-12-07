@@ -75,6 +75,20 @@ pub struct SettlementForm {
     /// The reference's two tabs, and the discount account under the grid.
     pub apply_tab: ApplyTab,
     pub discount_account: String,
+    /// The head of the reference's window: check number, the payee block and
+    /// the memo (capture p-558).
+    pub check_number: String,
+    pub memo: String,
+    pub payee_name: String,
+    pub address_1: String,
+    pub address_2: String,
+    pub city: String,
+    pub state: String,
+    pub zip: String,
+    pub country: String,
+    pub prepayment: bool,
+    /// The reference greys this tick; e-payments are a switched-off service.
+    pub electronic_payment: bool,
     pub error: Option<String>,
     pub save_requested: bool,
     pub cancel_requested: bool,
@@ -93,6 +107,17 @@ impl SettlementForm {
             open: Vec::new(),
             apply_tab: ApplyTab::Invoices,
             discount_account: "6900".to_string(),
+            check_number: String::new(),
+            memo: String::new(),
+            payee_name: String::new(),
+            address_1: String::new(),
+            address_2: String::new(),
+            city: String::new(),
+            state: String::new(),
+            zip: String::new(),
+            country: String::new(),
+            prepayment: false,
+            electronic_payment: false,
             error: None,
             save_requested: false,
             cancel_requested: false,
@@ -212,10 +237,49 @@ pub fn draw_settlement(ui: &mut egui::Ui, form: &mut SettlementForm) {
             ui.label("Amount");
             ui.text_edit_singleline(&mut form.amount);
             ui.end_row();
+            ui.label("Check number");
+            ui.text_edit_singleline(&mut form.check_number);
+            ui.end_row();
             ui.label("Cash account");
-            ui.label(form.cash_account.clone());
+            ui.label(format!(
+                "{} {}",
+                form.cash_account_number, form.cash_account
+            ));
+            ui.end_row();
+            ui.label("Cash account balance");
+            ui.label("Uncalculated");
             ui.end_row();
         });
+    ui.add_enabled_ui(false, |ui| {
+        ui.checkbox(&mut form.electronic_payment, "Electronic payment");
+    });
+    egui::Grid::new("settlement-payee")
+        .num_columns(2)
+        .show(ui, |ui| {
+            ui.label("Pay to the order of");
+            ui.text_edit_singleline(&mut form.payee_name);
+            ui.end_row();
+            ui.label("Address Line 1");
+            ui.text_edit_singleline(&mut form.address_1);
+            ui.end_row();
+            ui.label("Address Line 2");
+            ui.text_edit_singleline(&mut form.address_2);
+            ui.end_row();
+            ui.label("City / St / Zip");
+            ui.horizontal(|ui| {
+                ui.text_edit_singleline(&mut form.city);
+                ui.text_edit_singleline(&mut form.state);
+                ui.text_edit_singleline(&mut form.zip);
+            });
+            ui.end_row();
+            ui.label("Country");
+            ui.text_edit_singleline(&mut form.country);
+            ui.end_row();
+            ui.label("Memo");
+            ui.text_edit_singleline(&mut form.memo);
+            ui.end_row();
+        });
+    ui.checkbox(&mut form.prepayment, "Prepayment");
     // The amount written out and the Dollars box, as capture p-569 shows them.
     ui.horizontal(|ui| {
         let typed = Cents::from_str_amount(form.amount.trim()).unwrap_or(Cents::ZERO);
@@ -439,6 +503,16 @@ mod tests {
             "Please select a cash account to use for this transaction."
         );
         assert_eq!(prompt.selected().map(|(n, _)| n.as_str()), Some("1010"));
+    }
+
+    #[test]
+    fn the_head_of_the_window_starts_empty_as_the_capture_shows() {
+        let form = super::SettlementForm::new(super::Kind::Payment, "Checking Account".into());
+        assert_eq!(form.check_number, "");
+        assert_eq!(form.memo, "");
+        assert!(!form.prepayment);
+        assert!(!form.electronic_payment);
+        assert_eq!(form.discount_account, "6900");
     }
 
     #[test]
