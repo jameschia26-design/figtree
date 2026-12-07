@@ -43,6 +43,10 @@
   "notes": "crates/figtree-app/src/new_company.rs from captures p-96 to p-104",
   "status": "built"
  },
+ "dialog:open-company": {
+  "notes": "crates/figtree-app/src/open_company.rs from captures p-359 and p-360",
+  "status": "built"
+ },
  "dialog:outlook-sync": {
   "notes": "crates/figtree-app/src/notice.rs from capture p-357",
   "status": "built"

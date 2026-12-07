@@ -46,6 +46,7 @@ pub mod job_defaults;
 pub mod memorized;
 pub mod new_company;
 pub mod notice;
+pub mod open_company;
 pub mod payroll_setup;
 pub mod purge_wizard;
 pub mod reconcile;
@@ -263,6 +264,7 @@ enum Body {
     JournalList(Box<journal_list::JournalList>),
     Archive(Box<archive::ArchiveWindow>),
     NewCompany(Box<new_company::NewCompany>),
+    OpenCompany(Box<open_company::OpenCompany>),
     CostCodes(Box<job_costs::CostCodesWindow>),
 }
 
@@ -886,6 +888,7 @@ impl Shell {
                     Body::JournalList(list) => journal_list::draw_journal_list(ui, list),
                     Body::Archive(window) => archive::draw_archive(ui, window),
                     Body::NewCompany(wizard) => new_company::draw_new_company(ui, wizard),
+                    Body::OpenCompany(window) => open_company::draw_open_company(ui, window),
                     Body::CostCodes(window) => job_costs::draw_cost_codes(ui, window),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
@@ -1719,6 +1722,13 @@ impl Shell {
             Body::GlDefaults(defaults) => defaults.save_requested,
             _ => false,
         });
+        let open_company = self.windows.iter().position(|window| match &window.body {
+            Body::OpenCompany(window) => window.open_requested,
+            _ => false,
+        });
+        if let Some(index) = open_company {
+            self.open_chosen_company(index);
+        }
         let create_company = self.windows.iter().position(|window| match &window.body {
             Body::NewCompany(wizard) => wizard.create_requested,
             _ => false,
@@ -2369,6 +2379,41 @@ impl Shell {
         match &self.windows[index].body {
             Body::PayrollFormulas(window) => window.message.clone().unwrap_or_default(),
             _ => "no window".to_string(),
+        }
+    }
+
+    /// Opens the company the Open Company window has chosen.
+    pub fn open_chosen_company(&mut self, index: usize) {
+        let path = match &mut self.windows[index].body {
+            Body::OpenCompany(window) => {
+                window.open_requested = false;
+                window.chosen_file().map(|file| file.path.clone())
+            }
+            _ => None,
+        };
+        let Some(path) = path else {
+            return;
+        };
+        match figtree_store::CompanyDb::open(&path) {
+            Ok(db) => {
+                if let Ok(info) = db.info() {
+                    let _ = info;
+                }
+                let saved = db.setting("system.date").ok().flatten();
+                figtree_core::arap::set_system_date(
+                    saved.and_then(|text| figtree_core::arap::Date::parse(&text).ok()),
+                );
+                self.status.message = format!("Opened {}", path.display());
+                self.db = db;
+                for window in self.windows.iter_mut() {
+                    window.open = false;
+                }
+            }
+            Err(error) => {
+                if let Body::OpenCompany(window) = &mut self.windows[index].body {
+                    window.message = Some(error.to_string());
+                }
+            }
         }
     }
 
@@ -5079,6 +5124,19 @@ impl Shell {
                 self.windows.push(OpenWindow {
                     title: title.clone(),
                     body: Body::ImportExport(Box::default()),
+                    open: true,
+                });
+            }
+            self.status.message = title;
+            return;
+        }
+        if plain == "Open Company" || plain == "Open Company..." {
+            let title = open_company::TITLE.to_string();
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                let dir = std::env::current_dir().unwrap_or_default();
+                self.windows.push(OpenWindow {
+                    title: title.clone(),
+                    body: Body::OpenCompany(Box::new(open_company::OpenCompany::load(&dir))),
                     open: true,
                 });
             }

@@ -1,0 +1,38 @@
+{
+ "source": "File > Open Company, captured from the offline reference",
+ "captures": [
+  "p-359-open-company-keep-prompt.png",
+  "p-360-open-company.png"
+ ],
+ "prompt": {
+  "title": "Open Company",
+  "text": "Do you want to keep <company> open?",
+  "buttons": [
+   "Yes",
+   "No",
+   "Cancel",
+   "Help"
+  ],
+  "tick": "Do not display this message again."
+ },
+ "title": "Open Company",
+ "columns": [
+  "Company Name",
+  "Last Used",
+  "Directory"
+ ],
+ "labels": [
+  "Companies:",
+  "Directories:",
+  "Drives:",
+  "List Companies of Type:"
+ ],
+ "buttons": [
+  "OK",
+  "Cancel",
+  "Help"
+ ],
+ "figtree_difference": "Figtree lists the .figtree company files in the working folder rather than walking the drive, and reads each company's own name out of the file; the directory tree is shown but not yet browsable.",
+ "redaction": "the captured list holds a real company, so its rows are blanked in the stored capture",
+ "posting": "none"
+}
