@@ -305,6 +305,42 @@ fn the_budget_income_statement_prints_actual_budget_and_variance() {
 }
 
 #[test]
+fn the_statement_of_changes_opens_with_its_captured_sections() {
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("Financial Statements"));
+    shell.select_report_for_test("Financial Statements", "<Standard> Stmnt Changes");
+    shell.display_selected_report_for_test();
+    let title = shell
+        .window_titles()
+        .iter()
+        .find(|title| title.contains("Statement of Changes"))
+        .cloned()
+        .unwrap_or_default();
+    assert!(!title.is_empty(), "{:?}", shell.window_titles());
+    let text = shell.report_text_for_test(&title);
+    for heading in [
+        "Sources of Working Capital",
+        "Net Income",
+        "Add back items not requiring",
+        "Accum. Depreciation - Prop&Eq",
+        "Working capital from operations",
+        "Other sources",
+        "Total sources",
+        "Uses of working capital",
+        "Total uses",
+        "Net change",
+        "Analysis of components of changes",
+        "Increase <Decrease> in Current Assets",
+    ] {
+        assert!(text.contains(heading), "missing {heading}: {text}");
+    }
+    assert!(
+        text.contains("For the twelve months ended Dec 31, 2026"),
+        "{text}"
+    );
+}
+
+#[test]
 fn the_general_journal_report_opens_with_its_captured_columns() {
     let mut shell = Shell::default();
     shell.open_report_selector(Some("General Ledger"));

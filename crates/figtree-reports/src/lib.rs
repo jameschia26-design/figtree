@@ -1162,6 +1162,214 @@ pub fn income_statement_budget(
     report
 }
 
+/// `<Standard> Stmnt Changes`: the Statement of Changes in Financial Position,
+/// with sources and uses of working capital (capture p-419).
+pub fn statement_of_changes(
+    company: &str,
+    label: &str,
+    chart: &Chart,
+    entries: &[JournalEntry],
+    period: Period,
+) -> Report {
+    let month_nets = chart_nets(chart, &in_period(entries, period));
+    let year_nets = chart_nets(chart, &in_year(entries, period.year.0));
+    // The change is measured from the first day of the year.
+    let opening: Vec<JournalEntry> = entries
+        .iter()
+        .filter(|entry| entry.period.year.0 < period.year.0)
+        .cloned()
+        .collect();
+    let opening_nets = chart_nets(chart, &opening);
+    let columns = vec![
+        Column {
+            title: String::new(),
+            width: 40,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Current Month".into(),
+            width: 15,
+            align: Align::Right,
+            money: true,
+        },
+        Column {
+            title: "Year To Date".into(),
+            width: 15,
+            align: Align::Right,
+            money: true,
+        },
+    ];
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Statement of Changes in Financial Position".into(),
+            label.into(),
+        ],
+        columns,
+    );
+    report.row(vec![Cell::text("Sources of Working Capital")]);
+    let income_month = -net_section(&month_nets, Section::Income)
+        - net_section(&month_nets, Section::CostOfSales)
+        - net_section(&month_nets, Section::Expenses);
+    let income_year = -net_section(&year_nets, Section::Income)
+        - net_section(&year_nets, Section::CostOfSales)
+        - net_section(&year_nets, Section::Expenses);
+    report.row(vec![
+        Cell::text("  Net Income"),
+        Cell::text(paren(income_month)),
+        Cell::text(paren(income_year)),
+    ]);
+    report.row(vec![Cell::text("Add back items not requiring")]);
+    report.row(vec![Cell::text("working capital")]);
+    let dep_month = depreciation(&month_nets);
+    let dep_year = depreciation(&year_nets);
+    report.row(vec![
+        Cell::text("  Accum. Depreciation - Prop&Eq"),
+        Cell::text(paren(dep_month)),
+        Cell::text(paren(dep_year)),
+    ]);
+    let wc_month = income_month + dep_month;
+    let wc_year = income_year + dep_year;
+    report.subtotal(vec![
+        Cell::text("Working capital from operations"),
+        Cell::text(paren(wc_month)),
+        Cell::text(paren(wc_year)),
+    ]);
+    report.row(vec![Cell::text("Other sources")]);
+    let mut sources = vec![
+        (
+            "  Property and Equipment".to_string(),
+            Cents::ZERO,
+            Cents::ZERO,
+        ),
+        (
+            "  Long Term Debt-Noncurrent".to_string(),
+            Cents::ZERO,
+            Cents::ZERO,
+        ),
+        ("  Paid-in Capital".to_string(), Cents::ZERO, Cents::ZERO),
+        ("  Common Stock".to_string(), Cents::ZERO, Cents::ZERO),
+    ];
+    let mut uses = sources.clone();
+    for (number, description, kind, _) in &chart_nets(chart, entries) {
+        let delta_month = delta(&month_nets, number) + delta(&opening_nets, number);
+        let delta_year = delta(&year_nets, number) + delta(&opening_nets, number);
+        let slot = match kind {
+            AccountType::FixedAssets => 0,
+            AccountType::LongTermLiabilities => 1,
+            AccountType::EquityDoesntClose => 2,
+            _ if description.to_ascii_lowercase().contains("common stock") => 3,
+            _ => continue,
+        };
+        // An increase in a fixed asset is a use; in a liability or equity it is a
+        // source, so each side takes the sign it earns.
+        if *kind == AccountType::FixedAssets {
+            uses[slot].1 -= delta_month.max(Cents::ZERO);
+            uses[slot].2 -= delta_year.max(Cents::ZERO);
+        } else {
+            // A credit balance grows more negative, so the source is its decrease.
+            let credit_month = Cents::ZERO - delta_month;
+            let credit_year = Cents::ZERO - delta_year;
+            sources[slot].1 += credit_month.max(Cents::ZERO);
+            sources[slot].2 += credit_year.max(Cents::ZERO);
+            uses[slot].1 -= (Cents::ZERO - credit_month).max(Cents::ZERO);
+            uses[slot].2 -= (Cents::ZERO - credit_year).max(Cents::ZERO);
+        }
+    }
+    let mut total_source_month = wc_month;
+    let mut total_source_year = wc_year;
+    for (text, month, year) in &sources {
+        report.row(vec![
+            Cell::text(text.clone()),
+            Cell::text(paren(*month)),
+            Cell::text(paren(*year)),
+        ]);
+        total_source_month += *month;
+        total_source_year += *year;
+    }
+    report.subtotal(vec![
+        Cell::text("Total sources"),
+        Cell::text(paren(total_source_month)),
+        Cell::text(paren(total_source_year)),
+    ]);
+    report.row(Vec::new());
+    report.row(vec![Cell::text("Uses of working capital")]);
+    let mut total_use_month = Cents::ZERO;
+    let mut total_use_year = Cents::ZERO;
+    for (text, month, year) in &uses {
+        report.row(vec![
+            Cell::text(text.clone()),
+            Cell::text(paren(*month)),
+            Cell::text(paren(*year)),
+        ]);
+        total_use_month += *month;
+        total_use_year += *year;
+    }
+    report.subtotal(vec![
+        Cell::text("Total uses"),
+        Cell::text(paren(total_use_month)),
+        Cell::text(paren(total_use_year)),
+    ]);
+    report.total(vec![
+        Cell::text("Net change"),
+        Cell::text(paren(total_source_month + total_use_month)),
+        Cell::text(paren(total_source_year + total_use_year)),
+    ]);
+    report.row(Vec::new());
+    report.row(vec![Cell::text("Analysis of components of changes")]);
+    report.row(vec![Cell::text("Increase <Decrease> in Current Assets")]);
+    for (number, description, kind, _) in &chart_nets(chart, entries) {
+        if !matches!(
+            kind,
+            AccountType::Cash
+                | AccountType::AccountsReceivable
+                | AccountType::Inventory
+                | AccountType::OtherCurrentAssets
+        ) {
+            continue;
+        }
+        let month = delta(&month_nets, number) + delta(&opening_nets, number);
+        let year = delta(&year_nets, number) + delta(&opening_nets, number);
+        report.row(vec![
+            Cell::text(format!("  {description}")),
+            Cell::text(paren(month)),
+            Cell::text(paren(year)),
+        ]);
+    }
+    report
+}
+
+/// A negative amount prints in parentheses, as the reference does.
+fn paren(amount: Cents) -> String {
+    if amount.cents() < 0 {
+        format!("({})", (Cents::ZERO - amount).display())
+    } else {
+        amount.display()
+    }
+}
+
+fn delta(nets: &[(String, String, AccountType, Cents)], number: &str) -> Cents {
+    nets.iter()
+        .find(|(account, _, _, _)| account == number)
+        .map(|(_, _, _, balance)| *balance)
+        .unwrap_or(Cents::ZERO)
+}
+
+fn net_section(nets: &[(String, String, AccountType, Cents)], want: Section) -> Cents {
+    nets.iter()
+        .filter(|(_, _, kind, _)| section(*kind) == want)
+        .fold(Cents::ZERO, |total, (_, _, _, balance)| total + *balance)
+}
+
+fn depreciation(nets: &[(String, String, AccountType, Cents)]) -> Cents {
+    nets.iter()
+        .filter(|(_, _, kind, _)| *kind == AccountType::AccumulatedDepreciation)
+        .fold(Cents::ZERO, |total, (_, _, _, balance)| {
+            total + (Cents::ZERO - *balance)
+        })
+}
+
 fn in_period(entries: &[JournalEntry], period: Period) -> Vec<JournalEntry> {
     entries
         .iter()

@@ -5,8 +5,8 @@ use figtree_core::journal::{JournalEntry, JournalRow};
 use figtree_core::money::Cents;
 use figtree_core::period::Period;
 use figtree_reports::{
-    balance_sheet, general_ledger, income_statement, journal_report, Cell, JournalLineRow,
-    LedgerHeading, Line,
+    balance_sheet, general_ledger, income_statement, journal_report, statement_of_changes, Cell,
+    JournalLineRow, LedgerHeading, Line,
 };
 use uuid::Uuid;
 
@@ -556,4 +556,42 @@ fn the_income_statement_carries_the_captured_column_pairs_and_percentages() {
     assert!(text.contains("100.00"), "{text}");
     // Statements print the description, not the account number.
     assert!(!text.contains("4000"), "{text}");
+}
+
+#[test]
+fn the_statement_of_changes_follows_the_captured_sources_and_uses() {
+    // capture p-419: a source of 5,000.00 paid-in capital, a 2,000.00 use for
+    // property and equipment, and a net change of 3,000.00.
+    let report = statement_of_changes(
+        "SYNTHETIC PARITY FIXTURE",
+        "For the twelve months ended December 31, 2026",
+        &fixture_chart(),
+        &fixture_entries(),
+        Period::new(2026, 12),
+    );
+    let page = report.render_text();
+    let text = page.lines.join("\n");
+    for heading in [
+        "Sources of Working Capital",
+        "Total sources",
+        "Uses of working capital",
+        "Total uses",
+        "Net change",
+        "Increase <Decrease> in Current Assets",
+    ] {
+        assert!(text.contains(heading), "missing {heading}: {text}");
+    }
+    let figure = |label: &str| {
+        page.lines
+            .iter()
+            .find(|line| line.trim_start().starts_with(label))
+            .and_then(|line| line.split_whitespace().last())
+            .unwrap_or("")
+            .to_string()
+    };
+    // This fixture's income is 1,250.00 and its paid-in capital 5,000.00, so the
+    // sources total 6,250.00 against a 2,000.00 use.
+    assert_eq!(figure("Total sources"), "6,250.00", "{text}");
+    assert_eq!(figure("Total uses"), "(2,000.00)", "{text}");
+    assert_eq!(figure("Net change"), "4,250.00", "{text}");
 }
