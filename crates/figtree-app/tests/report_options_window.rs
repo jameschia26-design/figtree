@@ -332,6 +332,26 @@ fn the_year_to_date_budget_and_last_year_statement_prints_seven_columns() {
 }
 
 #[test]
+fn the_balance_sheet_compared_with_budget_prints_both_columns() {
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("Financial Statements"));
+    shell.select_report_for_test("Financial Statements", "<Standard> Balance Sheet/Budg.");
+    shell.display_selected_report_for_test();
+    let title = shell
+        .window_titles()
+        .iter()
+        .find(|title| title.contains("Balance Sheet"))
+        .cloned()
+        .unwrap_or_default();
+    assert!(!title.is_empty(), "{:?}", shell.window_titles());
+    let text = shell.report_text_for_test(&title);
+    assert!(text.contains("Balance"), "{text}");
+    assert!(text.contains("Budget"), "{text}");
+    assert!(text.contains("Total Assets"), "{text}");
+    assert!(text.contains("ASSETS"), "{text}");
+}
+
+#[test]
 fn the_cash_flow_statement_opens_with_its_captured_sections() {
     let mut shell = Shell::default();
     shell.open_report_selector(Some("Financial Statements"));

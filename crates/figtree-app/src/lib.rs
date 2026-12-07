@@ -343,6 +343,7 @@ fn draw_restore(ui: &mut egui::Ui, state: &mut RestoreState) {
 pub enum ReportKind {
     TrialBalance,
     BalanceSheet,
+    BalanceSheetBudget,
     IncomeStatement,
     Income12Periods,
     IncomeBudget,
@@ -384,6 +385,7 @@ impl ReportKind {
         match self {
             Self::TrialBalance => "General Ledger Trial Balance",
             Self::BalanceSheet => "Balance Sheet",
+            Self::BalanceSheetBudget => "Balance Sheet Compared with Budget",
             Self::IncomeStatement => "Income Statement",
             Self::Income12Periods => "Income Statement - 12 Periods",
             Self::IncomeBudget => "Income Statement Compared with Budget",
@@ -436,6 +438,7 @@ impl ReportKind {
             "cash flow" => return Some(Self::CashFlow),
             "income stmnt" => return Some(Self::IncomeStatement),
             "balance sheet" => return Some(Self::BalanceSheet),
+            "balance sheet/budg." => return Some(Self::BalanceSheetBudget),
             _ => {}
         }
         // Income statement variants that are not built yet stay unclaimed, so
@@ -8055,6 +8058,12 @@ impl Shell {
                     &shown_chart,
                     &kept,
                     include_zero,
+                )
+            }
+            ReportKind::BalanceSheetBudget => {
+                let (yearly, _) = self.budget_totals();
+                figtree_reports::balance_sheet_with_budget(
+                    &company, &day, &chart, &entries, &yearly,
                 )
             }
             ReportKind::BalanceSheet => {

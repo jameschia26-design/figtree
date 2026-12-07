@@ -5,8 +5,8 @@ use figtree_core::journal::{JournalEntry, JournalRow};
 use figtree_core::money::Cents;
 use figtree_core::period::Period;
 use figtree_reports::{
-    balance_sheet, general_ledger, income_statement, journal_report, statement_of_cash_flow,
-    statement_of_changes, Cell, JournalLineRow, LedgerHeading, Line,
+    balance_sheet, balance_sheet_with_budget, general_ledger, income_statement, journal_report,
+    statement_of_cash_flow, statement_of_changes, Cell, JournalLineRow, LedgerHeading, Line,
 };
 use uuid::Uuid;
 
@@ -661,4 +661,26 @@ fn the_cash_flow_statement_reproduces_the_captured_figures() {
         "3,000.00",
         "{text}"
     );
+}
+
+#[test]
+fn the_balance_sheet_with_budget_lists_every_account_and_its_budget() {
+    // capture p-414: two money columns, zero accounts included.
+    let mut budget = std::collections::BTreeMap::new();
+    budget.insert("1100".to_string(), amount("1,000.00"));
+    let report = balance_sheet_with_budget(
+        "SYNTHETIC PARITY FIXTURE",
+        "December 31, 2026",
+        &fixture_chart(),
+        &fixture_entries(),
+        &budget,
+    )
+    .expect("balanced");
+    let headings: Vec<&str> = report.columns.iter().map(|c| c.title.as_str()).collect();
+    assert_eq!(headings, ["", "Balance", "Budget"]);
+    let text = report.render_text().lines.join("\n");
+    // The budgeted account prints its plan beside its balance.
+    assert!(text.contains("1,000.00"), "{text}");
+    // Zero-balance accounts still appear, unlike the plain sheet.
+    assert!(text.contains("Property and Equipment"), "{text}");
 }

@@ -792,6 +792,139 @@ pub fn balance_sheet(
     Ok(report)
 }
 
+/// `<Standard> Balance Sheet/Budg.`: the balance sheet side by side with the
+/// budget, listing every account including the zero ones (capture p-414).
+pub fn balance_sheet_with_budget(
+    company: &str,
+    as_of: &str,
+    chart: &Chart,
+    entries: &[JournalEntry],
+    budget: &std::collections::BTreeMap<String, Cents>,
+) -> Result<Report, ReportError> {
+    let nets = chart_nets(chart, entries);
+    let columns = vec![
+        Column {
+            title: String::new(),
+            width: 36,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Balance".into(),
+            width: 15,
+            align: Align::Right,
+            money: true,
+        },
+        Column {
+            title: "Budget".into(),
+            width: 15,
+            align: Align::Right,
+            money: true,
+        },
+    ];
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Balance Sheet Compared with Budget".into(),
+            as_of.to_string(),
+        ],
+        columns,
+    );
+    let section = |report: &mut Report, label: &str, group: &str, credit_side: bool| {
+        report.row(vec![Cell::text(label)]);
+        let mut total_balance = Cents::ZERO;
+        let mut total_budget = Cents::ZERO;
+        for (number, description, kind, balance) in &nets {
+            if group_of(*kind) != Some(group) {
+                continue;
+            }
+            let shown = if credit_side {
+                Cents::ZERO - *balance
+            } else {
+                *balance
+            };
+            let planned = budget.get(number).copied().unwrap_or(Cents::ZERO);
+            report.row(vec![
+                Cell::text(format!("    {description}")),
+                Cell::amount(shown),
+                Cell::amount(planned),
+            ]);
+            total_balance += shown;
+            total_budget += planned;
+        }
+        report.subtotal(vec![
+            Cell::text(format!("Total {label}")),
+            Cell::amount(total_balance),
+            Cell::amount(total_budget),
+        ]);
+        (total_balance, total_budget)
+    };
+    report.row(vec![Cell::text("ASSETS")]);
+    report.row(Vec::new());
+    let mut total_assets = Cents::ZERO;
+    let mut budget_assets = Cents::ZERO;
+    for group in ASSET_GROUPS {
+        let (balance, planned) = section(&mut report, group, group, false);
+        total_assets += balance;
+        budget_assets += planned;
+        report.row(Vec::new());
+    }
+    report.subtotal(vec![
+        Cell::text("Total Assets"),
+        Cell::amount(total_assets),
+        Cell::amount(budget_assets),
+    ]);
+    report.row(Vec::new());
+    report.row(vec![Cell::text("LIABILITIES AND CAPITAL")]);
+    let mut total_liabilities = Cents::ZERO;
+    let mut budget_liabilities = Cents::ZERO;
+    for group in LIABILITY_GROUPS {
+        let (balance, planned) = section(&mut report, group, group, true);
+        total_liabilities += balance;
+        budget_liabilities += planned;
+        report.row(Vec::new());
+    }
+    report.subtotal(vec![
+        Cell::text("Total Liabilities"),
+        Cell::amount(total_liabilities),
+        Cell::amount(budget_liabilities),
+    ]);
+    // Capital, with this period's earnings, closes the sheet.
+    report.row(vec![Cell::text("Capital")]);
+    let mut total_equity = Cents::ZERO;
+    let mut budget_equity = Cents::ZERO;
+    for (number, description, kind, balance) in &nets {
+        if !matches!(
+            kind,
+            AccountType::EquityDoesntClose | AccountType::EquityRetainedEarnings
+        ) {
+            continue;
+        }
+        let shown = Cents::ZERO - *balance;
+        let planned = budget.get(number).copied().unwrap_or(Cents::ZERO);
+        report.row(vec![
+            Cell::text(format!("    {description}")),
+            Cell::amount(shown),
+            Cell::amount(planned),
+        ]);
+        total_equity += shown;
+        budget_equity += planned;
+    }
+    let earnings = net_income(&nets);
+    report.row(vec![
+        Cell::text("    Net Income"),
+        Cell::amount(earnings),
+        Cell::amount(Cents::ZERO),
+    ]);
+    total_equity += earnings;
+    report.subtotal(vec![
+        Cell::text("Total Capital"),
+        Cell::amount(total_equity),
+        Cell::amount(budget_equity),
+    ]);
+    Ok(report)
+}
+
 /// Income statement: income, cost of sales, expenses and net income.
 pub fn income_statement(
     company: &str,
