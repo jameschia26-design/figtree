@@ -196,7 +196,7 @@
   "status": "built"
  },
  "dlg:Pchapp32.dll:25036": {
-  "notes": "capture p-579: the Select Form list Print Forms opens, with its six captured form names, the description line rebranded to Figtree forms, and OK/Cancel/Help; crates/figtree-app/src/print_form.rs",
+  "notes": "capture p-579: the Select Form list Print Forms opens, with its six captured form names, the description line rebranded to Figtree forms, and OK/Cancel/Help; crates/figtree-app/src/print_form.rs Two of the six description lines are observed (p-579, p-581); the other four are a declared gap rather than invented text.",
   "status": "built"
  },
  "dlg:Pchapp32.dll:25040": {

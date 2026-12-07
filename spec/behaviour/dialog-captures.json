@@ -3,6 +3,14 @@
   "capture": "p-575-print-forms-disbursement-checks.png",
   "note": "Write Checks > Print; job window p-576; printer refusal p-578"
  },
+ "dlg:Pchapp32.dll:25036": {
+  "capture": "p-579-select-form.png",
+  "help_capture": "p-580-form-selector-help.png",
+  "more_captures": [
+   "p-581-select-form-item-detail-description.png"
+  ],
+  "note": "The description line changes with the highlighted form; two of the six were read off the reference, the other four are a declared gap. The help topic behind the window is help-derived and not shipped."
+ },
  "dlg:Pchapp32.dll:25040": {
   "capture": "p-565-find-transactions-results.png",
   "defaults": true,
