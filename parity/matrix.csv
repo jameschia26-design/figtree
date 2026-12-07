@@ -1080,7 +1080,7 @@ menu:Reports & Forms/Company...,menu,capture,Reports & Forms/Company...,Company.
 menu:Reports & Forms/Crystal Reports...,menu,capture,Reports & Forms/Crystal Reports...,Crystal Reports...,captured,item
 menu:Reports & Forms/Internal Accounting Review...,menu,capture,Reports & Forms/Internal Accounting Review...,Internal Accounting Review...,captured,item
 menu:Reports & Forms/Daily Register...,menu,capture,Reports & Forms/Daily Register...,Daily Register...,captured,item
-menu:Reports & Forms/Report Groups...,menu,capture,Reports & Forms/Report Groups...,Report Groups...,captured,item
+menu:Reports & Forms/Report Groups...,menu,capture,Reports & Forms/Report Groups...,Report Groups...,built,"opens Select a Report or Form on the Report Groups category, as capture p-273 shows"
 menu:Reports & Forms/Report Styles...,menu,capture,Reports & Forms/Report Styles...,Report Styles...,captured,item
 menu:Reports & Forms/Crystal Report Designer...,menu,capture,Reports & Forms/Crystal Report Designer...,Crystal Report Designer...,captured,item
 menu:Reports & Forms/Forms/Invoices and Packing Slips...,menu,capture,Reports & Forms/Forms/Invoices and Packing Slips...,Invoices and Packing Slips...,captured,item
@@ -1547,6 +1547,7 @@ cap:p-27-tasks-menu-clean.png,capture,vm,p-27-tasks-menu-clean.png,tasks menu cl
 cap:p-270-select-for-payment.png,capture,vm,p-270-select-for-payment.png,select for payment,captured,
 cap:p-271-reports-and-forms-menu.png,capture,vm,p-271-reports-and-forms-menu.png,reports and forms menu,captured,
 cap:p-272-report-styles.png,capture,vm,p-272-report-styles.png,report styles,captured,
+cap:p-273-report-groups-selector.png,capture,vm,p-273-report-groups-selector.png,report groups selector,captured,
 cap:p-28-tasks-shipments-submenu.png,capture,vm,p-28-tasks-shipments-submenu.png,tasks shipments submenu,captured,
 cap:p-29-service-obsolescence-nag.png,capture,vm,p-29-service-obsolescence-nag.png,service obsolescence nag,captured,
 cap:p-30-receipts-select-cash-account.png,capture,vm,p-30-receipts-select-cash-account.png,receipts select cash account,captured,

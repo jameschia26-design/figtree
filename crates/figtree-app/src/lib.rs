@@ -1868,6 +1868,48 @@ impl Shell {
         }
     }
 
+    /// Opens Select a Report or Form, optionally on a named category.
+    pub fn open_report_selector(&mut self, category: Option<&str>) {
+        let mut state = selector::SelectorState::new();
+        if let Some(name) = category {
+            if let Some(index) = self
+                .catalogue
+                .categories()
+                .iter()
+                .position(|candidate| candidate.as_str() == name)
+            {
+                state.category = index;
+            }
+        }
+        if self
+            .windows
+            .iter()
+            .any(|window| window.title == "Select a Report or Form" && window.open)
+        {
+            return;
+        }
+        self.windows.push(OpenWindow {
+            title: "Select a Report or Form".to_string(),
+            body: Body::Selector(Box::new(state)),
+            open: true,
+        });
+        self.status.message = "Select a Report or Form".to_string();
+    }
+
+    /// The category the selector window is showing, for tests.
+    pub fn selector_category_for_test(&self) -> String {
+        for window in &self.windows {
+            if let Body::Selector(state) = &window.body {
+                let categories = self.catalogue.categories();
+                return categories
+                    .get(state.category.min(categories.len().saturating_sub(1)))
+                    .map(|name| name.to_string())
+                    .unwrap_or_default();
+            }
+        }
+        String::new()
+    }
+
     /// Saves the Report Styles window into the company's settings.
     pub fn save_report_style(&mut self, index: usize) {
         let Body::ReportStyles(style) = &mut self.windows[index].body else {
@@ -3663,6 +3705,10 @@ impl Shell {
                 settlement::Kind::Payment
             };
             self.open_settlement(kind);
+            return;
+        }
+        if plain == "Report Groups" || plain == "Report Groups..." {
+            self.open_report_selector(Some("Report Groups"));
             return;
         }
         if plain.contains("Select a Report") {

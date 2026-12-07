@@ -414,5 +414,9 @@
  "dlg:sppeachw.dll:180": {
   "status": "built",
   "notes": "crates/figtree-app/src/report_styles.rs from capture p-272; the eight sections and their fonts with the show ticks, kept as a company setting"
+ },
+ "menu:Reports & Forms/Report Groups...": {
+  "status": "built",
+  "notes": "opens Select a Report or Form on the Report Groups category, as capture p-273 shows"
  }
 }

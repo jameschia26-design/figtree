@@ -1316,6 +1316,33 @@
     "Purge Wizard"
    ],
    "note": "Post opens nothing while the company posts in real time, as this one does"
+  },
+  "Reports & Forms": {
+   "capture": "p-271-reports-and-forms-menu.png",
+   "items": [
+    "Forms \u25b8",
+    "Accounts Receivable...",
+    "Accounts Payable...",
+    "Payroll...",
+    "General Ledger...",
+    "Financial Statements...",
+    "Inventory...",
+    "Jobs...",
+    "Account Reconciliation...",
+    "Time/Expense...",
+    "Company...",
+    "Crystal Reports...",
+    "Internal Accounting Review...",
+    "Daily Register...",
+    "Report Groups...",
+    "Report Styles...",
+    "Crystal Report Designer..."
+   ],
+   "note": "the four-dot entries open the Select a Report or Form window on that category"
+  },
+  "Reports & Forms/Report Groups": {
+   "capture": "p-273-report-groups-selector.png",
+   "note": "choosing it opens Select a Report or Form already on Report Groups"
   }
  }
 }

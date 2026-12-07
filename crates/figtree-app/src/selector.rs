@@ -177,6 +177,12 @@ pub fn draw_forms(ui: &mut egui::Ui, forms: &FormCatalogue, state: &mut Selector
     });
 }
 
+/// The window's toolbar, in the reference's order (capture p-56).
+pub const TOOLBAR: [&str; 12] = [
+    "Close", "Delete", "Group", "Print", "Display", "Options", "Columns", "Fonts", "Send To",
+    "Styles", "Copy", "Help",
+];
+
 pub fn draw(
     ui: &mut egui::Ui,
     catalogue: &ReportCatalogue,
@@ -188,14 +194,13 @@ pub fn draw(
         ui.selectable_value(&mut state.forms_tab, true, "Forms");
     });
     ui.separator();
+    ui.horizontal(|ui| {
+        for label in TOOLBAR {
+            let _ = ui.button(label);
+        }
+    });
     if state.forms_tab {
         draw_forms(ui, forms, state);
-        ui.horizontal(|ui| {
-            let _ = ui.button("Display");
-            if ui.button("Close").clicked() {
-                state.message = None;
-            }
-        });
         return;
     }
     let categories = catalogue.categories();
