@@ -127,7 +127,9 @@ impl Verification {
 }
 
 pub fn draw_verification(ui: &mut egui::Ui, window: &mut Verification) {
-    ui.heading(TITLE);
+    // The window title carries the name; the reference has no heading inside
+    // (capture p-346).
+    ui.set_max_width(520.0);
     if let Some(result) = &window.result {
         ui.label(result.clone());
         ui.label(RESULT_NOTE);
@@ -143,21 +145,35 @@ pub fn draw_verification(ui: &mut egui::Ui, window: &mut Verification) {
     }
     ui.group(|ui| {
         ui.label(GROUP);
-        ui.radio_value(&mut window.choice, 0, RELIABILITY);
-        ui.label(RELIABILITY_NOTE);
-        ui.label(window.reliability_note.clone());
-        ui.radio_value(&mut window.choice, 1, ACCESS);
-        ui.label(ACCESS_NOTE);
-        ui.label(window.access_note.clone());
+        // Each radio sits beside its explanation, as in the reference.
+        let mut test = |ui: &mut egui::Ui, choice: usize, name: &str, note: &str, ran: &str| {
+            ui.horizontal_top(|ui| {
+                ui.radio_value(&mut window.choice, choice, name);
+                ui.vertical(|ui| {
+                    ui.add(egui::Label::new(note).wrap());
+                    ui.add(egui::Label::new(ran).wrap());
+                });
+            });
+        };
+        test(
+            ui,
+            0,
+            RELIABILITY,
+            RELIABILITY_NOTE,
+            &window.reliability_note,
+        );
+        test(ui, 1, ACCESS, ACCESS_NOTE, &window.access_note);
         ui.radio_value(&mut window.choice, 2, BOTH);
     });
     ui.horizontal(|ui| {
-        if ui.button("Start").clicked() {
-            window.start_requested = true;
-        }
-        for label in &BUTTONS[1..] {
-            let _ = ui.button(*label);
-        }
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            for label in BUTTONS[1..].iter().rev() {
+                let _ = ui.button(*label);
+            }
+            if ui.button("Start").clicked() {
+                window.start_requested = true;
+            }
+        });
     });
 }
 
