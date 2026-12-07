@@ -12,6 +12,7 @@ pub mod change_period;
 pub mod company_info;
 pub mod credit_memo;
 pub mod customer;
+pub mod data_verification;
 pub mod deposit;
 pub mod employee;
 pub mod entry;
@@ -249,6 +250,7 @@ enum Body {
     PayrollFormulas(Box<payroll_formulas::FormulasWindow>),
     InternetSetup(Box<internet_setup::InternetSetup>),
     About,
+    DataVerification(Box<data_verification::Verification>),
     CostCodes(Box<job_costs::CostCodesWindow>),
 }
 
@@ -863,6 +865,9 @@ impl Shell {
                     Body::PayrollFormulas(window) => payroll_formulas::draw_formulas(ui, window),
                     Body::InternetSetup(setup) => internet_setup::draw_setup(ui, setup),
                     Body::About => about::draw_about(ui),
+                    Body::DataVerification(window) => {
+                        data_verification::draw_verification(ui, window)
+                    }
                     Body::CostCodes(window) => job_costs::draw_cost_codes(ui, window),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
@@ -1696,6 +1701,20 @@ impl Shell {
             Body::GlDefaults(defaults) => defaults.save_requested,
             _ => false,
         });
+        let verify_start = self.windows.iter().position(|window| match &window.body {
+            Body::DataVerification(window) => window.start_requested,
+            _ => false,
+        });
+        if let Some(index) = verify_start {
+            if let Body::DataVerification(window) = &mut self.windows[index].body {
+                window.start_requested = false;
+                window.reliability_note =
+                    data_verification::Verification::note(&self.db, "reliability");
+                window.access_note = data_verification::Verification::note(&self.db, "access");
+                let _ = window.run(&self.db);
+            }
+            self.status.message = "Data Verification".to_string();
+        }
         let internet_save = self.windows.iter().position(|window| match &window.body {
             Body::InternetSetup(setup) => setup.save_requested,
             _ => false,
@@ -2954,6 +2973,25 @@ impl Shell {
     }
 
     /// The notice text on the open window, if any, for tests.
+    /// Runs the open Data Verification window, for tests. Returns its result.
+    pub fn run_data_verification_for_test(&mut self) -> String {
+        let Some(index) = self
+            .windows
+            .iter()
+            .position(|window| matches!(&window.body, Body::DataVerification(_)))
+        else {
+            return "no window".to_string();
+        };
+        let mut result = String::new();
+        if let Body::DataVerification(window) = &mut self.windows[index].body {
+            window.reliability_note =
+                data_verification::Verification::note(&self.db, "reliability");
+            window.access_note = data_verification::Verification::note(&self.db, "access");
+            result = window.run(&self.db);
+        }
+        result
+    }
+
     /// One stored setting, for tests.
     pub fn setting_for_test(&self, key: &str) -> Option<String> {
         self.db.setting(key).ok().flatten()
@@ -4737,6 +4775,20 @@ impl Shell {
                 });
             }
             self.status.message = format!("{plain}: not available");
+            return;
+        }
+        if plain == "Data Verification" || plain == "Data Verification..." {
+            let title = "Data Verification".to_string();
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                self.windows.push(OpenWindow {
+                    title: title.clone(),
+                    body: Body::DataVerification(Box::new(data_verification::Verification::load(
+                        &self.db,
+                    ))),
+                    open: true,
+                });
+            }
+            self.status.message = title;
             return;
         }
         if plain == "Exit" {

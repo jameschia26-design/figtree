@@ -1,0 +1,43 @@
+{
+ "source": "File > Data Verification, captured from the offline reference",
+ "captures": [
+  "p-346-data-verification.png",
+  "p-347-data-verification-backup-prompt.png",
+  "p-348-data-verification-result.png"
+ ],
+ "title": "Data Verification",
+ "group": "Selected Tests",
+ "tests": [
+  {
+   "radio": "Data Reliability",
+   "note": "Tests your company data files for errors and makes repairs, when possible."
+  },
+  {
+   "radio": "Data Access",
+   "note": "Tests this workstation for the ability to properly read and write data files. This test should be run from each Figtree workstation."
+  },
+  {
+   "radio": "Both Tests (recommended)",
+   "default": true
+  }
+ ],
+ "never_run": "This test has never been run.",
+ "buttons": [
+  "Start",
+  "Cancel",
+  "Help"
+ ],
+ "result": {
+  "text": "Data access was successfully verified.",
+  "note": "To examine details of the tests that were run, select the View Error Log button.",
+  "buttons": [
+   "Close",
+   "View Error Log",
+   "Help"
+  ]
+ },
+ "backup_first": true,
+ "backup_prompt": "Save Backup for <company> as: (the reference asks for a backup file before the tests start, and its dialog offers Peachtree Backup (*.ptb))",
+ "figtree_difference": "Figtree checks its own company file: every saved journal must balance and a setting must be written and read back. It does not ask for a backup first, because its company file is a single SQLite file the user already holds.",
+ "posting": "none"
+}
