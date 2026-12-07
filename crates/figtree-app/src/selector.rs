@@ -217,7 +217,7 @@ pub fn draw_forms(ui: &mut egui::Ui, forms: &FormCatalogue, state: &mut Selector
     ui.set_min_width(740.0);
     let mut chosen_type = state.form_type.min(types.len() - 1);
     let mut chosen_form = state.form;
-    let mut column = |ui: &mut egui::Ui, width: f32, draw: &mut dyn FnMut(&mut egui::Ui)| {
+    let column = |ui: &mut egui::Ui, width: f32, draw: &mut dyn FnMut(&mut egui::Ui)| {
         ui.allocate_ui_with_layout(
             egui::vec2(width, 200.0),
             egui::Layout::top_down(egui::Align::LEFT),
@@ -249,7 +249,7 @@ pub fn draw_forms(ui: &mut egui::Ui, forms: &FormCatalogue, state: &mut Selector
                             });
                         });
                 });
-                let type_name = types[chosen_type].clone();
+                let type_name: &str = types[chosen_type];
                 column(ui, 240.0, &mut |ui| {
                     ui.horizontal(|ui| {
                         ui.strong("Forms:");
@@ -262,7 +262,7 @@ pub fn draw_forms(ui: &mut egui::Ui, forms: &FormCatalogue, state: &mut Selector
                         .max_height(170.0)
                         .show(ui, |ui| {
                             ui.vertical(|ui| {
-                                for (index, entry) in forms.forms(&type_name).iter().enumerate() {
+                                for (index, entry) in forms.forms(type_name).iter().enumerate() {
                                     if ui
                                         .selectable_label(chosen_form == index, entry.file.as_str())
                                         .clicked()
@@ -275,7 +275,7 @@ pub fn draw_forms(ui: &mut egui::Ui, forms: &FormCatalogue, state: &mut Selector
                 });
                 column(ui, 260.0, &mut |ui| {
                     ui.strong("Description:");
-                    let chosen = forms.forms(&type_name);
+                    let chosen = forms.forms(type_name);
                     if let Some(entry) = chosen.get(chosen_form.min(chosen.len().saturating_sub(1)))
                     {
                         ui.add(egui::Label::new(entry.description.clone()).wrap());
