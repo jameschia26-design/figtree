@@ -179,6 +179,8 @@ pub struct SelectorState {
     pub display_requested: bool,
     pub options_requested: bool,
     pub forms_tab: bool,
+    /// Set once the Crystal Reports warning has been shown for this window.
+    pub crystal_notice_shown: bool,
 }
 
 impl SelectorState {
@@ -261,6 +263,30 @@ pub const FORMS_TOOLBAR: [&str; 4] = ["Close", "Delete", "Copy", "Help"];
 /// Entries the reference greys when no report group is selected (p-368).
 pub const GROUP_ENTRIES_NEED_A_GROUP: [&str; 2] = ["Delete", "Group"];
 
+/// The Financial Statements list swaps Columns and Fonts for Design (p-378).
+pub const FINANCIAL_STATEMENTS_TOOLBAR: [&str; 11] = [
+    "Close", "Delete", "Group", "Print", "Display", "Options", "Design", "Send To", "Styles",
+    "Copy", "Help",
+];
+
+/// The Crystal Reports list drops Options and Columns (p-383).
+pub const CRYSTAL_TOOLBAR: [&str; 10] = [
+    "Close", "Delete", "Group", "Print", "Display", "Design", "Send To", "Styles", "Copy", "Help",
+];
+
+/// What the reference says when the Crystal Reports list is opened (p-383).
+pub const CRYSTAL_NOTICE: &str = "If you have recently upgraded or added new reports you may need to update some of your Crystal reports. Click Verify Crystal Reports on the Select a Report window to see if any of your reports need to be updated. Depending on the number of reports, this process may take several minutes.";
+pub const CRYSTAL_VERIFY: &str = "Verify Crystal Reports";
+
+/// The toolbar a report category carries.
+pub fn toolbar_for(category: &str) -> Vec<&'static str> {
+    match category {
+        "Financial Statements" => FINANCIAL_STATEMENTS_TOOLBAR.to_vec(),
+        "Crystal Reports" => CRYSTAL_TOOLBAR.to_vec(),
+        _ => TOOLBAR.to_vec(),
+    }
+}
+
 pub fn draw(
     ui: &mut egui::Ui,
     catalogue: &ReportCatalogue,
@@ -273,16 +299,25 @@ pub fn draw(
     });
     ui.separator();
     ui.horizontal(|ui| {
-        let buttons: &[&str] = if state.forms_tab {
-            &FORMS_TOOLBAR
+        let category = if state.forms_tab {
+            String::new()
         } else {
-            &TOOLBAR
+            catalogue
+                .categories()
+                .get(state.category)
+                .map(|name| name.to_string())
+                .unwrap_or_default()
+        };
+        let buttons: Vec<&str> = if state.forms_tab {
+            FORMS_TOOLBAR.to_vec()
+        } else {
+            toolbar_for(&category)
         };
         for label in buttons {
             let needs_group = !state.forms_tab
-                && GROUP_ENTRIES_NEED_A_GROUP.contains(label)
+                && GROUP_ENTRIES_NEED_A_GROUP.contains(&label)
                 && state.category_is_group_list(catalogue);
-            let _ = ui.add_enabled(!needs_group, egui::Button::new(*label));
+            let _ = ui.add_enabled(!needs_group, egui::Button::new(label));
         }
     });
     if state.forms_tab {

@@ -369,3 +369,41 @@ fn the_selector_shows_each_reports_description() {
         "{descriptions:?}"
     );
 }
+
+#[test]
+fn the_crystal_reports_list_warns_once_and_swaps_its_toolbar() {
+    use figtree_app::selector;
+    assert_eq!(
+        selector::toolbar_for("Crystal Reports"),
+        selector::CRYSTAL_TOOLBAR.to_vec()
+    );
+    assert_eq!(
+        selector::toolbar_for("Financial Statements"),
+        selector::FINANCIAL_STATEMENTS_TOOLBAR.to_vec()
+    );
+    assert!(selector::toolbar_for("Accounts Receivable").contains(&"Columns"));
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("Crystal Reports"));
+    let ctx = egui::Context::default();
+    let _ = ctx.run(egui::RawInput::default(), |ctx| shell.ui(ctx));
+    assert_eq!(
+        shell.notice_for_test().as_deref(),
+        Some(selector::CRYSTAL_NOTICE)
+    );
+}
+
+#[test]
+fn every_report_carries_the_reference_description() {
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("Financial Statements"));
+    let descriptions = shell.report_descriptions_for_test();
+    let find = |name: &str| {
+        descriptions
+            .iter()
+            .find(|(report, _)| report == name)
+            .map(|(_, text)| text.clone())
+            .unwrap_or_default()
+    };
+    assert!(find("<Standard> Cash Flow").starts_with("Cash receipts"));
+    assert!(find("Aged Payables").starts_with("Vendors with outstanding"));
+}

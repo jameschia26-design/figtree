@@ -1029,6 +1029,7 @@ impl Shell {
         // running program does what the headless tests drive directly.
         self.handle_selector_options();
         self.handle_selector_display();
+        self.raise_crystal_notice();
         // The cash account prompt hands over to the entry window on OK.
         let prompted: Option<(settlement::Kind, String, String)> =
             self.windows.iter().find_map(|window| match &window.body {
@@ -1792,6 +1793,53 @@ impl Shell {
     }
 
     /// Runs the save pass over the open windows, as a frame would.
+    /// Opening the Crystal Reports list raises the reference's warning once
+    /// (capture p-383).
+    fn raise_crystal_notice(&mut self) {
+        let crystal =
+            self.windows
+                .iter()
+                .enumerate()
+                .find_map(|(index, window)| match &window.body {
+                    Body::Selector(state) if !state.forms_tab && !state.crystal_notice_shown => {
+                        let category = self
+                            .catalogue
+                            .categories()
+                            .get(state.category)
+                            .map(|name| name.to_string())
+                            .unwrap_or_default();
+                        (category == "Crystal Reports").then_some(index)
+                    }
+                    _ => None,
+                });
+        let Some(index) = crystal else {
+            return;
+        };
+        if let Body::Selector(state) = &mut self.windows[index].body {
+            state.crystal_notice_shown = true;
+        }
+        if self
+            .windows
+            .iter()
+            .any(|w| w.title == "Figtree Accounting" && w.open)
+        {
+            return;
+        }
+        self.windows.push(OpenWindow {
+            title: "Figtree Accounting".to_string(),
+            body: Body::Notice(Box::new(
+                notice::Notice::new(
+                    "Figtree Accounting",
+                    selector::CRYSTAL_NOTICE,
+                    notice::FollowUp::None,
+                )
+                .with_buttons_ok_cancel()
+                .without_cancel(),
+            )),
+            open: true,
+        });
+    }
+
     fn save_all_for_test(&mut self) {
         let mut save_invoice: Option<usize> = None;
         let mut save_customer: Option<usize> = None;
@@ -2082,6 +2130,7 @@ impl Shell {
         if let Some(index) = import_run {
             self.run_csv_import(index);
         }
+        self.raise_crystal_notice();
         let archive_open = self.windows.iter().position(|window| match &window.body {
             Body::OpenArchive(window) => window.ok_requested,
             _ => false,
@@ -2446,11 +2495,13 @@ impl Shell {
     pub fn open_report_selector(&mut self, category: Option<&str>) {
         let mut state = selector::SelectorState::new();
         if let Some(name) = category {
+            // Index within the list the window actually draws, not within the
+            // catalogue's raw order.
             if let Some(index) = self
                 .catalogue
                 .categories()
                 .iter()
-                .position(|candidate| *candidate == name)
+                .position(|candidate| candidate.as_str() == name)
             {
                 state.category = index;
             }
@@ -5257,6 +5308,26 @@ impl Shell {
             .unwrap_or(false)
     }
 
+    /// Chooses a category in the open report selector, for tests.
+    pub fn open_report_category_for_test(&mut self, category: &str) -> bool {
+        let index = self
+            .catalogue
+            .categories()
+            .iter()
+            .position(|name| name.as_str() == category);
+        let Some(index) = index else {
+            return false;
+        };
+        for window in &mut self.windows {
+            if let Body::Selector(state) = &mut window.body {
+                state.category = index;
+                state.report = 0;
+                state.forms_tab = false;
+            }
+        }
+        true
+    }
+
     /// The report names and descriptions the selector shows, for tests.
     pub fn report_descriptions_for_test(&self) -> Vec<(String, String)> {
         self.catalogue
@@ -7545,12 +7616,15 @@ impl Shell {
                     .unwrap_or_default()
                     .into_iter()
                     .map(|item| {
+                        // The reference's own description of this report names
+                        // ID, description, class, type and quantity on hand
+                        // (capture p-379). Class and type are not stored yet.
                         vec![
                             item.id.clone(),
                             item.description.clone(),
+                            String::new(),
                             format!("{:?}", item.method),
                             item.on_hand.to_string(),
-                            item.value.display(),
                         ]
                     })
                     .collect();
@@ -7559,13 +7633,7 @@ impl Shell {
                     &company,
                     title,
                     "Report order is by ID.",
-                    &[
-                        "Item ID",
-                        "Description",
-                        "Costing Method",
-                        "On Hand",
-                        "Value",
-                    ],
+                    &["Item ID", "Description", "Class", "Type", "On Hand"],
                     &rows,
                 ))
             }

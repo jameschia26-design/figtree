@@ -1657,7 +1657,19 @@ cap:p-37-payroll-setup-required.png,capture,vm,p-37-payroll-setup-required.png,p
 cap:p-370-report-style-defaults.png,capture,vm,p-370-report-style-defaults.png,report style defaults,captured,"built: the Style Defaults tab, crates/figtree-app/src/report_styles.rs"
 cap:p-371-daily-register.png,capture,vm,p-371-daily-register.png,daily register,captured,"built: Daily Register window, crates/figtree-app/src/daily_register.rs"
 cap:p-372-internal-accounting-review.png,capture,vm,p-372-internal-accounting-review.png,internal accounting review,captured,"built: Internal Accounting Review layout, draw_internal_review in crates/figtree-app/src/lib.rs"
+cap:p-373-select-report-time-expense.png,capture,vm,p-373-select-report-time-expense.png,select report time expense,captured,"built: the report list's description column, crates/figtree-app/src/selector.rs"
+cap:p-374-select-report-accounts-receivable.png,capture,vm,p-374-select-report-accounts-receivable.png,select report accounts receivable,captured,
+cap:p-375-select-report-accounts-payable.png,capture,vm,p-375-select-report-accounts-payable.png,select report accounts payable,captured,
+cap:p-376-select-report-payroll.png,capture,vm,p-376-select-report-payroll.png,select report payroll,captured,
+cap:p-377-select-report-general-ledger.png,capture,vm,p-377-select-report-general-ledger.png,select report general ledger,captured,
+cap:p-378-select-report-financial-statements.png,capture,vm,p-378-select-report-financial-statements.png,select report financial statements,captured,
+cap:p-379-select-report-inventory.png,capture,vm,p-379-select-report-inventory.png,select report inventory,captured,
 cap:p-38-account-register.png,capture,vm,p-38-account-register.png,account register,captured,
+cap:p-380-select-report-job-reports.png,capture,vm,p-380-select-report-job-reports.png,select report job reports,captured,
+cap:p-381-select-report-account-reconciliation.png,capture,vm,p-381-select-report-account-reconciliation.png,select report account reconciliation,captured,
+cap:p-382-select-report-company-reports.png,capture,vm,p-382-select-report-company-reports.png,select report company reports,captured,
+cap:p-383-select-report-crystal-reports.png,capture,vm,p-383-select-report-crystal-reports.png,select report crystal reports,captured,
+cap:p-384-select-report-crystal-reports-list.png,capture,vm,p-384-select-report-crystal-reports-list.png,select report crystal reports list,captured,
 cap:p-39-employee-setup-gate.png,capture,vm,p-39-employee-setup-gate.png,employee setup gate,captured,
 cap:p-40-maintain-employee-general.png,capture,vm,p-40-maintain-employee-general.png,maintain employee general,captured,
 cap:p-41-tasks-system-submenu.png,capture,vm,p-41-tasks-system-submenu.png,tasks system submenu,captured,

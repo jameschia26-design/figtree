@@ -65,6 +65,12 @@ impl Notice {
 
     /// The close-company question the archive picker asks first (File menu,
     /// "This will close the current company.").
+    /// An OK alone, with the do-not-show tick and no Cancel.
+    pub fn without_cancel(mut self) -> Self {
+        self.cancel = false;
+        self
+    }
+
     pub fn with_buttons_ok_cancel(mut self) -> Self {
         self.ok_only = true;
         self.cancel = true;
