@@ -213,42 +213,87 @@ pub fn draw_forms(ui: &mut egui::Ui, forms: &FormCatalogue, state: &mut Selector
         });
         return;
     }
-    let type_name = types[state.form_type.min(types.len() - 1)].to_string();
-    ui.horizontal_top(|ui| {
-        ui.vertical(|ui| {
-            ui.label("Form Types:");
-            for (index, name) in types.iter().enumerate() {
-                if ui
-                    .selectable_label(state.form_type == index, *name)
-                    .clicked()
-                {
-                    state.form_type = index;
-                    state.form = 0;
-                }
-            }
+    // Three fixed boxes, side by side, as the reference draws them (p-49).
+    ui.set_min_width(740.0);
+    let mut chosen_type = state.form_type.min(types.len() - 1);
+    let mut chosen_form = state.form;
+    let mut column = |ui: &mut egui::Ui, width: f32, draw: &mut dyn FnMut(&mut egui::Ui)| {
+        ui.allocate_ui_with_layout(
+            egui::vec2(width, 200.0),
+            egui::Layout::top_down(egui::Align::LEFT),
+            |ui| {
+                egui::Frame::group(ui.style()).show(ui, |ui| {
+                    ui.set_min_size(egui::vec2(width - 18.0, 186.0));
+                    draw(ui);
+                });
+            },
+        );
+    };
+    egui::ScrollArea::horizontal()
+        .id_salt("forms-columns")
+        .show(ui, |ui| {
+            ui.horizontal_top(|ui| {
+                column(ui, 220.0, &mut |ui| {
+                    ui.strong("Form Types:");
+                    egui::ScrollArea::vertical()
+                        .id_salt("form-types")
+                        .max_height(170.0)
+                        .show(ui, |ui| {
+                            ui.vertical(|ui| {
+                                for (index, name) in types.iter().enumerate() {
+                                    if ui.selectable_label(chosen_type == index, *name).clicked() {
+                                        chosen_type = index;
+                                        chosen_form = 0;
+                                    }
+                                }
+                            });
+                        });
+                });
+                let type_name = types[chosen_type].clone();
+                column(ui, 240.0, &mut |ui| {
+                    ui.horizontal(|ui| {
+                        ui.strong("Forms:");
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                            let _ = ui.link(NEW_LETTER_TEMPLATE);
+                        });
+                    });
+                    egui::ScrollArea::vertical()
+                        .id_salt("form-entries")
+                        .max_height(170.0)
+                        .show(ui, |ui| {
+                            ui.vertical(|ui| {
+                                for (index, entry) in forms.forms(&type_name).iter().enumerate() {
+                                    if ui
+                                        .selectable_label(chosen_form == index, entry.file.as_str())
+                                        .clicked()
+                                    {
+                                        chosen_form = index;
+                                    }
+                                }
+                            });
+                        });
+                });
+                column(ui, 260.0, &mut |ui| {
+                    ui.strong("Description:");
+                    let chosen = forms.forms(&type_name);
+                    if let Some(entry) = chosen.get(chosen_form.min(chosen.len().saturating_sub(1)))
+                    {
+                        ui.add(egui::Label::new(entry.description.clone()).wrap());
+                    }
+                    ui.separator();
+                    ui.label(FORM_NOTE);
+                });
+            });
         });
-        ui.vertical(|ui| {
-            ui.label("Forms:");
-            for (index, entry) in forms.forms(&type_name).iter().enumerate() {
-                if ui
-                    .selectable_label(state.form == index, entry.file.as_str())
-                    .clicked()
-                {
-                    state.form = index;
-                }
-            }
-        });
-        ui.vertical(|ui| {
-            ui.label("Description:");
-            let chosen = forms.forms(&type_name);
-            if let Some(entry) = chosen.get(state.form.min(chosen.len().saturating_sub(1))) {
-                ui.label(entry.description.clone());
-            }
-            ui.separator();
-            ui.label("The form is laid out when it is printed.");
-        });
-    });
+    state.form_type = chosen_type;
+    state.form = chosen_form;
 }
+
+/// The link above the Forms list (capture p-49).
+pub const NEW_LETTER_TEMPLATE: &str = "New Letter Template";
+
+/// What the Description box says about a chosen form.
+pub const FORM_NOTE: &str = "The form is laid out when it is printed.";
 
 /// The window's toolbar, in the reference's order (capture p-56).
 /// The Reports tab's toolbar (capture p-368).

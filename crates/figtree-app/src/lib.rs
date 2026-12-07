@@ -2528,6 +2528,15 @@ impl Shell {
         self.status.message = "Select a Report or Form".to_string();
     }
 
+    /// Switches the open report selector to its Forms tab, for tests.
+    pub fn show_forms_tab_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::Selector(state) = &mut window.body {
+                state.forms_tab = true;
+            }
+        }
+    }
+
     /// The category the selector window is showing, for tests.
     pub fn selector_category_for_test(&self) -> String {
         for window in &self.windows {
