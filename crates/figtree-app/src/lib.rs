@@ -4984,11 +4984,17 @@ impl Shell {
                             .info()
                             .map(|info| (info.current_year, info.current_month))
                             .unwrap_or((2026, 12));
-                        let day = report_dates(year, month).3;
+                        let (from_label, day) = {
+                            let dates = report_dates(year, month);
+                            (dates.2, dates.3)
+                        };
                         (
                             kind.title().to_string(),
                             Body::ModifyReport(Box::new(modify_report::ModifyReport::new(
-                                kind, &day,
+                                kind,
+                                &day,
+                                &from_label,
+                                &day,
                             ))),
                         )
                     }

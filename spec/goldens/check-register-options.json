@@ -1,0 +1,41 @@
+{
+ "id": "modify-report-check-register",
+ "window": "Modify Report - Check Register",
+ "source": "capture p-223-check-register-options.png",
+ "status": "built",
+ "captured": {
+  "title": "Modify Report - Check Register",
+  "dates": [
+   "Date: This Period",
+   "From: Dec 1, 2026",
+   "To: Dec 31, 2026"
+  ],
+  "sort": "Date",
+  "filters": [
+   "Cash Account ID",
+   "Check Number",
+   "Source",
+   "Printed",
+   "Cust., Vend., or Emp. ID"
+  ],
+  "filters_on_report": [],
+  "buttons": [
+   "OK",
+   "Cancel",
+   "Help",
+   "Clear All Filters"
+  ],
+  "other_options": [
+   "Columns",
+   "Fonts"
+  ]
+ },
+ "built_here": [
+  "the window with the captured date range and filter names",
+  "OK stores the range and the filters"
+ ],
+ "gaps": [
+  "the register itself is still the shared journal output",
+  "Columns and Fonts open nothing"
+ ]
+}

@@ -38,6 +38,7 @@ pub enum Kind {
     TrialBalance,
     ChartOfAccounts,
     GeneralLedger,
+    CheckRegister,
 }
 
 impl Kind {
@@ -47,6 +48,7 @@ impl Kind {
             Self::TrialBalance => "Modify Report - General Ledger Trial Balance",
             Self::ChartOfAccounts => "Modify Report - Chart of Accounts",
             Self::GeneralLedger => "Modify Report - General Ledger",
+            Self::CheckRegister => "Modify Report - Check Register",
         }
     }
 
@@ -56,6 +58,13 @@ impl Kind {
                 &["GL Account ID", "GL Account Description", "Account Type"]
             }
             Self::GeneralLedger => &["GL Account ID", "GL Account Description"],
+            Self::CheckRegister => &[
+                "Cash Account ID",
+                "Check Number",
+                "Source",
+                "Printed",
+                "Cust., Vend., or Emp. ID",
+            ],
         }
     }
 
@@ -76,7 +85,19 @@ impl Kind {
                 "Active/Inactive",
             ],
             Self::GeneralLedger => &["GL Account ID", "GL Account Description", "Account Type"],
+            Self::CheckRegister => &[
+                "Cash Account ID",
+                "Check Number",
+                "Source",
+                "Printed",
+                "Cust., Vend., or Emp. ID",
+            ],
         }
+    }
+
+    /// The GL reports print "As of"; the journal registers print From and To.
+    pub fn shows_range(self) -> bool {
+        self == Self::CheckRegister
     }
 
     pub fn shows_zero_amounts(self) -> bool {
@@ -93,6 +114,8 @@ impl Kind {
             Some(Self::TrialBalance)
         } else if name.contains("Chart of Accounts") {
             Some(Self::ChartOfAccounts)
+        } else if name.contains("Check Register") {
+            Some(Self::CheckRegister)
         } else if name.contains("General Ledger") && !name.contains("Summary") {
             Some(Self::GeneralLedger)
         } else {
@@ -112,6 +135,8 @@ pub struct ModifyReport {
     /// The as-of date the report will print; the reference fills it from the
     /// open period and lets it be changed.
     pub as_of_date: String,
+    pub from: String,
+    pub to: String,
     pub chosen_filter: usize,
     pub filters: Vec<(String, String)>,
     #[serde(skip)]
@@ -123,10 +148,12 @@ pub struct ModifyReport {
 impl ModifyReport {
     /// The window as the reference opens it: Specific Period, Current Period,
     /// the first sort column, no ticks and no filters on the report.
-    pub fn new(kind: Kind, as_of_date: &str) -> Self {
+    pub fn new(kind: Kind, as_of_date: &str, from: &str, to: &str) -> Self {
         Self {
             kind,
             as_of_date: as_of_date.to_string(),
+            from: from.to_string(),
+            to: to.to_string(),
             date_choice: 0,
             as_of_choice: 0,
             sort: 0,
@@ -154,19 +181,28 @@ pub fn draw_modify_report(ui: &mut egui::Ui, window: &mut ModifyReport) {
                     }
                 });
         });
-        ui.horizontal(|ui| {
-            ui.label(AS_OF);
-            egui::ComboBox::from_id_salt("modify-as-of")
-                .selected_text(AS_OF_CHOICES[window.as_of_choice.min(AS_OF_CHOICES.len() - 1)])
-                .show_ui(ui, |ui| {
-                    for (index, choice) in AS_OF_CHOICES.iter().enumerate() {
-                        ui.selectable_value(&mut window.as_of_choice, index, *choice);
-                    }
-                });
-            if window.as_of_choice == 2 {
-                ui.text_edit_singleline(&mut window.as_of_date);
-            }
-        });
+        if window.kind.shows_range() {
+            ui.horizontal(|ui| {
+                ui.label("From:");
+                ui.text_edit_singleline(&mut window.from);
+                ui.label("To:");
+                ui.text_edit_singleline(&mut window.to);
+            });
+        } else {
+            ui.horizontal(|ui| {
+                ui.label(AS_OF);
+                egui::ComboBox::from_id_salt("modify-as-of")
+                    .selected_text(AS_OF_CHOICES[window.as_of_choice.min(AS_OF_CHOICES.len() - 1)])
+                    .show_ui(ui, |ui| {
+                        for (index, choice) in AS_OF_CHOICES.iter().enumerate() {
+                            ui.selectable_value(&mut window.as_of_choice, index, *choice);
+                        }
+                    });
+                if window.as_of_choice == 2 {
+                    ui.text_edit_singleline(&mut window.as_of_date);
+                }
+            });
+        }
     });
     ui.group(|ui| {
         ui.label(SORTING);
@@ -261,7 +297,12 @@ mod tests {
 
     #[test]
     fn the_trial_balance_window_opens_as_captured() {
-        let window = ModifyReport::new(Kind::TrialBalance, "Dec 31, 2026");
+        let window = ModifyReport::new(
+            Kind::TrialBalance,
+            "Dec 31, 2026",
+            "Dec 1, 2026",
+            "Dec 31, 2026",
+        );
         assert_eq!(
             window.kind.title(),
             "Modify Report - General Ledger Trial Balance"
