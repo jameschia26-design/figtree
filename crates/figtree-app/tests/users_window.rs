@@ -17,7 +17,10 @@ fn item(text: &str) -> MenuItem {
 fn a_user_added_in_the_window_is_kept() {
     let mut shell = Shell::default();
     assert!(shell.open_menu_item(&item("Users")));
-    assert_eq!(shell.window_titles(), vec!["Maintain Users".to_string()]);
+    assert_eq!(
+        shell.window_titles(),
+        vec!["User Security - SYNTHETIC PARITY FIXTURE".to_string()]
+    );
     assert_eq!(shell.add_user_for_test("Synthetic User"), "");
     assert_eq!(shell.users_for_test(), vec!["Synthetic User".to_string()]);
 }
