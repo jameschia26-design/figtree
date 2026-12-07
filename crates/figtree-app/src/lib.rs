@@ -4263,7 +4263,7 @@ impl Shell {
             if !self.windows.iter().any(|w| w.title == title && w.open) {
                 self.windows.push(OpenWindow {
                     title,
-                    body: Body::FinanceCharge(Box::new(finance_charges::FinanceChargeForm::new())),
+                    body: Body::FinanceCharge(Box::default()),
                     open: true,
                 });
             }

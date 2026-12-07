@@ -124,9 +124,9 @@ mod tests {
 
     #[test]
     fn a_charge_is_the_rate_on_the_overdue_balance() {
-        let customer = customer("C1", 100_000, 150);
+        let first = customer("C1", 100_000, 150);
         // 1.5% of 1,000.00 is 15.00.
-        assert_eq!(customer.charge(), Cents::from_cents(1_500));
+        assert_eq!(first.charge(), Cents::from_cents(1_500));
         assert_eq!(customer("C2", 100_000, 0).charge(), Cents::ZERO);
         assert_eq!(customer("C3", 0, 150).charge(), Cents::ZERO);
     }
