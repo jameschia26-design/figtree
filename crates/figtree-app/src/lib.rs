@@ -3277,7 +3277,7 @@ impl Shell {
 
     fn menu_bar(&mut self, ui: &mut egui::Ui) {
         egui::MenuBar::new().ui(ui, |ui| {
-            let mut open: Option<String> = None;
+            let mut open: Option<(String, String)> = None;
             for top in &self.menus {
                 let label = clean(&top.text);
                 let keyed = mnemonic_key(&label);
@@ -3300,12 +3300,12 @@ impl Shell {
                     .open_memory(command)
                     .show(|ui| {
                         if let Some(clicked) = draw_menu(ui, &top.items) {
-                            open = Some(clicked);
+                            open = Some((clean(&top.text), clicked));
                         }
                     });
             }
-            if let Some(label) = open {
-                self.open_screen(&label);
+            if let Some((top, label)) = open {
+                self.open_screen_with_menu(&top, &label);
             }
         });
     }
@@ -3340,6 +3340,19 @@ impl Shell {
 
     pub fn status_message(&self) -> &str {
         &self.status.message
+    }
+
+    /// A click in the menu bar, which knows the menu it came from: the Reports &
+    /// Forms entries open the chooser on their category (capture p-271).
+    pub fn open_screen_with_menu(&mut self, top: &str, label: &str) {
+        if top == "Reports & Forms" {
+            let plain = trim_label(label);
+            if let Some(category) = reports_category(plain) {
+                self.open_report_selector(Some(category));
+                return;
+            }
+        }
+        self.open_screen(label);
     }
 
     fn open_screen(&mut self, label: &str) {
@@ -4951,6 +4964,25 @@ fn demo_company() -> figtree_store::CompanyDb {
 }
 
 /// Returns the label the user clicked, if any.
+/// The category each Reports & Forms entry opens the chooser on.
+fn reports_category(label: &str) -> Option<&'static str> {
+    Some(match label {
+        "Accounts Receivable" => "Accounts Receivable",
+        "Accounts Payable" => "Accounts Payable",
+        "Payroll" => "Payroll",
+        "General Ledger" => "General Ledger",
+        "Financial Statements" => "Financial Statements",
+        "Inventory" => "Inventory",
+        "Jobs" => "Job Reports",
+        "Account Reconciliation" => "Account Reconciliation",
+        "Time/Expense" => "Time/Expense Reports",
+        "Company" => "Company Reports",
+        "Report Groups" => "Report Groups",
+        "Crystal Reports" => "Crystal Reports",
+        _ => return None,
+    })
+}
+
 fn draw_menu(ui: &mut egui::Ui, items: &[MenuItem]) -> Option<String> {
     let mut clicked = None;
     for item in items {

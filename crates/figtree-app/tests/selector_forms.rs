@@ -12,7 +12,7 @@ fn the_forms_tab_lists_the_extracted_forms_by_type() {
 #[test]
 fn report_groups_opens_the_selector_on_its_own_category() {
     let mut shell = Shell::default();
-    assert!(shell.open_menu_item(&crate::item("Report Groups...")));
+    shell.open_screen_with_menu("Reports & Forms", "Report Groups...");
     assert_eq!(
         shell.window_titles(),
         vec!["Select a Report or Form".to_string()]
@@ -20,14 +20,21 @@ fn report_groups_opens_the_selector_on_its_own_category() {
     assert_eq!(shell.selector_category_for_test(), "Report Groups");
 }
 
-pub(crate) fn item(text: &str) -> figtree_app::MenuItem {
-    figtree_app::MenuItem {
-        text: text.into(),
-        greyed: false,
-        popup: false,
-        kind: "item".into(),
-        items: Vec::new(),
-        captured: true,
-        source: String::new(),
+#[test]
+fn each_reports_and_forms_entry_opens_its_own_category() {
+    for (label, category) in [
+        ("Accounts Receivable...", "Accounts Receivable"),
+        ("Accounts Payable...", "Accounts Payable"),
+        ("Payroll...", "Payroll"),
+        ("General Ledger...", "General Ledger"),
+        ("Financial Statements...", "Financial Statements"),
+        ("Inventory...", "Inventory"),
+        ("Jobs...", "Job Reports"),
+        ("Account Reconciliation...", "Account Reconciliation"),
+        ("Company...", "Company Reports"),
+    ] {
+        let mut shell = Shell::default();
+        shell.open_screen_with_menu("Reports & Forms", label);
+        assert_eq!(shell.selector_category_for_test(), category, "{label}");
     }
 }
