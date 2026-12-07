@@ -17,6 +17,7 @@ pub mod job;
 pub mod lists;
 pub mod recon;
 pub mod review;
+pub mod tax;
 pub mod tickets;
 
 #[derive(Debug, Clone, Deserialize)]

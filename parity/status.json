@@ -1364,8 +1364,8 @@
   "status": "built"
  },
  "report:Payroll/Tax Liability Report": {
-  "notes": "capture p-475 lays the report out around the US 940 and 941 forms, social security and Medicare. Singapore replacement figures need a decision on which CPF, SDL and SHG lines take those slots, so the row stays a declared gap rather than a guessed layout.",
-  "status": "gap"
+  "notes": "capture p-475 keeps the frame: per employee, then the liability totals beneath. Payroll here is Singapore's, so the US 940/941, social security and Medicare slots carry CPF, SDL and SHG employee and employer figures with the totals. The masked identity column prints blank because the employee record holds no NRIC; declared.",
+  "status": "built"
  },
  "report:Payroll/Vacation and Sick Time Report": {
   "notes": "capture p-476: heading and the empty message. Leave accrual is not stored yet, so the report is empty; declared limitation.",

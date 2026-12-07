@@ -400,6 +400,7 @@ pub enum ReportKind {
     PurchaseOrderJournal,
     Vendor1099,
     PayrollTaxReport,
+    TaxLiability,
     JobMasterFileList,
     JobRegister,
     JobLedger,
@@ -546,6 +547,7 @@ impl ReportKind {
             Self::PurchaseOrderJournal => "Purchase Order Journal",
             Self::Vendor1099 => "1099 Vendor Report",
             Self::PayrollTaxReport => "Payroll Tax Report",
+            Self::TaxLiability => "Tax Liability Report",
             Self::JobMasterFileList => "Job Master File List",
             Self::JobRegister => "Job Register",
             Self::JobLedger => "Job Ledger",
@@ -650,6 +652,8 @@ impl ReportKind {
             Some(Self::Vendor1099)
         } else if l == "payroll tax report" {
             Some(Self::PayrollTaxReport)
+        } else if l == "tax liability report" {
+            Some(Self::TaxLiability)
         } else if l == "job master file list" {
             Some(Self::JobMasterFileList)
         } else if l == "job register" {
@@ -9775,6 +9779,41 @@ impl Shell {
                 ))
             }
 
+            ReportKind::TaxLiability => {
+                let employees = self.db.employees().unwrap_or_default();
+                let slips = self.db.all_payslips().unwrap_or_default();
+                let in_period = |date: &str| {
+                    figtree_core::arap::Date::parse(date)
+                        .map(|date| date.year == year && date.month == month)
+                        .unwrap_or(false)
+                };
+                let rows: Vec<figtree_reports::tax::TaxRow> = slips
+                    .iter()
+                    .filter(|slip| in_period(&slip.run_date))
+                    .map(|slip| {
+                        let employee = employees
+                            .iter()
+                            .find(|employee| employee.id == slip.employee_id)
+                            .map(|employee| (employee.code.clone(), employee.name.clone()))
+                            .unwrap_or_default();
+                        figtree_reports::tax::TaxRow {
+                            employee_id: employee.0,
+                            employee: employee.1,
+                            gross: slip.gross,
+                            cpf_employee: slip.employee_cpf,
+                            cpf_employer: slip.employer_cpf,
+                            sdl: slip.sdl,
+                            shg_employee: slip.employee_shg,
+                            shg_employer: slip.employer_shg,
+                        }
+                    })
+                    .collect();
+                Ok(figtree_reports::tax::tax_liability(
+                    &company,
+                    &for_period,
+                    &rows,
+                ))
+            }
             // The payroll tax report is answered by its own notice before this
             // point, so this arm is never printed.
             ReportKind::PayrollTaxReport => unreachable!("payroll tax report shows a notice"),
