@@ -1,0 +1,48 @@
+{
+ "id": "modify-report-1099-vendor",
+ "window": "Modify Report - 1099 Vendor Report",
+ "source": "capture p-220-1099-vendor-report-options.png",
+ "status": "built",
+ "captured": {
+  "title": "Modify Report - 1099 Vendor Report",
+  "dates": [
+   "Year to Preview: 2026"
+  ],
+  "sorting_and_summary": [
+   "Sort by: Vendor ID",
+   "Summarize report"
+  ],
+  "filters": [
+   "Vendor ID",
+   "Vendor Name",
+   "Vendor Type",
+   "1099 Type"
+  ],
+  "ticks": [
+   "Use lower limit defaults (ticked)"
+  ],
+  "buttons_in_window": [
+   "Adjust limits"
+  ],
+  "filters_on_report": [],
+  "buttons": [
+   "OK",
+   "Cancel",
+   "Help",
+   "Clear All Filters"
+  ],
+  "other_options": [
+   "Columns",
+   "Fonts"
+  ]
+ },
+ "built_here": [
+  "the window with the year preview, sort, filter names, tick and the Adjust limits button",
+  "OK stores the filters under report.filters.vendor-1099"
+ ],
+ "gaps": [
+  "Adjust limits opens nothing",
+  "the report output is the shared one",
+  "Columns and Fonts open nothing"
+ ]
+}

@@ -4867,6 +4867,17 @@ impl Shell {
         self.status.message = format!("{} options saved", side.title());
     }
 
+    /// Whether the 1099 lower-limits tick is set, for tests.
+    pub fn modify_lower_limits_for_test(&self) -> bool {
+        self.windows
+            .iter()
+            .find_map(|window| match &window.body {
+                Body::ModifyReport(options) => Some(options.lower_limits),
+                _ => None,
+            })
+            .unwrap_or(false)
+    }
+
     /// Whether the no-activity tick is set in the open Modify Report, for tests.
     pub fn modify_no_activity_for_test(&self) -> bool {
         self.windows
@@ -5038,13 +5049,15 @@ impl Shell {
                             let dates = report_dates(year, month);
                             (dates.2, dates.3)
                         };
+                        let report_year = year.to_string();
                         (
                             kind.title().to_string(),
-                            Body::ModifyReport(Box::new(modify_report::ModifyReport::new(
+                            Body::ModifyReport(Box::new(modify_report::ModifyReport::with_year(
                                 kind,
                                 &day,
                                 &from_label,
                                 &day,
+                                &report_year,
                             ))),
                         )
                     }

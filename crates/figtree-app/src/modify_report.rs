@@ -49,6 +49,7 @@ pub enum Kind {
     VendorLedgers,
     CustomerLedgers,
     CashRequirements,
+    Vendor1099,
 }
 
 impl Kind {
@@ -68,6 +69,7 @@ impl Kind {
             Self::VendorLedgers => "Modify Report - Vendor Ledgers",
             Self::CustomerLedgers => "Modify Report - Customer Ledgers",
             Self::CashRequirements => "Modify Report - Cash Requirements",
+            Self::Vendor1099 => "Modify Report - 1099 Vendor Report",
         }
     }
 
@@ -94,6 +96,7 @@ impl Kind {
             Self::VendorLedgers => &["Vendor ID", "Vendor Name"],
             Self::CustomerLedgers => &["Customer ID", "Customer Name"],
             Self::CashRequirements => &["Vendor ID", "Vendor Name", "Amount Due", "Due Date"],
+            Self::Vendor1099 => &["Vendor ID", "Vendor Name", "1099 Amount"],
             Self::CheckRegister | Self::PurchaseJournal | Self::CashDisbursementsJournal => {
                 &["Date", "Check Number", "Cash Account ID"]
             }
@@ -189,6 +192,7 @@ impl Kind {
                 "Amount Due",
                 "Aging Category",
             ],
+            Self::Vendor1099 => &["Vendor ID", "Vendor Name", "Vendor Type", "1099 Type"],
         }
     }
 
@@ -196,7 +200,15 @@ impl Kind {
     /// The customer and vendor lists print no dates at all; the reference says
     /// so in the window instead of showing the From and To boxes.
     pub fn shows_dates(self) -> bool {
-        !matches!(self, Self::CustomerList | Self::VendorList)
+        !matches!(
+            self,
+            Self::CustomerList | Self::VendorList | Self::Vendor1099
+        )
+    }
+
+    /// The 1099 report asks for a year to preview instead of a date range.
+    pub fn shows_year(self) -> bool {
+        self == Self::Vendor1099
     }
 
     /// The cash requirements window shows a bare as-of date, not the choice box.
@@ -231,6 +243,7 @@ impl Kind {
             Self::VendorLedgers => "report.filters.vendor-ledgers",
             Self::CustomerLedgers => "report.filters.customer-ledgers",
             Self::CashRequirements => "report.filters.cash-requirements",
+            Self::Vendor1099 => "report.filters.vendor-1099",
         }
     }
 
@@ -282,6 +295,8 @@ impl Kind {
             Some(Self::TrialBalance)
         } else if name.contains("Chart of Accounts") {
             Some(Self::ChartOfAccounts)
+        } else if name.contains("1099 Vendor Report") {
+            Some(Self::Vendor1099)
         } else if name.contains("Cash Requirements") {
             Some(Self::CashRequirements)
         } else if name.contains("Vendor Ledgers") {
@@ -327,6 +342,8 @@ pub struct ModifyReport {
     pub filters: Vec<(String, String)>,
     pub shorten_description: bool,
     pub no_activity: bool,
+    pub year: String,
+    pub lower_limits: bool,
     #[serde(skip)]
     pub filter_value: String,
     #[serde(skip)]
@@ -337,6 +354,11 @@ impl ModifyReport {
     /// The window as the reference opens it: Specific Period, Current Period,
     /// the first sort column, no ticks and no filters on the report.
     pub fn new(kind: Kind, as_of_date: &str, from: &str, to: &str) -> Self {
+        Self::with_year(kind, as_of_date, from, to, "")
+    }
+
+    /// The same window, with the year the 1099 report previews already filled.
+    pub fn with_year(kind: Kind, as_of_date: &str, from: &str, to: &str, year: &str) -> Self {
         Self {
             kind,
             as_of_date: as_of_date.to_string(),
@@ -350,6 +372,8 @@ impl ModifyReport {
             chosen_filter: 0,
             shorten_description: false,
             no_activity: kind.no_activity_label().is_some(),
+            year: year.to_string(),
+            lower_limits: kind == Kind::Vendor1099,
             filters: kind
                 .starting_filters()
                 .iter()
@@ -365,7 +389,12 @@ pub fn draw_modify_report(ui: &mut egui::Ui, window: &mut ModifyReport) {
     ui.heading(window.kind.title());
     ui.group(|ui| {
         ui.label("Dates");
-        if !window.kind.shows_dates() {
+        if window.kind.shows_year() {
+            ui.horizontal(|ui| {
+                ui.label("Year to Preview:");
+                ui.text_edit_singleline(&mut window.year);
+            });
+        } else if !window.kind.shows_dates() {
             ui.label(NO_DATES);
         } else {
             ui.horizontal(|ui| {

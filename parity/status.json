@@ -1,4 +1,8 @@
 {
+ "cap:p-220-1099-vendor-report-options.png": {
+  "notes": "built: Modify Report - 1099 Vendor Report, crates/figtree-app/src/modify_report.rs",
+  "status": "captured"
+ },
  "cap:p-223-check-register-options.png": {
   "notes": "built: Modify Report - Check Register, crates/figtree-app/src/modify_report.rs",
   "status": "captured"

@@ -237,3 +237,20 @@ fn cash_requirements_opens_on_invoices_due() {
     );
     assert_eq!(shell.modify_sort_for_test(), "Vendor ID");
 }
+
+#[test]
+fn the_1099_vendor_report_asks_for_a_year_and_opens_on_lower_limits() {
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("Accounts Payable"));
+    shell.select_report_for_test("Accounts Payable", "1099 Vendor Report");
+    shell.press_selector_options_for_test();
+    let titles = shell.window_titles();
+    assert!(
+        titles
+            .iter()
+            .any(|t| t == "Modify Report - 1099 Vendor Report"),
+        "{titles:?}"
+    );
+    assert_eq!(shell.modify_sort_for_test(), "Vendor ID");
+    assert!(shell.modify_lower_limits_for_test());
+}
