@@ -111,6 +111,16 @@
   "Other Outstanding Items": "p-523-rec-other-outstanding-items.png",
   "Outstanding Checks": "p-524-rec-outstanding-checks.png",
   "Find Transactions Report": "p-525-co-find-transactions-report.png",
-  "Audit Trail Report": "p-48-audit-trail-report-output.png"
+  "Audit Trail Report": "p-48-audit-trail-report-output.png",
+  "Cash Account Register": "p-249-cash-account-register.png",
+  "Chart of Accounts": "p-248-chart-of-accounts.png",
+  "General Journal": "p-143-golden-general-journal.png",
+  "General Ledger": "p-250-general-ledger.png",
+  "General Ledger Trial Balance": "p-145-golden-trial-balance.png",
+  "Sales Backorder Report": "p-448-ar-sales-backorder-report.png",
+  "<Standard> Income 2 yrs": "p-526-fs-income-2-years.png",
+  "<Standard> Income/2 Budget-Per": "p-527-fs-income-2-budget-per.png",
+  "<Standard> Income/2 Budget-YTD": "p-528-fs-income-2-budget-ytd.png",
+  "<Standard> Income/Budget-Per": "p-529-fs-income-budget-per.png"
  }
 }

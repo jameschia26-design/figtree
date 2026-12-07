@@ -2,9 +2,9 @@
  "row_count": 1774,
  "counts": {
   "screenshot": {
-   "proven": 882,
+   "proven": 892,
    "n/a": 813,
-   "gap": 79
+   "gap": 69
   },
   "tab_order": {
    "proven": 733,
@@ -12,14 +12,14 @@
    "gap": 0
   },
   "defaults": {
-   "proven": 190,
+   "proven": 200,
    "n/a": 1450,
-   "gap": 134
+   "gap": 124
   },
   "validation": {
    "proven": 61,
-   "n/a": 1561,
-   "gap": 152
+   "n/a": 1571,
+   "gap": 142
   },
   "keyboard": {
    "proven": 935,
@@ -724,96 +724,6 @@
    "id": "report-category:Report Groups",
    "kind": "report-category",
    "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Financial Statements/<Standard> Income 2 yrs",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Financial Statements/<Standard> Income/2 Budget-Per",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Financial Statements/<Standard> Income/2 Budget-YTD",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Financial Statements/<Standard> Income/Budget-Per",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:General Ledger/Cash Account Register",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:General Ledger/Chart of Accounts",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:General Ledger/General Journal",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:General Ledger/General Ledger",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:General Ledger/General Ledger Trial Balance",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Receivable/Sales Backorder Report",
-   "kind": "report",
-   "missing": [
-    "screenshot",
     "defaults",
     "validation"
    ]
@@ -35826,20 +35736,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-526-fs-income-2-years.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-526-fs-income-2-years.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -35886,20 +35796,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-527-fs-income-2-budget-per.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-527-fs-income-2-budget-per.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -35916,20 +35826,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-528-fs-income-2-budget-ytd.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-528-fs-income-2-budget-ytd.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -35976,20 +35886,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-529-fs-income-budget-per.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-529-fs-income-budget-per.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -36216,20 +36126,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-249-cash-account-register.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-249-cash-account-register.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -36246,20 +36156,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-248-chart-of-accounts.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-248-chart-of-accounts.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -36276,20 +36186,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-143-golden-general-journal.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-143-golden-general-journal.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -36306,20 +36216,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-250-general-ledger.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-250-general-ledger.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -36336,20 +36246,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-145-golden-trial-balance.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-145-golden-trial-balance.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -36906,20 +36816,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-448-ar-sales-backorder-report.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-448-ar-sales-backorder-report.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
