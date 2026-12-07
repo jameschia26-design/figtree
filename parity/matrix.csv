@@ -1235,10 +1235,10 @@ report:Time/Expense Reports/Time Ticket Register,report,vm,Time/Expense Reports,
 report:Company Reports/Audit Trail Report,report,vm,Company Reports,Audit Trail Report,built,"figtree_reports::audit_trail from capture p-48, fed by the store's audit_rows; date and time come from the audit stamp"
 report:Company Reports/Find Transactions Report,report,vm,Company Reports,Find Transactions Report,spec,Find transactions based on search criteria that you provide.
 report:Inventory/Assemblies Adjustment Journal,report,vm,Inventory,Assemblies Adjustment Journal,spec,General ledger transactions generated when assemblies were built or unbuilt.
-report:Inventory/Assembly List,report,vm,Inventory,Assembly List,spec,Assembly items and the number of components used in each assembly.
-report:Inventory/Bill of Materials Report,report,vm,Inventory,Bill of Materials Report,spec,Assemblies and information on components including the number and cost of each c
+report:Inventory/Assembly List,report,vm,Inventory,Assembly List,built,"capture p-479: one row per component with Assembly ID, description, Component ID, description and Qty Needed; empty prints ""This report contains no data."" Read from the bill of materials kept with each item (capture p-541)."
+report:Inventory/Bill of Materials Report,report,vm,Inventory,Bill of Materials Report,built,"capture p-480: Qty Needed, Qty on Hand and Est Cost per component, ""As of"" line and the Detail Format filter sentence. Est Cost = component last unit cost x qty needed (declared)."
 report:Inventory/Buyer Report,report,vm,Inventory,Buyer Report,built,"capture p-481: item, description, buyer ID and the preferred vendor, with the no-data message."
-report:Inventory/Component Use List,report,vm,Inventory,Component Use List,spec,Components and their respective assemblies.
+report:Inventory/Component Use List,report,vm,Inventory,Component Use List,built,"capture p-482: Component ID over its description, the Assembly ID over its description, and Qty Required; order by Component ID."
 report:Inventory/Cost of Goods Sold Journal,report,vm,Inventory,Cost of Goods Sold Journal,built,"capture p-483: the cost side of each sale by date, with the item's cost of sales account, invoice reference, quantity and the debit and credit columns, with the total. Cost comes from each invoice line's stored item cost."
 report:Inventory/Inventory Adjustment Journal,report,vm,Inventory,Inventory Adjustment Journal,built,"capture p-484: each posted adjustment by date with its account, reference, quantity, line description and both amounts. Adjustments are now kept when the window posts, so the journal reads the real records."
 report:Inventory/Inventory Profitability Report,report,vm,Inventory,Inventory Profitability Report,built,"capture p-485: per item units sold, sales, cost, gross profit and margin, and the item's share of total sales, with the report totals. Cost comes from each invoice line's stored item cost; a line whose item has no last unit cost carries zero; declared."
@@ -1832,7 +1832,17 @@ cap:p-529-fs-income-budget-per.png,capture,vm,p-529-fs-income-budget-per.png,fs 
 cap:p-53-maintain-users-submenu.png,capture,vm,p-53-maintain-users-submenu.png,maintain users submenu,captured,
 cap:p-530-crystal-reports-notice.png,capture,vm,p-530-crystal-reports-notice.png,crystal reports notice,captured,
 cap:p-531-crystal-report-security-refusal.png,capture,vm,p-531-crystal-report-security-refusal.png,crystal report security refusal,captured,
+cap:p-532-maintain-item-defaults.png,capture,vm,p-532-maintain-item-defaults.png,maintain item defaults,captured,
+cap:p-533-unsaved-record-prompt.png,capture,vm,p-533-unsaved-record-prompt.png,unsaved record prompt,captured,
+cap:p-534-item-class-required.png,capture,vm,p-534-item-class-required.png,item class required,captured,
+cap:p-535-customer-defaults-terms.png,capture,vm,p-535-customer-defaults-terms.png,customer defaults terms,captured,
+cap:p-536-item-class-list.png,capture,vm,p-536-item-class-list.png,item class list,captured,
+cap:p-537-inventory-item-defaults-general.png,capture,vm,p-537-inventory-item-defaults-general.png,inventory item defaults general,captured,
+cap:p-538-inventory-item-defaults-ordering.png,capture,vm,p-538-inventory-item-defaults-ordering.png,inventory item defaults ordering,captured,
+cap:p-539-inventory-item-defaults-gl-accounts.png,capture,vm,p-539-inventory-item-defaults-gl-accounts.png,inventory item defaults gl accounts,captured,
 cap:p-54-general-journal-entry-clean.png,capture,vm,p-54-general-journal-entry-clean.png,general journal entry clean,captured,
+cap:p-540-inventory-item-defaults-taxes.png,capture,vm,p-540-inventory-item-defaults-taxes.png,inventory item defaults taxes,captured,
+cap:p-541-bill-of-materials-tab.png,capture,vm,p-541-bill-of-materials-tab.png,bill of materials tab,captured,
 cap:p-55-reports-and-forms-menu.png,capture,vm,p-55-reports-and-forms-menu.png,reports and forms menu,captured,
 cap:p-56-report-groups-empty.png,capture,vm,p-56-report-groups-empty.png,report groups empty,captured,
 cap:p-57-tasks-quotes-submenu.png,capture,vm,p-57-tasks-quotes-submenu.png,tasks quotes submenu,captured,

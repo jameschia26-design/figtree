@@ -66,6 +66,9 @@ pub struct AssemblyForm {
     pub reason: String,
     pub save_requested: bool,
     pub message: Option<String>,
+    /// The assembly whose bill of materials is already loaded, so typing the
+    /// item ID once fills the grid and does not fight later edits.
+    pub loaded_for: String,
 }
 
 impl Default for AssemblyForm {
@@ -90,7 +93,41 @@ impl AssemblyForm {
             reason: String::new(),
             save_requested: false,
             message: None,
+            loaded_for: String::new(),
         }
+    }
+
+    /// Fills the component grid from the assembly's bill of materials, with how
+    /// many of each are on hand.
+    pub fn load_bill_of_materials(&mut self, db: &figtree_store::CompanyDb) {
+        let assembly = self.item_id.trim().to_string();
+        if assembly.is_empty() || self.loaded_for == assembly {
+            return;
+        }
+        let bom = BillOfMaterials::load(db, &assembly);
+        self.components = bom
+            .components
+            .iter()
+            .map(|component| {
+                let on_hand = db
+                    .item(&component.item)
+                    .map(|item| item.on_hand)
+                    .unwrap_or(Qty::ZERO);
+                Component {
+                    item: component.item.clone(),
+                    description: component.description.clone(),
+                    per_build: Qty::from_thousandths(crate::quantity_thousandths(
+                        &component.quantity,
+                    )),
+                    on_hand,
+                }
+            })
+            .collect();
+        self.description = db
+            .item(&assembly)
+            .map(|item| item.description)
+            .unwrap_or_default();
+        self.loaded_for = assembly;
     }
 
     /// The quantity typed in the Qty box.
@@ -302,5 +339,61 @@ mod tests {
             form.check(),
             Err("The quantity must be more than zero.".to_string())
         );
+    }
+}
+
+/// One component of an assembly's bill of materials, as Maintain Inventory
+/// Items records it (capture p-541).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct BomComponent {
+    pub item: String,
+    pub description: String,
+    pub quantity: String,
+}
+
+/// The bill of materials of one assembly.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct BillOfMaterials {
+    pub assembly: String,
+    pub components: Vec<BomComponent>,
+    /// The reference's own tick under the grid.
+    pub print_components: bool,
+}
+
+impl BillOfMaterials {
+    fn key(assembly: &str) -> String {
+        format!("assembly.{assembly}.bom")
+    }
+
+    /// The bill of materials of one assembly, empty when none is recorded.
+    pub fn load(db: &figtree_store::CompanyDb, assembly: &str) -> Self {
+        let mut bom: Self = db
+            .setting(&Self::key(assembly))
+            .ok()
+            .flatten()
+            .and_then(|text| serde_json::from_str(&text).ok())
+            .unwrap_or_default();
+        bom.assembly = assembly.to_string();
+        bom
+    }
+
+    /// Keeps this bill of materials with its assembly.
+    pub fn store(&self, db: &figtree_store::CompanyDb) -> Result<(), String> {
+        let text = serde_json::to_string(self).map_err(|error| error.to_string())?;
+        db.set_setting(&Self::key(&self.assembly), &text)
+            .map_err(|error| error.to_string())
+    }
+
+    /// Every bill of materials on file, in assembly order.
+    pub fn all(db: &figtree_store::CompanyDb) -> Vec<Self> {
+        let mut out: Vec<Self> = db
+            .settings_with_prefix("assembly.")
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|(key, _)| key.ends_with(".bom"))
+            .filter_map(|(_, text)| serde_json::from_str::<Self>(&text).ok())
+            .collect();
+        out.sort_by(|a, b| a.assembly.cmp(&b.assembly));
+        out
     }
 }

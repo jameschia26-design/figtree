@@ -2281,3 +2281,170 @@ pub fn find_transactions(company: &str, period: &str, rows: &[FoundRow]) -> Repo
     }
     report
 }
+
+/// One component line of an assembly (captures p-479, p-480, p-482).
+pub struct BomLine {
+    pub assembly: String,
+    pub assembly_description: String,
+    pub item: String,
+    pub description: String,
+    pub quantity_needed: i64,
+    pub on_hand: i64,
+    pub cost: Cents,
+}
+
+/// `Assembly List` (capture p-479): each assembly and its components.
+pub fn assembly_list(company: &str, rows: &[BomLine]) -> Report {
+    let mut report = Report::new(
+        vec![company.to_string(), "Assembly List".into()],
+        vec![
+            Column {
+                title: "Item ID".into(),
+                width: 14,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Item Description".into(),
+                width: 24,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Component ID".into(),
+                width: 14,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Component Description".into(),
+                width: 26,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Qty Needed".into(),
+                width: 12,
+                align: Align::Right,
+                money: false,
+            },
+        ],
+    );
+    report
+        .titles
+        .push("Filter Criteria includes: Report order is by ID.".into());
+    for row in rows {
+        report.row(vec![
+            Cell::text(row.assembly.clone()),
+            Cell::text(row.assembly_description.clone()),
+            Cell::text(row.item.clone()),
+            Cell::text(row.description.clone()),
+            Cell::text(qty_text(row.quantity_needed)),
+        ]);
+    }
+    if rows.is_empty() {
+        report.note = Some("This report contains no data.".into());
+    }
+    report
+}
+
+/// `Bill of Materials Report` (capture p-480): quantities and the estimate.
+pub fn bill_of_materials(company: &str, as_of: &str, rows: &[BomLine]) -> Report {
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Bill of Materials Report".into(),
+            format!("As of {as_of}"),
+        ],
+        vec![
+            Column {
+                title: "Item ID".into(),
+                width: 16,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Item Description".into(),
+                width: 26,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Qty Needed".into(),
+                width: 12,
+                align: Align::Right,
+                money: false,
+            },
+            Column {
+                title: "Qty on Hand".into(),
+                width: 12,
+                align: Align::Right,
+                money: false,
+            },
+            Column {
+                title: "Est Cost".into(),
+                width: 12,
+                align: Align::Right,
+                money: true,
+            },
+        ],
+    );
+    report.titles.push(
+        "Filter Criteria includes: Report order is by Item ID. Report is printed in Detail Format with shortened descriptions."
+            .into(),
+    );
+    for row in rows {
+        report.row(vec![
+            Cell::text(row.item.clone()),
+            Cell::text(row.description.clone()),
+            Cell::text(qty_text(row.quantity_needed)),
+            Cell::text(qty_text(row.on_hand)),
+            Cell::amount(row.cost),
+        ]);
+    }
+    if rows.is_empty() {
+        report.note = Some("This report contains no data.".into());
+    }
+    report
+}
+
+/// `Component Use List` (capture p-482): each component and where it is used.
+pub fn component_use_list(company: &str, rows: &[BomLine]) -> Report {
+    let mut report = Report::new(
+        vec![company.to_string(), "Component Use List".into()],
+        vec![
+            Column {
+                title: "Component ID\nComponent Description".into(),
+                width: 26,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Assembly ID\nAssembly Description".into(),
+                width: 26,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Qty Required".into(),
+                width: 13,
+                align: Align::Right,
+                money: false,
+            },
+        ],
+    );
+    report
+        .titles
+        .push("Filter Criteria includes: Report order is by Component ID.".into());
+    for row in rows {
+        report.row(vec![
+            Cell::text(format!("{}\n{}", row.item, row.description)),
+            Cell::text(format!("{}\n{}", row.assembly, row.assembly_description)),
+            Cell::text(qty_text(row.quantity_needed)),
+        ]);
+    }
+    if rows.is_empty() {
+        report.note = Some("This report contains no data.".into());
+    }
+    report
+}

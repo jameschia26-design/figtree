@@ -404,6 +404,9 @@ pub enum ReportKind {
     InventoryAdjustmentJournal,
     InventoryProfitability,
     CostOfGoodsJournal,
+    AssemblyList,
+    BillOfMaterialsReport,
+    ComponentUseList,
     FindTransactionsReport,
     JobMasterFileList,
     JobRegister,
@@ -555,6 +558,9 @@ impl ReportKind {
             Self::InventoryAdjustmentJournal => "Inventory Adjustment Journal",
             Self::InventoryProfitability => "Inventory Profitability Report",
             Self::CostOfGoodsJournal => "Cost of Goods Sold Journal",
+            Self::AssemblyList => "Assembly List",
+            Self::BillOfMaterialsReport => "Bill of Materials Report",
+            Self::ComponentUseList => "Component Use List",
             Self::FindTransactionsReport => "Find Transactions Report",
             Self::JobMasterFileList => "Job Master File List",
             Self::JobRegister => "Job Register",
@@ -668,6 +674,12 @@ impl ReportKind {
             Some(Self::InventoryProfitability)
         } else if l == "cost of goods sold journal" {
             Some(Self::CostOfGoodsJournal)
+        } else if l == "assembly list" {
+            Some(Self::AssemblyList)
+        } else if l.starts_with("bill of materials") {
+            Some(Self::BillOfMaterialsReport)
+        } else if l == "component use list" {
+            Some(Self::ComponentUseList)
         } else if l == "find transactions report" {
             Some(Self::FindTransactionsReport)
         } else if l == "job master file list" {
@@ -1297,7 +1309,10 @@ impl Shell {
                 Body::TicketList(list) => time_expense::draw_ticket_list(ui, list),
                 Body::FinanceCharge(form) => finance_charges::draw_finance_charges(ui, form),
                 Body::VoidChecks(form) => void_checks::draw_void_checks(ui, form),
-                Body::Assemblies(form) => assemblies::draw_assemblies(ui, form),
+                Body::Assemblies(form) => {
+                    form.load_bill_of_materials(&self.db);
+                    assemblies::draw_assemblies(ui, form)
+                }
                 Body::SelectForPo(filter) => select_for_po::draw_select_for_po(ui, filter),
                 Body::Phases(window) => job_costs::draw_phases(ui, window),
                 Body::PayrollFormulas(window) => payroll_formulas::draw_formulas(ui, window),
@@ -5735,6 +5750,23 @@ impl Shell {
         }
     }
 
+    /// Records an assembly's bill of materials, for tests.
+    pub fn save_bom_for_test(&mut self, assembly: &str, components: &[(&str, &str, &str)]) {
+        let bom = assemblies::BillOfMaterials {
+            assembly: assembly.into(),
+            components: components
+                .iter()
+                .map(|(item, description, quantity)| assemblies::BomComponent {
+                    item: (*item).into(),
+                    description: (*description).into(),
+                    quantity: (*quantity).into(),
+                })
+                .collect(),
+            print_components: false,
+        };
+        bom.store(&self.db).expect("bom");
+    }
+
     /// The saved item's description and sales account, for tests.
     pub fn item_for_test(&self, id: &str) -> (String, String) {
         let description = self
@@ -8734,6 +8766,42 @@ impl Shell {
     }
 
     /// Every stored job, shaped for the job lists and the master file list.
+    /// Every assembly component on file, the way the three assembly listings
+    /// (captures p-479, p-480, p-482) print them.
+    fn bom_lines(&self) -> Vec<figtree_reports::lists::BomLine> {
+        let mut out = Vec::new();
+        for bom in assemblies::BillOfMaterials::all(&self.db) {
+            let assembly_description = self
+                .db
+                .item(&bom.assembly)
+                .map(|item| item.description)
+                .unwrap_or_default();
+            for component in &bom.components {
+                let quantity_needed = quantity_thousandths(&component.quantity);
+                let item = self.db.item(&component.item);
+                let unit_cost = self
+                    .db
+                    .setting(&format!("item.{}.last_unit_cost", component.item))
+                    .ok()
+                    .flatten()
+                    .and_then(|text| figtree_core::money::Cents::from_str_amount(&text).ok())
+                    .unwrap_or(figtree_core::money::Cents::ZERO);
+                out.push(figtree_reports::lists::BomLine {
+                    assembly: bom.assembly.clone(),
+                    assembly_description: assembly_description.clone(),
+                    item: component.item.clone(),
+                    description: component.description.clone(),
+                    quantity_needed,
+                    on_hand: item.map(|item| item.on_hand.thousandths()).unwrap_or(0),
+                    cost: figtree_core::money::Cents::from_cents(
+                        unit_cost.cents() * quantity_needed / 1000,
+                    ),
+                });
+            }
+        }
+        out
+    }
+
     fn job_rows(&self) -> Vec<figtree_reports::job::JobRow> {
         jobs::JobsWindow::load(&self.db)
             .records
@@ -9905,6 +9973,31 @@ impl Shell {
                     &["Item ID", "Description", "Class", "Type", "On Hand"],
                     &rows,
                 ))
+            }
+
+            ReportKind::AssemblyList => {
+                let company = self.db.company_name().unwrap_or_default();
+                Ok(figtree_reports::lists::assembly_list(
+                    &company,
+                    &self.bom_lines(),
+                ))
+            }
+
+            ReportKind::BillOfMaterialsReport => {
+                let company = self.db.company_name().unwrap_or_default();
+                let as_of = figtree_core::arap::Date::today().us_long();
+                Ok(figtree_reports::lists::bill_of_materials(
+                    &company,
+                    &as_of,
+                    &self.bom_lines(),
+                ))
+            }
+
+            ReportKind::ComponentUseList => {
+                let company = self.db.company_name().unwrap_or_default();
+                let mut rows = self.bom_lines();
+                rows.sort_by(|a, b| (&a.item, &a.assembly).cmp(&(&b.item, &b.assembly)));
+                Ok(figtree_reports::lists::component_use_list(&company, &rows))
             }
 
             ReportKind::CostOfGoodsJournal => {

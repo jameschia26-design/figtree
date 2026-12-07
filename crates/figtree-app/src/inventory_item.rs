@@ -39,6 +39,11 @@ pub struct ItemForm {
     pub tab: usize,
     #[serde(skip)]
     pub save_requested: bool,
+    /// The assembly's bill of materials (capture p-541), kept with the item.
+    #[serde(default)]
+    pub bom: Vec<crate::assemblies::BomComponent>,
+    #[serde(default)]
+    pub print_components: bool,
     #[serde(skip)]
     pub message: Option<String>,
 }
@@ -87,6 +92,8 @@ impl ItemForm {
             buyer_id: String::new(),
             tab: 0,
             save_requested: false,
+            bom: Vec::new(),
+            print_components: false,
             message: None,
         }
     }
@@ -110,6 +117,9 @@ impl ItemForm {
         } else {
             form.id = id.to_string();
         }
+        let bom = crate::assemblies::BillOfMaterials::load(db, form.id.trim());
+        form.bom = bom.components;
+        form.print_components = bom.print_components;
         for (field, name) in [
             (&mut form.item_class, "item_class"),
             (&mut form.upc_sku, "upc_sku"),
@@ -155,6 +165,14 @@ impl ItemForm {
         item.description = self.description.trim().to_string();
         item.method = method;
         db.save_item(&item).map_err(|error| error.to_string())?;
+        let bom = crate::assemblies::BillOfMaterials {
+            assembly: self.id.trim().to_string(),
+            components: self.bom.clone(),
+            print_components: self.print_components,
+        };
+        if !bom.components.is_empty() || bom.print_components {
+            bom.store(db)?;
+        }
         for (value, name) in [
             (&self.item_class, "item_class"),
             (&self.upc_sku, "upc_sku"),
@@ -208,7 +226,41 @@ pub fn draw_item(ui: &mut egui::Ui, form: &mut ItemForm) {
             ui.selectable_value(&mut form.tab, index, *tab);
         }
     });
-    if form.tab != 0 {
+    if form.tab == 3 {
+        // Capture p-541: the component grid, Add and Remove, and the tick that
+        // prints components on the invoice.
+        egui::Grid::new("item-bom")
+            .num_columns(3)
+            .striped(true)
+            .show(ui, |ui| {
+                ui.strong("Item ID");
+                ui.strong("Description");
+                ui.strong("Quantity Needed");
+                ui.end_row();
+                let mut remove: Option<usize> = None;
+                for (index, component) in form.bom.iter_mut().enumerate() {
+                    ui.text_edit_singleline(&mut component.item);
+                    ui.text_edit_singleline(&mut component.description);
+                    ui.text_edit_singleline(&mut component.quantity);
+                    ui.end_row();
+                    if ui.small_button("Remove").clicked() {
+                        remove = Some(index);
+                    }
+                    ui.end_row();
+                }
+                if let Some(index) = remove {
+                    form.bom.remove(index);
+                }
+            });
+        if ui.button("Add").clicked() {
+            form.bom.push(crate::assemblies::BomComponent {
+                item: String::new(),
+                description: String::new(),
+                quantity: "0.00".to_string(),
+            });
+        }
+        ui.checkbox(&mut form.print_components, "Print Components on Invoice");
+    } else if form.tab != 0 {
         ui.label(format!("The {} tab is not built yet.", TABS[form.tab]));
     } else {
         egui::Grid::new("item-general")
@@ -305,5 +357,44 @@ mod tests {
         let form = ItemForm::new();
         assert_eq!(form.account_label(""), "<Undefined Account>");
         assert_eq!(form.account_label("4000"), "4000");
+    }
+}
+
+#[cfg(test)]
+mod bom_tests {
+    use super::*;
+    use crate::assemblies::{BillOfMaterials, BomComponent};
+
+    #[test]
+    fn the_bill_of_materials_tab_saves_and_reloads_with_its_item() {
+        let mut db = CompanyDb::open_memory().expect("company");
+        db.create_company(
+            "SYNTHETIC PARITY FIXTURE",
+            &figtree_core::period::PeriodSettings::new(
+                1,
+                figtree_core::period::Period::new(2026, 12),
+            ),
+            true,
+            true,
+        )
+        .expect("create");
+        let mut form = ItemForm::new();
+        form.id = "KIT".into();
+        form.description = "Synthetic assembly".into();
+        form.item_class = "Assembly".into();
+        form.tab = 3;
+        form.bom = vec![BomComponent {
+            item: "WIDGET".into(),
+            description: "Synthetic widget".into(),
+            quantity: "2.00".into(),
+        }];
+        form.print_components = true;
+        form.store(&mut db).expect("store");
+        let kept = BillOfMaterials::load(&db, "KIT");
+        assert_eq!(kept.components.len(), 1);
+        assert_eq!(kept.components[0].quantity, "2.00");
+        assert!(kept.print_components);
+        let reloaded = ItemForm::load(&db, "KIT");
+        assert_eq!(reloaded.bom, form.bom);
     }
 }
