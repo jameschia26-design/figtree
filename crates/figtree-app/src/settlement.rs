@@ -175,6 +175,8 @@ pub struct CashPrompt {
     pub chosen: usize,
     pub ok_requested: bool,
     pub cancel_requested: bool,
+    /// Payroll Entry asks the same question before it opens (capture p-403).
+    pub payroll: bool,
 }
 
 impl CashPrompt {
@@ -185,6 +187,15 @@ impl CashPrompt {
             chosen: 0,
             ok_requested: false,
             cancel_requested: false,
+            payroll: false,
+        }
+    }
+
+    /// The prompt Payroll Entry raises (capture p-403).
+    pub fn for_payroll(accounts: Vec<(String, String)>) -> Self {
+        Self {
+            payroll: true,
+            ..Self::new(Kind::Receipt, accounts)
         }
     }
 

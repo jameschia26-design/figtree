@@ -234,6 +234,36 @@ fn the_register_lists_every_payslip_and_totals_them() {
 }
 
 #[test]
+fn payroll_entry_asks_for_the_cash_account_before_it_opens() {
+    let mut shell = figtree_app::Shell::default();
+    shell.open_payroll_setup_for_test();
+    shell.set_payroll_uen_for_test("202612345K");
+    shell.save_payroll_for_test();
+    let item = figtree_app::MenuItem {
+        text: "Payroll Entry...".into(),
+        greyed: false,
+        popup: false,
+        kind: "item".into(),
+        items: Vec::new(),
+        captured: true,
+        source: String::new(),
+    };
+    assert!(shell.open_menu_item(&item));
+    if shell.notice_for_test().is_some() {
+        shell.press_notice_ok_for_test();
+    }
+    assert_eq!(
+        shell.window_titles(),
+        vec!["Select a Cash Account".to_string()]
+    );
+    shell.choose_cash_account_for_test("1010");
+    assert_eq!(
+        shell.window_titles(),
+        vec![figtree_app::payroll_run::TITLE.to_string()]
+    );
+}
+
+#[test]
 fn the_pay_employees_window_pays_the_ticked_employees() {
     let mut shell = figtree_app::Shell::default();
     let item = figtree_app::MenuItem {
@@ -254,6 +284,13 @@ fn the_pay_employees_window_pays_the_ticked_employees() {
     // The tax service prompt comes first (capture p-402); OK opens the window.
     if shell.notice_for_test().is_some() {
         shell.press_notice_ok_for_test();
+    }
+    if shell
+        .window_titles()
+        .iter()
+        .any(|t| t == "Select a Cash Account")
+    {
+        shell.choose_cash_account_for_test("1010");
     }
     assert_eq!(
         shell.window_titles(),

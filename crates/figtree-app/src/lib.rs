@@ -1048,9 +1048,20 @@ impl Shell {
                 _ => None,
             });
         if let Some((kind, number, description)) = prompted {
+            let payroll = self
+                .windows
+                .iter()
+                .any(|window| matches!(&window.body, Body::CashPrompt(prompt) if prompt.payroll));
             self.windows
                 .retain(|window| !matches!(&window.body, Body::CashPrompt(_)));
-            self.open_settlement_with(kind, number, description);
+            if payroll {
+                let _ = self
+                    .db
+                    .set_setting("payroll.cash_account", &format!("{number}|{description}"));
+                self.open_screen("Payroll Entry");
+            } else {
+                self.open_settlement_with(kind, number, description);
+            }
         }
         // A settlement window lists the party's open documents once a party is
         // typed, the way the reference fills its Apply to Invoices grid.
@@ -1424,6 +1435,20 @@ impl Shell {
             .unwrap_or(0)
     }
 
+    fn payroll_cash_accounts(&self) -> Vec<(String, String)> {
+        self.db
+            .chart()
+            .map(|chart| {
+                chart
+                    .accounts()
+                    .iter()
+                    .filter(|a| a.kind == figtree_core::account::AccountType::Cash)
+                    .map(|a| (a.number.clone(), a.description.clone()))
+                    .collect()
+            })
+            .unwrap_or_default()
+    }
+
     /// Opens the Receipts or Payments window. When the company keeps more than
     /// one cash account the reference asks which one first (capture p-255).
     pub fn open_settlement(&mut self, kind: settlement::Kind) {
@@ -1534,9 +1559,20 @@ impl Shell {
                 _ => None,
             });
         if let Some((kind, number, description)) = prompted {
+            let payroll = self
+                .windows
+                .iter()
+                .any(|window| matches!(&window.body, Body::CashPrompt(prompt) if prompt.payroll));
             self.windows
                 .retain(|window| !matches!(&window.body, Body::CashPrompt(_)));
-            self.open_settlement_with(kind, number, description);
+            if payroll {
+                let _ = self
+                    .db
+                    .set_setting("payroll.cash_account", &format!("{number}|{description}"));
+                self.open_screen("Payroll Entry");
+            } else {
+                self.open_settlement_with(kind, number, description);
+            }
         }
     }
 
@@ -2531,6 +2567,9 @@ impl Shell {
     /// Opens Payroll Entry past its tax-service prompt, for tests and renders.
     pub fn open_payroll_entry_past_prompt_for_test(&mut self) {
         let _ = self.db.set_setting("payroll.tax_service.seen", "1");
+        let _ = self
+            .db
+            .set_setting("payroll.cash_account", "1010|Cash on Hand");
         self.open_screen("Payroll Entry");
     }
 
@@ -3599,6 +3638,26 @@ impl Shell {
             notice::FollowUp::PayrollSetup if yes => self.open_screen("Payroll Setup"),
             notice::FollowUp::PayrollRun if yes => {
                 let _ = self.db.set_setting("payroll.tax_service.seen", "1");
+                if self
+                    .db
+                    .setting("payroll.cash_account")
+                    .ok()
+                    .flatten()
+                    .is_none()
+                {
+                    // The reference asks for the cash account next (p-403).
+                    let cash = self.payroll_cash_accounts();
+                    if !cash.is_empty() {
+                        self.windows.push(OpenWindow {
+                            title: "Select a Cash Account".to_string(),
+                            body: Body::CashPrompt(Box::new(settlement::CashPrompt::for_payroll(
+                                cash,
+                            ))),
+                            open: true,
+                        });
+                        return;
+                    }
+                }
                 self.open_screen("Payroll Entry");
             }
             notice::FollowUp::KeepOpen => {
@@ -6943,6 +7002,31 @@ impl Shell {
                     });
                 }
                 return;
+            }
+            if configured
+                && tax_seen
+                && self
+                    .db
+                    .setting("payroll.cash_account")
+                    .ok()
+                    .flatten()
+                    .is_none()
+            {
+                let cash = self.payroll_cash_accounts();
+                if !cash.is_empty() {
+                    let title = "Select a Cash Account".to_string();
+                    if !self.windows.iter().any(|w| w.title == title && w.open) {
+                        self.windows.push(OpenWindow {
+                            title: title.clone(),
+                            body: Body::CashPrompt(Box::new(settlement::CashPrompt::for_payroll(
+                                cash,
+                            ))),
+                            open: true,
+                        });
+                    }
+                    self.status.message = title;
+                    return;
+                }
             }
             if !configured {
                 // The reference shows its sentence first and hands over to the

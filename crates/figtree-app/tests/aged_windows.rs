@@ -81,6 +81,14 @@ fn a_posted_pay_run_shows_up_in_the_payroll_journal() {
     if shell.notice_for_test().is_some() {
         shell.press_notice_ok_for_test();
     }
+    // Then the cash account question (capture p-403).
+    if shell
+        .window_titles()
+        .iter()
+        .any(|t| t == "Select a Cash Account")
+    {
+        shell.choose_cash_account_for_test("1010");
+    }
     let message = shell.run_payroll_for_test();
     assert!(
         message.starts_with("Paid "),
