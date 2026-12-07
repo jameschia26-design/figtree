@@ -1343,6 +1343,10 @@
   "Reports & Forms/Report Groups": {
    "capture": "p-273-report-groups-selector.png",
    "note": "choosing it opens Select a Report or Form already on Report Groups"
+  },
+  "Reports & Forms/categories": {
+   "capture": "p-271-reports-and-forms-menu.png",
+   "note": "Accounts Receivable, Accounts Payable, Payroll, General Ledger, Financial Statements, Inventory, Jobs, Account Reconciliation, Time/Expense, Company, Crystal Reports and Report Groups each open Select a Report or Form already on that category; account reconciliation also exists in Tasks, where it opens the reconciliation window itself"
   }
  }
 }
