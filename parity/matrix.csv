@@ -1171,10 +1171,10 @@ report:Accounts Receivable/Customer Transaction History,report,vm,Accounts Recei
 report:Accounts Receivable/Invoice Register,report,vm,Accounts Receivable,Invoice Register,built,spec/goldens/invoice-register.json; footer is Total not Report Total
 report:Accounts Receivable/Items Sold to Customers,report,vm,Accounts Receivable,Items Sold to Customers,spec,"Quantity, amount, cost of sales, gross profit, and gross margin of items sold to"
 report:Accounts Receivable/Picklist Report,report,vm,Accounts Receivable,Picklist Report,spec,Items on open sales orders and proposals. Used to pull items to fulfill a sales 
-report:Accounts Receivable/Proposal Register,report,vm,Accounts Receivable,Proposal Register,spec,Proposals and their open or closed status.
+report:Accounts Receivable/Proposal Register,report,vm,Accounts Receivable,Proposal Register,built,"capture p-444: proposal number, date, complete-by date, status, accepted, customer and amount from the saved proposals."
 report:Accounts Receivable/Proposal Report,report,vm,Accounts Receivable,Proposal Report,spec,"Open, accepted proposals showing the proposal amount, previously billed amount, "
 report:Accounts Receivable/Prospect List,report,vm,Accounts Receivable,Prospect List,built,"party_list from lists.rs; layout help-derived, columns and filter line recorded in spec/goldens/master-file-lists.json"
-report:Accounts Receivable/Quote Register,report,vm,Accounts Receivable,Quote Register,spec,"Quote list showing quote date, quote-good-thru date, customer name, and quote am"
+report:Accounts Receivable/Quote Register,report,vm,Accounts Receivable,Quote Register,built,"capture p-447: quote number, date, good-thru date, name and amount from the saved quotes; the captured empty message."
 report:Accounts Receivable/Sales Backorder Report,report,vm,Accounts Receivable,Sales Backorder Report,spec,Items on open sales orders and proposals. Can include drop shipments.
 report:Accounts Payable/1099 Vendor Report,report,vm,Accounts Payable,1099 Vendor Report,spec,1099 vendor information with transaction amounts.
 report:Accounts Payable/Aged Payables,report,vm,Accounts Payable,Aged Payables,built,window opens from the company's own documents; golden in spec/goldens
@@ -1185,7 +1185,7 @@ report:Accounts Payable/Electronic Payment Register,report,vm,Accounts Payable,E
 report:Accounts Payable/Items Purchased from Vendors,report,vm,Accounts Payable,Items Purchased from Vendors,spec,Quantity and amount of items purchased from vendors.
 report:Accounts Payable/Purchase Journal,report,vm,Accounts Payable,Purchase Journal,built,spec/goldens/purchase-journal.json; options window built in modify_report.rs from p-225 with the captured starting filters
 report:Accounts Payable/Purchase Order Journal,report,vm,Accounts Payable,Purchase Order Journal,spec,Purchase orders displayed in journal format (showing debits and credits).
-report:Accounts Payable/Purchase Order Register,report,vm,Accounts Payable,Purchase Order Register,spec,Purchase orders listed with amounts and good-thru date.
+report:Accounts Payable/Purchase Order Register,report,vm,Accounts Payable,Purchase Order Register,built,"capture p-458: PO number, date, good-thru date, vendor and amount from the saved purchase orders."
 report:Accounts Payable/Purchase Order Report,report,vm,Accounts Payable,Purchase Order Report,spec,"Purchase order information including quantity ordered, quantity received, and qu"
 report:Accounts Payable/Vendor Ledgers,report,vm,Accounts Payable,Vendor Ledgers,built,window opens from the company's own documents; golden in spec/goldens
 report:Accounts Payable/Vendor List,report,vm,Accounts Payable,Vendor List,built,spec/goldens/vendor-list.json; figtree_reports::lists::vendor_list

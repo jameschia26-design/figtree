@@ -370,6 +370,9 @@ pub enum ReportKind {
     QuarterlyEarnings,
     InventoryUnitActivity,
     CustomerSalesHistory,
+    QuoteRegister,
+    ProposalRegister,
+    PurchaseOrderRegister,
     EmployeeCompensation,
     VacationSick,
     ExceptionReport,
@@ -444,6 +447,9 @@ impl ReportKind {
             Self::QuarterlyEarnings => "Quarterly Earnings Report",
             Self::InventoryUnitActivity => "Inventory Unit Activity Report",
             Self::CustomerSalesHistory => "Customer Sales History",
+            Self::QuoteRegister => "Quote Register",
+            Self::ProposalRegister => "Proposal Register",
+            Self::PurchaseOrderRegister => "Purchase Order Register",
             Self::EmployeeCompensation => "Employee Compensation Report",
             Self::VacationSick => "Vacation and Sick Time Report",
             Self::ExceptionReport => "Exception Report",
@@ -514,6 +520,9 @@ impl ReportKind {
             "quarterly earnings report" => return Some(Self::QuarterlyEarnings),
             "inventory unit activity report" => return Some(Self::InventoryUnitActivity),
             "customer sales history" => return Some(Self::CustomerSalesHistory),
+            "quote register" => return Some(Self::QuoteRegister),
+            "proposal register" => return Some(Self::ProposalRegister),
+            "purchase order register" => return Some(Self::PurchaseOrderRegister),
             "employee compensation report" => return Some(Self::EmployeeCompensation),
             "vacation and sick time report" => return Some(Self::VacationSick),
             "exception report" => return Some(Self::ExceptionReport),
@@ -8415,6 +8424,75 @@ impl Shell {
                     &entries,
                     year,
                     &monthly,
+                ))
+            }
+            ReportKind::QuoteRegister | ReportKind::ProposalRegister
+            | ReportKind::PurchaseOrderRegister => {
+                let window = orders::OrdersWindow::load(&self.db);
+                let wanted = match kind {
+                    ReportKind::QuoteRegister => orders::OrderKind::Quote,
+                    ReportKind::ProposalRegister => orders::OrderKind::Proposal,
+                    _ => orders::OrderKind::PurchaseOrder,
+                };
+                let mut rows: Vec<Vec<figtree_reports::Cell>> = Vec::new();
+                for order in window.orders.iter().filter(|order| order.kind == wanted) {
+                    let accepted = if order.ticked("Accepted") { "Yes" } else { "No" };
+                    let status = if order.ticked("Closed") { "Closed" } else { "Open" };
+                    let mut cells = vec![
+                        figtree_reports::Cell::text(order.number.clone()),
+                        figtree_reports::Cell::text(order.date.clone()),
+                        figtree_reports::Cell::text(order.second_date.clone()),
+                    ];
+                    if wanted == orders::OrderKind::Proposal {
+                        cells.push(figtree_reports::Cell::text(status));
+                        cells.push(figtree_reports::Cell::text(accepted));
+                    }
+                    cells.push(figtree_reports::Cell::text(order.party.clone()));
+                    cells.push(figtree_reports::Cell::amount(order.total()));
+                    rows.push(cells);
+                }
+                let (title, headers): (&str, Vec<(&str, usize, figtree_reports::Align)>) =
+                    match wanted {
+                        orders::OrderKind::Quote => (
+                            "Quote Register",
+                            vec![
+                                ("Quote No.", 12, figtree_reports::Align::Left),
+                                ("Date", 11, figtree_reports::Align::Left),
+                                ("Good Thru", 11, figtree_reports::Align::Left),
+                                ("Name", 24, figtree_reports::Align::Left),
+                                ("Amount", 13, figtree_reports::Align::Right),
+                            ],
+                        ),
+                        orders::OrderKind::Proposal => (
+                            "Proposal Register",
+                            vec![
+                                ("Proposal No", 12, figtree_reports::Align::Left),
+                                ("Date", 11, figtree_reports::Align::Left),
+                                ("Complete By", 12, figtree_reports::Align::Left),
+                                ("Status", 9, figtree_reports::Align::Left),
+                                ("Accepted?", 10, figtree_reports::Align::Left),
+                                ("Customer", 22, figtree_reports::Align::Left),
+                                ("Amount", 13, figtree_reports::Align::Right),
+                            ],
+                        ),
+                        _ => (
+                            "Purchase Order Register",
+                            vec![
+                                ("PO No", 12, figtree_reports::Align::Left),
+                                ("Date", 11, figtree_reports::Align::Left),
+                                ("Good Thru", 11, figtree_reports::Align::Left),
+                                ("Vendor ID", 18, figtree_reports::Align::Left),
+                                ("Amount", 13, figtree_reports::Align::Right),
+                            ],
+                        ),
+                    };
+                Ok(figtree_reports::lists::order_register(
+                    &company,
+                    title,
+                    &for_period,
+                    "Filter Criteria includes: Report order is by Date.",
+                    &headers,
+                    &rows,
                 ))
             }
             ReportKind::InventoryUnitActivity => {

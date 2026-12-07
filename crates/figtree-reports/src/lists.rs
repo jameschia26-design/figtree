@@ -1382,3 +1382,36 @@ pub fn customer_sales_history(company: &str, period: &str, rows: &[SalesRow]) ->
     ]);
     report
 }
+
+/// A register of saved order documents (captures p-444, p-447, p-458): one line
+/// per document with the columns the reference prints for that kind.
+pub fn order_register(
+    company: &str,
+    title: &str,
+    period: &str,
+    filter: &str,
+    headers: &[(&str, usize, Align)],
+    rows: &[Vec<Cell>],
+) -> Report {
+    let mut columns = Vec::new();
+    for (title, width, align) in headers.iter() {
+        columns.push(Column {
+            title: title.to_string(),
+            width: *width,
+            align: align.clone(),
+            money: *align == Align::Right,
+        });
+    }
+    let mut report = Report::new(
+        vec![company.to_string(), title.to_string(), period.to_string()],
+        columns,
+    );
+    report.titles.push(filter.to_string());
+    for row in rows {
+        report.row(row.clone());
+    }
+    if rows.is_empty() {
+        report.note = Some("This report contains no data.".into());
+    }
+    report
+}

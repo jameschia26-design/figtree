@@ -1023,6 +1023,10 @@
   "notes": "spec/goldens/purchase-journal.json; options window built in modify_report.rs from p-225 with the captured starting filters",
   "status": "built"
  },
+ "report:Accounts Payable/Purchase Order Register": {
+  "notes": "capture p-458: PO number, date, good-thru date, vendor and amount from the saved purchase orders.",
+  "status": "built"
+ },
  "report:Accounts Payable/Vendor Ledgers": {
   "notes": "window opens from the company's own documents; golden in spec/goldens",
   "status": "built"
@@ -1083,8 +1087,16 @@
   "notes": "spec/goldens/invoice-register.json; footer is Total not Report Total",
   "status": "built"
  },
+ "report:Accounts Receivable/Proposal Register": {
+  "notes": "capture p-444: proposal number, date, complete-by date, status, accepted, customer and amount from the saved proposals.",
+  "status": "built"
+ },
  "report:Accounts Receivable/Prospect List": {
   "notes": "party_list from lists.rs; layout help-derived, columns and filter line recorded in spec/goldens/master-file-lists.json",
+  "status": "built"
+ },
+ "report:Accounts Receivable/Quote Register": {
+  "notes": "capture p-447: quote number, date, good-thru date, name and amount from the saved quotes; the captured empty message.",
   "status": "built"
  },
  "report:Company Reports/Audit Trail Report": {
