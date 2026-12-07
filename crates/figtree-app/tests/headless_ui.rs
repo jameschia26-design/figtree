@@ -27,7 +27,7 @@ fn every_navigation_centre_and_the_maintain_windows_draw_without_panicking() {
 
 #[test]
 fn every_new_window_draws_without_panicking() {
-    let opens: [(&str, &str); 14] = [
+    let opens: [(&str, &str); 18] = [
         ("File", "New Company..."),
         ("File", "Open Company..."),
         ("File", "Archive Company..."),
@@ -42,6 +42,10 @@ fn every_new_window_draws_without_panicking() {
         ("Maintain", "Payroll/Set Up Formulas Manually"),
         ("Maintain", "Job Costs/Phases..."),
         ("Maintain", "Job Costs/Cost Codes..."),
+        ("Reports & Forms", "Daily Register..."),
+        ("Reports & Forms", "Internal Accounting Review..."),
+        ("File", "Restore Archive"),
+        ("File", "Open Archived Company..."),
     ];
     for (menu, label) in opens {
         let mut shell = figtree_app::Shell::default();
