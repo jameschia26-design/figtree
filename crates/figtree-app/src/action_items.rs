@@ -7,6 +7,19 @@
 
 use figtree_core::arap::Date;
 
+/// The window's own toolbar, left to right (capture p-34).
+pub const TOOLBAR: [&str; 9] = [
+    "Close",
+    "Print",
+    "Delete",
+    "Recalculate",
+    "Options",
+    "E-mail",
+    "Event",
+    "Alert",
+    "Help",
+];
+
 pub const TABS: [&str; 3] = ["Alerts", "To Do", "Events"];
 
 pub const COLUMNS: [&str; 4] = ["Date", "Entries", "Alert For", "Alert Condition"];
@@ -103,6 +116,11 @@ impl ActionItemsWindow {
 
 pub fn draw_action_items(ui: &mut egui::Ui, window: &mut ActionItemsWindow) {
     ui.horizontal(|ui| {
+        for label in TOOLBAR {
+            let _ = ui.button(label);
+        }
+    });
+    ui.horizontal(|ui| {
         ui.label("Date");
         ui.text_edit_singleline(&mut window.date);
         egui::ComboBox::from_id_salt("action-filter")
@@ -125,10 +143,25 @@ pub fn draw_action_items(ui: &mut egui::Ui, window: &mut ActionItemsWindow) {
     }
     egui::Grid::new("action-items")
         .num_columns(COLUMNS.len())
+        .min_col_width(90.0)
         .striped(true)
         .show(ui, |ui| {
+            // The reference draws a filled heading band above an empty grid
+            // (capture p-34).
             for heading in COLUMNS {
-                ui.strong(heading);
+                let (rect, _) = ui.allocate_exact_size(
+                    egui::vec2(ui.available_width() / COLUMNS.len() as f32, 18.0),
+                    egui::Sense::hover(),
+                );
+                ui.painter()
+                    .rect_filled(rect, 0.0, egui::Color32::from_rgb(0xE8, 0xE8, 0xE8));
+                ui.painter().text(
+                    rect.left_center() + egui::vec2(4.0, 0.0),
+                    egui::Align2::LEFT_CENTER,
+                    heading,
+                    egui::FontId::proportional(13.0),
+                    egui::Color32::BLACK,
+                );
             }
             ui.end_row();
             for row in window.rows() {
@@ -136,6 +169,14 @@ pub fn draw_action_items(ui: &mut egui::Ui, window: &mut ActionItemsWindow) {
                     ui.label(cell);
                 }
                 ui.end_row();
+            }
+            if window.rows().is_empty() {
+                for _ in 0..6 {
+                    for _ in COLUMNS {
+                        let _ = ui.allocate_response(egui::vec2(90.0, 18.0), egui::Sense::hover());
+                    }
+                    ui.end_row();
+                }
             }
         });
 }
