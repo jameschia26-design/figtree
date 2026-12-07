@@ -5012,6 +5012,12 @@ impl Shell {
             return;
         }
         // Reports & Forms > Forms opens the same chooser on one Form Type.
+        // The report designer is its own program and is not built; it must not
+        // open the report chooser in its place.
+        if parent == "Forms" && trim_label(leaf) == "Crystal Report Designer" {
+            self.open_screen(leaf);
+            return;
+        }
         if parent == "Forms" && top == "Reports & Forms" {
             let wanted = match trim_label(leaf) {
                 "Invoices and Packing Slips" => Some("Invoices and Packing Slips"),

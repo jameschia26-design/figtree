@@ -16,9 +16,19 @@ fn the_forms_submenu_lands_on_its_form_type() {
 }
 
 #[test]
-fn an_unlisted_form_entry_still_opens_the_chooser() {
+fn the_report_designer_does_not_open_the_chooser_in_its_place() {
     let mut shell = Shell::default();
     shell.open_screen_with_menu("Reports & Forms", "Forms/Crystal Report Designer...");
+    assert!(shell.window_titles().is_empty());
+}
+
+#[test]
+fn the_order_forms_entry_opens_the_chooser_unfiltered() {
+    let mut shell = Shell::default();
+    shell.open_screen_with_menu(
+        "Reports & Forms",
+        "Forms/Sales Orders, Proposals, and Quotes...",
+    );
     assert_eq!(
         shell.window_titles(),
         vec!["Select a Report or Form".to_string()]

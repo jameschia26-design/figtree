@@ -695,6 +695,14 @@
   "notes": "greyed in the reference, so it stays greyed; capture p-364",
   "status": "built"
  },
+ "menu:Reports & Forms/Forms/Crystal Report Designer...": {
+  "notes": "the reference starts its report designer; Figtree has no designer and deliberately does not substitute the chooser",
+  "status": "gap"
+ },
+ "menu:Reports & Forms/Forms/Sales Orders, Proposals, and Quotes...": {
+  "notes": "opens the Forms tab; the reference's own Form Type for orders has not been captured, so the list is unfiltered",
+  "status": "built"
+ },
  "menu:Reports & Forms/Report Groups...": {
   "notes": "opens Select a Report or Form on the Report Groups category, as capture p-273 shows",
   "status": "built"
