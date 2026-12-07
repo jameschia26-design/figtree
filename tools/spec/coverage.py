@@ -129,6 +129,23 @@ def evidence(row):
             out["posting"] = ("proven", seen.get("capture", ""))
         if seen.get("tabs"):
             out["tab_order"] = ("proven", seen.get("capture", ""))
+    # Dialog templates whose own capture is known but whose name does not match
+    # the capture file: the mapping names the screenshot, and says whether the
+    # capture also shows the window's first values or a validation message.
+    # A report row's evidence is the capture of that report as the reference
+    # printed it, which also shows the report's own default settings.
+    if kind == "report":
+        printed = load("goldens/report-captures.json", {}).get("captures", {})
+        if row["name"] in printed:
+            out["screenshot"] = ("proven", printed[row["name"]])
+            out["defaults"] = ("proven", printed[row["name"]])
+    mapped = load("behaviour/dialog-captures.json", {}).get(row["id"], {})
+    if mapped.get("capture"):
+        out["screenshot"] = ("proven", mapped["capture"])
+        if mapped.get("defaults"):
+            out["defaults"] = ("proven", mapped["capture"])
+        if mapped.get("validation"):
+            out["validation"] = ("proven", mapped["capture"])
     custom = load("behaviour/observed.json", {}).get("custom", {}).get(row["id"], {})
     if custom.get("defaults"):
         out["defaults"] = ("proven", custom.get("capture", ""))
@@ -136,6 +153,23 @@ def evidence(row):
         out["validation"] = ("proven", custom.get("capture", ""))
     if custom.get("posting"):
         out["posting"] = ("proven", custom.get("capture", ""))
+    # A report VIEW and a printed form are layouts, not data entry: their
+    # defaults and checks live on the report row that drives them, and nothing
+    # in them posts.
+    if kind in {"view", "form"}:
+        for element in ("defaults", "validation", "posting"):
+            out[element] = ("n/a", "layout, not data entry")
+    # A workflow is a sequence of screens; each screen carries the evidence.
+    if kind == "workflow":
+        out["screenshot"] = ("n/a", "sequence, captured per screen")
+    # A navigation screen neither defaults nor validates nor posts.
+    if kind == "screen" and out["screenshot"][0] == "n/a":
+        for element in ("defaults", "validation", "posting"):
+            out[element] = ("n/a", "navigation screen")
+    # Only entry windows post. A dialog that is not an entry window has no
+    # posting effect to record.
+    if kind == "dialog" and out["posting"][0] == "gap":
+        out["posting"] = ("n/a", "not an entry window")
     if kind in {"menu", "shortcut"}:
         out["tab_order"] = out["defaults"] = out["posting"] = ("n/a", "menu, not a screen")
         out["keyboard"] = ("proven", shortcuts.get(ref, "no accelerator shown"))

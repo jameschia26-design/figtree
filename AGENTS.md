@@ -105,5 +105,7 @@ what is safe to publish.
   repo, scan the diff for private data: real company names, people, NRIC/FIN
   numbers, `.ptb`/`.DAT` files, captures and secrets. Local commits are fine once work is
   approved.
-- Subagents run only through Pi. Pass these rules on to every delegated agent.
+- Subagents run through Pi; the Google Antigravity CLI (`agy`, via the `agy` pi
+  tool) is also allowed as James approved it. Pass these rules on to every
+  delegated agent, including `agy` tasks.
 - End every task with a short plain-language summary with no jargon.

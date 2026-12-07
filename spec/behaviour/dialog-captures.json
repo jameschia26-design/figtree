@@ -1,0 +1,82 @@
+{
+ "dlg:pawlegacy.dll:176": {
+  "capture": "p-202-inventory-items-window-open.png"
+ },
+ "dlg:pawlegacy.dll:391": {
+  "capture": "p-202-inventory-items-window-open.png"
+ },
+ "dlg:pawlegacy.dll:2437": {
+  "capture": "p-358-archive-company.png"
+ },
+ "dlg:pawlegacy.dll:2439": {
+  "capture": "p-365-open-archived-company.png"
+ },
+ "dlg:pawlegacy.dll:410": {
+  "capture": "p-270-select-for-payment.png"
+ },
+ "dlg:pawlegacy.dll:415": {
+  "capture": "p-34-action-items.png"
+ },
+ "dlg:pawlegacy.dll:428": {
+  "capture": "p-350-select-import-export.png"
+ },
+ "dlg:pawlegacy.dll:430": {
+  "capture": "p-350-select-import-export.png"
+ },
+ "dlg:pawlegacy.dll:667": {
+  "capture": "p-346-data-verification.png"
+ },
+ "dlg:pawlegacy.dll:859": {
+  "capture": "p-206-account-register.png"
+ },
+ "dlg:pawlegacy.dll:861": {
+  "capture": "p-261-find-transactions.png"
+ },
+ "dlg:pawlegacy.dll:8000": {
+  "capture": "p-366-restore-archive.png"
+ },
+ "dlg:pawlegacy.dll:180": {
+  "capture": "p-272-report-styles.png",
+  "defaults": true
+ },
+ "dlg:sppeachw.dll:176": {
+  "capture": "p-202-inventory-items-window-open.png"
+ },
+ "dlg:sppeachw.dll:391": {
+  "capture": "p-202-inventory-items-window-open.png"
+ },
+ "dlg:sppeachw.dll:2437": {
+  "capture": "p-358-archive-company.png"
+ },
+ "dlg:sppeachw.dll:2439": {
+  "capture": "p-365-open-archived-company.png"
+ },
+ "dlg:sppeachw.dll:410": {
+  "capture": "p-270-select-for-payment.png"
+ },
+ "dlg:sppeachw.dll:415": {
+  "capture": "p-34-action-items.png"
+ },
+ "dlg:sppeachw.dll:428": {
+  "capture": "p-350-select-import-export.png"
+ },
+ "dlg:sppeachw.dll:430": {
+  "capture": "p-350-select-import-export.png"
+ },
+ "dlg:sppeachw.dll:667": {
+  "capture": "p-346-data-verification.png"
+ },
+ "dlg:sppeachw.dll:859": {
+  "capture": "p-206-account-register.png"
+ },
+ "dlg:sppeachw.dll:861": {
+  "capture": "p-261-find-transactions.png"
+ },
+ "dlg:sppeachw.dll:8000": {
+  "capture": "p-366-restore-archive.png"
+ },
+ "dlg:sppeachw.dll:180": {
+  "capture": "p-272-report-styles.png",
+  "defaults": true
+ }
+}
