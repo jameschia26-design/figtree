@@ -1,7 +1,7 @@
 {
  "id": "report-styles",
  "window": "Report Styles",
- "source": "capture p-369-report-styles.png (earlier p-272)",
+ "source": "captures p-369-report-styles.png and p-370-report-style-defaults.png (earlier p-272)",
  "status": "built",
  "captured": {
   "toolbar": [
@@ -41,16 +41,36 @@
    "Arial, 9pt, Bold, Black, Western",
    "Arial, 9pt, Black, Western",
    "Arial, 9pt, Bold, Black, Western"
-  ]
+  ],
+  "style_defaults": {
+   "label": "Select a default style for standard reports in each report area",
+   "columns": [
+    "Report Area",
+    "Default Style"
+   ],
+   "rows": [
+    "Accounts Receivable",
+    "Accounts Payable",
+    "Payroll",
+    "General Ledger",
+    "Inventory",
+    "Job Reports",
+    "Account Reconciliation",
+    "Time/Expense Reports",
+    "Company Reports"
+   ],
+   "default": "<Standard> Professional"
+  }
  },
  "built_here": [
   "the toolbar, tabs, style box and the eight rows with their ticks and fonts",
   "Save keeps the style with the company",
-  "the print date starts hidden, as captured"
+  "the print date starts hidden, as captured",
+  "the Style Defaults tab lists the nine captured report areas with their default style"
  ],
  "gaps": [
   "the per-row font button opens nothing",
-  "the Style Defaults tab is not built",
-  "New and Delete do nothing"
+  "New and Delete do nothing",
+  "a default style cannot be changed from this tab"
  ]
 }

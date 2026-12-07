@@ -22,6 +22,21 @@ pub const SECTIONS: [(&str, &str); 8] = [
 
 pub const STANDARD: &str = "<Standard> Professional";
 
+/// The report areas whose default style the second tab lists (capture p-370).
+pub const AREAS: [&str; 9] = [
+    "Accounts Receivable",
+    "Accounts Payable",
+    "Payroll",
+    "General Ledger",
+    "Inventory",
+    "Job Reports",
+    "Account Reconciliation",
+    "Time/Expense Reports",
+    "Company Reports",
+];
+
+pub const DEFAULTS_LABEL: &str = "Select a default style for standard reports in each report area";
+
 /// The window's own toolbar (capture p-368); Delete waits for a saved style.
 pub const TOOLBAR: [&str; 5] = ["Close", "Save", "Delete", "New", "Help"];
 
@@ -139,7 +154,20 @@ pub fn draw_report_styles(ui: &mut egui::Ui, style: &mut ReportStyle) {
                 });
         }
         _ => {
-            ui.label("The style defaults are not built yet.");
+            ui.label(DEFAULTS_LABEL);
+            egui::Grid::new("report-style-defaults")
+                .num_columns(2)
+                .striped(true)
+                .show(ui, |ui| {
+                    ui.strong("Report Area");
+                    ui.strong("Default Style");
+                    ui.end_row();
+                    for area in AREAS {
+                        ui.label(area);
+                        ui.label(style.name.clone());
+                        ui.end_row();
+                    }
+                });
         }
     }
     if let Some(message) = &style.message {
@@ -149,6 +177,13 @@ pub fn draw_report_styles(ui: &mut egui::Ui, style: &mut ReportStyle) {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn the_defaults_tab_lists_the_nine_captured_areas() {
+        assert_eq!(super::AREAS.len(), 9);
+        assert_eq!(super::AREAS[0], "Accounts Receivable");
+        assert_eq!(super::AREAS[8], "Company Reports");
+    }
+
     use super::*;
 
     fn company() -> figtree_store::CompanyDb {

@@ -75,6 +75,10 @@
   "notes": "built: Report Styles toolbar, hidden print date and Filter Setting wording, crates/figtree-app/src/report_styles.rs",
   "status": "captured"
  },
+ "cap:p-370-report-style-defaults.png": {
+  "notes": "built: the Style Defaults tab, crates/figtree-app/src/report_styles.rs",
+  "status": "captured"
+ },
  "dialog:about": {
   "notes": "crates/figtree-app/src/about.rs from capture p-344; vendor name, web address and telephone removed",
   "status": "built"
