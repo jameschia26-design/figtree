@@ -856,18 +856,18 @@
  },
  "pawlegacy.dll:416": {
   "title": "Vendor Defaults",
-  "reachable": false,
-  "reason": "no captured menu, hub tile or window opens this template directly"
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
  },
  "pawlegacy.dll:417": {
   "title": "Customer Defaults",
-  "reachable": false,
-  "reason": "no captured menu, hub tile or window opens this template directly"
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
  },
  "pawlegacy.dll:419": {
   "title": "Job Defaults",
-  "reachable": false,
-  "reason": "no captured menu, hub tile or window opens this template directly"
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
  },
  "pawlegacy.dll:420": {
   "title": "Statement/Invoices Defaults",
@@ -2616,18 +2616,18 @@
  },
  "sppeachw.dll:416": {
   "title": "Vendor Defaults",
-  "reachable": false,
-  "reason": "no captured menu, hub tile or window opens this template directly"
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
  },
  "sppeachw.dll:417": {
   "title": "Customer Defaults",
-  "reachable": false,
-  "reason": "no captured menu, hub tile or window opens this template directly"
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
  },
  "sppeachw.dll:419": {
   "title": "Job Defaults",
-  "reachable": false,
-  "reason": "no captured menu, hub tile or window opens this template directly"
+  "reachable": true,
+  "reason": "a captured menu, hub tile or window title names it"
  },
  "sppeachw.dll:420": {
   "title": "Statement/Invoices Defaults",

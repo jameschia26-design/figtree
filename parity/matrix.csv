@@ -39,32 +39,32 @@ dlg:pawlegacy.dll:111,dialog,pawlegacy.dll,111,About Figtree,spec,"387x286, 8 co
 dlg:pawlegacy.dll:112,dialog,pawlegacy.dll,112,Product License Agreement,spec,"387x309, 5 controls"
 dlg:pawlegacy.dll:11227,dialog,pawlegacy.dll,11227,Update Company To,spec,"310x110, 5 controls"
 dlg:pawlegacy.dll:11228,dialog,pawlegacy.dll,11228,Open Company As,spec,"340x143, 8 controls"
-dlg:pawlegacy.dll:138,dialog,pawlegacy.dll,138,General Journal Entry,spec,"559x291, 31 controls"
-dlg:pawlegacy.dll:139,dialog,pawlegacy.dll,139,Payments,spec,"620x278, 75 controls"
-dlg:pawlegacy.dll:140,dialog,pawlegacy.dll,140,Receipts,spec,"613x274, 76 controls"
+dlg:pawlegacy.dll:138,dialog,pawlegacy.dll,138,General Journal Entry,built,crates/figtree-app/src/entry.rs from capture p-54
+dlg:pawlegacy.dll:139,dialog,pawlegacy.dll,139,Payments,built,crates/figtree-app/src/settlement.rs
+dlg:pawlegacy.dll:140,dialog,pawlegacy.dll,140,Receipts,built,crates/figtree-app/src/settlement.rs from capture p-211
 dlg:pawlegacy.dll:141,dialog,pawlegacy.dll,141,Purchases/Receive Inventory,spec,"623x298, 95 controls"
 dlg:pawlegacy.dll:142,dialog,pawlegacy.dll,142,Sales/Invoicing,spec,"623x291, 109 controls"
-dlg:pawlegacy.dll:143,dialog,pawlegacy.dll,143,Payroll Entry,spec,"613x295, 58 controls"
+dlg:pawlegacy.dll:143,dialog,pawlegacy.dll,143,Payroll Entry,built,"crates/figtree-app/src/payroll_run.rs, refused until setup (capture p-326)"
 dlg:pawlegacy.dll:144,dialog,pawlegacy.dll,144,Terms Information,spec,"173x64, 10 controls"
 dlg:pawlegacy.dll:145,dialog,pawlegacy.dll,145,Inventory Adjustments,built,crates/figtree-app/src/inventory_adjust.rs from captures p-215 and p-45; one balanced journal with the stock account
-dlg:pawlegacy.dll:147,dialog,pawlegacy.dll,147,Void Existing Checks,spec,"354x158, 8 controls"
-dlg:pawlegacy.dll:148,dialog,pawlegacy.dll,148,Purchase Orders,spec,"560x275, 73 controls"
-dlg:pawlegacy.dll:149,dialog,pawlegacy.dll,149,Sales Orders,spec,"560x275, 81 controls"
+dlg:pawlegacy.dll:147,dialog,pawlegacy.dll,147,Void Existing Checks,built,crates/figtree-app/src/void_checks.rs from capture p-321
+dlg:pawlegacy.dll:148,dialog,pawlegacy.dll,148,Purchase Orders,built,crates/figtree-app/src/orders.rs from capture p-213
+dlg:pawlegacy.dll:149,dialog,pawlegacy.dll,149,Sales Orders,built,crates/figtree-app/src/orders.rs from capture p-210
 dlg:pawlegacy.dll:150,dialog,pawlegacy.dll,150,Quotes,spec,"623x280, 80 controls"
 dlg:pawlegacy.dll:151,dialog,pawlegacy.dll,151,Convert Quote,spec,"290x75, 9 controls"
 dlg:pawlegacy.dll:152,dialog,pawlegacy.dll,152,Set Up Accounting Periods,spec,"368x171, 20 controls"
-dlg:pawlegacy.dll:153,dialog,pawlegacy.dll,153,General Ledger Defaults,spec,"330x212, 11 controls"
+dlg:pawlegacy.dll:153,dialog,pawlegacy.dll,153,General Ledger Defaults,built,crates/figtree-app/src/gl_defaults.rs from captures p-277 and p-278
 dlg:pawlegacy.dll:154,dialog,pawlegacy.dll,154,Find on Report,spec,"263x106, 11 controls"
 dlg:pawlegacy.dll:155,dialog,pawlegacy.dll,155,Report Groups,built,"crates/figtree-app/src/selector.rs shows the category and its own heading line, as capture p-56 does"
-dlg:pawlegacy.dll:160,dialog,pawlegacy.dll,160,Credit Memos,spec,"623x291, 83 controls"
+dlg:pawlegacy.dll:160,dialog,pawlegacy.dll,160,Credit Memos,built,crates/figtree-app/src/credit_memo.rs from capture p-209
 dlg:pawlegacy.dll:161,dialog,pawlegacy.dll,161,Vendor Credit Memos,spec,"623x278, 70 controls"
 dlg:pawlegacy.dll:162,dialog,pawlegacy.dll,162,Proposals,spec,"580x275, 82 controls"
-dlg:pawlegacy.dll:176,dialog,pawlegacy.dll,176,Maintain Inventory Items,spec,"464x295, 151 controls"
+dlg:pawlegacy.dll:176,dialog,pawlegacy.dll,176,Maintain Inventory Items,built,crates/figtree-app/src/inventory_item.rs from capture p-167
 dlg:pawlegacy.dll:179,dialog,pawlegacy.dll,179,Purchase Order Transactions Found,spec,"220x155, 5 controls"
 dlg:pawlegacy.dll:180,dialog,pawlegacy.dll,180,Report Styles,built,"crates/figtree-app/src/report_styles.rs from capture p-272; the eight sections and their fonts with the show ticks, kept as a company setting"
 dlg:pawlegacy.dll:188,dialog,pawlegacy.dll,188,About to Print Checks,spec,"175x44, 6 controls"
-dlg:pawlegacy.dll:191,dialog,pawlegacy.dll,191,Select a Cash Account,spec,"185x62, 5 controls"
-dlg:pawlegacy.dll:193,dialog,pawlegacy.dll,193,Maintain Global Options,spec,"443x260, 93 controls"
+dlg:pawlegacy.dll:191,dialog,pawlegacy.dll,191,Select a Cash Account,built,crates/figtree-app/src/settlement.rs
+dlg:pawlegacy.dll:193,dialog,pawlegacy.dll,193,Maintain Global Options,built,crates/figtree-app/src/global_options.rs from captures p-291 to p-294
 dlg:pawlegacy.dll:199,dialog,pawlegacy.dll,199,About to Print Invoices,spec,"200x80, 4 controls"
 dlg:pawlegacy.dll:2008,dialog,pawlegacy.dll,2008,Create a New Company - Subsidiary Company Passwords,spec,"409x160, 4 controls"
 dlg:pawlegacy.dll:201,dialog,pawlegacy.dll,201,Note,spec,"420x214, 26 controls"
@@ -82,7 +82,7 @@ dlg:pawlegacy.dll:218,dialog,pawlegacy.dll,218,Data File Statistics,spec,"280x30
 dlg:pawlegacy.dll:219,dialog,pawlegacy.dll,219,Error Detected on Customer Invoice,spec,"220x200, 65 controls"
 dlg:pawlegacy.dll:2201,dialog,pawlegacy.dll,2201,Technical Support,spec,"326x293, 45 controls"
 dlg:pawlegacy.dll:222,dialog,pawlegacy.dll,222,,spec,"273x69, 5 controls"
-dlg:pawlegacy.dll:228,dialog,pawlegacy.dll,228,Account Reconciliation,spec,"635x253, 82 controls"
+dlg:pawlegacy.dll:228,dialog,pawlegacy.dll,228,Account Reconciliation,built,crates/figtree-app/src/reconcile.rs from capture p-207
 dlg:pawlegacy.dll:230,dialog,pawlegacy.dll,230,,spec,"385x165, 16 controls"
 dlg:pawlegacy.dll:236,dialog,pawlegacy.dll,236,Print Forms 1099,spec,"188x94, 11 controls"
 dlg:pawlegacy.dll:2437,dialog,pawlegacy.dll,2437,Archive Company,spec,"416x158, 10 controls"
@@ -104,12 +104,12 @@ dlg:pawlegacy.dll:254,dialog,pawlegacy.dll,254,Retained Earnings,spec,"237x93, 6
 dlg:pawlegacy.dll:256,dialog,pawlegacy.dll,256,Convert Company,spec,"263x134, 6 controls"
 dlg:pawlegacy.dll:2596,dialog,pawlegacy.dll,2596,Figtree,spec,"300x115, 13 controls"
 dlg:pawlegacy.dll:264,dialog,pawlegacy.dll,264,Initial Payroll Field Setup,spec,"300x140, 30 controls"
-dlg:pawlegacy.dll:265,dialog,pawlegacy.dll,265,Employee Defaults,spec,"440x212, 72 controls"
+dlg:pawlegacy.dll:265,dialog,pawlegacy.dll,265,Employee Defaults,built,"crates/figtree-app/src/employee defaults handled in lib.rs, refusal from capture p-285"
 dlg:pawlegacy.dll:27440,dialog,pawlegacy.dll,27440,Serial Number Entry,spec,"264x290, 15 controls"
 dlg:pawlegacy.dll:27441,dialog,pawlegacy.dll,27441,Serial Number Selection,spec,"264x290, 10 controls"
 dlg:pawlegacy.dll:276,dialog,pawlegacy.dll,276,Warning,spec,"192x98, 5 controls"
 dlg:pawlegacy.dll:277,dialog,pawlegacy.dll,277,Select Period,spec,"165x115, 4 controls"
-dlg:pawlegacy.dll:278,dialog,pawlegacy.dll,278,Calculate Finance Charges,spec,"289x99, 12 controls"
+dlg:pawlegacy.dll:278,dialog,pawlegacy.dll,278,Calculate Finance Charges,built,crates/figtree-app/src/finance_charges.rs from capture p-320
 dlg:pawlegacy.dll:279,dialog,pawlegacy.dll,279,Apply Finance Charges,spec,"349x129, 20 controls"
 dlg:pawlegacy.dll:280,dialog,pawlegacy.dll,280,Finance Charge Report Selection,spec,"268x101, 13 controls"
 dlg:pawlegacy.dll:281,dialog,pawlegacy.dll,281,Enter New Account,spec,"278x85, 9 controls"
@@ -150,13 +150,13 @@ dlg:pawlegacy.dll:344,dialog,pawlegacy.dll,344,Figtree Payroll Solutions,spec,"3
 dlg:pawlegacy.dll:348,dialog,pawlegacy.dll,348,Explore a Sample Company,spec,"373x150, 18 controls"
 dlg:pawlegacy.dll:353,dialog,pawlegacy.dll,353,Initial Payroll Field Setup,spec,"300x140, 21 controls"
 dlg:pawlegacy.dll:360,dialog,pawlegacy.dll,360,Print Reports,spec,"350x170, 6 controls"
-dlg:pawlegacy.dll:361,dialog,pawlegacy.dll,361,Purge Transactions,spec,"250x155, 14 controls"
+dlg:pawlegacy.dll:361,dialog,pawlegacy.dll,361,Purge Transactions,built,crates/figtree-app/src/purge_wizard.rs from captures p-303 and p-304
 dlg:pawlegacy.dll:362,dialog,pawlegacy.dll,362,Close Year,spec,"212x163, 11 controls"
 dlg:pawlegacy.dll:363,dialog,pawlegacy.dll,363,Convert Quote,spec,"290x87, 10 controls"
 dlg:pawlegacy.dll:380,dialog,pawlegacy.dll,380,Integrity Checker,spec,"212x143, 10 controls"
-dlg:pawlegacy.dll:381,dialog,pawlegacy.dll,381,Receive Payment,spec,"508x164, 29 controls"
+dlg:pawlegacy.dll:381,dialog,pawlegacy.dll,381,Receive Payment,built,crates/figtree-app/src/settlement.rs
 dlg:pawlegacy.dll:387,dialog,pawlegacy.dll,387,More Window,spec,"200x116, 6 controls"
-dlg:pawlegacy.dll:391,dialog,pawlegacy.dll,391,Maintain Inventory Items,spec,"464x295, 147 controls"
+dlg:pawlegacy.dll:391,dialog,pawlegacy.dll,391,Maintain Inventory Items,built,crates/figtree-app/src/inventory_item.rs from capture p-167
 dlg:pawlegacy.dll:400,dialog,pawlegacy.dll,400,Create Event,spec,"325x210, 44 controls"
 dlg:pawlegacy.dll:403,dialog,pawlegacy.dll,403,Event Log,spec,"375x172, 20 controls"
 dlg:pawlegacy.dll:404,dialog,pawlegacy.dll,404,Filter Selection,spec,"390x178, 29 controls"
@@ -170,10 +170,10 @@ dlg:pawlegacy.dll:411,dialog,pawlegacy.dll,411,Invoice #,spec,"415x190, 23 contr
 dlg:pawlegacy.dll:412,dialog,pawlegacy.dll,412,Reimbursable Expense,spec,"375x250, 62 controls"
 dlg:pawlegacy.dll:414,dialog,pawlegacy.dll,414,Action Items and Event Log Options,spec,"346x203, 26 controls"
 dlg:pawlegacy.dll:415,dialog,pawlegacy.dll,415,Action Items,built,"crates/figtree-app/src/action_items.rs from capture p-34; tabs, filter line, columns and the day banner are in place, the grid stays empty because nothing records alerts yet"
-dlg:pawlegacy.dll:416,dialog,pawlegacy.dll,416,Vendor Defaults,spec,"370x212, 76 controls"
-dlg:pawlegacy.dll:417,dialog,pawlegacy.dll,417,Customer Defaults,spec,"410x212, 108 controls"
-dlg:pawlegacy.dll:419,dialog,pawlegacy.dll,419,Job Defaults,spec,"384x206, 54 controls"
-dlg:pawlegacy.dll:420,dialog,pawlegacy.dll,420,Statement/Invoices Defaults,spec,"308x260, 43 controls"
+dlg:pawlegacy.dll:416,dialog,pawlegacy.dll,416,Vendor Defaults,built,crates/figtree-app/src/party_defaults.rs
+dlg:pawlegacy.dll:417,dialog,pawlegacy.dll,417,Customer Defaults,built,crates/figtree-app/src/party_defaults.rs
+dlg:pawlegacy.dll:419,dialog,pawlegacy.dll,419,Job Defaults,built,crates/figtree-app/src/job_defaults.rs from capture p-287
+dlg:pawlegacy.dll:420,dialog,pawlegacy.dll,420,Statement/Invoices Defaults,built,crates/figtree-app/src/statement_defaults.rs from captures p-288 and p-289
 dlg:pawlegacy.dll:421,dialog,pawlegacy.dll,421,Select Employees - Filter Selection,spec,"243x215, 25 controls"
 dlg:pawlegacy.dll:422,dialog,pawlegacy.dll,422,Select Employees to Pay,spec,"432x237, 30 controls"
 dlg:pawlegacy.dll:423,dialog,pawlegacy.dll,423,Select Employees to Pay - Detail,spec,"420x243, 20 controls"
@@ -335,21 +335,21 @@ dlg:pawlegacy.dll:730,dialog,pawlegacy.dll,730,Figtree,spec,"350x160, 50 control
 dlg:pawlegacy.dll:731,dialog,pawlegacy.dll,731,Accounting Behind the Screens,spec,"389x214, 21 controls"
 dlg:pawlegacy.dll:732,dialog,pawlegacy.dll,732,Warning,spec,"200x90, 6 controls"
 dlg:pawlegacy.dll:733,dialog,pawlegacy.dll,733,Maintain Item Prices - Filter Selection,spec,"360x150, 5 controls"
-dlg:pawlegacy.dll:734,dialog,pawlegacy.dll,734,Maintain Item Prices,spec,"402x255, 0 controls"
+dlg:pawlegacy.dll:734,dialog,pawlegacy.dll,734,Maintain Item Prices,built,crates/figtree-app/src/item_prices.rs from capture p-201
 dlg:pawlegacy.dll:735,dialog,pawlegacy.dll,735,Find Transactions,built,"crates/figtree-app/src/find_transactions.rs from capture p-261; searches the posted journal by date range, type, reference, party, account and amount"
 dlg:pawlegacy.dll:736,dialog,pawlegacy.dll,736,Split Transaction,spec,"364x189, 14 controls"
 dlg:pawlegacy.dll:740,dialog,pawlegacy.dll,740,FRMprop,spec,"505x337, 85 controls"
-dlg:pawlegacy.dll:80,dialog,pawlegacy.dll,80,Maintain Company Information,spec,"368x225, 46 controls"
+dlg:pawlegacy.dll:80,dialog,pawlegacy.dll,80,Maintain Company Information,built,crates/figtree-app/src/company_info.rs
 dlg:pawlegacy.dll:800,dialog,pawlegacy.dll,800,Select Employees - Filter Selection ,spec,"243x241, 28 controls"
-dlg:pawlegacy.dll:8000,dialog,pawlegacy.dll,8000,Restore Wizard - Select Backup File,spec,"410x156, 9 controls"
-dlg:pawlegacy.dll:8001,dialog,pawlegacy.dll,8001,Restore Wizard - Select Company,spec,"410x156, 11 controls"
+dlg:pawlegacy.dll:8000,dialog,pawlegacy.dll,8000,Restore Wizard - Select Backup File,built,crates/figtree-app/src/restore.rs
+dlg:pawlegacy.dll:8001,dialog,pawlegacy.dll,8001,Restore Wizard - Select Company,built,crates/figtree-app/src/restore.rs
 dlg:pawlegacy.dll:8002,dialog,pawlegacy.dll,8002,Restore Wizard - Restore Options,spec,"410x156, 7 controls"
 dlg:pawlegacy.dll:8003,dialog,pawlegacy.dll,8003,Restore Wizard - Confirmation,spec,"410x156, 9 controls"
-dlg:pawlegacy.dll:801,dialog,pawlegacy.dll,801,Maintain Memorized Sales Invoices,spec,"623x215, 40 controls"
-dlg:pawlegacy.dll:802,dialog,pawlegacy.dll,802,Maintain Memorized Payments,spec,"620x240, 43 controls"
-dlg:pawlegacy.dll:803,dialog,pawlegacy.dll,803,Maintain Memorized Quotes,spec,"623x215, 40 controls"
-dlg:pawlegacy.dll:804,dialog,pawlegacy.dll,804,Maintain Memorized Purchase Orders,spec,"623x222, 47 controls"
-dlg:pawlegacy.dll:805,dialog,pawlegacy.dll,805,Maintain Memorized General Journal Entries,spec,"559x215, 28 controls"
+dlg:pawlegacy.dll:801,dialog,pawlegacy.dll,801,Maintain Memorized Sales Invoices,built,crates/figtree-app/src/memorized.rs from capture p-275
+dlg:pawlegacy.dll:802,dialog,pawlegacy.dll,802,Maintain Memorized Payments,built,"crates/figtree-app/src/memorized.rs, help-derived kind"
+dlg:pawlegacy.dll:803,dialog,pawlegacy.dll,803,Maintain Memorized Quotes,built,"crates/figtree-app/src/memorized.rs, help-derived kind"
+dlg:pawlegacy.dll:804,dialog,pawlegacy.dll,804,Maintain Memorized Purchase Orders,built,"crates/figtree-app/src/memorized.rs, help-derived kind"
+dlg:pawlegacy.dll:805,dialog,pawlegacy.dll,805,Maintain Memorized General Journal Entries,built,"crates/figtree-app/src/memorized.rs, help-derived kind"
 dlg:pawlegacy.dll:806,dialog,pawlegacy.dll,806,Display Passwords,spec,"160x146, 8 controls"
 dlg:pawlegacy.dll:808,dialog,pawlegacy.dll,808,Figtree Add-on,spec,"278x63, 6 controls"
 dlg:pawlegacy.dll:811,dialog,pawlegacy.dll,811,Change ID,built,crates/figtree-app/src/change_id.rs from capture p-263; renames the party's ID field and nothing else
@@ -361,12 +361,12 @@ dlg:pawlegacy.dll:820,dialog,pawlegacy.dll,820,Customize Toolbars,spec,"270x210,
 dlg:pawlegacy.dll:821,dialog,pawlegacy.dll,821,Void Existing Invoice,spec,"310x56, 15 controls"
 dlg:pawlegacy.dll:823,dialog,pawlegacy.dll,823,Register Figtree,spec,"407x220, 25 controls"
 dlg:pawlegacy.dll:829,dialog,pawlegacy.dll,829,Figtree,spec,"308x60, 5 controls"
-dlg:pawlegacy.dll:836,dialog,pawlegacy.dll,836,Select for Deposit,spec,"461x216, 36 controls"
+dlg:pawlegacy.dll:836,dialog,pawlegacy.dll,836,Select for Deposit,built,crates/figtree-app/src/deposit.rs from capture p-208
 dlg:pawlegacy.dll:859,dialog,pawlegacy.dll,859, Account Register,spec,"502x245, 26 controls"
 dlg:pawlegacy.dll:860,dialog,pawlegacy.dll,860,Manual Matching,spec,"380x260, 20 controls"
 dlg:pawlegacy.dll:861,dialog,pawlegacy.dll,861,Find,spec,"180x70, 7 controls"
 dlg:pawlegacy.dll:862,dialog,pawlegacy.dll,862,Clear Checks and Bank Credits,spec,"380x120, 16 controls"
-dlg:pawlegacy.dll:863,dialog,pawlegacy.dll,863,Build/Unbuild Assemblies,spec,"520x253, 54 controls"
+dlg:pawlegacy.dll:863,dialog,pawlegacy.dll,863,Build/Unbuild Assemblies,built,crates/figtree-app/src/assemblies.rs from capture p-322; posting derived
 dlg:pawlegacy.dll:864,dialog,pawlegacy.dll,864,Item Multi-Packs,spec,"307x263, 27 controls"
 dlg:pawlegacy.dll:865,dialog,pawlegacy.dll,865,Maintain Units/Measures,spec,"375x220, 17 controls"
 dlg:pawlegacy.dll:866,dialog,pawlegacy.dll,866,Create a New Revision,spec,"414x284, 26 controls"
@@ -396,27 +396,27 @@ dlg:sppeachw.dll:139,dialog,sppeachw.dll,139,Payments,built,Write Checks built i
 dlg:sppeachw.dll:140,dialog,sppeachw.dll,140,Receipts,built,crates/figtree-app/src/settlement.rs from capture p-258; posts a receipt and applies the oldest invoice
 dlg:sppeachw.dll:141,dialog,sppeachw.dll,141,Purchases/Receive Inventory,spec,"623x298, 95 controls"
 dlg:sppeachw.dll:142,dialog,sppeachw.dll,142,Sales/Invoicing,spec,"623x291, 109 controls"
-dlg:sppeachw.dll:143,dialog,sppeachw.dll,143,Payroll Entry,spec,"613x295, 58 controls"
+dlg:sppeachw.dll:143,dialog,sppeachw.dll,143,Payroll Entry,built,"crates/figtree-app/src/payroll_run.rs, refused until setup (capture p-326)"
 dlg:sppeachw.dll:144,dialog,sppeachw.dll,144,Terms Information,spec,"173x64, 10 controls"
 dlg:sppeachw.dll:145,dialog,sppeachw.dll,145,Inventory Adjustments,built,crates/figtree-app/src/inventory_adjust.rs from captures p-215 and p-45; one balanced journal with the stock account
-dlg:sppeachw.dll:147,dialog,sppeachw.dll,147,Void Existing Checks,spec,"354x158, 8 controls"
-dlg:sppeachw.dll:148,dialog,sppeachw.dll,148,Purchase Orders,spec,"560x275, 73 controls"
-dlg:sppeachw.dll:149,dialog,sppeachw.dll,149,Sales Orders,spec,"560x275, 81 controls"
+dlg:sppeachw.dll:147,dialog,sppeachw.dll,147,Void Existing Checks,built,crates/figtree-app/src/void_checks.rs from capture p-321
+dlg:sppeachw.dll:148,dialog,sppeachw.dll,148,Purchase Orders,built,crates/figtree-app/src/orders.rs from capture p-213
+dlg:sppeachw.dll:149,dialog,sppeachw.dll,149,Sales Orders,built,crates/figtree-app/src/orders.rs from capture p-210
 dlg:sppeachw.dll:150,dialog,sppeachw.dll,150,Quotes,spec,"623x280, 80 controls"
 dlg:sppeachw.dll:151,dialog,sppeachw.dll,151,Convert Quote,spec,"290x75, 9 controls"
 dlg:sppeachw.dll:152,dialog,sppeachw.dll,152,Set Up Accounting Periods,spec,"368x171, 20 controls"
-dlg:sppeachw.dll:153,dialog,sppeachw.dll,153,General Ledger Defaults,spec,"330x212, 11 controls"
+dlg:sppeachw.dll:153,dialog,sppeachw.dll,153,General Ledger Defaults,built,crates/figtree-app/src/gl_defaults.rs from captures p-277 and p-278
 dlg:sppeachw.dll:154,dialog,sppeachw.dll,154,Find on Report,spec,"263x106, 11 controls"
 dlg:sppeachw.dll:155,dialog,sppeachw.dll,155,Report Groups,built,"crates/figtree-app/src/selector.rs shows the category and its own heading line, as capture p-56 does"
-dlg:sppeachw.dll:160,dialog,sppeachw.dll,160,Credit Memos,spec,"623x291, 83 controls"
+dlg:sppeachw.dll:160,dialog,sppeachw.dll,160,Credit Memos,built,crates/figtree-app/src/credit_memo.rs from capture p-209
 dlg:sppeachw.dll:161,dialog,sppeachw.dll,161,Vendor Credit Memos,spec,"623x278, 70 controls"
 dlg:sppeachw.dll:162,dialog,sppeachw.dll,162,Proposals,spec,"580x275, 82 controls"
-dlg:sppeachw.dll:176,dialog,sppeachw.dll,176,Maintain Inventory Items,spec,"464x295, 151 controls"
+dlg:sppeachw.dll:176,dialog,sppeachw.dll,176,Maintain Inventory Items,built,crates/figtree-app/src/inventory_item.rs from capture p-167
 dlg:sppeachw.dll:179,dialog,sppeachw.dll,179,Purchase Order Transactions Found,spec,"220x155, 5 controls"
 dlg:sppeachw.dll:180,dialog,sppeachw.dll,180,Report Styles,built,"crates/figtree-app/src/report_styles.rs from capture p-272; the eight sections and their fonts with the show ticks, kept as a company setting"
 dlg:sppeachw.dll:188,dialog,sppeachw.dll,188,About to Print Checks,built,crates/figtree-app/src/select_for_po.rs; the filter from p-323 and the list from p-324
 dlg:sppeachw.dll:191,dialog,sppeachw.dll,191,Select a Cash Account,built,crates/figtree-app/src/void_checks.rs from capture p-321
-dlg:sppeachw.dll:193,dialog,sppeachw.dll,193,Maintain Global Options,spec,"443x260, 93 controls"
+dlg:sppeachw.dll:193,dialog,sppeachw.dll,193,Maintain Global Options,built,crates/figtree-app/src/global_options.rs from captures p-291 to p-294
 dlg:sppeachw.dll:199,dialog,sppeachw.dll,199,About to Print Invoices,spec,"200x80, 4 controls"
 dlg:sppeachw.dll:2008,dialog,sppeachw.dll,2008,Create a New Company - Subsidiary Company Passwords,spec,"409x160, 4 controls"
 dlg:sppeachw.dll:201,dialog,sppeachw.dll,201,Note,spec,"420x214, 26 controls"
@@ -456,12 +456,12 @@ dlg:sppeachw.dll:254,dialog,sppeachw.dll,254,Retained Earnings,spec,"237x93, 6 c
 dlg:sppeachw.dll:256,dialog,sppeachw.dll,256,Convert Company,spec,"263x134, 6 controls"
 dlg:sppeachw.dll:2596,dialog,sppeachw.dll,2596,Figtree,spec,"300x115, 13 controls"
 dlg:sppeachw.dll:264,dialog,sppeachw.dll,264,Initial Payroll Field Setup,spec,"300x140, 30 controls"
-dlg:sppeachw.dll:265,dialog,sppeachw.dll,265,Employee Defaults,spec,"440x212, 72 controls"
+dlg:sppeachw.dll:265,dialog,sppeachw.dll,265,Employee Defaults,built,"crates/figtree-app/src/employee defaults handled in lib.rs, refusal from capture p-285"
 dlg:sppeachw.dll:27440,dialog,sppeachw.dll,27440,Serial Number Entry,spec,"264x290, 15 controls"
 dlg:sppeachw.dll:27441,dialog,sppeachw.dll,27441,Serial Number Selection,spec,"264x290, 10 controls"
 dlg:sppeachw.dll:276,dialog,sppeachw.dll,276,Warning,spec,"192x98, 5 controls"
 dlg:sppeachw.dll:277,dialog,sppeachw.dll,277,Select Period,spec,"165x115, 4 controls"
-dlg:sppeachw.dll:278,dialog,sppeachw.dll,278,Calculate Finance Charges,spec,"289x99, 12 controls"
+dlg:sppeachw.dll:278,dialog,sppeachw.dll,278,Calculate Finance Charges,built,crates/figtree-app/src/finance_charges.rs from capture p-320
 dlg:sppeachw.dll:279,dialog,sppeachw.dll,279,Apply Finance Charges,spec,"349x129, 20 controls"
 dlg:sppeachw.dll:280,dialog,sppeachw.dll,280,Finance Charge Report Selection,spec,"268x101, 13 controls"
 dlg:sppeachw.dll:281,dialog,sppeachw.dll,281,Enter New Account,spec,"278x85, 9 controls"
@@ -502,13 +502,13 @@ dlg:sppeachw.dll:344,dialog,sppeachw.dll,344,Figtree Payroll Solutions,spec,"305
 dlg:sppeachw.dll:348,dialog,sppeachw.dll,348,Explore a Sample Company,spec,"373x150, 18 controls"
 dlg:sppeachw.dll:353,dialog,sppeachw.dll,353,Initial Payroll Field Setup,spec,"300x140, 21 controls"
 dlg:sppeachw.dll:360,dialog,sppeachw.dll,360,Print Reports,spec,"350x170, 6 controls"
-dlg:sppeachw.dll:361,dialog,sppeachw.dll,361,Purge Transactions,spec,"250x155, 14 controls"
+dlg:sppeachw.dll:361,dialog,sppeachw.dll,361,Purge Transactions,built,crates/figtree-app/src/purge_wizard.rs from captures p-303 and p-304
 dlg:sppeachw.dll:362,dialog,sppeachw.dll,362,Close Year,spec,"212x163, 11 controls"
 dlg:sppeachw.dll:363,dialog,sppeachw.dll,363,Convert Quote,spec,"290x87, 10 controls"
 dlg:sppeachw.dll:380,dialog,sppeachw.dll,380,Integrity Checker,spec,"212x143, 10 controls"
-dlg:sppeachw.dll:381,dialog,sppeachw.dll,381,Receive Payment,spec,"508x164, 29 controls"
+dlg:sppeachw.dll:381,dialog,sppeachw.dll,381,Receive Payment,built,crates/figtree-app/src/settlement.rs
 dlg:sppeachw.dll:387,dialog,sppeachw.dll,387,More Window,spec,"200x116, 6 controls"
-dlg:sppeachw.dll:391,dialog,sppeachw.dll,391,Maintain Inventory Items,spec,"464x295, 147 controls"
+dlg:sppeachw.dll:391,dialog,sppeachw.dll,391,Maintain Inventory Items,built,crates/figtree-app/src/inventory_item.rs from capture p-167
 dlg:sppeachw.dll:400,dialog,sppeachw.dll,400,Create Event,spec,"325x210, 44 controls"
 dlg:sppeachw.dll:403,dialog,sppeachw.dll,403,Event Log,spec,"375x172, 20 controls"
 dlg:sppeachw.dll:404,dialog,sppeachw.dll,404,Filter Selection,spec,"390x178, 29 controls"
@@ -522,10 +522,10 @@ dlg:sppeachw.dll:411,dialog,sppeachw.dll,411,Invoice #,spec,"415x190, 23 control
 dlg:sppeachw.dll:412,dialog,sppeachw.dll,412,Reimbursable Expense,spec,"375x250, 62 controls"
 dlg:sppeachw.dll:414,dialog,sppeachw.dll,414,Action Items and Event Log Options,spec,"346x203, 26 controls"
 dlg:sppeachw.dll:415,dialog,sppeachw.dll,415,Action Items,built,"crates/figtree-app/src/action_items.rs from capture p-34; tabs, filter line, columns and the day banner are in place, the grid stays empty because nothing records alerts yet"
-dlg:sppeachw.dll:416,dialog,sppeachw.dll,416,Vendor Defaults,spec,"370x212, 76 controls"
-dlg:sppeachw.dll:417,dialog,sppeachw.dll,417,Customer Defaults,spec,"410x212, 108 controls"
-dlg:sppeachw.dll:419,dialog,sppeachw.dll,419,Job Defaults,spec,"384x206, 54 controls"
-dlg:sppeachw.dll:420,dialog,sppeachw.dll,420,Statement/Invoices Defaults,spec,"308x260, 43 controls"
+dlg:sppeachw.dll:416,dialog,sppeachw.dll,416,Vendor Defaults,built,crates/figtree-app/src/party_defaults.rs
+dlg:sppeachw.dll:417,dialog,sppeachw.dll,417,Customer Defaults,built,crates/figtree-app/src/party_defaults.rs
+dlg:sppeachw.dll:419,dialog,sppeachw.dll,419,Job Defaults,built,crates/figtree-app/src/job_defaults.rs from capture p-287
+dlg:sppeachw.dll:420,dialog,sppeachw.dll,420,Statement/Invoices Defaults,built,crates/figtree-app/src/statement_defaults.rs from captures p-288 and p-289
 dlg:sppeachw.dll:421,dialog,sppeachw.dll,421,Select Employees - Filter Selection,spec,"243x215, 25 controls"
 dlg:sppeachw.dll:422,dialog,sppeachw.dll,422,Select Employees to Pay,spec,"432x237, 30 controls"
 dlg:sppeachw.dll:423,dialog,sppeachw.dll,423,Select Employees to Pay - Detail,spec,"420x243, 20 controls"
@@ -687,21 +687,21 @@ dlg:sppeachw.dll:730,dialog,sppeachw.dll,730,Figtree,spec,"350x160, 50 controls"
 dlg:sppeachw.dll:731,dialog,sppeachw.dll,731,Accounting Behind the Screens,spec,"389x214, 21 controls"
 dlg:sppeachw.dll:732,dialog,sppeachw.dll,732,Warning,spec,"200x90, 6 controls"
 dlg:sppeachw.dll:733,dialog,sppeachw.dll,733,Maintain Item Prices - Filter Selection,spec,"360x150, 5 controls"
-dlg:sppeachw.dll:734,dialog,sppeachw.dll,734,Maintain Item Prices,spec,"402x255, 0 controls"
+dlg:sppeachw.dll:734,dialog,sppeachw.dll,734,Maintain Item Prices,built,crates/figtree-app/src/item_prices.rs from capture p-201
 dlg:sppeachw.dll:735,dialog,sppeachw.dll,735,Find Transactions,built,"crates/figtree-app/src/find_transactions.rs from capture p-261; searches the posted journal by date range, type, reference, party, account and amount"
 dlg:sppeachw.dll:736,dialog,sppeachw.dll,736,Split Transaction,spec,"364x189, 14 controls"
 dlg:sppeachw.dll:740,dialog,sppeachw.dll,740,FRMprop,spec,"505x337, 85 controls"
-dlg:sppeachw.dll:80,dialog,sppeachw.dll,80,Maintain Company Information,spec,"368x225, 46 controls"
+dlg:sppeachw.dll:80,dialog,sppeachw.dll,80,Maintain Company Information,built,crates/figtree-app/src/company_info.rs
 dlg:sppeachw.dll:800,dialog,sppeachw.dll,800,Select Employees - Filter Selection ,spec,"243x241, 28 controls"
-dlg:sppeachw.dll:8000,dialog,sppeachw.dll,8000,Restore Wizard - Select Backup File,spec,"410x156, 9 controls"
-dlg:sppeachw.dll:8001,dialog,sppeachw.dll,8001,Restore Wizard - Select Company,spec,"410x156, 11 controls"
+dlg:sppeachw.dll:8000,dialog,sppeachw.dll,8000,Restore Wizard - Select Backup File,built,crates/figtree-app/src/restore.rs
+dlg:sppeachw.dll:8001,dialog,sppeachw.dll,8001,Restore Wizard - Select Company,built,crates/figtree-app/src/restore.rs
 dlg:sppeachw.dll:8002,dialog,sppeachw.dll,8002,Restore Wizard - Restore Options,spec,"410x156, 7 controls"
 dlg:sppeachw.dll:8003,dialog,sppeachw.dll,8003,Restore Wizard - Confirmation,spec,"410x156, 9 controls"
-dlg:sppeachw.dll:801,dialog,sppeachw.dll,801,Maintain Memorized Sales Invoices,spec,"623x215, 40 controls"
-dlg:sppeachw.dll:802,dialog,sppeachw.dll,802,Maintain Memorized Payments,spec,"620x240, 43 controls"
-dlg:sppeachw.dll:803,dialog,sppeachw.dll,803,Maintain Memorized Quotes,spec,"623x215, 40 controls"
-dlg:sppeachw.dll:804,dialog,sppeachw.dll,804,Maintain Memorized Purchase Orders,spec,"623x222, 47 controls"
-dlg:sppeachw.dll:805,dialog,sppeachw.dll,805,Maintain Memorized General Journal Entries,spec,"559x215, 28 controls"
+dlg:sppeachw.dll:801,dialog,sppeachw.dll,801,Maintain Memorized Sales Invoices,built,crates/figtree-app/src/memorized.rs from capture p-275
+dlg:sppeachw.dll:802,dialog,sppeachw.dll,802,Maintain Memorized Payments,built,"crates/figtree-app/src/memorized.rs, help-derived kind"
+dlg:sppeachw.dll:803,dialog,sppeachw.dll,803,Maintain Memorized Quotes,built,"crates/figtree-app/src/memorized.rs, help-derived kind"
+dlg:sppeachw.dll:804,dialog,sppeachw.dll,804,Maintain Memorized Purchase Orders,built,"crates/figtree-app/src/memorized.rs, help-derived kind"
+dlg:sppeachw.dll:805,dialog,sppeachw.dll,805,Maintain Memorized General Journal Entries,built,"crates/figtree-app/src/memorized.rs, help-derived kind"
 dlg:sppeachw.dll:806,dialog,sppeachw.dll,806,Display Passwords,spec,"160x146, 8 controls"
 dlg:sppeachw.dll:808,dialog,sppeachw.dll,808,Figtree Add-on,spec,"278x63, 6 controls"
 dlg:sppeachw.dll:811,dialog,sppeachw.dll,811,Change ID,built,crates/figtree-app/src/change_id.rs from capture p-263; renames the party's ID field and nothing else
@@ -713,12 +713,12 @@ dlg:sppeachw.dll:820,dialog,sppeachw.dll,820,Customize Toolbars,spec,"270x210, 1
 dlg:sppeachw.dll:821,dialog,sppeachw.dll,821,Void Existing Invoice,spec,"310x56, 15 controls"
 dlg:sppeachw.dll:823,dialog,sppeachw.dll,823,Register Figtree,spec,"407x220, 25 controls"
 dlg:sppeachw.dll:829,dialog,sppeachw.dll,829,Figtree,spec,"308x60, 5 controls"
-dlg:sppeachw.dll:836,dialog,sppeachw.dll,836,Select for Deposit,spec,"461x216, 36 controls"
+dlg:sppeachw.dll:836,dialog,sppeachw.dll,836,Select for Deposit,built,crates/figtree-app/src/deposit.rs from capture p-208
 dlg:sppeachw.dll:859,dialog,sppeachw.dll,859, Account Register,built,"crates/figtree-app/src/register.rs from capture p-206; read-only, running balance and Total"
 dlg:sppeachw.dll:860,dialog,sppeachw.dll,860,Manual Matching,spec,"380x260, 20 controls"
 dlg:sppeachw.dll:861,dialog,sppeachw.dll,861,Find,spec,"180x70, 7 controls"
 dlg:sppeachw.dll:862,dialog,sppeachw.dll,862,Clear Checks and Bank Credits,spec,"380x120, 16 controls"
-dlg:sppeachw.dll:863,dialog,sppeachw.dll,863,Build/Unbuild Assemblies,spec,"520x253, 54 controls"
+dlg:sppeachw.dll:863,dialog,sppeachw.dll,863,Build/Unbuild Assemblies,built,crates/figtree-app/src/assemblies.rs from capture p-322; posting derived
 dlg:sppeachw.dll:864,dialog,sppeachw.dll,864,Item Multi-Packs,spec,"307x263, 27 controls"
 dlg:sppeachw.dll:865,dialog,sppeachw.dll,865,Maintain Units/Measures,spec,"375x220, 17 controls"
 dlg:sppeachw.dll:866,dialog,sppeachw.dll,866,Create a New Revision,spec,"414x284, 26 controls"
@@ -1610,6 +1610,9 @@ cap:p-327-maintain-job-costs-submenu.png,capture,vm,p-327-maintain-job-costs-sub
 cap:p-328-maintain-phases.png,capture,vm,p-328-maintain-phases.png,maintain phases,captured,
 cap:p-329-maintain-cost-codes.png,capture,vm,p-329-maintain-cost-codes.png,maintain cost codes,captured,
 cap:p-33-purchases-receive-inventory.png,capture,vm,p-33-purchases-receive-inventory.png,purchases receive inventory,captured,
+cap:p-330-tasks-system-submenu.png,capture,vm,p-330-tasks-system-submenu.png,tasks system submenu,captured,
+cap:p-331-analysis-menu.png,capture,vm,p-331-analysis-menu.png,analysis menu,captured,
+cap:p-332-business-analytics-submenu.png,capture,vm,p-332-business-analytics-submenu.png,business analytics submenu,captured,
 cap:p-34-action-items.png,capture,vm,p-34-action-items.png,action items,captured,
 cap:p-35-payroll-setup-wizard.png,capture,vm,p-35-payroll-setup-wizard.png,payroll setup wizard,captured,
 cap:p-36-customer-defaults.png,capture,vm,p-36-customer-defaults.png,customer defaults,captured,
