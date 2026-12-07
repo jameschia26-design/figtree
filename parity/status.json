@@ -506,5 +506,9 @@
  "dialog:retired-service-notice": {
   "status": "built",
   "notes": "crates/figtree-app/src/notice.rs from capture p-325, shown from spec list RETIRED_SERVICES in lib.rs"
+ },
+ "dialog:payroll-entry-needs-setup": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/notice.rs from capture p-326; OK hands over to crates/figtree-app/src/payroll_setup.rs"
  }
 }

@@ -2689,7 +2689,7 @@ impl Shell {
     pub fn answer_notice(&mut self, index: usize) {
         let (yes, follow_up) = match &mut self.windows[index].body {
             Body::Notice(notice) => {
-                let yes = notice.yes_requested;
+                let yes = notice.yes_requested || notice.ok_requested;
                 notice.yes_requested = false;
                 notice.no_requested = false;
                 notice.ok_requested = false;
@@ -5099,19 +5099,14 @@ impl Shell {
                 .map(|value| !value.trim().is_empty())
                 .unwrap_or(false);
             if !configured {
+                // The reference shows its sentence first and hands over to the
+                // wizard when OK is pressed (capture p-326).
                 self.status.message = PAYROLL_SETUP_REFUSAL.to_string();
-                let mut wizard = payroll_setup::Wizard::new();
-                if let Ok(info) = self.db.info() {
-                    wizard.period = (info.current_year, u32::from(info.current_month));
-                }
-                if !self
-                    .windows
-                    .iter()
-                    .any(|w| w.title == "Payroll Setup Wizard" && w.open)
-                {
+                let title = "Figtree Accounting".to_string();
+                if !self.windows.iter().any(|w| w.title == title && w.open) {
                     self.windows.push(OpenWindow {
-                        title: "Payroll Setup Wizard".to_string(),
-                        body: Body::PayrollSetup(Box::new(wizard)),
+                        title: title.clone(),
+                        body: Body::Notice(Box::new(notice::Notice::payroll_not_set_up_run())),
                         open: true,
                     });
                 }

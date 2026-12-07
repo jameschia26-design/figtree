@@ -1,0 +1,11 @@
+{
+ "source": "Payroll Entry refusal captured from the offline reference",
+ "capture": "p-326-payroll-entry-needs-setup.png",
+ "title": "Figtree Accounting",
+ "text": "You cannot run payroll until you complete the Payroll Set Up Wizard. Click OK to continue setting up payroll.",
+ "buttons": [
+  "OK"
+ ],
+ "then": "pressing OK opens the Payroll Setup Wizard",
+ "posting": "none"
+}

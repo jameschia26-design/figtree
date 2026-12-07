@@ -21,6 +21,8 @@ pub struct Notice {
     /// button (capture p-325).
     pub retired: bool,
     pub do_not_show: bool,
+    /// Some notices carry a single OK instead of Yes and No.
+    pub ok_only: bool,
 }
 
 impl Notice {
@@ -34,6 +36,19 @@ impl Notice {
             ok_requested: false,
             retired: false,
             do_not_show: false,
+            ok_only: false,
+        }
+    }
+
+    /// Payroll Entry before the setup wizard has been run (capture p-326).
+    pub fn payroll_not_set_up_run() -> Self {
+        Self {
+            ok_only: true,
+            ..Self::new(
+                "Figtree Accounting",
+                "You cannot run payroll until you complete the Payroll Set Up Wizard. Click OK to continue setting up payroll.",
+                FollowUp::PayrollSetup,
+            )
         }
     }
 
