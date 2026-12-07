@@ -1457,13 +1457,7 @@ impl Shell {
         self.handle_modify_report_links();
         self.handle_columns_editor();
         self.raise_crystal_notice();
-        let settlement_close = self.windows.iter().position(|window| match &window.body {
-            Body::Settlement(form) => form.close_requested,
-            _ => false,
-        });
-        if let Some(index) = settlement_close {
-            self.windows[index].open = false;
-        }
+        self.handle_settlement_close();
         // The cash account prompt hands over to the entry window on OK.
         let prompted: Option<(settlement::Kind, String, String)> =
             self.windows.iter().find_map(|window| match &window.body {
@@ -2103,6 +2097,23 @@ impl Shell {
     }
 
     /// Answers OK on the cash account prompt, choosing the account by number.
+    /// Presses the Payments window's Close button, for tests.
+    pub fn press_settlement_close_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::Settlement(form) = &mut window.body {
+                form.close_requested = true;
+            }
+        }
+        self.handle_settlement_close();
+    }
+
+    /// Whether the Payments window is still open, for tests.
+    pub fn settlement_open_for_test(&self) -> bool {
+        self.windows
+            .iter()
+            .any(|window| matches!(&window.body, Body::Settlement(_)) && window.open)
+    }
+
     pub fn set_settlement_party_for_test(&mut self, code: &str) {
         for window in &mut self.windows {
             if let Body::Settlement(form) = &mut window.body {
@@ -4476,6 +4487,15 @@ impl Shell {
                     });
                 }
                 self.status.message = title;
+            }
+            notice::FollowUp::SettlementUnsaved(target) => {
+                if let Some(window) = self.windows.get_mut(target) {
+                    window.open = false;
+                }
+                if yes {
+                    // Saving from the prompt posts the payment.
+                    self.save_settlement(target);
+                }
             }
             notice::FollowUp::Unsaved(target) => {
                 if yes {
@@ -7389,6 +7409,45 @@ impl Shell {
                     self.open_screen(label);
                 }
             });
+    }
+
+    /// The Payments window's Close: an untouched window shuts, a typed one
+    /// asks first (capture p-570).
+    pub fn handle_settlement_close(&mut self) {
+        let Some(index) = self.windows.iter().position(|window| match &window.body {
+            Body::Settlement(form) => form.close_requested,
+            _ => false,
+        }) else {
+            return;
+        };
+        let dirty = match &self.windows[index].body {
+            Body::Settlement(form) => {
+                !form.party.trim().is_empty()
+                    || !form.amount.trim().is_empty()
+                    || !form.reference.trim().is_empty()
+                    || !form.check_number.trim().is_empty()
+                    || !form.memo.trim().is_empty()
+                    || !form.open.is_empty()
+            }
+            _ => false,
+        };
+        if let Body::Settlement(form) = &mut self.windows[index].body {
+            form.close_requested = false;
+        }
+        if dirty {
+            if !self.windows.iter().any(|window| {
+                matches!(&window.body, Body::Notice(notice)
+                    if notice.follow_up == notice::FollowUp::SettlementUnsaved(index))
+            }) {
+                self.windows.push(OpenWindow {
+                    title: "Figtree Accounting".to_string(),
+                    body: Body::Notice(Box::new(notice::Notice::settlement_unsaved(index))),
+                    open: true,
+                });
+            }
+        } else {
+            self.windows[index].open = false;
+        }
     }
 
     fn menu_bar(&mut self, ui: &mut egui::Ui) {

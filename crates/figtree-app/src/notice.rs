@@ -9,6 +9,9 @@ pub enum FollowUp {
     PayrollSetup,
     /// The window index whose unsaved record is being asked about.
     Unsaved(usize),
+    /// The Payments or Receipts window whose typed transaction is unsaved
+    /// (capture p-570).
+    SettlementUnsaved(usize),
     /// Open Archived Company asked first whether the open company may close.
     OpenArchive,
     /// The tax service prompt's OK opens Payroll Entry (capture p-402).
@@ -98,6 +101,15 @@ impl Notice {
                 FollowUp::KeepOpen,
             )
         }
+    }
+
+    /// Closing a payment that was typed but not saved (capture p-570).
+    pub fn settlement_unsaved(window: usize) -> Self {
+        Self::new(
+            "Figtree Accounting",
+            "The transaction edited has been changed. Do you want to save it?",
+            FollowUp::SettlementUnsaved(window),
+        )
     }
 
     /// Closing a record that was typed but not saved (capture p-340).
