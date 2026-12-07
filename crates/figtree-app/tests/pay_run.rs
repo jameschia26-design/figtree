@@ -255,7 +255,10 @@ fn the_pay_employees_window_pays_the_ticked_employees() {
     if shell.notice_for_test().is_some() {
         shell.press_notice_ok_for_test();
     }
-    assert_eq!(shell.window_titles(), vec!["Pay Employees".to_string()]);
+    assert_eq!(
+        shell.window_titles(),
+        vec![figtree_app::payroll_run::TITLE.to_string()]
+    );
     shell.set_pay_run_date_for_test("12/31/26");
     let message = shell.run_payroll_for_test();
     assert!(message.contains("Paid"), "message reads {message:?}");

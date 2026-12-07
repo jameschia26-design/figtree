@@ -357,46 +357,162 @@ impl PayRunForm {
     }
 }
 
-/// Draws the Pay Employees window.
+/// The window's toolbar, left to right (capture p-404).
+pub const TOOLBAR: [&str; 12] = [
+    "Close", "New", "List", "Save", "Print", "Delete", "Jobs", "Journal", "Event", "Reports",
+    "Attach", "Help",
+];
+
+pub const TITLE: &str = "Payroll Entry";
+pub const ADD_PAY_TYPE: &str = "Add another pay type";
+pub const CHANGE_ORDER: &str = "Change order of payroll fields";
+pub const UNCALCULATED: &str = "Uncalculated";
+
+/// Draws the Payroll Entry window in the reference's arrangement (p-404). The
+/// reference pays one employee per window; Figtree keeps its tick list inside
+/// the Salary Amounts area so a period can still be run in one pass, which is
+/// a declared difference.
 pub fn draw_pay_run(ui: &mut egui::Ui, form: &mut PayRunForm) {
+    ui.set_max_width(790.0);
     ui.horizontal(|ui| {
-        ui.label("Pay through date:");
-        ui.add(egui::TextEdit::singleline(&mut form.date).desired_width(90.0));
-        ui.label("Reference:");
-        ui.add(egui::TextEdit::singleline(&mut form.reference).desired_width(100.0));
-    });
-    ui.separator();
-    egui::Grid::new("pay-employees")
-        .striped(true)
-        .show(ui, |ui| {
-            ui.strong("Pay");
-            ui.strong("ID");
-            ui.strong("Employee");
-            ui.strong("Gross");
-            ui.end_row();
-            for (_, code, name, _, wage, pay) in form.employees.iter_mut() {
-                ui.checkbox(pay, "");
-                ui.label(code.as_str());
-                ui.label(name.as_str());
-                ui.label(wage.display());
-                ui.end_row();
-            }
-        });
-    ui.separator();
-    let preview = form.preview();
-    egui::Grid::new("pay-preview").show(ui, |ui| {
-        for (label, amount) in [
-            ("Gross", preview.gross),
-            ("Employee CPF", preview.employee_cpf),
-            ("Employer CPF", preview.employer_cpf),
-            ("SDL", preview.sdl),
-            ("SHG", preview.shg_employee),
-            ("Net pay", preview.net_pay),
-        ] {
-            ui.label(label);
-            ui.label(amount.display());
-            ui.end_row();
+        for label in TOOLBAR {
+            let _ = ui.button(label);
         }
+    });
+    ui.horizontal(|ui| {
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            let _ = ui.button(">");
+            let _ = ui.button("<");
+            ui.heading(TITLE);
+        });
+    });
+    ui.horizontal_top(|ui| {
+        ui.vertical(|ui| {
+            ui.set_min_width(430.0);
+            ui.horizontal(|ui| {
+                ui.label("Employee ID:");
+                let selected_label = form
+                    .employees
+                    .iter()
+                    .find(|e| e.5)
+                    .map(|e| format!("{} - {}", e.1, e.2))
+                    .unwrap_or_default();
+                let rows: Vec<(usize, String, bool)> = form
+                    .employees
+                    .iter()
+                    .enumerate()
+                    .map(|(index, e)| (index, format!("{} - {}", e.1, e.2), e.5))
+                    .collect();
+                let mut picked: Option<usize> = None;
+                egui::ComboBox::from_id_salt("pay-employee")
+                    .selected_text(selected_label)
+                    .show_ui(ui, |ui| {
+                        for (index, label, pay) in &rows {
+                            if ui.selectable_label(*pay, label.as_str()).clicked() {
+                                picked = Some(*index);
+                            }
+                        }
+                    });
+                if let Some(index) = picked {
+                    for (position, entry) in form.employees.iter_mut().enumerate() {
+                        entry.5 = position == index;
+                    }
+                }
+            });
+            ui.add_space(6.0);
+            ui.label("Pay to the");
+            ui.label("Order of:");
+        });
+        egui::Frame::group(ui.style()).show(ui, |ui| {
+            ui.vertical(|ui| {
+                egui::Grid::new("pay-head-right")
+                    .num_columns(2)
+                    .show(ui, |ui| {
+                        ui.label("Check Number:");
+                        ui.add(egui::TextEdit::singleline(&mut form.reference).desired_width(90.0));
+                        ui.end_row();
+                        ui.label("Date:");
+                        ui.add(egui::TextEdit::singleline(&mut form.date).desired_width(90.0));
+                        ui.end_row();
+                        ui.label("$");
+                        ui.label(form.preview().gross.display());
+                        ui.end_row();
+                        ui.label("Cash Account");
+                        ui.label("Cash on Hand");
+                        ui.end_row();
+                        ui.label("Cash Account Balance");
+                        ui.label(UNCALCULATED);
+                        ui.end_row();
+                        ui.label("Pay Period Ends");
+                        ui.add(
+                            egui::TextEdit::singleline(&mut form.date.clone()).desired_width(90.0),
+                        );
+                        ui.end_row();
+                        ui.label("Weeks in Pay Period");
+                        ui.label("");
+                        ui.end_row();
+                    });
+            });
+        });
+    });
+    ui.horizontal_top(|ui| {
+        egui::Frame::group(ui.style()).show(ui, |ui| {
+            ui.vertical(|ui| {
+                ui.set_min_width(390.0);
+                ui.label("Salary Amounts");
+                egui::Grid::new("pay-salary")
+                    .num_columns(3)
+                    .striped(true)
+                    .show(ui, |ui| {
+                        ui.strong("Employee");
+                        ui.strong("Salary Fields");
+                        ui.strong("Salary");
+                        ui.end_row();
+                        for (_, code, name, _, wage, pay) in form.employees.iter_mut() {
+                            ui.horizontal(|ui| {
+                                ui.checkbox(pay, code.as_str());
+                                ui.label(name.as_str());
+                            });
+                            ui.label("Regular");
+                            ui.label(wage.display());
+                            ui.end_row();
+                        }
+                    });
+                let _ = ui.link(ADD_PAY_TYPE);
+            });
+        });
+        egui::Frame::group(ui.style()).show(ui, |ui| {
+            ui.vertical(|ui| {
+                ui.set_min_width(300.0);
+                ui.label("Taxes - Benefits - Liabilities");
+                egui::Grid::new("pay-taxes")
+                    .num_columns(3)
+                    .striped(true)
+                    .show(ui, |ui| {
+                        for heading in ["Name", "Amount", "Memo"] {
+                            ui.strong(heading);
+                        }
+                        ui.end_row();
+                        let preview = form.preview();
+                        for (name, amount) in [
+                            ("Employee CPF", preview.employee_cpf),
+                            ("Employer CPF", preview.employer_cpf),
+                            ("SDL", preview.sdl),
+                            ("SHG", preview.shg_employee),
+                        ] {
+                            ui.label(name);
+                            ui.label(amount.display());
+                            ui.label("");
+                            ui.end_row();
+                        }
+                    });
+                let _ = ui.link(CHANGE_ORDER);
+            });
+        });
+    });
+    ui.horizontal(|ui| {
+        ui.label("Gross Pay:");
+        ui.label(form.preview().gross.display());
     });
     if let Some(message) = &form.message {
         ui.colored_label(egui::Color32::from_rgb(0x1c, 0x6b, 0x2f), message);

@@ -5,7 +5,7 @@
 //! Every screen named here has a capture; the images land in out/screens/.
 use figtree_app::Shell;
 
-const SCREENS: [(&str, &str); 14] = [
+const SCREENS: [(&str, &str); 15] = [
     ("Select a Report or Form", "reports"),
     ("Select Import/Export", "import-export"),
     ("Automatic Backup", "auto-backup"),
@@ -19,6 +19,7 @@ const SCREENS: [(&str, &str); 14] = [
     ("Action Items", "action-items"),
     ("Employees/Sales Reps", "maintain-employees"),
     ("Payroll Setup", "payroll-setup"),
+    ("Payroll Entry", "payroll-entry"),
     ("Daily Register", "daily-register"),
 ];
 
@@ -29,6 +30,11 @@ fn render_every_screen() {
     std::fs::create_dir_all(&root).unwrap();
     for (label, name) in SCREENS {
         let mut shell = Shell::default();
+        if name == "payroll-entry" {
+            shell.save_payroll_defaults_for_test();
+            let _ = shell.save_employee_for_test("E010", "Synthetic", "Worker", "3,000.00");
+            shell.open_payroll_entry_past_prompt_for_test();
+        }
         if name == "open-company" {
             // The picker only appears with no company open (capture p-360).
             shell.close_company_for_test();

@@ -2528,6 +2528,12 @@ impl Shell {
         self.status.message = "Select a Report or Form".to_string();
     }
 
+    /// Opens Payroll Entry past its tax-service prompt, for tests and renders.
+    pub fn open_payroll_entry_past_prompt_for_test(&mut self) {
+        let _ = self.db.set_setting("payroll.tax_service.seen", "1");
+        self.open_screen("Payroll Entry");
+    }
+
     /// Switches the open report selector to its Forms tab, for tests.
     pub fn show_forms_tab_for_test(&mut self) {
         for window in &mut self.windows {
@@ -6905,7 +6911,7 @@ impl Shell {
             if self
                 .windows
                 .iter()
-                .any(|w| w.title == "Pay Employees" && w.open)
+                .any(|w| w.title == payroll_run::TITLE && w.open)
             {
                 return;
             }
@@ -6954,11 +6960,11 @@ impl Shell {
             }
             let form = payroll_run::PayRunForm::load(&self.db);
             self.windows.push(OpenWindow {
-                title: "Pay Employees".to_string(),
+                title: payroll_run::TITLE.to_string(),
                 body: Body::PayRun(Box::new(form)),
                 open: true,
             });
-            self.status.message = "Pay Employees".to_string();
+            self.status.message = payroll_run::TITLE.to_string();
             return;
         }
         if plain == "Payroll Setup" || plain == "Payroll" || plain == "Set Up Payroll" {

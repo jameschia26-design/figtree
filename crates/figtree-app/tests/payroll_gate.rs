@@ -20,7 +20,9 @@ fn pay_employees_refuses_until_the_wizard_is_finished() {
     assert_eq!(shell.status_message(), PAYROLL_SETUP_REFUSAL);
     // The sentence comes first; OK is what opens the wizard (capture p-326).
     assert!(shell.notice_for_test().is_some());
-    assert!(!shell.window_titles().contains(&"Pay Employees".to_string()));
+    assert!(!shell
+        .window_titles()
+        .contains(&figtree_app::payroll_run::TITLE.to_string()));
     shell.answer_notice_yes_for_test();
     assert!(shell
         .window_titles()
