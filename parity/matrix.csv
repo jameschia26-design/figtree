@@ -61,7 +61,7 @@ dlg:pawlegacy.dll:161,dialog,pawlegacy.dll,161,Vendor Credit Memos,spec,"623x278
 dlg:pawlegacy.dll:162,dialog,pawlegacy.dll,162,Proposals,spec,"580x275, 82 controls"
 dlg:pawlegacy.dll:176,dialog,pawlegacy.dll,176,Maintain Inventory Items,spec,"464x295, 151 controls"
 dlg:pawlegacy.dll:179,dialog,pawlegacy.dll,179,Purchase Order Transactions Found,spec,"220x155, 5 controls"
-dlg:pawlegacy.dll:180,dialog,pawlegacy.dll,180,Report Styles,spec,"376x228, 16 controls"
+dlg:pawlegacy.dll:180,dialog,pawlegacy.dll,180,Report Styles,built,"crates/figtree-app/src/report_styles.rs from capture p-272; the eight sections and their fonts with the show ticks, kept as a company setting"
 dlg:pawlegacy.dll:188,dialog,pawlegacy.dll,188,About to Print Checks,spec,"175x44, 6 controls"
 dlg:pawlegacy.dll:191,dialog,pawlegacy.dll,191,Select a Cash Account,spec,"185x62, 5 controls"
 dlg:pawlegacy.dll:193,dialog,pawlegacy.dll,193,Maintain Global Options,spec,"443x260, 93 controls"
@@ -413,7 +413,7 @@ dlg:sppeachw.dll:161,dialog,sppeachw.dll,161,Vendor Credit Memos,spec,"623x278, 
 dlg:sppeachw.dll:162,dialog,sppeachw.dll,162,Proposals,spec,"580x275, 82 controls"
 dlg:sppeachw.dll:176,dialog,sppeachw.dll,176,Maintain Inventory Items,spec,"464x295, 151 controls"
 dlg:sppeachw.dll:179,dialog,sppeachw.dll,179,Purchase Order Transactions Found,spec,"220x155, 5 controls"
-dlg:sppeachw.dll:180,dialog,sppeachw.dll,180,Report Styles,spec,"376x228, 16 controls"
+dlg:sppeachw.dll:180,dialog,sppeachw.dll,180,Report Styles,built,"crates/figtree-app/src/report_styles.rs from capture p-272; the eight sections and their fonts with the show ticks, kept as a company setting"
 dlg:sppeachw.dll:188,dialog,sppeachw.dll,188,About to Print Checks,spec,"175x44, 6 controls"
 dlg:sppeachw.dll:191,dialog,sppeachw.dll,191,Select a Cash Account,built,Select a Cash Account prompt raised before Receipts/Payments when the company keeps more than one cash account; wording from capture p-255
 dlg:sppeachw.dll:193,dialog,sppeachw.dll,193,Maintain Global Options,spec,"443x260, 93 controls"
@@ -1545,6 +1545,8 @@ cap:p-268-tasks-system-submenu.png,capture,vm,p-268-tasks-system-submenu.png,tas
 cap:p-269-select-for-payment-filter.png,capture,vm,p-269-select-for-payment-filter.png,select for payment filter,captured,
 cap:p-27-tasks-menu-clean.png,capture,vm,p-27-tasks-menu-clean.png,tasks menu clean,captured,
 cap:p-270-select-for-payment.png,capture,vm,p-270-select-for-payment.png,select for payment,captured,
+cap:p-271-reports-and-forms-menu.png,capture,vm,p-271-reports-and-forms-menu.png,reports and forms menu,captured,
+cap:p-272-report-styles.png,capture,vm,p-272-report-styles.png,report styles,captured,
 cap:p-28-tasks-shipments-submenu.png,capture,vm,p-28-tasks-shipments-submenu.png,tasks shipments submenu,captured,
 cap:p-29-service-obsolescence-nag.png,capture,vm,p-29-service-obsolescence-nag.png,service obsolescence nag,captured,
 cap:p-30-receipts-select-cash-account.png,capture,vm,p-30-receipts-select-cash-account.png,receipts select cash account,captured,

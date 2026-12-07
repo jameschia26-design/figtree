@@ -30,6 +30,7 @@ pub const PAYROLL_SETUP_REFUSAL: &str =
 pub mod payroll_setup;
 pub mod reconcile;
 pub mod register;
+pub mod report_styles;
 pub mod restore;
 pub mod sales_tax_wizard;
 pub mod select_for_payment;
@@ -207,6 +208,7 @@ enum Body {
     Find(Box<find_transactions::FindForm>),
     SystemDate(Box<system_date::SystemDateWindow>),
     SelectForPayment(Box<select_for_payment::SelectForPaymentWindow>),
+    ReportStyles(Box<report_styles::ReportStyle>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -787,6 +789,7 @@ impl Shell {
                     Body::ChangeId(form) => change_id::draw_change_id(ui, form),
                     Body::Find(form) => find_transactions::draw_find(ui, form),
                     Body::SystemDate(window) => system_date::draw_system_date(ui, window),
+                    Body::ReportStyles(style) => report_styles::draw_report_styles(ui, style),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
                             select_for_payment::draw_filter(ui, &mut window.filter);
@@ -1586,6 +1589,13 @@ impl Shell {
             self.save_customer(index);
         }
         self.handle_selector_display();
+        let style_save = self.windows.iter().position(|window| match &window.body {
+            Body::ReportStyles(style) => style.save_requested,
+            _ => false,
+        });
+        if let Some(index) = style_save {
+            self.save_report_style(index);
+        }
         let pay_select = self.windows.iter().position(|window| match &window.body {
             Body::SelectForPayment(form) => form.select_requested,
             _ => false,
@@ -1856,6 +1866,48 @@ impl Shell {
             }
             _ => (0, String::new(), String::new()),
         }
+    }
+
+    /// Saves the Report Styles window into the company's settings.
+    pub fn save_report_style(&mut self, index: usize) {
+        let Body::ReportStyles(style) = &mut self.windows[index].body else {
+            return;
+        };
+        style.save_requested = false;
+        let db = &self.db;
+        match style.store(db) {
+            Ok(()) => style.message = None,
+            Err(message) => style.message = Some(message),
+        }
+    }
+
+    /// Ticks a section off, saves, and reports what the style now shows, for tests.
+    pub fn report_style_for_test(&mut self, hide: &str) -> usize {
+        let index = self
+            .windows
+            .iter()
+            .position(|window| matches!(&window.body, Body::ReportStyles(_)));
+        let Some(index) = index else {
+            return 0;
+        };
+        if let Body::ReportStyles(style) = &mut self.windows[index].body {
+            for row in &mut style.rows {
+                if row.section == hide {
+                    row.show = false;
+                }
+            }
+            style.save_requested = true;
+        }
+        self.save_report_style(index);
+        match &self.windows[index].body {
+            Body::ReportStyles(style) => style.shown().len(),
+            _ => 0,
+        }
+    }
+
+    /// How many sections the stored style prints, for tests.
+    pub fn stored_style_sections_for_test(&self) -> usize {
+        report_styles::ReportStyle::load(&self.db).shown().len()
     }
 
     /// Presses Select on the open bill list, for tests.
@@ -3264,6 +3316,15 @@ impl Shell {
         }
         if let Some(kind) = ReportKind::from_label(plain) {
             self.open_report(kind);
+            return;
+        }
+        if plain == "Report Styles" || plain == "Report Styles..." {
+            self.windows.push(OpenWindow {
+                title: "Report Styles".to_string(),
+                body: Body::ReportStyles(Box::new(report_styles::ReportStyle::load(&self.db))),
+                open: true,
+            });
+            self.status.message = "Report Styles".to_string();
             return;
         }
         if plain == "Select for Payment" || plain == "Paper Checks..." {

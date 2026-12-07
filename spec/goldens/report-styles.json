@@ -1,0 +1,61 @@
+{
+ "source": "Report Styles window captured from the offline reference",
+ "capture": "p-272-report-styles.png",
+ "toolbar": [
+  "Close",
+  "Save",
+  "Delete",
+  "New",
+  "Help"
+ ],
+ "tabs": [
+  "General",
+  "Style Defaults"
+ ],
+ "style": "<Standard>\u00b7Professional",
+ "columns": [
+  "Show",
+  "Section",
+  "Font Detail"
+ ],
+ "rows": [
+  [
+   "Report Print Date",
+   "Arial, 8pt, Bold, Black, Western"
+  ],
+  [
+   "Company Name",
+   "Arial, 12pt, Bold, Black, Western"
+  ],
+  [
+   "Title 1",
+   "Arial, 11pt, Bold, Black, Western"
+  ],
+  [
+   "Title 2",
+   "Arial, 11pt, Bold, Black, Western"
+  ],
+  [
+   "Filter Settings",
+   "Arial, 8pt, Black, Western"
+  ],
+  [
+   "Field Titles",
+   "Arial, 9pt, Bold, Black, Western"
+  ],
+  [
+   "Report Data",
+   "Arial, 9pt, Black, Western"
+  ],
+  [
+   "Report Totals",
+   "Arial, 9pt, Bold, Black, Western"
+  ]
+ ],
+ "defaults": {
+  "all sections": "ticked",
+  "tab": "General"
+ },
+ "notes": "the Style Defaults tab is not built; the capture shows the General tab",
+ "posting": "none; the style only changes how a report prints"
+}

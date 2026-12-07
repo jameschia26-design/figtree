@@ -406,5 +406,13 @@
  "dlg:sppeachw.dll:410": {
   "status": "built",
   "notes": "crates/figtree-app/src/select_for_payment.rs from captures p-269 and p-270; the filter narrows the open bills and the empty result prints the reference's own sentence"
+ },
+ "dlg:pawlegacy.dll:180": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/report_styles.rs from capture p-272; the eight sections and their fonts with the show ticks, kept as a company setting"
+ },
+ "dlg:sppeachw.dll:180": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/report_styles.rs from capture p-272; the eight sections and their fonts with the show ticks, kept as a company setting"
  }
 }
