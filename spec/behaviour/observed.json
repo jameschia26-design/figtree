@@ -1347,6 +1347,31 @@
   "Reports & Forms/categories": {
    "capture": "p-271-reports-and-forms-menu.png",
    "note": "Accounts Receivable, Accounts Payable, Payroll, General Ledger, Financial Statements, Inventory, Jobs, Account Reconciliation, Time/Expense, Company, Crystal Reports and Report Groups each open Select a Report or Form already on that category; account reconciliation also exists in Tasks, where it opens the reconciliation window itself"
+  },
+  "Maintain/Memorized Transactions": {
+   "capture": "p-274-maintain-memorized-submenu.png",
+   "items": [
+    "Quotes...",
+    "Sales Invoices...",
+    "Purchase Orders...",
+    "Payments...",
+    "General Journal Entries..."
+   ],
+   "note": "each opens a Maintain Memorized window for that kind"
   }
+ },
+ "sppeachw.dll:1075": {
+  "capture": "p-275-maintain-memorized-sales-invoices.png",
+  "title": "Maintain Memorized Sales Invoices",
+  "defaults": {
+   "A/R Account": "1100",
+   "Tax": "1",
+   "Free rows": "10"
+  },
+  "validation": [
+   "You must enter a transaction ID.",
+   "You must enter at least one line."
+  ],
+  "posting": "none"
  }
 }

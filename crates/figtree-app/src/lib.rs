@@ -27,6 +27,7 @@ pub mod payroll_run;
 pub const PAYROLL_SETUP_REFUSAL: &str =
     "You cannot run payroll until you complete the Payroll Set Up Wizard. \
      Click OK to continue setting up payroll.";
+pub mod memorized;
 pub mod payroll_setup;
 pub mod reconcile;
 pub mod register;
@@ -209,6 +210,7 @@ enum Body {
     SystemDate(Box<system_date::SystemDateWindow>),
     SelectForPayment(Box<select_for_payment::SelectForPaymentWindow>),
     ReportStyles(Box<report_styles::ReportStyle>),
+    Memorized(Box<memorized::MemorizedWindow>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -790,6 +792,7 @@ impl Shell {
                     Body::Find(form) => find_transactions::draw_find(ui, form),
                     Body::SystemDate(window) => system_date::draw_system_date(ui, window),
                     Body::ReportStyles(style) => report_styles::draw_report_styles(ui, style),
+                    Body::Memorized(window) => memorized::draw_memorized(ui, window),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
                             select_for_payment::draw_filter(ui, &mut window.filter);
@@ -1593,6 +1596,13 @@ impl Shell {
             Body::ReportStyles(style) => style.save_requested,
             _ => false,
         });
+        let memorized_save = self.windows.iter().position(|window| match &window.body {
+            Body::Memorized(window) => window.save_requested,
+            _ => false,
+        });
+        if let Some(index) = memorized_save {
+            self.save_memorized(index);
+        }
         if let Some(index) = style_save {
             self.save_report_style(index);
         }
@@ -1908,6 +1918,58 @@ impl Shell {
             }
         }
         String::new()
+    }
+
+    /// Saves a memorized transaction, reporting any refusal on the window.
+    pub fn save_memorized(&mut self, index: usize) {
+        let message = match &mut self.windows[index].body {
+            Body::Memorized(window) => {
+                window.save_requested = false;
+                window.save(&self.db).err()
+            }
+            _ => None,
+        };
+        if let Body::Memorized(window) = &mut self.windows[index].body {
+            window.message = message;
+        }
+    }
+
+    /// Titles of the memorized windows, and how many records each holds, for tests.
+    pub fn memorized_for_test(&self) -> Vec<(String, usize)> {
+        self.windows
+            .iter()
+            .filter_map(|window| match &window.body {
+                Body::Memorized(saved) => {
+                    Some((saved.kind.title().to_string(), saved.records.len()))
+                }
+                _ => None,
+            })
+            .collect()
+    }
+
+    /// Fills the first memorized window and saves it, for tests.
+    pub fn save_memorized_for_test(&mut self, id: &str, item: &str, cents: i64) -> String {
+        let index = self
+            .windows
+            .iter()
+            .position(|window| matches!(&window.body, Body::Memorized(_)));
+        let Some(index) = index else {
+            return "no memorized window".to_string();
+        };
+        if let Body::Memorized(window) = &mut self.windows[index].body {
+            window.draft.transaction_id = id.to_string();
+            window.draft.lines[0].item = item.to_string();
+            window.draft.lines[0].amount = figtree_core::money::Cents::from_cents(cents);
+            window.save_requested = true;
+        }
+        self.save_memorized(index);
+        match &self.windows[index].body {
+            Body::Memorized(window) => window
+                .message
+                .clone()
+                .unwrap_or_else(|| format!("saved {}", window.records.len())),
+            _ => "no memorized window".to_string(),
+        }
     }
 
     /// Saves the Report Styles window into the company's settings.
@@ -3344,15 +3406,42 @@ impl Shell {
 
     /// A click in the menu bar, which knows the menu it came from: the Reports &
     /// Forms entries open the chooser on their category (capture p-271).
-    pub fn open_screen_with_menu(&mut self, top: &str, label: &str) {
+    pub fn open_screen_with_menu(&mut self, top: &str, path: &str) {
+        let parts: Vec<&str> = path.split('/').collect();
+        let leaf = parts[parts.len() - 1];
+        let parent = parts.iter().rev().nth(1).copied().unwrap_or_default();
         if top == "Reports & Forms" {
-            let plain = trim_label(label);
-            if let Some(category) = reports_category(plain) {
+            if let Some(category) = reports_category(trim_label(leaf)) {
                 self.open_report_selector(Some(category));
                 return;
             }
         }
-        self.open_screen(label);
+        if parent == "Default Information" {
+            self.open_screen(&format!("Default Information/{leaf}"));
+            return;
+        }
+        if parent == "Memorized Transactions" {
+            self.open_memorized(leaf);
+            return;
+        }
+        self.open_screen(leaf);
+    }
+
+    /// Maintain > Memorized Transactions, one window per transaction kind.
+    pub fn open_memorized(&mut self, leaf: &str) {
+        let Some(kind) = memorized::Kind::from_menu(leaf) else {
+            return;
+        };
+        let title = kind.title().to_string();
+        if self.windows.iter().any(|w| w.title == title && w.open) {
+            return;
+        }
+        self.windows.push(OpenWindow {
+            title,
+            body: Body::Memorized(Box::new(memorized::MemorizedWindow::new(kind))),
+            open: true,
+        });
+        self.status.message = "Memorized Transactions".to_string();
     }
 
     fn open_screen(&mut self, label: &str) {
@@ -4983,6 +5072,8 @@ fn reports_category(label: &str) -> Option<&'static str> {
     })
 }
 
+/// Draws one menu level. A click comes back as `parent/leaf` so a caller can tell
+/// the same words in two different menus apart.
 fn draw_menu(ui: &mut egui::Ui, items: &[MenuItem]) -> Option<String> {
     let mut clicked = None;
     for item in items {
@@ -4992,14 +5083,10 @@ fn draw_menu(ui: &mut egui::Ui, items: &[MenuItem]) -> Option<String> {
             let parent = clean(&item.text);
             ui.menu_button(&parent, |ui| {
                 if let Some(label) = draw_menu(ui, &item.items) {
-                    // Only the Default Information submenu needs its parent in
-                    // the label: its items are named Customers and Vendors, the
-                    // same words the Lists menu uses for the list windows.
-                    clicked = Some(if parent == "Default Information" {
-                        format!("{parent}/{label}")
-                    } else {
-                        label
-                    });
+                    // The caller needs the parent for the Default Information
+                    // items and for Maintain > Memorized Transactions, whose
+                    // leaves repeat words other menus use.
+                    clicked = Some(format!("{parent}/{label}"));
                 }
             });
         } else if ui

@@ -1,0 +1,63 @@
+{
+ "source": "Maintain Memorized Sales Invoices captured from the offline reference",
+ "capture": "p-275-maintain-memorized-sales-invoices.png",
+ "toolbar": [
+  "Close",
+  "Save",
+  "Delete",
+  "New",
+  "Select",
+  "Row",
+  "Help"
+ ],
+ "fields": [
+  "Transaction ID:",
+  "Description:",
+  "Customer ID:",
+  "Ship To:",
+  "Copy >",
+  "Bill To:",
+  "Name",
+  "Address Line 1",
+  "Address Line 2",
+  "City",
+  "St",
+  "Zip",
+  "Country",
+  "Drop Ship"
+ ],
+ "grid": [
+  "Quantity",
+  "Item",
+  "Description",
+  "Unit Price",
+  "Tax",
+  "Amount",
+  "Job"
+ ],
+ "foot": [
+  "A/R Account",
+  "Freight:"
+ ],
+ "captured": {
+  "kind": "SalesInvoice",
+  "form_title": "Memorized Invoice",
+  "account": "1100",
+  "freight": "0.00",
+  "rows": 10
+ },
+ "help_derived": {
+  "other_kinds": [
+   "Memorized Quote",
+   "Memorized Purchase Order",
+   "Memorized Payment",
+   "Memorized General Journal Entry"
+  ],
+  "reason": "Maintain > Memorized Transactions was captured only through Sales Invoices; the other four entries share this form's shape"
+ },
+ "validation": [
+  "You must enter a transaction ID.",
+  "You must enter at least one line."
+ ],
+ "posting": "none; a memorized transaction is a template until it is used"
+}

@@ -418,5 +418,9 @@
  "menu:Reports & Forms/Report Groups...": {
   "status": "built",
   "notes": "opens Select a Report or Form on the Report Groups category, as capture p-273 shows"
+ },
+ "dlg:sppeachw.dll:1075": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/memorized.rs from capture p-275 for the sales invoice form; the other four kinds share it and are marked help-derived in spec/goldens/memorized-transactions.json"
  }
 }
