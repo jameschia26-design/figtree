@@ -363,6 +363,9 @@ pub enum ReportKind {
     VendorTransactionHistory,
     InventoryValuation,
     ItemCosting,
+    PayrollRegister,
+    CurrentEarnings,
+    YearlyEarnings,
     StatementChanges,
     CashFlow,
     GlAccountSummary,
@@ -427,6 +430,9 @@ impl ReportKind {
             Self::VendorTransactionHistory => "Vendor Transaction History",
             Self::InventoryValuation => "Inventory Valuation Report",
             Self::ItemCosting => "Item Costing Report",
+            Self::PayrollRegister => "Payroll Register",
+            Self::CurrentEarnings => "Current Earnings Report",
+            Self::YearlyEarnings => "Yearly Earnings Report",
             Self::StatementChanges => "Statement of Changes in Financial Position",
             Self::CashFlow => "Cash Flow",
             Self::GlAccountSummary => "GL Account Summary",
@@ -487,6 +493,9 @@ impl ReportKind {
             "vendor transaction history" => return Some(Self::VendorTransactionHistory),
             "inventory valuation report" => return Some(Self::InventoryValuation),
             "item costing report" => return Some(Self::ItemCosting),
+            "payroll register" => return Some(Self::PayrollRegister),
+            "current earnings report" => return Some(Self::CurrentEarnings),
+            "yearly earnings report" => return Some(Self::YearlyEarnings),
             "stmnt changes" => return Some(Self::StatementChanges),
             "cash flow" => return Some(Self::CashFlow),
             "gl account summary" => return Some(Self::GlAccountSummary),
@@ -8014,6 +8023,49 @@ impl Shell {
             .collect()
     }
 
+    /// Pay slips as payroll report lines, in check date order.
+    fn payroll_lines(
+        &self,
+        year_only: bool,
+        year: i32,
+    ) -> Vec<figtree_reports::lists::PayrollLine> {
+        let employees: std::collections::BTreeMap<_, _> = self
+            .db
+            .employees()
+            .unwrap_or_default()
+            .into_iter()
+            .map(|employee| (employee.id, employee))
+            .collect();
+        let mut slips = self.db.all_payslips().unwrap_or_default();
+        if year_only {
+            slips.retain(|slip| slip.run_date.starts_with(&year.to_string()));
+        }
+        slips.sort_by(|a, b| a.run_date.cmp(&b.run_date));
+        slips
+            .into_iter()
+            .map(|slip| {
+                let employee = employees.get(&slip.employee_id);
+                figtree_reports::lists::PayrollLine {
+                    employee_id: employee.map(|e| e.code.clone()).unwrap_or_default(),
+                    employee: employee.map(|e| e.name.clone()).unwrap_or_default(),
+                    masked: String::new(),
+                    reference: String::new(),
+                    date: slip.run_date.clone(),
+                    pay_type: "Salary".into(),
+                    hours: String::new(),
+                    pay_amount: slip.gross,
+                    amount: slip.gross,
+                    gross: slip.gross,
+                    cpf_employee: slip.employee_cpf,
+                    cpf_employer: slip.employer_cpf,
+                    sdl: slip.sdl,
+                    shg_employee: slip.employee_shg,
+                    net: slip.net_pay,
+                }
+            })
+            .collect()
+    }
+
     /// Open documents per party, for the Management Detail reports (p-437, p-494).
     fn management_rows(&self, vendor: bool) -> Vec<figtree_reports::lists::ManagementRow> {
         let parties = self.db.parties().unwrap_or_default();
@@ -8344,6 +8396,23 @@ impl Shell {
                     &monthly,
                 ))
             }
+            ReportKind::PayrollRegister => Ok(figtree_reports::lists::payroll_register(
+                &company,
+                &for_period,
+                &self.payroll_lines(false, year),
+            )),
+            ReportKind::CurrentEarnings => Ok(figtree_reports::lists::payroll_earnings(
+                &company,
+                "Current Earnings Report",
+                &for_period,
+                &self.payroll_lines(false, year),
+            )),
+            ReportKind::YearlyEarnings => Ok(figtree_reports::lists::payroll_earnings(
+                &company,
+                "Yearly Earnings Report",
+                &format!("For the Period From Jan 1, {year} to Dec 31, {year}"),
+                &self.payroll_lines(true, year),
+            )),
             ReportKind::InventoryValuation => {
                 let items = self.db.items().unwrap_or_default();
                 let rows: Vec<figtree_reports::lists::ValuationRow> = items

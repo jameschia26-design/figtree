@@ -1191,12 +1191,24 @@
   "notes": "text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json",
   "status": "built"
  },
+ "report:Payroll/Current Earnings Report": {
+  "notes": "capture p-465: employee, masked identifier, date and reference, amount, gross, then the statutory columns (Singapore's in place of the US taxes).",
+  "status": "built"
+ },
  "report:Payroll/Employee List": {
   "notes": "text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json",
   "status": "built"
  },
  "report:Payroll/Payroll Journal": {
   "notes": "capture p-408: four columns (Date with the employee under it, GL Acct ID, Reference, Amount as DR/CR), filter line 'Report order is by Check Date', 'This report contains no data.' when empty. Each employee's check posts its own journal (capture p-405/p-406 show one check's entry and its job distribution), so the journal prints one check's lines at a time. Declared difference: a pay run through our Payroll Entry posts per employee but still shares one reference.",
+  "status": "built"
+ },
+ "report:Payroll/Payroll Register": {
+  "notes": "capture p-471: employee block, pay type, hours, pay amount, amount, gross, then the statutory columns. Figtree prints CPF employee, CPF employer, SDL, SHG employee and net pay in the reference's US tax columns, per the Singapore payroll rule.",
+  "status": "built"
+ },
+ "report:Payroll/Yearly Earnings Report": {
+  "notes": "capture p-477: the same layout on a year-to-date basis.",
   "status": "built"
  },
  "screen:customer-defaults": {

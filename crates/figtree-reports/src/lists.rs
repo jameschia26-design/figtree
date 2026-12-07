@@ -958,3 +958,182 @@ pub fn item_costing(company: &str, period: &str, rows: &[CostingRow]) -> Report 
     }
     report
 }
+
+/// One employee line on a payroll report. The columns follow the reference's
+/// layout, with the Singapore statutory columns in place of its US taxes.
+pub struct PayrollLine {
+    pub employee_id: String,
+    pub employee: String,
+    pub masked: String,
+    pub reference: String,
+    pub date: String,
+    pub pay_type: String,
+    pub hours: String,
+    pub pay_amount: Cents,
+    pub amount: Cents,
+    pub gross: Cents,
+    pub cpf_employee: Cents,
+    pub cpf_employer: Cents,
+    pub sdl: Cents,
+    pub shg_employee: Cents,
+    pub net: Cents,
+}
+
+fn payroll_tax_columns(columns: &mut Vec<Column>) {
+    for (title, width) in [
+        ("CPF_Employee", 13),
+        ("CPF_Employer", 13),
+        ("SDL", 9),
+        ("SHG_Employee", 13),
+        ("Net_Pay", 12),
+    ] {
+        columns.push(Column {
+            title: title.to_string(),
+            width,
+            align: Align::Right,
+            money: true,
+        });
+    }
+}
+
+fn payroll_tax_cells(line: &PayrollLine) -> Vec<Cell> {
+    vec![
+        Cell::amount(line.cpf_employee),
+        Cell::amount(line.cpf_employer),
+        Cell::amount(line.sdl),
+        Cell::amount(line.shg_employee),
+        Cell::amount(line.net),
+    ]
+}
+
+/// `Payroll Register` (capture p-471): one line per pay check with the pay
+/// detail and the statutory amounts.
+pub fn payroll_register(company: &str, period: &str, rows: &[PayrollLine]) -> Report {
+    let mut columns = vec![
+        Column {
+            title: String::new(),
+            width: 20,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Pay Type".into(),
+            width: 10,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Pay Hr".into(),
+            width: 8,
+            align: Align::Right,
+            money: false,
+        },
+        Column {
+            title: "Pay Amt".into(),
+            width: 10,
+            align: Align::Right,
+            money: true,
+        },
+        Column {
+            title: "Amount".into(),
+            width: 11,
+            align: Align::Right,
+            money: true,
+        },
+        Column {
+            title: "Gross".into(),
+            width: 11,
+            align: Align::Right,
+            money: true,
+        },
+    ];
+    payroll_tax_columns(&mut columns);
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Payroll Register".into(),
+            period.to_string(),
+        ],
+        columns,
+    );
+    report.titles.push(
+        "Filter Criteria includes: Report order is by Check Date. Report is printed in Detail Format."
+            .into(),
+    );
+    for line in rows {
+        let mut cells = vec![
+            Cell::text(format!(
+                "{}\n{}\n{}\n{}\n{}",
+                line.employee_id, line.employee, line.masked, line.reference, line.date
+            )),
+            Cell::text(line.pay_type.clone()),
+            Cell::text(line.hours.clone()),
+            Cell::amount(line.pay_amount),
+            Cell::amount(line.amount),
+            Cell::amount(line.gross),
+        ];
+        cells.extend(payroll_tax_cells(line));
+        report.row(cells);
+    }
+    if rows.is_empty() {
+        report.note = Some("This report contains no data.".into());
+    }
+    report
+}
+
+/// `Current Earnings Report` and `Yearly Earnings Report` (captures p-465,
+/// p-477): the employee, the check, the gross and the statutory amounts.
+pub fn payroll_earnings(company: &str, title: &str, period: &str, rows: &[PayrollLine]) -> Report {
+    let mut columns = vec![
+        Column {
+            title: String::new(),
+            width: 22,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Date".into(),
+            width: 11,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Amount".into(),
+            width: 11,
+            align: Align::Right,
+            money: true,
+        },
+        Column {
+            title: "Gross".into(),
+            width: 11,
+            align: Align::Right,
+            money: true,
+        },
+    ];
+    payroll_tax_columns(&mut columns);
+    let mut report = Report::new(
+        vec![company.to_string(), title.to_string(), period.to_string()],
+        columns,
+    );
+    report.titles.push(
+        "Filter Criteria includes: Report order is by Employee ID. Report is printed in Detail Format."
+            .into(),
+    );
+    for line in rows {
+        let mut cells = vec![
+            Cell::text(format!(
+                "{}\n{}\n{}",
+                line.employee_id, line.employee, line.masked
+            )),
+            Cell::text(format!("{}\n{}", line.date, line.reference)),
+            Cell::amount(line.amount),
+            Cell::amount(line.gross),
+        ];
+        cells.extend(payroll_tax_cells(line));
+        report.row(cells);
+    }
+    if rows.is_empty() {
+        report.note = Some("This report contains no data.".into());
+    }
+    report
+}

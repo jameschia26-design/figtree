@@ -1192,18 +1192,18 @@ report:Accounts Payable/Vendor List,report,vm,Accounts Payable,Vendor List,built
 report:Accounts Payable/Vendor Management Detail,report,vm,Accounts Payable,Vendor Management Detail,built,"capture p-494: vendor, current balance, invoice, terms, due date, net to pay and the days column, with the report total."
 report:Accounts Payable/Vendor Master File List,report,vm,Accounts Payable,Vendor Master File List,built,"party_list from lists.rs; layout help-derived, columns and filter line recorded in spec/goldens/master-file-lists.json"
 report:Accounts Payable/Vendor Transaction History,report,vm,Accounts Payable,Vendor Transaction History,built,capture p-496: the same layout for vendor bills.
-report:Payroll/Current Earnings Report,report,vm,Payroll,Current Earnings Report,spec,"Detailed payroll check information for the current period, by employee."
+report:Payroll/Current Earnings Report,report,vm,Payroll,Current Earnings Report,built,"capture p-465: employee, masked identifier, date and reference, amount, gross, then the statutory columns (Singapore's in place of the US taxes)."
 report:Payroll/Employee Compensation Report,report,vm,Payroll,Employee Compensation Report,spec,"Raise dates, amounts, and percentages in detail, by employee. Print in landscape"
 report:Payroll/Employee List,report,vm,Payroll,Employee List,built,text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json
 report:Payroll/Exception Report,report,vm,Payroll,Exception Report,spec,Identify and update employees with incorrect withholdings.
 report:Payroll/Payroll Check Register,report,vm,Payroll,Payroll Check Register,spec,Payroll checks (printed and unprinted).
 report:Payroll/Payroll Journal,report,vm,Payroll,Payroll Journal,built,"capture p-408: four columns (Date with the employee under it, GL Acct ID, Reference, Amount as DR/CR), filter line 'Report order is by Check Date', 'This report contains no data.' when empty. Each employee's check posts its own journal (capture p-405/p-406 show one check's entry and its job distribution), so the journal prints one check's lines at a time. Declared difference: a pay run through our Payroll Entry posts per employee but still shares one reference."
-report:Payroll/Payroll Register,report,vm,Payroll,Payroll Register,spec,"Employee paycheck information for the selected date range showing hours, deducti"
+report:Payroll/Payroll Register,report,vm,Payroll,Payroll Register,built,"capture p-471: employee block, pay type, hours, pay amount, amount, gross, then the statutory columns. Figtree prints CPF employee, CPF employer, SDL, SHG employee and net pay in the reference's US tax columns, per the Singapore payroll rule."
 report:Payroll/Payroll Tax Report,report,vm,Payroll,Payroll Tax Report,spec,"Adjusted gross, taxable gross, and the amount of tax for a specified deduction."
 report:Payroll/Quarterly Earnings Report,report,vm,Payroll,Quarterly Earnings Report,spec,Detailed information per payroll check for the quarter (by employee).
 report:Payroll/Tax Liability Report,report,vm,Payroll,Tax Liability Report,spec,"Adjusted gross, taxable gross, tax withheld, and liability amounts for all payro"
 report:Payroll/Vacation and Sick Time Report,report,vm,Payroll,Vacation and Sick Time Report,spec,"Vacation and sick time accrued, taken and balance for the selected date range."
-report:Payroll/Yearly Earnings Report,report,vm,Payroll,Yearly Earnings Report,spec,Detailed information per payroll check for the entire year-to-date (by employee)
+report:Payroll/Yearly Earnings Report,report,vm,Payroll,Yearly Earnings Report,built,capture p-477: the same layout on a year-to-date basis.
 report:Job Reports/Cost Code List,report,vm,Job Reports,Cost Code List,built,text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json
 report:Job Reports/Estimated Job Expenses,report,vm,Job Reports,Estimated Job Expenses,spec,Estimates for units and expenses vs. actuals (subtotaled by job)
 report:Job Reports/Estimated Job Revenue,report,vm,Job Reports,Estimated Job Revenue,spec,Estimated revenues vs. actual revenues (subtotaled by job)
