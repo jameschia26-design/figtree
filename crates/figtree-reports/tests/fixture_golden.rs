@@ -99,7 +99,8 @@ fn figure(report: &figtree_reports::Report, label: &str) -> String {
         .split_whitespace()
         .filter(|w| w.contains('.') || w.contains(','))
         .collect();
-    numbers.last().copied().unwrap_or("").to_string()
+    // A row may carry a percent beside the amount; the amount comes first.
+    numbers.first().copied().unwrap_or("").to_string()
 }
 
 #[test]
@@ -523,4 +524,36 @@ fn the_general_journal_reproduces_the_captured_totals_and_one_date_per_entry() {
         .collect();
     assert!(text.contains(totals[0]), "debit total {text}");
     assert!(text.contains(totals[1]), "credit total {text}");
+}
+
+#[test]
+fn the_income_statement_carries_the_captured_column_pairs_and_percentages() {
+    // spec/goldens/income-statement.json and capture p-416.
+    let path = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../spec/goldens/income-statement.json"
+    );
+    let golden: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(path).expect("golden")).expect("json");
+    let report = income_statement(
+        "SYNTHETIC PARITY FIXTURE",
+        "For the Twelve Months Ending December 31, 2026",
+        &fixture_chart(),
+        &fixture_entries(),
+    );
+    let headings: Vec<&str> = report.columns.iter().map(|c| c.title.as_str()).collect();
+    assert_eq!(headings, ["", "Current Month", "", "Year to Date", ""]);
+    let captured: Vec<&str> = golden["columns"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|c| c.as_str().unwrap())
+        .collect();
+    assert_eq!(&headings[..captured.len()], captured.as_slice());
+    let page = report.render_text();
+    let text = page.lines.join("\n");
+    // The only income account is the whole of revenue, so its percent is 100.00.
+    assert!(text.contains("100.00"), "{text}");
+    // Statements print the description, not the account number.
+    assert!(!text.contains("4000"), "{text}");
 }

@@ -373,6 +373,7 @@ fn section_rows(
     nets: &[(String, String, AccountType, Cents)],
     want: Section,
     credit_side: bool,
+    include_zero: bool,
 ) -> (Vec<(String, Cents)>, Cents) {
     let mut rows = Vec::new();
     let mut total = Cents::ZERO;
@@ -381,7 +382,7 @@ fn section_rows(
             continue;
         }
         let amount = if credit_side { -*balance } else { *balance };
-        if amount.is_zero() {
+        if amount.is_zero() && !include_zero {
             continue;
         }
         total += amount;
@@ -775,7 +776,7 @@ pub fn balance_sheet(
         Cell::text("Total Liabilities"),
         Cell::amount(total_liabilities),
     ]);
-    let (mut equity_rows, mut total_equity) = section_rows(&nets, Section::Equity, true);
+    let (mut equity_rows, mut total_equity) = section_rows(&nets, Section::Equity, true, false);
     let earnings = net_income(&nets);
     equity_rows.push(("    Net Income".to_string(), earnings));
     total_equity += earnings;
@@ -799,30 +800,152 @@ pub fn income_statement(
     entries: &[JournalEntry],
 ) -> Report {
     let nets = chart_nets(chart, entries);
+    // The reference prints the amount, then a percent of revenue beside it, for
+    // both the current month and the year to date (capture p-416).
+    let columns = vec![
+        Column {
+            title: String::new(),
+            width: 34,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Current Month".into(),
+            width: 13,
+            align: Align::Right,
+            money: true,
+        },
+        Column {
+            title: String::new(),
+            width: 8,
+            align: Align::Right,
+            money: false,
+        },
+        Column {
+            title: "Year to Date".into(),
+            width: 13,
+            align: Align::Right,
+            money: true,
+        },
+        Column {
+            title: String::new(),
+            width: 8,
+            align: Align::Right,
+            money: false,
+        },
+    ];
     let mut report = Report::new(
         vec![
             company.to_string(),
             "Income Statement".into(),
             period_label.to_string(),
         ],
-        statement_columns(),
+        columns,
     );
-    let (income_rows, total_income) = section_rows(&nets, Section::Income, true);
-    push_section(&mut report, "Revenues", &income_rows, total_income);
-    let (cos_rows, total_cos) = section_rows(&nets, Section::CostOfSales, false);
-    push_section(&mut report, "Cost of Sales", &cos_rows, total_cos);
+    // The statement prints the indented description alone, without the account
+    // number the ledgers carry (capture p-416).
+    let plain = |rows: Vec<(String, Cents)>| -> Vec<(String, Cents)> {
+        rows.into_iter()
+            .map(|(text, amount)| {
+                let description = text
+                    .trim()
+                    .split_once("  ")
+                    .map(|(_, rest)| rest.to_string())
+                    .unwrap_or(text);
+                (format!("    {description}"), amount)
+            })
+            .collect()
+    };
+    let (income_rows, total_income) = (
+        plain(section_rows(&nets, Section::Income, true, true).0),
+        section_rows(&nets, Section::Income, true, true).1,
+    );
+    let (cos_rows, total_cos) = (
+        plain(section_rows(&nets, Section::CostOfSales, false, true).0),
+        section_rows(&nets, Section::CostOfSales, false, true).1,
+    );
+    let (expense_rows, total_expenses) = (
+        plain(section_rows(&nets, Section::Expenses, false, true).0),
+        section_rows(&nets, Section::Expenses, false, true).1,
+    );
+    write_income_section(
+        &mut report,
+        "Revenues",
+        &income_rows,
+        total_income,
+        total_income,
+    );
+    write_income_section(
+        &mut report,
+        "Cost of Sales",
+        &cos_rows,
+        total_cos,
+        total_income,
+    );
+    // Gross profit follows the cost of sales, as the capture shows.
+    let gross = total_income - total_cos;
     report.subtotal(vec![
         Cell::text("Gross Profit"),
-        Cell::amount(total_income - total_cos),
+        Cell::amount(gross),
+        Cell::text(percent(gross, total_income)),
+        Cell::amount(gross),
+        Cell::text(percent(gross, total_income)),
     ]);
     report.row(Vec::new());
-    let (expense_rows, total_expenses) = section_rows(&nets, Section::Expenses, false);
-    push_section(&mut report, "Expenses", &expense_rows, total_expenses);
+    write_income_section(
+        &mut report,
+        "Expenses",
+        &expense_rows,
+        total_expenses,
+        total_income,
+    );
     report.total(vec![
         Cell::text("Net Income"),
         Cell::amount(net_income(&nets)),
+        Cell::text(percent(net_income(&nets), total_income)),
+        Cell::amount(net_income(&nets)),
+        Cell::text(percent(net_income(&nets), total_income)),
     ]);
     report
+}
+
+fn write_income_section(
+    report: &mut Report,
+    label: &str,
+    rows: &[(String, Cents)],
+    total: Cents,
+    revenue_total: Cents,
+) {
+    report.row(vec![Cell::text(label)]);
+    for (text, amount) in rows {
+        report.row(vec![
+            Cell::text(text.clone()),
+            Cell::amount(*amount),
+            Cell::text(percent(*amount, revenue_total)),
+            Cell::amount(*amount),
+            Cell::text(percent(*amount, revenue_total)),
+        ]);
+    }
+    report.subtotal(vec![
+        Cell::text(format!("Total {label}")),
+        Cell::amount(total),
+        Cell::text(percent(total, revenue_total)),
+        Cell::amount(total),
+        Cell::text(percent(total, revenue_total)),
+    ]);
+    report.row(Vec::new());
+}
+
+/// A percentage of total revenue, to two decimals, as the reference prints it.
+fn percent(amount: Cents, total: Cents) -> String {
+    if total.is_zero() {
+        return "0.00".to_string();
+    }
+    // Work in hundredths of a percent so the rounding is integral.
+    let scaled = amount.cents() * 10_000 / total.cents();
+    let sign = if scaled < 0 { "-" } else { "" };
+    let a = scaled.unsigned_abs();
+    format!("{sign}{}.{:02}", a / 100, a % 100)
 }
 
 /// Aged receivables or payables, one row per party plus the bucket totals.

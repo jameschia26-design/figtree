@@ -287,7 +287,7 @@ fn balance_sheet_carries_earnings_and_balances() {
     let lines = report.render_text().lines;
     let assets = line_with(&lines, "Total Assets");
     assert!(assets.ends_with("10,450.00"), "{assets}");
-    assert!(line_with(&lines, "Net Income").ends_with("450.00"));
+    assert!(line_with(&lines, "Net Income").contains("450.00"));
     assert!(line_with(&lines, "Total Capital").ends_with("10,450.00"));
     // Capture p-128 stops at Total Capital, so no grand total is printed.
     assert!(!lines
@@ -305,10 +305,11 @@ fn income_statement_reports_net_income() {
         &trading_entries(),
     );
     let lines = report.render_text().lines;
-    assert!(line_with(&lines, "Total Revenues").ends_with("1,250.00"));
-    assert!(line_with(&lines, "Total Cost of Sales").ends_with("500.00"));
-    assert!(line_with(&lines, "Total Expenses").ends_with("300.00"));
-    assert!(line_with(&lines, "Net Income").ends_with("450.00"));
+    // The amount is followed by its percent of revenue (capture p-416).
+    assert!(line_with(&lines, "Total Revenues").contains("1,250.00"));
+    assert!(line_with(&lines, "Total Cost of Sales").contains("500.00"));
+    assert!(line_with(&lines, "Total Expenses").contains("300.00"));
+    assert!(line_with(&lines, "Net Income").contains("450.00"));
 }
 
 #[test]
@@ -364,7 +365,7 @@ fn a_loss_drives_retained_earnings_negative() {
         &chart,
         &entries,
     );
-    assert!(line_with(&statement.render_text().lines, "Net Income").ends_with("-1,500.00"));
+    assert!(line_with(&statement.render_text().lines, "Net Income").contains("-1,500.00"));
 }
 
 #[test]
