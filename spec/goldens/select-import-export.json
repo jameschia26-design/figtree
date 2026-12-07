@@ -1,0 +1,47 @@
+{
+ "source": "File > Select Import/Export, captured from the offline reference",
+ "capture": "p-350-select-import-export.png",
+ "title": "Select Import/Export",
+ "toolbar": [
+  "Close",
+  "New",
+  "Import",
+  "Export",
+  "Help"
+ ],
+ "modules": [
+  "Accounts Receivable",
+  "Accounts Payable",
+  "Payroll",
+  "General Ledger",
+  "Inventory",
+  "Jobs",
+  "Account Reconciliation",
+  "Time/Expense"
+ ],
+ "captured_templates": {
+  "Accounts Receivable": [
+   "Sales Journal",
+   "Cash Receipt Journal",
+   "Customer List",
+   "Sales Order Journal",
+   "Contact List"
+  ]
+ },
+ "captured_descriptions": {
+  "Sales Journal": "Sales Transactions"
+ },
+ "box_label": "Description of Import/Export Template",
+ "help_derived": [
+  "the template names of the other seven modules and their descriptions"
+ ],
+ "built_here": [
+  "the chooser window",
+  "export of the chart of accounts, the customer list and the vendor list to comma-separated text"
+ ],
+ "gaps": [
+  "import",
+  "every other template"
+ ],
+ "posting": "none"
+}

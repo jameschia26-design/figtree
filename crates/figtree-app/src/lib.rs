@@ -18,6 +18,7 @@ pub mod deposit;
 pub mod employee;
 pub mod entry;
 pub mod find_transactions;
+pub mod import_export;
 pub mod internet_setup;
 pub mod inventory_adjust;
 pub mod inventory_item;
@@ -253,6 +254,7 @@ enum Body {
     About,
     DataVerification(Box<data_verification::Verification>),
     Backup(Box<backup::BackupWindow>),
+    ImportExport(Box<import_export::ImportExport>),
     CostCodes(Box<job_costs::CostCodesWindow>),
 }
 
@@ -871,6 +873,7 @@ impl Shell {
                         data_verification::draw_verification(ui, window)
                     }
                     Body::Backup(window) => backup::draw_backup(ui, window),
+                    Body::ImportExport(window) => import_export::draw_import_export(ui, window),
                     Body::CostCodes(window) => job_costs::draw_cost_codes(ui, window),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
@@ -1704,6 +1707,32 @@ impl Shell {
             Body::GlDefaults(defaults) => defaults.save_requested,
             _ => false,
         });
+        let export_requested = self.windows.iter().position(|window| match &window.body {
+            Body::ImportExport(window) => window.export_requested,
+            _ => false,
+        });
+        if let Some(index) = export_requested {
+            let mut message = String::new();
+            if let Body::ImportExport(window) = &mut self.windows[index].body {
+                window.export_requested = false;
+                let module = window.module_name().to_string();
+                let template = window.template_name().to_string();
+                message = match import_export::export_csv(&self.db, &module, &template) {
+                    Ok(csv) => {
+                        let path = std::env::current_dir()
+                            .unwrap_or_default()
+                            .join(format!("{}.csv", template.replace(' ', "-")));
+                        match std::fs::write(&path, csv) {
+                            Ok(()) => format!("Exported to {}", path.display()),
+                            Err(error) => format!("The file could not be written: {error}"),
+                        }
+                    }
+                    Err(error) => error,
+                };
+                window.message = Some(message.clone());
+            }
+            self.status.message = message;
+        }
         let backup_requested = self.windows.iter().position(|window| match &window.body {
             Body::Backup(window) => window.back_up_requested,
             _ => false,
@@ -4656,6 +4685,11 @@ impl Shell {
     /// A click in the menu bar, which knows the menu it came from: the Reports &
     /// Forms entries open the chooser on their category (capture p-271).
     pub fn open_screen_with_menu(&mut self, top: &str, path: &str) {
+        // "Select Import/Export..." carries a slash of its own.
+        if path.contains("Import/Export") {
+            self.open_screen(path);
+            return;
+        }
         let parts: Vec<&str> = path.split('/').collect();
         let leaf = parts[parts.len() - 1];
         let parent = parts.iter().rev().nth(1).copied().unwrap_or_default();
@@ -4798,6 +4832,18 @@ impl Shell {
                 });
             }
             self.status.message = format!("{plain}: not available");
+            return;
+        }
+        if plain == "Select Import/Export" || plain == "Select Import/Export..." {
+            let title = "Select Import/Export".to_string();
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                self.windows.push(OpenWindow {
+                    title: title.clone(),
+                    body: Body::ImportExport(Box::default()),
+                    open: true,
+                });
+            }
+            self.status.message = title;
             return;
         }
         if plain == "Back Up" || plain == "Back Up..." {
