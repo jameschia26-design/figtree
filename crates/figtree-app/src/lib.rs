@@ -43,6 +43,7 @@ pub mod report_styles;
 pub mod restore;
 pub mod sales_tax_wizard;
 pub mod select_for_payment;
+pub mod select_for_po;
 pub mod selector;
 pub mod settlement;
 pub mod statement_defaults;
@@ -239,6 +240,7 @@ enum Body {
     FinanceCharge(Box<finance_charges::FinanceChargeForm>),
     VoidChecks(Box<void_checks::VoidChecksForm>),
     Assemblies(Box<assemblies::AssemblyForm>),
+    SelectForPo(Box<select_for_po::PoFilter>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -843,6 +845,7 @@ impl Shell {
                     Body::FinanceCharge(form) => finance_charges::draw_finance_charges(ui, form),
                     Body::VoidChecks(form) => void_checks::draw_void_checks(ui, form),
                     Body::Assemblies(form) => assemblies::draw_assemblies(ui, form),
+                    Body::SelectForPo(filter) => select_for_po::draw_select_for_po(ui, filter),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
                             select_for_payment::draw_filter(ui, &mut window.filter);
@@ -4374,6 +4377,18 @@ impl Shell {
                 open: true,
             });
             self.status.message = "Time Ticket Weekly Timesheet".to_string();
+            return;
+        }
+        if plain == "Select for Purchase Orders" {
+            let title = select_for_po::TITLE.to_string();
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                self.windows.push(OpenWindow {
+                    title: title.clone(),
+                    body: Body::SelectForPo(Box::default()),
+                    open: true,
+                });
+            }
+            self.status.message = title;
             return;
         }
         if plain == "Assemblies" || plain == "Assemblies..." {

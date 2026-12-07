@@ -494,5 +494,9 @@
  "dlg:sppeachw.dll:196": {
   "status": "built",
   "notes": "crates/figtree-app/src/assemblies.rs from capture p-322"
+ },
+ "dlg:sppeachw.dll:187": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/select_for_po.rs from capture p-323"
  }
 }

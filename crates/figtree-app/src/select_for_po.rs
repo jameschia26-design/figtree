@@ -1,0 +1,269 @@
+//! Select for Purchase Orders.
+//!
+//! The filter window from capture p-323: which items, which item classes, which
+//! vendor and buyer, and then the stock rule that decides what to order.
+
+use figtree_core::arap::Date;
+use figtree_core::inventory::Qty;
+
+pub const TITLE: &str = "Select for Purchase Orders - Filter Selection";
+pub const CLASSES: [&str; 5] = ["Stock", "Assembly", "Non-stock", "Service", "Labor"];
+pub const STOCK_STATUS: [&str; 3] = [
+    "Out of stock",
+    "Below minimum stock",
+    "At or above minimum stock",
+];
+pub const QUANTITY_RULES: [&str; 4] = [
+    "Greater of reorder quantity and quantity needed to bring to minimum",
+    "Bring quantity up to minimum stock",
+    "Reorder quantity",
+    "Quantity needed to fill SOs and accepted Proposals only",
+];
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PoFilter {
+    pub item_select: bool,
+    pub item_id: String,
+    pub classes: [bool; 5],
+    pub item_type_from: bool,
+    pub type_from: String,
+    pub type_to: String,
+    pub vendor_select: bool,
+    pub vendor_id: String,
+    pub buyer_select: bool,
+    pub buyer_id: String,
+    /// 0 = quantity available, 1 = quantity on hand.
+    pub based_on: usize,
+    pub as_of: String,
+    /// 0 = out of stock, 1 = below minimum, 2 = at or above minimum.
+    pub stock_status: usize,
+    pub quantity_rule: usize,
+}
+
+impl Default for PoFilter {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl PoFilter {
+    pub fn new() -> Self {
+        Self {
+            item_select: false,
+            item_id: String::new(),
+            classes: [true, false, false, false, false],
+            item_type_from: false,
+            type_from: String::new(),
+            type_to: String::new(),
+            vendor_select: false,
+            vendor_id: String::new(),
+            buyer_select: false,
+            buyer_id: String::new(),
+            based_on: 0,
+            as_of: Date::today().us_long(),
+            stock_status: 0,
+            quantity_rule: 0,
+        }
+    }
+
+    /// The stock figure the filter looks at.
+    pub fn quantity(&self, item: &StockItem) -> Qty {
+        match self.based_on {
+            1 => item.on_hand,
+            _ => item.available,
+        }
+    }
+
+    pub fn meets_status(&self, item: &StockItem) -> bool {
+        let quantity = self.quantity(item).thousandths();
+        let minimum = item.minimum.thousandths();
+        match self.stock_status {
+            1 => quantity < minimum,
+            2 => quantity >= minimum,
+            _ => quantity <= 0,
+        }
+    }
+
+    /// How many to order, by the chosen rule.
+    pub fn order_quantity(&self, item: &StockItem) -> Qty {
+        let quantity = self.quantity(item).thousandths();
+        let minimum = item.minimum.thousandths();
+        let reorder = item.reorder.thousandths();
+        let to_minimum = (minimum - quantity).max(0);
+        let amount = match self.quantity_rule {
+            1 => to_minimum,
+            2 => reorder,
+            3 => item.needed_for_orders,
+            _ => reorder.max(to_minimum),
+        };
+        Qty::from_thousandths(amount)
+    }
+
+    /// The items that pass every filter, with what to order.
+    pub fn select(&self, items: &[StockItem]) -> Vec<PoLine> {
+        let from = self.type_from.trim().to_ascii_uppercase();
+        let to = self.type_to.trim().to_ascii_uppercase();
+        items
+            .iter()
+            .filter(|item| !self.item_select || item.id.eq_ignore_ascii_case(self.item_id.trim()))
+            .filter(|item| {
+                !self.item_type_from || {
+                    let id = item.id.to_ascii_uppercase();
+                    (from.is_empty() || id >= from) && (to.is_empty() || id <= to)
+                }
+            })
+            .filter(|item| self.meets_status(item))
+            .map(|item| PoLine {
+                item: item.id.clone(),
+                description: item.description.clone(),
+                quantity: self.order_quantity(item),
+                on_hand: item.on_hand,
+            })
+            .collect()
+    }
+}
+
+/// What the filter needs to know about one stocked item.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct StockItem {
+    pub id: String,
+    pub description: String,
+    pub available: Qty,
+    pub on_hand: Qty,
+    pub minimum: Qty,
+    pub reorder: Qty,
+    /// How many are already spoken for by sales orders.
+    pub needed_for_orders: i64,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PoLine {
+    pub item: String,
+    pub description: String,
+    pub quantity: Qty,
+    pub on_hand: Qty,
+}
+
+pub fn draw_select_for_po(ui: &mut egui::Ui, filter: &mut PoFilter) {
+    ui.group(|ui| {
+        ui.label("Select items with");
+        ui.horizontal(|ui| {
+            ui.label("Item ID:");
+            ui.radio_value(&mut filter.item_select, false, "All");
+            ui.radio_value(&mut filter.item_select, true, "Select:");
+            ui.text_edit_singleline(&mut filter.item_id);
+        });
+        ui.horizontal(|ui| {
+            ui.label("Item Type:");
+            ui.radio_value(&mut filter.item_type_from, false, "All");
+            ui.radio_value(&mut filter.item_type_from, true, "From:");
+            ui.text_edit_singleline(&mut filter.type_from);
+            ui.label("To:");
+            ui.text_edit_singleline(&mut filter.type_to);
+        });
+        ui.label("Item Class:");
+        for (index, class) in CLASSES.iter().enumerate() {
+            ui.checkbox(&mut filter.classes[index], *class);
+        }
+    });
+    ui.group(|ui| {
+        ui.label("And items with");
+        ui.horizontal(|ui| {
+            ui.label("Vendor ID:");
+            ui.radio_value(&mut filter.vendor_select, false, "All");
+            ui.radio_value(&mut filter.vendor_select, true, "Select:");
+            ui.text_edit_singleline(&mut filter.vendor_id);
+        });
+        ui.horizontal(|ui| {
+            ui.label("Buyer ID:");
+            ui.radio_value(&mut filter.buyer_select, false, "All");
+            ui.radio_value(&mut filter.buyer_select, true, "Select:");
+            ui.text_edit_singleline(&mut filter.buyer_id);
+        });
+    });
+    ui.group(|ui| {
+        ui.label("Display a list of items");
+        ui.horizontal(|ui| {
+            ui.label("Based on:");
+            ui.radio_value(&mut filter.based_on, 0, "Quantity Available");
+            ui.radio_value(&mut filter.based_on, 1, "Quantity On Hand");
+        });
+        ui.horizontal(|ui| {
+            ui.label("As of:");
+            ui.text_edit_singleline(&mut filter.as_of);
+        });
+        ui.label("And stock status:");
+        for (index, status) in STOCK_STATUS.iter().enumerate() {
+            ui.radio_value(&mut filter.stock_status, index, *status);
+        }
+        ui.label("And set order quantity to:");
+        for (index, rule) in QUANTITY_RULES.iter().enumerate() {
+            ui.radio_value(&mut filter.quantity_rule, index, *rule);
+        }
+    });
+    ui.horizontal(|ui| {
+        let _ = ui.button("OK");
+        let _ = ui.button("Cancel");
+        let _ = ui.button("Help");
+    });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn item(id: &str, available: i64, on_hand: i64, minimum: i64, reorder: i64) -> StockItem {
+        StockItem {
+            id: id.to_string(),
+            description: id.to_string(),
+            available: Qty::from_thousandths(available * 1000),
+            on_hand: Qty::from_thousandths(on_hand * 1000),
+            minimum: Qty::from_thousandths(minimum * 1000),
+            reorder: Qty::from_thousandths(reorder * 1000),
+            needed_for_orders: 3_000,
+        }
+    }
+
+    #[test]
+    fn the_filter_starts_on_all_items_out_of_stock() {
+        let filter = PoFilter::new();
+        assert!(!filter.item_select);
+        assert!(filter.classes[0] && !filter.classes[1]);
+        assert_eq!(filter.stock_status, 0);
+        assert_eq!(filter.quantity_rule, 0);
+        assert_eq!(filter.based_on, 0);
+    }
+
+    #[test]
+    fn only_out_of_stock_items_come_through_by_default() {
+        let items = vec![item("A", 0, 5, 2, 10), item("B", 4, 4, 2, 10)];
+        let filter = PoFilter::new();
+        let lines = filter.select(&items);
+        assert_eq!(lines.len(), 1);
+        assert_eq!(lines[0].item, "A");
+    }
+
+    #[test]
+    fn the_order_quantity_follows_the_chosen_rule() {
+        let short = item("A", 0, 0, 5, 10);
+        let mut filter = PoFilter::new();
+        // Greater of reorder and what brings stock to the minimum.
+        assert_eq!(filter.order_quantity(&short).thousandths(), 10_000);
+        filter.quantity_rule = 1;
+        assert_eq!(filter.order_quantity(&short).thousandths(), 5_000);
+        filter.quantity_rule = 2;
+        assert_eq!(filter.order_quantity(&short).thousandths(), 10_000);
+        filter.quantity_rule = 3;
+        assert_eq!(filter.order_quantity(&short).thousandths(), 3_000);
+    }
+
+    #[test]
+    fn below_minimum_and_at_or_above_minimum_split_the_items() {
+        let items = vec![item("A", 1, 1, 2, 5), item("B", 3, 3, 2, 5)];
+        let mut filter = PoFilter::new();
+        filter.stock_status = 1;
+        assert_eq!(filter.select(&items).len(), 1);
+        filter.stock_status = 2;
+        assert_eq!(filter.select(&items)[0].item, "B");
+    }
+}
