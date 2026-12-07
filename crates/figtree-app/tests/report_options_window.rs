@@ -371,6 +371,22 @@ fn the_selector_shows_each_reports_description() {
 }
 
 #[test]
+fn the_columns_button_opens_the_report_s_columns_dialog() {
+    use figtree_app::columns_editor::ColumnsEditor;
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("Payroll"));
+    shell.request_columns_for_test();
+    let ctx = egui::Context::default();
+    let _ = ctx.run(egui::RawInput::default(), |ctx| shell.ui(ctx));
+    let titles = shell.window_titles();
+    assert_eq!(titles.len(), 2, "{titles:?}");
+    assert_eq!(titles[1], "Current Earnings Report");
+    let editor = ColumnsEditor::for_report("Payroll Journal", &[]);
+    assert_eq!(editor.columns[0].title, "Transaction Date");
+    assert_eq!(editor.columns.len(), 11);
+}
+
+#[test]
 fn the_crystal_reports_list_warns_once_and_swaps_its_toolbar() {
     use figtree_app::selector;
     assert_eq!(

@@ -13,6 +13,7 @@ pub mod backup;
 pub mod budgets;
 pub mod change_id;
 pub mod change_period;
+pub mod columns_editor;
 pub mod company_info;
 pub mod credit_memo;
 pub mod customer;
@@ -223,6 +224,7 @@ enum Body {
     Reconcile(Box<reconcile::ReconcileView>),
     Budget(Box<budgets::BudgetWindow>),
     CompanyInfo(Box<company_info::CompanyInfoForm>),
+    ColumnsEditor(Box<columns_editor::ColumnsEditor>),
     Item(Box<inventory_item::ItemForm>),
     SalesTax(Box<sales_tax_wizard::TaxWizard>),
     Users(Box<users::UsersWindow>),
@@ -898,118 +900,116 @@ impl Shell {
                 Body::NewCompany(wizard) => wizard.title(),
                 _ => w.title.clone(),
             };
-            egui::Window::new(&title)
-                .open(&mut open)
-                .resizable(false)
-                .show(ctx, |ui| match &mut w.body {
-                    Body::Dialog(d) => figtree_ui::render_dialog(ui, d, 1.0),
-                    Body::Entry(entry) => {
-                        entry::draw_entry(ui, entry);
-                        if entry.post_requested {
-                            post = Some(index);
-                        }
-                        if entry.cancel_requested {
-                            cancel = Some(index);
-                        }
+            let mut window = egui::Window::new(&title).open(&mut open).resizable(false);
+            if matches!(&w.body, Body::ColumnsEditor(_)) {
+                window = window.fixed_size(egui::vec2(620.0, 520.0));
+            }
+            window.show(ctx, |ui| match &mut w.body {
+                Body::Dialog(d) => figtree_ui::render_dialog(ui, d, 1.0),
+                Body::Entry(entry) => {
+                    entry::draw_entry(ui, entry);
+                    if entry.post_requested {
+                        post = Some(index);
                     }
-                    Body::Report(lines) => {
-                        for line in lines {
-                            ui.monospace(line);
-                        }
+                    if entry.cancel_requested {
+                        cancel = Some(index);
                     }
-                    Body::List(list) => draw_list(ui, list),
-                    Body::Restore(state) => draw_restore(ui, state),
-                    Body::Customer(form) => customer::draw_customer(ui, form),
-                    Body::Invoice(form) => invoice::draw_invoice(ui, form),
-                    Body::PayrollSetup(wizard) => payroll_setup::draw_wizard(ui, wizard),
-                    Body::PayRun(form) => payroll_run::draw_pay_run(ui, form),
-                    Body::CustomerDefaults(defaults, tab) => {
-                        party_defaults::draw_customer(ui, tab, defaults);
+                }
+                Body::Report(lines) => {
+                    for line in lines {
+                        ui.monospace(line);
                     }
-                    Body::VendorDefaults(defaults, tab) => {
-                        party_defaults::draw_vendor(ui, tab, defaults);
+                }
+                Body::List(list) => draw_list(ui, list),
+                Body::Restore(state) => draw_restore(ui, state),
+                Body::Customer(form) => customer::draw_customer(ui, form),
+                Body::Invoice(form) => invoice::draw_invoice(ui, form),
+                Body::PayrollSetup(wizard) => payroll_setup::draw_wizard(ui, wizard),
+                Body::PayRun(form) => payroll_run::draw_pay_run(ui, form),
+                Body::CustomerDefaults(defaults, tab) => {
+                    party_defaults::draw_customer(ui, tab, defaults);
+                }
+                Body::VendorDefaults(defaults, tab) => {
+                    party_defaults::draw_vendor(ui, tab, defaults);
+                }
+                Body::Selector(state) => {
+                    let catalogue = self.catalogue.clone();
+                    let forms = self.forms.clone();
+                    selector::draw(ui, &catalogue, &forms, state);
+                }
+                Body::Settlement(form) => settlement::draw_settlement(ui, form),
+                Body::CashPrompt(prompt) => settlement::draw_cash_prompt(ui, prompt),
+                Body::Register(view) => register::draw_register(ui, view),
+                Body::Reconcile(view) => reconcile::draw_reconcile(ui, view),
+                Body::Budget(window) => budgets::draw_budget(ui, window),
+                Body::CompanyInfo(form) => company_info::draw_company_info(ui, form),
+                Body::ColumnsEditor(editor) => columns_editor::draw_columns_editor(ui, editor),
+                Body::Item(form) => inventory_item::draw_item(ui, form),
+                Body::SalesTax(wizard) => sales_tax_wizard::draw_tax_wizard(ui, wizard),
+                Body::Users(window) => users::draw_users(ui, window),
+                Body::WriteCheck(form) => write_checks::draw_write_check(ui, form),
+                Body::Employee(form) => employee::draw_employee(ui, form),
+                Body::Jobs(window) => jobs::draw_jobs(ui, window),
+                Body::Orders(window) => orders::draw_orders(ui, window),
+                Body::CreditMemo(form) => credit_memo::draw_credit_memo(ui, form),
+                Body::Deposit(window) => deposit::draw_deposit(ui, window),
+                Body::ItemPrices(window) => item_prices::draw_item_prices(ui, window),
+                Body::ChangePeriod(window) => change_period::draw_change_period(ui, window),
+                Body::Adjust(form) => inventory_adjust::draw_adjust(ui, form),
+                Body::ActionItems(window) => action_items::draw_action_items(ui, window),
+                Body::ChangeId(form) => change_id::draw_change_id(ui, form),
+                Body::Find(form) => find_transactions::draw_find(ui, form),
+                Body::SystemDate(window) => system_date::draw_system_date(ui, window),
+                Body::ReportStyles(style) => report_styles::draw_report_styles(ui, style),
+                Body::Memorized(window) => memorized::draw_memorized(ui, window),
+                Body::GlDefaults(defaults) => gl_defaults::draw_gl_defaults(ui, defaults),
+                Body::InventoryDefaults(defaults) => {
+                    inventory_defaults::draw_inventory_defaults(ui, defaults)
+                }
+                Body::JobDefaults(defaults) => job_defaults::draw_job_defaults(ui, defaults),
+                Body::StatementDefaults(defaults) => {
+                    statement_defaults::draw_statement_defaults(ui, defaults)
+                }
+                Body::Notice(notice) => notice::draw_notice(ui, notice),
+                Body::GlobalOptions(options) => global_options::draw_global_options(ui, options),
+                Body::Ticket(ticket) => time_expense::draw_ticket(ui, ticket),
+                Body::Timesheet(week) => time_expense::draw_timesheet(ui, week),
+                Body::YearEnd(wizard) => year_end::draw_year_end(ui, wizard),
+                Body::Purge(wizard) => purge_wizard::draw_purge_wizard(ui, wizard),
+                Body::Review(review) => draw_internal_review(ui, review),
+                Body::Daily(register) => draw_daily_register(ui, register),
+                Body::TicketList(list) => time_expense::draw_ticket_list(ui, list),
+                Body::FinanceCharge(form) => finance_charges::draw_finance_charges(ui, form),
+                Body::VoidChecks(form) => void_checks::draw_void_checks(ui, form),
+                Body::Assemblies(form) => assemblies::draw_assemblies(ui, form),
+                Body::SelectForPo(filter) => select_for_po::draw_select_for_po(ui, filter),
+                Body::Phases(window) => job_costs::draw_phases(ui, window),
+                Body::PayrollFormulas(window) => payroll_formulas::draw_formulas(ui, window),
+                Body::InternetSetup(setup) => internet_setup::draw_setup(ui, setup),
+                Body::About => about::draw_about(ui),
+                Body::DataVerification(window) => data_verification::draw_verification(ui, window),
+                Body::Backup(window) => backup::draw_backup(ui, window),
+                Body::ImportExport(window) => import_export::draw_import_export(ui, window),
+                Body::AutoBackup(window) => auto_backup::draw_auto_backup(ui, window),
+                Body::JournalList(list) => journal_list::draw_journal_list(ui, list),
+                Body::Archive(window) => archive::draw_archive(ui, window),
+                Body::OpenArchive(window) => open_archive::draw_open_archive(ui, window),
+                Body::ImportFile(window) => import_file::draw_import_file(ui, window),
+                Body::DailyRegister(window) => daily_register::draw_daily_register(ui, window),
+                Body::NewCompany(wizard) => new_company::draw_new_company(ui, wizard),
+                Body::OpenCompany(window) => open_company::draw_open_company(ui, window),
+                Body::ReportOptions(window) => report_options::draw_options(ui, window),
+                Body::AgedOptions(window) => aged_options::draw_aged_options(ui, window),
+                Body::ModifyReport(window) => modify_report::draw_modify_report(ui, window),
+                Body::CostCodes(window) => job_costs::draw_cost_codes(ui, window),
+                Body::SelectForPayment(window) => {
+                    if window.filter_open {
+                        select_for_payment::draw_filter(ui, &mut window.filter);
+                    } else {
+                        select_for_payment::draw_payments(ui, window);
                     }
-                    Body::Selector(state) => {
-                        let catalogue = self.catalogue.clone();
-                        let forms = self.forms.clone();
-                        selector::draw(ui, &catalogue, &forms, state);
-                    }
-                    Body::Settlement(form) => settlement::draw_settlement(ui, form),
-                    Body::CashPrompt(prompt) => settlement::draw_cash_prompt(ui, prompt),
-                    Body::Register(view) => register::draw_register(ui, view),
-                    Body::Reconcile(view) => reconcile::draw_reconcile(ui, view),
-                    Body::Budget(window) => budgets::draw_budget(ui, window),
-                    Body::CompanyInfo(form) => company_info::draw_company_info(ui, form),
-                    Body::Item(form) => inventory_item::draw_item(ui, form),
-                    Body::SalesTax(wizard) => sales_tax_wizard::draw_tax_wizard(ui, wizard),
-                    Body::Users(window) => users::draw_users(ui, window),
-                    Body::WriteCheck(form) => write_checks::draw_write_check(ui, form),
-                    Body::Employee(form) => employee::draw_employee(ui, form),
-                    Body::Jobs(window) => jobs::draw_jobs(ui, window),
-                    Body::Orders(window) => orders::draw_orders(ui, window),
-                    Body::CreditMemo(form) => credit_memo::draw_credit_memo(ui, form),
-                    Body::Deposit(window) => deposit::draw_deposit(ui, window),
-                    Body::ItemPrices(window) => item_prices::draw_item_prices(ui, window),
-                    Body::ChangePeriod(window) => change_period::draw_change_period(ui, window),
-                    Body::Adjust(form) => inventory_adjust::draw_adjust(ui, form),
-                    Body::ActionItems(window) => action_items::draw_action_items(ui, window),
-                    Body::ChangeId(form) => change_id::draw_change_id(ui, form),
-                    Body::Find(form) => find_transactions::draw_find(ui, form),
-                    Body::SystemDate(window) => system_date::draw_system_date(ui, window),
-                    Body::ReportStyles(style) => report_styles::draw_report_styles(ui, style),
-                    Body::Memorized(window) => memorized::draw_memorized(ui, window),
-                    Body::GlDefaults(defaults) => gl_defaults::draw_gl_defaults(ui, defaults),
-                    Body::InventoryDefaults(defaults) => {
-                        inventory_defaults::draw_inventory_defaults(ui, defaults)
-                    }
-                    Body::JobDefaults(defaults) => job_defaults::draw_job_defaults(ui, defaults),
-                    Body::StatementDefaults(defaults) => {
-                        statement_defaults::draw_statement_defaults(ui, defaults)
-                    }
-                    Body::Notice(notice) => notice::draw_notice(ui, notice),
-                    Body::GlobalOptions(options) => {
-                        global_options::draw_global_options(ui, options)
-                    }
-                    Body::Ticket(ticket) => time_expense::draw_ticket(ui, ticket),
-                    Body::Timesheet(week) => time_expense::draw_timesheet(ui, week),
-                    Body::YearEnd(wizard) => year_end::draw_year_end(ui, wizard),
-                    Body::Purge(wizard) => purge_wizard::draw_purge_wizard(ui, wizard),
-                    Body::Review(review) => draw_internal_review(ui, review),
-                    Body::Daily(register) => draw_daily_register(ui, register),
-                    Body::TicketList(list) => time_expense::draw_ticket_list(ui, list),
-                    Body::FinanceCharge(form) => finance_charges::draw_finance_charges(ui, form),
-                    Body::VoidChecks(form) => void_checks::draw_void_checks(ui, form),
-                    Body::Assemblies(form) => assemblies::draw_assemblies(ui, form),
-                    Body::SelectForPo(filter) => select_for_po::draw_select_for_po(ui, filter),
-                    Body::Phases(window) => job_costs::draw_phases(ui, window),
-                    Body::PayrollFormulas(window) => payroll_formulas::draw_formulas(ui, window),
-                    Body::InternetSetup(setup) => internet_setup::draw_setup(ui, setup),
-                    Body::About => about::draw_about(ui),
-                    Body::DataVerification(window) => {
-                        data_verification::draw_verification(ui, window)
-                    }
-                    Body::Backup(window) => backup::draw_backup(ui, window),
-                    Body::ImportExport(window) => import_export::draw_import_export(ui, window),
-                    Body::AutoBackup(window) => auto_backup::draw_auto_backup(ui, window),
-                    Body::JournalList(list) => journal_list::draw_journal_list(ui, list),
-                    Body::Archive(window) => archive::draw_archive(ui, window),
-                    Body::OpenArchive(window) => open_archive::draw_open_archive(ui, window),
-                    Body::ImportFile(window) => import_file::draw_import_file(ui, window),
-                    Body::DailyRegister(window) => daily_register::draw_daily_register(ui, window),
-                    Body::NewCompany(wizard) => new_company::draw_new_company(ui, wizard),
-                    Body::OpenCompany(window) => open_company::draw_open_company(ui, window),
-                    Body::ReportOptions(window) => report_options::draw_options(ui, window),
-                    Body::AgedOptions(window) => aged_options::draw_aged_options(ui, window),
-                    Body::ModifyReport(window) => modify_report::draw_modify_report(ui, window),
-                    Body::CostCodes(window) => job_costs::draw_cost_codes(ui, window),
-                    Body::SelectForPayment(window) => {
-                        if window.filter_open {
-                            select_for_payment::draw_filter(ui, &mut window.filter);
-                        } else {
-                            select_for_payment::draw_payments(ui, window);
-                        }
-                    }
-                });
+                }
+            });
             // A record still being typed survives the close button; the
             // reference asks first (capture p-340).
             if !open && draft_dirty(&w.body) {
@@ -1036,6 +1036,8 @@ impl Shell {
         // running program does what the headless tests drive directly.
         self.handle_selector_options();
         self.handle_selector_display();
+        self.handle_selector_columns();
+        self.handle_columns_editor();
         self.raise_crystal_notice();
         // The cash account prompt hands over to the entry window on OK.
         let prompted: Option<(settlement::Kind, String, String)> =
@@ -2571,6 +2573,15 @@ impl Shell {
             .db
             .set_setting("payroll.cash_account", "1010|Cash on Hand");
         self.open_screen("Payroll Entry");
+    }
+
+    /// Presses Columns on the open report selector, for tests.
+    pub fn request_columns_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::Selector(state) = &mut window.body {
+                state.columns_requested = true;
+            }
+        }
     }
 
     /// Switches the open report selector to its Forms tab, for tests.
@@ -5602,6 +5613,75 @@ impl Shell {
         }
     }
 
+    /// The Columns button opens the report's Columns dialog (capture p-407).
+    fn handle_selector_columns(&mut self) {
+        let wanted = self.windows.iter().find_map(|window| match &window.body {
+            Body::Selector(state) if state.columns_requested => {
+                let mut report = self
+                    .catalogue
+                    .categories()
+                    .get(state.category)
+                    .map(|name| name.to_string())
+                    .unwrap_or_default();
+                if let Some(category) = self.catalogue.categories().get(state.category) {
+                    if let Some(name) = self.catalogue.reports(category).get(state.report) {
+                        report = name.clone();
+                    }
+                }
+                Some(report)
+            }
+            _ => None,
+        });
+        let Some(report) = wanted else {
+            return;
+        };
+        for window in &mut self.windows {
+            if let Body::Selector(state) = &mut window.body {
+                state.columns_requested = false;
+            }
+        }
+        if self
+            .windows
+            .iter()
+            .any(|window| matches!(&window.body, Body::ColumnsEditor(_)) && window.open)
+        {
+            return;
+        }
+        let editor = columns_editor::ColumnsEditor::for_report(&report, &[]);
+        self.windows.push(OpenWindow {
+            title: report.clone(),
+            body: Body::ColumnsEditor(Box::new(editor)),
+            open: true,
+        });
+        self.status.message = report;
+    }
+
+    /// OK stores the report's column choices; Cancel closes without storing.
+    fn handle_columns_editor(&mut self) {
+        let index = self.windows.iter().position(|window| match &window.body {
+            Body::ColumnsEditor(editor) => editor.ok_requested || editor.cancel_requested,
+            _ => false,
+        });
+        let Some(index) = index else {
+            return;
+        };
+        let (ok, report, json) = match &self.windows[index].body {
+            Body::ColumnsEditor(editor) => (
+                editor.ok_requested,
+                editor.report.clone(),
+                serde_json::to_string(editor).unwrap_or_default(),
+            ),
+            _ => (false, String::new(), String::new()),
+        };
+        self.windows[index].open = false;
+        if ok {
+            let _ = self
+                .db
+                .set_setting(&format!("report.columns.{report}"), &json);
+            self.status.message = format!("{report} columns saved");
+        }
+    }
+
     fn handle_selector_display(&mut self) {
         let picked = self.windows.iter().enumerate().find_map(|(index, w)| {
             if let Body::Selector(state) = &w.body {
@@ -5832,6 +5912,15 @@ impl Shell {
     /// Opens a screen by its label, for tests and headless renders.
     pub fn open_screen_for_test(&mut self, label: &str) {
         self.open_screen(label);
+    }
+
+    /// Closes the report selector without changing other windows, for render tests.
+    pub fn close_report_selector_for_test(&mut self) {
+        for window in &mut self.windows {
+            if matches!(&window.body, Body::Selector(_)) {
+                window.open = false;
+            }
+        }
     }
 
     pub fn window_titles(&self) -> Vec<String> {

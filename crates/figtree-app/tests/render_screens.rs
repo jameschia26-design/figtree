@@ -41,6 +41,26 @@ fn render_every_screen() {
         }
         shell.open_screen_for_test(label);
         if name == "reports" {
+            let mut columns = Shell::default();
+            columns.open_report_selector(Some("Payroll"));
+            columns.request_columns_for_test();
+            {
+                let mut harness = egui_kittest::Harness::builder()
+                    .with_size(egui::vec2(1024.0, 768.0))
+                    .build_ui(|ui| columns.ui(ui.ctx()));
+                harness.run();
+            }
+            columns.close_report_selector_for_test();
+            {
+                let mut harness = egui_kittest::Harness::builder()
+                    .with_size(egui::vec2(1024.0, 768.0))
+                    .build_ui(|ui| columns.ui(ui.ctx()));
+                harness.run();
+                let image = harness.render().expect("render");
+                image
+                    .save(root.join("reports-columns.png"))
+                    .expect("save png");
+            }
             let mut groups = Shell::default();
             groups.open_screen_for_test(label);
             assert!(groups.open_report_category_for_test("Report Groups"));

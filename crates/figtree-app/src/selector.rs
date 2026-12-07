@@ -182,6 +182,8 @@ pub struct SelectorState {
     pub display_requested: bool,
     pub options_requested: bool,
     pub forms_tab: bool,
+    /// The Columns button asks for the report's Columns dialog (capture p-407).
+    pub columns_requested: bool,
     /// Set once the Crystal Reports warning has been shown for this window.
     pub crystal_notice_shown: bool,
 }
@@ -390,7 +392,11 @@ pub fn draw(
         };
         for label in buttons {
             let group_list = !state.forms_tab && state.category_is_group_list(catalogue);
-            let _ = ui.add_enabled(!entry_greyed(label, group_list), egui::Button::new(label));
+            let response =
+                ui.add_enabled(!entry_greyed(label, group_list), egui::Button::new(label));
+            if response.clicked() && label == "Columns" && !state.forms_tab {
+                state.columns_requested = true;
+            }
         }
     });
     if state.forms_tab {
