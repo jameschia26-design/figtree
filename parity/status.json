@@ -7,6 +7,10 @@
   "notes": "crates/figtree-app/src/about.rs from capture p-344; vendor name, web address and telephone removed",
   "status": "built"
  },
+ "dialog:back-up-company": {
+  "notes": "crates/figtree-app/src/backup.rs from capture p-349",
+  "status": "built"
+ },
  "dialog:data-verification": {
   "notes": "crates/figtree-app/src/data_verification.rs from captures p-346 to p-348",
   "status": "built"

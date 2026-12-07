@@ -209,6 +209,13 @@ pub struct CompanyDb {
 }
 
 impl CompanyDb {
+    /// Writes a consistent copy of the company file to `target`.
+    pub fn save_copy(&self, target: impl AsRef<std::path::Path>) -> Result<(), StoreError> {
+        let path = target.as_ref().to_string_lossy().replace('\'', "''");
+        self.conn.execute_batch(&format!("VACUUM INTO '{path}'"))?;
+        Ok(())
+    }
+
     pub fn open(path: impl AsRef<std::path::Path>) -> Result<Self, StoreError> {
         let conn = Connection::open(path)?;
         conn.pragma_update(None, "foreign_keys", "ON")?;

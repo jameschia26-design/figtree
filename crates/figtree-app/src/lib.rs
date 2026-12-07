@@ -6,6 +6,7 @@
 pub mod about;
 pub mod action_items;
 pub mod assemblies;
+pub mod backup;
 pub mod budgets;
 pub mod change_id;
 pub mod change_period;
@@ -251,6 +252,7 @@ enum Body {
     InternetSetup(Box<internet_setup::InternetSetup>),
     About,
     DataVerification(Box<data_verification::Verification>),
+    Backup(Box<backup::BackupWindow>),
     CostCodes(Box<job_costs::CostCodesWindow>),
 }
 
@@ -868,6 +870,7 @@ impl Shell {
                     Body::DataVerification(window) => {
                         data_verification::draw_verification(ui, window)
                     }
+                    Body::Backup(window) => backup::draw_backup(ui, window),
                     Body::CostCodes(window) => job_costs::draw_cost_codes(ui, window),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
@@ -1701,6 +1704,26 @@ impl Shell {
             Body::GlDefaults(defaults) => defaults.save_requested,
             _ => false,
         });
+        let backup_requested = self.windows.iter().position(|window| match &window.body {
+            Body::Backup(window) => window.back_up_requested,
+            _ => false,
+        });
+        if let Some(index) = backup_requested {
+            let mut outcome = String::new();
+            if let Body::Backup(window) = &mut self.windows[index].body {
+                window.back_up_requested = false;
+                let dir = std::env::current_dir().unwrap_or_default();
+                match window.back_up(&self.db, &dir) {
+                    Ok(path) => {
+                        outcome = format!("Backed up to {}", path.display());
+                        let _ = window.store(&self.db);
+                    }
+                    Err(error) => outcome = format!("The backup could not be written: {error}"),
+                }
+                window.message = Some(outcome.clone());
+            }
+            self.status.message = outcome;
+        }
         let verify_start = self.windows.iter().position(|window| match &window.body {
             Body::DataVerification(window) => window.start_requested,
             _ => false,
@@ -4775,6 +4798,18 @@ impl Shell {
                 });
             }
             self.status.message = format!("{plain}: not available");
+            return;
+        }
+        if plain == "Back Up" || plain == "Back Up..." {
+            let title = "Back Up Company".to_string();
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                self.windows.push(OpenWindow {
+                    title: title.clone(),
+                    body: Body::Backup(Box::new(backup::BackupWindow::load(&self.db))),
+                    open: true,
+                });
+            }
+            self.status.message = title;
             return;
         }
         if plain == "Data Verification" || plain == "Data Verification..." {

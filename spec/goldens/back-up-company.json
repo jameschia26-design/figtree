@@ -1,0 +1,36 @@
+{
+ "source": "File > Back Up, captured from the offline reference",
+ "capture": "p-349-back-up-company.png",
+ "title": "Back Up Company",
+ "intro": "This process will back up your company data and customized forms.",
+ "reminder": {
+  "tick": "Remind me when I have not backed up in",
+  "default_days": "7",
+  "label": "day(s)"
+ },
+ "group": "Local Backup Settings",
+ "local_settings": [
+  {
+   "tick": "Include company name in the backup file name",
+   "default": false
+  },
+  {
+   "tick": "Include archives in the backup",
+   "default": false
+  },
+  {
+   "tick": "Include attachments in the backup",
+   "default": false,
+   "enabled": false
+  }
+ ],
+ "link": "Protect your data from PC failures. Free Online Backup for 1 year.",
+ "buttons": [
+  "Back Up",
+  "Back Up Online",
+  "Close",
+  "Help"
+ ],
+ "figtree_difference": "Figtree writes one consistent copy of its company file, so archives and attachments have nothing of their own to include; the file name carries the date and time instead of the reference's date alone.",
+ "posting": "none"
+}
