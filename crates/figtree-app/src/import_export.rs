@@ -102,11 +102,10 @@ pub fn export_csv(
         ("General Ledger", "Chart of Accounts") => {
             out.push_str("Account ID,Description,Type\n");
             for account in db.chart().map_err(|error| error.to_string())?.accounts() {
+                let kind = format!("{:?}", account.kind);
                 out.push_str(&format!(
                     "{},{},{}\n",
-                    account.number,
-                    account.description,
-                    format!("{:?}", account.kind)
+                    account.number, account.description, kind
                 ));
             }
         }
