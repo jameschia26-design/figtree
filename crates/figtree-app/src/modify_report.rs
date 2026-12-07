@@ -15,6 +15,7 @@ pub const DATE_CHOICES: [&str; 4] = [
     "This Year",
     "Year to Date",
 ];
+pub const NO_DATES: &str = "No date options are available for this report";
 pub const AS_OF: &str = "As of:";
 pub const AS_OF_CHOICES: [&str; 3] = ["Current Period", "Today", "Chosen Date"];
 pub const SORT_LABEL: &str = "Sort by:";
@@ -43,6 +44,8 @@ pub enum Kind {
     CashDisbursementsJournal,
     CashReceiptsJournal,
     InvoiceRegister,
+    CustomerList,
+    VendorList,
 }
 
 impl Kind {
@@ -57,6 +60,8 @@ impl Kind {
             Self::CashDisbursementsJournal => "Modify Report - Cash Disbursements Journal",
             Self::CashReceiptsJournal => "Modify Report - Cash Receipts Journal",
             Self::InvoiceRegister => "Modify Report - Invoice Register",
+            Self::CustomerList => "Modify Report - Customer List",
+            Self::VendorList => "Modify Report - Vendor List",
         }
     }
 
@@ -78,6 +83,8 @@ impl Kind {
                 "Customer ID",
                 "AR Account ID",
             ],
+            Self::CustomerList => &["Customer ID", "Customer Name", "Customer Type", "Balance"],
+            Self::VendorList => &["Vendor ID", "Vendor Name", "Vendor Type", "Balance"],
             Self::CheckRegister | Self::PurchaseJournal | Self::CashDisbursementsJournal => {
                 &["Date", "Check Number", "Cash Account ID"]
             }
@@ -144,10 +151,34 @@ impl Kind {
                 "Printed Status",
                 "Credit Memos",
             ],
+            Self::CustomerList => &[
+                "Customer ID",
+                "Customer Name",
+                "Customer Type",
+                "Active/Inactive",
+                "Customer/Prospect",
+                "Second Contact",
+                "Reference",
+            ],
+            Self::VendorList => &[
+                "Vendor ID",
+                "Vendor Name",
+                "1099 Type",
+                "Vendor Type",
+                "Active/Inactive",
+                "Office Manager",
+                "Account Rep",
+            ],
         }
     }
 
     /// The GL reports print "As of"; the journal registers print From and To.
+    /// The customer and vendor lists print no dates at all; the reference says
+    /// so in the window instead of showing the From and To boxes.
+    pub fn shows_dates(self) -> bool {
+        !matches!(self, Self::CustomerList | Self::VendorList)
+    }
+
     pub fn shows_range(self) -> bool {
         matches!(
             self,
@@ -168,6 +199,8 @@ impl Kind {
             Self::CashDisbursementsJournal => "report.filters.cash-disbursements",
             Self::CashReceiptsJournal => "report.filters.cash-receipts",
             Self::InvoiceRegister => "report.filters.invoice-register",
+            Self::CustomerList => "report.filters.customer-list",
+            Self::VendorList => "report.filters.vendor-list",
         }
     }
 
@@ -176,6 +209,7 @@ impl Kind {
         match self {
             Self::PurchaseJournal => &[("Credit Memos", "Yes"), ("Include Drop Shipments", "Yes")],
             Self::InvoiceRegister => &[("Credit Memos", "Yes")],
+            Self::CustomerList => &[("Customer/Prospect", "Customer")],
             _ => &[],
         }
     }
@@ -207,6 +241,10 @@ impl Kind {
             Some(Self::TrialBalance)
         } else if name.contains("Chart of Accounts") {
             Some(Self::ChartOfAccounts)
+        } else if name.contains("Vendor List") {
+            Some(Self::VendorList)
+        } else if name.contains("Customer List") {
+            Some(Self::CustomerList)
         } else if name.contains("Invoice Register") {
             Some(Self::InvoiceRegister)
         } else if name.contains("Cash Receipts Journal") {
@@ -278,37 +316,43 @@ pub fn draw_modify_report(ui: &mut egui::Ui, window: &mut ModifyReport) {
     ui.heading(window.kind.title());
     ui.group(|ui| {
         ui.label("Dates");
-        ui.horizontal(|ui| {
-            ui.label(DATE_LABEL);
-            egui::ComboBox::from_id_salt("modify-date")
-                .selected_text(DATE_CHOICES[window.date_choice.min(DATE_CHOICES.len() - 1)])
-                .show_ui(ui, |ui| {
-                    for (index, choice) in DATE_CHOICES.iter().enumerate() {
-                        ui.selectable_value(&mut window.date_choice, index, *choice);
-                    }
-                });
-        });
-        if window.kind.shows_range() {
-            ui.horizontal(|ui| {
-                ui.label("From:");
-                ui.text_edit_singleline(&mut window.from);
-                ui.label("To:");
-                ui.text_edit_singleline(&mut window.to);
-            });
+        if !window.kind.shows_dates() {
+            ui.label(NO_DATES);
         } else {
             ui.horizontal(|ui| {
-                ui.label(AS_OF);
-                egui::ComboBox::from_id_salt("modify-as-of")
-                    .selected_text(AS_OF_CHOICES[window.as_of_choice.min(AS_OF_CHOICES.len() - 1)])
+                ui.label(DATE_LABEL);
+                egui::ComboBox::from_id_salt("modify-date")
+                    .selected_text(DATE_CHOICES[window.date_choice.min(DATE_CHOICES.len() - 1)])
                     .show_ui(ui, |ui| {
-                        for (index, choice) in AS_OF_CHOICES.iter().enumerate() {
-                            ui.selectable_value(&mut window.as_of_choice, index, *choice);
+                        for (index, choice) in DATE_CHOICES.iter().enumerate() {
+                            ui.selectable_value(&mut window.date_choice, index, *choice);
                         }
                     });
-                if window.as_of_choice == 2 {
-                    ui.text_edit_singleline(&mut window.as_of_date);
-                }
             });
+            if window.kind.shows_range() {
+                ui.horizontal(|ui| {
+                    ui.label("From:");
+                    ui.text_edit_singleline(&mut window.from);
+                    ui.label("To:");
+                    ui.text_edit_singleline(&mut window.to);
+                });
+            } else {
+                ui.horizontal(|ui| {
+                    ui.label(AS_OF);
+                    egui::ComboBox::from_id_salt("modify-as-of")
+                        .selected_text(
+                            AS_OF_CHOICES[window.as_of_choice.min(AS_OF_CHOICES.len() - 1)],
+                        )
+                        .show_ui(ui, |ui| {
+                            for (index, choice) in AS_OF_CHOICES.iter().enumerate() {
+                                ui.selectable_value(&mut window.as_of_choice, index, *choice);
+                            }
+                        });
+                    if window.as_of_choice == 2 {
+                        ui.text_edit_singleline(&mut window.as_of_date);
+                    }
+                });
+            }
         }
     });
     ui.group(|ui| {

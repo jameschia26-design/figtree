@@ -183,3 +183,26 @@ fn the_invoice_register_opens_summarised_and_sorted_by_invoice_number() {
         vec![("Credit Memos".to_string(), "Yes".to_string())]
     );
 }
+
+#[test]
+fn the_customer_list_offers_no_dates_and_starts_on_customers_only() {
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("Accounts Receivable"));
+    shell.select_report_for_test("Accounts Receivable", "Customer List");
+    shell.press_selector_options_for_test();
+    assert_eq!(
+        shell.modify_filters_for_test(),
+        vec![("Customer/Prospect".to_string(), "Customer".to_string())]
+    );
+    assert_eq!(shell.modify_sort_for_test(), "Customer ID");
+}
+
+#[test]
+fn the_vendor_list_offers_no_dates_and_no_starting_filter() {
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("Accounts Payable"));
+    shell.select_report_for_test("Accounts Payable", "Vendor List");
+    shell.press_selector_options_for_test();
+    assert!(shell.modify_filters_for_test().is_empty());
+    assert_eq!(shell.modify_sort_for_test(), "Vendor ID");
+}

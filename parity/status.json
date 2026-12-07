@@ -11,6 +11,14 @@
   "notes": "built: Modify Report - Cash Disbursements Journal, crates/figtree-app/src/modify_report.rs",
   "status": "captured"
  },
+ "cap:p-231-vendor-list-options.png": {
+  "notes": "built: Modify Report - Vendor List, crates/figtree-app/src/modify_report.rs",
+  "status": "captured"
+ },
+ "cap:p-238-customer-list-options.png": {
+  "notes": "built: Modify Report - Customer List, crates/figtree-app/src/modify_report.rs",
+  "status": "captured"
+ },
  "cap:p-240-invoice-register-options.png": {
   "notes": "built: Modify Report - Invoice Register, crates/figtree-app/src/modify_report.rs",
   "status": "captured"

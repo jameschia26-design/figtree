@@ -1,0 +1,44 @@
+{
+ "id": "modify-report-customer-list",
+ "window": "Modify Report - Customer List",
+ "source": "capture p-238-customer-list-options.png",
+ "status": "built",
+ "captured": {
+  "title": "Modify Report - Customer List",
+  "dates": [
+   "No date options are available for this report"
+  ],
+  "sorting_and_summary": [
+   "Sort by: Customer ID"
+  ],
+  "filters": [
+   "Customer ID",
+   "Customer Name",
+   "Customer Type",
+   "Active/Inactive",
+   "Customer/Prospect",
+   "Second Contact",
+   "Reference"
+  ],
+  "filters_on_report": [
+   "Customer/Prospect = Customer"
+  ],
+  "buttons": [
+   "OK",
+   "Cancel",
+   "Help",
+   "Clear All Filters"
+  ],
+  "other_options": [
+   "Columns",
+   "Fonts"
+  ]
+ },
+ "gaps": [
+  "Columns and Fonts open nothing"
+ ],
+ "built_here": [
+  "the window with no date boxes and the captured sort and starting filter",
+  "OK stores the filters under report.filters.customer-list"
+ ]
+}
