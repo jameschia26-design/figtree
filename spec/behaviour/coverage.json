@@ -1,34 +1,34 @@
 {
- "row_count": 1916,
+ "row_count": 1921,
  "counts": {
   "screenshot": {
-   "proven": 1056,
+   "proven": 1061,
    "n/a": 852,
    "gap": 8
   },
   "tab_order": {
    "proven": 733,
-   "n/a": 1183,
+   "n/a": 1188,
    "gap": 0
   },
   "defaults": {
    "proven": 221,
-   "n/a": 1695,
+   "n/a": 1700,
    "gap": 0
   },
   "validation": {
    "proven": 100,
-   "n/a": 1816,
+   "n/a": 1821,
    "gap": 0
   },
   "keyboard": {
    "proven": 935,
-   "n/a": 981,
+   "n/a": 986,
    "gap": 0
   },
   "posting": {
    "proven": 64,
-   "n/a": 1852,
+   "n/a": 1857,
    "gap": 0
   }
  },
@@ -1327,7 +1327,7 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-558-payments-window.png"
+     "p-569-payments-applied-invoice.png"
     ],
     "tab_order": [
      "proven",
@@ -1335,11 +1335,11 @@
     ],
     "defaults": [
      "proven",
-     "p-558-payments-window.png"
+     "p-569-payments-applied-invoice.png"
     ],
     "validation": [
      "proven",
-     "p-558-payments-window.png"
+     "p-569-payments-applied-invoice.png"
     ],
     "keyboard": [
      "proven",
@@ -11887,7 +11887,7 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-558-payments-window.png"
+     "p-569-payments-applied-invoice.png"
     ],
     "tab_order": [
      "proven",
@@ -11895,11 +11895,11 @@
     ],
     "defaults": [
      "proven",
-     "p-558-payments-window.png"
+     "p-569-payments-applied-invoice.png"
     ],
     "validation": [
      "proven",
-     "p-558-payments-window.png"
+     "p-569-payments-applied-invoice.png"
     ],
     "keyboard": [
      "proven",
@@ -56282,12 +56282,162 @@
    }
   },
   {
+   "id": "cap:p-569-payments-applied-invoice.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-569-payments-applied-invoice.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
    "id": "cap:p-57-tasks-quotes-submenu.png",
    "kind": "capture",
    "evidence": {
     "screenshot": [
      "proven",
      "p-57-tasks-quotes-submenu.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-570-payments-close-unsaved-prompt.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-570-payments-close-unsaved-prompt.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-571-payments-serial-line-required.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-571-payments-serial-line-required.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-572-payments-vendor-lookup.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-572-payments-vendor-lookup.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-573-sales-invoice-list.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-573-sales-invoice-list.png"
     ],
     "tab_order": [
      "n/a",

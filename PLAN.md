@@ -19,7 +19,7 @@ still waits until parity, because polish must not move a verified control.
 | 1 spec extraction | done (`spec/`: 733 dialogs, 157 views, 94 tables) |
 | 2 capture and goldens | in progress (113 goldens; captures p-01..p-573; every row has defaults, validation, tab order, keyboard and posting evidence except four unreachable dialogs) |
 | 3 core engine | done (money, chart, periods, posting, close, audit, year end; trial balance, balance sheet, income statement, general ledger and general journal goldens all to the cent) |
-| 4 shell | done (startup, menus, 7 centres, lists, Business Status) |
+| 4 shell | done (startup screen and its four menus, menus, 7 centres and page tabs, Shortcuts bar, lists, Business Status panels). Declared divergences: hub tiles and nav icons are redrawn rather than the vendor artwork, and the Business Status charts carry no axis labels. |
 | 5 modules | in progress (GL, banking, AR, AP, inventory, SG payroll, jobs, analysis, admin) |
 | 6 reports and forms | every report row is built; the remaining `spec` rows are 611 dialogs not yet built and 157 Crystal data views |
 | 7 `.ptb` read-only import | reader and inspect tool exist; record decode still open |
