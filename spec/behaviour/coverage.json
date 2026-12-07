@@ -2,9 +2,9 @@
  "row_count": 1774,
  "counts": {
   "screenshot": {
-   "proven": 862,
+   "proven": 874,
    "n/a": 813,
-   "gap": 99
+   "gap": 87
   },
   "tab_order": {
    "proven": 733,
@@ -12,14 +12,14 @@
    "gap": 0
   },
   "defaults": {
-   "proven": 170,
+   "proven": 182,
    "n/a": 1450,
-   "gap": 154
+   "gap": 142
   },
   "validation": {
    "proven": 61,
-   "n/a": 1541,
-   "gap": 172
+   "n/a": 1553,
+   "gap": 160
   },
   "keyboard": {
    "proven": 935,
@@ -811,114 +811,6 @@
   },
   {
    "id": "report:Accounts Receivable/Sales Backorder Report",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Job Reports/Cost Code List",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Job Reports/Estimated Job Expenses",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Job Reports/Estimated Job Revenue",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Job Reports/Job Costs by Type",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Job Reports/Job Estimates",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Job Reports/Job Ledger",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Job Reports/Job List",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Job Reports/Job Master File List",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Job Reports/Job Profitability Report",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Job Reports/Job Register",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Job Reports/Phase List",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Job Reports/Unbilled Job Expense",
    "kind": "report",
    "missing": [
     "screenshot",
@@ -37956,20 +37848,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-507-job-cost-code-list.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-507-job-cost-code-list.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -37986,20 +37878,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-508-job-estimated-job-expenses.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-508-job-estimated-job-expenses.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38016,20 +37908,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-509-job-estimated-job-revenue.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-509-job-estimated-job-revenue.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38046,20 +37938,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-510-job-job-costs-by-type.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-510-job-job-costs-by-type.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38076,20 +37968,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-511-job-job-estimates.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-511-job-job-estimates.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38106,20 +37998,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-512-job-job-ledger.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-512-job-job-ledger.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38136,20 +38028,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-513-job-job-list.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-513-job-job-list.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38166,20 +38058,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-514-job-job-master-file-list.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-514-job-job-master-file-list.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38196,20 +38088,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-515-job-job-profitability-report.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-515-job-job-profitability-report.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38226,20 +38118,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-516-job-job-register.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-516-job-job-register.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38256,20 +38148,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-517-job-phase-list.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-517-job-phase-list.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38286,20 +38178,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-518-job-unbilled-job-expense.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-518-job-unbilled-job-expense.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",

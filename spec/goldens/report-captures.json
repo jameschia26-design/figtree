@@ -91,6 +91,18 @@
   "Tickets Recorded By": "p-503-te-tickets-recorded-by.png",
   "Tickets Used in Invoicing": "p-504-te-tickets-used-in-invoicing.png",
   "Tickets by Item ID": "p-505-te-tickets-by-item-id.png",
-  "Time Ticket Register": "p-506-te-time-ticket-register.png"
+  "Time Ticket Register": "p-506-te-time-ticket-register.png",
+  "Cost Code List": "p-507-job-cost-code-list.png",
+  "Estimated Job Expenses": "p-508-job-estimated-job-expenses.png",
+  "Estimated Job Revenue": "p-509-job-estimated-job-revenue.png",
+  "Job Costs by Type": "p-510-job-job-costs-by-type.png",
+  "Job Estimates": "p-511-job-job-estimates.png",
+  "Job Ledger": "p-512-job-job-ledger.png",
+  "Job List": "p-513-job-job-list.png",
+  "Job Master File List": "p-514-job-job-master-file-list.png",
+  "Job Profitability Report": "p-515-job-job-profitability-report.png",
+  "Job Register": "p-516-job-job-register.png",
+  "Phase List": "p-517-job-phase-list.png",
+  "Unbilled Job Expense": "p-518-job-unbilled-job-expense.png"
  }
 }
