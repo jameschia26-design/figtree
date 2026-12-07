@@ -34,3 +34,13 @@ fn the_start_up_tick_toggles_and_is_remembered() {
         Some("1")
     );
 }
+
+#[test]
+fn set_up_security_opens_user_security() {
+    let mut shell = Shell::default();
+    shell.open_screen_with_menu("Maintain", "Users/Set Up Security...");
+    assert_eq!(
+        shell.window_titles(),
+        vec!["User Security - SYNTHETIC PARITY FIXTURE".to_string()]
+    );
+}

@@ -683,6 +683,18 @@
   "notes": "crates/figtree-app/src/users.rs; users kept in settings with an audit row, duplicate names refused",
   "status": "built"
  },
+ "menu:Maintain/Users/Change My Password...": {
+  "notes": "greyed in the reference, so it stays greyed; capture p-364",
+  "status": "built"
+ },
+ "menu:Maintain/Users/Set Up Security...": {
+  "notes": "opens User Security; capture p-364",
+  "status": "built"
+ },
+ "menu:Maintain/Users/User Login Manager...": {
+  "notes": "greyed in the reference, so it stays greyed; capture p-364",
+  "status": "built"
+ },
  "menu:Reports & Forms/Report Groups...": {
   "notes": "opens Select a Report or Form on the Report Groups category, as capture p-273 shows",
   "status": "built"

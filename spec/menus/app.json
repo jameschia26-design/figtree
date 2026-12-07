@@ -497,19 +497,22 @@
      "captured": true,
      "items": [
       {
-       "text": "My User...",
+       "text": "User Login Manager...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "disabled": true
       },
       {
        "text": "Change My Password...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "disabled": true
       },
       {
-       "text": "Setup Security...",
+       "text": "Set Up Security...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "captures/p-364-maintain-users-submenu.png"
       }
      ]
     }

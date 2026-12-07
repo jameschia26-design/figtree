@@ -1,0 +1,21 @@
+{
+ "source": "Maintain > Users, captured from the offline reference",
+ "capture": "p-364-maintain-users-submenu.png",
+ "submenu": [
+  {
+   "label": "User Login Manager...",
+   "enabled": false
+  },
+  {
+   "label": "Change My Password...",
+   "enabled": false
+  },
+  {
+   "label": "Set Up Security...",
+   "enabled": true
+  }
+ ],
+ "set_up_security_opens": "User Security - <company>, the window captured on p-313",
+ "figtree_behaviour": "Set Up Security opens the User Security window; the two greyed entries stay greyed, as the reference greys them",
+ "posting": "none"
+}

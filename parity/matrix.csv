@@ -931,7 +931,7 @@ menu:File,menu,capture,File,File,captured,30 items
 menu:File/Open Company...,menu,capture,File/Open Company...,Open Company...,captured,item
 menu:File/Open Previous Company,menu,capture,File/Open Previous Company,Open Previous Company,captured,submenu
 menu:File/Open Company As...,menu,capture,File/Open Company As...,Open Company As...,captured,item
-menu:File/New Company...,menu,capture,File/New Company...,New Company...,captured,item
+menu:File/New Company...,menu,capture,File/New Company...,New Company...,built,opens the nine-page wizard
 menu:File/Close Company,menu,capture,File/Close Company,Close Company,captured,item
 menu:File/Setup Guide,menu,capture,File/Setup Guide,Setup Guide,captured,item
 menu:File/Print Preview...,menu,capture,File/Print Preview...,Print Preview...,captured,"item, disabled"
@@ -977,9 +977,9 @@ menu:Maintain/Memorized Transactions,menu,capture,Maintain/Memorized Transaction
 menu:Maintain/Default Information,menu,capture,Maintain/Default Information,Default Information,captured,submenu
 menu:Maintain/Sales Taxes...,menu,capture,Maintain/Sales Taxes...,Sales Taxes...,built,"crates/figtree-app/src/sales_tax_wizard.rs from capture p-204; five choices, Back dead on page one, tax saved with its rate"
 menu:Maintain/Users,menu,capture,Maintain/Users,Users,built,"crates/figtree-app/src/users.rs; users kept in settings with an audit row, duplicate names refused"
-menu:Maintain/Users/My User...,menu,capture,Maintain/Users/My User...,My User...,captured,item
-menu:Maintain/Users/Change My Password...,menu,capture,Maintain/Users/Change My Password...,Change My Password...,captured,item
-menu:Maintain/Users/Setup Security...,menu,capture,Maintain/Users/Setup Security...,Setup Security...,captured,item
+menu:Maintain/Users/User Login Manager...,menu,capture,Maintain/Users/User Login Manager...,User Login Manager...,built,"greyed in the reference, so it stays greyed; capture p-364"
+menu:Maintain/Users/Change My Password...,menu,capture,Maintain/Users/Change My Password...,Change My Password...,built,"greyed in the reference, so it stays greyed; capture p-364"
+menu:Maintain/Users/Set Up Security...,menu,capture,Maintain/Users/Set Up Security...,Set Up Security...,built,opens User Security; capture p-364
 menu:Maintain/Default Information/Customers...,menu,capture,Maintain/Default Information/Customers...,Customers...,captured,item
 menu:Maintain/Default Information/Vendors...,menu,capture,Maintain/Default Information/Vendors...,Vendors...,captured,item
 menu:Maintain/Default Information/Employees...,menu,capture,Maintain/Default Information/Employees...,Employees...,captured,item
@@ -1641,7 +1641,13 @@ cap:p-355-customer-letters-form-selector.png,capture,vm,p-355-customer-letters-f
 cap:p-356-automatic-backup.png,capture,vm,p-356-automatic-backup.png,automatic backup,captured,
 cap:p-357-outlook-sync-missing.png,capture,vm,p-357-outlook-sync-missing.png,outlook sync missing,captured,
 cap:p-358-archive-company.png,capture,vm,p-358-archive-company.png,archive company,captured,
+cap:p-359-open-company-keep-prompt.png,capture,vm,p-359-open-company-keep-prompt.png,open company keep prompt,captured,
 cap:p-36-customer-defaults.png,capture,vm,p-36-customer-defaults.png,customer defaults,captured,
+cap:p-360-open-company.png,capture,vm,p-360-open-company.png,open company,captured,
+cap:p-361-startup-screen.png,capture,vm,p-361-startup-screen.png,startup screen,captured,
+cap:p-362-open-existing-company.png,capture,vm,p-362-open-existing-company.png,open existing company,captured,
+cap:p-363-whats-new.png,capture,vm,p-363-whats-new.png,whats new,captured,
+cap:p-364-maintain-users-submenu.png,capture,vm,p-364-maintain-users-submenu.png,maintain users submenu,captured,
 cap:p-37-payroll-setup-required.png,capture,vm,p-37-payroll-setup-required.png,payroll setup required,captured,
 cap:p-38-account-register.png,capture,vm,p-38-account-register.png,account register,captured,
 cap:p-39-employee-setup-gate.png,capture,vm,p-39-employee-setup-gate.png,employee setup gate,captured,
