@@ -346,6 +346,7 @@ pub enum ReportKind {
     IncomeStatement,
     Income12Periods,
     IncomeBudget,
+    IncomeYtdBudgetLastYear,
     StatementChanges,
     GeneralLedger,
     AgedPayables,
@@ -385,6 +386,9 @@ impl ReportKind {
             Self::IncomeStatement => "Income Statement",
             Self::Income12Periods => "Income Statement - 12 Periods",
             Self::IncomeBudget => "Income Statement Compared with Budget",
+            Self::IncomeYtdBudgetLastYear => {
+                "Year to Date Income Statement Compared with Budget and Last Year"
+            }
             Self::StatementChanges => "Statement of Changes in Financial Position",
             Self::GeneralLedger => "General Ledger",
             Self::AgedPayables => "Aged Payables",
@@ -425,6 +429,7 @@ impl ReportKind {
         match plain {
             "income - 12 period" => return Some(Self::Income12Periods),
             "income/budget" => return Some(Self::IncomeBudget),
+            "income/budget-ytd" => return Some(Self::IncomeYtdBudgetLastYear),
             "stmnt changes" => return Some(Self::StatementChanges),
             "income stmnt" => return Some(Self::IncomeStatement),
             "balance sheet" => return Some(Self::BalanceSheet),
@@ -8070,6 +8075,18 @@ impl Shell {
                     figtree_core::period::Period::new(year, month),
                     &yearly,
                     &monthly,
+                ))
+            }
+            ReportKind::IncomeYtdBudgetLastYear => {
+                let label = format!("For the Twelve Months Ending {day}");
+                let (yearly, _) = self.budget_totals();
+                Ok(figtree_reports::income_statement_ytd_budget_last_year(
+                    &company,
+                    &label,
+                    &chart,
+                    &entries,
+                    figtree_core::period::Period::new(year, month),
+                    &yearly,
                 ))
             }
             ReportKind::StatementChanges => {

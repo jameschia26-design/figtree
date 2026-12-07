@@ -305,6 +305,33 @@ fn the_budget_income_statement_prints_actual_budget_and_variance() {
 }
 
 #[test]
+fn the_year_to_date_budget_and_last_year_statement_prints_seven_columns() {
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("Financial Statements"));
+    shell.select_report_for_test("Financial Statements", "<Standard> Income/Budget-YTD");
+    shell.display_selected_report_for_test();
+    let title = shell
+        .window_titles()
+        .iter()
+        .find(|title| title.contains("Compared with Budget and Last Year"))
+        .cloned()
+        .unwrap_or_default();
+    assert!(!title.is_empty(), "{:?}", shell.window_titles());
+    let text = shell.report_text_for_test(&title);
+    for heading in [
+        "Current Year",
+        "Actual",
+        "Budget",
+        "Variance",
+        "Last Year",
+        "Change from Last Year",
+        "Percent Change",
+    ] {
+        assert!(text.contains(heading), "missing {heading}: {text}");
+    }
+}
+
+#[test]
 fn the_statement_of_changes_opens_with_its_captured_sections() {
     let mut shell = Shell::default();
     shell.open_report_selector(Some("Financial Statements"));

@@ -1162,6 +1162,136 @@ pub fn income_statement_budget(
     report
 }
 
+/// `Year to Date Income Statement Compared with Budget and Last Year`
+/// (capture p-418): seven money columns under four group headings.
+pub fn income_statement_ytd_budget_last_year(
+    company: &str,
+    label: &str,
+    chart: &Chart,
+    entries: &[JournalEntry],
+    period: Period,
+    yearly_budget: &std::collections::BTreeMap<String, Cents>,
+) -> Report {
+    let year_nets = chart_nets(chart, &in_year(entries, period.year.0));
+    let last_nets = chart_nets(chart, &in_year(entries, period.year.0 - 1));
+    let mut columns = vec![Column {
+        title: String::new(),
+        width: 28,
+        align: Align::Left,
+        money: false,
+    }];
+    let groups = [
+        "Current Year",
+        "",
+        "Variance",
+        "",
+        "Last Year",
+        "Change from Last Year",
+        "Percent Change",
+    ];
+    for (index, group) in groups.iter().enumerate() {
+        columns.push(Column {
+            title: group.to_string(),
+            width: match index {
+                5 => 22,
+                6 => 15,
+                _ => 13,
+            },
+            align: Align::Right,
+            money: true,
+        });
+    }
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Year to Date Income Statement".into(),
+            "Compared with Budget and Last Year".into(),
+            label.into(),
+        ],
+        columns,
+    );
+    report.extra_header.push(vec![
+        Cell::text(""),
+        Cell::text("Actual"),
+        Cell::text("Budget"),
+        Cell::text("Amount"),
+        Cell::text("Percent"),
+        Cell::text("Actual"),
+        Cell::text(""),
+        Cell::text(""),
+    ]);
+    let line = |want: Section, credit_side: bool| -> Vec<(String, Cents, Cents, Cents, Cents)> {
+        let mut out = Vec::new();
+        let pick = |nets: &[(String, String, AccountType, Cents)], number: &str| {
+            nets.iter()
+                .find(|(account, _, _, _)| account == number)
+                .map(|(_, _, _, balance)| {
+                    if credit_side {
+                        Cents::ZERO - *balance
+                    } else {
+                        *balance
+                    }
+                })
+                .unwrap_or(Cents::ZERO)
+        };
+        for account in chart.accounts() {
+            if section(account.kind) != want {
+                continue;
+            }
+            out.push((
+                format!("    {}", account.description),
+                pick(&year_nets, &account.number),
+                yearly_budget
+                    .get(&account.number)
+                    .copied()
+                    .unwrap_or(Cents::ZERO),
+                pick(&last_nets, &account.number),
+                Cents::ZERO,
+            ));
+        }
+        out
+    };
+    for (label, want, credit_side) in [
+        ("Revenues", Section::Income, true),
+        ("Cost of Sales", Section::CostOfSales, false),
+        ("Expenses", Section::Expenses, false),
+    ] {
+        report.row(vec![Cell::text(label)]);
+        let mut totals = [Cents::ZERO; 4];
+        for (text, actual, budget, last, _) in line(want, credit_side) {
+            let variance = actual - budget;
+            let change = actual - last;
+            report.row(vec![
+                Cell::text(text),
+                Cell::amount(actual),
+                Cell::amount(budget),
+                Cell::amount(variance),
+                Cell::text(percent(variance, budget)),
+                Cell::amount(last),
+                Cell::amount(change),
+                Cell::text(percent(change, last)),
+            ]);
+            totals[0] += actual;
+            totals[1] += budget;
+            totals[2] += last;
+            totals[3] += change;
+        }
+        let variance = totals[0] - totals[1];
+        report.subtotal(vec![
+            Cell::text(format!("Total {label}")),
+            Cell::amount(totals[0]),
+            Cell::amount(totals[1]),
+            Cell::amount(variance),
+            Cell::text(percent(variance, totals[1])),
+            Cell::amount(totals[2]),
+            Cell::amount(totals[3]),
+            Cell::text(percent(totals[3], totals[2])),
+        ]);
+        report.row(Vec::new());
+    }
+    report
+}
+
 /// `<Standard> Stmnt Changes`: the Statement of Changes in Financial Position,
 /// with sources and uses of working capital (capture p-419).
 pub fn statement_of_changes(
