@@ -6,8 +6,67 @@
 
 use figtree_core::bankrec::{ReconcileError, Reconciliation, RegisterLine};
 use figtree_core::money::Cents;
+use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub const STORE_PREFIX: &str = "bankrec.";
+
+/// What a register line is, for the three outstanding-item reports.
+pub fn kind_of(reference: &str, amount: Cents) -> &'static str {
+    let reference = reference.trim().to_ascii_lowercase();
+    if amount < Cents::ZERO && reference.starts_with("check") {
+        "Check"
+    } else if amount > Cents::ZERO && reference.starts_with("receipt") {
+        "Deposit"
+    } else if amount < Cents::ZERO {
+        "Check"
+    } else if amount > Cents::ZERO {
+        "Deposit"
+    } else {
+        "Other"
+    }
+}
+
+/// One reconciliation line as it is kept on disk.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StoredLine {
+    pub reference: String,
+    pub payee: String,
+    pub date: String,
+    pub amount: Cents,
+    pub cleared: bool,
+    pub kind: String,
+}
+
+/// The reconciliation of one bank account: the snapshot the three outstanding
+/// item reports and the bank deposit report print from.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StoredRec {
+    pub account: String,
+    pub description: String,
+    pub statement_date: String,
+    pub statement_balance: Cents,
+    pub lines: Vec<StoredLine>,
+}
+
+impl StoredRec {
+    pub fn label(&self) -> String {
+        format!("{} - {}", self.account, self.description)
+    }
+}
+
+/// Every stored reconciliation, in account order.
+pub fn stored(db: &figtree_store::CompanyDb) -> Vec<StoredRec> {
+    let mut out: Vec<StoredRec> = db
+        .settings_with_prefix(STORE_PREFIX)
+        .unwrap_or_default()
+        .into_iter()
+        .filter_map(|(_key, text)| serde_json::from_str::<StoredRec>(&text).ok())
+        .collect();
+    out.sort_by(|a, b| a.account.cmp(&b.account));
+    out
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ReconcileView {
     pub account: String,
     pub description: String,
@@ -16,6 +75,8 @@ pub struct ReconcileView {
     pub lines: Vec<ReconcileLine>,
     /// The refusal the window shows when OK cannot save.
     pub notice: Option<String>,
+    /// Set by OK, so the shell can finish and keep the reconciliation.
+    pub accept_requested: bool,
 }
 
 /// One row of the reconciliation grid.
@@ -39,6 +100,49 @@ impl ReconcileView {
             statement_balance: String::new(),
             lines: Vec::new(),
             notice: None,
+            accept_requested: false,
+        }
+    }
+
+    /// The reconciliation to keep on disk.
+    pub fn stored(&self) -> StoredRec {
+        StoredRec {
+            account: self.account.clone(),
+            description: self.description.clone(),
+            statement_date: self.statement_date.clone(),
+            statement_balance: self.statement_balance(),
+            lines: self
+                .lines
+                .iter()
+                .map(|line| StoredLine {
+                    reference: line.reference.clone(),
+                    payee: line.payee.clone(),
+                    date: line.date.clone(),
+                    amount: line.amount,
+                    cleared: line.cleared,
+                    kind: kind_of(&line.reference, line.amount).to_string(),
+                })
+                .collect(),
+        }
+    }
+
+    /// Keeps the reconciliation under its account, replacing any earlier one.
+    pub fn store(&self, db: &figtree_store::CompanyDb) -> Result<(), String> {
+        let text = serde_json::to_string(&self.stored()).map_err(|e| e.to_string())?;
+        db.set_setting(&format!("{STORE_PREFIX}{}", self.account), &text)
+            .map_err(|e| e.to_string())?;
+        Ok(())
+    }
+
+    /// Marks cleared the lines an earlier reconciliation cleared.
+    pub fn restore_cleared(&mut self, saved: &StoredRec) {
+        for line in &mut self.lines {
+            line.cleared = saved.lines.iter().any(|saved_line| {
+                saved_line.cleared
+                    && saved_line.reference == line.reference
+                    && saved_line.date == line.date
+                    && saved_line.amount == line.amount
+            });
         }
     }
 
@@ -188,7 +292,7 @@ pub fn draw_reconcile(ui: &mut egui::Ui, view: &mut ReconcileView) {
             view.clear_through_statement_date();
         }
         if ui.button("OK").clicked() {
-            view.notice = view.finish().err();
+            view.accept_requested = true;
         }
     });
 }
@@ -196,6 +300,41 @@ pub fn draw_reconcile(ui: &mut egui::Ui, view: &mut ReconcileView) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_kept_reconciliation_is_read_back_and_marks_its_cleared_lines() {
+        let db = figtree_store::CompanyDb::open_memory().expect("db");
+        let mut view = ReconcileView::new(
+            "1020".into(),
+            "Checking Account".into(),
+            "12/31/2026".into(),
+        );
+        view.lines = vec![ReconcileLine {
+            id: uuid::Uuid::new_v4(),
+            reference: "Check 1001".into(),
+            payee: "Synthetic Vendor".into(),
+            date: "12/7/2026".into(),
+            amount: Cents::from_cents(-50_000),
+            cleared: true,
+        }];
+        view.store(&db).expect("store");
+        let saved = stored(&db);
+        assert_eq!(saved.len(), 1);
+        assert_eq!(saved[0].label(), "1020 - Checking Account");
+        assert_eq!(saved[0].lines[0].kind, "Check");
+
+        let mut reopened = ReconcileView::new(
+            "1020".into(),
+            "Checking Account".into(),
+            "12/31/2026".into(),
+        );
+        reopened.lines = view.lines.clone();
+        reopened.lines[0].cleared = false;
+        reopened.restore_cleared(&saved[0]);
+        assert!(reopened.lines[0].cleared);
+        db.set_setting("bankrec.1020", "{}").expect("break");
+        assert!(stored(&db).is_empty());
+    }
 
     fn view() -> ReconcileView {
         let mut view =

@@ -996,11 +996,27 @@
   "status": "built"
  },
  "report:Account Reconciliation/Account Reconciliation": {
-  "notes": "reconcile window and its report (capture p-207)",
+  "notes": "the window itself (p-519): statement date, ending balance, cleared lines and the unreconciled difference. OK keeps the reconciliation per account and refuses an unbalanced one with 'The reconciliation is not in balance.'",
   "status": "built"
  },
  "report:Account Reconciliation/Account Register": {
   "notes": "figtree_reports::lists::cash_account_register driven by lib.rs cash_register_rows (capture p-206 window)",
+  "status": "built"
+ },
+ "report:Account Reconciliation/Bank Deposit Report": {
+  "notes": "capture p-521: deposit ticket, ticket date, receipt date, reference, description and amount, with the total deposit, read from the saved deposit tickets.",
+  "status": "built"
+ },
+ "report:Account Reconciliation/Deposits in Transit": {
+  "notes": "capture p-522: uncleared deposits with both amount columns and the total.",
+  "status": "built"
+ },
+ "report:Account Reconciliation/Other Outstanding Items": {
+  "notes": "capture p-523: uncleared lines that are neither checks nor deposits, with the running balance.",
+  "status": "built"
+ },
+ "report:Account Reconciliation/Outstanding Checks": {
+  "notes": "capture p-524: uncleared checks with the total, on the account line the reference prints.",
   "status": "built"
  },
  "report:Accounts Payable/Aged Payables": {

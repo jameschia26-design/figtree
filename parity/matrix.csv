@@ -1216,12 +1216,12 @@ report:Job Reports/Job Profitability Report,report,vm,Job Reports,Job Profitabil
 report:Job Reports/Job Register,report,vm,Job Reports,Job Register,spec,"Job information, including transaction activity for a specific date and the curr"
 report:Job Reports/Phase List,report,vm,Job Reports,Phase List,built,text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json
 report:Job Reports/Unbilled Job Expense,report,vm,Job Reports,Unbilled Job Expense,spec,Expense transactions assigned to jobs that have not been applied to an invoice.
-report:Account Reconciliation/Account Reconciliation,report,vm,Account Reconciliation,Account Reconciliation,built,reconcile window and its report (capture p-207)
+report:Account Reconciliation/Account Reconciliation,report,vm,Account Reconciliation,Account Reconciliation,built,"the window itself (p-519): statement date, ending balance, cleared lines and the unreconciled difference. OK keeps the reconciliation per account and refuses an unbalanced one with 'The reconciliation is not in balance.'"
 report:Account Reconciliation/Account Register,report,vm,Account Reconciliation,Account Register,built,figtree_reports::lists::cash_account_register driven by lib.rs cash_register_rows (capture p-206 window)
-report:Account Reconciliation/Bank Deposit Report,report,vm,Account Reconciliation,Bank Deposit Report,spec,Details for each bank deposit.
-report:Account Reconciliation/Deposits in Transit,report,vm,Account Reconciliation,Deposits in Transit,spec,Deposits that have not yet cleared the bank.
-report:Account Reconciliation/Other Outstanding Items,report,vm,Account Reconciliation,Other Outstanding Items,spec,Miscellaneous transactions (other than deposits or checks) that have not yet cle
-report:Account Reconciliation/Outstanding Checks,report,vm,Account Reconciliation,Outstanding Checks,spec,Checks that have not yet cleared the bank.
+report:Account Reconciliation/Bank Deposit Report,report,vm,Account Reconciliation,Bank Deposit Report,built,"capture p-521: deposit ticket, ticket date, receipt date, reference, description and amount, with the total deposit, read from the saved deposit tickets."
+report:Account Reconciliation/Deposits in Transit,report,vm,Account Reconciliation,Deposits in Transit,built,capture p-522: uncleared deposits with both amount columns and the total.
+report:Account Reconciliation/Other Outstanding Items,report,vm,Account Reconciliation,Other Outstanding Items,built,"capture p-523: uncleared lines that are neither checks nor deposits, with the running balance."
+report:Account Reconciliation/Outstanding Checks,report,vm,Account Reconciliation,Outstanding Checks,built,"capture p-524: uncleared checks with the total, on the account line the reference prints."
 report:Time/Expense Reports/Aged Tickets,report,vm,Time/Expense Reports,Aged Tickets,built,"capture p-497: tickets aged into 0-30, 31-60, 61-90 and over 90 days by billing amount, with the totals columns."
 report:Time/Expense Reports/Employee Time,report,vm,Time/Expense Reports,Employee Time,built,"capture p-498: employee, billing status, unit duration and billing amount, summarised by billing status."
 report:Time/Expense Reports/Expense Ticket Register,report,vm,Time/Expense Reports,Expense Ticket Register,built,"capture p-499: expense tickets only, by ticket number, with the no-data message."

@@ -393,6 +393,10 @@ pub enum ReportKind {
     PayrollTimeSheet,
     ReimbursableExpense,
     AgedTickets,
+    OutstandingChecks,
+    DepositsInTransit,
+    OtherOutstandingItems,
+    BankDepositReport,
     EmployeeCompensation,
     VacationSick,
     ExceptionReport,
@@ -490,6 +494,10 @@ impl ReportKind {
             Self::PayrollTimeSheet => "Payroll Time Sheet",
             Self::ReimbursableExpense => "Reimbursable Employee Expense",
             Self::AgedTickets => "Aged Tickets",
+            Self::OutstandingChecks => "Outstanding Checks",
+            Self::DepositsInTransit => "Deposits in Transit",
+            Self::OtherOutstandingItems => "Other Outstanding Items",
+            Self::BankDepositReport => "Bank Deposit Report",
             Self::EmployeeCompensation => "Employee Compensation Report",
             Self::VacationSick => "Vacation and Sick Time Report",
             Self::ExceptionReport => "Exception Report",
@@ -583,6 +591,10 @@ impl ReportKind {
             "payroll time sheet" => return Some(Self::PayrollTimeSheet),
             "reimbursable employee expense" => return Some(Self::ReimbursableExpense),
             "aged tickets" => return Some(Self::AgedTickets),
+            "outstanding checks" => return Some(Self::OutstandingChecks),
+            "deposits in transit" => return Some(Self::DepositsInTransit),
+            "other outstanding items" => return Some(Self::OtherOutstandingItems),
+            "bank deposit report" => return Some(Self::BankDepositReport),
             "employee compensation report" => return Some(Self::EmployeeCompensation),
             "vacation and sick time report" => return Some(Self::VacationSick),
             "exception report" => return Some(Self::ExceptionReport),
@@ -2364,6 +2376,13 @@ impl Shell {
         if let Some(index) = build_request {
             self.save_assembly(index);
         }
+        let accept_rec = self.windows.iter().position(|window| match &window.body {
+            Body::Reconcile(view) => view.accept_requested,
+            _ => false,
+        });
+        if let Some(index) = accept_rec {
+            self.finish_reconciliation(index);
+        }
         let void_request = self.windows.iter().position(|window| match &window.body {
             Body::VoidChecks(form) => form.void_requested,
             _ => false,
@@ -3212,6 +3231,34 @@ impl Shell {
         };
         if let Body::Assemblies(form) = &mut self.windows[index].body {
             form.message = message;
+        }
+    }
+
+    /// Presses OK on the reconciliation: a balanced one is kept, an unbalanced
+    /// one shows the reference's refusal and stays open.
+    pub fn finish_reconciliation(&mut self, index: usize) {
+        let stored = match &mut self.windows[index].body {
+            Body::Reconcile(view) => {
+                view.accept_requested = false;
+                match view.finish() {
+                    Ok(difference) => {
+                        view.notice = None;
+                        Some((view.store(&self.db), difference))
+                    }
+                    Err(refusal) => {
+                        view.notice = Some(refusal);
+                        None
+                    }
+                }
+            }
+            _ => None,
+        };
+        if let Some((result, difference)) = stored {
+            let message = match result {
+                Ok(()) => format!("Reconciliation saved; difference {}", difference.display()),
+                Err(error) => error,
+            };
+            self.status.message = message;
         }
     }
 
@@ -4900,6 +4947,32 @@ impl Shell {
             return message;
         }
         saved
+    }
+
+    /// Keeps one reconciliation line on the books, for tests.
+    pub fn save_reconciliation_for_test(&mut self, reference: &str, date: &str, cents: i64) {
+        let (number, description) = self
+            .db
+            .chart()
+            .ok()
+            .and_then(|chart| {
+                chart
+                    .accounts()
+                    .iter()
+                    .find(|a| a.kind == figtree_core::account::AccountType::Cash)
+                    .map(|a| (a.number.clone(), a.description.clone()))
+            })
+            .unwrap_or_default();
+        let mut view = reconcile::ReconcileView::new(number, description, "12/31/2026".into());
+        view.lines = vec![reconcile::ReconcileLine {
+            id: uuid::Uuid::new_v4(),
+            reference: reference.to_string(),
+            payee: "Synthetic line".to_string(),
+            date: date.to_string(),
+            amount: figtree_core::money::Cents::from_cents(cents),
+            cleared: false,
+        }];
+        let _ = view.store(&self.db);
     }
 
     /// How many tickets the book holds, for tests.
@@ -7517,6 +7590,13 @@ impl Shell {
             let statement_date = report_dates(year, month).3;
             let mut view =
                 reconcile::ReconcileView::new(number.clone(), description.clone(), statement_date);
+            if let Some(saved) = reconcile::stored(&self.db)
+                .into_iter()
+                .find(|rec| rec.account == number)
+            {
+                view.statement_date = saved.statement_date.clone();
+                view.statement_balance = saved.statement_balance.display();
+            }
             view.lines = register::register_rows(&self.db.journals().unwrap_or_default(), &number)
                 .into_iter()
                 .zip(0..)
@@ -7529,6 +7609,12 @@ impl Shell {
                     cleared: false,
                 })
                 .collect();
+            if let Some(saved) = reconcile::stored(&self.db)
+                .into_iter()
+                .find(|rec| rec.account == number)
+            {
+                view.restore_cleared(&saved);
+            }
             let title = format!("Account Reconciliation - {}", description);
             if !self.windows.iter().any(|w| w.title == title && w.open) {
                 self.windows.push(OpenWindow {
@@ -8566,6 +8652,89 @@ impl Shell {
                     &monthly,
                 ))
             }
+            ReportKind::OutstandingChecks
+            | ReportKind::DepositsInTransit
+            | ReportKind::OtherOutstandingItems => {
+                // The reports print one reconciliation: the last one kept.
+                let saved = reconcile::stored(&self.db).pop();
+                let account = saved
+                    .as_ref()
+                    .map(|rec| rec.label())
+                    .unwrap_or_default();
+                let rows: Vec<figtree_reports::recon::RecRow> = saved
+                    .iter()
+                    .flat_map(|rec| rec.lines.iter())
+                    .filter(|line| !line.cleared)
+                    .filter(|line| match kind {
+                        ReportKind::OutstandingChecks => line.kind == "Check",
+                        ReportKind::DepositsInTransit => line.kind == "Deposit",
+                        _ => line.kind == "Other",
+                    })
+                    .map(|line| figtree_reports::recon::RecRow {
+                        reference: line.reference.clone(),
+                        date: line.date.clone(),
+                        description: line.payee.clone(),
+                        amount: line.amount,
+                    })
+                    .collect();
+                Ok(match kind {
+                    ReportKind::OutstandingChecks => {
+                        figtree_reports::recon::outstanding_checks(&company, as_of, &account, &rows)
+                    }
+                    ReportKind::DepositsInTransit => {
+                        figtree_reports::recon::deposits_in_transit(&company, as_of, &account, &rows)
+                    }
+                    _ => figtree_reports::recon::other_outstanding(&company, as_of, &account, &rows),
+                })
+            }
+            ReportKind::BankDepositReport => {
+                let window: deposit::DepositWindow = self
+                    .db
+                    .setting("deposits")
+                    .ok()
+                    .flatten()
+                    .and_then(|text| serde_json::from_str(&text).ok())
+                    .unwrap_or_default();
+                let journals = self.db.journals().unwrap_or_default();
+                let mut rows = Vec::new();
+                for ticket in &window.tickets {
+                    for id in &ticket.journals {
+                        let Some(entry) = journals.iter().find(|e| e.id.to_string() == *id) else {
+                            continue;
+                        };
+                        let amount = entry
+                            .rows
+                            .iter()
+                            .find(|row| row.debit > figtree_core::money::Cents::ZERO)
+                            .map(|row| row.debit)
+                            .unwrap_or(figtree_core::money::Cents::ZERO);
+                        rows.push(figtree_reports::recon::DepositLine {
+                            ticket: ticket.ticket.clone(),
+                            ticket_date: ticket.date.clone(),
+                            receipt_date: entry.date.clone(),
+                            reference: entry.reference.clone(),
+                            description: entry.description.clone(),
+                            amount,
+                        });
+                    }
+                }
+                let account = format!(
+                    "{} - {}",
+                    window.account,
+                    self.db
+                        .chart()
+                        .ok()
+                        .and_then(|chart| chart
+                            .accounts()
+                            .iter()
+                            .find(|a| a.number == window.account)
+                            .map(|a| a.description.clone()))
+                        .unwrap_or_default()
+                );
+                Ok(figtree_reports::recon::bank_deposit_report(
+                    &company, &for_period, &account, &rows,
+                ))
+            }
             ReportKind::TimeTicketRegister
             | ReportKind::ExpenseTicketRegister
             | ReportKind::EmployeeTime
@@ -8622,7 +8791,7 @@ impl Shell {
                     })
                     .collect();
                 Ok(match kind {
-                    ReportKind::TimeTicketRegister => {
+            ReportKind::TimeTicketRegister => {
                         figtree_reports::tickets::time_ticket_register(&company, &for_period, &rows)
                     }
                     ReportKind::ExpenseTicketRegister => {

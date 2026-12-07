@@ -13,6 +13,7 @@ use serde::Deserialize;
 
 pub mod daily;
 pub mod lists;
+pub mod recon;
 pub mod review;
 pub mod tickets;
 
