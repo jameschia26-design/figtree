@@ -1,135 +1,42 @@
 {
- "source": "Internal Accounting Review captured from the offline reference",
- "captures": [
-  "p-305-internal-accounting-review.png",
-  "p-306-internal-accounting-review-2.png",
-  "p-307-internal-accounting-review-3.png"
- ],
+ "id": "internal-accounting-review",
  "window": "Internal Accounting Review",
- "header": {
-  "for": "This Period",
-  "from": "12/01/2026",
-  "to": "12/31/2026",
-  "display": "20 transactions per check"
- },
- "summary": "13 of the checks have found no transactions / 2 of the checks need to be reviewed",
- "intro": "The Figtree Internal Accounting Review allows you to easily identify common transaction mistakes and transactions or conditions that may not adhere to Generally Accepted Accounting Principles. The Review identifies potential \u201cred flag\u201d transactions, and allows you to drill down to detail, investigate, and make corrections if necessary. The Review checks your company for up to 15 types of transactions and/or postings that represent common mistakes and items that may be identified in an audit.",
- "checks_captured": [
-  {
-   "title": "Purchases or bills that do not credit an accounts payable account",
-   "columns": [
-    "Date",
-    "Purchase No.",
-    "Vendor ID",
-    "Amount",
-    "Account ID"
-   ]
-  },
-  {
-   "title": "Sales or invoices that do not debit an accounts receivable account",
-   "columns": [
-    "Date",
-    "Invoice No.",
-    "Customer ID",
-    "Amount",
-    "Account ID"
-   ]
-  },
-  {
-   "title": "Payments or checks that do not credit a cash account",
-   "columns": [
-    "Date",
-    "Check No.",
-    "ID",
-    "Amount",
-    "Account ID"
-   ]
-  },
-  {
-   "title": "Un-reconciled cash accounts",
-   "columns": [
-    "Account ID",
-    "Name",
-    "Period"
-   ]
-  },
-  {
-   "title": "Inventory items that default to duplicate general ledger accounts",
-   "columns": [
-    "Item ID",
-    "Item Type",
-    "GL Sales Account ID",
-    "GL Inventory Account ID",
-    "GL Cost of Sales Account ID"
-   ]
-  },
-  {
-   "title": "Out of sequence checks",
-   "columns": [
-    "Account ID",
-    "Account Name",
-    "Missing Check Numbers"
-   ]
-  },
-  {
-   "title": "Accounts receivable accounts that are out of balance with the aged receivables report - As of 12/31/2026",
-   "columns": [
-    "Account ID",
-    "Account Name",
-    "Account Balance",
-    "Aged Receivables Balance",
-    "Difference"
-   ]
-  },
-  {
-   "title": "Accounts payable accounts that are out of balance with the aged payables report - As of 12/31/2026",
-   "columns": [
-    "Account ID",
-    "Account Name",
-    "Account Balance",
-    "Aged Payables Balance",
-    "Difference"
-   ]
-  },
-  {
-   "title": "Possible duplicate paychecks for an employee within a pay period",
-   "columns": [
-    "Date",
-    "Employee ID",
-    "Check No.",
-    "Pay End Date",
-    "Frequency",
-    "Amount"
-   ]
-  }
- ],
- "known_answer": {
-  "check": "accounts receivable out of balance",
-  "rows": [
-   [
-    "1100",
-    "Accounts Receivable",
-    "$2,250.00",
-    "$1,000.00",
-    "$1,250.00"
-   ]
+ "source": "capture p-372-internal-accounting-review.png",
+ "status": "built",
+ "captured": {
+  "title": "Internal Accounting Review",
+  "for_row": [
+   "For: This Period",
+   "From: 12/01/2026",
+   "To: 12/31/2026",
+   "Apply (greyed)",
+   "Display 20",
+   "transactions per check"
+  ],
+  "status": [
+   "13 of the checks have found no transactions",
+   "2 of the checks need to be reviewed"
+  ],
+  "link": "How do I...",
+  "check_panels": [
+   "title",
+   "column headers",
+   "No transactions have been found that meet the criteria of this check.",
+   "explanation beside the table"
   ]
  },
- "nothing_found": "No transactions have been found that meet the criteria of this check.",
- "disclaimer": "Figtree is not liable or responsible for any fines or penalties that may result from errors in your company accounting records. The Internal Accounting Review is not intended to uncover all questionable transactions.",
- "built": [
-  "purchases or bills that do not credit payables",
-  "sales or invoices that do not debit receivables",
-  "payments that do not credit cash",
-  "un-reconciled cash accounts",
-  "out of sequence checks",
-  "receivables out of balance with the aged report",
-  "payables out of balance with the aged report",
-  "transactions that contain inactive records"
+ "built_here": [
+  "the heading, For row, greyed Apply, Display line and How do I link",
+  "the two status lines from the checks that are built",
+  "each panel with its columns, empty line and explanation beside the table"
  ],
- "not_built": [
-  "inventory items with duplicate default accounts",
-  "possible duplicate paychecks",
-  "the remaining checks up to fifteen, whose titles were not captured"
+ "gaps": [
+  "the reference runs 15 checks; nine are built, so its figures (13 and 2) do not appear",
+  "the vendor banner picture is not copied",
+  "From and To are printed, not editable",
+  "drill-down to a flagged transaction is not built"
+ ],
+ "declared_differences": [
+  "the reference's status numbers depend on its own data and its fifteen checks"
  ]
 }

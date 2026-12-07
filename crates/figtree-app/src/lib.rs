@@ -7965,7 +7965,12 @@ fn draw_internal_review(ui: &mut egui::Ui, review: &mut InternalReview) {
         ui.label("This Period");
         ui.label(format!("From: {}", review.from));
         ui.label(format!("To: {}", review.to));
-        ui.label("Display 20 transactions per check");
+        let _ = ui.add_enabled(false, egui::Button::new("Apply"));
+        ui.label("Display 20");
+        ui.label("transactions per check");
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.hyperlink("How do I...");
+        });
     });
     let (clean, flagged) = figtree_reports::review::summary(&review.checks);
     ui.horizontal(|ui| {
@@ -7979,19 +7984,12 @@ fn draw_internal_review(ui: &mut egui::Ui, review: &mut InternalReview) {
         .show(ui, |ui| {
             for check in &review.checks {
                 ui.separator();
-                ui.horizontal(|ui| {
-                    ui.strong(check.title.clone());
-                    if check.flagged() {
-                        ui.label("needs review");
-                    }
-                });
-                if check.rows.is_empty() {
-                    ui.label(figtree_reports::review::NOTHING);
-                } else {
+                ui.strong(check.title.clone());
+                ui.columns(2, |panes| {
                     egui::Grid::new(format!("check-{}", check.title))
                         .num_columns(check.columns.len())
                         .striped(true)
-                        .show(ui, |ui| {
+                        .show(&mut panes[0], |ui| {
                             for column in &check.columns {
                                 ui.strong(*column);
                             }
@@ -8003,8 +8001,11 @@ fn draw_internal_review(ui: &mut egui::Ui, review: &mut InternalReview) {
                                 ui.end_row();
                             }
                         });
-                }
-                ui.label(check.explanation);
+                    if check.rows.is_empty() {
+                        panes[0].label(figtree_reports::review::NOTHING);
+                    }
+                    panes[1].label(check.explanation);
+                });
             }
         });
     ui.label(figtree_reports::review::DISCLAIMER);
