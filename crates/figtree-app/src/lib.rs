@@ -348,6 +348,10 @@ pub enum ReportKind {
     Income12Periods,
     IncomeBudget,
     IncomeYtdBudgetLastYear,
+    Income2Years,
+    Income2BudgetPer,
+    Income2BudgetYtd,
+    IncomeBudgetPer,
     StatementChanges,
     CashFlow,
     GlAccountSummary,
@@ -395,6 +399,12 @@ impl ReportKind {
             Self::IncomeYtdBudgetLastYear => {
                 "Year to Date Income Statement Compared with Budget and Last Year"
             }
+            Self::Income2Years => "Income Statement - 2 Years",
+            Self::Income2BudgetPer => "Period Income Statement Compared with Budget 1 and Budget 2",
+            Self::Income2BudgetYtd => {
+                "Year to Date Income Statement Compared with Budget 1 and Budget 2"
+            }
+            Self::IncomeBudgetPer => "Period Income Statement Compared with Budget and Last Year",
             Self::StatementChanges => "Statement of Changes in Financial Position",
             Self::CashFlow => "Cash Flow",
             Self::GlAccountSummary => "GL Account Summary",
@@ -440,6 +450,10 @@ impl ReportKind {
             "income - 12 period" => return Some(Self::Income12Periods),
             "income/budget" => return Some(Self::IncomeBudget),
             "income/budget-ytd" => return Some(Self::IncomeYtdBudgetLastYear),
+            "income 2 yrs" => return Some(Self::Income2Years),
+            "income/2 budget-per" => return Some(Self::Income2BudgetPer),
+            "income/2 budget-ytd" => return Some(Self::Income2BudgetYtd),
+            "income/budget-per" => return Some(Self::IncomeBudgetPer),
             "stmnt changes" => return Some(Self::StatementChanges),
             "cash flow" => return Some(Self::CashFlow),
             "gl account summary" => return Some(Self::GlAccountSummary),
@@ -8201,6 +8215,39 @@ impl Shell {
                     &entries,
                     figtree_core::period::Period::new(year, month),
                     &yearly,
+                ))
+            }
+            ReportKind::Income2Years => Ok(figtree_reports::income_statement_two_years(
+                &company,
+                year,
+                &chart,
+                &entries,
+                figtree_core::period::Period::new(year, month),
+            )),
+            ReportKind::Income2BudgetPer | ReportKind::Income2BudgetYtd => {
+                let (yearly, monthly) = self.budget_totals();
+                // The reference compares two named budgets. Figtree keeps one
+                // budget set, so Budget 2 prints the same figures as Budget 1
+                // and the variance stays zero until a second set is kept.
+                let chosen = if matches!(kind, ReportKind::Income2BudgetYtd) {
+                    &yearly
+                } else {
+                    &monthly
+                };
+                Ok(figtree_reports::income_statement_two_budgets(
+                    &company,
+                    matches!(kind, ReportKind::Income2BudgetYtd),
+                    &chart,
+                    &entries,
+                    period,
+                    chosen,
+                    chosen,
+                ))
+            }
+            ReportKind::IncomeBudgetPer => {
+                let (_, monthly) = self.budget_totals();
+                Ok(figtree_reports::income_statement_budget_last_year(
+                    &company, &chart, &entries, period, &monthly,
                 ))
             }
             ReportKind::RetainedEarnings => {

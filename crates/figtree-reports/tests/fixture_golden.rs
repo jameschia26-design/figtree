@@ -785,3 +785,99 @@ fn the_retained_earnings_statement_reproduces_the_captured_figures() {
         .expect("ending line");
     assert!(ending.ends_with("1,750.00"), "{ending}");
 }
+
+/// Capture p-526: current month and year to date, this year beside last year.
+#[test]
+fn the_two_year_income_statement_prints_four_money_columns() {
+    let report = figtree_reports::income_statement_two_years(
+        "SYNTHETIC PARITY FIXTURE",
+        2026,
+        &fixture_chart(),
+        &fixture_entries(),
+        Period::new(2026, 12),
+    );
+    assert_eq!(figure(&report, "Total Revenues"), "1,250.00");
+    assert_eq!(figure(&report, "Gross Profit"), "1,250.00");
+    assert_eq!(figure(&report, "Net Income"), "1,250.00");
+    let page = report.render_text();
+    let header = page.lines.join("\n");
+    for title in [
+        "Current Month",
+        "This Year",
+        "Last Year",
+        "Year to Date",
+        "For the Twelve Months Ending December 31, 2026",
+    ] {
+        assert!(header.contains(title), "{title} missing:\n{header}");
+    }
+}
+
+/// Captures p-527 and p-528: actual, budget 1, its variance, budget 2, its own.
+#[test]
+fn the_two_budget_statements_print_five_columns_and_their_variances() {
+    let chart = fixture_chart();
+    let entries = fixture_entries();
+    let budgets = std::collections::BTreeMap::new();
+    for year_to_date in [false, true] {
+        let report = figtree_reports::income_statement_two_budgets(
+            "SYNTHETIC PARITY FIXTURE",
+            year_to_date,
+            &chart,
+            &entries,
+            Period::new(2026, 12),
+            &budgets,
+            &budgets,
+        );
+        let header = report.render_text().lines.join("\n");
+        let word = if year_to_date {
+            "Current Year"
+        } else {
+            "Current Month"
+        };
+        for title in [
+            word,
+            "Actual",
+            "Budget 1",
+            "Budget 2",
+            "Variance",
+            "Compared with Budget 1  and Budget 2",
+        ] {
+            assert!(header.contains(title), "{title} missing:\n{header}");
+        }
+        assert_eq!(figure(&report, "Total Revenues"), "1,250.00");
+        assert_eq!(figure(&report, "Net Income"), "1,250.00");
+    }
+}
+
+/// Capture p-529: budget beside last year, each variance with a percentage.
+#[test]
+fn the_period_statement_compares_budget_and_last_year_with_percentages() {
+    let report = figtree_reports::income_statement_budget_last_year(
+        "SYNTHETIC PARITY FIXTURE",
+        &fixture_chart(),
+        &fixture_entries(),
+        Period::new(2026, 12),
+        &std::collections::BTreeMap::new(),
+    );
+    let page = report.render_text();
+    let header = page.lines.join("\n");
+    for title in [
+        "Period Income Statement",
+        "Compared with Budget and Last Year",
+        "Variance",
+        "Percent",
+        "Change from",
+        "Last Year",
+    ] {
+        assert!(header.contains(title), "{title} missing:\n{header}");
+    }
+    assert_eq!(figure(&report, "Total Revenues"), "1,250.00");
+    // No budget and no last-year posting: both variances equal the actual.
+    let revenues = page
+        .lines
+        .iter()
+        .find(|line| line.trim_start().starts_with("Total Revenues"))
+        .cloned()
+        .unwrap();
+    assert!(revenues.contains("-1,250.00"), "{revenues}");
+}

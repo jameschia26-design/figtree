@@ -2874,3 +2874,331 @@ fn window_name(subject: &str) -> String {
     }
     .to_string()
 }
+
+/// One printed column of a comparison statement: which computed figure it
+/// shows, given the per-source values for the line.
+#[derive(Clone, Copy)]
+pub enum CmpCol {
+    /// The amount of that source.
+    Money(usize),
+    /// A source less another source, as the variances print it.
+    Diff { plus: usize, minus: usize },
+    /// `plus` less `minus`, as a percentage of `minus`.
+    Percent { plus: usize, minus: usize },
+}
+
+type Nets = Vec<(String, String, AccountType, Cents)>;
+
+/// A budget as signed balances, so the statement flips credits the way it does
+/// for posted amounts.
+fn budget_nets(chart: &Chart, budget: &std::collections::BTreeMap<String, Cents>) -> Nets {
+    chart
+        .accounts()
+        .iter()
+        .map(|account| {
+            let amount = budget.get(&account.number).copied().unwrap_or(Cents::ZERO);
+            let balance = if section(account.kind) == Section::Income {
+                Cents::ZERO - amount
+            } else {
+                amount
+            };
+            (
+                account.number.clone(),
+                account.description.clone(),
+                account.kind,
+                balance,
+            )
+        })
+        .collect()
+}
+
+/// Entries posted in one month of one year.
+fn in_period_ym(entries: &[JournalEntry], year: i32, month: u8) -> Vec<JournalEntry> {
+    entries
+        .iter()
+        .filter(|entry| entry.period.year.0 == year && entry.period.month == month)
+        .cloned()
+        .collect()
+}
+
+const MONTH_NAMES: [&str; 12] = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+];
+
+/// "December 31, 2026" for the fiscal year the period closes.
+fn period_end_label(period: Period) -> String {
+    let month = period.month.clamp(1, 12) as usize;
+    let year = period.year.0;
+    let leap = (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
+    let day = match month {
+        2 if leap => 29,
+        2 => 28,
+        4 | 6 | 9 | 11 => 30,
+        _ => 31,
+    };
+    format!("{} {day}, {year}", MONTH_NAMES[month - 1])
+}
+
+/// One body for the three comparison statements the captures show (p-526 to
+/// p-529): revenues, cost of sales, gross profit, expenses, net income, with a
+/// column rule per printed column.
+fn comparison_statement(
+    company: &str,
+    titles: Vec<String>,
+    columns: &[(String, usize, CmpCol)],
+    extra: &[&str],
+    sources: &[Nets],
+) -> Report {
+    let count = sources.len();
+    let mut cols = vec![Column {
+        title: String::new(),
+        width: 28,
+        align: Align::Left,
+        money: false,
+    }];
+    for (title, width, kind) in columns {
+        cols.push(Column {
+            title: title.to_string(),
+            width: *width,
+            align: Align::Right,
+            money: !matches!(kind, CmpCol::Percent { .. }),
+        });
+    }
+    let mut report = Report::new([vec![company.to_string()], titles].concat(), cols);
+    if !extra.is_empty() {
+        let mut cells = vec![Cell::text("")];
+        cells.extend(extra.iter().map(|title| Cell::text(*title)));
+        report.extra_header.push(cells);
+    }
+    let totals = |want: Section, credit_side: bool| -> Vec<Cents> {
+        sources
+            .iter()
+            .map(|net| section_rows(net, want, credit_side, true).1)
+            .collect()
+    };
+    let income = totals(Section::Income, true);
+    let cos = totals(Section::CostOfSales, false);
+    let expenses = totals(Section::Expenses, false);
+    let gross: Vec<Cents> = (0..count).map(|at| income[at] - cos[at]).collect();
+    let net: Vec<Cents> = (0..count).map(|at| gross[at] - expenses[at]).collect();
+    let render = |values: &[Cents]| -> Vec<Cell> {
+        columns
+            .iter()
+            .map(|(_, _, kind)| match *kind {
+                CmpCol::Money(at) => Cell::amount(values[at]),
+                CmpCol::Diff { plus, minus } => Cell::amount(values[plus] - values[minus]),
+                CmpCol::Percent { plus, minus } => {
+                    Cell::text(percent(values[plus] - values[minus], values[minus]))
+                }
+            })
+            .collect()
+    };
+    // One section: a heading, its account lines, then the total.
+    let section =
+        |label: &str, want: Section, credit_side: bool, total: &[Cents], report: &mut Report| {
+            report.row(vec![Cell::text(label)]);
+            let rows = section_rows(&sources[0], want, credit_side, true).0;
+            for (row, (text, _)) in rows.iter().enumerate() {
+                let values: Vec<Cents> = sources
+                    .iter()
+                    .map(|net| {
+                        section_rows(net, want, credit_side, true)
+                            .0
+                            .get(row)
+                            .map(|entry| entry.1)
+                            .unwrap_or(Cents::ZERO)
+                    })
+                    .collect();
+                let description = text
+                    .trim()
+                    .split_once("  ")
+                    .map(|(_, rest)| rest.to_string())
+                    .unwrap_or_else(|| text.trim().to_string());
+                let mut cells = vec![Cell::text(format!("    {description}"))];
+                cells.extend(render(&values));
+                report.row(cells);
+            }
+            let mut cells = vec![Cell::text(format!("Total {label}"))];
+            cells.extend(render(total));
+            report.subtotal(cells);
+            report.row(Vec::new());
+        };
+    section("Revenues", Section::Income, true, &income, &mut report);
+    section(
+        "Cost of Sales",
+        Section::CostOfSales,
+        false,
+        &cos,
+        &mut report,
+    );
+    let mut cells = vec![Cell::text("Gross Profit")];
+    cells.extend(render(&gross));
+    report.subtotal(cells);
+    report.row(Vec::new());
+    section("Expenses", Section::Expenses, false, &expenses, &mut report);
+    let mut cells = vec![Cell::text("Net Income")];
+    cells.extend(render(&net));
+    report.total(cells);
+    report
+}
+/// `<Standard> Income 2 yrs` (capture p-526).
+pub fn income_statement_two_years(
+    company: &str,
+    year: i32,
+    chart: &Chart,
+    entries: &[JournalEntry],
+    period: Period,
+) -> Report {
+    let sources = [
+        chart_nets(chart, &in_period(entries, period)),
+        chart_nets(chart, &in_period_ym(entries, year - 1, period.month)),
+        chart_nets(chart, &in_year(entries, year)),
+        chart_nets(chart, &in_year(entries, year - 1)),
+    ];
+    comparison_statement(
+        company,
+        vec![
+            "Income Statement".to_string(),
+            format!("For the Twelve Months Ending {}", period_end_label(period)),
+        ],
+        &[
+            (String::from("Current Month"), 14, CmpCol::Money(0)),
+            (String::from("Current Month"), 14, CmpCol::Money(1)),
+            (String::from("Year to Date"), 14, CmpCol::Money(2)),
+            (String::from("Year to Date"), 14, CmpCol::Money(3)),
+        ],
+        &["This Year", "Last Year", "This Year", "Last Year"],
+        &sources,
+    )
+}
+
+/// `<Standard> Income/2 Budget-Per` and `-YTD` (captures p-527, p-528). The
+/// caller passes the monthly budgets for the period report and the yearly ones
+/// for the year-to-date report.
+pub fn income_statement_two_budgets(
+    company: &str,
+    year_to_date: bool,
+    chart: &Chart,
+    entries: &[JournalEntry],
+    period: Period,
+    budget1: &std::collections::BTreeMap<String, Cents>,
+    budget2: &std::collections::BTreeMap<String, Cents>,
+) -> Report {
+    let actual = if year_to_date {
+        chart_nets(chart, &in_year(entries, period.year.0))
+    } else {
+        chart_nets(chart, &in_period(entries, period))
+    };
+    let sources = [
+        actual,
+        budget_nets(chart, budget1),
+        budget_nets(chart, budget2),
+    ];
+    let word = if year_to_date {
+        "Current Year"
+    } else {
+        "Current Month"
+    };
+    let title = if year_to_date {
+        "Year to Date Income Statement"
+    } else {
+        "Period Income Statement"
+    };
+    comparison_statement(
+        company,
+        vec![
+            title.to_string(),
+            "Compared with Budget 1  and Budget 2".to_string(),
+            format!("For the Twelve Months Ending {}", period_end_label(period)),
+        ],
+        &[
+            (word.to_string(), 13, CmpCol::Money(0)),
+            (word.to_string(), 13, CmpCol::Money(1)),
+            (
+                String::from("Variance"),
+                13,
+                CmpCol::Diff { plus: 1, minus: 0 },
+            ),
+            (word.to_string(), 13, CmpCol::Money(2)),
+            (
+                String::from("Variance"),
+                13,
+                CmpCol::Diff { plus: 2, minus: 0 },
+            ),
+        ],
+        &["Actual", "Budget 1", "Budget 1", "Budget 2", "Budget 2"],
+        &sources,
+    )
+}
+
+/// `<Standard> Income/Budget-Per` (capture p-529).
+pub fn income_statement_budget_last_year(
+    company: &str,
+    chart: &Chart,
+    entries: &[JournalEntry],
+    period: Period,
+    budget: &std::collections::BTreeMap<String, Cents>,
+) -> Report {
+    let sources = [
+        chart_nets(chart, &in_period(entries, period)),
+        budget_nets(chart, budget),
+        chart_nets(
+            chart,
+            &in_period_ym(entries, period.year.0 - 1, period.month),
+        ),
+    ];
+    comparison_statement(
+        company,
+        vec![
+            "Period Income Statement".to_string(),
+            "Compared with Budget and Last Year".to_string(),
+            format!("For the Twelve Months Ending {}", period_end_label(period)),
+        ],
+        &[
+            (String::from("Current Month"), 13, CmpCol::Money(0)),
+            (String::from("Current Month"), 13, CmpCol::Money(1)),
+            (
+                String::from("Variance"),
+                12,
+                CmpCol::Diff { plus: 1, minus: 0 },
+            ),
+            (
+                String::from("Variance"),
+                9,
+                CmpCol::Percent { plus: 1, minus: 0 },
+            ),
+            (String::from("Current Month"), 13, CmpCol::Money(2)),
+            (
+                String::from("Change from"),
+                12,
+                CmpCol::Diff { plus: 0, minus: 2 },
+            ),
+            (
+                String::from("Percent"),
+                9,
+                CmpCol::Percent { plus: 0, minus: 2 },
+            ),
+        ],
+        &[
+            "Actual",
+            "Budget",
+            "Amount",
+            "Percent",
+            "Last Year",
+            "Last Year",
+            "Change",
+        ],
+        &sources,
+    )
+}

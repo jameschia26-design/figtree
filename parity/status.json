@@ -1083,6 +1083,22 @@
   "notes": "capture p-421: twelve period columns, revenues, cost of sales, expenses, totals; row-level heading/source captured. Values calculated from each period's posted journal.",
   "status": "built"
  },
+ "report:Financial Statements/<Standard> Income 2 yrs": {
+  "notes": "capture p-526: current month and year to date, this year beside last year; four money columns.",
+  "status": "built"
+ },
+ "report:Financial Statements/<Standard> Income/2 Budget-Per": {
+  "notes": "capture p-527: current month actual, budget 1 and budget 2 with a variance for each. Figtree keeps one budget set, so budget 2 prints the same figures as budget 1.",
+  "status": "built"
+ },
+ "report:Financial Statements/<Standard> Income/2 Budget-YTD": {
+  "notes": "capture p-528: same five columns on a year-to-date basis.",
+  "status": "built"
+ },
+ "report:Financial Statements/<Standard> Income/Budget-Per": {
+  "notes": "capture p-529: current month actual and budget, variance amount and percent, last year, change and percent change.",
+  "status": "built"
+ },
  "report:Financial Statements/<Standard> Income/Earnings": {
   "notes": "captures p-424/p-425: income statement followed by beginning retained earnings, adjustments, dividends and ending retained earnings. Combined header is 'Statement of Income and Retained Earnings'.",
   "status": "built"
