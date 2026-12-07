@@ -373,6 +373,8 @@ pub enum ReportKind {
     QuoteRegister,
     ProposalRegister,
     PurchaseOrderRegister,
+    PurchaseOrderReport,
+    SalesBackorder,
     EmployeeCompensation,
     VacationSick,
     ExceptionReport,
@@ -450,6 +452,8 @@ impl ReportKind {
             Self::QuoteRegister => "Quote Register",
             Self::ProposalRegister => "Proposal Register",
             Self::PurchaseOrderRegister => "Purchase Order Register",
+            Self::PurchaseOrderReport => "Purchase Order Report",
+            Self::SalesBackorder => "Sales Backorder Report",
             Self::EmployeeCompensation => "Employee Compensation Report",
             Self::VacationSick => "Vacation and Sick Time Report",
             Self::ExceptionReport => "Exception Report",
@@ -523,6 +527,8 @@ impl ReportKind {
             "quote register" => return Some(Self::QuoteRegister),
             "proposal register" => return Some(Self::ProposalRegister),
             "purchase order register" => return Some(Self::PurchaseOrderRegister),
+            "purchase order report" => return Some(Self::PurchaseOrderReport),
+            "sales backorder report" => return Some(Self::SalesBackorder),
             "employee compensation report" => return Some(Self::EmployeeCompensation),
             "vacation and sick time report" => return Some(Self::VacationSick),
             "exception report" => return Some(Self::ExceptionReport),
@@ -8424,6 +8430,105 @@ impl Shell {
                     &entries,
                     year,
                     &monthly,
+                ))
+            }
+            ReportKind::PurchaseOrderReport | ReportKind::SalesBackorder => {
+                let window = orders::OrdersWindow::load(&self.db);
+                let wanted = if matches!(kind, ReportKind::PurchaseOrderReport) {
+                    orders::OrderKind::PurchaseOrder
+                } else {
+                    orders::OrderKind::SalesOrder
+                };
+                let items = self.db.items().unwrap_or_default();
+                let on_hand = |id: &str| -> i64 {
+                    items
+                        .iter()
+                        .find(|item| item.id.eq_ignore_ascii_case(id.trim()))
+                        .map(|item| item.on_hand.thousandths())
+                        .unwrap_or(0)
+                };
+                let mut rows: Vec<Vec<figtree_reports::Cell>> = Vec::new();
+                for order in window.orders.iter().filter(|order| order.kind == wanted) {
+                    for line in &order.lines {
+                        if line.item.trim().is_empty() && line.description.trim().is_empty() {
+                            continue;
+                        }
+                        let quantity: i64 = line.quantity.trim().parse().unwrap_or(0);
+                        let mut cells = Vec::new();
+                        if wanted == orders::OrderKind::PurchaseOrder {
+                            cells.push(figtree_reports::Cell::text(order.number.clone()));
+                            cells.push(figtree_reports::Cell::text(order.date.clone()));
+                            cells.push(figtree_reports::Cell::text(order.party.clone()));
+                            cells.push(figtree_reports::Cell::text(if order.ticked("Closed") {
+                                "Closed"
+                            } else {
+                                "Open"
+                            }));
+                            cells.push(figtree_reports::Cell::text(format!(
+                                "{}  {}",
+                                line.item, line.description
+                            )));
+                            cells.push(figtree_reports::Cell::text(
+                                figtree_reports::lists::qty_text(quantity * 1000),
+                            ));
+                            cells.push(figtree_reports::Cell::text(
+                                figtree_reports::lists::qty_text(0),
+                            ));
+                            cells.push(figtree_reports::Cell::text(
+                                figtree_reports::lists::qty_text(quantity * 1000),
+                            ));
+                        } else {
+                            cells.push(figtree_reports::Cell::text(order.ship_via.clone()));
+                            cells.push(figtree_reports::Cell::text(format!(
+                                "{}  {}",
+                                line.item, line.description
+                            )));
+                            cells.push(figtree_reports::Cell::text(order.number.clone()));
+                            cells.push(figtree_reports::Cell::text(
+                                figtree_reports::lists::qty_text(quantity * 1000),
+                            ));
+                            cells.push(figtree_reports::Cell::text(
+                                figtree_reports::lists::qty_text(on_hand(&line.item)),
+                            ));
+                            cells.push(figtree_reports::Cell::text(
+                                figtree_reports::lists::qty_text(0),
+                            ));
+                        }
+                        rows.push(cells);
+                    }
+                }
+                let (title, filter, headers): (&str, &str, Vec<(&str, usize, figtree_reports::Align)>) =
+                    if wanted == orders::OrderKind::PurchaseOrder {
+                        (
+                            "Purchase Order Report",
+                            "Filter Criteria includes: Report order is by Purchase Order Number. Report is printed with shortened descriptions.",
+                            vec![
+                                ("PO No", 10, figtree_reports::Align::Left),
+                                ("PO Date", 10, figtree_reports::Align::Left),
+                                ("Vendor ID", 20, figtree_reports::Align::Left),
+                                ("PO State", 9, figtree_reports::Align::Left),
+                                ("Item ID", 24, figtree_reports::Align::Left),
+                                ("Qty Ordered", 11, figtree_reports::Align::Right),
+                                ("Qty Received", 11, figtree_reports::Align::Right),
+                                ("Qty Remaining", 12, figtree_reports::Align::Right),
+                            ],
+                        )
+                    } else {
+                        (
+                            "Sales Backorder Report",
+                            "Filter Criteria includes: 1) Includes Drop Shipments; 2) Accepted Proposals only. Report order is by Item ID. Report is printed in Detail Format.",
+                            vec![
+                                ("Ship By", 9, figtree_reports::Align::Left),
+                                ("Item ID", 26, figtree_reports::Align::Left),
+                                ("SO/Proposal No.", 14, figtree_reports::Align::Left),
+                                ("Qty on Order", 12, figtree_reports::Align::Right),
+                                ("Qty on Hand", 11, figtree_reports::Align::Right),
+                                ("Qty on PO's", 10, figtree_reports::Align::Right),
+                            ],
+                        )
+                    };
+                Ok(figtree_reports::lists::order_register(
+                    &company, title, &for_period, filter, &headers, &rows,
                 ))
             }
             ReportKind::QuoteRegister | ReportKind::ProposalRegister

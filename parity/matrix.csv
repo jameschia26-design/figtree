@@ -1175,7 +1175,7 @@ report:Accounts Receivable/Proposal Register,report,vm,Accounts Receivable,Propo
 report:Accounts Receivable/Proposal Report,report,vm,Accounts Receivable,Proposal Report,spec,"Open, accepted proposals showing the proposal amount, previously billed amount, "
 report:Accounts Receivable/Prospect List,report,vm,Accounts Receivable,Prospect List,built,"party_list from lists.rs; layout help-derived, columns and filter line recorded in spec/goldens/master-file-lists.json"
 report:Accounts Receivable/Quote Register,report,vm,Accounts Receivable,Quote Register,built,"capture p-447: quote number, date, good-thru date, name and amount from the saved quotes; the captured empty message."
-report:Accounts Receivable/Sales Backorder Report,report,vm,Accounts Receivable,Sales Backorder Report,spec,Items on open sales orders and proposals. Can include drop shipments.
+report:Accounts Receivable/Sales Backorder Report,report,vm,Accounts Receivable,Sales Backorder Report,built,"capture p-448: ship via, item, order number, quantity on order, quantity on hand and quantity on purchase orders. The last stays zero until purchase orders are linked to sales orders; declared."
 report:Accounts Payable/1099 Vendor Report,report,vm,Accounts Payable,1099 Vendor Report,spec,1099 vendor information with transaction amounts.
 report:Accounts Payable/Aged Payables,report,vm,Accounts Payable,Aged Payables,built,window opens from the company's own documents; golden in spec/goldens
 report:Accounts Payable/Cash Disbursements Journal,report,vm,Accounts Payable,Cash Disbursements Journal,built,spec/goldens/cash-disbursements-journal.json; empty report prints the reference sentence
@@ -1186,7 +1186,7 @@ report:Accounts Payable/Items Purchased from Vendors,report,vm,Accounts Payable,
 report:Accounts Payable/Purchase Journal,report,vm,Accounts Payable,Purchase Journal,built,spec/goldens/purchase-journal.json; options window built in modify_report.rs from p-225 with the captured starting filters
 report:Accounts Payable/Purchase Order Journal,report,vm,Accounts Payable,Purchase Order Journal,spec,Purchase orders displayed in journal format (showing debits and credits).
 report:Accounts Payable/Purchase Order Register,report,vm,Accounts Payable,Purchase Order Register,built,"capture p-458: PO number, date, good-thru date, vendor and amount from the saved purchase orders."
-report:Accounts Payable/Purchase Order Report,report,vm,Accounts Payable,Purchase Order Report,spec,"Purchase order information including quantity ordered, quantity received, and qu"
+report:Accounts Payable/Purchase Order Report,report,vm,Accounts Payable,Purchase Order Report,built,"capture p-459: PO number, date, vendor, state, item line, quantity ordered, received and remaining. Received stays zero until receipts against a PO are recorded; declared."
 report:Accounts Payable/Vendor Ledgers,report,vm,Accounts Payable,Vendor Ledgers,built,window opens from the company's own documents; golden in spec/goldens
 report:Accounts Payable/Vendor List,report,vm,Accounts Payable,Vendor List,built,spec/goldens/vendor-list.json; figtree_reports::lists::vendor_list
 report:Accounts Payable/Vendor Management Detail,report,vm,Accounts Payable,Vendor Management Detail,built,"capture p-494: vendor, current balance, invoice, terms, due date, net to pay and the days column, with the report total."

@@ -1027,6 +1027,10 @@
   "notes": "capture p-458: PO number, date, good-thru date, vendor and amount from the saved purchase orders.",
   "status": "built"
  },
+ "report:Accounts Payable/Purchase Order Report": {
+  "notes": "capture p-459: PO number, date, vendor, state, item line, quantity ordered, received and remaining. Received stays zero until receipts against a PO are recorded; declared.",
+  "status": "built"
+ },
  "report:Accounts Payable/Vendor Ledgers": {
   "notes": "window opens from the company's own documents; golden in spec/goldens",
   "status": "built"
@@ -1097,6 +1101,10 @@
  },
  "report:Accounts Receivable/Quote Register": {
   "notes": "capture p-447: quote number, date, good-thru date, name and amount from the saved quotes; the captured empty message.",
+  "status": "built"
+ },
+ "report:Accounts Receivable/Sales Backorder Report": {
+  "notes": "capture p-448: ship via, item, order number, quantity on order, quantity on hand and quantity on purchase orders. The last stays zero until purchase orders are linked to sales orders; declared.",
   "status": "built"
  },
  "report:Company Reports/Audit Trail Report": {
