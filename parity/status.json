@@ -1063,6 +1063,10 @@
   "notes": "figtree_reports::audit_trail from capture p-48, fed by the store's audit_rows; date and time come from the audit stamp",
   "status": "built"
  },
+ "report:Financial Statements/<Standard> Cash Flow": {
+  "notes": "capture p-420: operating adjustments per current account, investing, financing, net change and the closing cash summary; figures reproduce the capture to the cent on a matching set of books (fixture_golden.rs).",
+  "status": "built"
+ },
  "report:General Ledger/Cash Account Register": {
   "notes": "spec/goldens/cash-account-register.json",
   "status": "built"
@@ -1108,7 +1112,7 @@
   "status": "built"
  },
  "report:Payroll/Payroll Journal": {
-  "notes": "figtree_reports::journal_report fed by the pay run's journal; layout from the captured journal report, content help-derived until the reference's Payroll Journal is captured",
+  "notes": "capture p-408: four columns (Date with the employee under it, GL Acct ID, Reference, Amount as DR/CR), filter line 'Report order is by Check Date', 'This report contains no data.' when empty. Each employee's check posts its own journal (capture p-405/p-406 show one check's entry and its job distribution), so the journal prints one check's lines at a time. Declared difference: a pay run through our Payroll Entry posts per employee but still shares one reference.",
   "status": "built"
  },
  "screen:customer-defaults": {

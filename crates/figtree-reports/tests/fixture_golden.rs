@@ -5,8 +5,9 @@ use figtree_core::journal::{JournalEntry, JournalRow};
 use figtree_core::money::Cents;
 use figtree_core::period::Period;
 use figtree_reports::{
-    balance_sheet, balance_sheet_with_budget, general_ledger, income_statement, journal_report,
-    statement_of_cash_flow, statement_of_changes, Cell, JournalLineRow, LedgerHeading, Line,
+    balance_sheet, balance_sheet_with_budget, general_ledger, gl_account_summary, income_statement,
+    journal_report, statement_of_cash_flow, statement_of_changes, Cell, JournalLineRow,
+    LedgerHeading, Line,
 };
 use uuid::Uuid;
 
@@ -683,4 +684,50 @@ fn the_balance_sheet_with_budget_lists_every_account_and_its_budget() {
     assert!(text.contains("1,000.00"), "{text}");
     // Zero-balance accounts still appear, unlike the plain sheet.
     assert!(text.contains("Property and Equipment"), "{text}");
+}
+
+#[test]
+fn the_gl_account_summary_reproduces_the_captured_columns_and_totals() {
+    // capture p-422: seven columns, parentheses for credit-side amounts, and a
+    // Totals row whose debit and credit changes agree.
+    let report = gl_account_summary(
+        "SYNTHETIC PARITY FIXTURE",
+        "December 31, 2026",
+        &fixture_chart(),
+        &fixture_entries(),
+        Period::new(2026, 12),
+    );
+    let headings: Vec<&str> = report.columns.iter().map(|c| c.title.as_str()).collect();
+    assert_eq!(
+        headings,
+        [
+            "Account Number",
+            "Account Description",
+            "Beginning Balance",
+            "Debit Change",
+            "Credit Change",
+            "Net Change",
+            "Ending Balance"
+        ]
+    );
+    let page = report.render_text();
+    let text = page.lines.join("\n");
+    assert!(text.contains("GL Account Summary Report"), "{text}");
+    assert!(text.contains("As of December 31, 2026"), "{text}");
+    // Cash: 5,000.00 in, 2,000.00 out, 3,000.00 ending; credits in parentheses.
+    let cash = page
+        .lines
+        .iter()
+        .find(|line| line.trim_start().starts_with("1010"))
+        .expect("cash row");
+    assert!(cash.contains("5,000.00"), "{cash}");
+    assert!(cash.contains("(2,000.00)"), "{cash}");
+    assert!(cash.ends_with("3,000.00"), "{cash}");
+    let totals = page
+        .lines
+        .iter()
+        .find(|line| line.contains("Totals"))
+        .expect("totals row");
+    assert!(totals.contains("8,250.00"), "{totals}");
+    assert!(totals.contains("(8,250.00)"), "{totals}");
 }

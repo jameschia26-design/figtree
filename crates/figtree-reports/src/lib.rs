@@ -792,6 +792,115 @@ pub fn balance_sheet(
     Ok(report)
 }
 
+/// `<Standard> GL Account Summary`: beginning balance, debit and credit change,
+/// net change and ending balance for every account (capture p-422).
+pub fn gl_account_summary(
+    company: &str,
+    as_of: &str,
+    chart: &Chart,
+    entries: &[JournalEntry],
+    period: Period,
+) -> Report {
+    let columns = vec![
+        Column {
+            title: "Account Number".into(),
+            width: 15,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Account Description".into(),
+            width: 28,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Beginning Balance".into(),
+            width: 17,
+            align: Align::Right,
+            money: false,
+        },
+        Column {
+            title: "Debit Change".into(),
+            width: 15,
+            align: Align::Right,
+            money: false,
+        },
+        Column {
+            title: "Credit Change".into(),
+            width: 15,
+            align: Align::Right,
+            money: false,
+        },
+        Column {
+            title: "Net Change".into(),
+            width: 13,
+            align: Align::Right,
+            money: false,
+        },
+        Column {
+            title: "Ending Balance".into(),
+            width: 16,
+            align: Align::Right,
+            money: false,
+        },
+    ];
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "GL Account Summary Report".into(),
+            format!("As of {as_of}"),
+        ],
+        columns,
+    );
+    let mut totals = [Cents::ZERO; 5];
+    for account in chart.accounts() {
+        let mut beginning = Cents::ZERO;
+        let mut debit = Cents::ZERO;
+        let mut credit = Cents::ZERO;
+        for entry in entries.iter().filter(|entry| entry.posted) {
+            for row in entry
+                .rows
+                .iter()
+                .filter(|row| row.account == account.number)
+            {
+                if entry.period < period {
+                    beginning += net(row);
+                } else if entry.period == period {
+                    debit += row.debit;
+                    credit += row.credit;
+                }
+            }
+        }
+        let net_change = debit - credit;
+        let ending = beginning + net_change;
+        report.row(vec![
+            Cell::text(account.number.clone()),
+            Cell::text(account.description.clone()),
+            Cell::text(paren(beginning)),
+            Cell::text(paren(debit)),
+            Cell::text(paren(Cents::ZERO - credit)),
+            Cell::text(paren(net_change)),
+            Cell::text(paren(ending)),
+        ]);
+        totals[0] += beginning;
+        totals[1] += debit;
+        totals[2] += credit;
+        totals[3] += net_change;
+        totals[4] += ending;
+    }
+    report.total(vec![
+        Cell::text(""),
+        Cell::text("Totals"),
+        Cell::text(paren(totals[0])),
+        Cell::text(paren(totals[1])),
+        Cell::text(paren(Cents::ZERO - totals[2])),
+        Cell::text(paren(totals[3])),
+        Cell::text(paren(totals[4])),
+    ]);
+    report
+}
+
 /// `<Standard> Balance Sheet/Budg.`: the balance sheet side by side with the
 /// budget, listing every account including the zero ones (capture p-414).
 pub fn balance_sheet_with_budget(

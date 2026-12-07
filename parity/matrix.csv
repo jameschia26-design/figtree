@@ -1136,7 +1136,7 @@ report-category:Crystal Reports,report-category,vm,Select a Report or Form,Cryst
 report-category:Report Groups,report-category,vm,Select a Report or Form,Report Groups,spec,left-hand category list
 report:Financial Statements/<Standard> Balance Sheet,report,vm,Financial Statements,<Standard> Balance Sheet,spec,"Standard Balance Sheet showing assets, liabilities, and capital."
 report:Financial Statements/<Standard> Balance Sheet/Budg.,report,vm,Financial Statements,<Standard> Balance Sheet/Budg.,spec,"Assets, liabilities, and capital as of a specific date and the corresponding bud"
-report:Financial Statements/<Standard> Cash Flow,report,vm,Financial Statements,<Standard> Cash Flow,spec,"Cash receipts, cash payments, and change in cash over a specified time."
+report:Financial Statements/<Standard> Cash Flow,report,vm,Financial Statements,<Standard> Cash Flow,built,"capture p-420: operating adjustments per current account, investing, financing, net change and the closing cash summary; figures reproduce the capture to the cent on a matching set of books (fixture_golden.rs)."
 report:Financial Statements/<Standard> GL Account Summary,report,vm,Financial Statements,<Standard> GL Account Summary,spec,"Beginning balance, activity, and ending balances."
 report:Financial Statements/<Standard> Income - 12 Period,report,vm,Financial Statements,<Standard> Income - 12 Period,spec,Income and expenses for companies that use 12 periods per fiscal year.
 report:Financial Statements/<Standard> Income 2 yrs,report,vm,Financial Statements,<Standard> Income 2 yrs,spec,Income and expenses for the current period and year-to-date for this year and la
@@ -1197,7 +1197,7 @@ report:Payroll/Employee Compensation Report,report,vm,Payroll,Employee Compensat
 report:Payroll/Employee List,report,vm,Payroll,Employee List,built,text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json
 report:Payroll/Exception Report,report,vm,Payroll,Exception Report,spec,Identify and update employees with incorrect withholdings.
 report:Payroll/Payroll Check Register,report,vm,Payroll,Payroll Check Register,spec,Payroll checks (printed and unprinted).
-report:Payroll/Payroll Journal,report,vm,Payroll,Payroll Journal,built,"figtree_reports::journal_report fed by the pay run's journal; layout from the captured journal report, content help-derived until the reference's Payroll Journal is captured"
+report:Payroll/Payroll Journal,report,vm,Payroll,Payroll Journal,built,"capture p-408: four columns (Date with the employee under it, GL Acct ID, Reference, Amount as DR/CR), filter line 'Report order is by Check Date', 'This report contains no data.' when empty. Each employee's check posts its own journal (capture p-405/p-406 show one check's entry and its job distribution), so the journal prints one check's lines at a time. Declared difference: a pay run through our Payroll Entry posts per employee but still shares one reference."
 report:Payroll/Payroll Register,report,vm,Payroll,Payroll Register,spec,"Employee paycheck information for the selected date range showing hours, deducti"
 report:Payroll/Payroll Tax Report,report,vm,Payroll,Payroll Tax Report,spec,"Adjusted gross, taxable gross, and the amount of tax for a specified deduction."
 report:Payroll/Quarterly Earnings Report,report,vm,Payroll,Quarterly Earnings Report,spec,Detailed information per payroll check for the quarter (by employee).
@@ -1710,6 +1710,7 @@ cap:p-418-fs-income-budget-ytd.png,capture,vm,p-418-fs-income-budget-ytd.png,fs 
 cap:p-419-fs-statement-changes.png,capture,vm,p-419-fs-statement-changes.png,fs statement changes,captured,
 cap:p-42-time-tickets.png,capture,vm,p-42-time-tickets.png,time tickets,captured,
 cap:p-420-fs-cash-flow.png,capture,vm,p-420-fs-cash-flow.png,fs cash flow,captured,
+cap:p-421-fs-income-12-periods-rows.png,capture,vm,p-421-fs-income-12-periods-rows.png,fs income 12 periods rows,captured,
 cap:p-43-maintain-jobs.png,capture,vm,p-43-maintain-jobs.png,maintain jobs,captured,
 cap:p-44-build-unbuild-assemblies.png,capture,vm,p-44-build-unbuild-assemblies.png,build unbuild assemblies,captured,
 cap:p-45-inventory-adjustments.png,capture,vm,p-45-inventory-adjustments.png,inventory adjustments,captured,

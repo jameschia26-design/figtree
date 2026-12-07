@@ -350,6 +350,7 @@ pub enum ReportKind {
     IncomeYtdBudgetLastYear,
     StatementChanges,
     CashFlow,
+    GlAccountSummary,
     GeneralLedger,
     AgedPayables,
     AgedReceivables,
@@ -394,6 +395,7 @@ impl ReportKind {
             }
             Self::StatementChanges => "Statement of Changes in Financial Position",
             Self::CashFlow => "Cash Flow",
+            Self::GlAccountSummary => "GL Account Summary",
             Self::GeneralLedger => "General Ledger",
             Self::AgedPayables => "Aged Payables",
             Self::AgedReceivables => "Aged Receivables",
@@ -436,6 +438,7 @@ impl ReportKind {
             "income/budget-ytd" => return Some(Self::IncomeYtdBudgetLastYear),
             "stmnt changes" => return Some(Self::StatementChanges),
             "cash flow" => return Some(Self::CashFlow),
+            "gl account summary" => return Some(Self::GlAccountSummary),
             "income stmnt" => return Some(Self::IncomeStatement),
             "balance sheet" => return Some(Self::BalanceSheet),
             "balance sheet/budg." => return Some(Self::BalanceSheetBudget),
@@ -8101,6 +8104,21 @@ impl Shell {
                     &yearly,
                 ))
             }
+            ReportKind::GlAccountSummary => {
+                // p-422 prints the month spelled out under "As of".
+                let as_of = format!(
+                    "{} {last}, {year}",
+                    FULL_MONTHS[(month.clamp(1, 12) - 1) as usize],
+                    last = days_in_month(year, month)
+                );
+                Ok(figtree_reports::gl_account_summary(
+                    &company,
+                    &as_of,
+                    &chart,
+                    &entries,
+                    figtree_core::period::Period::new(year, month),
+                ))
+            }
             ReportKind::CashFlow => {
                 let label = format!("For the Twelve Months Ended {day}");
                 Ok(figtree_reports::statement_of_cash_flow(
@@ -9029,6 +9047,22 @@ fn month_first(year: i32, month: u8) -> String {
     let name = MONTH_NAMES[(month.clamp(1, 12) - 1) as usize];
     format!("{name} 1, {year}")
 }
+
+/// The month names as the statements spell them out.
+const FULL_MONTHS: [&str; 12] = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+];
 
 fn report_dates(year: i32, month: u8) -> (String, String, String, String) {
     let name = MONTH_NAMES[(month.clamp(1, 12) - 1) as usize];
