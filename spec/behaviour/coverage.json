@@ -1,34 +1,34 @@
 {
- "row_count": 1902,
+ "row_count": 1905,
  "counts": {
   "screenshot": {
-   "proven": 1039,
+   "proven": 1042,
    "n/a": 852,
    "gap": 11
   },
   "tab_order": {
    "proven": 733,
-   "n/a": 1169,
+   "n/a": 1172,
    "gap": 0
   },
   "defaults": {
    "proven": 218,
-   "n/a": 1681,
+   "n/a": 1684,
    "gap": 3
   },
   "validation": {
-   "proven": 69,
-   "n/a": 1802,
-   "gap": 31
+   "proven": 73,
+   "n/a": 1805,
+   "gap": 27
   },
   "keyboard": {
    "proven": 935,
-   "n/a": 967,
+   "n/a": 970,
    "gap": 0
   },
   "posting": {
    "proven": 64,
-   "n/a": 1838,
+   "n/a": 1841,
    "gap": 0
   }
  },
@@ -50,20 +50,6 @@
   },
   {
    "id": "dlg:pawlegacy.dll:139",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:2437",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:2439",
    "kind": "dialog",
    "missing": [
     "validation"
@@ -207,20 +193,6 @@
   },
   {
    "id": "dlg:sppeachw.dll:139",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:2437",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:2439",
    "kind": "dialog",
    "missing": [
     "validation"
@@ -1166,7 +1138,7 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-261-find-transactions.png"
+     "p-555-open-company-keep-open-prompt.png"
     ],
     "tab_order": [
      "proven",
@@ -2917,8 +2889,8 @@
      "p-358-archive-company.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-358-archive-company.png"
     ],
     "keyboard": [
      "proven",
@@ -2977,8 +2949,8 @@
      "p-365-open-archived-company.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-365-open-archived-company.png"
     ],
     "keyboard": [
      "proven",
@@ -10106,7 +10078,7 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-549-account-reconciliation-cleared.png"
+     "p-557-data-verification-last-checked.png"
     ],
     "tab_order": [
      "proven",
@@ -10114,7 +10086,7 @@
     ],
     "defaults": [
      "proven",
-     "p-549-account-reconciliation-cleared.png"
+     "p-557-data-verification-last-checked.png"
     ],
     "validation": [
      "gap",
@@ -13477,8 +13449,8 @@
      "p-358-archive-company.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-358-archive-company.png"
     ],
     "keyboard": [
      "proven",
@@ -13537,8 +13509,8 @@
      "p-365-open-archived-company.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-365-open-archived-company.png"
     ],
     "keyboard": [
      "proven",
@@ -20666,7 +20638,7 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-549-account-reconciliation-cleared.png"
+     "p-557-data-verification-last-checked.png"
     ],
     "tab_order": [
      "proven",
@@ -20674,7 +20646,7 @@
     ],
     "defaults": [
      "proven",
-     "p-549-account-reconciliation-cleared.png"
+     "p-557-data-verification-last-checked.png"
     ],
     "validation": [
      "gap",
@@ -56037,6 +56009,96 @@
     "screenshot": [
      "proven",
      "p-554-select-import-export.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-555-open-company-keep-open-prompt.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-555-open-company-keep-open-prompt.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-556-archive-company-warning.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-556-archive-company-warning.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-557-data-verification-last-checked.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-557-data-verification-last-checked.png"
     ],
     "tab_order": [
      "n/a",

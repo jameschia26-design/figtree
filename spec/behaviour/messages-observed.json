@@ -78,6 +78,18 @@
    "note": "File > Sync with Outlook: Outlook is not installed",
    "source": "capture p-553-outlook-sync-refusal.png",
    "text": "Outlook has not been installed or must be reinstalled before you can sync with it."
+  },
+  {
+   "kind": "question",
+   "note": "File > Open Company while a company is open",
+   "source": "capture p-555-open-company-keep-open-prompt.png",
+   "text": "Do you want to keep SYNTHETIC PARITY FIXTURE open?"
+  },
+  {
+   "kind": "warning",
+   "note": "File > Archive Company and File > Open Archived Company, while a company is open",
+   "source": "capture p-556-archive-company-warning.png",
+   "text": "This will close the current company."
   }
  ]
 }

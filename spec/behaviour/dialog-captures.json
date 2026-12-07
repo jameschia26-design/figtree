@@ -1,4 +1,7 @@
 {
+ "dlg:Pchapp32.dll:25040": {
+  "capture": "p-555-open-company-keep-open-prompt.png"
+ },
  "dlg:pawlegacy.dll:1025": {
   "capture": "p-360-open-company.png",
   "defaults": true
@@ -14,11 +17,15 @@
  },
  "dlg:pawlegacy.dll:2437": {
   "capture": "p-358-archive-company.png",
-  "defaults": true
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-556-archive-company-warning.png"
  },
  "dlg:pawlegacy.dll:2439": {
   "capture": "p-365-open-archived-company.png",
-  "defaults": true
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-556-archive-company-warning.png"
  },
  "dlg:pawlegacy.dll:284": {
   "capture": "p-360-open-company.png",
@@ -65,7 +72,7 @@
   "defaults": true
  },
  "dlg:pawlegacy.dll:667": {
-  "capture": "p-549-account-reconciliation-cleared.png",
+  "capture": "p-557-data-verification-last-checked.png",
   "defaults": true
  },
  "dlg:pawlegacy.dll:8000": {
@@ -96,11 +103,15 @@
  },
  "dlg:sppeachw.dll:2437": {
   "capture": "p-358-archive-company.png",
-  "defaults": true
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-556-archive-company-warning.png"
  },
  "dlg:sppeachw.dll:2439": {
   "capture": "p-365-open-archived-company.png",
-  "defaults": true
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-556-archive-company-warning.png"
  },
  "dlg:sppeachw.dll:284": {
   "capture": "p-360-open-company.png",
@@ -139,7 +150,7 @@
   "defaults": true
  },
  "dlg:sppeachw.dll:667": {
-  "capture": "p-549-account-reconciliation-cleared.png",
+  "capture": "p-557-data-verification-last-checked.png",
   "defaults": true
  },
  "dlg:sppeachw.dll:8000": {
