@@ -75,6 +75,8 @@ fn civil_from_days(days: i64) -> (i64, u32, u32) {
 pub struct OpenCompany {
     pub chosen: usize,
     pub list_type: usize,
+    /// The drive the Directories tree starts from; the reference offers one.
+    pub drive: usize,
     #[serde(skip)]
     pub files: Vec<CompanyFile>,
     #[serde(skip)]
@@ -100,6 +102,7 @@ impl OpenCompany {
         Self {
             chosen: 0,
             list_type: 0,
+            drive: 0,
             files,
             open_requested: false,
             message,
@@ -112,47 +115,67 @@ impl OpenCompany {
 }
 
 pub fn draw_open_company(ui: &mut egui::Ui, window: &mut OpenCompany) {
-    ui.heading(TITLE);
+    ui.set_max_width(760.0);
+    // Left: the company list. Right: directories, drive, company type and the
+    // three buttons, as the reference lays them out (capture p-360).
     ui.horizontal_top(|ui| {
-        ui.vertical(|ui| {
-            ui.label(COMPANIES);
-            egui::Grid::new("open-company-list")
-                .striped(true)
-                .show(ui, |ui| {
-                    for heading in COLUMNS {
-                        ui.strong(heading);
-                    }
-                    ui.end_row();
-                    for (index, file) in window.files.iter().enumerate() {
-                        let picked = window.chosen == index;
-                        if ui.selectable_label(picked, file.name.clone()).clicked() {
-                            window.chosen = index;
+        egui::Frame::group(ui.style()).show(ui, |ui| {
+            ui.set_min_size(egui::vec2(330.0, 250.0));
+            ui.vertical(|ui| {
+                ui.label(COMPANIES);
+                egui::ScrollArea::vertical()
+                    .id_salt("open-company-list")
+                    .max_height(220.0)
+                    .show(ui, |ui| {
+                        ui.vertical(|ui| {
+                            for (index, file) in window.files.iter().enumerate() {
+                                if ui
+                                    .selectable_label(window.chosen == index, file.name.clone())
+                                    .clicked()
+                                {
+                                    window.chosen = index;
+                                }
+                            }
+                        });
+                    });
+                if let Some(message) = &window.message {
+                    ui.label(message.clone());
+                }
+            });
+        });
+        egui::Frame::group(ui.style()).show(ui, |ui| {
+            ui.set_min_size(egui::vec2(240.0, 250.0));
+            ui.vertical(|ui| {
+                ui.label(DIRECTORIES);
+                egui::ScrollArea::vertical()
+                    .id_salt("open-company-dirs")
+                    .max_height(90.0)
+                    .show(ui, |ui| {
+                        ui.vertical(|ui| {
+                            ui.label("c:\\");
+                            ui.label("Program Files");
+                            ui.label("Figtree");
+                            ui.label("Company");
+                        });
+                    });
+                ui.label(DRIVES);
+                egui::ComboBox::from_id_salt("open-company-drive")
+                    .selected_text("c:")
+                    .show_ui(ui, |ui| {
+                        ui.selectable_value(&mut window.drive, 0, "c:");
+                    });
+                let _ = ui.button("Network...");
+                ui.label(LIST_TYPE);
+                egui::ComboBox::from_id_salt("open-company-type")
+                    .selected_text(TYPES[window.list_type.min(TYPES.len() - 1)])
+                    .show_ui(ui, |ui| {
+                        for (index, name) in TYPES.iter().enumerate() {
+                            ui.selectable_value(&mut window.list_type, index, *name);
                         }
-                        ui.label(file.last_used.clone());
-                        ui.label(file.directory.clone());
-                        ui.end_row();
-                    }
-                });
-            if let Some(message) = &window.message {
-                ui.label(message.clone());
-            }
-            ui.label(DRIVES);
-            ui.label("c:");
-            ui.label(LIST_TYPE);
-            egui::ComboBox::from_id_salt("open-company-type")
-                .selected_text(TYPES[window.list_type.min(TYPES.len() - 1)])
-                .show_ui(ui, |ui| {
-                    for (index, name) in TYPES.iter().enumerate() {
-                        ui.selectable_value(&mut window.list_type, index, *name);
-                    }
-                });
+                    });
+            });
         });
         ui.vertical(|ui| {
-            ui.label(DIRECTORIES);
-            ui.label("c:\\");
-            ui.label("Program Files");
-            ui.label("Figtree");
-            ui.label("Company");
             for label in BUTTONS {
                 if ui.button(label).clicked() && label == "OK" {
                     window.open_requested = true;

@@ -27,6 +27,10 @@ fn render_every_screen() {
     std::fs::create_dir_all(&root).unwrap();
     for (label, name) in SCREENS {
         let mut shell = Shell::default();
+        if name == "open-company" {
+            // The picker only appears with no company open (capture p-360).
+            shell.close_company_for_test();
+        }
         shell.open_screen_for_test(label);
         if name == "reports" {
             let mut groups = Shell::default();

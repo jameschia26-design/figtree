@@ -156,7 +156,7 @@ pub fn draw_auto_backup(ui: &mut egui::Ui, window: &mut AutoBackup) {
             ui.add(egui::TextEdit::singleline(&mut window.confirm).password(true));
         });
         ui.add_enabled(false, egui::Button::new(VERIFY));
-        ui.label(ACCESS_LINK);
+        let _ = ui.link(ACCESS_LINK);
     });
     ui.group(|ui| {
         ui.label(SETTINGS_GROUP);
@@ -179,7 +179,7 @@ pub fn draw_auto_backup(ui: &mut egui::Ui, window: &mut AutoBackup) {
         ui.label(LOGOUT_GROUP);
         ui.horizontal(|ui| {
             ui.checkbox(&mut window.log_out, LOGOUT);
-            ui.label(WHATS_THIS);
+            let _ = ui.link(WHATS_THIS);
         });
     });
     ui.group(|ui| {
