@@ -19,6 +19,10 @@
   "notes": "crates/figtree-app/src/notice.rs from capture p-325, shown from spec list RETIRED_SERVICES in lib.rs",
   "status": "built"
  },
+ "dialog:user-maintained-payroll-formulas": {
+  "notes": "crates/figtree-app/src/payroll_formulas.rs from captures p-336 to p-339",
+  "status": "built"
+ },
  "dlg:pawlegacy.dll:110": {
   "notes": "crates/figtree-app/src/system_date.rs from capture p-262; the date is kept as a company setting and every window starts on it",
   "status": "built"

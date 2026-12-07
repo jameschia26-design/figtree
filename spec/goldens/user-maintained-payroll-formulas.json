@@ -1,0 +1,57 @@
+{
+ "source": "Maintain > Payroll > Set Up Formulas Manually, captured from the offline reference",
+ "captures": [
+  "p-336-user-maintained-payroll-formulas.png",
+  "p-337-payroll-formula-id-refusal.png",
+  "p-338-payroll-formula-name-refusal.png",
+  "p-339-payroll-formula-text-refusal.png"
+ ],
+ "title": "User-Maintained Payroll Formulas",
+ "toolbar": [
+  "Close",
+  "New",
+  "Save",
+  "Delete",
+  "Help"
+ ],
+ "fields": [
+  "*Formula ID:",
+  "*Name:",
+  "*How do you classify this formula?",
+  "Tax agency:",
+  "Effect on gross pay:",
+  "Filing status:",
+  "*Formula:"
+ ],
+ "defaults": {
+  "classify": "Tax",
+  "agency": "Federal",
+  "effect": "Subtracts from gross",
+  "filing_status": "All",
+  "filter": false
+ },
+ "hints": [
+  "Enter name and 2-digit year",
+  "example: FICA 09"
+ ],
+ "checkboxes": [
+  "Use this formula as a filter on the Payroll Tax report"
+ ],
+ "links": [
+  "Guidelines for creating a name.",
+  "See formula examples.",
+  "When do I use this?",
+  "Next Step: Add this formula to Employee Defaults."
+ ],
+ "footer": "Keep your formulas up-to-date \u2014 subscribe to the Payroll Tax Update Service.",
+ "refusals": [
+  "Please enter an ID. (* = required field)",
+  "Please enter a name. (*=required field)\nThe formula name must include the name followed by the 2-digit effective year. (Example:  FICA 09)",
+  "Please enter a formula. (*=required field)\nThe formula must include the ANSWER function followed by an equal sign (=). (Example: ANSWER = 1)"
+ ],
+ "help_derived": [
+  "the option lists behind the four drop-downs; the captures show only Tax, Federal, Subtracts from gross and All selected"
+ ],
+ "divergence": "the stored formula is not evaluated: Singapore payroll takes its rates from the statutory tables in figtree-payroll",
+ "posting": "none"
+}
