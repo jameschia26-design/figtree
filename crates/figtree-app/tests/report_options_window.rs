@@ -262,3 +262,21 @@ fn the_report_selector_shows_the_captured_toolbars() {
     assert_eq!(FORMS_TOOLBAR, ["Close", "Delete", "Copy", "Help"]);
     assert_eq!(GROUP_ENTRIES_NEED_A_GROUP, ["Delete", "Group", "Edit"]);
 }
+
+#[test]
+fn the_general_journal_report_opens_with_its_captured_columns() {
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("General Ledger"));
+    shell.select_report_for_test("General Ledger", "General Journal");
+    shell.display_selected_report_for_test();
+    let title = shell
+        .window_titles()
+        .iter()
+        .find(|title| title.contains("General Journal"))
+        .cloned()
+        .unwrap_or_default();
+    let text = shell.report_text_for_test(&title);
+    assert!(text.contains("Trans Description"), "{text}");
+    assert!(text.contains("Debit Amt"), "{text}");
+    assert!(text.contains("General Journal"), "{text}");
+}

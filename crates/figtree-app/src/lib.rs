@@ -358,6 +358,7 @@ pub enum ReportKind {
     CashReceiptsJournal,
     AuditTrail,
     PayrollJournal,
+    GeneralJournal,
 }
 
 impl ReportKind {
@@ -383,12 +384,15 @@ impl ReportKind {
             Self::CashRequirements => "Cash Requirements",
             Self::AuditTrail => "Audit Trail Report",
             Self::PayrollJournal => "Payroll Journal",
+            Self::GeneralJournal => "General Journal",
         }
     }
 
     pub fn from_label(label: &str) -> Option<Self> {
         let l = label.to_ascii_lowercase();
-        if l.contains("trial balance") {
+        if l == "general journal" || l.contains("general journal report") {
+            Some(Self::GeneralJournal)
+        } else if l.contains("trial balance") {
             Some(Self::TrialBalance)
         } else if l.contains("balance sheet") {
             Some(Self::BalanceSheet)
@@ -5431,6 +5435,51 @@ impl Shell {
         }
     }
 
+    /// Every posted journal line, in date order, for the General Journal report.
+    pub fn general_journal_rows(&self) -> Vec<figtree_reports::JournalLineRow> {
+        let chart = self.db.chart().unwrap_or_default();
+        let mut entries = self.db.journals().unwrap_or_default();
+        entries.retain(|entry| entry.posted);
+        entries.sort_by(|a, b| {
+            (
+                figtree_core::arap::Date::parse(&a.date).ok(),
+                a.reference.as_str(),
+            )
+                .cmp(&(
+                    figtree_core::arap::Date::parse(&b.date).ok(),
+                    b.reference.as_str(),
+                ))
+        });
+        let mut rows = Vec::new();
+        for entry in entries {
+            for line in entry.rows {
+                let description = chart
+                    .accounts()
+                    .iter()
+                    .find(|account| account.number == line.account)
+                    .map(|account| account.description.clone())
+                    .unwrap_or_default();
+                let line_description = if line.description.is_empty() {
+                    entry.description.clone()
+                } else {
+                    line.description.clone()
+                };
+                rows.push(figtree_reports::JournalLineRow {
+                    date: figtree_core::arap::Date::parse(&entry.date)
+                        .map(|date| date.us_short())
+                        .unwrap_or_else(|_| entry.date.clone()),
+                    account_id: line.account.clone(),
+                    account_description: description,
+                    number: entry.reference.clone(),
+                    line_description,
+                    debit: line.debit,
+                    credit: line.credit,
+                });
+            }
+        }
+        rows
+    }
+
     /// Opens the maintain window for the record at `index` in the customer or
     /// vendor list, filled from the company file.
     pub fn open_party_form(&mut self, vendor: bool, index: usize) {
@@ -7523,6 +7572,14 @@ impl Shell {
                 from_label.as_str(),
                 figtree_reports::VENDOR_LEDGERS,
                 &self.ledger_rows(true),
+            )),
+            ReportKind::GeneralJournal => Ok(figtree_reports::journal_report(
+                &company,
+                "General Journal",
+                from_label.as_str(),
+                "Reference",
+                false,
+                &self.general_journal_rows(),
             )),
             ReportKind::PurchaseJournal => Ok(figtree_reports::journal_report(
                 &company,

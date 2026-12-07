@@ -911,6 +911,10 @@
   "notes": "spec/goldens/chart-of-accounts.json; reference account-type wording in kind_label",
   "status": "built"
  },
+ "report:General Ledger/General Journal": {
+  "notes": "figtree_reports::journal_report with the general journal's own headings; rows from lib.rs general_journal_rows",
+  "status": "built"
+ },
  "report:General Ledger/General Ledger": {
   "notes": "spec/goldens/general-ledger-with-data.json; per-account beginning/ending balance structure still to fold into general_ledger",
   "status": "built"

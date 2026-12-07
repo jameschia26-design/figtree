@@ -302,3 +302,50 @@ fn the_trial_balance_prints_the_captured_page() {
         "{text}"
     );
 }
+
+#[test]
+fn the_general_journal_prints_the_captured_page() {
+    use figtree_reports::{journal_report, JournalLineRow};
+    let rows = vec![
+        JournalLineRow {
+            date: "12/5/26".into(),
+            account_id: "1010".into(),
+            account_description: "Cash on Hand".into(),
+            number: "GJ1".into(),
+            line_description: "Capital".into(),
+            debit: amount("5000.00"),
+            credit: Cents::ZERO,
+        },
+        JournalLineRow {
+            date: "12/5/26".into(),
+            account_id: "3920".into(),
+            account_description: "Paid-In Capital".into(),
+            number: "GJ1".into(),
+            line_description: "Capital".into(),
+            debit: Cents::ZERO,
+            credit: amount("5000.00"),
+        },
+    ];
+    let page = journal_report(
+        "SYNTHETIC PARITY FIXTURE",
+        "General Journal",
+        "For the Period From Dec 1, 2026 to Dec 31, 2026",
+        "Reference",
+        false,
+        &rows,
+    )
+    .render_text();
+    let text = page.lines.join("\n");
+    assert!(
+        text.contains("Report is printed with Accounts having Zero Amounts"),
+        "{text}"
+    );
+    assert!(text.contains("Trans Description"), "{text}");
+    assert!(text.contains("Debit Amt"), "{text}");
+    assert!(text.contains("Credit Amt"), "{text}");
+    assert_eq!(
+        text.matches("GJ1").count(),
+        1,
+        "the reference prints the reference once per entry: {text}"
+    );
+}

@@ -1154,7 +1154,7 @@ report:General Ledger/Account Variance-Dual Budgets,report,vm,General Ledger,Acc
 report:General Ledger/Budget,report,vm,General Ledger,Budget,spec,Budget amounts for the period and year-to-date.
 report:General Ledger/Cash Account Register,report,vm,General Ledger,Cash Account Register,built,spec/goldens/cash-account-register.json
 report:General Ledger/Chart of Accounts,report,vm,General Ledger,Chart of Accounts,built,spec/goldens/chart-of-accounts.json; reference account-type wording in kind_label
-report:General Ledger/General Journal,report,vm,General Ledger,General Journal,spec,Posted general ledger transactions displayed in journal format (showing debits a
+report:General Ledger/General Journal,report,vm,General Ledger,General Journal,built,figtree_reports::journal_report with the general journal's own headings; rows from lib.rs general_journal_rows
 report:General Ledger/General Ledger,report,vm,General Ledger,General Ledger,built,spec/goldens/general-ledger-with-data.json; per-account beginning/ending balance structure still to fold into general_ledger
 report:General Ledger/General Ledger Trial Balance,report,vm,General Ledger,General Ledger Trial Balance,built,spec/goldens/trial-balance.json reproduced to the cent; test in tests/report_selector.rs
 report:General Ledger/Transaction Detail Report,report,vm,General Ledger,Transaction Detail Report,spec,All transactions matching your search criteria.
@@ -1652,7 +1652,11 @@ cap:p-365-open-archived-company.png,capture,vm,p-365-open-archived-company.png,o
 cap:p-366-restore-archive.png,capture,vm,p-366-restore-archive.png,restore archive,captured,"built: File > Restore Archive opens the backup picker, crates/figtree-app/src/lib.rs"
 cap:p-367-keep-company-open.png,capture,vm,p-367-keep-company-open.png,keep company open,captured,"built: the keep-open question, crates/figtree-app/src/notice.rs + lib.rs"
 cap:p-368-report-groups.png,capture,vm,p-368-report-groups.png,report groups,captured,"built: the Report Groups category view and the selector toolbars, crates/figtree-app/src/selector.rs"
+cap:p-369-report-styles.png,capture,vm,p-369-report-styles.png,report styles,captured,"built: Report Styles toolbar, hidden print date and Filter Setting wording, crates/figtree-app/src/report_styles.rs"
 cap:p-37-payroll-setup-required.png,capture,vm,p-37-payroll-setup-required.png,payroll setup required,captured,
+cap:p-370-report-style-defaults.png,capture,vm,p-370-report-style-defaults.png,report style defaults,captured,"built: the Style Defaults tab, crates/figtree-app/src/report_styles.rs"
+cap:p-371-daily-register.png,capture,vm,p-371-daily-register.png,daily register,captured,"built: Daily Register window, crates/figtree-app/src/daily_register.rs"
+cap:p-372-internal-accounting-review.png,capture,vm,p-372-internal-accounting-review.png,internal accounting review,captured,"built: Internal Accounting Review layout, draw_internal_review in crates/figtree-app/src/lib.rs"
 cap:p-38-account-register.png,capture,vm,p-38-account-register.png,account register,captured,
 cap:p-39-employee-setup-gate.png,capture,vm,p-39-employee-setup-gate.png,employee setup gate,captured,
 cap:p-40-maintain-employee-general.png,capture,vm,p-40-maintain-employee-general.png,maintain employee general,captured,

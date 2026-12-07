@@ -974,6 +974,9 @@ fn filter_line(title: &str) -> String {
     if title.contains("Purchase Order") {
         "Filter Criteria includes: 1) Includes Drop Shipments. Report order is by Date.          Report is printed in Detail Format."
             .to_string()
+    } else if title == "General Journal" {
+        "Filter Criteria includes: Report order is by Date. Report is printed with Accounts having Zero Amounts and with shortened descriptions and in Detail Format."
+            .to_string()
     } else {
         "Filter Criteria includes: Report order is by Date. Report is printed in Detail Format."
             .to_string()
@@ -994,9 +997,16 @@ pub fn journal_report(
     let date = money_column("Date", 10, Align::Left, false);
     let account = money_column("Account ID", 22, Align::Left, false);
     let number = money_column(number_heading, 14, Align::Left, false);
-    let line = money_column("Line Description", 26, Align::Left, false);
-    let debit_column = money_column("Debit Amount", 14, Align::Right, true);
-    let credit_column = money_column("Credit Amount", 14, Align::Right, true);
+    // The general journal names its columns differently from the other journals
+    // (capture p-143 against p-224).
+    let (line_heading, debit_heading, credit_heading) = if title == "General Journal" {
+        ("Trans Description", "Debit Amt", "Credit Amt")
+    } else {
+        ("Line Description", "Debit Amount", "Credit Amount")
+    };
+    let line = money_column(line_heading, 26, Align::Left, false);
+    let debit_column = money_column(debit_heading, 14, Align::Right, true);
+    let credit_column = money_column(credit_heading, 14, Align::Right, true);
     let columns = if number_first {
         vec![date, number, account, line, debit_column, credit_column]
     } else {
@@ -1018,11 +1028,22 @@ pub fn journal_report(
     }
     let mut debit = Cents::ZERO;
     let mut credit = Cents::ZERO;
+    let mut previous: Option<(String, String)> = None;
     for row in rows {
+        // One entry prints its date and reference once, then its other lines
+        // sit under them with those two columns blank (capture p-143).
+        let key = (row.date.clone(), row.number.clone());
+        let repeat = previous.as_ref() == Some(&key);
+        previous = Some(key);
+        let (date_text, number_text) = if repeat {
+            (String::new(), String::new())
+        } else {
+            (row.date.clone(), row.number.clone())
+        };
         let mut cells = vec![
-            Cell::text(row.date.clone()),
+            Cell::text(date_text),
             Cell::text(row.account_id.clone()),
-            Cell::text(row.number.clone()),
+            Cell::text(number_text),
             Cell::text(row.line_description.clone()),
             money_cell(row.debit),
             money_cell(row.credit),

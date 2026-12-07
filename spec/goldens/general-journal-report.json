@@ -1,0 +1,35 @@
+{
+ "id": "general-journal-report",
+ "window": "General Journal report",
+ "source": "capture p-143-golden-general-journal.png",
+ "status": "built",
+ "captured": {
+  "header": [
+   "SYNTHETIC PARITY FIXTURE",
+   "General Journal",
+   "For the Period From Dec 1, 2026 to Dec 31, 2026"
+  ],
+  "filter_line": "Filter Criteria includes: Report order is by Date. Report is printed with Accounts having Zero Amounts and with shortened descriptions and in Detail Format.",
+  "columns": [
+   "Date",
+   "Account ID",
+   "Reference",
+   "Trans Description",
+   "Debit Amt",
+   "Credit Amt"
+  ],
+  "layout": "date and reference print once per entry; later lines leave those columns blank; account description under the account ID",
+  "total": [
+   "8,250.00",
+   "8,250.00"
+  ]
+ },
+ "built_here": [
+  "the report with its own heading, filter line and column names",
+  "one date and reference per entry, blank on the entry's later lines",
+  "totals at the foot"
+ ],
+ "gaps": [
+  "accounts with zero amounts are not listed separately from the entries"
+ ]
+}
