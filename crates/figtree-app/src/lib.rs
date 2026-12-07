@@ -1658,6 +1658,13 @@ impl Shell {
             Body::GlDefaults(defaults) => defaults.save_requested,
             _ => false,
         });
+        let po_list = self.windows.iter().position(|window| match &window.body {
+            Body::SelectForPo(filter) => filter.stage == 1 && !filter.filled,
+            _ => false,
+        });
+        if let Some(index) = po_list {
+            self.fill_po_list(index);
+        }
         let build_request = self.windows.iter().position(|window| match &window.body {
             Body::Assemblies(form) => form.save_requested,
             _ => false,
@@ -2066,6 +2073,70 @@ impl Shell {
             }
         }
         String::new()
+    }
+
+    /// Builds the purchase order list from the company's stocked items.
+    pub fn fill_po_list(&mut self, index: usize) {
+        let mut items = Vec::new();
+        for item in self.db.items().unwrap_or_default() {
+            let setting = |field: &str| {
+                self.db
+                    .setting(&format!("item.{}.{}", item.id, field))
+                    .ok()
+                    .flatten()
+            };
+            let whole = |field: &str| -> i64 {
+                setting(field)
+                    .and_then(|text| text.trim().parse::<f64>().ok())
+                    .map(|value| (value * 1000.0).round() as i64)
+                    .unwrap_or(0)
+            };
+            let quantity =
+                figtree_core::inventory::Qty::from_thousandths(item.on_hand.thousandths());
+            items.push(select_for_po::StockItem {
+                id: item.id.clone(),
+                description: item.description.clone(),
+                available: quantity,
+                on_hand: quantity,
+                minimum: figtree_core::inventory::Qty::from_thousandths(whole("minimum")),
+                reorder: figtree_core::inventory::Qty::from_thousandths(whole("reorder_quantity")),
+                needed_for_orders: whole("needed_for_orders"),
+                vendor: setting("preferred_vendor").unwrap_or_default(),
+                unit_price: figtree_core::money::Cents::from_str_amount(
+                    &setting("unit_price").unwrap_or_else(|| "0.00".to_string()),
+                )
+                .unwrap_or(figtree_core::money::Cents::ZERO),
+            });
+        }
+        let Body::SelectForPo(filter) = &mut self.windows[index].body else {
+            return;
+        };
+        filter.lines = filter.select(&items);
+        filter.filled = true;
+        filter.message = if filter.lines.is_empty() {
+            Some(select_for_po::NO_ITEMS.to_string())
+        } else {
+            None
+        };
+    }
+
+    /// Presses OK on the open purchase order filter, for tests.
+    pub fn po_filter_ok_for_test(&mut self) -> String {
+        let index = self
+            .windows
+            .iter()
+            .position(|window| matches!(&window.body, Body::SelectForPo(_)));
+        let Some(index) = index else {
+            return "no window".to_string();
+        };
+        if let Body::SelectForPo(filter) = &mut self.windows[index].body {
+            filter.stage = 1;
+        }
+        self.fill_po_list(index);
+        match &self.windows[index].body {
+            Body::SelectForPo(filter) => filter.message.clone().unwrap_or_default(),
+            _ => "no window".to_string(),
+        }
     }
 
     /// Checks the build and keeps it in the company's settings. The stock moves

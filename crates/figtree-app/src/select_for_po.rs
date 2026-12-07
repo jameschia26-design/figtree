@@ -7,6 +7,23 @@ use figtree_core::arap::Date;
 use figtree_core::inventory::Qty;
 
 pub const TITLE: &str = "Select for Purchase Orders - Filter Selection";
+pub const LIST_TITLE: &str = "Select For Purchase Orders";
+pub const LIST_TOOLBAR: [&str; 10] = [
+    "Close", "Save", "Select", "Refresh", "Print", "E-mail", "All", "All", "Reports", "Help",
+];
+pub const LIST_COLUMNS: [&str; 9] = [
+    "Order",
+    "Vendor",
+    "Item",
+    "Description",
+    "Available*",
+    "On Hand#",
+    "Order Qty",
+    "Unit Price",
+    "Amount",
+];
+pub const NO_ITEMS: &str = "There are no items that meet the filter criteria.";
+pub const QUANTITY_NOTE: &str = "*Quantity is expressed in stocking units.";
 pub const CLASSES: [&str; 5] = ["Stock", "Assembly", "Non-stock", "Service", "Labor"];
 pub const STOCK_STATUS: [&str; 3] = [
     "Out of stock",
@@ -38,6 +55,14 @@ pub struct PoFilter {
     /// 0 = out of stock, 1 = below minimum, 2 = at or above minimum.
     pub stock_status: usize,
     pub quantity_rule: usize,
+    /// 0 shows the filter, 1 the list it produces (capture p-324).
+    pub stage: usize,
+    pub po_date: String,
+    pub lines: Vec<PoLine>,
+    pub message: Option<String>,
+    pub select_requested: bool,
+    /// Set once the list has been built from the company's items.
+    pub filled: bool,
 }
 
 impl Default for PoFilter {
@@ -63,6 +88,12 @@ impl PoFilter {
             as_of: Date::today().us_long(),
             stock_status: 0,
             quantity_rule: 0,
+            stage: 0,
+            po_date: Date::today().us_long(),
+            lines: Vec::new(),
+            message: None,
+            select_requested: false,
+            filled: false,
         }
     }
 
@@ -118,6 +149,10 @@ impl PoFilter {
                 description: item.description.clone(),
                 quantity: self.order_quantity(item),
                 on_hand: item.on_hand,
+                available: item.available,
+                vendor: item.vendor.clone(),
+                unit_price: item.unit_price,
+                ordered: false,
             })
             .collect()
     }
@@ -134,6 +169,8 @@ pub struct StockItem {
     pub reorder: Qty,
     /// How many are already spoken for by sales orders.
     pub needed_for_orders: i64,
+    pub vendor: String,
+    pub unit_price: figtree_core::money::Cents,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -142,9 +179,84 @@ pub struct PoLine {
     pub description: String,
     pub quantity: Qty,
     pub on_hand: Qty,
+    pub available: Qty,
+    pub vendor: String,
+    pub unit_price: figtree_core::money::Cents,
+    pub ordered: bool,
+}
+
+impl PoLine {
+    pub fn amount(&self) -> figtree_core::money::Cents {
+        figtree_core::money::Cents::from_cents(
+            (self.quantity.thousandths() * self.unit_price.cents()) / 1000,
+        )
+    }
+}
+
+/// The list the filter produces: one row per item, with what to order.
+pub fn draw_po_list(ui: &mut egui::Ui, filter: &mut PoFilter) {
+    for label in LIST_TOOLBAR {
+        let _ = ui.button(label);
+    }
+    ui.horizontal(|ui| {
+        ui.label("PO Date:");
+        ui.text_edit_singleline(&mut filter.po_date);
+        ui.label("Quantity As Of Date:");
+        ui.text_edit_singleline(&mut filter.as_of);
+        ui.heading("Purchase Orders");
+    });
+    if filter.lines.is_empty() {
+        ui.label(NO_ITEMS);
+    } else {
+        egui::Grid::new("po-lines")
+            .num_columns(LIST_COLUMNS.len())
+            .striped(true)
+            .show(ui, |ui| {
+                for column in LIST_COLUMNS {
+                    ui.strong(column);
+                }
+                ui.end_row();
+                for line in &mut filter.lines {
+                    ui.checkbox(&mut line.ordered, "");
+                    ui.label(line.vendor.clone());
+                    ui.label(line.item.clone());
+                    ui.label(line.description.clone());
+                    ui.monospace((line.available.thousandths() / 1000).to_string());
+                    ui.monospace((line.on_hand.thousandths() / 1000).to_string());
+                    ui.monospace((line.quantity.thousandths() / 1000).to_string());
+                    ui.monospace(line.unit_price.display());
+                    ui.monospace(line.amount().display());
+                    ui.end_row();
+                }
+            });
+    }
+    ui.label(QUANTITY_NOTE);
+    let total = filter
+        .lines
+        .iter()
+        .fold(figtree_core::money::Cents::ZERO, |sum, line| {
+            sum + line.amount()
+        });
+    let count = filter.lines.iter().filter(|line| line.ordered).count();
+    ui.horizontal(|ui| {
+        ui.label(format!("Total Amount: {}", total.display()));
+        ui.label(format!("Number of POs: {count}"));
+    });
+    if ui.button("Select").clicked() {
+        filter.select_requested = true;
+    }
 }
 
 pub fn draw_select_for_po(ui: &mut egui::Ui, filter: &mut PoFilter) {
+    if filter.stage == 1 {
+        draw_po_list(ui, filter);
+        return;
+    }
+    if filter.message.is_some() {
+        if ui.button("Back to the filter").clicked() {
+            filter.stage = 0;
+        }
+    }
     ui.group(|ui| {
         ui.label("Select items with");
         ui.horizontal(|ui| {
@@ -202,7 +314,9 @@ pub fn draw_select_for_po(ui: &mut egui::Ui, filter: &mut PoFilter) {
         }
     });
     ui.horizontal(|ui| {
-        let _ = ui.button("OK");
+        if ui.button("OK").clicked() {
+            filter.stage = 1;
+        }
         let _ = ui.button("Cancel");
         let _ = ui.button("Help");
     });
@@ -221,6 +335,8 @@ mod tests {
             minimum: Qty::from_thousandths(minimum * 1000),
             reorder: Qty::from_thousandths(reorder * 1000),
             needed_for_orders: 3_000,
+            vendor: "V-1".to_string(),
+            unit_price: figtree_core::money::Cents::from_cents(1_000),
         }
     }
 

@@ -41,5 +41,42 @@
   "Cancel",
   "Help"
  ],
- "posting": "none; the list it produces feeds purchase orders"
+ "posting": "none; the list it produces feeds purchase orders",
+ "list_window": {
+  "capture": "p-324-select-for-purchase-orders-list.png",
+  "title": "Select For Purchase Orders",
+  "toolbar": [
+   "Close",
+   "Save",
+   "Select",
+   "Refresh",
+   "Print",
+   "E-mail",
+   "All",
+   "All",
+   "Reports",
+   "Help"
+  ],
+  "row": [
+   "PO Date:",
+   "Quantity As Of Date: Dec 6, 2026"
+  ],
+  "columns": [
+   "Order",
+   "Vendor",
+   "Item",
+   "Description",
+   "Available*",
+   "On Hand#",
+   "Order Qty",
+   "Unit Price",
+   "Amount"
+  ],
+  "empty": "There are no items that meet the filter criteria.",
+  "footer": [
+   "*Quantity is expressed in stocking units.",
+   "Total Amount:",
+   "Number of POs:"
+  ]
+ }
 }

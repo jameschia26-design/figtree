@@ -14,3 +14,13 @@ fn the_filter_window_opens_on_its_captured_defaults() {
     assert!(filter.classes[0]);
     assert_eq!(STOCK_STATUS[filter.stock_status], "Out of stock");
 }
+
+#[test]
+fn an_empty_company_says_no_items_meet_the_filter() {
+    let mut shell = Shell::default();
+    shell.open_screen_with_menu("Tasks", "Select for Purchase Orders...");
+    assert_eq!(
+        shell.po_filter_ok_for_test(),
+        "There are no items that meet the filter criteria."
+    );
+}

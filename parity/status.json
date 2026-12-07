@@ -498,5 +498,9 @@
  "dlg:sppeachw.dll:187": {
   "status": "built",
   "notes": "crates/figtree-app/src/select_for_po.rs from capture p-323"
+ },
+ "dlg:sppeachw.dll:188": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/select_for_po.rs; the filter from p-323 and the list from p-324"
  }
 }
