@@ -11,12 +11,8 @@ fn texts(value: &serde_json::Value, out: &mut Vec<String>) {
             }
         }
         serde_json::Value::Object(map) => {
-            for (key, item) in map {
-                if matches!(key.as_str(), "title" | "text" | "label" | "caption") {
-                    texts(item, out);
-                } else {
-                    texts(item, out);
-                }
+            for (_key, item) in map {
+                texts(item, out);
             }
         }
         _ => {}
