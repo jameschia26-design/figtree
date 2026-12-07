@@ -91,3 +91,28 @@ fn the_chosen_as_of_date_heads_the_trial_balance() {
     );
     assert!(text.contains("As of Dec 1, 2026"), "{text}");
 }
+
+#[test]
+fn an_account_filter_leaves_the_other_accounts_out() {
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("General Ledger"));
+    shell.select_report_for_test("General Ledger", "General Ledger Trial Balance");
+    shell.press_selector_options_for_test();
+    shell.add_modify_filter_for_test("GL Account ID", "1100");
+    shell.press_modify_options_ok_for_test();
+    shell.open_report_selector(Some("General Ledger"));
+    shell.select_report_for_test("General Ledger", "General Ledger Trial Balance");
+    shell.display_selected_report_for_test();
+    let title = shell
+        .window_titles()
+        .iter()
+        .find(|title| title.contains("Trial Balance"))
+        .cloned()
+        .unwrap_or_default();
+    let text = shell.report_text_for_test(&title);
+    assert!(text.contains("1100"), "{text}");
+    assert!(
+        !text.contains("1020"),
+        "another account slipped through: {text}"
+    );
+}

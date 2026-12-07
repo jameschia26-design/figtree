@@ -115,6 +115,8 @@ pub struct ModifyReport {
     pub chosen_filter: usize,
     pub filters: Vec<(String, String)>,
     #[serde(skip)]
+    pub filter_value: String,
+    #[serde(skip)]
     pub ok_requested: bool,
 }
 
@@ -132,6 +134,7 @@ impl ModifyReport {
             summarise: false,
             chosen_filter: 0,
             filters: Vec::new(),
+            filter_value: String::new(),
             ok_requested: false,
         }
     }
@@ -203,6 +206,23 @@ pub fn draw_modify_report(ui: &mut egui::Ui, window: &mut ModifyReport) {
             });
             ui.vertical(|ui| {
                 ui.label(SELECT_OPTION);
+                ui.horizontal(|ui| {
+                    ui.add(
+                        egui::TextEdit::singleline(&mut window.filter_value)
+                            .hint_text("Set To")
+                            .desired_width(140.0),
+                    );
+                    if ui.button("Add").clicked() && !window.filter_value.trim().is_empty() {
+                        let name = window.kind.filter_names()[window
+                            .chosen_filter
+                            .min(window.kind.filter_names().len() - 1)]
+                        .to_string();
+                        let value = window.filter_value.trim().to_string();
+                        window.filters.retain(|(existing, _)| existing != &name);
+                        window.filters.push((name, value));
+                        window.filter_value.clear();
+                    }
+                });
             });
         });
         if window.kind.shows_zero_amounts() {

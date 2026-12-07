@@ -44,7 +44,7 @@
   "status": "built"
  },
  "dialog:modify-report": {
-  "notes": "crates/figtree-app/src/modify_report.rs from capture p-146; the as-of date and zero-amount tick reach the trial balance",
+  "notes": "crates/figtree-app/src/modify_report.rs from capture p-146; as-of date, zero-amount tick and account filters reach the trial balance",
   "status": "built"
  },
  "dialog:new-company-wizard": {

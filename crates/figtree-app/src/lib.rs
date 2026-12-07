@@ -4864,6 +4864,16 @@ impl Shell {
         self.status.message = format!("{} options saved", side.title());
     }
 
+    /// Adds a filter to the open Modify Report, for tests.
+    pub fn add_modify_filter_for_test(&mut self, name: &str, value: &str) {
+        for window in &mut self.windows {
+            if let Body::ModifyReport(options) = &mut window.body {
+                options.filters.retain(|(existing, _)| existing != name);
+                options.filters.push((name.to_string(), value.to_string()));
+            }
+        }
+    }
+
     /// Types an as-of date into the open Modify Report, for tests.
     pub fn set_modify_as_of_for_test(&mut self, text: &str) {
         for window in &mut self.windows {
@@ -6940,6 +6950,13 @@ impl Shell {
                     Some((label, date)) => (label, Some(date)),
                     None => (as_of.to_string(), None),
                 };
+                let filters: Vec<(String, String)> = self
+                    .db
+                    .setting("report.gl.filters")
+                    .ok()
+                    .flatten()
+                    .and_then(|text| serde_json::from_str(&text).ok())
+                    .unwrap_or_default();
                 let kept: Vec<figtree_core::journal::JournalEntry> = entries
                     .iter()
                     .filter(|entry| match upto {
@@ -6951,10 +6968,11 @@ impl Shell {
                     })
                     .cloned()
                     .collect();
+                let shown_chart = filtered_chart(&chart, &filters);
                 figtree_reports::trial_balance_report_with(
                     &company,
                     &label,
-                    &chart,
+                    &shown_chart,
                     &kept,
                     include_zero,
                 )
@@ -7669,6 +7687,33 @@ fn draft_dirty(body: &Body) -> bool {
         }
         _ => false,
     }
+}
+
+/// The chart narrowed by the report's GL filters, so an account filter set on
+/// the window actually leaves accounts out of the report.
+fn filtered_chart(
+    chart: &figtree_core::account::Chart,
+    filters: &[(String, String)],
+) -> figtree_core::account::Chart {
+    let mut out = figtree_core::account::Chart::default();
+    for account in chart.accounts() {
+        let keep = filters.iter().all(|(name, value)| match name.as_str() {
+            "GL Account ID" => account.number == *value,
+            "GL Account Description" => account
+                .description
+                .to_lowercase()
+                .contains(&value.to_lowercase()),
+            "Active/Inactive" => {
+                let want_inactive = value.eq_ignore_ascii_case("inactive");
+                account.inactive == want_inactive
+            }
+            _ => true,
+        });
+        if keep {
+            let _ = out.add(account.clone());
+        }
+    }
+    out
 }
 
 /// The month names the reference prints, and how many days each has.

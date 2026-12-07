@@ -60,6 +60,7 @@
  "built_here": [
   "the window",
   "the zero-amount tick decides whether quiet accounts print",
-  "the as-of date heads the trial balance and cuts entries posted after it"
+  "the as-of date heads the trial balance and cuts entries posted after it",
+  "a GL Account ID, description or active/inactive filter narrows the chart the report prints"
  ]
 }
