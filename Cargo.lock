@@ -1141,6 +1141,7 @@ version = "0.0.0"
 dependencies = [
  "figtree-core",
  "serde",
+ "serde_json",
  "thiserror 2.0.21",
  "uuid",
 ]

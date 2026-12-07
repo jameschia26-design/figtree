@@ -1,0 +1,213 @@
+{
+ "cpf": [
+  {
+   "name": "young citizen 3000",
+   "wages": 3000,
+   "dob": "1990-05-10",
+   "status": "Citizen",
+   "month": "2026-01",
+   "aw": 0,
+   "employee_cpf": 600,
+   "employer_cpf": 510,
+   "total_cpf": 1110,
+   "subject": 3000,
+   "aw_subject": 0,
+   "aw_allocated": 0
+  },
+  {
+   "name": "young citizen 6000 above ceiling",
+   "wages": 6000,
+   "dob": "1990-05-10",
+   "status": "Citizen",
+   "month": "2026-01",
+   "aw": 0,
+   "employee_cpf": 1200,
+   "employer_cpf": 1020,
+   "total_cpf": 2220,
+   "subject": 6000,
+   "aw_subject": 0,
+   "aw_allocated": 0
+  },
+  {
+   "name": "older citizen 3000",
+   "wages": 3000,
+   "dob": "1960-02-02",
+   "status": "Citizen",
+   "month": "2026-01",
+   "aw": 0,
+   "employee_cpf": 225,
+   "employer_cpf": 270,
+   "total_cpf": 495,
+   "subject": 3000,
+   "aw_subject": 0,
+   "aw_allocated": 0
+  },
+  {
+   "name": "young citizen 1000 and bonus 500 in December",
+   "wages": 1000,
+   "dob": "1995-11-11",
+   "status": "Citizen",
+   "month": "2026-12",
+   "aw": 500,
+   "employee_cpf": 200,
+   "employer_cpf": 255,
+   "total_cpf": 455,
+   "subject": 1000,
+   "aw_subject": 500,
+   "aw_allocated": 500
+  },
+  {
+   "name": "PR year one 2500",
+   "wages": 2500,
+   "dob": "1992-07-07",
+   "status": "PR_Yr1",
+   "month": "2026-01",
+   "aw": 0,
+   "employee_cpf": 125,
+   "employer_cpf": 100,
+   "total_cpf": 225,
+   "subject": 2500,
+   "aw_subject": 0,
+   "aw_allocated": 0
+  },
+  {
+   "name": "PR year two 2500",
+   "wages": 2500,
+   "dob": "1992-07-07",
+   "status": "PR_Yr2",
+   "month": "2026-01",
+   "aw": 0,
+   "employee_cpf": 375,
+   "employer_cpf": 225,
+   "total_cpf": 600,
+   "subject": 2500,
+   "aw_subject": 0,
+   "aw_allocated": 0
+  },
+  {
+   "name": "PR year three 2500",
+   "wages": 2500,
+   "dob": "1992-07-07",
+   "status": "PR_Yr3Plus",
+   "month": "2026-01",
+   "aw": 0,
+   "employee_cpf": 500,
+   "employer_cpf": 425,
+   "total_cpf": 925,
+   "subject": 2500,
+   "aw_subject": 0,
+   "aw_allocated": 0
+  },
+  {
+   "name": "work permit 2000 is exempt",
+   "wages": 2000,
+   "dob": "1988-01-01",
+   "status": "WP",
+   "month": "2026-01",
+   "aw": 0,
+   "employee_cpf": 0,
+   "employer_cpf": 0,
+   "total_cpf": 0,
+   "subject": 0,
+   "aw_subject": 0,
+   "aw_allocated": 0
+  }
+ ],
+ "sdl": [
+  {
+   "gross": 0,
+   "month": "2026-01",
+   "levy": 0
+  },
+  {
+   "gross": 800,
+   "month": "2026-01",
+   "levy": 2
+  },
+  {
+   "gross": 2000,
+   "month": "2026-01",
+   "levy": 5
+  },
+  {
+   "gross": 4500,
+   "month": "2026-01",
+   "levy": 11.25
+  },
+  {
+   "gross": 9000,
+   "month": "2026-01",
+   "levy": 11.25
+  },
+  {
+   "gross": 20000,
+   "month": "2026-01",
+   "levy": 11.25
+  }
+ ],
+ "shg": [
+  {
+   "wages": 2500,
+   "race": "chinese",
+   "religion": "buddhist",
+   "status": "Citizen",
+   "override": "",
+   "type": "CDAC",
+   "deduction": 1
+  },
+  {
+   "wages": 800,
+   "race": "chinese",
+   "religion": "buddhist",
+   "status": "Citizen",
+   "override": "",
+   "type": "CDAC",
+   "deduction": 0.5
+  },
+  {
+   "wages": 2500,
+   "race": "indian",
+   "religion": "hindu",
+   "status": "Citizen",
+   "override": "",
+   "type": "SINDA",
+   "deduction": 5
+  },
+  {
+   "wages": 2500,
+   "race": "malay",
+   "religion": "muslim",
+   "status": "Citizen",
+   "override": "",
+   "type": "MBMF",
+   "deduction": 6.5
+  },
+  {
+   "wages": 2500,
+   "race": "eurasian",
+   "religion": "christian",
+   "status": "Citizen",
+   "override": "",
+   "type": "ECF",
+   "deduction": 6
+  },
+  {
+   "wages": 2500,
+   "race": "chinese",
+   "religion": "buddhist",
+   "status": "PR_Yr2",
+   "override": "",
+   "type": "CDAC",
+   "deduction": 1
+  },
+  {
+   "wages": 2500,
+   "race": "chinese",
+   "religion": "buddhist",
+   "status": "Citizen",
+   "override": "None",
+   "type": "None",
+   "deduction": 0
+  }
+ ]
+}

@@ -9,3 +9,6 @@ figtree-core = { path = "../figtree-core" }
 thiserror = "2"
 serde = { version = "1", features = ["derive"] }
 uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+serde_json = "1"
