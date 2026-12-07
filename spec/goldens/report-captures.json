@@ -81,6 +81,16 @@
   "Item Price List": "p-493-inv-item-price-list.png",
   "Physical Inventory List": "p-494-inv-physical-inventory-list.png",
   "Serial Number History Report": "p-495-inv-serial-number-history-report.png",
-  "Shipment Register": "p-496-inv-shipment-register.png"
+  "Shipment Register": "p-496-inv-shipment-register.png",
+  "Aged Tickets": "p-497-te-aged-tickets.png",
+  "Employee Time": "p-498-te-employee-time.png",
+  "Expense Ticket Register": "p-499-te-expense-ticket-register.png",
+  "Payroll Time Sheet": "p-500-te-payroll-time-sheet.png",
+  "Reimbursable Employee Expense": "p-501-te-reimbursable-employee-expense.png",
+  "Ticket Listing by Customer": "p-502-te-ticket-listing-by-customer.png",
+  "Tickets Recorded By": "p-503-te-tickets-recorded-by.png",
+  "Tickets Used in Invoicing": "p-504-te-tickets-used-in-invoicing.png",
+  "Tickets by Item ID": "p-505-te-tickets-by-item-id.png",
+  "Time Ticket Register": "p-506-te-time-ticket-register.png"
  }
 }

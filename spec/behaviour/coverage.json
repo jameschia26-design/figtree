@@ -2,9 +2,9 @@
  "row_count": 1774,
  "counts": {
   "screenshot": {
-   "proven": 852,
+   "proven": 862,
    "n/a": 813,
-   "gap": 109
+   "gap": 99
   },
   "tab_order": {
    "proven": 733,
@@ -12,14 +12,14 @@
    "gap": 0
   },
   "defaults": {
-   "proven": 160,
+   "proven": 170,
    "n/a": 1450,
-   "gap": 164
+   "gap": 154
   },
   "validation": {
    "proven": 61,
-   "n/a": 1531,
-   "gap": 182
+   "n/a": 1541,
+   "gap": 172
   },
   "keyboard": {
    "proven": 935,
@@ -973,96 +973,6 @@
   },
   {
    "id": "report:Account Reconciliation/Outstanding Checks",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Time/Expense Reports/Aged Tickets",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Time/Expense Reports/Employee Time",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Time/Expense Reports/Expense Ticket Register",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Time/Expense Reports/Payroll Time Sheet",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Time/Expense Reports/Reimbursable Employee Expense",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Time/Expense Reports/Ticket Listing by Customer",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Time/Expense Reports/Tickets Recorded By",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Time/Expense Reports/Tickets Used in Invoicing",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Time/Expense Reports/Tickets by Item ID",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Time/Expense Reports/Time Ticket Register",
    "kind": "report",
    "missing": [
     "screenshot",
@@ -38586,20 +38496,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-497-te-aged-tickets.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-497-te-aged-tickets.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38616,20 +38526,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-498-te-employee-time.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-498-te-employee-time.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38646,20 +38556,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-499-te-expense-ticket-register.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-499-te-expense-ticket-register.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38676,20 +38586,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-500-te-payroll-time-sheet.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-500-te-payroll-time-sheet.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38706,20 +38616,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-501-te-reimbursable-employee-expense.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-501-te-reimbursable-employee-expense.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38736,20 +38646,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-502-te-ticket-listing-by-customer.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-502-te-ticket-listing-by-customer.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38766,20 +38676,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-503-te-tickets-recorded-by.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-503-te-tickets-recorded-by.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38796,20 +38706,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-504-te-tickets-used-in-invoicing.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-504-te-tickets-used-in-invoicing.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38826,20 +38736,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-505-te-tickets-by-item-id.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-505-te-tickets-by-item-id.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38856,20 +38766,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-506-te-time-ticket-register.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-506-te-time-ticket-register.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
