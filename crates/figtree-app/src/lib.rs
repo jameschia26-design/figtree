@@ -226,6 +226,7 @@ enum Body {
     Register(Box<register::RegisterView>),
     ListWindow(Box<lists_window::ListWindow>),
     PrintForm(Box<print_form::PrintForm>),
+    PrintJob(Box<print_form::PrintJob>),
     Reconcile(Box<reconcile::ReconcileView>),
     Budget(Box<budgets::BudgetWindow>),
     CompanyInfo(Box<company_info::CompanyInfoForm>),
@@ -1354,6 +1355,7 @@ impl Shell {
                 Body::Register(view) => register::draw_register(ui, view),
                 Body::ListWindow(list) => list.draw(ui),
                 Body::PrintForm(form) => form.draw(ui),
+                Body::PrintJob(job) => job.draw(ui),
                 Body::Reconcile(view) => reconcile::draw_reconcile(ui, view),
                 Body::Budget(window) => budgets::draw_budget(ui, window),
                 Body::CompanyInfo(form) => company_info::draw_company_info(ui, form),
@@ -1462,6 +1464,7 @@ impl Shell {
         self.raise_crystal_notice();
         self.handle_settlement_close();
         self.handle_write_check_print();
+        self.handle_print_job();
         // The cash account prompt hands over to the entry window on OK.
         let prompted: Option<(settlement::Kind, String, String)> =
             self.windows.iter().find_map(|window| match &window.body {
@@ -7576,6 +7579,62 @@ impl Shell {
                 form.print();
             }
         }
+        self.handle_print_job();
+    }
+
+    /// A print puts up its job window; cancelling it closes both windows and
+    /// answers with the captured refusal (captures p-576 and p-578).
+    pub fn handle_print_job(&mut self) {
+        let wanted = self.windows.iter().position(|window| match &window.body {
+            Body::PrintForm(form) => form.print_requested,
+            _ => false,
+        });
+        if let Some(index) = wanted {
+            if let Body::PrintForm(form) = &mut self.windows[index].body {
+                form.print_requested = false;
+            }
+            if !self
+                .windows
+                .iter()
+                .any(|window| matches!(&window.body, Body::PrintJob(_)) && window.open)
+            {
+                self.windows.push(OpenWindow {
+                    title: print_form::JOB_TITLE.to_string(),
+                    body: Body::PrintJob(Box::default()),
+                    open: true,
+                });
+            }
+            return;
+        }
+        let cancelled = self.windows.iter().position(|window| match &window.body {
+            Body::PrintJob(job) => job.cancel_requested,
+            _ => false,
+        });
+        if let Some(index) = cancelled {
+            self.windows[index].open = false;
+            for window in &mut self.windows {
+                if let Body::PrintForm(form) = &mut window.body {
+                    form.cancel_job();
+                }
+            }
+        }
+    }
+
+    /// Cancels the open print job, for tests.
+    pub fn cancel_print_job_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::PrintJob(job) = &mut window.body {
+                job.cancel_requested = true;
+            }
+        }
+        self.handle_print_job();
+    }
+
+    /// The print job window's title while it is open, for tests.
+    pub fn print_job_open_for_test(&self) -> bool {
+        self.windows
+            .iter()
+            .any(|window| matches!(&window.body, Body::PrintJob(_)) && window.open)
     }
 
     fn menu_bar(&mut self, ui: &mut egui::Ui) {

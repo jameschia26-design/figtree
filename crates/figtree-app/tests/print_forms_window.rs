@@ -35,6 +35,9 @@ fn printing_with_no_printer_answers_in_the_captured_words() {
     shell.choose_cash_account_for_test("1020");
     shell.press_write_check_print_for_test();
     shell.press_print_form_print_for_test();
+    assert!(shell.print_job_open_for_test());
+    shell.cancel_print_job_for_test();
+    assert!(!shell.print_job_open_for_test());
     let text = shell.print_form_text_for_test();
     assert!(
         text.contains("Form printing canceled because of printer error."),

@@ -15,6 +15,34 @@ pub const PRINTER_ERROR: &str = "Form printing canceled because of printer error
 
 /// The job window's own title and words (capture p-576).
 pub const JOB_TITLE: &str = "Print Job: Figtree Accounting";
+pub const JOB_FIRST_LINE: &str = "Printing";
+pub const JOB_PAGE: &str = "Page";
+pub const JOB_PAGE_NUMBER: &str = "1";
+
+/// The little window a print puts up while it runs (capture p-576).
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct PrintJob {
+    pub cancel_requested: bool,
+}
+
+impl PrintJob {
+    /// The three lines the job window carries.
+    pub fn lines(&self) -> [&'static str; 3] {
+        [JOB_FIRST_LINE, DEFAULT_FORM, JOB_PAGE]
+    }
+
+    pub fn draw(&mut self, ui: &mut egui::Ui) {
+        ui.label(JOB_FIRST_LINE);
+        ui.label(DEFAULT_FORM);
+        ui.horizontal(|ui| {
+            ui.label(JOB_PAGE);
+            ui.label(JOB_PAGE_NUMBER);
+        });
+        if ui.button("Cancel").clicked() {
+            self.cancel_requested = true;
+        }
+    }
+}
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PrintForm {
@@ -28,6 +56,8 @@ pub struct PrintForm {
     pub comment: String,
     pub message: Option<String>,
     pub close_requested: bool,
+    /// Print was pressed; the shell puts up the job window (capture p-576).
+    pub print_requested: bool,
 }
 
 impl Default for PrintForm {
@@ -43,6 +73,7 @@ impl Default for PrintForm {
             comment: String::new(),
             message: None,
             close_requested: false,
+            print_requested: false,
         }
     }
 }
@@ -58,8 +89,15 @@ impl PrintForm {
         "Help",
     ];
 
-    /// Print with no printer behind it answers in the reference's words.
+    /// Print puts up the job window; cancelling that answers in the
+    /// reference's words (captures p-576 and p-578).
     pub fn print(&mut self) {
+        self.print_requested = true;
+    }
+
+    /// The job window was cancelled.
+    pub fn cancel_job(&mut self) {
+        self.print_requested = false;
         self.message = Some(PRINTER_ERROR.to_string());
     }
 
@@ -137,9 +175,15 @@ mod tests {
     }
 
     #[test]
-    fn printing_with_no_printer_says_so_in_the_captured_words() {
+    fn printing_puts_up_the_job_window_and_cancelling_it_says_so() {
         let mut form = PrintForm::default();
         form.print();
+        assert!(form.print_requested);
+        assert_eq!(form.message, None);
+        form.cancel_job();
+        assert!(!form.print_requested);
         assert_eq!(form.message.as_deref(), Some(PRINTER_ERROR));
+        let job = PrintJob::default();
+        assert_eq!(job.lines(), ["Printing", DEFAULT_FORM, "Page"]);
     }
 }
