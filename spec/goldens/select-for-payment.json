@@ -1,0 +1,62 @@
+{
+ "source": "Select for Payment, captured from the offline reference",
+ "captures": [
+  "p-269-select-for-payment-filter.png",
+  "p-270-select-for-payment.png"
+ ],
+ "filter_window": {
+  "fields": [
+   "Check Date",
+   "Invoices Due Before",
+   "or Discounts Lost By",
+   "Include Invoices: All Invoices / Only Invoices [days] past Due Date, with balances over",
+   "Include Vendors: All Vendors / From / To / Type Mask",
+   "Always Take Discounts regardless of due date"
+  ],
+  "defaults": {
+   "Check Date": "the system date",
+   "Invoices Due Before": "the system date",
+   "or Discounts Lost By": "the system date",
+   "include": "All Invoices and All Vendors",
+   "always take discounts": "unticked"
+  },
+  "buttons": [
+   "OK",
+   "Cancel",
+   "Help"
+  ]
+ },
+ "list_window": {
+  "toolbar": [
+   "Close",
+   "Select",
+   "Print",
+   "",
+   "All",
+   "Unselect All",
+   "Detail",
+   "Help"
+  ],
+  "header": [
+   "Check Date",
+   "Cash Acct",
+   "Discount Acct",
+   "Sort By: Inv. Date"
+  ],
+  "banner": "These invoices are: 1) For all invoice amounts 2) For all Vendors 3) and Discounts expire on the discount date.",
+  "columns": [
+   "Inv. Date",
+   "Due Date",
+   "Vendor Name",
+   "Invoice#",
+   "Balance",
+   "Discount Amt",
+   "Pay Amount",
+   "Pay"
+  ]
+ },
+ "validation": {
+  "no match": "There are no outstanding invoices that meet the filter criteria."
+ },
+ "posting": "none; the window only chooses the bills. Paying them posts through Payments"
+}

@@ -32,6 +32,7 @@ pub mod reconcile;
 pub mod register;
 pub mod restore;
 pub mod sales_tax_wizard;
+pub mod select_for_payment;
 pub mod selector;
 pub mod settlement;
 pub mod status;
@@ -205,6 +206,7 @@ enum Body {
     ChangeId(Box<change_id::ChangeIdForm>),
     Find(Box<find_transactions::FindForm>),
     SystemDate(Box<system_date::SystemDateWindow>),
+    SelectForPayment(Box<select_for_payment::SelectForPaymentWindow>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -785,6 +787,13 @@ impl Shell {
                     Body::ChangeId(form) => change_id::draw_change_id(ui, form),
                     Body::Find(form) => find_transactions::draw_find(ui, form),
                     Body::SystemDate(window) => system_date::draw_system_date(ui, window),
+                    Body::SelectForPayment(window) => {
+                        if window.filter_open {
+                            select_for_payment::draw_filter(ui, &mut window.filter);
+                        } else {
+                            select_for_payment::draw_payments(ui, window);
+                        }
+                    }
                 });
             w.open = open;
         }
@@ -1730,6 +1739,79 @@ impl Shell {
         }
         if let Some(index) = save_settlement {
             self.save_settlement(index);
+        }
+    }
+
+    /// Runs the payment filter and lists the bills it lets through, for the shell
+    /// and for tests.
+    pub fn apply_payment_filter(&mut self, index: usize) {
+        let bills = self.selectable_bills();
+        let Body::SelectForPayment(window) = &mut self.windows[index].body else {
+            return;
+        };
+        window.apply(bills);
+        window.filter_open = false;
+        self.status.message = format!("{} bills to pay", window.lines.len());
+    }
+
+    /// The open bills, in the shape Select for Payment prints them.
+    fn selectable_bills(&self) -> Vec<select_for_payment::PayableLine> {
+        let parties = self.db.parties().unwrap_or_default();
+        let mut lines = Vec::new();
+        for record in self.db.documents().unwrap_or_default() {
+            if record.kind != figtree_store::subledger::DocumentKind::Bill {
+                continue;
+            }
+            let outstanding = record.document.amount - record.document.paid;
+            if outstanding <= figtree_core::money::Cents::ZERO {
+                continue;
+            }
+            let vendor = parties
+                .iter()
+                .find(|party| party.party.id == record.document.party)
+                .cloned();
+            let name = vendor
+                .as_ref()
+                .map(|party| self.party_code(party, true))
+                .unwrap_or_default();
+            lines.push(select_for_payment::PayableLine {
+                invoice_date: record.document.date.us_long(),
+                due_date: record.document.due_date.us_long(),
+                vendor: name,
+                number: record.number.clone(),
+                balance: outstanding,
+                discount: figtree_core::money::Cents::ZERO,
+                pay_amount: outstanding,
+                ticked: false,
+            });
+        }
+        lines
+    }
+
+    /// Opens Select for Payment, presses OK on the filter and ticks every bill,
+    /// for tests.
+    pub fn select_for_payment_for_test(&mut self) -> (usize, String, String) {
+        let mut index = None;
+        for (position, window) in self.windows.iter().enumerate() {
+            if matches!(&window.body, Body::SelectForPayment(_)) {
+                index = Some(position);
+            }
+        }
+        let Some(index) = index else {
+            return (0, String::new(), "no select for payment window".to_string());
+        };
+        self.apply_payment_filter(index);
+        match &mut self.windows[index].body {
+            Body::SelectForPayment(window) => {
+                window.tick_all(true);
+                let (pay, _) = window.selected();
+                (
+                    window.lines.len(),
+                    pay.display(),
+                    window.message.clone().unwrap_or_default(),
+                )
+            }
+            _ => (0, String::new(), String::new()),
         }
     }
 
@@ -3128,6 +3210,19 @@ impl Shell {
         }
         if let Some(kind) = ReportKind::from_label(plain) {
             self.open_report(kind);
+            return;
+        }
+        if plain == "Select for Payment" || plain == "Paper Checks..." {
+            let window = select_for_payment::SelectForPaymentWindow {
+                filter_open: true,
+                ..Default::default()
+            };
+            self.windows.push(OpenWindow {
+                title: "Select for Payment".to_string(),
+                body: Body::SelectForPayment(Box::new(window)),
+                open: true,
+            });
+            self.status.message = "Select for Payment".to_string();
             return;
         }
         if plain == "Change System Date" || plain == "Change System Date..." {
