@@ -194,7 +194,7 @@ impl NewCompany {
 
     /// Next is refused while the company has no name (the reference marks the
     /// field with an asterisk).
-    pub fn next(&mut self) -> Result<(), String> {
+    pub fn advance(&mut self) -> Result<(), String> {
         if self.page == 1 && self.name.trim().is_empty() {
             self.message = Some(NAME_REFUSAL.to_string());
             return Err(NAME_REFUSAL.to_string());
@@ -400,7 +400,7 @@ pub fn draw_new_company(ui: &mut egui::Ui, wizard: &mut NewCompany) {
             wizard.back();
         }
         if ui.button("Next >").clicked() {
-            let _ = wizard.next();
+            let _ = wizard.advance();
         }
         let _ = ui.button("Cancel");
         let _ = ui.button("Help");
@@ -430,10 +430,10 @@ mod tests {
             page: 1,
             ..NewCompany::default()
         };
-        assert_eq!(wizard.next(), Err(NAME_REFUSAL.to_string()));
+        assert_eq!(wizard.advance(), Err(NAME_REFUSAL.to_string()));
         assert_eq!(wizard.page, 1);
         wizard.name = "JAMES TRADING".into();
-        assert_eq!(wizard.next(), Ok(()));
+        assert_eq!(wizard.advance(), Ok(()));
         assert_eq!(wizard.page, 2);
     }
 

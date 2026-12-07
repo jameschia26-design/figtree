@@ -3185,7 +3185,7 @@ impl Shell {
             .find(|window| matches!(&window.body, Body::NewCompany(_)))
         {
             if let Body::NewCompany(wizard) = &mut window.body {
-                let outcome = wizard.next();
+                let outcome = wizard.advance();
                 window.title = wizard.title();
                 return outcome;
             }
