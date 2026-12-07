@@ -1,0 +1,45 @@
+{
+ "source": "User Security captured from the offline reference",
+ "captures": [
+  "p-312-maintain-users-submenu.png",
+  "p-313-user-security.png"
+ ],
+ "submenu": {
+  "items": [
+   "User Login Manager...",
+   "Change My Password...",
+   "Set Up Security..."
+  ],
+  "note": "the first two are greyed in this company because no security has ever been set up"
+ },
+ "window": {
+  "title": "User Security - SYNTHETIC PARITY FIXTURE",
+  "tabs": [
+   "User List",
+   "Crystal Reports/Data Access"
+  ],
+  "columns": [
+   "User Name",
+   "Access Areas for This Company"
+  ],
+  "buttons": [
+   "New User",
+   "Edit User's Rights",
+   "Copy User",
+   "Delete User",
+   "Reset Password",
+   "Password Options"
+  ],
+  "buttons_enabled": {
+   "New User": true,
+   "the rest": false
+  },
+  "empty_note": "There are no users set up in this company. To create the administrator, click the \"New user\" button.",
+  "footer": [
+   "Close",
+   "Help"
+  ]
+ },
+ "note": "the empty note writes New user with a small u while the button says New User; both are kept as captured",
+ "posting": "none; users only decide who may open the company"
+}

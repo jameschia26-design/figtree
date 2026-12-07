@@ -99,12 +99,37 @@ impl UsersWindow {
     }
 }
 
+pub const TABS: [&str; 2] = ["User List", "Crystal Reports/Data Access"];
+
+pub const BUTTONS: [&str; 6] = [
+    "New User",
+    "Edit User's Rights",
+    "Copy User",
+    "Delete User",
+    "Reset Password",
+    "Password Options",
+];
+
+pub const NOTE_EMPTY: &str = "There are no users set up in this company. To create the administrator, click the \"New user\" button.";
+
+impl UsersWindow {
+    /// Every button except New User needs a user picked in the list.
+    pub fn enabled(&self, button: &str) -> bool {
+        button == "New User" || self.selected.is_some()
+    }
+}
+
 pub fn draw_users(ui: &mut egui::Ui, window: &mut UsersWindow) {
+    ui.horizontal(|ui| {
+        for tab in TABS {
+            let _ = ui.selectable_label(tab == TABS[0], tab);
+        }
+    });
     egui::Grid::new("users-table")
-        .num_columns(3)
+        .num_columns(2)
         .striped(true)
         .show(ui, |ui| {
-            for heading in ["User Name", "Access", "Status"] {
+            for heading in ["User Name", "Access Areas for This Company"] {
                 ui.strong(heading);
             }
             ui.end_row();
@@ -114,7 +139,6 @@ pub fn draw_users(ui: &mut egui::Ui, window: &mut UsersWindow) {
                     window.selected = Some(index);
                 }
                 ui.label(user.access.label());
-                ui.label(if user.inactive { "Inactive" } else { "Active" });
                 ui.end_row();
             }
         });
@@ -138,15 +162,28 @@ pub fn draw_users(ui: &mut egui::Ui, window: &mut UsersWindow) {
         ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), message.clone());
     }
     ui.horizontal(|ui| {
-        if ui.button("Add").clicked() {
-            window.add_requested = true;
+        for button in BUTTONS {
+            if ui
+                .add_enabled(window.enabled(button), egui::Button::new(button))
+                .clicked()
+            {
+                match button {
+                    "New User" => window.new_name = String::new(),
+                    "Delete User" => window.remove_requested = true,
+                    _ => {}
+                }
+            }
         }
-        if ui.button("Delete").clicked() {
-            window.remove_requested = true;
-        }
-        if ui.button("Save").clicked() {
-            window.message = None;
-        }
+    });
+    if window.users.is_empty() {
+        ui.label(NOTE_EMPTY);
+    }
+    if ui.button("New User").clicked() {
+        window.add_requested = true;
+    }
+    ui.horizontal(|ui| {
+        let _ = ui.button("Close");
+        let _ = ui.button("Help");
     });
 }
 

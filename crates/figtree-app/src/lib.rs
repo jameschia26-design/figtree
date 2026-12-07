@@ -3976,6 +3976,10 @@ impl Shell {
             self.open_screen(&format!("Default Information/{leaf}"));
             return;
         }
+        if parent == "Users" {
+            self.open_screen(leaf);
+            return;
+        }
         if parent == "Memorized Transactions" {
             self.open_memorized(leaf);
             return;
@@ -4369,20 +4373,23 @@ impl Shell {
             self.status.message = "Write Checks".to_string();
             return;
         }
-        if plain == "Users" {
+        if plain == "Users" || plain == "Set Up Security" {
+            // The window carries the company name, as capture p-313 shows.
+            let company = self
+                .db
+                .info()
+                .map(|info| info.name)
+                .unwrap_or_else(|_| "Company".to_string());
+            let title = format!("User Security - {company}");
             let window = users::UsersWindow::load(&self.db);
-            if !self
-                .windows
-                .iter()
-                .any(|w| w.title == "Maintain Users" && w.open)
-            {
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
                 self.windows.push(OpenWindow {
-                    title: "Maintain Users".to_string(),
+                    title: title.clone(),
                     body: Body::Users(Box::new(window)),
                     open: true,
                 });
             }
-            self.status.message = "Maintain Users".to_string();
+            self.status.message = title;
             return;
         }
         if plain == "Sales Taxes" {
