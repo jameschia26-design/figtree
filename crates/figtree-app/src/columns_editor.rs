@@ -32,6 +32,8 @@ pub const PAYROLL_JOURNAL_COLUMNS: [&str; 11] = [
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ColumnRow {
     pub show: bool,
+    /// The Title column's own checkbox: whether the heading prints.
+    pub title_shown: bool,
     pub title: String,
     pub break_: bool,
     pub number: usize,
@@ -75,6 +77,7 @@ impl ColumnsEditor {
             .map(|(index, title)| ColumnRow {
                 // The first five print by default, as the reference shows.
                 show: index < 5,
+                title_shown: true,
                 title,
                 break_: false,
                 number: index + 1,
@@ -131,6 +134,13 @@ pub fn draw_columns_editor(ui: &mut egui::Ui, editor: &mut ColumnsEditor) {
         ui.label("The Fonts tab is not built yet.");
         return;
     }
+    ui.allocate_ui_with_layout(
+        egui::vec2(ui.available_width(), 18.0),
+        egui::Layout::right_to_left(egui::Align::Center),
+        |ui| {
+            let _ = ui.link(BREAK_LINK);
+        },
+    );
     ui.horizontal_top(|ui| {
         ui.vertical(|ui| {
             ui.horizontal(|ui| {
@@ -142,78 +152,100 @@ pub fn draw_columns_editor(ui: &mut egui::Ui, editor: &mut ColumnsEditor) {
                     editor.set_all(false);
                 }
             });
-            egui::Grid::new("column-rows")
-                .num_columns(5)
-                .striped(true)
+            egui::ScrollArea::vertical()
+                .max_height(240.0)
                 .show(ui, |ui| {
-                    for heading in HEADINGS {
-                        ui.strong(heading);
-                    }
-                    ui.end_row();
-                    let mut chosen = editor.chosen;
-                    for (index, column) in editor.columns.iter_mut().enumerate() {
-                        if ui.checkbox(&mut column.show, "").clicked() {
-                            chosen = index;
-                        }
-                        if ui.text_edit_singleline(&mut column.title).clicked() {
-                            chosen = index;
-                        }
-                        if ui.label(" ").clicked() {
-                            chosen = index;
-                        }
-                        if ui.checkbox(&mut column.break_, "").clicked() {
-                            chosen = index;
-                        }
-                        if ui.label(column.number.to_string()).clicked() {
-                            chosen = index;
-                        }
-                        ui.end_row();
-                    }
-                    editor.chosen = chosen;
+                    egui::Grid::new("column-rows")
+                        .num_columns(5)
+                        .striped(true)
+                        .show(ui, |ui| {
+                            for heading in HEADINGS {
+                                ui.strong(heading);
+                            }
+                            ui.end_row();
+                            let mut chosen = editor.chosen;
+                            for (index, column) in editor.columns.iter_mut().enumerate() {
+                                let mut hit = false;
+                                hit |= ui.checkbox(&mut column.show, "").clicked();
+                                hit |= ui
+                                    .checkbox(&mut column.title_shown, &column.title)
+                                    .clicked();
+                                let enabled = index == chosen;
+                                if ui
+                                    .add_enabled(enabled, egui::Button::new("\u{25BC}"))
+                                    .clicked()
+                                {
+                                    hit = true;
+                                }
+                                // Only the first row's break is editable; the rest
+                                // are greyed ticks, as the reference shows.
+                                hit |= ui
+                                    .add_enabled(
+                                        index == 0,
+                                        egui::Checkbox::new(&mut column.break_, ""),
+                                    )
+                                    .clicked();
+                                hit |= ui.label(column.number.to_string()).clicked();
+                                if hit {
+                                    chosen = index;
+                                }
+                                ui.end_row();
+                            }
+                            editor.chosen = chosen;
+                        });
                 });
         });
-        egui::Frame::group(ui.style()).show(ui, |ui| {
-            ui.vertical(|ui| {
-                ui.label(ORDER);
-                if ui
-                    .add_enabled(editor.chosen > 0, egui::Button::new(MOVE_UP))
-                    .clicked()
-                {
-                    editor.move_up();
-                }
-                if ui
-                    .add_enabled(
-                        editor.chosen + 1 < editor.columns.len(),
-                        egui::Button::new(MOVE_DOWN),
-                    )
-                    .clicked()
-                {
-                    editor.move_down();
-                }
+        ui.vertical(|ui| {
+            egui::Frame::group(ui.style()).show(ui, |ui| {
+                ui.vertical(|ui| {
+                    ui.label(format!("{ORDER}:"));
+                    if ui
+                        .add_enabled(editor.chosen > 0, egui::Button::new(MOVE_UP))
+                        .clicked()
+                    {
+                        editor.move_up();
+                    }
+                    if ui
+                        .add_enabled(
+                            editor.chosen + 1 < editor.columns.len(),
+                            egui::Button::new(MOVE_DOWN),
+                        )
+                        .clicked()
+                    {
+                        editor.move_down();
+                    }
+                });
             });
-        });
-    });
-    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-        for label in BUTTONS.iter().rev() {
-            match *label {
-                "OK" => {
-                    if ui.button(*label).clicked() {
-                        editor.ok_requested = true;
+            for label in BUTTONS {
+                match label {
+                    "OK" => {
+                        if ui
+                            .add_sized([74.0, 20.0], egui::Button::new(label))
+                            .clicked()
+                        {
+                            editor.ok_requested = true;
+                        }
                     }
-                }
-                "Cancel" => {
-                    if ui.button(*label).clicked() {
-                        editor.cancel_requested = true;
+                    "Cancel" => {
+                        if ui
+                            .add_sized([74.0, 20.0], egui::Button::new(label))
+                            .clicked()
+                        {
+                            editor.cancel_requested = true;
+                        }
                     }
-                }
-                "Apply" => {
-                    let _ = ui.add_enabled(false, egui::Button::new(*label));
-                }
-                _ => {
-                    let _ = ui.button(*label);
+                    "Apply" => {
+                        let _ = ui.add_enabled(
+                            false,
+                            egui::Button::new(label).min_size(egui::vec2(74.0, 20.0)),
+                        );
+                    }
+                    _ => {
+                        let _ = ui.add_sized([74.0, 20.0], egui::Button::new(label));
+                    }
                 }
             }
-        }
+        });
     });
     if let Some(message) = &editor.message {
         ui.label(message.clone());
@@ -231,6 +263,7 @@ mod tests {
         assert_eq!(editor.columns[0].title, "Transaction Date");
         assert!(editor.columns[4].show);
         assert!(!editor.columns[5].show);
+        assert!(editor.columns[0].title_shown);
         assert_eq!(editor.columns[10].number, 11);
     }
 

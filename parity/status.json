@@ -7,6 +7,10 @@
   "notes": "asks This will close the current company, then lists the archives; read-only opening is a gap",
   "status": "built"
  },
+ "behaviour:Reports & Forms > Columns": {
+  "notes": "opens the selected report's Columns dialog titled with the report name; OK stores the choices under report.columns.<report>, Cancel discards them. The report itself still prints with its built-in columns, so the saved choices are stored but not yet applied.",
+  "status": "built"
+ },
  "behaviour:Select Import/Export > Import": {
   "notes": "opens the Import <template> window; import_csv reads Chart of Accounts and the customer/vendor lists, failing closed on an unknown account type",
   "status": "built"
@@ -145,6 +149,10 @@
  },
  "dialog:payroll-entry-needs-setup": {
   "notes": "crates/figtree-app/src/notice.rs from capture p-326; OK hands over to crates/figtree-app/src/payroll_setup.rs",
+  "status": "built"
+ },
+ "dialog:report-columns": {
+  "notes": "capture p-407 (Payroll Journal): Columns|Fonts tabs, 'What is a column break?' link, Show: All/None, grid Show/Title/Column/Column Break/Col # over the report's own columns, Order Columns with Move Up/Down, OK/Cancel/Apply(greyed)/Filters/Help stacked. Fonts tab is a declared gap; the Column dropdown lists nothing because the reference showed it blank.",
   "status": "built"
  },
  "dialog:retired-service-notice": {
