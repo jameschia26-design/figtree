@@ -17,9 +17,9 @@
    "gap": 3
   },
   "validation": {
-   "proven": 75,
+   "proven": 85,
    "n/a": 1812,
-   "gap": 25
+   "gap": 15
   },
   "keyboard": {
    "proven": 935,
@@ -99,49 +99,7 @@
    ]
   },
   {
-   "id": "dlg:pawlegacy.dll:416",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:417",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:419",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:428",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:430",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
    "id": "dlg:pawlegacy.dll:435",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:667",
    "kind": "dialog",
    "missing": [
     "validation"
@@ -226,35 +184,7 @@
    ]
   },
   {
-   "id": "dlg:sppeachw.dll:419",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:428",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:430",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
    "id": "dlg:sppeachw.dll:435",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:667",
    "kind": "dialog",
    "missing": [
     "validation"
@@ -5405,7 +5335,7 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-200-vendor-defaults-1099.png"
+     "p-197-vendor-defaults-terms.png"
     ],
     "tab_order": [
      "proven",
@@ -5413,11 +5343,11 @@
     ],
     "defaults": [
      "proven",
-     "p-200-vendor-defaults-1099.png"
+     "p-197-vendor-defaults-terms.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-197-vendor-defaults-terms.png"
     ],
     "keyboard": [
      "proven",
@@ -5446,8 +5376,8 @@
      "p-535-customer-defaults-terms.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-535-customer-defaults-terms.png"
     ],
     "keyboard": [
      "proven",
@@ -5476,8 +5406,8 @@
      "p-550-job-defaults-custom-fields.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-550-job-defaults-custom-fields.png"
     ],
     "keyboard": [
      "proven",
@@ -5716,8 +5646,8 @@
      "p-554-select-import-export.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-554-select-import-export.png"
     ],
     "keyboard": [
      "proven",
@@ -5776,8 +5706,8 @@
      "p-554-select-import-export.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-554-select-import-export.png"
     ],
     "keyboard": [
      "proven",
@@ -10066,8 +9996,8 @@
      "p-557-data-verification-last-checked.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-557-data-verification-last-checked.png"
     ],
     "keyboard": [
      "proven",
@@ -15977,7 +15907,7 @@
     ],
     "validation": [
      "proven",
-     "p-171-maintain-vendors-tab-1.png"
+     "p-197-vendor-defaults-terms.png"
     ],
     "keyboard": [
      "proven",
@@ -15995,7 +15925,7 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-192-customer-defaults-terms.png"
+     "p-535-customer-defaults-terms.png"
     ],
     "tab_order": [
      "proven",
@@ -16007,7 +15937,7 @@
     ],
     "validation": [
      "proven",
-     "p-148-maintain-customers-general.png"
+     "p-535-customer-defaults-terms.png"
     ],
     "keyboard": [
      "proven",
@@ -16036,8 +15966,8 @@
      "p-550-job-defaults-custom-fields.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-550-job-defaults-custom-fields.png"
     ],
     "keyboard": [
      "proven",
@@ -16276,8 +16206,8 @@
      "p-554-select-import-export.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-554-select-import-export.png"
     ],
     "keyboard": [
      "proven",
@@ -16336,8 +16266,8 @@
      "p-554-select-import-export.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-554-select-import-export.png"
     ],
     "keyboard": [
      "proven",
@@ -20626,8 +20556,8 @@
      "p-557-data-verification-last-checked.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-557-data-verification-last-checked.png"
     ],
     "keyboard": [
      "proven",

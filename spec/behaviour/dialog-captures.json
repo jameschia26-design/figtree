@@ -54,24 +54,34 @@
   "defaults": true
  },
  "dlg:pawlegacy.dll:416": {
-  "capture": "p-200-vendor-defaults-1099.png",
-  "defaults": true
+  "capture": "p-197-vendor-defaults-terms.png",
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-535-customer-defaults-terms.png"
  },
  "dlg:pawlegacy.dll:417": {
   "capture": "p-535-customer-defaults-terms.png",
-  "defaults": true
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-535-customer-defaults-terms.png"
  },
  "dlg:pawlegacy.dll:419": {
   "capture": "p-550-job-defaults-custom-fields.png",
-  "defaults": true
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-551-job-defaults-label-truncated.png"
  },
  "dlg:pawlegacy.dll:428": {
   "capture": "p-554-select-import-export.png",
-  "defaults": true
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-554-select-import-export.png"
  },
  "dlg:pawlegacy.dll:430": {
   "capture": "p-554-select-import-export.png",
-  "defaults": true
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-554-select-import-export.png"
  },
  "dlg:pawlegacy.dll:435": {
   "capture": "p-360-open-company.png",
@@ -79,7 +89,9 @@
  },
  "dlg:pawlegacy.dll:667": {
   "capture": "p-557-data-verification-last-checked.png",
-  "defaults": true
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-557-data-verification-last-checked.png"
  },
  "dlg:pawlegacy.dll:8000": {
   "capture": "p-366-restore-archive.png"
@@ -157,17 +169,33 @@
   "capture": "p-34-action-items.png",
   "defaults": true
  },
+ "dlg:sppeachw.dll:416": {
+  "capture": "p-197-vendor-defaults-terms.png",
+  "validation": true,
+  "validation_capture": "p-535-customer-defaults-terms.png"
+ },
+ "dlg:sppeachw.dll:417": {
+  "capture": "p-535-customer-defaults-terms.png",
+  "validation": true,
+  "validation_capture": "p-535-customer-defaults-terms.png"
+ },
  "dlg:sppeachw.dll:419": {
   "capture": "p-550-job-defaults-custom-fields.png",
-  "defaults": true
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-551-job-defaults-label-truncated.png"
  },
  "dlg:sppeachw.dll:428": {
   "capture": "p-554-select-import-export.png",
-  "defaults": true
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-554-select-import-export.png"
  },
  "dlg:sppeachw.dll:430": {
   "capture": "p-554-select-import-export.png",
-  "defaults": true
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-554-select-import-export.png"
  },
  "dlg:sppeachw.dll:435": {
   "capture": "p-360-open-company.png",
@@ -175,7 +203,9 @@
  },
  "dlg:sppeachw.dll:667": {
   "capture": "p-557-data-verification-last-checked.png",
-  "defaults": true
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-557-data-verification-last-checked.png"
  },
  "dlg:sppeachw.dll:8000": {
   "capture": "p-366-restore-archive.png"
