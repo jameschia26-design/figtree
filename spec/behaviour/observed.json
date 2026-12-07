@@ -1403,5 +1403,44 @@
    "The total account length cannot be more than 15."
   ],
   "posting": "none"
+ },
+ "sppeachw.dll:1077": {
+  "capture": "p-285-employee-defaults-payroll-not-set-up.png",
+  "refusal": "You cannot open the Employee Defaults screen because the Payroll Setup Wizard is not completed. Would you like to open the Payroll Setup Wizard now?",
+  "note": "Yes opens the Payroll Setup Wizard; the screen stays out of reach until the wizard is finished"
+ },
+ "sppeachw.dll:1078": {
+  "capture": "p-287-job-defaults.png",
+  "title": "Job Defaults",
+  "fields": [
+   "Second Contact",
+   "Special Instruct",
+   "Site Phone #",
+   "Contact Date",
+   "Work Phone #"
+  ],
+  "all enabled": true,
+  "posting": "none"
+ },
+ "sppeachw.dll:1079": {
+  "captures": [
+   "p-288-statements-invoices-defaults.png",
+   "p-289-statements-invoices-dunning.png"
+  ],
+  "title": "Statement/Invoices Defaults",
+  "tabs": [
+   "Statement Print Options",
+   "Dunning Messages"
+  ],
+  "defaults": {
+   "any activity": true,
+   "balances at least": "1.00",
+   "at least one invoice": "15",
+   "negative balances": "Always",
+   "zero balances": "Never",
+   "statement type": "Balance Forward",
+   "print company details": true
+  },
+  "posting": "none"
  }
 }

@@ -381,8 +381,8 @@ dlg:pawlegacy.dll:9876,dialog,pawlegacy.dll,9876,Crystal Expiration,spec,"300x65
 dlg:pawlegacy.dll:IDDLG_SOSHIPTO,dialog,pawlegacy.dll,IDDLG_SOSHIPTO,Ship To Address,spec,"264x145, 17 controls"
 dlg:pawlegacy.dll:SETUP_AR_STAX,dialog,pawlegacy.dll,SETUP_AR_STAX,Inventory Item Tax Types,spec,"215x103, 6 controls"
 dlg:sppeachw.dll:1025,dialog,sppeachw.dll,1025,Open,spec,"402x154, 15 controls"
-dlg:sppeachw.dll:1078,dialog,sppeachw.dll,1078,Figtree,spec,"300x140, 13 controls"
-dlg:sppeachw.dll:1079,dialog,sppeachw.dll,1079,Figtree,spec,"300x169, 11 controls"
+dlg:sppeachw.dll:1078,dialog,sppeachw.dll,1078,Figtree,built,crates/figtree-app/src/job_defaults.rs from capture p-287
+dlg:sppeachw.dll:1079,dialog,sppeachw.dll,1079,Figtree,built,crates/figtree-app/src/statement_defaults.rs from captures p-288 and p-289
 dlg:sppeachw.dll:1080,dialog,sppeachw.dll,1080,Figtree,spec,"300x148, 11 controls"
 dlg:sppeachw.dll:1081,dialog,sppeachw.dll,1081,Figtree,spec,"300x140, 11 controls"
 dlg:sppeachw.dll:1082,dialog,sppeachw.dll,1082,Figtree,spec,"300x140, 11 controls"
@@ -1560,6 +1560,11 @@ cap:p-281-inventory-item-defaults-gl.png,capture,vm,p-281-inventory-item-default
 cap:p-282-inventory-item-defaults-taxes.png,capture,vm,p-282-inventory-item-defaults-taxes.png,inventory item defaults taxes,captured,
 cap:p-283-inventory-item-defaults-custom-fields.png,capture,vm,p-283-inventory-item-defaults-custom-fields.png,inventory item defaults custom fields,captured,
 cap:p-284-inventory-item-defaults-price-levels.png,capture,vm,p-284-inventory-item-defaults-price-levels.png,inventory item defaults price levels,captured,
+cap:p-285-employee-defaults-payroll-not-set-up.png,capture,vm,p-285-employee-defaults-payroll-not-set-up.png,employee defaults payroll not set up,captured,
+cap:p-286-payroll-setup-wizard-home.png,capture,vm,p-286-payroll-setup-wizard-home.png,payroll setup wizard home,captured,
+cap:p-287-job-defaults.png,capture,vm,p-287-job-defaults.png,job defaults,captured,
+cap:p-288-statements-invoices-defaults.png,capture,vm,p-288-statements-invoices-defaults.png,statements invoices defaults,captured,
+cap:p-289-statements-invoices-dunning.png,capture,vm,p-289-statements-invoices-dunning.png,statements invoices dunning,captured,
 cap:p-29-service-obsolescence-nag.png,capture,vm,p-29-service-obsolescence-nag.png,service obsolescence nag,captured,
 cap:p-30-receipts-select-cash-account.png,capture,vm,p-30-receipts-select-cash-account.png,receipts select cash account,captured,
 cap:p-31-select-for-deposit.png,capture,vm,p-31-select-for-deposit.png,select for deposit,captured,

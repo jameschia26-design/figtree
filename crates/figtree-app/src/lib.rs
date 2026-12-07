@@ -29,7 +29,9 @@ pub const PAYROLL_SETUP_REFUSAL: &str =
      Click OK to continue setting up payroll.";
 pub mod gl_defaults;
 pub mod inventory_defaults;
+pub mod job_defaults;
 pub mod memorized;
+pub mod notice;
 pub mod payroll_setup;
 pub mod reconcile;
 pub mod register;
@@ -39,6 +41,7 @@ pub mod sales_tax_wizard;
 pub mod select_for_payment;
 pub mod selector;
 pub mod settlement;
+pub mod statement_defaults;
 pub mod status;
 pub mod system_date;
 pub mod users;
@@ -215,6 +218,9 @@ enum Body {
     Memorized(Box<memorized::MemorizedWindow>),
     GlDefaults(Box<gl_defaults::GlDefaults>),
     InventoryDefaults(Box<inventory_defaults::InventoryDefaults>),
+    JobDefaults(Box<job_defaults::JobDefaults>),
+    StatementDefaults(Box<statement_defaults::StatementDefaults>),
+    Notice(Box<notice::Notice>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -801,6 +807,11 @@ impl Shell {
                     Body::InventoryDefaults(defaults) => {
                         inventory_defaults::draw_inventory_defaults(ui, defaults)
                     }
+                    Body::JobDefaults(defaults) => job_defaults::draw_job_defaults(ui, defaults),
+                    Body::StatementDefaults(defaults) => {
+                        statement_defaults::draw_statement_defaults(ui, defaults)
+                    }
+                    Body::Notice(notice) => notice::draw_notice(ui, notice),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
                             select_for_payment::draw_filter(ui, &mut window.filter);
@@ -997,6 +1008,7 @@ impl Shell {
         }
         wizard.error = None;
         wizard.cancel_requested = true;
+        let _ = self.db.set_setting("payroll.setup.complete", "1");
         self.status.message = "Payroll settings saved".to_string();
         self.windows[index].open = false;
     }
@@ -1612,6 +1624,27 @@ impl Shell {
             Body::GlDefaults(defaults) => defaults.save_requested,
             _ => false,
         });
+        let job_save = self.windows.iter().position(|window| match &window.body {
+            Body::JobDefaults(defaults) => defaults.save_requested,
+            _ => false,
+        });
+        if let Some(index) = job_save {
+            self.save_job_defaults(index);
+        }
+        let statement_save = self.windows.iter().position(|window| match &window.body {
+            Body::StatementDefaults(defaults) => defaults.save_requested,
+            _ => false,
+        });
+        if let Some(index) = statement_save {
+            self.save_statement_defaults(index);
+        }
+        let notice_follow = self.windows.iter().position(|window| match &window.body {
+            Body::Notice(notice) => notice.yes_requested || notice.no_requested,
+            _ => false,
+        });
+        if let Some(index) = notice_follow {
+            self.answer_notice(index);
+        }
         let inventory_save = self.windows.iter().position(|window| match &window.body {
             Body::InventoryDefaults(defaults) => defaults.save_requested,
             _ => false,
@@ -1940,6 +1973,109 @@ impl Shell {
             }
         }
         String::new()
+    }
+
+    /// Saves the Job Defaults window into the company's settings.
+    pub fn save_job_defaults(&mut self, index: usize) {
+        let message = match &mut self.windows[index].body {
+            Body::JobDefaults(defaults) => {
+                defaults.save_requested = false;
+                defaults.store(&self.db).err()
+            }
+            _ => None,
+        };
+        if let Body::JobDefaults(defaults) = &mut self.windows[index].body {
+            defaults.message = message;
+        }
+    }
+
+    /// Saves the Statement/Invoices Defaults window into the company's settings.
+    pub fn save_statement_defaults(&mut self, index: usize) {
+        let message = match &mut self.windows[index].body {
+            Body::StatementDefaults(defaults) => {
+                defaults.save_requested = false;
+                defaults.store(&self.db).err()
+            }
+            _ => None,
+        };
+        if let Body::StatementDefaults(defaults) = &mut self.windows[index].body {
+            defaults.message = message;
+        }
+    }
+
+    /// Answers a Yes/No notice: Yes runs its follow-up, and the notice closes
+    /// either way.
+    pub fn answer_notice(&mut self, index: usize) {
+        let (yes, follow_up) = match &mut self.windows[index].body {
+            Body::Notice(notice) => {
+                let yes = notice.yes_requested;
+                notice.yes_requested = false;
+                notice.no_requested = false;
+                (yes, notice.follow_up)
+            }
+            _ => return,
+        };
+        self.windows[index].open = false;
+        if yes && follow_up == notice::FollowUp::PayrollSetup {
+            self.open_screen("Payroll Setup");
+        }
+    }
+
+    /// The notice text on the open window, if any, for tests.
+    pub fn notice_for_test(&self) -> Option<String> {
+        self.windows.iter().find_map(|window| match &window.body {
+            Body::Notice(notice) => Some(notice.text.clone()),
+            _ => None,
+        })
+    }
+
+    /// Answers the open notice with Yes, for tests.
+    pub fn answer_notice_yes_for_test(&mut self) {
+        let index = self
+            .windows
+            .iter()
+            .position(|window| matches!(&window.body, Body::Notice(_)));
+        if let Some(index) = index {
+            if let Body::Notice(notice) = &mut self.windows[index].body {
+                notice.yes_requested = true;
+            }
+            self.answer_notice(index);
+        }
+    }
+
+    /// The stored job and statement defaults, for tests.
+    pub fn job_defaults_for_test(&self) -> job_defaults::JobDefaults {
+        job_defaults::JobDefaults::load(&self.db)
+    }
+
+    pub fn statement_defaults_for_test(&self) -> statement_defaults::StatementDefaults {
+        statement_defaults::StatementDefaults::load(&self.db)
+    }
+
+    /// Saves both defaults windows after an edit, for tests.
+    pub fn save_defaults_windows_for_test(&mut self) {
+        let job = self
+            .windows
+            .iter()
+            .position(|window| matches!(&window.body, Body::JobDefaults(_)));
+        if let Some(index) = job {
+            if let Body::JobDefaults(defaults) = &mut self.windows[index].body {
+                defaults.fields[0].label = "First Contact".to_string();
+                defaults.save_requested = true;
+            }
+            self.save_job_defaults(index);
+        }
+        let statement = self
+            .windows
+            .iter()
+            .position(|window| matches!(&window.body, Body::StatementDefaults(_)));
+        if let Some(index) = statement {
+            if let Body::StatementDefaults(defaults) = &mut self.windows[index].body {
+                defaults.past_due_days = "30".to_string();
+                defaults.save_requested = true;
+            }
+            self.save_statement_defaults(index);
+        }
     }
 
     /// Saves the Inventory Item Defaults window into the company's settings.
@@ -3523,6 +3659,11 @@ impl Shell {
                 return;
             }
         }
+        // "Statements/Invoices..." carries a slash of its own.
+        if parts.first() == Some(&"Default Information") {
+            self.open_screen(path);
+            return;
+        }
         if parent == "Default Information" {
             self.open_screen(&format!("Default Information/{leaf}"));
             return;
@@ -3563,6 +3704,54 @@ impl Shell {
                 open: true,
             });
             self.status.message = "Restore: choose a backup file".to_string();
+            return;
+        }
+        if plain == "Default Information/Jobs" || plain == "Job Defaults" {
+            let title = "Job Defaults".to_string();
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                self.windows.push(OpenWindow {
+                    title,
+                    body: Body::JobDefaults(Box::new(job_defaults::JobDefaults::load(&self.db))),
+                    open: true,
+                });
+            }
+            self.status.message = "Job Defaults".to_string();
+            return;
+        }
+        if plain == "Default Information/Statements/Invoices"
+            || plain == "Statement/Invoices Defaults"
+        {
+            let title = "Statement/Invoices Defaults".to_string();
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                self.windows.push(OpenWindow {
+                    title,
+                    body: Body::StatementDefaults(Box::new(
+                        statement_defaults::StatementDefaults::load(&self.db),
+                    )),
+                    open: true,
+                });
+            }
+            self.status.message = "Statement/Invoices Defaults".to_string();
+            return;
+        }
+        if plain == "Default Information/Employees" || plain == "Employee Defaults" {
+            // The reference refuses until payroll is set up (capture p-285).
+            if self
+                .db
+                .setting("payroll.setup.complete")
+                .ok()
+                .flatten()
+                .is_none()
+            {
+                self.windows.push(OpenWindow {
+                    title: "Figtree Accounting".to_string(),
+                    body: Body::Notice(Box::new(notice::Notice::payroll_not_set_up())),
+                    open: true,
+                });
+                self.status.message = "Employee Defaults needs payroll set up".to_string();
+                return;
+            }
+            self.status.message = "Employee Defaults".to_string();
             return;
         }
         if plain == "Default Information/Inventory Items" || plain == "Inventory Item Defaults" {

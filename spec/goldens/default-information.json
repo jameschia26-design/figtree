@@ -1,0 +1,69 @@
+{
+ "source": "Default Information windows captured from the offline reference",
+ "job_defaults": {
+  "capture": "p-287-job-defaults.png",
+  "window": "Job Defaults",
+  "tabs": [
+   "Custom Fields"
+  ],
+  "fields": [
+   "Second Contact",
+   "Special Instruct",
+   "Site Phone #",
+   "Contact Date",
+   "Work Phone #"
+  ],
+  "all_enabled": true,
+  "note": "the second label reads 'Special Instruct' in the capture because the field is narrower than the word"
+ },
+ "statement_invoices_defaults": {
+  "captures": [
+   "p-288-statements-invoices-defaults.png",
+   "p-289-statements-invoices-dunning.png"
+  ],
+  "window": "Statement/Invoices Defaults",
+  "tabs": [
+   "Statement Print Options",
+   "Dunning Messages"
+  ],
+  "print_options": {
+   "any activity": true,
+   "balances at least": "1.00",
+   "at least one invoice": "15 days past due",
+   "negative balances": "Always",
+   "zero balances": "Never",
+   "statement type": "Balance Forward",
+   "print company details": true
+  },
+  "dunning": [
+   [
+    "0",
+    "Thanks for your business."
+   ],
+   [
+    "30",
+    "You may have forgotten this bill. Thanks for your at"
+   ],
+   [
+    "60",
+    "Please attend to this payment as soon as possible."
+   ],
+   [
+    "",
+    ""
+   ]
+  ],
+  "dunning_note": "the 30-day sentence is cut by the field width in the capture; only the visible text is recorded",
+  "dunning_rule": "Dunning message is based on the customer's oldest invoice."
+ },
+ "employee_defaults": {
+  "capture": "p-285-employee-defaults-payroll-not-set-up.png",
+  "refusal": "You cannot open the Employee Defaults screen because the Payroll Setup Wizard is not completed. Would you like to open the Payroll Setup Wizard now?",
+  "answers": [
+   "Yes",
+   "No"
+  ],
+  "yes_opens": "Payroll Setup Wizard",
+  "note": "the Employee Defaults screen itself is unreachable until payroll setup is completed in the reference"
+ }
+}
