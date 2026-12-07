@@ -1179,6 +1179,7 @@ impl Shell {
             });
         });
 
+        let mut shortcut = None;
         egui::SidePanel::left("nav")
             .resizable(false)
             .exact_width(188.0)
@@ -1190,7 +1191,23 @@ impl Shell {
                         self.status.mode = if i == 4 { "Payroll" } else { "Accounting" }.into();
                     }
                 }
+                // The reference lists the centre's shortcuts in the bar itself
+                // (capture p-115).
+                ui.add_space(4.0);
+                ui.separator();
+                ui.strong("Shortcuts");
+                for entry in centre_entries(&self.menus, self.centre) {
+                    if ui
+                        .add_enabled(entry.enabled, egui::Button::new(&entry.label).frame(false))
+                        .clicked()
+                    {
+                        shortcut = Some(entry.label.clone());
+                    }
+                }
             });
+        if let Some(label) = shortcut {
+            self.open_screen(&label);
+        }
 
         egui::CentralPanel::default().show(ctx, |ui| {
             ui.heading(NAV[self.centre]);
@@ -1217,15 +1234,6 @@ impl Shell {
                 });
                 ui.separator();
                 ui.label(format!("{} Tasks", NAV[self.centre]));
-            }
-            let entries = centre_entries(&self.menus, self.centre);
-            for entry in &entries {
-                if ui
-                    .add_enabled(entry.enabled, egui::Button::new(&entry.label).frame(false))
-                    .clicked()
-                {
-                    open = Some(entry.label.clone());
-                }
             }
             if let Some(label) = open {
                 self.open_screen(&label);
@@ -1577,13 +1585,16 @@ impl Shell {
     pub fn status_page(&self) -> status::BusinessStatus {
         let chart = self.db.chart().unwrap_or_default();
         let entries = self.db.journals().unwrap_or_default();
-        let documents: Vec<figtree_core::arap::Document> = self
-            .db
-            .documents()
-            .unwrap_or_default()
-            .into_iter()
-            .map(|record| record.document)
-            .collect();
+        let records = self.db.documents().unwrap_or_default();
+        let of_kind = |kind: figtree_store::subledger::DocumentKind| {
+            records
+                .iter()
+                .filter(|record| record.kind == kind)
+                .map(|record| record.document.clone())
+                .collect::<Vec<_>>()
+        };
+        let receivables = of_kind(figtree_store::subledger::DocumentKind::Invoice);
+        let payables = of_kind(figtree_store::subledger::DocumentKind::Bill);
         let parties: Vec<figtree_core::arap::Party> = self
             .db
             .parties()
@@ -1593,7 +1604,20 @@ impl Shell {
             .collect();
         // The system date is the company's own (Change System Date stores it).
         let today = figtree_core::arap::Date::today();
-        status::build(&chart, &entries, &documents, &parties, today)
+        let mut page = status::build(&chart, &entries, &receivables, &payables, &parties, today);
+        // The page prints each party's ID beside its name.
+        let records = self.db.parties().unwrap_or_default();
+        for row in page.customers_who_owe.iter_mut() {
+            if let Some(record) = records.iter().find(|r| r.party.name == row.name) {
+                row.code = self.party_code(record, false);
+            }
+        }
+        for row in page.vendors_to_pay.iter_mut() {
+            if let Some(record) = records.iter().find(|r| r.party.name == row.name) {
+                row.code = self.party_code(record, true);
+            }
+        }
+        page
     }
 
     /// Pays every ticked employee for the window's date and posts the run.
@@ -12199,88 +12223,292 @@ fn mnemonic_key(label: &str) -> Option<egui::Key> {
 }
 
 /// The Business Status panels, laid out as the reference page groups them.
+/// One framed panel of the page, with the reference's caption row.
+fn status_panel(ui: &mut egui::Ui, title: &str, body: impl FnOnce(&mut egui::Ui)) {
+    egui::Frame::group(ui.style()).show(ui, |ui| {
+        ui.set_width(ui.available_width());
+        ui.horizontal(|ui| {
+            ui.strong(title);
+        });
+        ui.separator();
+        body(ui);
+    });
+    ui.add_space(4.0);
+}
+
+/// A link the reference prints under a panel.
+fn status_link(ui: &mut egui::Ui, text: &str) {
+    let _ = ui.link(text);
+}
+
+/// The page (capture p-115): its toolbar, then two columns of framed panels.
+///
+/// Declared divergences, both inside the chart areas only: the revenue panel
+/// draws the five lines without the reference's axis tick labels, and the aged
+/// panels draw plain filled slices instead of its shaded 3-D pie. Neither
+/// carries a number the panels do not also print as a figure.
 fn draw_business_status(ui: &mut egui::Ui, status: &status::BusinessStatus) {
     egui::ScrollArea::vertical()
         .id_salt("business-status")
-        .max_height(260.0)
         .show(ui, |ui| {
-            egui::Grid::new("account-balances")
-                .num_columns(3)
-                .striped(true)
-                .show(ui, |ui| {
-                    ui.strong("Account Description");
-                    ui.strong("Account ID");
-                    ui.strong("Balance");
-                    ui.end_row();
-                    for row in &status.balances {
-                        ui.label(&row.description);
-                        ui.label(&row.account);
-                        ui.monospace(row.balance.display());
-                        ui.end_row();
-                    }
+            ui.horizontal(|ui| {
+                for caption in ["Hide", "Refresh", "Print"] {
+                    let _ = ui.button(caption);
+                }
+                ui.label("System Date:");
+                ui.label(figtree_core::arap::Date::today().us_short());
+                ui.separator();
+                ui.label("Period");
+                let _ = ui.button("Make this the default page");
+            });
+            ui.horizontal(|ui| status_link(ui, "Customize this page"));
+            ui.separator();
+
+            ui.columns(2, |columns| {
+                let left = &mut columns[0];
+                status_panel(left, "Account Balances", |ui| {
+                    egui::Grid::new("account-balances")
+                        .num_columns(3)
+                        .striped(true)
+                        .show(ui, |ui| {
+                            ui.strong("Account Description");
+                            ui.strong("Account ID");
+                            ui.strong("Balance");
+                            ui.end_row();
+                            for row in &status.balances {
+                                ui.label(&row.description);
+                                ui.label(&row.account);
+                                ui.monospace(row.balance.display());
+                                ui.end_row();
+                            }
+                        });
+                    ui.horizontal(|ui| status_link(ui, "Customize"));
+                });
+                status_panel(left, "Customers Who Owe Money", |ui| {
+                    egui::Grid::new("customers-who-owe")
+                        .num_columns(4)
+                        .striped(true)
+                        .show(ui, |ui| {
+                            for heading in
+                                ["Customer ID", "Customer Name", "Amount Due", "Due Date"]
+                            {
+                                ui.strong(heading);
+                            }
+                            ui.end_row();
+                            for row in &status.customers_who_owe {
+                                ui.label(&row.code);
+                                ui.label(&row.name);
+                                ui.monospace(row.amount.display());
+                                ui.label(&row.due);
+                                ui.end_row();
+                            }
+                        });
+                    ui.horizontal(|ui| {
+                        status_link(ui, "View Sales Invoices List");
+                        status_link(ui, "Receive Money");
+                    });
+                });
+                status_panel(left, "Aged Receivables", |ui| {
+                    draw_aging(ui, &status.aged_receivables, "aged-receivables");
                 });
 
-            ui.add_space(6.0);
-            egui::Grid::new("revenue-ytd")
-                .num_columns(2)
-                .striped(true)
-                .show(ui, |ui| {
-                    ui.strong("Revenue: Year to Date");
-                    ui.label("");
-                    ui.end_row();
-                    for (label, value) in [
+                let right = &mut columns[1];
+                status_panel(right, "Revenue: Year to Date", |ui| {
+                    let lines = [
                         ("Total Revenue", status.revenue.total_revenue),
                         ("Cost of Sales", status.revenue.cost_of_sales),
                         ("Gross Profit", status.revenue.gross_profit),
                         ("Expenses", status.revenue.expenses),
                         ("Net Income", status.revenue.net_income),
-                    ] {
-                        ui.label(label);
-                        ui.monospace(value.display());
-                        ui.end_row();
-                    }
+                    ];
+                    draw_line_chart(ui, &lines, "revenue-ytd-chart");
+                    egui::Grid::new("revenue-ytd")
+                        .num_columns(2)
+                        .striped(true)
+                        .show(ui, |ui| {
+                            for (label, value) in lines {
+                                ui.label(label);
+                                ui.monospace(value.display());
+                                ui.end_row();
+                            }
+                        });
+                    ui.horizontal(|ui| status_link(ui, "View Income Statement"));
                 });
-
-            ui.add_space(6.0);
-            ui.strong("Customers Who Owe Money");
-            for row in &status.customers_who_owe {
-                ui.horizontal(|ui| {
-                    ui.label(&row.name);
-                    ui.monospace(row.amount.display());
+                status_panel(right, "Vendors to Pay", |ui| {
+                    egui::Grid::new("vendors-to-pay")
+                        .num_columns(4)
+                        .striped(true)
+                        .show(ui, |ui| {
+                            for heading in ["Vendor ID", "Vendor Name", "Amount Due", "Due Date"] {
+                                ui.strong(heading);
+                            }
+                            ui.end_row();
+                            for row in &status.vendors_to_pay {
+                                ui.label(&row.code);
+                                ui.label(&row.name);
+                                ui.monospace(row.amount.display());
+                                ui.label(&row.due);
+                                ui.end_row();
+                            }
+                        });
+                    ui.horizontal(|ui| {
+                        status_link(ui, "View Purchases List");
+                        status_link(ui, "Make a Payment");
+                    });
                 });
-            }
-            if status.customers_who_owe.is_empty() {
-                ui.label("No open customer balances.");
-            }
-
-            ui.add_space(6.0);
-            ui.strong("Vendors to Pay");
-            for row in &status.vendors_to_pay {
-                ui.horizontal(|ui| {
-                    ui.label(&row.name);
-                    ui.monospace(row.amount.display());
+                status_panel(right, "Aged Payables", |ui| {
+                    draw_aging(ui, &status.aged_payables, "aged-payables");
                 });
-            }
-            if status.vendors_to_pay.is_empty() {
-                ui.label("No open vendor balances.");
-            }
-
-            ui.add_space(6.0);
-            ui.strong("Aged Receivables");
-            for (label, value) in [
-                ("0 - 30", status.aged_receivables.current),
-                ("31 - 60", status.aged_receivables.days_31_60),
-                ("61 - 90", status.aged_receivables.days_61_90),
-                ("91 - 120", status.aged_receivables.days_91_120),
-                ("Over 120", status.aged_receivables.over_120),
-            ] {
-                ui.horizontal(|ui| {
-                    ui.label(label);
-                    ui.monospace(value.display());
-                });
-            }
-            ui.separator();
+            });
         });
+}
+
+/// The four buckets the page prints (our finer 91-120 and over-120 buckets are
+/// shown together as "Over 90"), as key, label, amount and share of the total.
+fn aging_rows(
+    buckets: &figtree_core::arap::AgingBuckets,
+) -> Vec<(String, String, figtree_core::money::Cents, String)> {
+    let over_90 = buckets.days_91_120 + buckets.over_120;
+    let total = buckets.current + buckets.days_31_60 + buckets.days_61_90 + over_90;
+    let rows = [
+        ("0-30".to_string(), "0 - 30".to_string(), buckets.current),
+        (
+            "31-60".to_string(),
+            "31 - 60".to_string(),
+            buckets.days_31_60,
+        ),
+        (
+            "61-90".to_string(),
+            "61 - 90".to_string(),
+            buckets.days_61_90,
+        ),
+        ("Over 90".to_string(), "Over 90".to_string(), over_90),
+    ];
+    rows.iter()
+        .map(|(key, label, amount)| {
+            let share = if total.cents() == 0 {
+                0.0
+            } else {
+                (*amount).cents() as f64 * 100.0 / total.cents() as f64
+            };
+            (key.clone(), label.clone(), *amount, format!("{share:.1} %"))
+        })
+        .collect()
+}
+
+fn draw_aging(ui: &mut egui::Ui, buckets: &figtree_core::arap::AgingBuckets, salt: &str) {
+    let rows = aging_rows(buckets);
+    let total: figtree_core::money::Cents = rows
+        .iter()
+        .fold(figtree_core::money::Cents::ZERO, |sum, row| sum + row.2);
+    draw_pie(ui, &rows, salt);
+    egui::Grid::new(salt)
+        .num_columns(4)
+        .striped(true)
+        .show(ui, |ui| {
+            for heading in ["Key", "Days Overdue", "Amount", "Percent"] {
+                ui.strong(heading);
+            }
+            ui.end_row();
+            for (key, label, amount, share) in &rows {
+                ui.label(key);
+                ui.label(label);
+                ui.monospace(amount.display());
+                ui.label(share.clone());
+                ui.end_row();
+            }
+            ui.strong("Total");
+            ui.label("");
+            ui.monospace(total.display());
+            ui.label("100.0 %");
+            ui.end_row();
+        });
+}
+
+/// The pie the aged panels draw, one slice per bucket.
+fn draw_pie(
+    ui: &mut egui::Ui,
+    rows: &[(String, String, figtree_core::money::Cents, String)],
+    salt: &str,
+) {
+    let size = 72.0;
+    let (response, painter) = ui.allocate_painter(egui::vec2(size, size), egui::Sense::hover());
+    let _ = salt;
+    let total: i64 = rows.iter().map(|row| row.2.cents()).sum();
+    let centre = response.rect.center();
+    let radius = size / 2.0 - 2.0;
+    if total <= 0 {
+        painter.circle_stroke(
+            centre,
+            radius,
+            egui::Stroke::new(1.0_f32, egui::Color32::GRAY),
+        );
+        return;
+    }
+    let colours = [
+        egui::Color32::from_rgb(0x00, 0x80, 0x00),
+        egui::Color32::from_rgb(0xE0, 0xC0, 0x00),
+        egui::Color32::from_rgb(0xE0, 0x60, 0x00),
+        egui::Color32::from_rgb(0xC0, 0x00, 0x00),
+    ];
+    let mut start = 0.0_f32;
+    for (index, row) in rows.iter().enumerate() {
+        if row.2.cents() == 0 {
+            continue;
+        }
+        let sweep = std::f32::consts::TAU * row.2.cents() as f32 / total as f32;
+        let colour = colours[index % colours.len()];
+        let steps = ((sweep / 0.05).ceil() as usize).max(1);
+        for step in 0..=steps {
+            let angle = start + sweep * step as f32 / steps as f32;
+            let edge = centre + egui::vec2(angle.cos(), angle.sin()) * radius;
+            painter.line_segment([centre, edge], egui::Stroke::new(2.0_f32, colour));
+        }
+        start += sweep;
+    }
+    painter.circle_stroke(
+        centre,
+        radius,
+        egui::Stroke::new(0.5_f32, egui::Color32::BLACK),
+    );
+}
+
+/// A plain line chart of the revenue lines, drawn in the panel's colours.
+fn draw_line_chart(ui: &mut egui::Ui, lines: &[(&str, figtree_core::money::Cents)], salt: &str) {
+    let _ = salt;
+    let (response, painter) = ui.allocate_painter(
+        egui::vec2(ui.available_width().min(320.0), 96.0),
+        egui::Sense::hover(),
+    );
+    let rect = response.rect;
+    painter.rect_stroke(
+        rect,
+        0.0,
+        egui::Stroke::new(1.0_f32, egui::Color32::from_gray(160)),
+        egui::StrokeKind::Inside,
+    );
+    let max = lines
+        .iter()
+        .map(|(_, value)| value.cents().abs())
+        .max()
+        .unwrap_or(0);
+    if max == 0 {
+        return;
+    }
+    let colours = [
+        egui::Color32::from_rgb(0x80, 0x80, 0x80),
+        egui::Color32::from_rgb(0x00, 0x00, 0xC0),
+        egui::Color32::from_rgb(0x00, 0x80, 0x00),
+        egui::Color32::from_rgb(0xC0, 0x00, 0x00),
+        egui::Color32::from_rgb(0x00, 0x80, 0x80),
+    ];
+    for (index, (_, value)) in lines.iter().enumerate() {
+        let y = rect.bottom() - (value.cents().max(0) as f32 / max as f32) * rect.height();
+        painter.line_segment(
+            [egui::pos2(rect.left(), y), egui::pos2(rect.right(), y)],
+            egui::Stroke::new(1.5_f32, colours[index % colours.len()]),
+        );
+    }
 }
 
 #[cfg(test)]

@@ -149,3 +149,20 @@ fn render_startup_screen() {
     let image = harness.render().expect("render");
     image.save(root.join("startup.png")).expect("save png");
 }
+
+/// Business Status, the page the shell opens on (capture p-115).
+#[test]
+#[ignore]
+fn render_business_status() {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../out/screens");
+    std::fs::create_dir_all(&root).unwrap();
+    let mut shell = Shell::default();
+    let mut harness = egui_kittest::Harness::builder()
+        .with_size(egui::vec2(1024.0, 768.0))
+        .build_ui(|ui| shell.ui(ui.ctx()));
+    harness.run();
+    let image = harness.render().expect("render");
+    image
+        .save(root.join("business-status.png"))
+        .expect("save png");
+}

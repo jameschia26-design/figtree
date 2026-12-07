@@ -74,6 +74,7 @@ fn revenue_lines_follow_the_posted_ledger() {
         &entries,
         &[],
         &[],
+        &[],
         Date::parse("2026-12-31").unwrap(),
     );
     assert_eq!(status.revenue.total_revenue, cents(50_000));
@@ -92,6 +93,7 @@ fn unposted_entries_are_left_out() {
         &[draft],
         &[],
         &[],
+        &[],
         Date::parse("2026-12-31").unwrap(),
     );
     assert_eq!(status.revenue.total_revenue, Cents::ZERO);
@@ -104,6 +106,7 @@ fn balances_fill_the_reference_rows_in_order() {
     let status = status::build(
         &chart(),
         &entries,
+        &[],
         &[],
         &[],
         Date::parse("2026-12-31").unwrap(),
@@ -128,6 +131,7 @@ fn open_documents_appear_under_who_owes_what() {
         &chart(),
         &[],
         &[document],
+        &[],
         &[party],
         Date::parse("2026-12-31").unwrap(),
     );

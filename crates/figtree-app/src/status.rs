@@ -29,6 +29,8 @@ pub struct RevenueLines {
 /// A party with an open balance.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct OwedRow {
+    /// The customer or vendor ID the page prints.
+    pub code: String,
     pub name: String,
     pub amount: Cents,
     pub due: String,
@@ -62,7 +64,8 @@ const BALANCE_ROWS: [(AccountType, &str); 5] = [
 pub fn build(
     chart: &Chart,
     entries: &[JournalEntry],
-    documents: &[Document],
+    receivables: &[Document],
+    payables: &[Document],
     parties: &[Party],
     as_of: Date,
 ) -> BusinessStatus {
@@ -120,20 +123,25 @@ pub fn build(
         net_income: total_revenue - cost_of_sales - expenses,
     };
 
-    let receivable_docs: Vec<Document> = documents
+    let receivable_docs: Vec<Document> = receivables
+        .iter()
+        .filter(|d| outstanding(d) > Cents::ZERO)
+        .cloned()
+        .collect();
+    let payable_docs: Vec<Document> = payables
         .iter()
         .filter(|d| outstanding(d) > Cents::ZERO)
         .cloned()
         .collect();
     let receivable_report = aging(&receivable_docs, parties, as_of);
-    let customer_rows = owed_rows(&receivable_report.rows);
-    let payable_report = aging(&receivable_docs, parties, as_of);
+    let customer_rows = owed_rows(&receivable_report.rows, receivables);
+    let payable_report = aging(&payable_docs, parties, as_of);
 
     BusinessStatus {
         balances,
         revenue,
         customers_who_owe: customer_rows,
-        vendors_to_pay: owed_rows(&payable_report.rows),
+        vendors_to_pay: owed_rows(&payable_report.rows, payables),
         aged_receivables: receivable_report.totals,
         aged_payables: payable_report.totals,
     }
@@ -143,14 +151,22 @@ fn outstanding(document: &Document) -> Cents {
     document.amount - document.paid
 }
 
-fn owed_rows(rows: &[figtree_core::arap::AgingRow]) -> Vec<OwedRow> {
+fn owed_rows(rows: &[figtree_core::arap::AgingRow], documents: &[Document]) -> Vec<OwedRow> {
     let mut out: Vec<OwedRow> = rows
         .iter()
         .filter(|r| r.total > Cents::ZERO)
         .map(|r| OwedRow {
+            code: String::new(),
             name: r.name.clone(),
             amount: r.total,
-            due: String::new(),
+            // The page prints the due date of the party's earliest open item.
+            due: documents
+                .iter()
+                .filter(|d| d.party == r.party && outstanding(d) > Cents::ZERO)
+                .map(|d| d.due_date)
+                .min_by_key(|d| (d.year, d.month, d.day))
+                .map(|d| d.us_short())
+                .unwrap_or_default(),
         })
         .collect();
     out.sort_by(|a, b| b.amount.cmp(&a.amount).then_with(|| a.name.cmp(&b.name)));
