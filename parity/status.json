@@ -187,14 +187,37 @@
     "notes": "crates/figtree-app/src/payroll_formulas.rs from captures p-336 to p-339",
     "status": "built"
   },
+  "dlg:Pchapp32.dll:1025": {
+    "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
+    "status": "built"
+  },
   "dlg:Pchapp32.dll:25040": {
-    "notes": "capture p-565: Find with its filters at default lists every transaction in the period and shows no refusal."
+    "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
+    "status": "built"
+  },
+  "dlg:Pchapp32.dll:284": {
+    "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
+    "status": "built"
   },
   "dlg:Pchapp32.dll:285": {
-    "notes": "capture p-565: same Find, reached from the other DLL; no refusal."
+    "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
+    "status": "built"
+  },
+  "dlg:Pchapp32.dll:435": {
+    "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
+    "status": "built"
+  },
+  "dlg:Pchapp32.dll:667": {
+    "notes": "capture p-557: the three test choices and Start; built in crates/figtree-app/src/data_verification.rs",
+    "status": "built"
+  },
+  "dlg:Pchapp32.dll:861": {
+    "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
+    "status": "built"
   },
   "dlg:pawlegacy.dll:1025": {
-    "notes": "capture p-555: opening another company asks \"Do you want to keep <company> open?\" before anything else."
+    "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
+    "status": "built"
   },
   "dlg:pawlegacy.dll:110": {
     "notes": "crates/figtree-app/src/system_date.rs from capture p-262; the date is kept as a company setting and every window starts on it",
@@ -300,6 +323,10 @@
     "notes": "greyed in the reference (Tasks > System submenu, 2026-12-07); the menu greys it too",
     "status": "gap"
   },
+  "dlg:pawlegacy.dll:25040": {
+    "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
+    "status": "built"
+  },
   "dlg:pawlegacy.dll:265": {
     "notes": "crates/figtree-app/src/employee defaults handled in lib.rs, refusal from capture p-285",
     "status": "built"
@@ -309,10 +336,12 @@
     "status": "built"
   },
   "dlg:pawlegacy.dll:284": {
-    "notes": "capture p-555: keep-open question before the replacement."
+    "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
+    "status": "built"
   },
   "dlg:pawlegacy.dll:285": {
-    "notes": "capture p-565: same Find, reached from the other DLL; no refusal."
+    "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
+    "status": "built"
   },
   "dlg:pawlegacy.dll:286": {
     "notes": "greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens",
@@ -379,7 +408,12 @@
     "status": "built"
   },
   "dlg:pawlegacy.dll:435": {
-    "notes": "capture p-555: keep-open question before the replacement."
+    "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
+    "status": "built"
+  },
+  "dlg:pawlegacy.dll:667": {
+    "notes": "capture p-557: the three test choices and Start; built in crates/figtree-app/src/data_verification.rs",
+    "status": "built"
   },
   "dlg:pawlegacy.dll:734": {
     "notes": "crates/figtree-app/src/item_prices.rs from capture p-201",
@@ -387,6 +421,10 @@
   },
   "dlg:pawlegacy.dll:735": {
     "notes": "crates/figtree-app/src/find_transactions.rs from capture p-261; searches the posted journal by date range, type, reference, party, account and amount",
+    "status": "built"
+  },
+  "dlg:pawlegacy.dll:736": {
+    "notes": "capture p-545: Split Transaction grid (Account No., Description, Amount, Job), Add and Remove, Amount Distributed / Amount Remaining / Transaction Total, OK and Cancel. Built in crates/figtree-app/src/register.rs; a split posts one journal entry with a line per account and the register row then reads \"Split\".",
     "status": "built"
   },
   "dlg:pawlegacy.dll:80": {
@@ -401,8 +439,13 @@
     "notes": "capture p-561. Next accepts the shown backup file and moves on; no refusal appears at this step.",
     "status": "built"
   },
+  "dlg:pawlegacy.dll:8002": {
+    "notes": "capture p-563: Restore Options; built in crates/figtree-app/src/restore.rs",
+    "status": "built"
+  },
   "dlg:pawlegacy.dll:8003": {
-    "notes": "capture p-566: Cancel asks \"Are you sure you want to cancel the Restore Wizard?\" before leaving."
+    "notes": "captures p-564 and p-566: Confirmation and the cancel question; built in crates/figtree-app/src/restore.rs",
+    "status": "built"
   },
   "dlg:pawlegacy.dll:801": {
     "notes": "crates/figtree-app/src/memorized.rs from capture p-275",
@@ -437,7 +480,8 @@
     "status": "built"
   },
   "dlg:pawlegacy.dll:861": {
-    "notes": "capture p-565: same Find, reached from the register; no refusal."
+    "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
+    "status": "built"
   },
   "dlg:pawlegacy.dll:863": {
     "notes": "crates/figtree-app/src/assemblies.rs from capture p-322; posting derived",
@@ -452,7 +496,8 @@
     "status": "built"
   },
   "dlg:sppeachw.dll:1025": {
-    "notes": "capture p-555: keep-open question before the replacement."
+    "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
+    "status": "built"
   },
   "dlg:sppeachw.dll:1075": {
     "notes": "crates/figtree-app/src/memorized.rs from capture p-275 for the sales invoice form; the other four kinds share it and are marked help-derived in spec/goldens/memorized-transactions.json",
@@ -602,6 +647,10 @@
     "notes": "greyed in the reference (Tasks > System submenu, 2026-12-07); the menu greys it too",
     "status": "gap"
   },
+  "dlg:sppeachw.dll:25040": {
+    "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
+    "status": "built"
+  },
   "dlg:sppeachw.dll:255": {
     "notes": "crates/figtree-app/src/users.rs from capture p-313, opened by Maintain > Users > Set Up Security",
     "status": "built"
@@ -615,10 +664,12 @@
     "status": "built"
   },
   "dlg:sppeachw.dll:284": {
-    "notes": "capture p-555: keep-open question before the replacement."
+    "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
+    "status": "built"
   },
   "dlg:sppeachw.dll:285": {
-    "notes": "capture p-565: same Find; no refusal."
+    "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
+    "status": "built"
   },
   "dlg:sppeachw.dll:286": {
     "notes": "greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens",
@@ -685,7 +736,8 @@
     "status": "built"
   },
   "dlg:sppeachw.dll:435": {
-    "notes": "capture p-555: keep-open question before the replacement."
+    "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
+    "status": "built"
   },
   "dlg:sppeachw.dll:572": {
     "notes": "crates/figtree-app/src/time_expense.rs, Time Tickets from capture p-296",
@@ -699,12 +751,20 @@
     "notes": "crates/figtree-app/src/time_expense.rs, Expense Tickets from capture p-298",
     "status": "built"
   },
+  "dlg:sppeachw.dll:667": {
+    "notes": "capture p-557: the three test choices and Start; built in crates/figtree-app/src/data_verification.rs",
+    "status": "built"
+  },
   "dlg:sppeachw.dll:734": {
     "notes": "crates/figtree-app/src/item_prices.rs from capture p-201",
     "status": "built"
   },
   "dlg:sppeachw.dll:735": {
     "notes": "crates/figtree-app/src/find_transactions.rs from capture p-261; searches the posted journal by date range, type, reference, party, account and amount",
+    "status": "built"
+  },
+  "dlg:sppeachw.dll:736": {
+    "notes": "capture p-545: Split Transaction grid (Account No., Description, Amount, Job), Add and Remove, Amount Distributed / Amount Remaining / Transaction Total, OK and Cancel. Built in crates/figtree-app/src/register.rs; a split posts one journal entry with a line per account and the register row then reads \"Split\".",
     "status": "built"
   },
   "dlg:sppeachw.dll:80": {
@@ -756,7 +816,8 @@
     "status": "built"
   },
   "dlg:sppeachw.dll:861": {
-    "notes": "capture p-565: same Find; no refusal."
+    "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
+    "status": "built"
   },
   "dlg:sppeachw.dll:863": {
     "notes": "crates/figtree-app/src/assemblies.rs from capture p-322; posting derived",

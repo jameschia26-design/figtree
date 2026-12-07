@@ -121,6 +121,9 @@
   "validation": true,
   "validation_capture": "p-557-data-verification-last-checked.png"
  },
+ "dlg:pawlegacy.dll:736": {
+  "capture": "p-545-split-transaction.png"
+ },
  "dlg:pawlegacy.dll:8000": {
   "capture": "p-366-restore-archive.png"
  },
@@ -259,6 +262,9 @@
   "defaults": true,
   "validation": true,
   "validation_capture": "p-557-data-verification-last-checked.png"
+ },
+ "dlg:sppeachw.dll:736": {
+  "capture": "p-545-split-transaction.png"
  },
  "dlg:sppeachw.dll:8000": {
   "capture": "p-366-restore-archive.png"

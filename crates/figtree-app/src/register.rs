@@ -4,7 +4,7 @@
 //! The reference keeps one blank row at the foot of the grid for a new cheque or
 //! deposit; [`RegisterDraft`] is that row.
 
-use figtree_core::journal::JournalEntry;
+use figtree_core::journal::{JournalEntry, JournalRow};
 use figtree_core::money::Cents;
 
 /// The blank row the operator types a new cheque or deposit into.
@@ -88,6 +88,10 @@ pub struct RegisterView {
     pub rows: Vec<RegisterRow>,
     /// The blank entry row, open once the operator starts typing.
     pub draft: Option<RegisterDraft>,
+    /// The Split Transaction window, open when the row is being split.
+    pub split: Option<SplitTransaction>,
+    /// OK was pressed in the Split Transaction window.
+    pub split_ok_requested: bool,
     /// Set by the entry row's Save box, read by the shell.
     pub save_requested: bool,
 }
@@ -100,6 +104,8 @@ impl RegisterView {
             description,
             rows,
             draft: None,
+            split: None,
+            split_ok_requested: false,
             save_requested: false,
         }
     }
@@ -109,6 +115,149 @@ impl RegisterView {
             .last()
             .map(|row| row.balance)
             .unwrap_or(Cents::ZERO)
+    }
+}
+
+/// One line of the Split Transaction window (capture p-545).
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct SplitLine {
+    pub account: String,
+    pub description: String,
+    pub amount: String,
+    pub job: String,
+}
+
+/// The Split Transaction window: the register's one entry spread over several
+/// accounts (capture p-545). The reference shows Amount Distributed, Amount
+/// Remaining and Transaction Total under the grid.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SplitTransaction {
+    pub lines: Vec<SplitLine>,
+    pub error: Option<String>,
+}
+
+impl Default for SplitTransaction {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl SplitTransaction {
+    pub fn new() -> Self {
+        Self {
+            lines: vec![SplitLine::default()],
+            error: None,
+        }
+    }
+
+    fn amount_of(line: &SplitLine) -> Cents {
+        Cents::from_str_amount(line.amount.trim()).unwrap_or(Cents::ZERO)
+    }
+
+    /// The figure under "Amount Distributed".
+    pub fn distributed(&self) -> Cents {
+        self.lines
+            .iter()
+            .fold(Cents::ZERO, |sum, line| sum + Self::amount_of(line))
+    }
+
+    /// The figure under "Amount Remaining": what the total still needs.
+    pub fn remaining(&self, total: Cents) -> Cents {
+        total - self.distributed()
+    }
+
+    /// The split is ready when every line names an account and the total is met.
+    pub fn ready(&self, total: Cents) -> bool {
+        !self.lines.is_empty()
+            && self
+                .lines
+                .iter()
+                .all(|line| !line.account.trim().is_empty() && Self::amount_of(line) > Cents::ZERO)
+            && self.remaining(total).is_zero()
+    }
+
+    /// The entry the split posts: the cash account on one side for the total,
+    /// each line on the other.
+    pub fn entry(
+        &self,
+        cash_account: &str,
+        date: &str,
+        reference: &str,
+        payment: bool,
+        period: figtree_core::period::Period,
+    ) -> Result<JournalEntry, String> {
+        let total = self.distributed();
+        if total <= Cents::ZERO {
+            return Err("The amount must be more than zero.".to_string());
+        }
+        let parsed = figtree_core::arap::Date::parse(date.trim())
+            .map_err(|_| "You must enter a date.".to_string())?;
+        let mut rows = Vec::new();
+        for line in &self.lines {
+            if line.account.trim().is_empty() {
+                return Err("You must enter a GL account.".to_string());
+            }
+            let amount = Self::amount_of(line);
+            rows.push(if payment {
+                JournalRow::debit(line.account.trim(), &line.description, amount)
+            } else {
+                JournalRow::credit(line.account.trim(), &line.description, amount)
+            });
+        }
+        rows.push(if payment {
+            JournalRow::credit(cash_account, reference, total)
+        } else {
+            JournalRow::debit(cash_account, reference, total)
+        });
+        Ok(JournalEntry {
+            id: uuid::Uuid::new_v4(),
+            date: format!("{:04}-{:02}-{:02}", parsed.year, parsed.month, parsed.day),
+            period,
+            reference: reference.to_string(),
+            description: reference.to_string(),
+            reversing: false,
+            rows,
+            posted: true,
+        })
+    }
+
+    pub fn draw(&mut self, ui: &mut egui::Ui, total: Cents) {
+        egui::Grid::new("split-grid")
+            .num_columns(4)
+            .striped(true)
+            .show(ui, |ui| {
+                for heading in ["Account No.", "Description", "Amount", "Job"] {
+                    ui.strong(heading);
+                }
+                ui.end_row();
+                for line in &mut self.lines {
+                    ui.text_edit_singleline(&mut line.account);
+                    ui.text_edit_singleline(&mut line.description);
+                    ui.text_edit_singleline(&mut line.amount);
+                    ui.text_edit_singleline(&mut line.job);
+                    ui.end_row();
+                }
+            });
+        ui.horizontal(|ui| {
+            if ui.button("Add").clicked() {
+                self.lines.push(SplitLine::default());
+            }
+            if ui.button("Remove").clicked() && self.lines.len() > 1 {
+                self.lines.pop();
+            }
+        });
+        ui.label(format!(
+            "Amount Distributed: {}",
+            self.distributed().display()
+        ));
+        ui.label(format!(
+            "Amount Remaining: {}",
+            self.remaining(total).display()
+        ));
+        ui.label(format!("Transaction Total: {}", total.display()));
+        if let Some(message) = &self.error {
+            ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), message.clone());
+        }
     }
 }
 
@@ -141,12 +290,19 @@ pub fn register_rows(entries: &[JournalEntry], account: &str) -> Vec<RegisterRow
                 continue;
             }
             balance += row.debit - row.credit;
-            let other = entry
+            // An entry spread over several accounts shows "Split" here, as the
+            // reference's register row does (capture p-545).
+            let others: Vec<&str> = entry
                 .rows
                 .iter()
-                .find(|r| r.account != account)
-                .map(|r| r.account.clone())
-                .unwrap_or_default();
+                .filter(|r| r.account != account)
+                .map(|r| r.account.as_str())
+                .collect();
+            let other = if others.len() > 1 {
+                "Split".to_string()
+            } else {
+                others.first().map(|a| (*a).to_string()).unwrap_or_default()
+            };
             rows.push(RegisterRow {
                 // The register window prints the long date, as in capture p-206.
                 date: figtree_core::arap::Date::parse(&entry.date)
@@ -270,12 +426,39 @@ pub fn draw_register(ui: &mut egui::Ui, view: &mut RegisterView) {
     if let Some(message) = &draft.error {
         ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), message.clone());
     }
+    let total = Cents::from_str_amount(draft.amount.trim()).unwrap_or(Cents::ZERO);
+    let amount_typed = draft.amount.clone();
+    let mut want_save = false;
+    let mut want_split = false;
+    let mut want_cancel_row = false;
     ui.horizontal(|ui| {
-        if ui.button("Save").clicked() {
-            view.save_requested = true;
+        want_save = ui.button("Save").clicked();
+        want_split = ui.button("Split").clicked();
+        want_cancel_row = ui.button("Cancel Row").clicked();
+    });
+    if want_save {
+        view.save_requested = true;
+    }
+    if want_split && view.split.is_none() {
+        let mut split = SplitTransaction::new();
+        split.lines[0].amount = amount_typed;
+        view.split = Some(split);
+    }
+    if want_cancel_row {
+        view.draft = None;
+        view.split = None;
+    }
+    let Some(split) = &mut view.split else {
+        return;
+    };
+    ui.separator();
+    split.draw(ui, total);
+    ui.horizontal(|ui| {
+        if ui.button("OK").clicked() {
+            view.split_ok_requested = true;
         }
-        if ui.button("Cancel Row").clicked() {
-            view.draft = None;
+        if ui.button("Cancel Split").clicked() {
+            view.split = None;
         }
     });
 }

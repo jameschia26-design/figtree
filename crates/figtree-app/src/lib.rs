@@ -2099,6 +2099,17 @@ impl Shell {
     }
 
     /// The register window's lines, for tests.
+    /// Number of journal rows an entry with this reference has, for tests.
+    pub fn journal_line_count_for_test(&self, reference: &str) -> usize {
+        self.db
+            .journals()
+            .unwrap_or_default()
+            .into_iter()
+            .find(|entry| entry.reference == reference)
+            .map(|entry| entry.rows.len())
+            .unwrap_or(0)
+    }
+
     pub fn register_text_for_test(&self) -> String {
         self.windows
             .iter()
@@ -5163,7 +5174,9 @@ impl Shell {
             return;
         };
         let chart = self.db.chart().unwrap_or_default();
-        if chart.get(&draft.offset_account).is_none() {
+        // A split names its accounts on its own lines, so the row's single
+        // offset account is not asked for.
+        if view.split.is_none() && chart.get(&draft.offset_account).is_none() {
             if let Some(draft) = &mut view.draft {
                 draft.error = Some(format!(
                     "Account {} does not exist in the chart of accounts.",
@@ -5176,7 +5189,7 @@ impl Shell {
             Ok(date) => date,
             Err(_) => {
                 if let Some(draft) = &mut view.draft {
-                    draft.error = Some("Invalid date".to_string());
+                    draft.error = Some("You must enter a date.".to_string());
                 }
                 return;
             }
@@ -5192,14 +5205,36 @@ impl Shell {
         };
         let account = view.account.clone();
         let description = view.description.clone();
-        let entry = match draft.entry(&account, period) {
-            Ok(entry) => entry,
-            Err(message) => {
-                if let Some(draft) = &mut view.draft {
-                    draft.error = Some(message);
+        // The Split Transaction window (capture p-545) posts one entry with a
+        // line per account instead of the single offset account.
+        let split = view.split.clone();
+        let entry = match &split {
+            Some(split) => match split.entry(
+                &account,
+                draft.date.trim(),
+                draft.reference.trim(),
+                draft.payment,
+                period,
+            ) {
+                Ok(entry) => entry,
+                Err(message) => {
+                    if let Body::Register(view) = &mut self.windows[index].body {
+                        if let Some(open) = &mut view.split {
+                            open.error = Some(message);
+                        }
+                    }
+                    return;
                 }
-                return;
-            }
+            },
+            None => match draft.entry(&account, period) {
+                Ok(entry) => entry,
+                Err(message) => {
+                    if let Some(draft) = &mut view.draft {
+                        draft.error = Some(message);
+                    }
+                    return;
+                }
+            },
         };
         if let Err(error) = self.db.save_journal(&entry) {
             if let Some(draft) = &mut view.draft {
@@ -5213,6 +5248,55 @@ impl Shell {
             **slot = view;
         }
         self.status.message = format!("Register entry {}", entry.reference);
+    }
+
+    /// Fills the Split Transaction window of the register row and presses OK,
+    /// for tests.
+    pub fn split_register_for_test(
+        &mut self,
+        reference: &str,
+        amount: &str,
+        payment: bool,
+        lines: &[(&str, &str, &str)],
+    ) -> String {
+        let mut index = None;
+        for (position, window) in self.windows.iter_mut().enumerate() {
+            if let Body::Register(view) = &mut window.body {
+                view.draft = Some(register::RegisterDraft {
+                    reference: reference.into(),
+                    amount: amount.into(),
+                    payment,
+                    ..register::RegisterDraft::default()
+                });
+                view.split = Some(register::SplitTransaction {
+                    lines: lines
+                        .iter()
+                        .map(|(account, description, line_amount)| register::SplitLine {
+                            account: (*account).into(),
+                            description: (*description).into(),
+                            amount: (*line_amount).into(),
+                            job: String::new(),
+                        })
+                        .collect(),
+                    error: None,
+                });
+                view.save_requested = true;
+                index = Some(position);
+            }
+        }
+        let Some(index) = index else {
+            return "no register window".to_string();
+        };
+        self.save_register_row(index);
+        match &self.windows[index].body {
+            Body::Register(view) => {
+                let from_draft = view.draft.as_ref().and_then(|draft| draft.error.clone());
+                from_draft
+                    .or_else(|| view.split.as_ref().and_then(|split| split.error.clone()))
+                    .unwrap_or_default()
+            }
+            _ => "no register window".to_string(),
+        }
     }
 
     /// Types into the register's entry row and saves it, for tests.
@@ -7311,19 +7395,6 @@ impl Shell {
                 return;
             }
             self.open_company_picker();
-            return;
-        }
-        if plain == "Open Company" || plain == "Open Company..." {
-            let title = open_company::TITLE.to_string();
-            if !self.windows.iter().any(|w| w.title == title && w.open) {
-                let dir = std::env::current_dir().unwrap_or_default();
-                self.windows.push(OpenWindow {
-                    title: title.clone(),
-                    body: Body::OpenCompany(Box::new(open_company::OpenCompany::load(&dir))),
-                    open: true,
-                });
-            }
-            self.status.message = title;
             return;
         }
         if plain == "New Company" || plain == "New Company..." {

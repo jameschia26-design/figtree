@@ -27,8 +27,8 @@ dlg:Pchapp32.dll:25035,dialog,Pchapp32.dll,25035,Copy Report to Excel,spec,"397x
 dlg:Pchapp32.dll:25036,dialog,Pchapp32.dll,25036,Print Forms: ,spec,"290x167, 7 controls"
 dlg:Pchapp32.dll:25037,dialog,Pchapp32.dll,25037,Preview Forms: ,spec,"290x167, 7 controls"
 dlg:Pchapp32.dll:25038,dialog,Pchapp32.dll,25038,Copy Report to Excel,spec,"397x156, 14 controls"
-dlg:Pchapp32.dll:25040,dialog,Pchapp32.dll,25040,Find ,spec,capture p-565: Find with its filters at default lists every transaction in the period and shows no refusal.
-dlg:pawlegacy.dll:1025,dialog,pawlegacy.dll,1025,Open,spec,"capture p-555: opening another company asks ""Do you want to keep <company> open?"" before anything else."
+dlg:Pchapp32.dll:25040,dialog,Pchapp32.dll,25040,Find ,built,"captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs"
+dlg:pawlegacy.dll:1025,dialog,pawlegacy.dll,1025,Open,built,capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT
 dlg:pawlegacy.dll:1078,dialog,pawlegacy.dll,1078,Figtree,spec,"300x140, 13 controls"
 dlg:pawlegacy.dll:1079,dialog,pawlegacy.dll,1079,Figtree,spec,"300x169, 11 controls"
 dlg:pawlegacy.dll:1080,dialog,pawlegacy.dll,1080,Figtree,spec,"300x148, 11 controls"
@@ -114,8 +114,8 @@ dlg:pawlegacy.dll:279,dialog,pawlegacy.dll,279,Apply Finance Charges,spec,"349x1
 dlg:pawlegacy.dll:280,dialog,pawlegacy.dll,280,Finance Charge Report Selection,spec,"268x101, 13 controls"
 dlg:pawlegacy.dll:281,dialog,pawlegacy.dll,281,Enter New Account,spec,"278x85, 9 controls"
 dlg:pawlegacy.dll:282,dialog,pawlegacy.dll,282,Chart of Accounts Beginning Balances,spec,"405x215, 23 controls"
-dlg:pawlegacy.dll:284,dialog,pawlegacy.dll,284,Open,spec,capture p-555: keep-open question before the replacement.
-dlg:pawlegacy.dll:285,dialog,pawlegacy.dll,285,Find,spec,"capture p-565: same Find, reached from the other DLL; no refusal."
+dlg:pawlegacy.dll:284,dialog,pawlegacy.dll,284,Open,built,capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT
+dlg:pawlegacy.dll:285,dialog,pawlegacy.dll,285,Find,built,"captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs"
 dlg:pawlegacy.dll:286,dialog,pawlegacy.dll,286,Payment Manager,gap,"greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens"
 dlg:pawlegacy.dll:287,dialog,pawlegacy.dll,287,Payment Selections,spec,"230x220, 20 controls"
 dlg:pawlegacy.dll:288,dialog,pawlegacy.dll,288,Inventory Beginning Balances,spec,"412x181, 23 controls"
@@ -186,7 +186,7 @@ dlg:pawlegacy.dll:430,dialog,pawlegacy.dll,430,Select Import/Export,built,crates
 dlg:pawlegacy.dll:431,dialog,pawlegacy.dll,431,Select a Report or Form,built,"crates/figtree-app/src/selector.rs: Reports tab lists the captured catalogue, Forms tab groups the install CD's 38 FRM files by form type"
 dlg:pawlegacy.dll:432,dialog,pawlegacy.dll,432,Select a Report,spec,"404x222, 26 controls"
 dlg:pawlegacy.dll:433,dialog,pawlegacy.dll,433,"Copy Reports, Financial Statements & Letter Templates",spec,"331x226, 17 controls"
-dlg:pawlegacy.dll:435,dialog,pawlegacy.dll,435,Open,spec,capture p-555: keep-open question before the replacement.
+dlg:pawlegacy.dll:435,dialog,pawlegacy.dll,435,Open,built,capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT
 dlg:pawlegacy.dll:440,dialog,pawlegacy.dll,440,Text,spec,"310x116, 13 controls"
 dlg:pawlegacy.dll:441,dialog,pawlegacy.dll,441,Insert Special Code,spec,"280x120, 5 controls"
 dlg:pawlegacy.dll:442,dialog,pawlegacy.dll,442,Column Title,spec,"335x186, 9 controls"
@@ -325,7 +325,7 @@ dlg:pawlegacy.dll:625,dialog,pawlegacy.dll,625,APView13,spec,"375x223, 66 contro
 dlg:pawlegacy.dll:626,dialog,pawlegacy.dll,626,GLView9,spec,"375x223, 69 controls"
 dlg:pawlegacy.dll:627,dialog,pawlegacy.dll,627,ARView17,spec,"375x223, 58 controls"
 dlg:pawlegacy.dll:628,dialog,pawlegacy.dll,628,ARView17I,spec,"375x223, 60 controls"
-dlg:pawlegacy.dll:667,dialog,pawlegacy.dll,667,Verification,spec,"238x146, 6 controls"
+dlg:pawlegacy.dll:667,dialog,pawlegacy.dll,667,Verification,built,capture p-557: the three test choices and Start; built in crates/figtree-app/src/data_verification.rs
 dlg:pawlegacy.dll:7056,dialog,pawlegacy.dll,7056,Figtree,spec,"190x80, 2 controls"
 dlg:pawlegacy.dll:7057,dialog,pawlegacy.dll,7057,Figtree,spec,"240x65, 4 controls"
 dlg:pawlegacy.dll:7076,dialog,pawlegacy.dll,7076,Register Tax Service,spec,"389x202, 19 controls"
@@ -337,14 +337,14 @@ dlg:pawlegacy.dll:732,dialog,pawlegacy.dll,732,Warning,spec,"200x90, 6 controls"
 dlg:pawlegacy.dll:733,dialog,pawlegacy.dll,733,Maintain Item Prices - Filter Selection,spec,"360x150, 5 controls"
 dlg:pawlegacy.dll:734,dialog,pawlegacy.dll,734,Maintain Item Prices,built,crates/figtree-app/src/item_prices.rs from capture p-201
 dlg:pawlegacy.dll:735,dialog,pawlegacy.dll,735,Find Transactions,built,"crates/figtree-app/src/find_transactions.rs from capture p-261; searches the posted journal by date range, type, reference, party, account and amount"
-dlg:pawlegacy.dll:736,dialog,pawlegacy.dll,736,Split Transaction,spec,"364x189, 14 controls"
+dlg:pawlegacy.dll:736,dialog,pawlegacy.dll,736,Split Transaction,built,"capture p-545: Split Transaction grid (Account No., Description, Amount, Job), Add and Remove, Amount Distributed / Amount Remaining / Transaction Total, OK and Cancel. Built in crates/figtree-app/src/register.rs; a split posts one journal entry with a line per account and the register row then reads ""Split""."
 dlg:pawlegacy.dll:740,dialog,pawlegacy.dll,740,FRMprop,spec,"505x337, 85 controls"
 dlg:pawlegacy.dll:80,dialog,pawlegacy.dll,80,Maintain Company Information,built,crates/figtree-app/src/company_info.rs
 dlg:pawlegacy.dll:800,dialog,pawlegacy.dll,800,Select Employees - Filter Selection ,spec,"243x241, 28 controls"
 dlg:pawlegacy.dll:8000,dialog,pawlegacy.dll,8000,Restore Wizard - Select Backup File,built,crates/figtree-app/src/restore.rs
 dlg:pawlegacy.dll:8001,dialog,pawlegacy.dll,8001,Restore Wizard - Select Company,built,capture p-561. Next accepts the shown backup file and moves on; no refusal appears at this step.
-dlg:pawlegacy.dll:8002,dialog,pawlegacy.dll,8002,Restore Wizard - Restore Options,spec,"410x156, 7 controls"
-dlg:pawlegacy.dll:8003,dialog,pawlegacy.dll,8003,Restore Wizard - Confirmation,spec,"capture p-566: Cancel asks ""Are you sure you want to cancel the Restore Wizard?"" before leaving."
+dlg:pawlegacy.dll:8002,dialog,pawlegacy.dll,8002,Restore Wizard - Restore Options,built,capture p-563: Restore Options; built in crates/figtree-app/src/restore.rs
+dlg:pawlegacy.dll:8003,dialog,pawlegacy.dll,8003,Restore Wizard - Confirmation,built,captures p-564 and p-566: Confirmation and the cancel question; built in crates/figtree-app/src/restore.rs
 dlg:pawlegacy.dll:801,dialog,pawlegacy.dll,801,Maintain Memorized Sales Invoices,built,crates/figtree-app/src/memorized.rs from capture p-275
 dlg:pawlegacy.dll:802,dialog,pawlegacy.dll,802,Maintain Memorized Payments,built,"crates/figtree-app/src/memorized.rs, help-derived kind"
 dlg:pawlegacy.dll:803,dialog,pawlegacy.dll,803,Maintain Memorized Quotes,built,"crates/figtree-app/src/memorized.rs, help-derived kind"
@@ -364,7 +364,7 @@ dlg:pawlegacy.dll:829,dialog,pawlegacy.dll,829,Figtree,spec,"308x60, 5 controls"
 dlg:pawlegacy.dll:836,dialog,pawlegacy.dll,836,Select for Deposit,built,crates/figtree-app/src/deposit.rs from capture p-208
 dlg:pawlegacy.dll:859,dialog,pawlegacy.dll,859, Account Register,built,crates/figtree-app/src/register.rs (capture p-206)
 dlg:pawlegacy.dll:860,dialog,pawlegacy.dll,860,Manual Matching,spec,"380x260, 20 controls"
-dlg:pawlegacy.dll:861,dialog,pawlegacy.dll,861,Find,spec,"capture p-565: same Find, reached from the register; no refusal."
+dlg:pawlegacy.dll:861,dialog,pawlegacy.dll,861,Find,built,"captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs"
 dlg:pawlegacy.dll:862,dialog,pawlegacy.dll,862,Clear Checks and Bank Credits,spec,"380x120, 16 controls"
 dlg:pawlegacy.dll:863,dialog,pawlegacy.dll,863,Build/Unbuild Assemblies,built,crates/figtree-app/src/assemblies.rs from capture p-322; posting derived
 dlg:pawlegacy.dll:864,dialog,pawlegacy.dll,864,Item Multi-Packs,spec,"307x263, 27 controls"
@@ -380,7 +380,7 @@ dlg:pawlegacy.dll:875,dialog,pawlegacy.dll,875,Registration Complete,spec,"350x1
 dlg:pawlegacy.dll:9876,dialog,pawlegacy.dll,9876,Crystal Expiration,spec,"300x65, 7 controls"
 dlg:pawlegacy.dll:IDDLG_SOSHIPTO,dialog,pawlegacy.dll,IDDLG_SOSHIPTO,Ship To Address,spec,"264x145, 17 controls"
 dlg:pawlegacy.dll:SETUP_AR_STAX,dialog,pawlegacy.dll,SETUP_AR_STAX,Inventory Item Tax Types,spec,"215x103, 6 controls"
-dlg:sppeachw.dll:1025,dialog,sppeachw.dll,1025,Open,spec,capture p-555: keep-open question before the replacement.
+dlg:sppeachw.dll:1025,dialog,sppeachw.dll,1025,Open,built,capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT
 dlg:sppeachw.dll:1078,dialog,sppeachw.dll,1078,Figtree,built,crates/figtree-app/src/job_defaults.rs from capture p-287
 dlg:sppeachw.dll:1079,dialog,sppeachw.dll,1079,Figtree,built,crates/figtree-app/src/statement_defaults.rs from captures p-288 and p-289
 dlg:sppeachw.dll:1080,dialog,sppeachw.dll,1080,Figtree,spec,"300x148, 11 controls"
@@ -466,8 +466,8 @@ dlg:sppeachw.dll:279,dialog,sppeachw.dll,279,Apply Finance Charges,spec,"349x129
 dlg:sppeachw.dll:280,dialog,sppeachw.dll,280,Finance Charge Report Selection,spec,"268x101, 13 controls"
 dlg:sppeachw.dll:281,dialog,sppeachw.dll,281,Enter New Account,spec,"278x85, 9 controls"
 dlg:sppeachw.dll:282,dialog,sppeachw.dll,282,Chart of Accounts Beginning Balances,spec,"405x215, 23 controls"
-dlg:sppeachw.dll:284,dialog,sppeachw.dll,284,Open,spec,capture p-555: keep-open question before the replacement.
-dlg:sppeachw.dll:285,dialog,sppeachw.dll,285,Find,spec,capture p-565: same Find; no refusal.
+dlg:sppeachw.dll:284,dialog,sppeachw.dll,284,Open,built,capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT
+dlg:sppeachw.dll:285,dialog,sppeachw.dll,285,Find,built,"captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs"
 dlg:sppeachw.dll:286,dialog,sppeachw.dll,286,Payment Manager,gap,"greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens"
 dlg:sppeachw.dll:287,dialog,sppeachw.dll,287,Payment Selections,spec,"230x220, 20 controls"
 dlg:sppeachw.dll:288,dialog,sppeachw.dll,288,Inventory Beginning Balances,spec,"412x181, 23 controls"
@@ -538,7 +538,7 @@ dlg:sppeachw.dll:430,dialog,sppeachw.dll,430,Select Import/Export,built,crates/f
 dlg:sppeachw.dll:431,dialog,sppeachw.dll,431,Select a Report or Form,built,"crates/figtree-app/src/selector.rs: Reports tab lists the captured catalogue, Forms tab groups the install CD's 38 FRM files by form type"
 dlg:sppeachw.dll:432,dialog,sppeachw.dll,432,Select a Report,spec,"404x222, 26 controls"
 dlg:sppeachw.dll:433,dialog,sppeachw.dll,433,"Copy Reports, Financial Statements & Letter Templates",spec,"331x226, 17 controls"
-dlg:sppeachw.dll:435,dialog,sppeachw.dll,435,Open,spec,capture p-555: keep-open question before the replacement.
+dlg:sppeachw.dll:435,dialog,sppeachw.dll,435,Open,built,capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT
 dlg:sppeachw.dll:440,dialog,sppeachw.dll,440,Text,spec,"310x116, 13 controls"
 dlg:sppeachw.dll:441,dialog,sppeachw.dll,441,Insert Special Code,spec,"280x120, 5 controls"
 dlg:sppeachw.dll:442,dialog,sppeachw.dll,442,Column Title,spec,"335x186, 9 controls"
@@ -677,7 +677,7 @@ dlg:sppeachw.dll:625,dialog,sppeachw.dll,625,APView13,spec,"375x223, 66 controls
 dlg:sppeachw.dll:626,dialog,sppeachw.dll,626,GLView9,spec,"375x223, 69 controls"
 dlg:sppeachw.dll:627,dialog,sppeachw.dll,627,ARView17,spec,"375x223, 58 controls"
 dlg:sppeachw.dll:628,dialog,sppeachw.dll,628,ARView17I,spec,"375x223, 60 controls"
-dlg:sppeachw.dll:667,dialog,sppeachw.dll,667,Verification,spec,"238x146, 6 controls"
+dlg:sppeachw.dll:667,dialog,sppeachw.dll,667,Verification,built,capture p-557: the three test choices and Start; built in crates/figtree-app/src/data_verification.rs
 dlg:sppeachw.dll:7056,dialog,sppeachw.dll,7056,Figtree,spec,"190x80, 2 controls"
 dlg:sppeachw.dll:7057,dialog,sppeachw.dll,7057,Figtree,spec,"240x65, 4 controls"
 dlg:sppeachw.dll:7076,dialog,sppeachw.dll,7076,Register Tax Service,spec,"389x202, 19 controls"
@@ -689,7 +689,7 @@ dlg:sppeachw.dll:732,dialog,sppeachw.dll,732,Warning,spec,"200x90, 6 controls"
 dlg:sppeachw.dll:733,dialog,sppeachw.dll,733,Maintain Item Prices - Filter Selection,spec,"360x150, 5 controls"
 dlg:sppeachw.dll:734,dialog,sppeachw.dll,734,Maintain Item Prices,built,crates/figtree-app/src/item_prices.rs from capture p-201
 dlg:sppeachw.dll:735,dialog,sppeachw.dll,735,Find Transactions,built,"crates/figtree-app/src/find_transactions.rs from capture p-261; searches the posted journal by date range, type, reference, party, account and amount"
-dlg:sppeachw.dll:736,dialog,sppeachw.dll,736,Split Transaction,spec,"364x189, 14 controls"
+dlg:sppeachw.dll:736,dialog,sppeachw.dll,736,Split Transaction,built,"capture p-545: Split Transaction grid (Account No., Description, Amount, Job), Add and Remove, Amount Distributed / Amount Remaining / Transaction Total, OK and Cancel. Built in crates/figtree-app/src/register.rs; a split posts one journal entry with a line per account and the register row then reads ""Split""."
 dlg:sppeachw.dll:740,dialog,sppeachw.dll,740,FRMprop,spec,"505x337, 85 controls"
 dlg:sppeachw.dll:80,dialog,sppeachw.dll,80,Maintain Company Information,built,crates/figtree-app/src/company_info.rs
 dlg:sppeachw.dll:800,dialog,sppeachw.dll,800,Select Employees - Filter Selection ,spec,"243x241, 28 controls"
@@ -716,7 +716,7 @@ dlg:sppeachw.dll:829,dialog,sppeachw.dll,829,Figtree,spec,"308x60, 5 controls"
 dlg:sppeachw.dll:836,dialog,sppeachw.dll,836,Select for Deposit,built,crates/figtree-app/src/deposit.rs from capture p-208
 dlg:sppeachw.dll:859,dialog,sppeachw.dll,859, Account Register,built,"crates/figtree-app/src/register.rs from capture p-206; read-only, running balance and Total"
 dlg:sppeachw.dll:860,dialog,sppeachw.dll,860,Manual Matching,spec,"380x260, 20 controls"
-dlg:sppeachw.dll:861,dialog,sppeachw.dll,861,Find,spec,capture p-565: same Find; no refusal.
+dlg:sppeachw.dll:861,dialog,sppeachw.dll,861,Find,built,"captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs"
 dlg:sppeachw.dll:862,dialog,sppeachw.dll,862,Clear Checks and Bank Credits,spec,"380x120, 16 controls"
 dlg:sppeachw.dll:863,dialog,sppeachw.dll,863,Build/Unbuild Assemblies,built,crates/figtree-app/src/assemblies.rs from capture p-322; posting derived
 dlg:sppeachw.dll:864,dialog,sppeachw.dll,864,Item Multi-Packs,spec,"307x263, 27 controls"
