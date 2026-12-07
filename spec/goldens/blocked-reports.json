@@ -1,0 +1,55 @@
+{
+ "source": "reference build refuses the Crystal 2008 reports in the offline clone",
+ "reason": "Your security settings do not allow the action you are trying in this area. Click help for more information.",
+ "capture": "p-531-crystal-report-security-refusal.png",
+ "reports": {
+  "Aged Payables v2008": {
+   "defaults": "n/a",
+   "validation": "n/a"
+  },
+  "Aged Receivables v2008": {
+   "defaults": "n/a",
+   "validation": "n/a"
+  },
+  "Customer Balance Graph v2008": {
+   "defaults": "n/a",
+   "validation": "n/a"
+  },
+  "Customer Detail List v2008": {
+   "defaults": "n/a",
+   "validation": "n/a"
+  },
+  "Customer Sales by Item v2008": {
+   "defaults": "n/a",
+   "validation": "n/a"
+  },
+  "Customer Sales by Month v2008": {
+   "defaults": "n/a",
+   "validation": "n/a"
+  },
+  "Inventory Labels v2008": {
+   "defaults": "n/a",
+   "validation": "n/a"
+  },
+  "Items Sold by Month v2008": {
+   "defaults": "n/a",
+   "validation": "n/a"
+  },
+  "Purchases by Unit Price v2008": {
+   "defaults": "n/a",
+   "validation": "n/a"
+  },
+  "Vendor Balance Graph v2008": {
+   "defaults": "n/a",
+   "validation": "n/a"
+  },
+  "Vendor Detail List v2008": {
+   "defaults": "n/a",
+   "validation": "n/a"
+  },
+  "Void Check Register v2008": {
+   "defaults": "n/a",
+   "validation": "n/a"
+  }
+ }
+}

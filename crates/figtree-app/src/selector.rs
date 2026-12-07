@@ -348,6 +348,8 @@ pub const CRYSTAL_TOOLBAR: [&str; 10] = [
 /// What the reference says when the Crystal Reports list is opened (p-383).
 pub const CRYSTAL_NOTICE: &str = "If you have recently upgraded or added new reports you may need to update some of your Crystal reports. Click Verify Crystal Reports on the Select a Report window to see if any of your reports need to be updated. Depending on the number of reports, this process may take several minutes.";
 pub const CRYSTAL_VERIFY: &str = "Verify Crystal Reports";
+/// What the reference answers when a v2008 report is displayed (p-531).
+pub const CRYSTAL_SECURITY_REFUSAL: &str = "Your security settings do not allow the action you are trying in this area. Click help for more information.";
 
 /// True when the reference greys this toolbar entry.
 pub fn entry_greyed(label: &str, group_list: bool) -> bool {

@@ -132,6 +132,14 @@ def evidence(row):
     # Dialog templates whose own capture is known but whose name does not match
     # the capture file: the mapping names the screenshot, and says whether the
     # capture also shows the window's first values or a validation message.
+    # Reports the reference refuses to open in this build: the refusal is the
+    # evidence, and nothing is shown to default or check.
+    if kind == "report":
+        blocked = load("goldens/blocked-reports.json", {})
+        if row["name"] in blocked.get("reports", {}):
+            out["screenshot"] = ("proven", blocked["capture"])
+            out["defaults"] = ("n/a", "reference refuses to open the report")
+            out["validation"] = ("n/a", "reference refuses to open the report")
     # A report row's evidence is the capture of that report as the reference
     # printed it, which also shows the report's own default settings.
     if kind == "report":

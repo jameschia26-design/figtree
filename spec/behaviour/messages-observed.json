@@ -43,6 +43,11 @@
    "text": "No tax was selected for the report.",
    "source": "p-474-pr-payroll-tax-report-no-tax-selected.png",
    "context": "Select a Report or Form > Payroll > Payroll Tax Report, Display, with no tax chosen"
+  },
+  {
+   "text": "Your security settings do not allow the action you are trying in this area. Click help for more information.",
+   "source": "p-531-crystal-report-security-refusal.png",
+   "context": "Select a Report or Form > Crystal Reports > any v2008 report > Display"
   }
  ]
 }

@@ -332,6 +332,20 @@ fn the_year_to_date_budget_and_last_year_statement_prints_seven_columns() {
 }
 
 #[test]
+fn a_crystal_report_answers_with_the_captured_security_refusal() {
+    // Capture p-531: the reference refuses every v2008 report in this build.
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("Crystal Reports"));
+    shell.select_report_for_test("Crystal Reports", "Aged Payables v2008");
+    let message = shell.display_selected_report_for_test();
+    assert_eq!(
+        message,
+        figtree_app::selector::CRYSTAL_SECURITY_REFUSAL,
+        "{message}"
+    );
+}
+
+#[test]
 fn reports_export_to_csv_and_pdf_in_the_temporary_folder_for_memory_companies() {
     let mut shell = Shell::default();
     shell.open_report_selector(Some("Financial Statements"));

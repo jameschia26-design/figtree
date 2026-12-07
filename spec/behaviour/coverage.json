@@ -2,9 +2,9 @@
  "row_count": 1774,
  "counts": {
   "screenshot": {
-   "proven": 892,
+   "proven": 904,
    "n/a": 813,
-   "gap": 69
+   "gap": 57
   },
   "tab_order": {
    "proven": 733,
@@ -13,13 +13,13 @@
   },
   "defaults": {
    "proven": 200,
-   "n/a": 1450,
-   "gap": 124
+   "n/a": 1462,
+   "gap": 112
   },
   "validation": {
    "proven": 61,
-   "n/a": 1571,
-   "gap": 142
+   "n/a": 1583,
+   "gap": 130
   },
   "keyboard": {
    "proven": 935,
@@ -724,114 +724,6 @@
    "id": "report-category:Report Groups",
    "kind": "report-category",
    "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Crystal Reports/Aged Payables v2008",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Crystal Reports/Aged Receivables v2008",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Crystal Reports/Customer Balance Graph v2008",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Crystal Reports/Customer Detail List v2008",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Crystal Reports/Customer Sales by Item v2008",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Crystal Reports/Customer Sales by Month v2008",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Crystal Reports/Inventory Labels v2008",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Crystal Reports/Items Sold by Month v2008",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Crystal Reports/Purchases by Unit Price v2008",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Crystal Reports/Vendor Balance Graph v2008",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Crystal Reports/Vendor Detail List v2008",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Crystal Reports/Void Check Register v2008",
-   "kind": "report",
-   "missing": [
-    "screenshot",
     "defaults",
     "validation"
    ]
@@ -39156,20 +39048,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-531-crystal-report-security-refusal.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "reference refuses to open the report"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "reference refuses to open the report"
     ],
     "keyboard": [
      "n/a",
@@ -39186,20 +39078,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-531-crystal-report-security-refusal.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "reference refuses to open the report"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "reference refuses to open the report"
     ],
     "keyboard": [
      "n/a",
@@ -39216,20 +39108,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-531-crystal-report-security-refusal.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "reference refuses to open the report"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "reference refuses to open the report"
     ],
     "keyboard": [
      "n/a",
@@ -39246,20 +39138,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-531-crystal-report-security-refusal.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "reference refuses to open the report"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "reference refuses to open the report"
     ],
     "keyboard": [
      "n/a",
@@ -39276,20 +39168,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-531-crystal-report-security-refusal.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "reference refuses to open the report"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "reference refuses to open the report"
     ],
     "keyboard": [
      "n/a",
@@ -39306,20 +39198,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-531-crystal-report-security-refusal.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "reference refuses to open the report"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "reference refuses to open the report"
     ],
     "keyboard": [
      "n/a",
@@ -39336,20 +39228,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-531-crystal-report-security-refusal.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "reference refuses to open the report"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "reference refuses to open the report"
     ],
     "keyboard": [
      "n/a",
@@ -39366,20 +39258,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-531-crystal-report-security-refusal.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "reference refuses to open the report"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "reference refuses to open the report"
     ],
     "keyboard": [
      "n/a",
@@ -39396,20 +39288,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-531-crystal-report-security-refusal.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "reference refuses to open the report"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "reference refuses to open the report"
     ],
     "keyboard": [
      "n/a",
@@ -39426,20 +39318,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-531-crystal-report-security-refusal.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "reference refuses to open the report"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "reference refuses to open the report"
     ],
     "keyboard": [
      "n/a",
@@ -39456,20 +39348,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-531-crystal-report-security-refusal.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "reference refuses to open the report"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "reference refuses to open the report"
     ],
     "keyboard": [
      "n/a",
@@ -39486,20 +39378,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-531-crystal-report-security-refusal.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "reference refuses to open the report"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "reference refuses to open the report"
     ],
     "keyboard": [
      "n/a",

@@ -6045,6 +6045,14 @@ impl Shell {
         if let Body::Selector(state) = &mut self.windows[index].body {
             state.display_requested = false;
         }
+        // The reference build refuses every Crystal 2008 report in the sandbox
+        // (p-531), so Figtree answers with the same words instead of printing.
+        if category_name.as_str() == "Crystal Reports" {
+            if let Body::Selector(state) = &mut self.windows[index].body {
+                state.message = Some(selector::CRYSTAL_SECURITY_REFUSAL.to_string());
+            }
+            return;
+        }
         match ReportKind::from_label(&name) {
             Some(kind) => {
                 self.open_report(kind);

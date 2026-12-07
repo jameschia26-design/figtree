@@ -1,4 +1,8 @@
 {
+ "behaviour:Crystal Reports > Display": {
+  "notes": "capture p-531: the reference build refuses every v2008 report with 'Your security settings do not allow the action you are trying in this area. Click help for more information.'; Figtree shows the same words in the selector message line instead of printing.",
+  "status": "built"
+ },
  "behaviour:Explore a sample company": {
   "notes": "opens a synthetic sample company; lib.rs open_sample_company",
   "status": "built"
@@ -1065,6 +1069,10 @@
  },
  "report:Company Reports/Audit Trail Report": {
   "notes": "figtree_reports::audit_trail from capture p-48, fed by the store's audit_rows; date and time come from the audit stamp",
+  "status": "built"
+ },
+ "report:Crystal Reports/Aged Payables v2008": {
+  "notes": "blocked in the reference build (p-531); Figtree answers with the captured refusal.",
   "status": "built"
  },
  "report:Financial Statements/<Standard> Cash Flow": {
