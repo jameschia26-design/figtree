@@ -431,3 +431,52 @@ fn the_payroll_wizard_opens_and_saves_through_the_company_file() {
         Some("202612345A")
     );
 }
+
+#[test]
+fn every_extracted_shortcut_is_advertised_on_its_menu_entry() {
+    // spec/menus/shortcuts.json: the accelerator the reference prints at the
+    // right of each menu entry.
+    let path =
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../spec/menus/shortcuts.json");
+    let raw = std::fs::read_to_string(path).expect("shortcuts");
+    let doc: serde_json::Value = serde_json::from_str(&raw).expect("json");
+    let wanted = doc["shortcuts"].as_object().expect("shortcuts map");
+    let menus = load_menus();
+    let mut found: std::collections::BTreeMap<String, String> = std::collections::BTreeMap::new();
+    fn walk(
+        items: &[MenuItem],
+        path: &str,
+        found: &mut std::collections::BTreeMap<String, String>,
+    ) {
+        for item in items {
+            let (label, keys) = match item.text.split_once('\t') {
+                Some((label, keys)) => (figtree_app::clean(label), Some(keys.to_string())),
+                None => (figtree_app::clean(&item.text), None),
+            };
+            let here = format!("{path}/{label}");
+            if let Some(keys) = keys {
+                found.insert(here.clone(), keys);
+            }
+            walk(&item.items, &here, found);
+        }
+    }
+    for top in &menus {
+        let (label, keys) = match top.text.split_once('\t') {
+            Some((label, keys)) => (figtree_app::clean(label), Some(keys.to_string())),
+            None => (figtree_app::clean(&top.text), None),
+        };
+        if let Some(keys) = keys {
+            found.insert(label.clone(), keys);
+        }
+        walk(&top.items, &label, &mut found);
+    }
+    let mut missing = Vec::new();
+    for (path, keys) in wanted {
+        let keys = keys.as_str().unwrap_or_default();
+        match found.get(path) {
+            Some(advertised) if advertised == keys => {}
+            other => missing.push(format!("{path}: want {keys}, got {other:?}")),
+        }
+    }
+    assert!(missing.is_empty(), "{missing:#?}");
+}

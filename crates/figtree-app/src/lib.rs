@@ -648,6 +648,42 @@ fn spec_text(rel: &str) -> Option<String> {
     std::fs::read_to_string(spec_path(rel)).ok()
 }
 
+/// Joins the accelerator table onto the menus, so every entry advertises the key
+/// combination `spec/menus/shortcuts.json` records for it.
+fn apply_shortcuts(menus: &mut [MenuItem]) {
+    let Some(raw) = spec_text("spec/menus/shortcuts.json") else {
+        return;
+    };
+    let Ok(doc) = serde_json::from_str::<serde_json::Value>(&raw) else {
+        return;
+    };
+    let Some(map) = doc.get("shortcuts").and_then(|value| value.as_object()) else {
+        return;
+    };
+    fn walk(items: &mut [MenuItem], path: &str, map: &serde_json::Map<String, serde_json::Value>) {
+        for item in items.iter_mut() {
+            let here = format!("{path}/{}", clean(&item.text));
+            if let Some(keys) = map.get(&here).and_then(|key| key.as_str()) {
+                if !item.text.contains('\t') {
+                    item.text = format!("{}\t{keys}", item.text);
+                }
+            }
+            if !item.items.is_empty() {
+                walk(&mut item.items, &here, map);
+            }
+        }
+    }
+    for top in menus.iter_mut() {
+        let here = clean(&top.text);
+        if let Some(keys) = map.get(&here).and_then(|key| key.as_str()) {
+            if !top.text.contains('\t') {
+                top.text = format!("{}\t{keys}", top.text);
+            }
+        }
+        walk(&mut top.items, &here, map);
+    }
+}
+
 /// Menus come from the transcribed capture spec when present, falling back to
 /// the raw resource extraction.
 pub fn load_menus() -> Vec<MenuItem> {
@@ -659,6 +695,8 @@ pub fn load_menus() -> Vec<MenuItem> {
                     .filter_map(|m| serde_json::from_value(m.clone()).ok())
                     .collect();
                 if !menus.is_empty() {
+                    let mut menus = menus;
+                    apply_shortcuts(&mut menus);
                     return menus;
                 }
             }
