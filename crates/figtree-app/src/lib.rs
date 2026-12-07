@@ -1158,6 +1158,10 @@ impl Shell {
     pub fn ui(&mut self, ctx: &egui::Context) {
         // Headless renders and the running app draw with the same theme.
         figtree_ui::theme::apply(ctx);
+        if !self.company_open {
+            self.ui_startup(ctx);
+            return;
+        }
         egui::TopBottomPanel::top("menubar").show(ctx, |ui| self.menu_bar(ui));
 
         egui::TopBottomPanel::bottom("status").show(ctx, |ui| {
@@ -5214,6 +5218,26 @@ impl Shell {
         String::new()
     }
 
+    /// The menus the startup screen shows, for tests (capture p-361).
+    pub fn startup_menus_for_test(&self) -> Vec<String> {
+        ["File", "Options", "Services", "Help"]
+            .iter()
+            .map(|label| (*label).to_string())
+            .collect()
+    }
+
+    /// The startup panel's own words, for tests.
+    pub fn startup_words_for_test(&self) -> Vec<String> {
+        vec![
+            "Figtree Accounting".to_string(),
+            STARTUP_OPEN.to_string(),
+            STARTUP_NEW.to_string(),
+            STARTUP_OTHER.to_string(),
+            STARTUP_SAMPLE.to_string(),
+            STARTUP_CONVERT.to_string(),
+        ]
+    }
+
     /// Presses the invoice window's List button, for tests.
     pub fn press_invoice_list_for_test(&mut self) {
         let mut index = None;
@@ -7262,11 +7286,69 @@ impl Shell {
         }
     }
 
+    /// The startup screen the shell shows with no company open: its own four
+    /// menus and the pick-a-company panel, nothing of the company window
+    /// (capture p-361).
+    fn ui_startup(&mut self, ctx: &egui::Context) {
+        egui::TopBottomPanel::top("startup-menubar").show(ctx, |ui| {
+            self.menu_bar_showing(ui, Some(&["File", "Options", "Services", "Help"]));
+        });
+        egui::CentralPanel::default().show(ctx, |ui| {
+            let _ = ui;
+        });
+        egui::Window::new("Figtree Accounting")
+            .collapsible(false)
+            .resizable(false)
+            .anchor(egui::Align2::CENTER_CENTER, egui::vec2(0.0, -40.0))
+            .show(ctx, |ui| {
+                let mut ask = None;
+                ui.heading("Figtree");
+                ui.label("Accounting");
+                ui.add_space(9.0);
+                if ui
+                    .add(egui::Button::new(STARTUP_OPEN).min_size(egui::vec2(268.0, 32.0)))
+                    .clicked()
+                {
+                    ask = Some(STARTUP_OPEN);
+                }
+                ui.add_space(6.0);
+                if ui
+                    .add(egui::Button::new(STARTUP_NEW).min_size(egui::vec2(268.0, 32.0)))
+                    .clicked()
+                {
+                    ask = Some(STARTUP_NEW);
+                }
+                ui.add_space(18.0);
+                ui.label(STARTUP_OTHER);
+                if ui.button(format!("\u{25b8} {STARTUP_SAMPLE}")).clicked() {
+                    self.open_sample_company();
+                }
+                if ui.button(format!("\u{25b8} {STARTUP_CONVERT}")).clicked() {
+                    self.status.message =
+                        "Converting from another accounting program is not built yet.".to_string();
+                }
+                if let Some(label) = ask {
+                    self.open_screen(label);
+                }
+            });
+    }
+
     fn menu_bar(&mut self, ui: &mut egui::Ui) {
+        self.menu_bar_showing(ui, None);
+    }
+
+    /// The menu bar, optionally showing only the menus the startup screen
+    /// carries (capture p-361).
+    fn menu_bar_showing(&mut self, ui: &mut egui::Ui, only: Option<&[&str]>) {
         egui::MenuBar::new().ui(ui, |ui| {
             let mut open: Option<(String, String)> = None;
             for top in &self.menus {
                 let label = clean(&top.text);
+                if let Some(only) = only {
+                    if !only.contains(&label.as_str()) {
+                        continue;
+                    }
+                }
                 let keyed = mnemonic_key(&label);
                 let alt = keyed
                     .map(|k| ui.input(|i| i.modifiers.alt && i.key_pressed(k)))

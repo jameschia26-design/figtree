@@ -133,3 +133,19 @@ fn render_every_screen() {
         println!("{name}: {:?}", shell.window_titles());
     }
 }
+
+/// The startup screen the shell shows with no company open (capture p-361).
+#[test]
+#[ignore]
+fn render_startup_screen() {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../out/screens");
+    std::fs::create_dir_all(&root).unwrap();
+    let mut shell = Shell::default();
+    shell.close_company_for_test();
+    let mut harness = egui_kittest::Harness::builder()
+        .with_size(egui::vec2(1024.0, 768.0))
+        .build_ui(|ui| shell.ui(ui.ctx()));
+    harness.run();
+    let image = harness.render().expect("render");
+    image.save(root.join("startup.png")).expect("save png");
+}

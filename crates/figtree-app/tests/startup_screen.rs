@@ -19,3 +19,24 @@ fn open_previous_company_says_when_there_is_none() {
         "There is no previous company to open."
     );
 }
+
+#[test]
+fn the_startup_screen_carries_only_its_own_four_menus() {
+    let mut shell = Shell::default();
+    shell.close_company_for_test();
+    assert_eq!(
+        shell.startup_menus_for_test(),
+        ["File", "Options", "Services", "Help"]
+    );
+    assert_eq!(
+        shell.startup_words_for_test(),
+        [
+            "Figtree Accounting",
+            "Open an existing company",
+            "Create a new company",
+            "Other Tasks:",
+            "Explore a sample company",
+            "Convert from another accounting program",
+        ]
+    );
+}
