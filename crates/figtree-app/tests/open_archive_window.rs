@@ -57,7 +57,7 @@ fn opening_an_archive_puts_the_shell_in_read_only() {
 
 #[test]
 fn an_open_archive_is_marked_read_only_on_the_status_line() {
-    let mut shell = Shell::default();
+    let shell = Shell::default();
     assert_eq!(shell.read_only_marker(), None);
     assert_eq!(shell.read_only_for_test(), false);
 }
