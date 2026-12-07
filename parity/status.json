@@ -3,6 +3,10 @@
   "notes": "asks This will close the current company, then lists the archives; read-only opening is a gap",
   "status": "built"
  },
+ "behaviour:Select Import/Export > Import": {
+  "notes": "opens the Import <template> window; import_csv reads Chart of Accounts and the customer/vendor lists, failing closed on an unknown account type",
+  "status": "built"
+ },
  "behaviour:Tasks > System > Post": {
   "notes": "greyed in the reference (capture 2026-12-07 Tasks > System submenu); the menu now greys it too, so nothing opens",
   "status": "built"

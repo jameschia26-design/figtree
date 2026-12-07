@@ -68,6 +68,8 @@ pub struct ImportExport {
     #[serde(skip)]
     pub export_requested: bool,
     #[serde(skip)]
+    pub import_requested: bool,
+    #[serde(skip)]
     pub message: Option<String>,
 }
 
@@ -127,6 +129,64 @@ pub fn export_csv(
     Ok(out)
 }
 
+/// Reads comma-separated text back in for the templates that export. The header
+/// row is ignored, a blank line is skipped, and any row that does not parse
+/// stops the whole import with its line number.
+pub fn import_csv(
+    db: &mut figtree_store::CompanyDb,
+    module: &str,
+    template: &str,
+    text: &str,
+) -> Result<usize, String> {
+    let mut lines = text.lines();
+    let _header = lines.next();
+    let mut imported = 0;
+    for (offset, line) in lines.enumerate() {
+        let line_number = offset + 2;
+        if line.trim().is_empty() {
+            continue;
+        }
+        let fields: Vec<&str> = line.split(',').map(str::trim).collect();
+        match (module, template) {
+            ("General Ledger", "Chart of Accounts") => {
+                let [number, description, kind] = fields.as_slice() else {
+                    return Err(format!("Line {line_number}: expected three columns."));
+                };
+                let Some(kind) = figtree_core::account::AccountType::from_name(kind) else {
+                    return Err(format!("Line {line_number}: unknown account type {kind}."));
+                };
+                let account = figtree_core::account::Chart::new_account(number, description, kind);
+                db.add_account(&account)
+                    .map_err(|error| error.to_string())?;
+                imported += 1;
+            }
+            ("Accounts Receivable", "Customer List") | ("Accounts Payable", "Vendor List") => {
+                let [id, name] = fields.as_slice() else {
+                    return Err(format!("Line {line_number}: expected two columns."));
+                };
+                let party = figtree_core::arap::Party {
+                    id: uuid::Uuid::parse_str(id).unwrap_or_else(|_| uuid::Uuid::new_v4()),
+                    ..figtree_core::arap::Party::new(name, figtree_core::arap::Terms::net(30))
+                };
+                let kind = if module == "Accounts Payable" {
+                    figtree_store::PartyKind::Vendor
+                } else {
+                    figtree_store::PartyKind::Customer
+                };
+                db.save_party(&figtree_store::PartyRecord {
+                    party,
+                    kind,
+                    inactive: false,
+                })
+                .map_err(|error| error.to_string())?;
+                imported += 1;
+            }
+            _ => return Err(format!("{template} cannot be imported yet.")),
+        }
+    }
+    Ok(imported)
+}
+
 pub fn draw_import_export(ui: &mut egui::Ui, window: &mut ImportExport) {
     for label in TOOLBAR {
         let _ = ui.button(label);
@@ -169,7 +229,7 @@ pub fn draw_import_export(ui: &mut egui::Ui, window: &mut ImportExport) {
             window.export_requested = true;
         }
         if ui.button("Import").clicked() {
-            window.message = Some("Import is not built yet.".to_string());
+            window.import_requested = true;
         }
     });
 }
@@ -199,6 +259,41 @@ mod tests {
         assert_eq!(window.module_name(), "Accounts Receivable");
         assert_eq!(window.template_name(), "Sales Journal");
         assert_eq!(window.description(), "Sales Transactions");
+    }
+
+    #[test]
+    fn a_chart_round_trips_through_export_and_import() {
+        let source = company();
+        let csv = export_csv(&source, "General Ledger", "Chart of Accounts").expect("csv");
+        let mut target = company();
+        let count =
+            import_csv(&mut target, "General Ledger", "Chart of Accounts", &csv).expect("import");
+        assert_eq!(count, source.chart().expect("chart").accounts().len());
+        assert_eq!(
+            target.chart().expect("chart").accounts().len(),
+            source.chart().expect("chart").accounts().len()
+        );
+    }
+
+    #[test]
+    fn an_unknown_account_type_stops_the_import() {
+        let mut db = company();
+        let text = "Account ID,Description,Type\n9900,Odd,Nonsense\n";
+        let error =
+            import_csv(&mut db, "General Ledger", "Chart of Accounts", text).expect_err("refused");
+        assert!(error.contains("unknown account type"), "{error}");
+    }
+
+    #[test]
+    fn a_customer_list_round_trips_through_export_and_import() {
+        let source = company();
+        let csv = export_csv(&source, "Accounts Receivable", "Customer List").expect("csv");
+        let mut target = company();
+        let count =
+            import_csv(&mut target, "Accounts Receivable", "Customer List", &csv).expect("import");
+        let before = source.parties().expect("parties").len();
+        assert_eq!(count, before);
+        assert_eq!(target.parties().expect("parties").len(), before);
     }
 
     #[test]

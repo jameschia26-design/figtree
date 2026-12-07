@@ -26,6 +26,14 @@ pub enum AccountType {
 }
 
 impl AccountType {
+    /// The type a name prints as, read back. Unknown names fail closed.
+    pub fn from_name(text: &str) -> Option<Self> {
+        Self::ALL
+            .iter()
+            .copied()
+            .find(|kind| format!("{kind:?}") == text.trim())
+    }
+
     pub const ALL: [AccountType; 18] = [
         Self::Cash,
         Self::AccountsReceivable,

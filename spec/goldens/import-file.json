@@ -1,0 +1,29 @@
+{
+ "id": "import-file",
+ "window": {
+  "title": "Import <template>",
+  "fields": [
+   "File name:"
+  ],
+  "buttons": [
+   "Import",
+   "Cancel"
+  ],
+  "messages": [
+   "<n> row(s) imported.",
+   "Line <n>: ..."
+  ]
+ },
+ "source": "help-derived (the reference opens the system file picker)",
+ "status": "built",
+ "help_derived": true,
+ "built_here": [
+  "Select Import/Export > Import opens this window",
+  "Chart of Accounts, Customer List and Vendor List read back in",
+  "an unknown account type stops the import with its line number"
+ ],
+ "gaps": [
+  "the reference uses the system file picker, not this window",
+  "no other template imports yet"
+ ]
+}

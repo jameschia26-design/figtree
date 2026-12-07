@@ -22,6 +22,7 @@ pub mod employee;
 pub mod entry;
 pub mod find_transactions;
 pub mod import_export;
+mod import_file;
 pub mod internet_setup;
 pub mod inventory_adjust;
 pub mod inventory_item;
@@ -268,6 +269,7 @@ enum Body {
     JournalList(Box<journal_list::JournalList>),
     Archive(Box<archive::ArchiveWindow>),
     OpenArchive(Box<open_archive::OpenArchive>),
+    ImportFile(Box<import_file::ImportFile>),
     NewCompany(Box<new_company::NewCompany>),
     OpenCompany(Box<open_company::OpenCompany>),
     ReportOptions(Box<report_options::ReportOptions>),
@@ -930,6 +932,7 @@ impl Shell {
                     Body::JournalList(list) => journal_list::draw_journal_list(ui, list),
                     Body::Archive(window) => archive::draw_archive(ui, window),
                     Body::OpenArchive(window) => open_archive::draw_open_archive(ui, window),
+                    Body::ImportFile(window) => import_file::draw_import_file(ui, window),
                     Body::NewCompany(wizard) => new_company::draw_new_company(ui, wizard),
                     Body::OpenCompany(window) => open_company::draw_open_company(ui, window),
                     Body::ReportOptions(window) => report_options::draw_options(ui, window),
@@ -1987,6 +1990,41 @@ impl Shell {
         });
         if let Some(index) = statement_save {
             self.save_statement_defaults(index);
+        }
+        let import_wanted = self.windows.iter().position(|window| match &window.body {
+            Body::ImportExport(window) => window.import_requested,
+            _ => false,
+        });
+        if let Some(index) = import_wanted {
+            let (module, template) = match &mut self.windows[index].body {
+                Body::ImportExport(window) => {
+                    window.import_requested = false;
+                    (
+                        window.module_name().to_string(),
+                        window.template_name().to_string(),
+                    )
+                }
+                _ => return,
+            };
+            let title = format!("Import {template}");
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                self.windows.push(OpenWindow {
+                    title: title.clone(),
+                    body: Body::ImportFile(Box::new(import_file::ImportFile {
+                        template: format!("{module}|{template}"),
+                        ..Default::default()
+                    })),
+                    open: true,
+                });
+            }
+            self.status.message = title;
+        }
+        let import_run = self.windows.iter().position(|window| match &window.body {
+            Body::ImportFile(window) => window.import_requested,
+            _ => false,
+        });
+        if let Some(index) = import_run {
+            self.run_csv_import(index);
         }
         let archive_open = self.windows.iter().position(|window| match &window.body {
             Body::OpenArchive(window) => window.ok_requested,
@@ -3254,6 +3292,47 @@ impl Shell {
     /// True while an archived company is open, for tests.
     pub fn read_only_for_test(&self) -> bool {
         self.read_only
+    }
+
+    /// Runs the import the Import window asked for, and reports what it read.
+    pub fn run_csv_import(&mut self, index: usize) {
+        let (module, template, path) = match &mut self.windows[index].body {
+            Body::ImportFile(window) => {
+                window.import_requested = false;
+                let (module, template) = window
+                    .template
+                    .split_once('|')
+                    .map(|(module, template)| (module.to_string(), template.to_string()))
+                    .unwrap_or_default();
+                (module, template, window.path.clone())
+            }
+            _ => return,
+        };
+        if path.trim().is_empty() {
+            if let Body::ImportFile(window) = &mut self.windows[index].body {
+                window.message = Some("Choose a file to import.".to_string());
+            }
+            return;
+        }
+        let text = match std::fs::read_to_string(path.trim()) {
+            Ok(text) => text,
+            Err(error) => {
+                if let Body::ImportFile(window) = &mut self.windows[index].body {
+                    window.message = Some(error.to_string());
+                }
+                return;
+            }
+        };
+        let result = import_export::import_csv(&mut self.db, &module, &template, &text);
+        if let Body::ImportFile(window) = &mut self.windows[index].body {
+            match result {
+                Ok(count) => {
+                    window.imported = count;
+                    window.message = Some(format!("{count} row(s) imported."));
+                }
+                Err(error) => window.message = Some(error),
+            }
+        }
     }
 
     /// Shows the Open Company picker, with the folder the program runs from.
