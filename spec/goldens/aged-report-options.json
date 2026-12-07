@@ -1,0 +1,65 @@
+{
+ "source": "Modify Report - Aged Receivables (and its payables twin), captured from the offline reference",
+ "captures": [
+  "p-218-aged-receivables-options.png",
+  "p-222-aged-payables-options.png"
+ ],
+ "titles": {
+  "receivables": "Modify Report - Aged Receivables",
+  "payables": "Modify Report - Aged Payables"
+ },
+ "groups": {
+  "Dates": [
+   "Date:",
+   "As of:"
+  ],
+  "Sorting and Summary": [
+   "Sort by:",
+   "Summarize report"
+  ],
+  "Other Options": [
+   "Columns",
+   "Fonts"
+  ],
+  "Filters": [
+   "Select a filter:",
+   "Select an option:",
+   "Filters on report:",
+   "Clear All Filters"
+  ]
+ },
+ "date_default": "This Period",
+ "sort_default": {
+  "receivables": "Customer ID",
+  "payables": "Vendor ID"
+ },
+ "filter_columns": [
+  "Filter",
+  "Set To"
+ ],
+ "filters_on_report": [
+  [
+   "Credit Memos",
+   "Yes"
+  ],
+  [
+   "Include Drop Shipments",
+   "Yes"
+  ]
+ ],
+ "buttons": [
+  "OK",
+  "Cancel",
+  "Help"
+ ],
+ "help_derived": [
+  "the full Select a filter lists beyond the seven names the capture shows",
+  "the Select an option panel and what each option offers",
+  "the other three Date choices"
+ ],
+ "gaps": [
+  "the Columns and Fonts editors",
+  "applying the filters to the report output"
+ ],
+ "posting": "none"
+}

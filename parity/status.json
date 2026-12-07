@@ -7,6 +7,10 @@
   "notes": "crates/figtree-app/src/about.rs from capture p-344; vendor name, web address and telephone removed",
   "status": "built"
  },
+ "dialog:aged-report-options": {
+  "notes": "crates/figtree-app/src/aged_options.rs from captures p-218 and p-222",
+  "status": "built"
+ },
  "dialog:archive-company": {
   "notes": "crates/figtree-app/src/archive.rs from capture p-358; opening archives read-only is a gap",
   "status": "built"

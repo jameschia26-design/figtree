@@ -5,6 +5,7 @@
 //! from `spec/dialogs.json`. Nothing here is hand-written where a spec exists.
 pub mod about;
 pub mod action_items;
+pub mod aged_options;
 pub mod archive;
 pub mod assemblies;
 pub mod auto_backup;
@@ -267,6 +268,7 @@ enum Body {
     NewCompany(Box<new_company::NewCompany>),
     OpenCompany(Box<open_company::OpenCompany>),
     ReportOptions(Box<report_options::ReportOptions>),
+    AgedOptions(Box<aged_options::AgedOptions>),
     CostCodes(Box<job_costs::CostCodesWindow>),
 }
 
@@ -920,6 +922,7 @@ impl Shell {
                     Body::NewCompany(wizard) => new_company::draw_new_company(ui, wizard),
                     Body::OpenCompany(window) => open_company::draw_open_company(ui, window),
                     Body::ReportOptions(window) => report_options::draw_options(ui, window),
+                    Body::AgedOptions(window) => aged_options::draw_aged_options(ui, window),
                     Body::CostCodes(window) => job_costs::draw_cost_codes(ui, window),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
@@ -4824,11 +4827,33 @@ impl Shell {
             };
             if let Some(report) = chosen {
                 let from = self.status.period.clone();
-                let window = report_options::ReportOptions::for_report(&report, &from, &from);
-                if !self.windows.iter().any(|w| w.title == report && w.open) {
+                let side = if report.contains("Aged Receiv") {
+                    Some(aged_options::Side::Receivable)
+                } else if report.contains("Aged Pay") {
+                    Some(aged_options::Side::Payable)
+                } else {
+                    None
+                };
+                // The aged reports open their own window (capture p-218).
+                let (title, body) = match side {
+                    Some(side) => {
+                        let window = aged_options::AgedOptions::new(side, &from);
+                        (
+                            side.title().to_string(),
+                            Body::AgedOptions(Box::new(window)),
+                        )
+                    }
+                    None => (
+                        report.clone(),
+                        Body::ReportOptions(Box::new(report_options::ReportOptions::for_report(
+                            &report, &from, &from,
+                        ))),
+                    ),
+                };
+                if !self.windows.iter().any(|w| w.title == title && w.open) {
                     self.windows.push(OpenWindow {
-                        title: report.clone(),
-                        body: Body::ReportOptions(Box::new(window)),
+                        title: title.clone(),
+                        body,
                         open: true,
                     });
                 }
