@@ -133,3 +133,23 @@ fn the_purchase_journal_window_opens_with_the_captured_defaults() {
         .unwrap_or_default();
     assert!(stored.contains("VEND-01"), "{stored}");
 }
+
+#[test]
+fn the_cash_disbursements_journal_opens_with_its_captured_filters() {
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("Accounts Payable"));
+    shell.select_report_for_test("Accounts Payable", "Cash Disbursements Journal");
+    shell.press_selector_options_for_test();
+    let filters = shell.modify_filters_for_test();
+    assert!(
+        filters.is_empty(),
+        "the reference opens this one with no filter set"
+    );
+    let title = shell.window_titles();
+    assert!(
+        title
+            .iter()
+            .any(|t| t == "Modify Report - Cash Disbursements Journal"),
+        "{title:?}"
+    );
+}

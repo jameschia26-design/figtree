@@ -40,6 +40,7 @@ pub enum Kind {
     GeneralLedger,
     CheckRegister,
     PurchaseJournal,
+    CashDisbursementsJournal,
 }
 
 impl Kind {
@@ -51,6 +52,7 @@ impl Kind {
             Self::GeneralLedger => "Modify Report - General Ledger",
             Self::CheckRegister => "Modify Report - Check Register",
             Self::PurchaseJournal => "Modify Report - Purchase Journal",
+            Self::CashDisbursementsJournal => "Modify Report - Cash Disbursements Journal",
         }
     }
 
@@ -73,6 +75,15 @@ impl Kind {
                 "Vendor ID",
                 "Vendor Type",
                 "Credit Memos",
+                "1099 Type",
+                "GL Account ID",
+            ],
+            Self::CashDisbursementsJournal => &[
+                "Cash Account ID",
+                "Check Number",
+                "Vendor ID",
+                "Vendor Name",
+                "Vendor Type",
                 "1099 Type",
                 "GL Account ID",
             ],
@@ -112,12 +123,24 @@ impl Kind {
                 "1099 Type",
                 "GL Account ID",
             ],
+            Self::CashDisbursementsJournal => &[
+                "Cash Account ID",
+                "Check Number",
+                "Vendor ID",
+                "Vendor Name",
+                "Vendor Type",
+                "1099 Type",
+                "GL Account ID",
+            ],
         }
     }
 
     /// The GL reports print "As of"; the journal registers print From and To.
     pub fn shows_range(self) -> bool {
-        matches!(self, Self::CheckRegister | Self::PurchaseJournal)
+        matches!(
+            self,
+            Self::CheckRegister | Self::PurchaseJournal | Self::CashDisbursementsJournal
+        )
     }
 
     /// The settings key each window's filters live under.
@@ -126,6 +149,7 @@ impl Kind {
             Self::TrialBalance | Self::ChartOfAccounts | Self::GeneralLedger => "report.filters.gl",
             Self::CheckRegister => "report.filters.check-register",
             Self::PurchaseJournal => "report.filters.purchase-journal",
+            Self::CashDisbursementsJournal => "report.filters.cash-disbursements",
         }
     }
 
@@ -139,7 +163,7 @@ impl Kind {
 
     /// Only the purchase journal carries the shorten-description tick.
     pub fn shows_shorten(self) -> bool {
-        self == Self::PurchaseJournal
+        matches!(self, Self::PurchaseJournal | Self::CashDisbursementsJournal)
     }
 
     pub fn shows_zero_amounts(self) -> bool {
@@ -156,6 +180,8 @@ impl Kind {
             Some(Self::TrialBalance)
         } else if name.contains("Chart of Accounts") {
             Some(Self::ChartOfAccounts)
+        } else if name.contains("Cash Disbursements Journal") {
+            Some(Self::CashDisbursementsJournal)
         } else if name.contains("Purchase Journal") {
             Some(Self::PurchaseJournal)
         } else if name.contains("Check Register") {

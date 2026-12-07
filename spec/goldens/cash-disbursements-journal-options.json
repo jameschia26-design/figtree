@@ -1,0 +1,49 @@
+{
+ "id": "modify-report-cash-disbursements-journal",
+ "window": "Modify Report - Cash Disbursements Journal",
+ "source": "capture p-229-cash-disbursements-journal-options.png",
+ "status": "built",
+ "captured": {
+  "title": "Modify Report - Cash Disbursements Journal",
+  "dates": [
+   "Date: This Period",
+   "From: Dec 1, 2026",
+   "To: Dec 31, 2026"
+  ],
+  "sorting_and_summary": [
+   "Sort by: Date",
+   "Summarize report"
+  ],
+  "filters": [
+   "Cash Account ID",
+   "Check Number",
+   "Vendor ID",
+   "Vendor Name",
+   "Vendor Type",
+   "1099 Type",
+   "GL Account ID"
+  ],
+  "ticks": [
+   "Shorten description"
+  ],
+  "filters_on_report": [],
+  "buttons": [
+   "OK",
+   "Cancel",
+   "Help",
+   "Clear All Filters"
+  ],
+  "other_options": [
+   "Columns",
+   "Fonts"
+  ]
+ },
+ "built_here": [
+  "the window with the captured range, filter names and shorten-description tick",
+  "OK stores the filters under report.filters.cash-disbursements"
+ ],
+ "gaps": [
+  "the journal output is the shared one",
+  "Columns and Fonts open nothing"
+ ]
+}
