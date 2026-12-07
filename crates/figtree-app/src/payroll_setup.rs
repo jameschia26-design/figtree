@@ -35,10 +35,55 @@ pub const HOME_BULLETS: [(&str, &str); 4] = [
 /// because the reference records it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum PayrollOption {
+    /// The reference's outsourced service; kept as a recorded choice only.
+    FullService,
     #[default]
     InHouse,
-    InHouseWithoutUpdates,
 }
+
+pub const SUB_HEADING: &str = "Payroll Options \u{2014} Do It Yourself In-House";
+pub const SUB_INTRO: &str =
+    "Choose between our two different Do It Yourself In-House payroll options.";
+pub const TAX_UPDATE: &str = "Tax Update Service";
+pub const TAX_UPDATE_NOTE: &str = "Run your own payroll while we update your payroll and tax information for you. This option includes:";
+pub const TAX_UPDATE_BULLETS: [&str; 2] = [
+    "Up-to-date tax formulas. This means less setup and ensures accurate tax calculations because we track tax changes for you.",
+    "Updated tax forms that are printable and signature-ready for filing.",
+];
+pub const ORDERED_LABEL: &str =
+    "I have already ordered Figtree Select Payroll or Figtree Simple Payroll";
+pub const REGISTER_NOW: &str = "Register Now";
+pub const SELF_SERVICE: &str = "Do It Yourself";
+pub const SELF_NOTE: &str =
+    "Enter all payroll information yourself. Choosing this option will require you to:";
+pub const SELF_BULLETS: [&str; 3] = [
+    "Keep track of changes to tax laws, limits, and calculations.",
+    "Manually enter and maintain all payroll tax formulas.",
+    "Manually complete your payroll tax forms.",
+];
+pub const OPTIONS_INTRO: &str = "Before you can begin setting up payroll, choose whether you want to use our Full Service Payroll solution or our Do It Yourself In-House payroll option.";
+pub const FULL_SERVICE: &str = "Full Service Payroll";
+pub const IN_HOUSE: &str = "Do It Yourself In-House";
+pub const ORDER_ONLINE: &str = "Order online now";
+pub const LEARN_MORE: &str = "Learn more";
+pub const FULL_SERVICE_NOTE: &str = "Figtree Managed Payroll is our full-service payroll solution. Experienced professionals process payroll for you. Simply approve your payroll online and we do the rest. This solution includes:";
+pub const FULL_SERVICE_BULLETS: [&str; 6] = [
+    "Accurate, on-time tax deposits & filings",
+    "Direct deposit",
+    "Penalty-free guarantee",
+    "Employee withholding calculations",
+    "Paycheck delivery, or print from your PC",
+    "Tax-form processing",
+];
+pub const IN_HOUSE_NOTE: &str =
+    "Select this option if you want to run payroll yourself. With this solution you can:";
+pub const IN_HOUSE_BULLETS: [&str; 4] = [
+    "Enter employee information",
+    "Calculate payroll tax withholdings",
+    "Print paychecks",
+    "Run payroll reports",
+];
+pub const IN_HOUSE_CLOSING: &str = "You can choose to have us update your tax calculations (including formulas, regulatory changes, and limits) and provide you with tax forms. Plus, you can add direct deposit and e-filing for tax forms, including IR8As.";
 
 /// Everything the wizard collects. Defaults are Singapore's published figures
 /// for the current year, and every one of them is editable.
@@ -100,8 +145,8 @@ impl PayrollSettings {
             (
                 "payroll.option".into(),
                 match self.option {
+                    PayrollOption::FullService => "full-service",
                     PayrollOption::InHouse => "in-house",
-                    PayrollOption::InHouseWithoutUpdates => "in-house-without-updates",
                 }
                 .into(),
             ),
@@ -128,8 +173,8 @@ impl PayrollSettings {
                 "payroll.uen" => self.uen = value.clone(),
                 "payroll.cpf_submission_no" => self.cpf_submission_no = value.clone(),
                 "payroll.option" => {
-                    self.option = if value == "in-house-without-updates" {
-                        PayrollOption::InHouseWithoutUpdates
+                    self.option = if value == "full-service" {
+                        PayrollOption::FullService
                     } else {
                         PayrollOption::InHouse
                     }
@@ -150,6 +195,10 @@ impl PayrollSettings {
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Wizard {
     pub step: usize,
+    /// The Payroll Options step has a second page once In-House is chosen
+    /// (capture p-394).
+    pub options_detail: bool,
+    pub ordered_service: bool,
     /// The pay period the rates are checked against.
     pub period: (i32, u32),
     pub settings: PayrollSettings,
@@ -176,6 +225,12 @@ impl Wizard {
             return;
         }
         self.error = None;
+        if self.step == 1 && !self.options_detail && self.settings.option == PayrollOption::InHouse
+        {
+            self.options_detail = true;
+            return;
+        }
+        self.options_detail = false;
         if self.step + 1 < STEPS.len() {
             self.step += 1;
         }
@@ -183,6 +238,16 @@ impl Wizard {
 
     pub fn back(&mut self) {
         self.error = None;
+        if self.step == 2 && self.settings.option == PayrollOption::InHouse {
+            // Company Information backs onto the In-House options page.
+            self.step = 1;
+            self.options_detail = true;
+            return;
+        }
+        if self.step == 1 && self.options_detail {
+            self.options_detail = false;
+            return;
+        }
         self.step = self.step.saturating_sub(1);
     }
 
@@ -281,10 +346,65 @@ pub fn draw_wizard(ui: &mut egui::Ui, wizard: &mut Wizard) {
                     ui.add_space(6.0);
                     ui.label("Click Next to begin setting up the payroll options for your company.");
                 }
+                1 if wizard.options_detail => {
+                    ui.heading(SUB_HEADING);
+                    ui.label(SUB_INTRO);
+                    ui.add_space(6.0);
+                    ui.radio_value(
+                        &mut wizard.settings.option,
+                        PayrollOption::InHouse,
+                        TAX_UPDATE,
+                    );
+                    let _ = ui.link(ORDER_ONLINE);
+                    let _ = ui.link(LEARN_MORE);
+                    ui.label(TAX_UPDATE_NOTE);
+                    for line in TAX_UPDATE_BULLETS {
+                        ui.label(format!("\u{2022}  {line}"));
+                    }
+                    ui.checkbox(&mut wizard.ordered_service, ORDERED_LABEL);
+                    let _ = ui.button(REGISTER_NOW);
+                    ui.add_space(6.0);
+                    ui.radio_value(
+                        &mut wizard.settings.option,
+                        PayrollOption::InHouse,
+                        SELF_SERVICE,
+                    );
+                    let _ = ui.link(LEARN_MORE);
+                    ui.label(SELF_NOTE);
+                    for line in SELF_BULLETS {
+                        ui.label(format!("\u{2022}  {line}"));
+                    }
+                }
                 1 => {
-                    ui.label("Payroll Options");
-                    ui.radio_value(&mut wizard.settings.option, PayrollOption::InHouse, "Do It Yourself In-House");
-                    ui.radio_value(&mut wizard.settings.option, PayrollOption::InHouseWithoutUpdates, "Do It Yourself");
+                    // The reference's Payroll Options page (capture p-393).
+                    // Its telephone number is vendor detail we do not ship.
+                    ui.heading("Payroll Options");
+                    ui.label(OPTIONS_INTRO);
+                    ui.add_space(6.0);
+                    ui.radio_value(
+                        &mut wizard.settings.option,
+                        PayrollOption::FullService,
+                        FULL_SERVICE,
+                    );
+                    let _ = ui.link(ORDER_ONLINE);
+                    let _ = ui.link(LEARN_MORE);
+                    ui.label(FULL_SERVICE_NOTE);
+                    for line in FULL_SERVICE_BULLETS {
+                        ui.label(format!("\u{2022}  {line}"));
+                    }
+                    ui.add_space(6.0);
+                    ui.radio_value(
+                        &mut wizard.settings.option,
+                        PayrollOption::InHouse,
+                        IN_HOUSE,
+                    );
+                    let _ = ui.link(LEARN_MORE);
+                    ui.label(IN_HOUSE_NOTE);
+                    for line in IN_HOUSE_BULLETS {
+                        ui.label(format!("\u{2022}  {line}"));
+                    }
+                    ui.add_space(6.0);
+                    ui.label(IN_HOUSE_CLOSING);
                 }
                 2 => {
                     ui.label("Company Information");
@@ -347,6 +467,25 @@ pub fn draw_wizard(ui: &mut egui::Ui, wizard: &mut Wizard) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_options_step_has_the_reference_s_second_page() {
+        let mut wizard = Wizard::new();
+        wizard.step = 1;
+        wizard.settings.option = PayrollOption::InHouse;
+        wizard.next();
+        assert_eq!(wizard.step, 1);
+        assert!(wizard.options_detail);
+        wizard.next();
+        assert_eq!(wizard.step, 2);
+        assert!(!wizard.options_detail);
+        wizard.back();
+        assert_eq!(wizard.step, 1);
+        assert!(wizard.options_detail);
+        wizard.back();
+        assert_eq!(wizard.step, 1);
+        assert!(!wizard.options_detail);
+    }
 
     #[test]
     fn the_wizard_keeps_the_reference_steps() {
