@@ -407,6 +407,7 @@ pub enum ReportKind {
     AssemblyList,
     BillOfMaterialsReport,
     ComponentUseList,
+    AssembliesAdjustmentJournal,
     FindTransactionsReport,
     JobMasterFileList,
     JobRegister,
@@ -561,6 +562,7 @@ impl ReportKind {
             Self::AssemblyList => "Assembly List",
             Self::BillOfMaterialsReport => "Bill of Materials Report",
             Self::ComponentUseList => "Component Use List",
+            Self::AssembliesAdjustmentJournal => "Assemblies Adjustment Journal",
             Self::FindTransactionsReport => "Find Transactions Report",
             Self::JobMasterFileList => "Job Master File List",
             Self::JobRegister => "Job Register",
@@ -680,6 +682,8 @@ impl ReportKind {
             Some(Self::BillOfMaterialsReport)
         } else if l == "component use list" {
             Some(Self::ComponentUseList)
+        } else if l == "assemblies adjustment journal" {
+            Some(Self::AssembliesAdjustmentJournal)
         } else if l == "find transactions report" {
             Some(Self::FindTransactionsReport)
         } else if l == "job master file list" {
@@ -1737,6 +1741,33 @@ impl Shell {
         let _ = self
             .db
             .set_setting(&format!("item.{item}.gl_cost_of_sales"), account);
+    }
+
+    /// Sets an item's GL inventory account, as Maintain Inventory Items would.
+    pub fn set_item_inventory_account_for_test(&mut self, item: &str, account: &str) {
+        let _ = self
+            .db
+            .set_setting(&format!("item.{item}.gl_inventory"), account);
+    }
+
+    /// Sets an item's quantity on hand, as a posting would.
+    pub fn set_item_on_hand_for_test(&mut self, item: &str, units: i64) {
+        let _ = self.db.save_item_move(&figtree_store::subledger::ItemMove {
+            item: item.to_string(),
+            date: "2026-12-01".to_string(),
+            kind: figtree_store::subledger::MoveKind::Receipt,
+            qty: figtree_core::inventory::Qty::from_thousandths(units * 1000),
+            cost: figtree_core::money::Cents::ZERO,
+            lot: None,
+        });
+    }
+
+    /// An item's quantity on hand, for tests.
+    pub fn item_on_hand_for_test(&self, item: &str) -> i64 {
+        self.db
+            .item(item)
+            .map(|item| item.on_hand.thousandths() / 1000)
+            .unwrap_or(0)
     }
 
     /// Sets an item's last unit cost, as Maintain Inventory Items would.
@@ -3333,23 +3364,144 @@ impl Shell {
     /// Checks the build and keeps it in the company's settings. The stock moves
     /// themselves land once the build is posted; the window refuses a build the
     /// components cannot cover.
+    /// Build/Unbuild posts its journal: the assembly takes the components'
+    /// cost, each component gives up its own (capture p-478). Quantities move
+    /// with the same transaction, and a refused account writes nothing.
+    fn post_assembly(&mut self, form: &assemblies::AssemblyForm) -> Result<(), String> {
+        let assembly = form.item_id.trim().to_string();
+        let units = form.quantity().thousandths();
+        let cost_of = |id: &str| {
+            self.db
+                .setting(&format!("item.{id}.last_unit_cost"))
+                .ok()
+                .flatten()
+                .and_then(|text| figtree_core::money::Cents::from_str_amount(&text).ok())
+                .unwrap_or(figtree_core::money::Cents::ZERO)
+        };
+        let account_of = |db: &figtree_store::CompanyDb, id: &str| {
+            db.setting(&format!("item.{id}.gl_inventory"))
+                .ok()
+                .flatten()
+                .unwrap_or_default()
+        };
+        let mut lines = Vec::new();
+        let mut moved: Vec<(String, i64, i64)> = Vec::new();
+        let mut total = 0i64;
+        for component in &form.components {
+            let account = account_of(&self.db, &component.item);
+            if account.trim().is_empty() {
+                return Err(format!(
+                    "There is no GL Inventory account for {}.",
+                    component.item
+                ));
+            }
+            let amount =
+                cost_of(&component.item).cents() * component.per_build.thousandths() * units
+                    / 1_000_000;
+            total += amount;
+            moved.push((
+                component.item.clone(),
+                component.per_build.thousandths(),
+                amount,
+            ));
+            lines.push(assemblies::BuildLine {
+                account,
+                description: component.description.clone(),
+                debit: figtree_core::money::Cents::from_cents(amount),
+                credit: figtree_core::money::Cents::ZERO,
+            });
+        }
+        let assembly_account = account_of(&self.db, &assembly);
+        if assembly_account.trim().is_empty() {
+            return Err(format!("There is no GL Inventory account for {assembly}."));
+        }
+        lines.push(assemblies::BuildLine {
+            account: assembly_account,
+            description: form.description.clone(),
+            debit: figtree_core::money::Cents::ZERO,
+            credit: figtree_core::money::Cents::from_cents(total),
+        });
+        if form.action == assemblies::Action::Unbuild {
+            for line in &mut lines {
+                std::mem::swap(&mut line.debit, &mut line.credit);
+            }
+        }
+        lines.reverse();
+        let record = assemblies::BuildRecord {
+            date: form.date.clone(),
+            reference: form.reference.clone(),
+            assembly: assembly.clone(),
+            action: match form.action {
+                assemblies::Action::Build => "Build".to_string(),
+                assemblies::Action::Unbuild => "Unbuild".to_string(),
+            },
+            quantity: form.quantity().to_string(),
+            lines,
+        };
+        assemblies::BuildRecord::keep(&self.db, &record)?;
+        let sign = if form.action == assemblies::Action::Build {
+            1
+        } else {
+            -1
+        };
+        // Stock moves as item moves, the same way a sale issues and a bill
+        // receives, so every report sees them.
+        let date = figtree_core::arap::Date::parse(&form.date)
+            .map_err(|_| "You must enter a valid date.".to_string())?;
+        let date_text = format!("{:04}-{:02}-{:02}", date.year, date.month, date.day);
+        for (component, per_build, amount) in &moved {
+            let unit_thousandths = per_build * units / 1000;
+            let move_kind = if sign > 0 {
+                figtree_store::subledger::MoveKind::Issue
+            } else {
+                figtree_store::subledger::MoveKind::Receipt
+            };
+            self.db
+                .save_item_move(&figtree_store::subledger::ItemMove {
+                    item: component.clone(),
+                    date: date_text.clone(),
+                    kind: move_kind,
+                    qty: figtree_core::inventory::Qty::from_thousandths(unit_thousandths),
+                    cost: figtree_core::money::Cents::from_cents(*amount),
+                    lot: None,
+                })
+                .map_err(|error| error.to_string())?;
+        }
+        let assembly_kind = if sign > 0 {
+            figtree_store::subledger::MoveKind::Receipt
+        } else {
+            figtree_store::subledger::MoveKind::Issue
+        };
+        self.db
+            .save_item_move(&figtree_store::subledger::ItemMove {
+                item: assembly,
+                date: date_text,
+                kind: assembly_kind,
+                qty: figtree_core::inventory::Qty::from_thousandths(units),
+                cost: figtree_core::money::Cents::from_cents(total),
+                lot: None,
+            })
+            .map_err(|error| error.to_string())?;
+        Ok(())
+    }
+
     pub fn save_assembly(&mut self, index: usize) {
-        let message = match &mut self.windows[index].body {
-            Body::Assemblies(form) => {
-                form.save_requested = false;
+        let typed = match &self.windows[index].body {
+            Body::Assemblies(form) => Some(form.clone()),
+            _ => None,
+        };
+        let message = match typed {
+            Some(mut form) => {
+                form.load_bill_of_materials(&self.db);
                 match form.check() {
-                    Ok(()) => {
-                        let key = format!("assembly.build.{}", form.item_id.trim());
-                        let text = serde_json::to_string(&form.action).unwrap_or_default();
-                        let saved = self.db.set_setting(&key, &text).err();
-                        saved.map(|error| error.to_string())
-                    }
+                    Ok(()) => self.post_assembly(&form).err(),
                     Err(refusal) => Some(refusal),
                 }
             }
-            _ => None,
+            None => None,
         };
         if let Body::Assemblies(form) = &mut self.windows[index].body {
+            form.save_requested = false;
             form.message = message;
         }
     }
@@ -3384,6 +3536,15 @@ impl Shell {
 
     /// Types a build into the open window and saves it, for tests.
     pub fn build_assembly_for_test(&mut self, item: &str, qty: &str) -> String {
+        self.assembly_for_test(item, qty, assemblies::Action::Build)
+    }
+
+    /// Unbuilds instead of builds, for tests.
+    pub fn unbuild_assembly_for_test(&mut self, item: &str, qty: &str) -> String {
+        self.assembly_for_test(item, qty, assemblies::Action::Unbuild)
+    }
+
+    fn assembly_for_test(&mut self, item: &str, qty: &str, action: assemblies::Action) -> String {
         let index = self
             .windows
             .iter()
@@ -3394,6 +3555,7 @@ impl Shell {
         if let Body::Assemblies(form) = &mut self.windows[index].body {
             form.item_id = item.to_string();
             form.qty = qty.to_string();
+            form.action = action;
             form.save_requested = true;
         }
         self.save_assembly(index);
@@ -9998,6 +10160,36 @@ impl Shell {
                 let mut rows = self.bom_lines();
                 rows.sort_by(|a, b| (&a.item, &a.assembly).cmp(&(&b.item, &b.assembly)));
                 Ok(figtree_reports::lists::component_use_list(&company, &rows))
+            }
+
+            ReportKind::AssembliesAdjustmentJournal => {
+                let company = self.db.company_name().unwrap_or_default();
+                let mut rows = Vec::new();
+                for record in assemblies::BuildRecord::all(&self.db) {
+                    let in_period = figtree_core::arap::Date::parse(&record.date)
+                        .map(|date| date.year == year && date.month == month)
+                        .unwrap_or(false);
+                    if !in_period {
+                        continue;
+                    }
+                    for line in &record.lines {
+                        rows.push(figtree_reports::lists::BuildRow {
+                            date: record.date.clone(),
+                            account: line.account.clone(),
+                            reference: record.reference.clone(),
+                            description: line.description.clone(),
+                            debit: line.debit,
+                            credit: line.credit,
+                            action: record.action.clone(),
+                            assembly_qty: record.quantity.clone(),
+                        });
+                    }
+                }
+                Ok(figtree_reports::lists::assemblies_adjustment_journal(
+                    &company,
+                    &for_period,
+                    &rows,
+                ))
             }
 
             ReportKind::CostOfGoodsJournal => {

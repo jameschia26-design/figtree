@@ -1259,6 +1259,10 @@
     "notes": "capture p-430: balance sheet accounts with last year, current balance, debit and credit adjustments, ending balance and reference; filter sentence above the table.",
     "status": "built"
   },
+  "report:Inventory/Assemblies Adjustment Journal": {
+    "notes": "capture p-478: Date, GL Acct ID, Reference, Line Description, Debit, Credit, Action and Assembly Qty per journal line, the Detail Format filter sentence and \"This report contains no data.\" when nothing is posted. A Build posts one journal: assembly inventory debited with the components' cost, each component's GL Inventory account credited; Unbuild swaps the sides. Stock moves as item moves in the same save.",
+    "status": "built"
+  },
   "report:Inventory/Assembly List": {
     "notes": "capture p-479: one row per component with Assembly ID, description, Component ID, description and Qty Needed; empty prints \"This report contains no data.\" Read from the bill of materials kept with each item (capture p-541).",
     "status": "built"

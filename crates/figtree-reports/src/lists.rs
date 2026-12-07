@@ -2448,3 +2448,96 @@ pub fn component_use_list(company: &str, rows: &[BomLine]) -> Report {
     }
     report
 }
+
+/// One row of the Assemblies Adjustment Journal (capture p-478).
+pub struct BuildRow {
+    pub date: String,
+    pub account: String,
+    pub reference: String,
+    pub description: String,
+    pub debit: Cents,
+    pub credit: Cents,
+    pub action: String,
+    pub assembly_qty: String,
+}
+
+/// `Assemblies Adjustment Journal` (capture p-478).
+pub fn assemblies_adjustment_journal(company: &str, period: &str, rows: &[BuildRow]) -> Report {
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Assemblies Adjustment Journal".into(),
+            period.to_string(),
+        ],
+        vec![
+            Column {
+                title: "Date".into(),
+                width: 10,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "GL Acct ID".into(),
+                width: 10,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Reference".into(),
+                width: 11,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Line Description".into(),
+                width: 22,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Debit Amount".into(),
+                width: 12,
+                align: Align::Right,
+                money: true,
+            },
+            Column {
+                title: "Credit Amount".into(),
+                width: 12,
+                align: Align::Right,
+                money: true,
+            },
+            Column {
+                title: "Action".into(),
+                width: 9,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Assembly Qty".into(),
+                width: 12,
+                align: Align::Right,
+                money: false,
+            },
+        ],
+    );
+    report.titles.push(
+        "Filter Criteria includes: Report order is by Date. Report is printed in Detail Format."
+            .into(),
+    );
+    for row in rows {
+        report.row(vec![
+            Cell::text(row.date.clone()),
+            Cell::text(row.account.clone()),
+            Cell::text(row.reference.clone()),
+            Cell::text(row.description.clone()),
+            Cell::amount(row.debit),
+            Cell::amount(row.credit),
+            Cell::text(row.action.clone()),
+            Cell::text(row.assembly_qty.clone()),
+        ]);
+    }
+    if rows.is_empty() {
+        report.note = Some("This report contains no data.".into());
+    }
+    report
+}

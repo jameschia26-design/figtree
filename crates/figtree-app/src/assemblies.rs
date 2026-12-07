@@ -123,10 +123,13 @@ impl AssemblyForm {
                 }
             })
             .collect();
-        self.description = db
-            .item(&assembly)
-            .map(|item| item.description)
+        let item = db.item(&assembly).ok();
+        self.description = item
+            .as_ref()
+            .map(|item| item.description.clone())
             .unwrap_or_default();
+        self.qty_on_hand = item.as_ref().map(|item| item.on_hand).unwrap_or(Qty::ZERO);
+        self.qty_available = self.qty_on_hand;
         self.loaded_for = assembly;
     }
 
@@ -395,5 +398,49 @@ impl BillOfMaterials {
             .collect();
         out.sort_by(|a, b| a.assembly.cmp(&b.assembly));
         out
+    }
+}
+
+/// One journal line a build or unbuild posts.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct BuildLine {
+    pub account: String,
+    pub description: String,
+    pub debit: figtree_core::money::Cents,
+    pub credit: figtree_core::money::Cents,
+}
+
+/// A build or unbuild that has been posted, the way the Assemblies Adjustment
+/// Journal prints it (capture p-478).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct BuildRecord {
+    pub date: String,
+    pub reference: String,
+    pub assembly: String,
+    pub action: String,
+    pub quantity: String,
+    pub lines: Vec<BuildLine>,
+}
+
+/// Setting that keeps every posted build.
+pub const BUILDS_KEY: &str = "assembly.builds";
+
+impl BuildRecord {
+    /// Every posted build, oldest first.
+    pub fn all(db: &figtree_store::CompanyDb) -> Vec<Self> {
+        db.setting(BUILDS_KEY)
+            .ok()
+            .flatten()
+            .and_then(|text| serde_json::from_str(&text).ok())
+            .unwrap_or_default()
+    }
+
+    /// Adds one build to the list kept on file.
+    pub fn keep(db: &figtree_store::CompanyDb, record: &Self) -> Result<(), String> {
+        let mut all = Self::all(db);
+        all.push(record.clone());
+        let text = serde_json::to_string(&all).map_err(|error| error.to_string())?;
+        db.set_setting(BUILDS_KEY, &text)
+            .map_err(|error| error.to_string())
     }
 }
