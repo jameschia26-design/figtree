@@ -2541,3 +2541,238 @@ pub fn assemblies_adjustment_journal(company: &str, period: &str, rows: &[BuildR
     }
     report
 }
+
+/// One counted item on the Physical Inventory List (capture p-494).
+#[derive(Debug, Clone, serde::Deserialize)]
+pub struct CountRow {
+    pub item: String,
+    pub description: String,
+    pub stocking_unit: String,
+    pub location: String,
+    pub count: i64,
+    pub by: String,
+}
+
+/// `Physical Inventory List` (capture p-494).
+pub fn physical_inventory_list(company: &str, as_of: &str, rows: &[CountRow]) -> Report {
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Physical Inventory List".into(),
+            format!("As of {as_of}"),
+        ],
+        vec![
+            Column {
+                title: "Item ID".into(),
+                width: 24,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Item Description".into(),
+                width: 27,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Stocking UM".into(),
+                width: 14,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Location".into(),
+                width: 13,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Count".into(),
+                width: 13,
+                align: Align::Right,
+                money: false,
+            },
+            Column {
+                title: "By".into(),
+                width: 13,
+                align: Align::Left,
+                money: false,
+            },
+        ],
+    );
+    report.titles.push(
+        "Filter Criteria includes: 1) Stock/Assembly/Serialized. Report order is by ID. Report is printed with shortened descriptions."
+            .into(),
+    );
+    report.left_titles = vec![3];
+    for row in rows {
+        report.row(vec![
+            Cell::text(row.item.clone()),
+            Cell::text(row.description.clone()),
+            Cell::text(row.stocking_unit.clone()),
+            Cell::text(row.location.clone()),
+            Cell::text(qty_text(row.count)),
+            Cell::text(row.by.clone()),
+        ]);
+    }
+    if rows.is_empty() {
+        report.note = Some("This report contains no data.".into());
+    }
+    report
+}
+
+/// One serial number movement (capture p-495).
+#[derive(Debug, Clone, serde::Deserialize)]
+pub struct SerialRow {
+    pub item: String,
+    pub description: String,
+    pub serial: String,
+    pub status: String,
+    pub cost: Cents,
+    pub transaction: String,
+    pub reference: String,
+    pub date: String,
+}
+
+/// `Serial Number History Report` (capture p-495).
+pub fn serial_number_history(company: &str, rows: &[SerialRow]) -> Report {
+    let mut report = Report::new(
+        vec![company.to_string(), "Serial Number History Report".into()],
+        vec![
+            Column {
+                title: "Item ID\nItem Description".into(),
+                width: 18,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Serial Number".into(),
+                width: 15,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Serial Number Status".into(),
+                width: 20,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Item Cost".into(),
+                width: 12,
+                align: Align::Right,
+                money: true,
+            },
+            Column {
+                title: "Transaction".into(),
+                width: 14,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Transaction Reference Number".into(),
+                width: 28,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Transaction Date".into(),
+                width: 16,
+                align: Align::Left,
+                money: false,
+            },
+        ],
+    );
+    report
+        .titles
+        .push("Filter Criteria includes: Report order is by Item ID.".into());
+    for row in rows {
+        report.row(vec![
+            Cell::text(format!("{}\n{}", row.item, row.description)),
+            Cell::text(row.serial.clone()),
+            Cell::text(row.status.clone()),
+            Cell::amount(row.cost),
+            Cell::text(row.transaction.clone()),
+            Cell::text(row.reference.clone()),
+            Cell::text(row.date.clone()),
+        ]);
+    }
+    if rows.is_empty() {
+        report.note = Some("This report contains no data.".into());
+    }
+    report
+}
+
+/// One shipped order (capture p-496).
+#[derive(Debug, Clone, serde::Deserialize)]
+pub struct ShipmentRow {
+    pub number: String,
+    pub shipped_date: String,
+    pub status: String,
+    pub ship_to: String,
+    pub total: Cents,
+    pub shipping_only: Cents,
+}
+
+/// `Shipment Register` (capture p-496). It prints no empty notice.
+pub fn shipment_register(company: &str, period: &str, rows: &[ShipmentRow]) -> Report {
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Shipment Register".into(),
+            period.to_string(),
+        ],
+        vec![
+            Column {
+                title: "Shipment No.".into(),
+                width: 15,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Shipped Date".into(),
+                width: 14,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Shipment Status".into(),
+                width: 16,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Ship To Name".into(),
+                width: 26,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Total".into(),
+                width: 13,
+                align: Align::Right,
+                money: true,
+            },
+            Column {
+                title: "Shipping Only Total".into(),
+                width: 15,
+                align: Align::Right,
+                money: true,
+            },
+        ],
+    );
+    report
+        .titles
+        .push("Filter Criteria includes: Report order is by Shipment Number.".into());
+    for row in rows {
+        report.row(vec![
+            Cell::text(row.number.clone()),
+            Cell::text(row.shipped_date.clone()),
+            Cell::text(row.status.clone()),
+            Cell::text(row.ship_to.clone()),
+            Cell::amount(row.total),
+            Cell::amount(row.shipping_only),
+        ]);
+    }
+    report
+}

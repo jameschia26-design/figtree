@@ -429,6 +429,9 @@ pub enum ReportKind {
     BillOfMaterialsReport,
     ComponentUseList,
     AssembliesAdjustmentJournal,
+    PhysicalInventoryList,
+    SerialNumberHistory,
+    ShipmentRegister,
     FindTransactionsReport,
     JobMasterFileList,
     JobRegister,
@@ -584,6 +587,9 @@ impl ReportKind {
             Self::BillOfMaterialsReport => "Bill of Materials Report",
             Self::ComponentUseList => "Component Use List",
             Self::AssembliesAdjustmentJournal => "Assemblies Adjustment Journal",
+            Self::PhysicalInventoryList => "Physical Inventory List",
+            Self::SerialNumberHistory => "Serial Number History Report",
+            Self::ShipmentRegister => "Shipment Register",
             Self::FindTransactionsReport => "Find Transactions Report",
             Self::JobMasterFileList => "Job Master File List",
             Self::JobRegister => "Job Register",
@@ -705,6 +711,12 @@ impl ReportKind {
             Some(Self::ComponentUseList)
         } else if l == "assemblies adjustment journal" {
             Some(Self::AssembliesAdjustmentJournal)
+        } else if l == "physical inventory list" {
+            Some(Self::PhysicalInventoryList)
+        } else if l == "serial number history report" {
+            Some(Self::SerialNumberHistory)
+        } else if l == "shipment register" {
+            Some(Self::ShipmentRegister)
         } else if l == "find transactions report" {
             Some(Self::FindTransactionsReport)
         } else if l == "job master file list" {
@@ -10226,6 +10238,51 @@ impl Shell {
                     }
                 }
                 Ok(figtree_reports::lists::assemblies_adjustment_journal(
+                    &company,
+                    &for_period,
+                    &rows,
+                ))
+            }
+
+            ReportKind::PhysicalInventoryList => {
+                let company = self.db.company_name().unwrap_or_default();
+                let as_of = figtree_core::arap::Date::today().us_long();
+                let rows: Vec<figtree_reports::lists::CountRow> = self
+                    .db
+                    .setting("inventory.counts")
+                    .ok()
+                    .flatten()
+                    .and_then(|text| serde_json::from_str(&text).ok())
+                    .unwrap_or_default();
+                Ok(figtree_reports::lists::physical_inventory_list(
+                    &company, &as_of, &rows,
+                ))
+            }
+
+            ReportKind::SerialNumberHistory => {
+                let company = self.db.company_name().unwrap_or_default();
+                let rows: Vec<figtree_reports::lists::SerialRow> = self
+                    .db
+                    .setting("inventory.serial_history")
+                    .ok()
+                    .flatten()
+                    .and_then(|text| serde_json::from_str(&text).ok())
+                    .unwrap_or_default();
+                Ok(figtree_reports::lists::serial_number_history(
+                    &company, &rows,
+                ))
+            }
+
+            ReportKind::ShipmentRegister => {
+                let company = self.db.company_name().unwrap_or_default();
+                let rows: Vec<figtree_reports::lists::ShipmentRow> = self
+                    .db
+                    .setting("inventory.shipments")
+                    .ok()
+                    .flatten()
+                    .and_then(|text| serde_json::from_str(&text).ok())
+                    .unwrap_or_default();
+                Ok(figtree_reports::lists::shipment_register(
                     &company,
                     &for_period,
                     &rows,
