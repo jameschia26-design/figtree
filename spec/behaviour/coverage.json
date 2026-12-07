@@ -1,34 +1,34 @@
 {
- "row_count": 1755,
+ "row_count": 1758,
  "counts": {
   "screenshot": {
-   "proven": 599,
+   "proven": 602,
    "n/a": 755,
    "gap": 401
   },
   "tab_order": {
    "proven": 733,
-   "n/a": 1022,
+   "n/a": 1025,
    "gap": 0
   },
   "defaults": {
    "proven": 78,
-   "n/a": 1207,
+   "n/a": 1210,
    "gap": 470
   },
   "validation": {
    "proven": 59,
-   "n/a": 1207,
+   "n/a": 1210,
    "gap": 489
   },
   "keyboard": {
    "proven": 935,
-   "n/a": 820,
+   "n/a": 823,
    "gap": 0
   },
   "posting": {
    "proven": 67,
-   "n/a": 1572,
+   "n/a": 1575,
    "gap": 116
   }
  },
@@ -56250,12 +56250,102 @@
    }
   },
   {
+   "id": "cap:p-408-payroll-journal-output.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-408-payroll-journal-output.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-409-modify-report-payroll-journal.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-409-modify-report-payroll-journal.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
    "id": "cap:p-41-tasks-system-submenu.png",
    "kind": "capture",
    "evidence": {
     "screenshot": [
      "proven",
      "p-41-tasks-system-submenu.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-410-report-fonts-dialog.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-410-report-fonts-dialog.png"
     ],
     "tab_order": [
      "n/a",

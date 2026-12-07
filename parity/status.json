@@ -8,7 +8,7 @@
   "status": "built"
  },
  "behaviour:Reports & Forms > Columns": {
-  "notes": "opens the selected report's Columns dialog titled with the report name; OK stores the choices under report.columns.<report>, Cancel discards them. The report itself still prints with its built-in columns, so the saved choices are stored but not yet applied.",
+  "notes": "opens Modify Report - <report> (capture p-409), whose Other Options group links to the Columns dialog (p-407) and the Fonts tab (p-410). Reports with no Modify Report window fall back to the Columns dialog. The date boxes print as text fields, not the reference's drop-down date pickers, and OK still prints the report's built-in columns.",
   "status": "built"
  },
  "behaviour:Select Import/Export > Import": {
@@ -135,6 +135,10 @@
   "notes": "crates/figtree-app/src/job_costs.rs from capture p-328",
   "status": "built"
  },
+ "dialog:modify-report-payroll-journal": {
+  "notes": "capture p-409: Dates (Date: This Period, From/To), Sorting and Summary (Sort by: Check Date, Summarize report), Other Options with Columns and Fonts links, Filters list (GL Cash Account ID, Check Number, Employee Type, Employee ID, Employee Name), Filters on report grid and Clear All Filters, OK/Cancel/Help. Only Check Date sorting is observed; the other two sort choices are help-derived.",
+  "status": "built"
+ },
  "dialog:new-company-wizard": {
   "notes": "crates/figtree-app/src/new_company.rs from captures p-96 to p-104",
   "status": "built"
@@ -153,6 +157,10 @@
  },
  "dialog:report-columns": {
   "notes": "capture p-407 (Payroll Journal): Columns|Fonts tabs, 'What is a column break?' link, Show: All/None, grid Show/Title/Column/Column Break/Col # over the report's own columns, Order Columns with Move Up/Down, OK/Cancel/Apply(greyed)/Filters/Help stacked. Fonts tab is a declared gap; the Column dropdown lists nothing because the reference showed it blank.",
+  "status": "built"
+ },
+ "dialog:report-fonts": {
+  "notes": "capture p-410: Style combo, Show/Section/Font Detail grid over the eight sections with their fonts, 'A' buttons, Title 1 and Title 2 report labels with Insert, OK/Cancel/Apply/Filters/Help. The style list has only the captured '<Standard> Professional' entry; the A buttons and the title labels are inert, so a saved font choice is not yet applied to a report.",
   "status": "built"
  },
  "dialog:retired-service-notice": {

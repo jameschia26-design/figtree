@@ -4,7 +4,10 @@ use figtree_core::account::{AccountType, Chart};
 use figtree_core::journal::{JournalEntry, JournalRow};
 use figtree_core::money::Cents;
 use figtree_core::period::Period;
-use figtree_reports::{balance_sheet, income_statement};
+use figtree_reports::{
+    balance_sheet, general_ledger, income_statement, journal_report, Cell, JournalLineRow,
+    LedgerHeading, Line,
+};
 use uuid::Uuid;
 
 fn amount(s: &str) -> Cents {
@@ -381,4 +384,143 @@ fn the_financial_statements_head_the_page_as_captured() {
         text.contains("For the Twelve Months Ending December 31, 2026"),
         "{text}"
     );
+}
+
+fn general_ledger_golden() -> serde_json::Value {
+    let path = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../spec/goldens/general-ledger.json"
+    );
+    serde_json::from_str(&std::fs::read_to_string(path).expect("golden")).expect("json")
+}
+
+#[test]
+fn the_general_ledger_reproduces_the_captured_account_balances() {
+    let golden = general_ledger_golden();
+    let chart = fixture_chart();
+    let entries = fixture_entries();
+    let report = general_ledger(
+        LedgerHeading {
+            company: "SYNTHETIC PARITY FIXTURE",
+            period_label: "For the Period From Dec 1, 2026 to Dec 31, 2026",
+            period_start: "12/1/26",
+            period_end: "12/31/26",
+        },
+        &chart,
+        &entries,
+        Period::new(2026, 12),
+        false,
+    );
+    let headings: Vec<&str> = report.columns.iter().map(|c| c.title.as_str()).collect();
+    let captured: Vec<&str> = golden["columns"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|c| c.as_str().unwrap())
+        .collect();
+    assert_eq!(headings, captured);
+    // Each captured account's ending balance, to the cent.
+    for account in golden["rows"].as_array().unwrap() {
+        let id = account["account"].as_str().unwrap();
+        let number = id.split_whitespace().next().unwrap();
+        let ending = account["ending"].as_str().unwrap();
+        // The account id prints once, on its first line; the ending balance
+        // sits further down under that same account.
+        let mut current = String::new();
+        let mut found = false;
+        for line in &report.lines {
+            if let Line::Row(cells) = line {
+                // A single cell that starts with a digit is the account id;
+                // the single cell under it is the description.
+                if let Some(id) = cells.first().and_then(|c| text_of(Some(c))) {
+                    if id.chars().next().is_some_and(|ch| ch.is_ascii_digit()) {
+                        current = id;
+                    }
+                }
+                let label = text_of(cells.get(4));
+                let balance = text_of(cells.get(7));
+                if current == number && label.as_deref() == Some("Ending Balance") {
+                    assert_eq!(balance.as_deref(), Some(ending), "{number} ending balance");
+                    found = true;
+                }
+            }
+        }
+        assert!(found, "{number} has no ending balance line");
+    }
+}
+
+fn text_of(cell: Option<&Cell>) -> Option<String> {
+    match cell {
+        Some(Cell::Text(text)) => Some(text.clone()),
+        Some(Cell::Amount(cents)) => Some(cents.display()),
+        None => None,
+    }
+}
+
+fn general_journal_golden() -> serde_json::Value {
+    let path = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../spec/goldens/general-journal-report.json"
+    );
+    serde_json::from_str(&std::fs::read_to_string(path).expect("golden")).expect("json")
+}
+
+#[test]
+fn the_general_journal_reproduces_the_captured_totals_and_one_date_per_entry() {
+    let golden = general_journal_golden();
+    let chart = fixture_chart();
+    let mut rows = Vec::new();
+    for entry in fixture_entries() {
+        let date = figtree_core::arap::Date::parse(&entry.date)
+            .map(|date| date.us_short())
+            .unwrap_or_else(|_| entry.date.clone());
+        for row in &entry.rows {
+            rows.push(JournalLineRow {
+                date: date.clone(),
+                account_id: row.account.clone(),
+                account_description: chart
+                    .get(&row.account)
+                    .map(|account| account.description.clone())
+                    .unwrap_or_default(),
+                number: entry.reference.clone(),
+                line_description: row.description.clone(),
+                debit: row.debit,
+                credit: row.credit,
+            });
+        }
+    }
+    let report = journal_report(
+        "SYNTHETIC PARITY FIXTURE",
+        "General Journal",
+        "For the Period From Dec 1, 2026 to Dec 31, 2026",
+        "Reference",
+        false,
+        &rows,
+    );
+    let headings: Vec<&str> = report.columns.iter().map(|c| c.title.as_str()).collect();
+    let captured: Vec<&str> = golden["captured"]["columns"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|c| c.as_str().unwrap())
+        .collect();
+    assert_eq!(headings, captured);
+    assert_eq!(
+        report.titles[3],
+        golden["captured"]["filter_line"].as_str().unwrap(),
+        "the filter sentence"
+    );
+    let page = report.render_text();
+    let text = page.lines.join("\n");
+    // The date and reference print once per entry (capture p-143).
+    assert_eq!(text.matches("12/5/26").count(), 1, "{text}");
+    assert_eq!(text.matches("GJ1").count(), 1, "{text}");
+    let totals: Vec<&str> = golden["captured"]["total"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|c| c.as_str().unwrap())
+        .collect();
+    assert!(text.contains(totals[0]), "debit total {text}");
+    assert!(text.contains(totals[1]), "credit total {text}");
 }
