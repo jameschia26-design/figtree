@@ -1,28 +1,58 @@
 {
- "source": "Set Up Sales Taxes wizard, first page, in the offline reference",
- "capture": "p-204-set-up-sales-taxes-wizard.png",
- "title": "Set Up Sales Taxes",
- "heading": "Sales Taxes",
- "body": [
-  "Sales taxes are amounts charged by a state, county, locality or other agency on items that you sell to your customers. Most service-based businesses do not collect sales taxes.",
-  "If you sell items, you will need to set up how these sales taxes are calculated.",
-  "What would you like to do?"
+ "source": "Set Up Sales Taxes captured from the offline reference",
+ "captures": [
+  "p-314-set-up-sales-taxes-choice.png",
+  "p-315-set-up-sales-tax-rate.png"
  ],
- "choices": [
-  "Set up a new sales tax",
-  "Edit an existing sales tax or sales tax agency",
-  "Delete a sales tax or sales tax agency",
-  "View all sales taxes and associated agencies",
-  "Close the sales tax wizard"
+ "window": "Set Up Sales Taxes",
+ "pages": [
+  "choice",
+  "rate",
+  "agencies"
  ],
- "buttons": [
-  "Help",
-  "Cancel",
-  "< Back",
-  "Next >"
- ],
- "state_captured": [
-  "Set up a new sales tax is selected",
-  "Back is greyed on the first page"
- ]
+ "choice_page": {
+  "heading": "Sales Taxes",
+  "paragraphs": [
+   "Sales taxes are amounts charged by a state, county, locality or other agency on items that you sell to your customers. Most service-based businesses do not collect sales taxes.",
+   "If you sell items, you will need to set up how these sales taxes are calculated.",
+   "What would you like to do?"
+  ],
+  "choices": [
+   "Set up a new sales tax",
+   "Edit an existing sales tax or sales tax agency",
+   "Delete a sales tax or sales tax agency",
+   "View all sales taxes and associated agencies",
+   "Close the sales tax wizard"
+  ],
+  "defaults": {
+   "choice": "Set up a new sales tax",
+   "Back": "greyed"
+  },
+  "buttons": [
+   "Cancel",
+   "< Back",
+   "Next >"
+  ]
+ },
+ "rate_page": {
+  "heading": "Set Up New Sales Tax",
+  "note": "A sales tax is comprised of one or more individual rates for a state, locality, or other taxing agency.",
+  "questions": [
+   "What is the total rate that you will charge?",
+   "* How many individual rates make up this total rate?"
+  ],
+  "links": [
+   "What if I use a formula?",
+   "I'm not sure",
+   "How are sales taxes calculated in my state or locality?"
+  ],
+  "next_note": "Next, you will enter the sales tax agencies that make up this sales tax.",
+  "required_note": "* = required field",
+  "defaults": {
+   "total rate": "0.00000",
+   "individual rates": 1
+  }
+ },
+ "agencies_page": "not captured; it names each rate and its agency, so it is help-derived",
+ "posting": "none; the tax is a setting the invoice windows charge"
 }

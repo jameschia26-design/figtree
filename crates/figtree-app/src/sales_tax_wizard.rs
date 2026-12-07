@@ -106,9 +106,26 @@ pub struct TaxWizard {
     pub step_choice: bool,
     pub choice: Option<Choice>,
     pub tax: SalesTax,
+    /// Page 2 asks for the total rate and how many rates make it up (p-315);
+    /// page 3 names those rates, and was not captured.
+    pub total_rate: String,
+    pub rates_count: usize,
+    pub page: usize,
     pub save_requested: bool,
     pub message: Option<String>,
 }
+
+pub const RATE_NOTE: &str = "A sales tax is comprised of one or more individual rates for a state, locality, or other taxing agency.";
+pub const RATE_QUESTION: &str = "What is the total rate that you will charge?";
+pub const RATE_COUNT_QUESTION: &str = "* How many individual rates make up this total rate?";
+pub const RATE_NEXT_NOTE: &str =
+    "Next, you will enter the sales tax agencies that make up this sales tax.";
+pub const RATE_LINKS: [&str; 3] = [
+    "What if I use a formula?",
+    "I'm not sure",
+    "How are sales taxes calculated in my state or locality?",
+];
+pub const REQUIRED_NOTE: &str = "* = required field";
 
 impl TaxWizard {
     pub fn new() -> Self {
@@ -116,6 +133,9 @@ impl TaxWizard {
             step_choice: true,
             choice: Some(Choice::New),
             tax: SalesTax::default(),
+            total_rate: "0.00000".to_string(),
+            rates_count: 1,
+            page: 1,
             save_requested: false,
             message: None,
         }
@@ -132,6 +152,27 @@ impl TaxWizard {
     /// Back is only live once the wizard has moved past its first page.
     pub fn back_enabled(&self) -> bool {
         !self.step_choice
+    }
+
+    /// The rate as typed on page 2, in basis points, for the tax it builds.
+    pub fn total_basis_points(&self) -> Result<i32, String> {
+        let rate: f64 = self
+            .total_rate
+            .trim()
+            .parse()
+            .map_err(|_| "The sales tax rate must be a number.".to_string())?;
+        Ok((rate * 100_000.0).round() as i32 / 1000)
+    }
+
+    /// Pages 1 and 2 both move forward; the agencies page finishes.
+    pub fn can_advance(&self) -> bool {
+        if self.step_choice {
+            return matches!(self.choice, Some(Choice::New));
+        }
+        match self.page {
+            2 => self.total_basis_points().is_ok(),
+            _ => true,
+        }
     }
 
     /// Next is live only with a choice that leads somewhere.
@@ -208,11 +249,20 @@ pub fn draw_tax_wizard(ui: &mut egui::Ui, wizard: &mut TaxWizard) {
             wizard.message = None;
         }
         ui.add_enabled(wizard.back_enabled(), egui::Button::new("< Back"));
-        let next = ui.add_enabled(wizard.next_enabled(), egui::Button::new("Next >"));
+        let next = ui.add_enabled(wizard.can_advance(), egui::Button::new("Next >"));
         if next.clicked() {
-            wizard.step_choice = false;
+            if wizard.step_choice {
+                wizard.step_choice = false;
+                wizard.page = 2;
+            } else {
+                wizard.page = 3;
+            }
         }
         if !wizard.step_choice && ui.button("Finish").clicked() {
+            wizard.tax.rate = format!(
+                "{:.5}",
+                wizard.total_rate.trim().parse::<f64>().unwrap_or(0.0)
+            );
             wizard.save_requested = true;
         }
     });
