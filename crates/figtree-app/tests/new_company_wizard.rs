@@ -2,12 +2,12 @@
 use figtree_app::Shell;
 
 #[test]
-fn the_wizard_opens_on_the_product_page() {
+fn the_wizard_opens_on_the_introduction_page() {
     let mut shell = Shell::default();
     shell.open_screen_with_menu("File", "New Company...");
     assert_eq!(
         shell.window_titles(),
-        vec!["Create a New Company - Choice of Figtree Company".to_string()]
+        vec!["Create a New Company - Introduction".to_string()]
     );
 }
 
@@ -15,7 +15,10 @@ fn the_wizard_opens_on_the_product_page() {
 fn finishing_creates_the_named_company_with_its_chart() {
     let mut shell = Shell::default();
     shell.open_screen_with_menu("File", "New Company...");
-    // Page one is the product choice; page two wants the name.
+    // Introduction, then the product choice, then the page that wants a name.
+    shell
+        .new_company_next_for_test()
+        .expect("to the product page");
     shell
         .new_company_next_for_test()
         .expect("to the information page");

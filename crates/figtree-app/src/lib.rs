@@ -6059,11 +6059,16 @@ impl Shell {
             return;
         }
         if plain == "New Company" || plain == "New Company..." {
-            let title = "Create a New Company - Choice of Figtree Company".to_string();
-            if !self.windows.iter().any(|w| w.title == title && w.open) {
+            let wizard = new_company::NewCompany::default();
+            let title = wizard.title();
+            if !self
+                .windows
+                .iter()
+                .any(|w| matches!(w.body, Body::NewCompany(_)) && w.open)
+            {
                 self.windows.push(OpenWindow {
                     title: title.clone(),
-                    body: Body::NewCompany(Box::default()),
+                    body: Body::NewCompany(Box::new(wizard)),
                     open: true,
                 });
             }
