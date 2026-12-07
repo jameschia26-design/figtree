@@ -5218,7 +5218,7 @@ impl Shell {
                         Ok(accounts) => form
                             .to_document(record.party.id, &record.party.terms)
                             .and_then(|document| {
-                                if form.vendor {
+                                let posted = if form.vendor {
                                     self.db.post_vendor_credit_memo(
                                         &document,
                                         &accounts,
@@ -5232,13 +5232,58 @@ impl Shell {
                                         form.net_for_posting(),
                                         &form.tax_breakdown(),
                                     )
-                                }
-                                .map_err(|error| error.to_string())
+                                };
+                                posted.map(|_| document).map_err(|error| error.to_string())
                             }),
                     },
                 };
                 match outcome {
-                    Ok(_) => form.error = None,
+                    Ok(document) => {
+                        // A credit memo's lines take away from what was sold, so
+                        // they are kept with their signs reversed.
+                        let lines: Vec<figtree_store::subledger::DocumentLineRecord> = form
+                            .lines
+                            .iter()
+                            .filter(|line| !line.is_blank())
+                            .enumerate()
+                            .map(|(index, line)| {
+                                let item = line.item.trim().to_string();
+                                let cost = self
+                                    .db
+                                    .setting(&format!("item.{item}.last_unit_cost"))
+                                    .ok()
+                                    .flatten()
+                                    .and_then(|text| {
+                                        figtree_core::money::Cents::from_str_amount(&text).ok()
+                                    })
+                                    .map(|unit| {
+                                        figtree_core::money::Cents::from_cents(
+                                            unit.cents().saturating_mul(quantity_thousandths(
+                                                &line.quantity,
+                                            )) / 1000,
+                                        )
+                                    })
+                                    .unwrap_or(figtree_core::money::Cents::ZERO);
+                                figtree_store::subledger::DocumentLineRecord {
+                                    document_id: document.document.id,
+                                    line_no: index as i64 + 1,
+                                    item,
+                                    description: line.description.trim().to_string(),
+                                    quantity: line.quantity.trim().to_string(),
+                                    unit_price: line.unit_price.trim().to_string(),
+                                    amount: figtree_core::money::Cents::from_cents(
+                                        -line.amount().cents(),
+                                    ),
+                                    cost: figtree_core::money::Cents::from_cents(-cost.cents()),
+                                    account: line.third.trim().to_string(),
+                                }
+                            })
+                            .collect();
+                        match self.db.save_document_lines(document.document.id, &lines) {
+                            Ok(()) => form.error = None,
+                            Err(message) => form.error = Some(message.to_string()),
+                        }
+                    }
                     Err(message) => form.error = Some(message),
                 }
             }
@@ -9866,7 +9911,7 @@ impl Shell {
                 let documents = self.db.documents().unwrap_or_default();
                 let mut rows = Vec::new();
                 for line in self.db.document_lines().unwrap_or_default() {
-                    if line.cost <= figtree_core::money::Cents::ZERO {
+                    if line.cost == figtree_core::money::Cents::ZERO {
                         continue;
                     }
                     let Some(document) = documents
@@ -9888,14 +9933,24 @@ impl Shell {
                         .ok()
                         .flatten()
                         .unwrap_or_default();
+                    // A return puts the cost back, so its figure moves to the
+                    // credit side instead of printing as a negative debit.
+                    let (debit, credit) = if line.cost > figtree_core::money::Cents::ZERO {
+                        (line.cost, figtree_core::money::Cents::ZERO)
+                    } else {
+                        (
+                            figtree_core::money::Cents::ZERO,
+                            figtree_core::money::Cents::from_cents(-line.cost.cents()),
+                        )
+                    };
                     rows.push(figtree_reports::lists::AdjustmentLine {
                         date: date.us_short(),
                         account,
                         reference: document.number.clone(),
                         quantity: line.quantity.clone(),
                         description: line.description.clone(),
-                        debit: line.cost,
-                        credit: figtree_core::money::Cents::ZERO,
+                        debit,
+                        credit,
                     });
                 }
                 rows.sort_by(|a, b| a.date.cmp(&b.date));
