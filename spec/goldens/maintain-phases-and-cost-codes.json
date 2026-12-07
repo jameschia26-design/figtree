@@ -1,0 +1,54 @@
+{
+ "source": "Maintain > Job Costs submenu and both windows, captured from the offline reference",
+ "captures": [
+  "p-327-maintain-job-costs-submenu.png",
+  "p-328-maintain-phases.png",
+  "p-329-maintain-cost-codes.png"
+ ],
+ "submenu": [
+  "Jobs...",
+  "Phases...",
+  "Cost Codes..."
+ ],
+ "phases": {
+  "title": "Maintain Phases",
+  "toolbar": [
+   "Close",
+   "New",
+   "List",
+   "Save",
+   "Save & New",
+   "Delete",
+   "Change ID",
+   "Help"
+  ],
+  "fields": [
+   "*Phase ID:",
+   "Description:"
+  ],
+  "tick": "Inactive",
+  "radios": [
+   "This phase uses the cost type:",
+   "This phase uses cost codes:"
+  ],
+  "default_cost_type": "Labor"
+ },
+ "cost_codes": {
+  "title": "Maintain Cost Codes",
+  "columns": [
+   "*Cost Code ID:",
+   "Description:"
+  ],
+  "label": "This cost code uses the cost type:",
+  "default_cost_type": "Labor"
+ },
+ "refusals": [
+  "You must enter a value in the Phase ID field before continuing.",
+  "You must enter a value in the Cost Code ID field before continuing.",
+  "You must enter a value in the Description field before continuing."
+ ],
+ "help_derived": [
+  "the five cost types offered in the drop-down; the capture shows only Labor selected"
+ ],
+ "posting": "none"
+}

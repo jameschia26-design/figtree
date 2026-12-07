@@ -19,6 +19,7 @@ pub mod inventory_adjust;
 pub mod inventory_item;
 pub mod invoice;
 pub mod item_prices;
+pub mod job_costs;
 pub mod jobs;
 pub mod orders;
 pub mod party_defaults;
@@ -241,6 +242,8 @@ enum Body {
     VoidChecks(Box<void_checks::VoidChecksForm>),
     Assemblies(Box<assemblies::AssemblyForm>),
     SelectForPo(Box<select_for_po::PoFilter>),
+    Phases(Box<job_costs::PhasesWindow>),
+    CostCodes(Box<job_costs::CostCodesWindow>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -846,6 +849,8 @@ impl Shell {
                     Body::VoidChecks(form) => void_checks::draw_void_checks(ui, form),
                     Body::Assemblies(form) => assemblies::draw_assemblies(ui, form),
                     Body::SelectForPo(filter) => select_for_po::draw_select_for_po(ui, filter),
+                    Body::Phases(window) => job_costs::draw_phases(ui, window),
+                    Body::CostCodes(window) => job_costs::draw_cost_codes(ui, window),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
                             select_for_payment::draw_filter(ui, &mut window.filter);
@@ -1658,6 +1663,20 @@ impl Shell {
             Body::GlDefaults(defaults) => defaults.save_requested,
             _ => false,
         });
+        let phase_save = self.windows.iter().position(|window| match &window.body {
+            Body::Phases(window) => window.save_requested,
+            _ => false,
+        });
+        if let Some(index) = phase_save {
+            self.save_phases(index);
+        }
+        let code_save = self.windows.iter().position(|window| match &window.body {
+            Body::CostCodes(window) => window.save_requested,
+            _ => false,
+        });
+        if let Some(index) = code_save {
+            self.save_cost_codes(index);
+        }
         let po_list = self.windows.iter().position(|window| match &window.body {
             Body::SelectForPo(filter) => filter.stage == 1 && !filter.filled,
             _ => false,
@@ -2075,6 +2094,64 @@ impl Shell {
             }
         }
         String::new()
+    }
+
+    /// Saves the phase window, reporting any refusal on it.
+    pub fn save_phases(&mut self, index: usize) {
+        let message = match &mut self.windows[index].body {
+            Body::Phases(window) => {
+                window.save_requested = false;
+                window.save(&self.db).err()
+            }
+            _ => None,
+        };
+        if let Body::Phases(window) = &mut self.windows[index].body {
+            window.message = message;
+        }
+    }
+
+    /// Saves the cost code window, reporting any refusal on it.
+    pub fn save_cost_codes(&mut self, index: usize) {
+        let message = match &mut self.windows[index].body {
+            Body::CostCodes(window) => {
+                window.save_requested = false;
+                window.save(&self.db).err()
+            }
+            _ => None,
+        };
+        if let Body::CostCodes(window) = &mut self.windows[index].body {
+            window.message = message;
+        }
+    }
+
+    /// Types a phase and saves it, for tests.
+    pub fn save_phase_for_test(&mut self, id: &str, description: &str) -> String {
+        let index = self
+            .windows
+            .iter()
+            .position(|window| matches!(&window.body, Body::Phases(_)));
+        let Some(index) = index else {
+            return "no window".to_string();
+        };
+        if let Body::Phases(window) = &mut self.windows[index].body {
+            window.draft.id = id.to_string();
+            window.draft.description = description.to_string();
+            window.save_requested = true;
+        }
+        self.save_phases(index);
+        match &self.windows[index].body {
+            Body::Phases(window) => window.message.clone().unwrap_or_default(),
+            _ => "no window".to_string(),
+        }
+    }
+
+    /// The stored phase IDs, for tests.
+    pub fn phase_ids_for_test(&self) -> Vec<String> {
+        job_costs::PhasesWindow::load(&self.db)
+            .records
+            .into_iter()
+            .map(|record| record.id)
+            .collect()
     }
 
     /// Builds the purchase order list from the company's stocked items.
@@ -4359,6 +4436,10 @@ impl Shell {
             self.open_screen(label);
             return;
         }
+        if parent == "Job Costs" {
+            self.open_screen(leaf);
+            return;
+        }
         if parent == "Users" {
             self.open_screen(leaf);
             return;
@@ -4465,6 +4546,30 @@ impl Shell {
                 });
             }
             self.status.message = format!("{plain}: not available");
+            return;
+        }
+        if plain == "Phases" || plain == "Phases..." {
+            let title = "Maintain Phases".to_string();
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                self.windows.push(OpenWindow {
+                    title: title.clone(),
+                    body: Body::Phases(Box::new(job_costs::PhasesWindow::load(&self.db))),
+                    open: true,
+                });
+            }
+            self.status.message = title;
+            return;
+        }
+        if plain == "Cost Codes" || plain == "Cost Codes..." {
+            let title = "Maintain Cost Codes".to_string();
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                self.windows.push(OpenWindow {
+                    title: title.clone(),
+                    body: Body::CostCodes(Box::new(job_costs::CostCodesWindow::load(&self.db))),
+                    open: true,
+                });
+            }
+            self.status.message = title;
             return;
         }
         if plain == "Select for Purchase Orders" {

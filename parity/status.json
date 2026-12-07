@@ -510,5 +510,13 @@
  "dialog:payroll-entry-needs-setup": {
   "status": "built",
   "notes": "crates/figtree-app/src/notice.rs from capture p-326; OK hands over to crates/figtree-app/src/payroll_setup.rs"
+ },
+ "dialog:maintain-phases": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/job_costs.rs from capture p-328"
+ },
+ "dialog:maintain-cost-codes": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/job_costs.rs from capture p-329"
  }
 }

@@ -414,8 +414,8 @@ dlg:sppeachw.dll:162,dialog,sppeachw.dll,162,Proposals,spec,"580x275, 82 control
 dlg:sppeachw.dll:176,dialog,sppeachw.dll,176,Maintain Inventory Items,spec,"464x295, 151 controls"
 dlg:sppeachw.dll:179,dialog,sppeachw.dll,179,Purchase Order Transactions Found,spec,"220x155, 5 controls"
 dlg:sppeachw.dll:180,dialog,sppeachw.dll,180,Report Styles,built,"crates/figtree-app/src/report_styles.rs from capture p-272; the eight sections and their fonts with the show ticks, kept as a company setting"
-dlg:sppeachw.dll:188,dialog,sppeachw.dll,188,About to Print Checks,spec,"175x44, 6 controls"
-dlg:sppeachw.dll:191,dialog,sppeachw.dll,191,Select a Cash Account,built,Select a Cash Account prompt raised before Receipts/Payments when the company keeps more than one cash account; wording from capture p-255
+dlg:sppeachw.dll:188,dialog,sppeachw.dll,188,About to Print Checks,built,crates/figtree-app/src/select_for_po.rs; the filter from p-323 and the list from p-324
+dlg:sppeachw.dll:191,dialog,sppeachw.dll,191,Select a Cash Account,built,crates/figtree-app/src/void_checks.rs from capture p-321
 dlg:sppeachw.dll:193,dialog,sppeachw.dll,193,Maintain Global Options,spec,"443x260, 93 controls"
 dlg:sppeachw.dll:199,dialog,sppeachw.dll,199,About to Print Invoices,spec,"200x80, 4 controls"
 dlg:sppeachw.dll:2008,dialog,sppeachw.dll,2008,Create a New Company - Subsidiary Company Passwords,spec,"409x160, 4 controls"
@@ -1586,8 +1586,29 @@ cap:p-305-internal-accounting-review.png,capture,vm,p-305-internal-accounting-re
 cap:p-306-internal-accounting-review-2.png,capture,vm,p-306-internal-accounting-review-2.png,internal accounting review 2,captured,
 cap:p-307-internal-accounting-review-3.png,capture,vm,p-307-internal-accounting-review-3.png,internal accounting review 3,captured,
 cap:p-308-daily-register.png,capture,vm,p-308-daily-register.png,daily register,captured,
+cap:p-309-tasks-select-for-payment-submenu.png,capture,vm,p-309-tasks-select-for-payment-submenu.png,tasks select for payment submenu,captured,
 cap:p-31-select-for-deposit.png,capture,vm,p-31-select-for-deposit.png,select for deposit,captured,
+cap:p-310-select-for-payment-filter-paper-checks.png,capture,vm,p-310-select-for-payment-filter-paper-checks.png,select for payment filter paper checks,captured,
+cap:p-311-select-for-payment-empty.png,capture,vm,p-311-select-for-payment-empty.png,select for payment empty,captured,
+cap:p-312-maintain-users-submenu.png,capture,vm,p-312-maintain-users-submenu.png,maintain users submenu,captured,
+cap:p-313-user-security.png,capture,vm,p-313-user-security.png,user security,captured,
+cap:p-314-set-up-sales-taxes-choice.png,capture,vm,p-314-set-up-sales-taxes-choice.png,set up sales taxes choice,captured,
+cap:p-315-set-up-sales-tax-rate.png,capture,vm,p-315-set-up-sales-tax-rate.png,set up sales tax rate,captured,
+cap:p-316-sales-tax-cancel-prompt.png,capture,vm,p-316-sales-tax-cancel-prompt.png,sales tax cancel prompt,captured,
+cap:p-317-lists-menu.png,capture,vm,p-317-lists-menu.png,lists menu,captured,
+cap:p-318-lists-time-expense-submenu.png,capture,vm,p-318-lists-time-expense-submenu.png,lists time expense submenu,captured,
+cap:p-319-time-tickets-list.png,capture,vm,p-319-time-tickets-list.png,time tickets list,captured,
 cap:p-32-tasks-bills-submenu.png,capture,vm,p-32-tasks-bills-submenu.png,tasks bills submenu,captured,
+cap:p-320-calculate-finance-charges.png,capture,vm,p-320-calculate-finance-charges.png,calculate finance charges,captured,
+cap:p-321-void-existing-checks.png,capture,vm,p-321-void-existing-checks.png,void existing checks,captured,
+cap:p-322-build-unbuild-assemblies.png,capture,vm,p-322-build-unbuild-assemblies.png,build unbuild assemblies,captured,
+cap:p-323-select-for-purchase-orders.png,capture,vm,p-323-select-for-purchase-orders.png,select for purchase orders,captured,
+cap:p-324-select-for-purchase-orders-list.png,capture,vm,p-324-select-for-purchase-orders-list.png,select for purchase orders list,captured,
+cap:p-325-service-no-longer-available.png,capture,vm,p-325-service-no-longer-available.png,service no longer available,captured,
+cap:p-326-payroll-entry-needs-setup.png,capture,vm,p-326-payroll-entry-needs-setup.png,payroll entry needs setup,captured,
+cap:p-327-maintain-job-costs-submenu.png,capture,vm,p-327-maintain-job-costs-submenu.png,maintain job costs submenu,captured,
+cap:p-328-maintain-phases.png,capture,vm,p-328-maintain-phases.png,maintain phases,captured,
+cap:p-329-maintain-cost-codes.png,capture,vm,p-329-maintain-cost-codes.png,maintain cost codes,captured,
 cap:p-33-purchases-receive-inventory.png,capture,vm,p-33-purchases-receive-inventory.png,purchases receive inventory,captured,
 cap:p-34-action-items.png,capture,vm,p-34-action-items.png,action items,captured,
 cap:p-35-payroll-setup-wizard.png,capture,vm,p-35-payroll-setup-wizard.png,payroll setup wizard,captured,
