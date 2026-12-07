@@ -258,9 +258,9 @@ fn the_1099_vendor_report_asks_for_a_year_and_opens_on_lower_limits() {
 #[test]
 fn the_report_selector_shows_the_captured_toolbars() {
     use figtree_app::selector::{FORMS_TOOLBAR, GROUP_ENTRIES_NEED_A_GROUP, TOOLBAR};
-    assert_eq!(TOOLBAR[3], "Edit", "the Reports tab toolbar says Edit");
+    assert_eq!(TOOLBAR[3], "Print", "the Reports tab toolbar says Print");
     assert_eq!(FORMS_TOOLBAR, ["Close", "Delete", "Copy", "Help"]);
-    assert_eq!(GROUP_ENTRIES_NEED_A_GROUP, ["Delete", "Group", "Edit"]);
+    assert_eq!(GROUP_ENTRIES_NEED_A_GROUP, ["Delete", "Group"]);
 }
 
 #[test]
@@ -354,4 +354,18 @@ fn the_item_job_and_employee_lists_open() {
             "{name} produced {text}"
         );
     }
+}
+
+#[test]
+fn the_selector_shows_each_reports_description() {
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("Time/Expense Reports"));
+    let descriptions = shell.report_descriptions_for_test();
+    assert!(
+        descriptions
+            .iter()
+            .any(|(name, text)| name == "Aged Tickets"
+                && text == "Aging status of unbilled time and expense tickets."),
+        "{descriptions:?}"
+    );
 }

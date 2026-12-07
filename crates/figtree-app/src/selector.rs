@@ -16,6 +16,9 @@ pub struct ReportCatalogue {
     /// (capture p-56).
     #[serde(default)]
     pub category_titles: std::collections::BTreeMap<String, String>,
+    /// What the reference prints beside each report name (capture p-373).
+    #[serde(default)]
+    pub descriptions: std::collections::BTreeMap<String, String>,
 }
 
 impl SelectorState {
@@ -54,6 +57,10 @@ impl ReportCatalogue {
 
     pub fn title(&self, category: &str) -> Option<&String> {
         self.category_titles.get(category)
+    }
+
+    pub fn description(&self, report: &str) -> Option<&String> {
+        self.descriptions.get(report)
     }
 }
 
@@ -244,7 +251,7 @@ pub fn draw_forms(ui: &mut egui::Ui, forms: &FormCatalogue, state: &mut Selector
 /// The window's toolbar, in the reference's order (capture p-56).
 /// The Reports tab's toolbar (capture p-368).
 pub const TOOLBAR: [&str; 12] = [
-    "Close", "Delete", "Group", "Edit", "Display", "Options", "Columns", "Fonts", "Send To",
+    "Close", "Delete", "Group", "Print", "Display", "Options", "Columns", "Fonts", "Send To",
     "Styles", "Copy", "Help",
 ];
 
@@ -252,7 +259,7 @@ pub const TOOLBAR: [&str; 12] = [
 pub const FORMS_TOOLBAR: [&str; 4] = ["Close", "Delete", "Copy", "Help"];
 
 /// Entries the reference greys when no report group is selected (p-368).
-pub const GROUP_ENTRIES_NEED_A_GROUP: [&str; 3] = ["Delete", "Group", "Edit"];
+pub const GROUP_ENTRIES_NEED_A_GROUP: [&str; 2] = ["Delete", "Group"];
 
 pub fn draw(
     ui: &mut egui::Ui,
@@ -308,12 +315,17 @@ pub fn draw(
     let reports = catalogue.reports(&category);
     egui::ScrollArea::vertical().show(ui, |ui| {
         for (index, name) in reports.iter().enumerate() {
-            if ui
-                .selectable_label(state.report == index, name.as_str())
-                .clicked()
-            {
-                state.report = index;
-            }
+            ui.horizontal(|ui| {
+                if ui
+                    .selectable_label(state.report == index, name.as_str())
+                    .clicked()
+                {
+                    state.report = index;
+                }
+                if let Some(description) = catalogue.description(name) {
+                    ui.label(description.clone());
+                }
+            });
         }
     });
     if let Some(message) = &state.message {

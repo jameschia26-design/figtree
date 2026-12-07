@@ -5257,6 +5257,15 @@ impl Shell {
             .unwrap_or(false)
     }
 
+    /// The report names and descriptions the selector shows, for tests.
+    pub fn report_descriptions_for_test(&self) -> Vec<(String, String)> {
+        self.catalogue
+            .descriptions
+            .iter()
+            .map(|(name, text)| (name.clone(), text.clone()))
+            .collect()
+    }
+
     /// The chosen sort column in the open Modify Report, for tests.
     pub fn modify_sort_for_test(&self) -> String {
         self.windows

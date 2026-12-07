@@ -91,6 +91,10 @@
   "notes": "built: Internal Accounting Review layout, draw_internal_review in crates/figtree-app/src/lib.rs",
   "status": "captured"
  },
+ "cap:p-373-select-report-time-expense.png": {
+  "notes": "built: the report list's description column, crates/figtree-app/src/selector.rs",
+  "status": "captured"
+ },
  "dialog:about": {
   "notes": "crates/figtree-app/src/about.rs from capture p-344; vendor name, web address and telephone removed",
   "status": "built"

@@ -8,7 +8,7 @@
    "Close",
    "Delete",
    "Group",
-   "Edit",
+   "Print",
    "Display",
    "Options",
    "Columns",
@@ -20,8 +20,7 @@
   ],
   "greyed": [
    "Delete",
-   "Group",
-   "Edit"
+   "Group"
   ],
   "category_list": "Accounts Receivable ... Report Groups",
   "heading": "Report Groups: Customized Groups of Reports",
@@ -29,11 +28,13 @@
  },
  "built_here": [
   "the category and its heading",
-  "the twelve Reports-tab buttons with Edit in fourth place, Delete/Group/Edit greyed while no group is chosen",
-  "the Forms tab shows its own four buttons"
+  "the twelve Reports-tab buttons with Print in fourth place, Delete and Group greyed while no group is chosen",
+  "the Forms tab shows its own four buttons",
+  "the report list prints each report's description beside its name where one was captured (p-373)"
  ],
  "gaps": [
   "no group can be created; Group, Delete and Edit open nothing",
   "a tooltip bubble the reference shows over Send To is not copied"
- ]
+ ],
+ "notes": "p-368 and p-373 disagree on nothing except that p-373 shows the whole toolbar without a tooltip bubble; Print is the fourth button in both"
 }

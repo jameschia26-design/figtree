@@ -184,5 +184,17 @@
  ],
  "category_titles": {
   "Report Groups": "Report Groups: Customized Groups of Reports"
+ },
+ "descriptions": {
+  "Aged Tickets": "Aging status of unbilled time and expense tickets.",
+  "Employee Time": "Time tickets and their billing status.",
+  "Expense Ticket Register": "Expense ticket information, including ticket number, date, who recorded the ticket, who the ticket was completed for, billing status, and billing amount.",
+  "Payroll Time Sheet": "Time tickets for a specified pay period.",
+  "Reimbursable Employee Expense": "Expense tickets that are reimbursable to an employee.",
+  "Ticket Listing by Customer": "Work performed and billing amount by customer.",
+  "Tickets Recorded By": "Tickets by each employee and vendor, including ticket number and date, type of ticket, item ID, and billing amount.",
+  "Tickets Used in Invoicing": "Tickets billed to customers (applied to a sales invoice).",
+  "Tickets by Item ID": "Tickets summarized by Item ID, or all tickets that reference each item.",
+  "Time Ticket Register": "Time ticket information including ticket number, date, who recorded the ticket, which customer the ticket was completed for, billing status, and billing amount."
  }
 }

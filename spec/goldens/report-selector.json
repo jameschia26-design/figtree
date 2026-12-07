@@ -154,5 +154,6 @@
   }
  ],
  "notes": "Trial Balance lives under General Ledger, not Financial Statements. The Financial Statement Wizard link sits at the top of the right-hand list. Financial Statements category header carries a 'Financial Statement Wizard' link and the toolbar gains 'Design'; the other categories do not show Design.",
- "unverified": "the remaining ten categories' report lists are not captured yet"
+ "unverified": "the remaining ten categories' report lists are not captured yet",
+ "descriptions": "capture p-373 shows a description beside each report name; spec/reports.json carries the ten Time/Expense descriptions captured there"
 }
