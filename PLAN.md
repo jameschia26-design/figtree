@@ -7,7 +7,24 @@ Linux. Figtree also opens old Peachtree backups (`.ptb`). Payroll follows
 Singapore rules (CPF, SDL, SHG, IR8A) inside Peachtree's payroll windows. Sync
 with Tidal Ledger comes after parity (Phase 10).
 
-Status: plan only. No code written.
+Status (2026-12-07): phases 0, 1 and most of the shell and modules are built.
+The matrix carries 1720 rows: 609 captures, 216 built, 1 pass, 10 gaps, the
+rest still to be specified. Phase 2 (VM behaviour capture and goldens) is the
+one being worked through, one window at a time; phase 8 (polish and packages)
+still waits until parity, because polish must not move a verified control.
+
+| Phase | State |
+|---|---|
+| 0 spike, framework choice | done (egui; control-inventory gate) |
+| 1 spec extraction | done (`spec/`: 733 dialogs, 157 views, 94 tables) |
+| 2 capture and goldens | in progress (105 goldens; captures p-01..p-372) |
+| 3 core engine | done (money, chart, periods, posting, close, audit, year end) |
+| 4 shell | done (startup, menus, 7 centres, lists, Business Status) |
+| 5 modules | in progress (GL, banking, AR, AP, inventory, SG payroll, jobs, analysis, admin) |
+| 6 reports and forms | in progress (financial statements, journals, ledgers, lists) |
+| 7 `.ptb` read-only import | reader and inspect tool exist; record decode still open |
+| 8 polish and packages | Linux release binary builds; Windows build and installers open |
+| 9 final audit | waits on 2 and 7 |
 
 ### Decisions (James, 2026-12-06)
 
