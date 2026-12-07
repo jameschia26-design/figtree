@@ -101,6 +101,8 @@ pub struct SelectForPaymentWindow {
     pub lines: Vec<PayableLine>,
     pub message: Option<String>,
     pub filter_open: bool,
+    /// Set by the list's Select box, read by the shell.
+    pub select_requested: bool,
 }
 
 impl SelectForPaymentWindow {
@@ -242,6 +244,17 @@ pub fn draw_payments(ui: &mut egui::Ui, window: &mut SelectForPaymentWindow) {
     if let Some(message) = &window.message {
         ui.label(message.clone());
     }
+    ui.horizontal(|ui| {
+        if ui.button("Select").clicked() {
+            window.select_requested = true;
+        }
+        if ui.button("All").clicked() {
+            window.tick_all(true);
+        }
+        if ui.button("Unselect All").clicked() {
+            window.tick_all(false);
+        }
+    });
     let (pay, discount) = window.selected();
     ui.horizontal(|ui| {
         ui.label("Pay Amount:");

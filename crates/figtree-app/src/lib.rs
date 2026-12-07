@@ -1586,6 +1586,16 @@ impl Shell {
             self.save_customer(index);
         }
         self.handle_selector_display();
+        let pay_select = self.windows.iter().position(|window| match &window.body {
+            Body::SelectForPayment(form) => form.select_requested,
+            _ => false,
+        });
+        if let Some(index) = pay_select {
+            if let Body::SelectForPayment(form) = &mut self.windows[index].body {
+                form.select_requested = false;
+            }
+            self.pay_selected(index);
+        }
         let mut press_find: Option<usize> = None;
         for (index, window) in self.windows.iter().enumerate() {
             if let Body::Find(form) = &window.body {
@@ -1742,6 +1752,42 @@ impl Shell {
         }
     }
 
+    /// Presses Select on the bill list: the ticked bills open in Payments with the
+    /// first vendor already filled in, as the reference does.
+    pub fn pay_selected(&mut self, index: usize) {
+        let Body::SelectForPayment(window) = &mut self.windows[index].body else {
+            return;
+        };
+        let ticked: Vec<select_for_payment::PayableLine> = window
+            .lines
+            .iter()
+            .filter(|line| line.ticked)
+            .cloned()
+            .collect();
+        if ticked.is_empty() {
+            window.message = Some("You must select at least one invoice to pay.".to_string());
+            return;
+        }
+        let (pay, _) = window.selected();
+        let vendor = ticked[0].vendor.clone();
+        self.windows[index].open = false;
+        self.open_settlement(settlement::Kind::Payment);
+        let opened = self
+            .windows
+            .iter()
+            .enumerate()
+            .filter(|(_, window)| matches!(&window.body, Body::Settlement(_)))
+            .map(|(position, _)| position)
+            .last();
+        if let Some(position) = opened {
+            if let Body::Settlement(form) = &mut self.windows[position].body {
+                form.party = vendor;
+                form.amount = pay.display();
+            }
+            self.load_settlement_open_items(position);
+        }
+    }
+
     /// Runs the payment filter and lists the bills it lets through, for the shell
     /// and for tests.
     pub fn apply_payment_filter(&mut self, index: usize) {
@@ -1812,6 +1858,17 @@ impl Shell {
                 )
             }
             _ => (0, String::new(), String::new()),
+        }
+    }
+
+    /// Presses Select on the open bill list, for tests.
+    pub fn pay_selected_for_test(&mut self) {
+        let index = self
+            .windows
+            .iter()
+            .position(|window| matches!(&window.body, Body::SelectForPayment(_)));
+        if let Some(index) = index {
+            self.pay_selected(index);
         }
     }
 
