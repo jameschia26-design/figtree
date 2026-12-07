@@ -1880,6 +1880,7 @@ cap:p-570-payments-close-unsaved-prompt.png,capture,vm,p-570-payments-close-unsa
 cap:p-571-payments-serial-line-required.png,capture,vm,p-571-payments-serial-line-required.png,payments serial line required,captured,
 cap:p-572-payments-vendor-lookup.png,capture,vm,p-572-payments-vendor-lookup.png,payments vendor lookup,captured,
 cap:p-573-sales-invoice-list.png,capture,vm,p-573-sales-invoice-list.png,sales invoice list,captured,
+cap:p-574-payments-close-prompt-yes-no-cancel.png,capture,vm,p-574-payments-close-prompt-yes-no-cancel.png,payments close prompt yes no cancel,captured,
 cap:p-58-change-accounting-period.png,capture,vm,p-58-change-accounting-period.png,change accounting period,captured,
 cap:p-59-analysis-menu.png,capture,vm,p-59-analysis-menu.png,analysis menu,captured,
 cap:p-60-year-end-wizard-welcome.png,capture,vm,p-60-year-end-wizard-welcome.png,year end wizard welcome,captured,
