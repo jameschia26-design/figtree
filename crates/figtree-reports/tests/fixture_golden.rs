@@ -217,4 +217,7 @@ fn the_general_ledger_prints_the_captured_closing_balances() {
         "each account ends with an ending balance row"
     );
     assert!(text.contains("Filter Criteria includes:"), "{text}");
+    // Capture p-250 prints GJ1 and GJ3 in the Jnl column, not a bare GJ.
+    assert!(text.contains("GJ1"), "{text}");
+    assert!(text.contains("GJ3"), "{text}");
 }

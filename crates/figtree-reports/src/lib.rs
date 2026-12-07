@@ -696,6 +696,9 @@ fn journal_code(entry: &JournalEntry) -> String {
         "SJ".into()
     } else if reference.to_ascii_uppercase().starts_with('B') && reference.contains('-') {
         "PJ".into()
+    } else if reference.to_ascii_uppercase().starts_with("GJ") {
+        // The reference's Jnl column keeps the general journal's own number.
+        reference.to_ascii_uppercase()
     } else {
         entry
             .reference
