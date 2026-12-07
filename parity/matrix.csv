@@ -1180,10 +1180,10 @@ report:Accounts Payable/1099 Vendor Report,report,vm,Accounts Payable,1099 Vendo
 report:Accounts Payable/Aged Payables,report,vm,Accounts Payable,Aged Payables,built,window opens from the company's own documents; golden in spec/goldens
 report:Accounts Payable/Cash Disbursements Journal,report,vm,Accounts Payable,Cash Disbursements Journal,built,spec/goldens/cash-disbursements-journal.json; empty report prints the reference sentence
 report:Accounts Payable/Cash Requirements,report,vm,Accounts Payable,Cash Requirements,built,spec/goldens/cash-requirements.json; figtree_reports::lists::cash_requirements
-report:Accounts Payable/Check Register,report,vm,Accounts Payable,Check Register,built,opens with the reference empty-report sentence; needs payment data to fill
+report:Accounts Payable/Check Register,report,vm,Accounts Payable,Check Register,built,"options window built in modify_report.rs from p-223: date range, sort Date, five filters, stored under report.filters.check-register"
 report:Accounts Payable/Electronic Payment Register,report,vm,Accounts Payable,Electronic Payment Register,spec,Electronic payments including transmission information.
 report:Accounts Payable/Items Purchased from Vendors,report,vm,Accounts Payable,Items Purchased from Vendors,spec,Quantity and amount of items purchased from vendors.
-report:Accounts Payable/Purchase Journal,report,vm,Accounts Payable,Purchase Journal,built,spec/goldens/purchase-journal.json; journal_report in figtree-reports
+report:Accounts Payable/Purchase Journal,report,vm,Accounts Payable,Purchase Journal,built,spec/goldens/purchase-journal.json; options window built in modify_report.rs from p-225 with the captured starting filters
 report:Accounts Payable/Purchase Order Journal,report,vm,Accounts Payable,Purchase Order Journal,spec,Purchase orders displayed in journal format (showing debits and credits).
 report:Accounts Payable/Purchase Order Register,report,vm,Accounts Payable,Purchase Order Register,spec,Purchase orders listed with amounts and good-thru date.
 report:Accounts Payable/Purchase Order Report,report,vm,Accounts Payable,Purchase Order Report,spec,"Purchase order information including quantity ordered, quantity received, and qu"
@@ -1492,9 +1492,9 @@ cap:p-22-maintain-chart-of-accounts.png,capture,vm,p-22-maintain-chart-of-accoun
 cap:p-220-1099-vendor-report-options.png,capture,vm,p-220-1099-vendor-report-options.png,1099 vendor report options,captured,
 cap:p-221-aged-payables-report.png,capture,vm,p-221-aged-payables-report.png,aged payables report,captured,
 cap:p-222-aged-payables-options.png,capture,vm,p-222-aged-payables-options.png,aged payables options,captured,
-cap:p-223-check-register-options.png,capture,vm,p-223-check-register-options.png,check register options,captured,
+cap:p-223-check-register-options.png,capture,vm,p-223-check-register-options.png,check register options,captured,"built: Modify Report - Check Register, crates/figtree-app/src/modify_report.rs"
 cap:p-224-purchase-journal.png,capture,vm,p-224-purchase-journal.png,purchase journal,captured,
-cap:p-225-purchase-journal-options.png,capture,vm,p-225-purchase-journal-options.png,purchase journal options,captured,
+cap:p-225-purchase-journal-options.png,capture,vm,p-225-purchase-journal-options.png,purchase journal options,captured,"built: Modify Report - Purchase Journal, crates/figtree-app/src/modify_report.rs"
 cap:p-226-vendor-ledgers.png,capture,vm,p-226-vendor-ledgers.png,vendor ledgers,captured,
 cap:p-227-vendor-ledgers-options.png,capture,vm,p-227-vendor-ledgers-options.png,vendor ledgers options,captured,
 cap:p-228-cash-disbursements-journal.png,capture,vm,p-228-cash-disbursements-journal.png,cash disbursements journal,captured,

@@ -1,14 +1,18 @@
 {
+ "cap:p-223-check-register-options.png": {
+  "notes": "built: Modify Report - Check Register, crates/figtree-app/src/modify_report.rs",
+  "status": "captured"
+ },
+ "cap:p-225-purchase-journal-options.png": {
+  "notes": "built: Modify Report - Purchase Journal, crates/figtree-app/src/modify_report.rs",
+  "status": "captured"
+ },
  "cap:p-253-trial-balance-with-data.png": {
   "notes": "General Ledger Trial Balance with the fixture postings",
   "status": "captured"
  },
  "dialog:about": {
   "notes": "crates/figtree-app/src/about.rs from capture p-344; vendor name, web address and telephone removed",
-  "status": "built"
- },
- "dialog:aged-report-options": {
-  "notes": "crates/figtree-app/src/aged_options.rs from captures p-218 and p-222; the as-of date and the credit-memo filter reach the report",
   "status": "built"
  },
  "dialog:archive-company": {
@@ -21,10 +25,6 @@
  },
  "dialog:back-up-company": {
   "notes": "crates/figtree-app/src/backup.rs from capture p-349",
-  "status": "built"
- },
- "dialog:check-register-options": {
-  "notes": "crates/figtree-app/src/modify_report.rs Kind::CheckRegister from capture p-223",
   "status": "built"
  },
  "dialog:data-verification": {
@@ -47,10 +47,6 @@
   "notes": "crates/figtree-app/src/job_costs.rs from capture p-328",
   "status": "built"
  },
- "dialog:modify-report": {
-  "notes": "crates/figtree-app/src/modify_report.rs from capture p-146; as-of date, zero-amount tick and account filters reach the trial balance",
-  "status": "built"
- },
  "dialog:new-company-wizard": {
   "notes": "crates/figtree-app/src/new_company.rs from captures p-96 to p-104",
   "status": "built"
@@ -65,14 +61,6 @@
  },
  "dialog:payroll-entry-needs-setup": {
   "notes": "crates/figtree-app/src/notice.rs from capture p-326; OK hands over to crates/figtree-app/src/payroll_setup.rs",
-  "status": "built"
- },
- "dialog:purchase-journal-options": {
-  "notes": "crates/figtree-app/src/modify_report.rs Kind::PurchaseJournal from capture p-225",
-  "status": "built"
- },
- "dialog:report-options": {
-  "notes": "crates/figtree-app/src/report_options.rs from capture p-127; per-report option sets are gaps",
   "status": "built"
  },
  "dialog:retired-service-notice": {
@@ -796,11 +784,11 @@
   "status": "built"
  },
  "report:Accounts Payable/Check Register": {
-  "notes": "opens with the reference empty-report sentence; needs payment data to fill",
+  "notes": "options window built in modify_report.rs from p-223: date range, sort Date, five filters, stored under report.filters.check-register",
   "status": "built"
  },
  "report:Accounts Payable/Purchase Journal": {
-  "notes": "spec/goldens/purchase-journal.json; journal_report in figtree-reports",
+  "notes": "spec/goldens/purchase-journal.json; options window built in modify_report.rs from p-225 with the captured starting filters",
   "status": "built"
  },
  "report:Accounts Payable/Vendor Ledgers": {
