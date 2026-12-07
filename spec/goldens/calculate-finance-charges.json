@@ -1,0 +1,26 @@
+{
+ "source": "Calculate Finance Charges captured from the offline reference",
+ "capture": "p-320-calculate-finance-charges.png",
+ "window": "Calculate Finance Charges",
+ "fields": [
+  "Starting Customer:",
+  "Ending Customer:",
+  "Type Mask:",
+  "Date"
+ ],
+ "buttons": [
+  "OK",
+  "Cancel",
+  "Help",
+  "Starting Customer Only"
+ ],
+ "defaults": {
+  "Date": "Dec 6, 2026",
+  "Starting Customer": "",
+  "Ending Customer": "",
+  "Type Mask": ""
+ },
+ "posting": "one journal per customer with a charge: receivables debited, the finance charge income account credited",
+ "rate": "kept in the company's settings so an operator can change it; the reference keeps it on the customer's Finance Charges tab",
+ "note": "the reference charges an interest amount on overdue invoices; the dialog itself was captured, the resulting invoice was not"
+}

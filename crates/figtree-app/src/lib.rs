@@ -27,6 +27,7 @@ pub mod payroll_run;
 pub const PAYROLL_SETUP_REFUSAL: &str =
     "You cannot run payroll until you complete the Payroll Set Up Wizard. \
      Click OK to continue setting up payroll.";
+pub mod finance_charges;
 pub mod gl_defaults;
 pub mod global_options;
 pub mod inventory_defaults;
@@ -233,6 +234,7 @@ enum Body {
     Review(Box<InternalReview>),
     Daily(Box<figtree_reports::daily::Register>),
     TicketList(Box<time_expense::TicketList>),
+    FinanceCharge(Box<finance_charges::FinanceChargeForm>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -834,6 +836,7 @@ impl Shell {
                     Body::Review(review) => draw_internal_review(ui, review),
                     Body::Daily(register) => draw_daily_register(ui, register),
                     Body::TicketList(list) => time_expense::draw_ticket_list(ui, list),
+                    Body::FinanceCharge(form) => finance_charges::draw_finance_charges(ui, form),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
                             select_for_payment::draw_filter(ui, &mut window.filter);
@@ -1646,6 +1649,13 @@ impl Shell {
             Body::GlDefaults(defaults) => defaults.save_requested,
             _ => false,
         });
+        let charge_request = self.windows.iter().position(|window| match &window.body {
+            Body::FinanceCharge(form) => form.run_requested,
+            _ => false,
+        });
+        if let Some(index) = charge_request {
+            self.run_finance_charges(index);
+        }
         let purge_request = self.windows.iter().position(|window| match &window.body {
             Body::Purge(wizard) => wizard.purge_requested,
             _ => false,
@@ -2033,6 +2043,173 @@ impl Shell {
             }
         }
         String::new()
+    }
+
+    /// Charges interest on every overdue invoice in the chosen customer range.
+    /// Each customer with a charge gets one journal: receivables debited, the
+    /// finance charge income account credited.
+    pub fn run_finance_charges(&mut self, index: usize) {
+        let in_range = match &self.windows[index].body {
+            Body::FinanceCharge(form) => {
+                let date = match figtree_core::arap::Date::parse(&form.date) {
+                    Ok(date) => date,
+                    Err(_) => {
+                        if let Body::FinanceCharge(form) = &mut self.windows[index].body {
+                            form.run_requested = false;
+                            form.message = Some("Invalid date".to_string());
+                        }
+                        return;
+                    }
+                };
+                (form.in_range(&self.chargeable_customers(date)), date)
+            }
+            _ => return,
+        };
+        let (customers, date) = in_range;
+        let chart = self.db.chart().unwrap_or_default();
+        let periods = self.db.period_settings().unwrap_or_else(|_| {
+            figtree_core::period::PeriodSettings::new(
+                1,
+                figtree_core::period::Period::new(2026, 12),
+            )
+        });
+        let receivable = chart
+            .accounts()
+            .iter()
+            .find(|account| account.kind == figtree_core::account::AccountType::AccountsReceivable)
+            .map(|account| account.number.clone());
+        let income = chart
+            .accounts()
+            .iter()
+            .find(|account| {
+                account.kind == figtree_core::account::AccountType::Income
+                    && account.description.to_ascii_lowercase().contains("finance")
+            })
+            .or_else(|| {
+                chart
+                    .accounts()
+                    .iter()
+                    .find(|account| account.kind == figtree_core::account::AccountType::Income)
+            })
+            .map(|account| account.number.clone());
+        let (Some(receivable), Some(income)) = (receivable, income) else {
+            if let Body::FinanceCharge(form) = &mut self.windows[index].body {
+                form.run_requested = false;
+                form.message = Some(
+                    "A receivables account and an income account are needed first.".to_string(),
+                );
+            }
+            return;
+        };
+        let mut charged = 0;
+        let mut total = figtree_core::money::Cents::ZERO;
+        for customer in &customers {
+            let amount = customer.charge();
+            if amount <= figtree_core::money::Cents::ZERO {
+                continue;
+            }
+            let entry = figtree_core::journal::JournalEntry {
+                id: uuid::Uuid::new_v4(),
+                date: date.us_long(),
+                period: figtree_core::period::Period::new(date.year, date.month),
+                reference: format!("FC-{}", customer.code),
+                description: format!("Finance charge {}", customer.code),
+                reversing: false,
+                rows: vec![
+                    figtree_core::journal::JournalRow::debit(&receivable, "finance charge", amount),
+                    figtree_core::journal::JournalRow::credit(&income, "finance charge", amount),
+                ],
+                posted: true,
+            };
+            if figtree_core::journal::validate(&entry, &chart, &periods).is_ok()
+                && self.db.save_journal(&entry).is_ok()
+            {
+                charged += 1;
+                total += amount;
+            }
+        }
+        if let Body::FinanceCharge(form) = &mut self.windows[index].body {
+            form.run_requested = false;
+            form.message = Some(format!(
+                "{} finance charges posted, {} in total.",
+                charged,
+                total.display()
+            ));
+        }
+        self.status.message = format!("{charged} finance charges posted");
+    }
+
+    /// Every customer with an overdue invoice as at `date`, and the company's
+    /// finance rate. The rate lives in the settings so an operator can change it.
+    fn chargeable_customers(
+        &self,
+        date: figtree_core::arap::Date,
+    ) -> Vec<finance_charges::CustomerCharge> {
+        let rate_bp = self
+            .db
+            .setting("finance.rate")
+            .ok()
+            .flatten()
+            .and_then(|text| text.parse::<i32>().ok())
+            .unwrap_or(150);
+        let mut customers: Vec<finance_charges::CustomerCharge> = Vec::new();
+        for record in self.db.documents().unwrap_or_default() {
+            if record.kind != figtree_store::subledger::DocumentKind::Invoice {
+                continue;
+            }
+            if record.document.due_date > date {
+                continue;
+            }
+            let outstanding = record.document.outstanding();
+            if outstanding <= figtree_core::money::Cents::ZERO {
+                continue;
+            }
+            let code = self
+                .db
+                .party_fields(record.document.party)
+                .ok()
+                .and_then(|fields| {
+                    fields
+                        .into_iter()
+                        .find(|(name, _)| name == "Customer ID")
+                        .map(|(_, value)| value)
+                })
+                .unwrap_or_else(|| record.document.party.to_string());
+            match customers
+                .iter_mut()
+                .find(|line| line.party == record.document.party)
+            {
+                Some(line) => line.overdue += outstanding,
+                None => customers.push(finance_charges::CustomerCharge {
+                    code,
+                    party: record.document.party,
+                    overdue: outstanding,
+                    rate_bp,
+                }),
+            }
+        }
+        customers.sort_by(|a, b| a.code.cmp(&b.code));
+        customers
+    }
+
+    /// The finance charges the dialog would post, for tests.
+    pub fn finance_charges_for_test(&mut self, date: &str) -> String {
+        let index = self
+            .windows
+            .iter()
+            .position(|window| matches!(&window.body, Body::FinanceCharge(_)));
+        let Some(index) = index else {
+            return "no window".to_string();
+        };
+        if let Body::FinanceCharge(form) = &mut self.windows[index].body {
+            form.date = date.to_string();
+            form.run_requested = true;
+        }
+        self.run_finance_charges(index);
+        match &self.windows[index].body {
+            Body::FinanceCharge(form) => form.message.clone().unwrap_or_default(),
+            _ => "no window".to_string(),
+        }
     }
 
     /// Opens the Internal Accounting Review over the company's own data.
@@ -4079,6 +4256,18 @@ impl Shell {
                 open: true,
             });
             self.status.message = "Time Ticket Weekly Timesheet".to_string();
+            return;
+        }
+        if plain == "Finance Charge" || plain == "Finance Charges" {
+            let title = finance_charges::TITLE.to_string();
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                self.windows.push(OpenWindow {
+                    title,
+                    body: Body::FinanceCharge(Box::new(finance_charges::FinanceChargeForm::new())),
+                    open: true,
+                });
+            }
+            self.status.message = finance_charges::TITLE.to_string();
             return;
         }
         if plain == "Daily Register" {

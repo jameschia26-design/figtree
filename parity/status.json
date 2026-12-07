@@ -486,5 +486,9 @@
  "view:time-tickets-list": {
   "status": "built",
   "notes": "crates/figtree-app/src/time_expense.rs from capture p-319; the Expense Tickets List shares it"
+ },
+ "dlg:sppeachw.dll:186": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/finance_charges.rs from capture p-320"
  }
 }
