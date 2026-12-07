@@ -316,7 +316,19 @@
   "Other Outstanding Items": "Miscellaneous transactions (other than deposits or checks) that have not yet cleared the bank.",
   "Outstanding Checks": "Checks that have not yet cleared the bank.",
   "Audit Trail Report": "Changes made to maintenance items and transactions showing the ID of the user that made the latest change.",
-  "Find Transactions Report": "Find transactions in Figtree based on search criteria that you provide."
+  "Find Transactions Report": "Find transactions in Figtree based on search criteria that you provide.",
+  "Aged Payables v2008": "Lists each vendor with outstanding invoices sorted in the appropriate aging categories. This report is designed to be used with Crystal 2008.",
+  "Aged Receivables v2008": "Lists each customer with outstanding invoices sorted in the appropriate aging categories. This report is designed to be used with Crystal 2008.",
+  "Customer Balance Graph v2008": "Shows each customer and their balance in text and graphical format. This report is designed to be used with Crystal 2008.",
+  "Customer Detail List v2008": "Lists detail information for each customer as entered in Maintain Customers/Prospects, including sales and payment information. This report is designed to be used with Crystal 2008.",
+  "Customer Sales by Item v2008": "Lists items by inventory ID and description followed by customer sales information, including date of purchase, invoice number, and quantity purchased. This report is designed to be used with Crystal 2008.",
+  "Customer Sales by Month v2008": "Shows sales by customer by month in a cross tab (spreadsheet) format. This report is designed to be used with Crystal 2008.",
+  "Inventory Labels v2008": "Prints inventory labels in LL-30W format, 30 labels per page. This report is designed to be used with Crystal 2008.",
+  "Items Sold by Month v2008": "Shows items sold by month in a cross tab (spreadsheet) format. This report is designed to be used with Crystal 2008.",
+  "Purchases by Unit Price v2008": "Lists purchases for items in unit price order. Use this report to help you select a vendor for your next purchase. This report is designed to be used with Crystal 2008.",
+  "Vendor Balance Graph v2008": "Shows each vendor and their balance in text and graphical format. This report is designed to be used with Crystal 2008.",
+  "Vendor Detail List v2008": "Lists detail information for each vendor as entered in Maintain Vendors, including purchase and payment information. This report is designed to be used with Crystal 2008.",
+  "Void Check Register v2008": "Lists all voided disbursement and payroll checks for the selected date range. This report is designed to be used with Crystal 2008."
  },
  "crystal_note": "Your data is loading..."
 }

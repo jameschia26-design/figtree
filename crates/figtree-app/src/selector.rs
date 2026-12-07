@@ -347,20 +347,28 @@ pub fn draw(
     if let Some(title) = catalogue.title(&category) {
         ui.label(title.clone());
     }
+    // The reference keeps report names and their descriptions in separate
+    // panes (capture p-55): names in a narrow column, description on the right.
     let reports = catalogue.reports(&category);
-    egui::ScrollArea::vertical().show(ui, |ui| {
-        for (index, name) in reports.iter().enumerate() {
-            ui.horizontal(|ui| {
-                if ui
-                    .selectable_label(state.report == index, name.as_str())
-                    .clicked()
-                {
-                    state.report = index;
-                }
-                if let Some(description) = catalogue.description(name) {
-                    ui.label(description.clone());
+    egui::SidePanel::left("report-rows")
+        .resizable(false)
+        .default_width(230.0)
+        .show_inside(ui, |ui| {
+            egui::ScrollArea::vertical().show(ui, |ui| {
+                for (index, name) in reports.iter().enumerate() {
+                    if ui
+                        .selectable_label(state.report == index, name.as_str())
+                        .clicked()
+                    {
+                        state.report = index;
+                    }
                 }
             });
+        });
+    let chosen = reports.get(state.report.min(reports.len().saturating_sub(1)));
+    egui::ScrollArea::vertical().show(ui, |ui| {
+        if let Some(description) = chosen.and_then(|name| catalogue.description(name)) {
+            ui.label(description);
         }
     });
     if let Some(message) = &state.message {

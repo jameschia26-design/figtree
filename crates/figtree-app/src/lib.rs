@@ -783,6 +783,8 @@ impl Shell {
     /// Everything the shell draws, without an eframe frame, so a headless test
     /// can run the same code the app runs.
     pub fn ui(&mut self, ctx: &egui::Context) {
+        // Headless renders and the running app draw with the same theme.
+        figtree_ui::theme::apply(ctx);
         egui::TopBottomPanel::top("menubar").show(ctx, |ui| self.menu_bar(ui));
 
         egui::TopBottomPanel::bottom("status").show(ctx, |ui| {
@@ -5744,6 +5746,11 @@ impl Shell {
     }
 
     /// Titles of the open windows, in the order they were opened.
+    /// Opens a screen by its label, for tests and headless renders.
+    pub fn open_screen_for_test(&mut self, label: &str) {
+        self.open_screen(label);
+    }
+
     pub fn window_titles(&self) -> Vec<String> {
         self.windows
             .iter()
