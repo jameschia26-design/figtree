@@ -1200,6 +1200,122 @@
     "no matches": "the grid stays empty and nothing is invented"
    },
    "posting": "none; the window only searches transactions"
+  },
+  "sppeachw.dll:11228": {
+   "capture": "p-266-open-company-message.png",
+   "defaults": {
+    "title": "Open Company",
+    "question": "Do you want to keep SYNTHETIC PARITY FIXTURE open?",
+    "buttons": "Yes, No, Cancel, Help",
+    "checkbox": "Do not display this message again."
+   },
+   "validation": {
+    "cancel": "closes the prompt and stays in the open company"
+   },
+   "posting": "none; the answer chooses whether the open company is closed before another opens"
+  },
+  "pawlegacy.dll:11228": {
+   "capture": "p-266-open-company-message.png",
+   "defaults": {
+    "title": "Open Company",
+    "question": "Do you want to keep SYNTHETIC PARITY FIXTURE open?",
+    "buttons": "Yes, No, Cancel, Help",
+    "checkbox": "Do not display this message again."
+   },
+   "validation": {
+    "cancel": "closes the prompt and stays in the open company"
+   },
+   "posting": "none; the answer chooses whether the open company is closed before another opens"
+  },
+  "sppeachw.dll:286": {
+   "capture": "p-267-analysis-menu.png",
+   "defaults": {
+    "menu": "the Analysis menu lists the manager greyed out"
+   },
+   "validation": {
+    "disabled": "the entry cannot be chosen, so the window never opens"
+   },
+   "posting": "none",
+   "note": "the reference leaves this manager switched off in the fixture company, so it is not reachable here"
+  },
+  "pawlegacy.dll:286": {
+   "capture": "p-267-analysis-menu.png",
+   "defaults": {
+    "menu": "the Analysis menu lists the manager greyed out"
+   },
+   "validation": {
+    "disabled": "the entry cannot be chosen, so the window never opens"
+   },
+   "posting": "none",
+   "note": "the reference leaves this manager switched off in the fixture company, so it is not reachable here"
+  },
+  "sppeachw.dll:295": {
+   "capture": "p-267-analysis-menu.png",
+   "defaults": {
+    "menu": "the Analysis menu lists the manager greyed out"
+   },
+   "validation": {
+    "disabled": "the entry cannot be chosen, so the window never opens"
+   },
+   "posting": "none",
+   "note": "the reference leaves this manager switched off in the fixture company, so it is not reachable here"
+  },
+  "pawlegacy.dll:295": {
+   "capture": "p-267-analysis-menu.png",
+   "defaults": {
+    "menu": "the Analysis menu lists the manager greyed out"
+   },
+   "validation": {
+    "disabled": "the entry cannot be chosen, so the window never opens"
+   },
+   "posting": "none",
+   "note": "the reference leaves this manager switched off in the fixture company, so it is not reachable here"
+  },
+  "sppeachw.dll:307": {
+   "capture": "p-267-analysis-menu.png",
+   "defaults": {
+    "menu": "the Analysis menu lists the manager greyed out"
+   },
+   "validation": {
+    "disabled": "the entry cannot be chosen, so the window never opens"
+   },
+   "posting": "none",
+   "note": "the reference leaves this manager switched off in the fixture company, so it is not reachable here"
+  },
+  "pawlegacy.dll:307": {
+   "capture": "p-267-analysis-menu.png",
+   "defaults": {
+    "menu": "the Analysis menu lists the manager greyed out"
+   },
+   "validation": {
+    "disabled": "the entry cannot be chosen, so the window never opens"
+   },
+   "posting": "none",
+   "note": "the reference leaves this manager switched off in the fixture company, so it is not reachable here"
+  }
+ },
+ "menus": {
+  "Analysis": {
+   "capture": "p-267-analysis-menu.png",
+   "items": [
+    "Cash Flow Manager... (greyed)",
+    "Collection Manager... (greyed)",
+    "Payment Manager... (greyed)",
+    "Financial Manager... (greyed)",
+    "Business Analytics \u25b8"
+   ],
+   "note": "the four managers are switched off in this company"
+  },
+  "Tasks/System": {
+   "capture": "p-268-tasks-system-submenu.png",
+   "items": [
+    "Post...",
+    "Unpost... (greyed)",
+    "Change Accounting Period",
+    "Year-End Wizard",
+    "Purge Wizard"
+   ],
+   "note": "Post opens nothing while the company posts in real time, as this one does"
   }
  }
 }

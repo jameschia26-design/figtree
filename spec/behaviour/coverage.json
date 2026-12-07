@@ -2,9 +2,9 @@
  "row_count": 1612,
  "counts": {
   "screenshot": {
-   "proven": 439,
+   "proven": 441,
    "n/a": 757,
-   "gap": 416
+   "gap": 414
   },
   "tab_order": {
    "proven": 733,
@@ -12,14 +12,14 @@
    "gap": 0
   },
   "defaults": {
-   "proven": 70,
+   "proven": 78,
    "n/a": 1066,
-   "gap": 476
+   "gap": 468
   },
   "validation": {
-   "proven": 51,
+   "proven": 59,
    "n/a": 1066,
-   "gap": 495
+   "gap": 487
   },
   "keyboard": {
    "proven": 935,
@@ -27,9 +27,9 @@
    "gap": 0
   },
   "posting": {
-   "proven": 59,
+   "proven": 67,
    "n/a": 1431,
-   "gap": 122
+   "gap": 114
   }
  },
  "gaps": [
@@ -93,16 +93,6 @@
   },
   {
    "id": "dlg:pawlegacy.dll:1082",
-   "kind": "dialog",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:11228",
    "kind": "dialog",
    "missing": [
     "screenshot",
@@ -207,30 +197,21 @@
    "id": "dlg:pawlegacy.dll:286",
    "kind": "dialog",
    "missing": [
-    "screenshot",
-    "defaults",
-    "validation",
-    "posting"
+    "screenshot"
    ]
   },
   {
    "id": "dlg:pawlegacy.dll:295",
    "kind": "dialog",
    "missing": [
-    "screenshot",
-    "defaults",
-    "validation",
-    "posting"
+    "screenshot"
    ]
   },
   {
    "id": "dlg:pawlegacy.dll:307",
    "kind": "dialog",
    "missing": [
-    "screenshot",
-    "defaults",
-    "validation",
-    "posting"
+    "screenshot"
    ]
   },
   {
@@ -524,16 +505,6 @@
    ]
   },
   {
-   "id": "dlg:sppeachw.dll:11228",
-   "kind": "dialog",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
    "id": "dlg:sppeachw.dll:139",
    "kind": "dialog",
    "missing": [
@@ -629,30 +600,21 @@
    "id": "dlg:sppeachw.dll:286",
    "kind": "dialog",
    "missing": [
-    "screenshot",
-    "defaults",
-    "validation",
-    "posting"
+    "screenshot"
    ]
   },
   {
    "id": "dlg:sppeachw.dll:295",
    "kind": "dialog",
    "missing": [
-    "screenshot",
-    "defaults",
-    "validation",
-    "posting"
+    "screenshot"
    ]
   },
   {
    "id": "dlg:sppeachw.dll:307",
    "kind": "dialog",
    "missing": [
-    "screenshot",
-    "defaults",
-    "validation",
-    "posting"
+    "screenshot"
    ]
   },
   {
@@ -6583,28 +6545,28 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-266-open-company-message.png"
     ],
     "tab_order": [
      "proven",
      "6 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-266-open-company-message.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-266-open-company-message.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-266-open-company-message.png"
     ]
    }
   },
@@ -8931,20 +8893,20 @@
      "33 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-267-analysis-menu.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-267-analysis-menu.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-267-analysis-menu.png"
     ]
    }
   },
@@ -9201,20 +9163,20 @@
      "34 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-267-analysis-menu.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-267-analysis-menu.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-267-analysis-menu.png"
     ]
    }
   },
@@ -9411,20 +9373,20 @@
      "24 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-267-analysis-menu.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-267-analysis-menu.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-267-analysis-menu.png"
     ]
    }
   },
@@ -17143,28 +17105,28 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-266-open-company-message.png"
     ],
     "tab_order": [
      "proven",
      "6 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-266-open-company-message.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-266-open-company-message.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-266-open-company-message.png"
     ]
    }
   },
@@ -19491,20 +19453,20 @@
      "33 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-267-analysis-menu.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-267-analysis-menu.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-267-analysis-menu.png"
     ]
    }
   },
@@ -19761,20 +19723,20 @@
      "34 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-267-analysis-menu.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-267-analysis-menu.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-267-analysis-menu.png"
     ]
    }
   },
@@ -19971,20 +19933,20 @@
      "24 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-267-analysis-menu.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-267-analysis-menu.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-267-analysis-menu.png"
     ]
    }
   },
