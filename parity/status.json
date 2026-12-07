@@ -1,4 +1,8 @@
 {
+ "behaviour:Explore a sample company": {
+  "notes": "opens a synthetic sample company; lib.rs open_sample_company",
+  "status": "built"
+ },
  "behaviour:File > Open Archived Company": {
   "notes": "asks This will close the current company, then lists the archives; read-only opening is a gap",
   "status": "built"

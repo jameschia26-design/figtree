@@ -1,0 +1,18 @@
+{
+ "id": "sample-company",
+ "window": "Explore a sample company",
+ "source": "capture p-361-startup.png (startup screen)",
+ "status": "built",
+ "help_derived": true,
+ "captured": {
+  "startup_entry": "Explore a sample company, with a triangle marker"
+ },
+ "built_here": [
+  "the startup screen entry is a button",
+  "it opens a small synthetic sample company with a starter chart and one customer and vendor"
+ ],
+ "gaps": [
+  "the reference ships its own sample data; ours is synthetic and smaller",
+  "Convert from another accounting program still only says it is not built"
+ ]
+}

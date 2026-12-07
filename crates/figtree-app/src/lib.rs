@@ -826,8 +826,14 @@ impl Shell {
                     }
                     ui.separator();
                     ui.label(STARTUP_OTHER);
-                    ui.label(STARTUP_SAMPLE);
-                    ui.label(STARTUP_CONVERT);
+                    if ui.button(STARTUP_SAMPLE).clicked() {
+                        self.open_sample_company();
+                    }
+                    if ui.button(STARTUP_CONVERT).clicked() {
+                        self.status.message =
+                            "Converting from another accounting program is not built yet."
+                                .to_string();
+                    }
                     if let Some(label) = ask {
                         self.open_screen(label);
                     }
@@ -3300,6 +3306,16 @@ impl Shell {
         self.read_only.then_some("read-only archive")
     }
 
+    /// Closes the open company without storing anything, for tests.
+    pub fn close_company_for_test(&mut self) {
+        self.company_open = false;
+    }
+
+    /// The status line's company and period, for tests.
+    pub fn status_for_test(&self) -> (String, String) {
+        (self.status.company.clone(), self.status.period.clone())
+    }
+
     /// True while an archived company is open, for tests.
     pub fn read_only_for_test(&self) -> bool {
         self.read_only
@@ -3344,6 +3360,51 @@ impl Shell {
                 Err(error) => window.message = Some(error),
             }
         }
+    }
+
+    /// Opens the built-in sample company. The reference ships its own sample
+    /// data; Figtree builds a small synthetic one instead, so nothing is copied.
+    pub fn open_sample_company(&mut self) {
+        let mut db = match figtree_store::CompanyDb::open_memory() {
+            Ok(db) => db,
+            Err(error) => {
+                self.status.message = error.to_string();
+                return;
+            }
+        };
+        let settings = figtree_core::period::PeriodSettings::new(
+            1,
+            figtree_core::period::Period::new(2026, 12),
+        );
+        if let Err(error) = db.create_company("Figtree Sample Company", &settings, true, true) {
+            self.status.message = error.to_string();
+            return;
+        }
+        for (number, description, kind) in new_company::starter_chart() {
+            let _ = db.add_account(&figtree_core::account::Chart::new_account(
+                number,
+                description,
+                kind,
+            ));
+        }
+        for (name, kind) in [
+            ("Sample Customer", figtree_store::PartyKind::Customer),
+            ("Sample Vendor", figtree_store::PartyKind::Vendor),
+        ] {
+            let _ = db.save_party(&figtree_store::PartyRecord {
+                party: figtree_core::arap::Party::new(name, figtree_core::arap::Terms::net(30)),
+                kind,
+                inactive: false,
+            });
+        }
+        self.status.company = "Figtree Sample Company".to_string();
+        self.status.period = period_label(figtree_core::period::Period::new(2026, 12));
+        self.db = db;
+        self.read_only = false;
+        self.company_file = None;
+        self.company_open = true;
+        self.windows.clear();
+        self.status.message = "Sample company opened".to_string();
     }
 
     /// Shows the Open Company picker, with the folder the program runs from.
