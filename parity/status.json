@@ -19,6 +19,10 @@
   "notes": "built: Modify Report - Vendor List, crates/figtree-app/src/modify_report.rs",
   "status": "captured"
  },
+ "cap:p-233-cash-requirements-options.png": {
+  "notes": "built: Modify Report - Cash Requirements, crates/figtree-app/src/modify_report.rs",
+  "status": "captured"
+ },
  "cap:p-238-customer-list-options.png": {
   "notes": "built: Modify Report - Customer List, crates/figtree-app/src/modify_report.rs",
   "status": "captured"

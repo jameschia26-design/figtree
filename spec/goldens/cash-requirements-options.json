@@ -1,0 +1,47 @@
+{
+ "id": "modify-report-cash-requirements",
+ "window": "Modify Report - Cash Requirements",
+ "source": "capture p-233-cash-requirements-options.png",
+ "status": "built",
+ "captured": {
+  "title": "Modify Report - Cash Requirements",
+  "dates": [
+   "Date: This Period",
+   "As of: Dec 31, 2026"
+  ],
+  "sorting_and_summary": [
+   "Sort by: Vendor ID",
+   "Summarize report"
+  ],
+  "filters": [
+   "AP Account ID",
+   "Vendor ID",
+   "Vendor Name",
+   "Vendor Type",
+   "Invoice Status",
+   "Amount Due",
+   "Aging Category"
+  ],
+  "filters_on_report": [
+   "Invoice Status = Invoices Due (no discount available)"
+  ],
+  "buttons": [
+   "OK",
+   "Cancel",
+   "Help",
+   "Clear All Filters"
+  ],
+  "other_options": [
+   "Columns",
+   "Fonts"
+  ]
+ },
+ "built_here": [
+  "the window with the captured as-of date, sort and starting invoice-status filter",
+  "OK stores the filters under report.filters.cash-requirements"
+ ],
+ "gaps": [
+  "the report output is the shared one",
+  "Columns and Fonts open nothing"
+ ]
+}

@@ -221,3 +221,19 @@ fn the_vendor_ledgers_open_with_the_no_activity_tick() {
     assert_eq!(shell.modify_sort_for_test(), "Vendor ID");
     assert!(shell.modify_no_activity_for_test());
 }
+
+#[test]
+fn cash_requirements_opens_on_invoices_due() {
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("Accounts Payable"));
+    shell.select_report_for_test("Accounts Payable", "Cash Requirements");
+    shell.press_selector_options_for_test();
+    assert_eq!(
+        shell.modify_filters_for_test(),
+        vec![(
+            "Invoice Status".to_string(),
+            "Invoices Due (no discount available)".to_string()
+        )]
+    );
+    assert_eq!(shell.modify_sort_for_test(), "Vendor ID");
+}

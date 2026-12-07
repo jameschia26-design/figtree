@@ -48,6 +48,7 @@ pub enum Kind {
     VendorList,
     VendorLedgers,
     CustomerLedgers,
+    CashRequirements,
 }
 
 impl Kind {
@@ -66,6 +67,7 @@ impl Kind {
             Self::VendorList => "Modify Report - Vendor List",
             Self::VendorLedgers => "Modify Report - Vendor Ledgers",
             Self::CustomerLedgers => "Modify Report - Customer Ledgers",
+            Self::CashRequirements => "Modify Report - Cash Requirements",
         }
     }
 
@@ -91,6 +93,7 @@ impl Kind {
             Self::VendorList => &["Vendor ID", "Vendor Name", "Vendor Type", "Balance"],
             Self::VendorLedgers => &["Vendor ID", "Vendor Name"],
             Self::CustomerLedgers => &["Customer ID", "Customer Name"],
+            Self::CashRequirements => &["Vendor ID", "Vendor Name", "Amount Due", "Due Date"],
             Self::CheckRegister | Self::PurchaseJournal | Self::CashDisbursementsJournal => {
                 &["Date", "Check Number", "Cash Account ID"]
             }
@@ -177,6 +180,15 @@ impl Kind {
             ],
             Self::VendorLedgers => &["Vendor ID", "Vendor Name", "Vendor Type"],
             Self::CustomerLedgers => &["Customer ID", "Customer Name", "Customer Type"],
+            Self::CashRequirements => &[
+                "AP Account ID",
+                "Vendor ID",
+                "Vendor Name",
+                "Vendor Type",
+                "Invoice Status",
+                "Amount Due",
+                "Aging Category",
+            ],
         }
     }
 
@@ -185,6 +197,11 @@ impl Kind {
     /// so in the window instead of showing the From and To boxes.
     pub fn shows_dates(self) -> bool {
         !matches!(self, Self::CustomerList | Self::VendorList)
+    }
+
+    /// The cash requirements window shows a bare as-of date, not the choice box.
+    pub fn shows_as_of_date_only(self) -> bool {
+        self == Self::CashRequirements
     }
 
     pub fn shows_range(self) -> bool {
@@ -213,6 +230,7 @@ impl Kind {
             Self::VendorList => "report.filters.vendor-list",
             Self::VendorLedgers => "report.filters.vendor-ledgers",
             Self::CustomerLedgers => "report.filters.customer-ledgers",
+            Self::CashRequirements => "report.filters.cash-requirements",
         }
     }
 
@@ -222,6 +240,7 @@ impl Kind {
             Self::PurchaseJournal => &[("Credit Memos", "Yes"), ("Include Drop Shipments", "Yes")],
             Self::InvoiceRegister => &[("Credit Memos", "Yes")],
             Self::CustomerList => &[("Customer/Prospect", "Customer")],
+            Self::CashRequirements => &[("Invoice Status", "Invoices Due (no discount available)")],
             _ => &[],
         }
     }
@@ -263,6 +282,8 @@ impl Kind {
             Some(Self::TrialBalance)
         } else if name.contains("Chart of Accounts") {
             Some(Self::ChartOfAccounts)
+        } else if name.contains("Cash Requirements") {
+            Some(Self::CashRequirements)
         } else if name.contains("Vendor Ledgers") {
             Some(Self::VendorLedgers)
         } else if name.contains("Customer Ledgers") {
