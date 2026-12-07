@@ -9863,7 +9863,6 @@ impl Shell {
             }
 
             ReportKind::CostOfGoodsJournal => {
-                let items = self.db.items().unwrap_or_default();
                 let documents = self.db.documents().unwrap_or_default();
                 let mut rows = Vec::new();
                 for line in self.db.document_lines().unwrap_or_default() {
