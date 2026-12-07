@@ -43,6 +43,10 @@
   "notes": "crates/figtree-app/src/job_costs.rs from capture p-328",
   "status": "built"
  },
+ "dialog:modify-report": {
+  "notes": "crates/figtree-app/src/modify_report.rs from capture p-146; the GL reports open it",
+  "status": "built"
+ },
  "dialog:new-company-wizard": {
   "notes": "crates/figtree-app/src/new_company.rs from captures p-96 to p-104",
   "status": "built"

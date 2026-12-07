@@ -1,0 +1,60 @@
+{
+ "source": "Modify Report - General Ledger Trial Balance, captured from the offline reference",
+ "capture": "p-146-modify-report-trial-balance.png",
+ "title": "Modify Report - General Ledger Trial Balance",
+ "groups": {
+  "Dates": [
+   "Date:",
+   "As of:"
+  ],
+  "Sorting and Summary": [
+   "Sort by:"
+  ],
+  "Other Options": [
+   "Columns",
+   "Fonts"
+  ],
+  "Filters": [
+   "Select a filter:",
+   "Select an option:",
+   "Include accounts with zero amounts",
+   "Filters on report:",
+   "Clear All Filters"
+  ]
+ },
+ "defaults": {
+  "date": "Specific Period",
+  "as_of": "Current Period",
+  "sort": "GL Account ID"
+ },
+ "filters": [
+  "GL Account ID",
+  "GL Account Description",
+  "Department Mask",
+  "Account Type",
+  "Active/Inactive"
+ ],
+ "filter_columns": [
+  "Filter",
+  "Set To"
+ ],
+ "buttons": [
+  "OK",
+  "Cancel",
+  "Help"
+ ],
+ "also_used_for": [
+  "Chart of Accounts",
+  "General Ledger"
+ ],
+ "help_derived": [
+  "the other three Date choices and the as-of choices beyond Current Period",
+  "the sort and filter lists for the Chart of Accounts and General Ledger windows",
+  "whether the summarise tick appears on those two"
+ ],
+ "gaps": [
+  "the Columns and Fonts editors",
+  "applying the filters and the zero-amount tick to the printed report"
+ ],
+ "posting": "none"
+}

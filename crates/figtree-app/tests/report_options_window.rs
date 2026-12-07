@@ -43,3 +43,14 @@ fn the_aged_options_as_of_date_is_remembered_for_the_report() {
         .iter()
         .all(|title| !title.starts_with("Modify Report")));
 }
+
+#[test]
+fn the_trial_balance_opens_the_captured_modify_report_window() {
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("General Ledger"));
+    shell.select_report_for_test("General Ledger", "General Ledger Trial Balance");
+    shell.press_selector_options_for_test();
+    assert!(shell
+        .window_titles()
+        .contains(&"Modify Report - General Ledger Trial Balance".to_string()));
+}

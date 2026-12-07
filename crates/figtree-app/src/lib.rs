@@ -45,6 +45,7 @@ pub mod global_options;
 pub mod inventory_defaults;
 pub mod job_defaults;
 pub mod memorized;
+pub mod modify_report;
 pub mod new_company;
 pub mod notice;
 pub mod open_company;
@@ -269,6 +270,7 @@ enum Body {
     OpenCompany(Box<open_company::OpenCompany>),
     ReportOptions(Box<report_options::ReportOptions>),
     AgedOptions(Box<aged_options::AgedOptions>),
+    ModifyReport(Box<modify_report::ModifyReport>),
     CostCodes(Box<job_costs::CostCodesWindow>),
 }
 
@@ -923,6 +925,7 @@ impl Shell {
                     Body::OpenCompany(window) => open_company::draw_open_company(ui, window),
                     Body::ReportOptions(window) => report_options::draw_options(ui, window),
                     Body::AgedOptions(window) => aged_options::draw_aged_options(ui, window),
+                    Body::ModifyReport(window) => modify_report::draw_modify_report(ui, window),
                     Body::CostCodes(window) => job_costs::draw_cost_codes(ui, window),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
@@ -4896,16 +4899,22 @@ impl Shell {
                 } else {
                     None
                 };
-                // The aged reports open their own window (capture p-218).
-                let (title, body) = match side {
-                    Some(side) => {
+                let gl_kind = modify_report::Kind::from_report_name(&report);
+                // The aged reports open their own window (capture p-218) and the
+                // GL reports share the one captured on p-146.
+                let (title, body) = match (side, gl_kind) {
+                    (Some(side), _) => {
                         let window = aged_options::AgedOptions::new(side, &from);
                         (
                             side.title().to_string(),
                             Body::AgedOptions(Box::new(window)),
                         )
                     }
-                    None => (
+                    (None, Some(kind)) => (
+                        kind.title().to_string(),
+                        Body::ModifyReport(Box::new(modify_report::ModifyReport::new(kind))),
+                    ),
+                    _ => (
                         report.clone(),
                         Body::ReportOptions(Box::new(report_options::ReportOptions::for_report(
                             &report, &from, &from,

@@ -1,0 +1,275 @@
+//! Modify Report - General Ledger Trial Balance (capture p-146), and the same
+//! window for the other stock GL reports.
+//!
+//! The window shares its shape across reports: dates, sorting and summary, the
+//! Columns and Fonts links, and a filter list with the filters already on the
+//! report. What changes per report is the sort column, the filter names and
+//! whether the zero-amount and summarise ticks appear.
+
+use serde::{Deserialize, Serialize};
+
+pub const DATE_LABEL: &str = "Date:";
+pub const DATE_CHOICES: [&str; 4] = [
+    "Specific Period",
+    "This Period",
+    "This Year",
+    "Year to Date",
+];
+pub const AS_OF: &str = "As of:";
+pub const AS_OF_CHOICES: [&str; 3] = ["Current Period", "Today", "Chosen Date"];
+pub const SORT_LABEL: &str = "Sort by:";
+pub const SORTING: &str = "Sorting and Summary";
+pub const OTHER_OPTIONS: &str = "Other Options";
+pub const COLUMNS: &str = "Columns";
+pub const FONTS: &str = "Fonts";
+pub const FILTERS: &str = "Filters";
+pub const SELECT_FILTER: &str = "Select a filter:";
+pub const SELECT_OPTION: &str = "Select an option:";
+pub const FILTERS_ON: &str = "Filters on report:";
+pub const FILTER_COLUMNS: [&str; 2] = ["Filter", "Set To"];
+pub const CLEAR_ALL: &str = "Clear All Filters";
+pub const ZERO_AMOUNTS: &str = "Include accounts with zero amounts";
+pub const SUMMARISE: &str = "Summarize report";
+pub const BUTTONS: [&str; 3] = ["OK", "Cancel", "Help"];
+
+/// The report the window is showing.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Kind {
+    TrialBalance,
+    ChartOfAccounts,
+    GeneralLedger,
+}
+
+impl Kind {
+    /// The window title, which is the report's own name.
+    pub fn title(self) -> &'static str {
+        match self {
+            Self::TrialBalance => "Modify Report - General Ledger Trial Balance",
+            Self::ChartOfAccounts => "Modify Report - Chart of Accounts",
+            Self::GeneralLedger => "Modify Report - General Ledger",
+        }
+    }
+
+    pub fn sort_choices(self) -> &'static [&'static str] {
+        match self {
+            Self::TrialBalance | Self::ChartOfAccounts => {
+                &["GL Account ID", "GL Account Description", "Account Type"]
+            }
+            Self::GeneralLedger => &["GL Account ID", "GL Account Description"],
+        }
+    }
+
+    /// The filters the capture shows, in its order.
+    pub fn filter_names(self) -> &'static [&'static str] {
+        match self {
+            Self::TrialBalance => &[
+                "GL Account ID",
+                "GL Account Description",
+                "Department Mask",
+                "Account Type",
+                "Active/Inactive",
+            ],
+            Self::ChartOfAccounts => &[
+                "GL Account ID",
+                "GL Account Description",
+                "Account Type",
+                "Active/Inactive",
+            ],
+            Self::GeneralLedger => &["GL Account ID", "GL Account Description", "Account Type"],
+        }
+    }
+
+    pub fn shows_zero_amounts(self) -> bool {
+        self == Self::TrialBalance
+    }
+
+    pub fn shows_summarise(self) -> bool {
+        self != Self::TrialBalance
+    }
+
+    /// Which report a chosen name opens, if it is one of these.
+    pub fn from_report_name(name: &str) -> Option<Self> {
+        if name.contains("Trial Balance") {
+            Some(Self::TrialBalance)
+        } else if name.contains("Chart of Accounts") {
+            Some(Self::ChartOfAccounts)
+        } else if name.contains("General Ledger") && !name.contains("Summary") {
+            Some(Self::GeneralLedger)
+        } else {
+            None
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ModifyReport {
+    pub kind: Kind,
+    pub date_choice: usize,
+    pub as_of_choice: usize,
+    pub sort: usize,
+    pub zero_amounts: bool,
+    pub summarise: bool,
+    pub chosen_filter: usize,
+    pub filters: Vec<(String, String)>,
+    #[serde(skip)]
+    pub ok_requested: bool,
+}
+
+impl ModifyReport {
+    /// The window as the reference opens it: Specific Period, Current Period,
+    /// the first sort column, no ticks and no filters on the report.
+    pub fn new(kind: Kind) -> Self {
+        Self {
+            kind,
+            date_choice: 0,
+            as_of_choice: 0,
+            sort: 0,
+            zero_amounts: false,
+            summarise: false,
+            chosen_filter: 0,
+            filters: Vec::new(),
+            ok_requested: false,
+        }
+    }
+}
+
+pub fn draw_modify_report(ui: &mut egui::Ui, window: &mut ModifyReport) {
+    ui.heading(window.kind.title());
+    ui.group(|ui| {
+        ui.label("Dates");
+        ui.horizontal(|ui| {
+            ui.label(DATE_LABEL);
+            egui::ComboBox::from_id_salt("modify-date")
+                .selected_text(DATE_CHOICES[window.date_choice.min(DATE_CHOICES.len() - 1)])
+                .show_ui(ui, |ui| {
+                    for (index, choice) in DATE_CHOICES.iter().enumerate() {
+                        ui.selectable_value(&mut window.date_choice, index, *choice);
+                    }
+                });
+        });
+        ui.horizontal(|ui| {
+            ui.label(AS_OF);
+            egui::ComboBox::from_id_salt("modify-as-of")
+                .selected_text(AS_OF_CHOICES[window.as_of_choice.min(AS_OF_CHOICES.len() - 1)])
+                .show_ui(ui, |ui| {
+                    for (index, choice) in AS_OF_CHOICES.iter().enumerate() {
+                        ui.selectable_value(&mut window.as_of_choice, index, *choice);
+                    }
+                });
+        });
+    });
+    ui.group(|ui| {
+        ui.label(SORTING);
+        ui.horizontal(|ui| {
+            ui.label(SORT_LABEL);
+            let choices = window.kind.sort_choices();
+            egui::ComboBox::from_id_salt("modify-sort")
+                .selected_text(choices[window.sort.min(choices.len() - 1)])
+                .show_ui(ui, |ui| {
+                    for (index, choice) in choices.iter().enumerate() {
+                        ui.selectable_value(&mut window.sort, index, *choice);
+                    }
+                });
+        });
+        if window.kind.shows_summarise() {
+            ui.checkbox(&mut window.summarise, SUMMARISE);
+        }
+    });
+    ui.group(|ui| {
+        ui.label(OTHER_OPTIONS);
+        ui.label(COLUMNS);
+        ui.label(FONTS);
+    });
+    ui.group(|ui| {
+        ui.label(FILTERS);
+        ui.horizontal_top(|ui| {
+            ui.vertical(|ui| {
+                ui.label(SELECT_FILTER);
+                for (index, name) in window.kind.filter_names().iter().enumerate() {
+                    if ui
+                        .selectable_label(window.chosen_filter == index, *name)
+                        .clicked()
+                    {
+                        window.chosen_filter = index;
+                    }
+                }
+            });
+            ui.vertical(|ui| {
+                ui.label(SELECT_OPTION);
+            });
+        });
+        if window.kind.shows_zero_amounts() {
+            ui.checkbox(&mut window.zero_amounts, ZERO_AMOUNTS);
+        }
+        ui.horizontal(|ui| {
+            ui.label(FILTERS_ON);
+            egui::Grid::new("modify-filters").show(ui, |ui| {
+                for heading in FILTER_COLUMNS {
+                    ui.strong(heading);
+                }
+                ui.end_row();
+                for (name, value) in &window.filters {
+                    ui.label(name.clone());
+                    ui.label(value.clone());
+                    ui.end_row();
+                }
+            });
+            if ui.button(CLEAR_ALL).clicked() {
+                window.filters.clear();
+            }
+        });
+    });
+    ui.horizontal(|ui| {
+        if ui.button(BUTTONS[0]).clicked() {
+            window.ok_requested = true;
+        }
+        let _ = ui.button(BUTTONS[1]);
+        let _ = ui.button(BUTTONS[2]);
+    });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_trial_balance_window_opens_as_captured() {
+        let window = ModifyReport::new(Kind::TrialBalance);
+        assert_eq!(
+            window.kind.title(),
+            "Modify Report - General Ledger Trial Balance"
+        );
+        assert_eq!(DATE_CHOICES[window.date_choice], "Specific Period");
+        assert_eq!(AS_OF_CHOICES[window.as_of_choice], "Current Period");
+        assert_eq!(window.kind.sort_choices()[0], "GL Account ID");
+        assert!(window.kind.shows_zero_amounts());
+        assert!(!window.kind.shows_summarise());
+        assert_eq!(
+            window.kind.filter_names(),
+            &[
+                "GL Account ID",
+                "GL Account Description",
+                "Department Mask",
+                "Account Type",
+                "Active/Inactive"
+            ]
+        );
+        assert!(window.filters.is_empty());
+    }
+
+    #[test]
+    fn report_names_choose_the_right_kind() {
+        assert_eq!(
+            Kind::from_report_name("<Standard> Trial Balance"),
+            Some(Kind::TrialBalance)
+        );
+        assert_eq!(
+            Kind::from_report_name("Chart of Accounts"),
+            Some(Kind::ChartOfAccounts)
+        );
+        assert_eq!(
+            Kind::from_report_name("<Standard> GL Account Summary"),
+            None
+        );
+    }
+}
