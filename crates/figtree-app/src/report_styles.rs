@@ -14,13 +14,16 @@ pub const SECTIONS: [(&str, &str); 8] = [
     ("Company Name", "Arial, 12pt, Bold, Black, Western"),
     ("Title 1", "Arial, 11pt, Bold, Black, Western"),
     ("Title 2", "Arial, 11pt, Bold, Black, Western"),
-    ("Filter Settings", "Arial, 8pt, Black, Western"),
+    ("Filter Setting", "Arial, 8pt, Black, Western"),
     ("Field Titles", "Arial, 9pt, Bold, Black, Western"),
     ("Report Data", "Arial, 9pt, Black, Western"),
     ("Report Totals", "Arial, 9pt, Bold, Black, Western"),
 ];
 
-pub const STANDARD: &str = "<Standard>·Professional";
+pub const STANDARD: &str = "<Standard> Professional";
+
+/// The window's own toolbar (capture p-368); Delete waits for a saved style.
+pub const TOOLBAR: [&str; 5] = ["Close", "Save", "Delete", "New", "Help"];
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct StyleRow {
@@ -55,7 +58,8 @@ impl ReportStyle {
             rows: SECTIONS
                 .iter()
                 .map(|(section, font)| StyleRow {
-                    show: true,
+                    // The reference starts with the print date hidden.
+                    show: *section != "Report Print Date",
                     section: (*section).to_string(),
                     font: (*font).to_string(),
                 })
@@ -93,6 +97,16 @@ impl ReportStyle {
 
 pub fn draw_report_styles(ui: &mut egui::Ui, style: &mut ReportStyle) {
     ui.horizontal(|ui| {
+        for label in TOOLBAR {
+            let enabled = label != "Delete";
+            let clicked = ui.add_enabled(enabled, egui::Button::new(label)).clicked();
+            if clicked && (label == "Save" || label == "Close") {
+                style.save_requested = true;
+            }
+        }
+    });
+    ui.separator();
+    ui.horizontal(|ui| {
         for (index, tab) in TABS.iter().enumerate() {
             ui.selectable_value(&mut style.tab, index, *tab);
         }
@@ -102,7 +116,11 @@ pub fn draw_report_styles(ui: &mut egui::Ui, style: &mut ReportStyle) {
             ui.label("Maintain your report styles");
             ui.horizontal(|ui| {
                 ui.label("Style:");
-                ui.label(style.name.clone());
+                egui::ComboBox::from_id_salt("report-style-name")
+                    .selected_text(style.name.clone())
+                    .show_ui(ui, |ui| {
+                        ui.selectable_value(&mut style.name, STANDARD.to_string(), STANDARD);
+                    });
             });
             egui::Grid::new("report-styles")
                 .num_columns(3)
@@ -126,9 +144,6 @@ pub fn draw_report_styles(ui: &mut egui::Ui, style: &mut ReportStyle) {
     }
     if let Some(message) = &style.message {
         ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), message.clone());
-    }
-    if ui.button("Save").clicked() {
-        style.save_requested = true;
     }
 }
 
@@ -154,11 +169,16 @@ mod tests {
     #[test]
     fn the_standard_style_carries_the_captured_sections_and_fonts() {
         let style = ReportStyle::standard();
-        assert_eq!(style.name, "<Standard>·Professional");
+        assert_eq!(style.name, "<Standard> Professional");
+        assert!(!style.rows[0].show, "the print date starts hidden");
         assert_eq!(style.rows.len(), 8);
         assert_eq!(style.rows[0].section, "Report Print Date");
         assert_eq!(style.rows[1].font, "Arial, 12pt, Bold, Black, Western");
-        assert_eq!(style.shown().len(), 8);
+        assert_eq!(
+            style.shown().len(),
+            7,
+            "everything but the print date prints"
+        );
     }
 
     #[test]

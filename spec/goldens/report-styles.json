@@ -1,61 +1,56 @@
 {
- "source": "Report Styles window captured from the offline reference",
- "capture": "p-272-report-styles.png",
- "toolbar": [
-  "Close",
-  "Save",
-  "Delete",
-  "New",
-  "Help"
- ],
- "tabs": [
-  "General",
-  "Style Defaults"
- ],
- "style": "<Standard>\u00b7Professional",
- "columns": [
-  "Show",
-  "Section",
-  "Font Detail"
- ],
- "rows": [
-  [
-   "Report Print Date",
-   "Arial, 8pt, Bold, Black, Western"
+ "id": "report-styles",
+ "window": "Report Styles",
+ "source": "capture p-369-report-styles.png (earlier p-272)",
+ "status": "built",
+ "captured": {
+  "toolbar": [
+   "Close",
+   "Save",
+   "Delete (greyed)",
+   "New",
+   "Help"
   ],
-  [
+  "tabs": [
+   "General",
+   "Style Defaults"
+  ],
+  "label": "Maintain your report styles",
+  "style": "<Standard> Professional",
+  "columns": [
+   "Show",
+   "Section",
+   "Font Detail"
+  ],
+  "rows": [
+   "Report Print Date (unticked)",
    "Company Name",
-   "Arial, 12pt, Bold, Black, Western"
-  ],
-  [
    "Title 1",
-   "Arial, 11pt, Bold, Black, Western"
-  ],
-  [
    "Title 2",
-   "Arial, 11pt, Bold, Black, Western"
-  ],
-  [
-   "Filter Settings",
-   "Arial, 8pt, Black, Western"
-  ],
-  [
+   "Filter Setting",
    "Field Titles",
-   "Arial, 9pt, Bold, Black, Western"
-  ],
-  [
    "Report Data",
-   "Arial, 9pt, Black, Western"
+   "Report Totals"
   ],
-  [
-   "Report Totals",
+  "fonts": [
+   "Arial, 8pt, Bold, Black, Western",
+   "Arial, 12pt, Bold, Black, Western",
+   "Arial, 11pt, Bold, Black, Western",
+   "Arial, 11pt, Bold, Black, Western",
+   "Arial, 8pt, Black, Western",
+   "Arial, 9pt, Bold, Black, Western",
+   "Arial, 9pt, Black, Western",
    "Arial, 9pt, Bold, Black, Western"
   ]
- ],
- "defaults": {
-  "all sections": "ticked",
-  "tab": "General"
  },
- "notes": "the Style Defaults tab is not built; the capture shows the General tab",
- "posting": "none; the style only changes how a report prints"
+ "built_here": [
+  "the toolbar, tabs, style box and the eight rows with their ticks and fonts",
+  "Save keeps the style with the company",
+  "the print date starts hidden, as captured"
+ ],
+ "gaps": [
+  "the per-row font button opens nothing",
+  "the Style Defaults tab is not built",
+  "New and Delete do nothing"
+ ]
 }
