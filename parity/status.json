@@ -482,5 +482,9 @@
  "dlg:sppeachw.dll:850": {
   "status": "built",
   "notes": "crates/figtree-app/src/sales_tax_wizard.rs; the choice page from p-204 and p-314, the rate page from p-315, the agencies page help-derived"
+ },
+ "view:time-tickets-list": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/time_expense.rs from capture p-319; the Expense Tickets List shares it"
  }
 }

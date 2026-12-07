@@ -1,0 +1,77 @@
+{
+ "source": "Time Tickets List captured from the offline reference",
+ "captures": [
+  "p-317-lists-menu.png",
+  "p-318-lists-time-expense-submenu.png",
+  "p-319-time-tickets-list.png"
+ ],
+ "lists_menu": {
+  "items": [
+   "Customers & Sales",
+   "Vendors & Purchases",
+   "Employees & Payroll",
+   "Chart of Accounts",
+   "General Journal Entries",
+   "Inventory & Services",
+   "Jobs",
+   "Time/Expense"
+  ],
+  "time_expense": [
+   "Time Tickets",
+   "Expense Tickets"
+  ]
+ },
+ "window": "Time Tickets List",
+ "toolbar": [
+  "Close",
+  "New",
+  "Open",
+  "Print",
+  "Settings",
+  "Refresh",
+  "Send To",
+  "Help"
+ ],
+ "row": [
+  "Date Range: This Period",
+  "12/01/2026 to 12/31/2026"
+ ],
+ "search": [
+  "Search for:",
+  "in Ticket No.",
+  "Search",
+  "Clear Search"
+ ],
+ "tasks": [
+  "Create time ticket",
+  "Create weekly timesheet",
+  "Create expense ticket",
+  "Create sales invoice",
+  "Create paycheck",
+  "View all customers",
+  "View all vendors",
+  "View all employees",
+  "View all jobs"
+ ],
+ "reports": [
+  "Aged Tickets"
+ ],
+ "shortcuts": [
+  "More Shortcuts",
+  "Employees & Payroll"
+ ],
+ "columns": [
+  "Ticket No.",
+  "Date",
+  "Employee/Vendor ID",
+  "Activity Item ID",
+  "Customer/Job ID",
+  "Billing Status",
+  "Invoiced?",
+  "Duration",
+  "Billing Amount"
+ ],
+ "count_line": "Time Tickets listed: 0",
+ "posting": "read only",
+ "also_captured": "p-316-sales-tax-cancel-prompt.png: Are you sure you want to cancel the Sales Taxes wizard?"
+}

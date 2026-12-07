@@ -284,6 +284,167 @@ impl Week {
     }
 }
 
+/// The list window's toolbar, sidebar and columns (capture p-319).
+pub const LIST_TOOLBAR: [&str; 8] = [
+    "Close", "New", "Open", "Print", "Settings", "Refresh", "Send To", "Help",
+];
+
+pub const LIST_COLUMNS: [&str; 9] = [
+    "Ticket No.",
+    "Date",
+    "Employee/Vendor ID",
+    "Activity Item ID",
+    "Customer/Job ID",
+    "Billing Status",
+    "Invoiced?",
+    "Duration",
+    "Billing Amount",
+];
+
+pub const LIST_TASKS: [&str; 9] = [
+    "Create time ticket",
+    "Create weekly timesheet",
+    "Create expense ticket",
+    "Create sales invoice",
+    "Create paycheck",
+    "View all customers",
+    "View all vendors",
+    "View all employees",
+    "View all jobs",
+];
+
+pub const SEARCH_FIELDS: [&str; 5] = [
+    "Ticket No.",
+    "Employee/Vendor ID",
+    "Activity Item ID",
+    "Customer/Job ID",
+    "Billing Status",
+];
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TicketList {
+    pub kind: Kind,
+    pub range_label: String,
+    pub from: Date,
+    pub to: Date,
+    pub search: String,
+    pub search_field: usize,
+    pub rows: Vec<Ticket>,
+}
+
+impl TicketList {
+    pub fn new(kind: Kind, from: Date, to: Date) -> Self {
+        Self {
+            kind,
+            range_label: "This Period".to_string(),
+            from,
+            to,
+            search: String::new(),
+            search_field: 0,
+            rows: Vec::new(),
+        }
+    }
+
+    /// Fills the list from the saved tickets, honouring the date range and the
+    /// search box.
+    pub fn fill(&mut self, book: &TicketBook) {
+        let needle = self.search.trim().to_ascii_uppercase();
+        self.rows = book
+            .of_kind(self.kind)
+            .into_iter()
+            .filter(|ticket| {
+                let Some(day) = Date::parse(&ticket.date).ok() else {
+                    return false;
+                };
+                day >= self.from && day <= self.to
+            })
+            .filter(|ticket| {
+                if needle.is_empty() {
+                    return true;
+                }
+                let field = match self.search_field {
+                    0 => &ticket.number,
+                    1 => &ticket.employee_id,
+                    2 => &ticket.item,
+                    3 => &ticket.customer_id,
+                    _ => &BILLING_STATUSES[ticket.billing_status.min(2)].to_string(),
+                };
+                field.to_ascii_uppercase().contains(&needle)
+            })
+            .cloned()
+            .collect();
+    }
+
+    pub fn title(&self) -> &'static str {
+        match self.kind {
+            Kind::Time => "Time Tickets List",
+            Kind::Expense => "Expense Tickets List",
+        }
+    }
+}
+
+pub fn draw_ticket_list(ui: &mut egui::Ui, list: &mut TicketList) {
+    for label in LIST_TOOLBAR {
+        let _ = ui.button(label);
+    }
+    ui.horizontal(|ui| {
+        ui.label("Date Range:");
+        ui.text_edit_singleline(&mut list.range_label);
+        ui.label(format!("{} to {}", list.from.us_long(), list.to.us_long()));
+        ui.heading(list.title());
+    });
+    ui.horizontal(|ui| {
+        ui.label("Search for:");
+        ui.text_edit_singleline(&mut list.search);
+        ui.label("in");
+        ui.text_edit_singleline(&mut SEARCH_FIELDS[list.search_field.min(4)].to_string());
+        ui.label("Search");
+        let _ = ui.button("Clear Search");
+    });
+    ui.horizontal_top(|ui| {
+        ui.vertical(|ui| {
+            ui.strong("Tasks");
+            for task in LIST_TASKS {
+                let _ = ui.button(task);
+            }
+            ui.strong("Reports");
+            let _ = ui.button("Aged Tickets");
+            let _ = ui.button("More Shortcuts");
+            let _ = ui.button("Employees & Payroll");
+            ui.strong(format!(
+                "{} listed: {}",
+                list.title().split(" List").next().unwrap_or("Tickets"),
+                list.rows.len()
+            ));
+        });
+        egui::Grid::new("ticket-list")
+            .num_columns(LIST_COLUMNS.len())
+            .striped(true)
+            .show(ui, |ui| {
+                for column in LIST_COLUMNS {
+                    ui.strong(column);
+                }
+                ui.end_row();
+                for ticket in &list.rows {
+                    ui.label(ticket.number.clone());
+                    ui.label(ticket.date.clone());
+                    ui.label(ticket.employee_id.clone());
+                    ui.label(ticket.item.clone());
+                    ui.label(ticket.customer_id.clone());
+                    ui.label(BILLING_STATUSES[ticket.billing_status.min(2)]);
+                    ui.label(if ticket.applied_to_invoice {
+                        "Yes"
+                    } else {
+                        "No"
+                    });
+                    ui.label(ticket.duration.clone());
+                    ui.label(ticket.billing_amount.display());
+                    ui.end_row();
+                }
+            });
+    });
+}
+
 pub fn draw_ticket(ui: &mut egui::Ui, ticket: &mut Ticket) {
     for label in [
         "Close",
@@ -596,6 +757,41 @@ mod tests {
         assert_eq!(book.save(again), Ok("000001".to_string()));
         assert_eq!(book.tickets.len(), 1);
         assert_eq!(book.tickets[0].hours(), 3.0);
+    }
+
+    #[test]
+    fn the_list_shows_the_kind_inside_the_range_and_matching_the_search() {
+        let mut book = TicketBook::default();
+        let mut ticket = Ticket::new(Kind::Time, "");
+        ticket.employee_id = "E1".into();
+        ticket.item = "CONSULT".into();
+        ticket.duration = "1:00".into();
+        ticket.date = "12/6/26".into();
+        book.save(ticket.clone()).expect("save");
+        let mut other = Ticket::new(Kind::Expense, "");
+        other.employee_id = "E1".into();
+        other.item = "MILEAGE".into();
+        other.quantity = "1".into();
+        other.unit_price = "1.00".into();
+        other.date = "12/6/26".into();
+        book.save(other).expect("save");
+
+        let mut list = TicketList::new(
+            Kind::Time,
+            Date::parse("12/1/26").expect("date"),
+            Date::parse("12/31/26").expect("date"),
+        );
+        list.fill(&book);
+        assert_eq!(list.rows.len(), 1);
+        assert_eq!(list.title(), "Time Tickets List");
+
+        list.search = "consult".into();
+        list.search_field = 2;
+        list.fill(&book);
+        assert_eq!(list.rows.len(), 1);
+        list.search = "nothing".into();
+        list.fill(&book);
+        assert!(list.rows.is_empty());
     }
 
     #[test]

@@ -232,6 +232,7 @@ enum Body {
     Purge(Box<purge_wizard::PurgeWizard>),
     Review(Box<InternalReview>),
     Daily(Box<figtree_reports::daily::Register>),
+    TicketList(Box<time_expense::TicketList>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -832,6 +833,7 @@ impl Shell {
                     Body::Purge(wizard) => purge_wizard::draw_purge_wizard(ui, wizard),
                     Body::Review(review) => draw_internal_review(ui, review),
                     Body::Daily(register) => draw_daily_register(ui, register),
+                    Body::TicketList(list) => time_expense::draw_ticket_list(ui, list),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
                             select_for_payment::draw_filter(ui, &mut window.filter);
@@ -3976,6 +3978,15 @@ impl Shell {
             self.open_screen(&format!("Default Information/{leaf}"));
             return;
         }
+        // Lists > Time/Expense: the leaves are the two list windows.
+        if parent == "Expense" && top == "Lists" {
+            let label = match leaf {
+                "Time Tickets" => "Time Tickets List",
+                _ => "Expense Tickets List",
+            };
+            self.open_screen(label);
+            return;
+        }
         if parent == "Users" {
             self.open_screen(leaf);
             return;
@@ -4031,6 +4042,32 @@ impl Shell {
                 open: true,
             });
             self.status.message = kind.title().to_string();
+            return;
+        }
+        // Lists > Time/Expense opens the list window, not the entry window.
+        if let Some(kind) = match plain {
+            "Time Tickets List" => Some(time_expense::Kind::Time),
+            "Expense Tickets List" => Some(time_expense::Kind::Expense),
+            _ => None,
+        } {
+            let today = figtree_core::arap::Date::today();
+            let from = figtree_core::arap::Date {
+                year: today.year,
+                month: today.month,
+                day: 1,
+            };
+            let to = from.add_days(30);
+            let mut list = time_expense::TicketList::new(kind, from, to);
+            list.fill(&time_expense::TicketBook::load(&self.db));
+            let title = list.title().to_string();
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                self.windows.push(OpenWindow {
+                    title: title.clone(),
+                    body: Body::TicketList(Box::new(list)),
+                    open: true,
+                });
+            }
+            self.status.message = title;
             return;
         }
         if plain == "Weekly Timesheet" {
