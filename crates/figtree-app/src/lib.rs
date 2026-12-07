@@ -5300,7 +5300,13 @@ impl Shell {
     pub fn open_payment_list(&mut self) {
         let parties = self.db.parties().unwrap_or_default();
         let mut rows: Vec<Vec<String>> = Vec::new();
-        for payment in self.db.payments().unwrap_or_default() {
+        for payment in self
+            .db
+            .payments()
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|payment| payment.kind == "payment")
+        {
             let code = parties
                 .iter()
                 .find(|record| record.party.id == payment.party)
@@ -6565,7 +6571,11 @@ impl Shell {
                     party_id,
                     &format!("{:04}-{:02}-{:02}", date.year, date.month, date.day),
                     amount,
-                    "payment",
+                    if kind == settlement::Kind::Payment {
+                        "payment"
+                    } else {
+                        "receipt"
+                    },
                     &check_number,
                     i64::from(date.month),
                     &cash,
