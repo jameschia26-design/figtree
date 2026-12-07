@@ -9,7 +9,41 @@ use figtree_core::account::{AccountType, Chart};
 use figtree_core::arap::Date;
 use figtree_core::journal::{JournalEntry, JournalRow};
 use figtree_core::money::Cents;
+use serde::{Deserialize, Serialize};
 use uuid::Uuid;
+
+/// One posted inventory adjustment, kept so the adjustment journal can print it
+/// (capture p-484).
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AdjustmentRecord {
+    pub date: String,
+    pub gl_source: String,
+    pub reference: String,
+    pub quantity: String,
+    pub description: String,
+    pub debit: Cents,
+    pub credit: Cents,
+}
+
+impl AdjustmentRecord {
+    /// Every adjustment on file.
+    pub fn all(db: &figtree_store::CompanyDb) -> Vec<Self> {
+        db.setting("inventory.adjustments")
+            .ok()
+            .flatten()
+            .and_then(|text| serde_json::from_str::<Vec<Self>>(&text).ok())
+            .unwrap_or_default()
+    }
+
+    /// Appends one adjustment to the file.
+    pub fn keep(db: &figtree_store::CompanyDb, record: Self) -> Result<(), String> {
+        let mut all = Self::all(db);
+        all.push(record);
+        let text = serde_json::to_string(&all).map_err(|error| error.to_string())?;
+        db.set_setting("inventory.adjustments", &text)
+            .map_err(|error| error.to_string())
+    }
+}
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AdjustForm {

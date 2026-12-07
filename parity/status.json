@@ -1259,6 +1259,10 @@
   "notes": "capture p-481: item, description, buyer ID and the preferred vendor, with the no-data message.",
   "status": "built"
  },
+ "report:Inventory/Inventory Adjustment Journal": {
+  "notes": "capture p-484: each posted adjustment by date with its account, reference, quantity, line description and both amounts. Adjustments are now kept when the window posts, so the journal reads the real records.",
+  "status": "built"
+ },
  "report:Inventory/Inventory Reorder Worksheet": {
   "notes": "capture p-486: every stock item below its minimum, with preferred vendor, quantities and the quantity to order. Quantity on order and sales backorders print zero until purchase order receipts and sales backorders are carried against items; declared.",
   "status": "built"

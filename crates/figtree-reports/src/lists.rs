@@ -1904,3 +1904,105 @@ pub fn item_price_list(company: &str, rows: &[PriceRow]) -> Report {
     }
     report
 }
+
+/// One posted inventory adjustment (capture p-484).
+pub struct AdjustmentLine {
+    pub date: String,
+    pub account: String,
+    pub reference: String,
+    pub quantity: String,
+    pub description: String,
+    pub debit: Cents,
+    pub credit: Cents,
+}
+
+/// `Inventory Adjustment Journal`: each adjustment against its account.
+pub fn inventory_adjustment_journal(
+    company: &str,
+    period: &str,
+    rows: &[AdjustmentLine],
+) -> Report {
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Inventory Adjustment Journal".into(),
+            period.to_string(),
+        ],
+        vec![
+            Column {
+                title: "Date".into(),
+                width: 11,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "GL Acct ID".into(),
+                width: 11,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Reference".into(),
+                width: 12,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Qty".into(),
+                width: 11,
+                align: Align::Right,
+                money: false,
+            },
+            Column {
+                title: "Line Description".into(),
+                width: 24,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Debit Amount".into(),
+                width: 13,
+                align: Align::Right,
+                money: true,
+            },
+            Column {
+                title: "Credit Amount".into(),
+                width: 13,
+                align: Align::Right,
+                money: true,
+            },
+        ],
+    );
+    report.titles.push(
+        "Filter Criteria includes: Report order is by Date. Report is printed in Detail Format and with shortened descriptions."
+            .into(),
+    );
+    let mut debit = Cents::ZERO;
+    let mut credit = Cents::ZERO;
+    for row in rows {
+        debit += row.debit;
+        credit += row.credit;
+        report.row(vec![
+            Cell::text(row.date.clone()),
+            Cell::text(row.account.clone()),
+            Cell::text(row.reference.clone()),
+            Cell::text(row.quantity.clone()),
+            Cell::text(row.description.clone()),
+            Cell::amount(row.debit),
+            Cell::amount(row.credit),
+        ]);
+    }
+    report.subtotal(vec![
+        Cell::text(""),
+        Cell::text(""),
+        Cell::text(""),
+        Cell::text(""),
+        Cell::text(""),
+        Cell::amount(debit),
+        Cell::amount(credit),
+    ]);
+    if rows.is_empty() {
+        report.note = Some("This report contains no data.".into());
+    }
+    report
+}

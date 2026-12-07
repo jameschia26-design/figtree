@@ -401,6 +401,7 @@ pub enum ReportKind {
     Vendor1099,
     PayrollTaxReport,
     TaxLiability,
+    InventoryAdjustmentJournal,
     JobMasterFileList,
     JobRegister,
     JobLedger,
@@ -548,6 +549,7 @@ impl ReportKind {
             Self::Vendor1099 => "1099 Vendor Report",
             Self::PayrollTaxReport => "Payroll Tax Report",
             Self::TaxLiability => "Tax Liability Report",
+            Self::InventoryAdjustmentJournal => "Inventory Adjustment Journal",
             Self::JobMasterFileList => "Job Master File List",
             Self::JobRegister => "Job Register",
             Self::JobLedger => "Job Ledger",
@@ -654,6 +656,8 @@ impl ReportKind {
             Some(Self::PayrollTaxReport)
         } else if l == "tax liability report" {
             Some(Self::TaxLiability)
+        } else if l == "inventory adjustment journal" {
+            Some(Self::InventoryAdjustmentJournal)
         } else if l == "job master file list" {
             Some(Self::JobMasterFileList)
         } else if l == "job register" {
@@ -4720,6 +4724,27 @@ impl Shell {
                             self.db
                                 .save_journal(&entry)
                                 .map_err(|error| error.to_string())
+                                .and_then(|()| {
+                                    let amount = form.value();
+                                    let record = inventory_adjust::AdjustmentRecord {
+                                        date: form.date.clone(),
+                                        gl_source: form.gl_source.clone(),
+                                        reference: form.reference.clone(),
+                                        quantity: form.adjust_by.clone(),
+                                        description: form.reason.clone(),
+                                        debit: if form.adjust_qty() > 0 {
+                                            amount
+                                        } else {
+                                            figtree_core::money::Cents::ZERO
+                                        },
+                                        credit: if form.adjust_qty() > 0 {
+                                            figtree_core::money::Cents::ZERO
+                                        } else {
+                                            amount
+                                        },
+                                    };
+                                    inventory_adjust::AdjustmentRecord::keep(&self.db, record)
+                                })
                         }),
                     },
                 }
@@ -9779,6 +9804,31 @@ impl Shell {
                 ))
             }
 
+            ReportKind::InventoryAdjustmentJournal => {
+                let rows: Vec<figtree_reports::lists::AdjustmentLine> =
+                    inventory_adjust::AdjustmentRecord::all(&self.db)
+                        .into_iter()
+                        .filter(|record| {
+                            figtree_core::arap::Date::parse(&record.date)
+                                .map(|date| date.year == year && date.month == month)
+                                .unwrap_or(false)
+                        })
+                        .map(|record| figtree_reports::lists::AdjustmentLine {
+                            date: record.date.clone(),
+                            account: record.gl_source.clone(),
+                            reference: record.reference.clone(),
+                            quantity: record.quantity.clone(),
+                            description: record.description.clone(),
+                            debit: record.debit,
+                            credit: record.credit,
+                        })
+                        .collect();
+                Ok(figtree_reports::lists::inventory_adjustment_journal(
+                    &company,
+                    &for_period,
+                    &rows,
+                ))
+            }
             ReportKind::TaxLiability => {
                 let employees = self.db.employees().unwrap_or_default();
                 let slips = self.db.all_payslips().unwrap_or_default();
