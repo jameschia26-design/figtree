@@ -187,6 +187,15 @@
     "notes": "crates/figtree-app/src/payroll_formulas.rs from captures p-336 to p-339",
     "status": "built"
   },
+  "dlg:Pchapp32.dll:25040": {
+    "notes": "capture p-565: Find with its filters at default lists every transaction in the period and shows no refusal."
+  },
+  "dlg:Pchapp32.dll:285": {
+    "notes": "capture p-565: same Find, reached from the other DLL; no refusal."
+  },
+  "dlg:pawlegacy.dll:1025": {
+    "notes": "capture p-555: opening another company asks \"Do you want to keep <company> open?\" before anything else."
+  },
   "dlg:pawlegacy.dll:110": {
     "notes": "crates/figtree-app/src/system_date.rs from capture p-262; the date is kept as a company setting and every window starts on it",
     "status": "built"
@@ -299,6 +308,12 @@
     "notes": "crates/figtree-app/src/finance_charges.rs from capture p-320",
     "status": "built"
   },
+  "dlg:pawlegacy.dll:284": {
+    "notes": "capture p-555: keep-open question before the replacement."
+  },
+  "dlg:pawlegacy.dll:285": {
+    "notes": "capture p-565: same Find, reached from the other DLL; no refusal."
+  },
   "dlg:pawlegacy.dll:286": {
     "notes": "greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens",
     "status": "gap"
@@ -332,7 +347,7 @@
     "status": "built"
   },
   "dlg:pawlegacy.dll:415": {
-    "notes": "crates/figtree-app/src/action_items.rs from capture p-34; tabs, filter line, columns and the day banner are in place, the grid stays empty because nothing records alerts yet",
+    "notes": "capture p-567. A bad date typed into the Date box is silently reset to today when the box loses focus; no refusal is shown.",
     "status": "built"
   },
   "dlg:pawlegacy.dll:416": {
@@ -363,6 +378,9 @@
     "notes": "crates/figtree-app/src/selector.rs: Reports tab lists the captured catalogue, Forms tab groups the install CD's 38 FRM files by form type",
     "status": "built"
   },
+  "dlg:pawlegacy.dll:435": {
+    "notes": "capture p-555: keep-open question before the replacement."
+  },
   "dlg:pawlegacy.dll:734": {
     "notes": "crates/figtree-app/src/item_prices.rs from capture p-201",
     "status": "built"
@@ -380,8 +398,11 @@
     "status": "built"
   },
   "dlg:pawlegacy.dll:8001": {
-    "notes": "crates/figtree-app/src/restore.rs",
+    "notes": "capture p-561. Next accepts the shown backup file and moves on; no refusal appears at this step.",
     "status": "built"
+  },
+  "dlg:pawlegacy.dll:8003": {
+    "notes": "capture p-566: Cancel asks \"Are you sure you want to cancel the Restore Wizard?\" before leaving."
   },
   "dlg:pawlegacy.dll:801": {
     "notes": "crates/figtree-app/src/memorized.rs from capture p-275",
@@ -415,6 +436,9 @@
     "notes": "crates/figtree-app/src/register.rs (capture p-206)",
     "status": "built"
   },
+  "dlg:pawlegacy.dll:861": {
+    "notes": "capture p-565: same Find, reached from the register; no refusal."
+  },
   "dlg:pawlegacy.dll:863": {
     "notes": "crates/figtree-app/src/assemblies.rs from capture p-322; posting derived",
     "status": "built"
@@ -426,6 +450,9 @@
   "dlg:pawlegacy.dll:9001": {
     "notes": "crates/figtree-app/src/purge_wizard.rs from captures p-303 and p-304; the purge step itself was not captured and is marked help-derived in the golden",
     "status": "built"
+  },
+  "dlg:sppeachw.dll:1025": {
+    "notes": "capture p-555: keep-open question before the replacement."
   },
   "dlg:sppeachw.dll:1075": {
     "notes": "crates/figtree-app/src/memorized.rs from capture p-275 for the sales invoice form; the other four kinds share it and are marked help-derived in spec/goldens/memorized-transactions.json",
@@ -587,6 +614,12 @@
     "notes": "crates/figtree-app/src/finance_charges.rs from capture p-320",
     "status": "built"
   },
+  "dlg:sppeachw.dll:284": {
+    "notes": "capture p-555: keep-open question before the replacement."
+  },
+  "dlg:sppeachw.dll:285": {
+    "notes": "capture p-565: same Find; no refusal."
+  },
   "dlg:sppeachw.dll:286": {
     "notes": "greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens",
     "status": "gap"
@@ -620,7 +653,7 @@
     "status": "built"
   },
   "dlg:sppeachw.dll:415": {
-    "notes": "crates/figtree-app/src/action_items.rs from capture p-34; tabs, filter line, columns and the day banner are in place, the grid stays empty because nothing records alerts yet",
+    "notes": "capture p-567. Bad date silently reset on focus loss; no refusal.",
     "status": "built"
   },
   "dlg:sppeachw.dll:416": {
@@ -650,6 +683,9 @@
   "dlg:sppeachw.dll:431": {
     "notes": "crates/figtree-app/src/selector.rs: Reports tab lists the captured catalogue, Forms tab groups the install CD's 38 FRM files by form type",
     "status": "built"
+  },
+  "dlg:sppeachw.dll:435": {
+    "notes": "capture p-555: keep-open question before the replacement."
   },
   "dlg:sppeachw.dll:572": {
     "notes": "crates/figtree-app/src/time_expense.rs, Time Tickets from capture p-296",
@@ -718,6 +754,9 @@
   "dlg:sppeachw.dll:859": {
     "notes": "crates/figtree-app/src/register.rs from capture p-206; read-only, running balance and Total",
     "status": "built"
+  },
+  "dlg:sppeachw.dll:861": {
+    "notes": "capture p-565: same Find; no refusal."
   },
   "dlg:sppeachw.dll:863": {
     "notes": "crates/figtree-app/src/assemblies.rs from capture p-322; posting derived",

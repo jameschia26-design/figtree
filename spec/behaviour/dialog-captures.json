@@ -1,10 +1,19 @@
 {
  "dlg:Pchapp32.dll:25040": {
-  "capture": "p-555-open-company-keep-open-prompt.png"
+  "capture": "p-565-find-transactions-results.png",
+  "validation": true,
+  "validation_capture": "p-565-find-transactions-results.png"
+ },
+ "dlg:Pchapp32.dll:285": {
+  "capture": "p-565-find-transactions-results.png",
+  "validation": true,
+  "validation_capture": "p-565-find-transactions-results.png"
  },
  "dlg:pawlegacy.dll:1025": {
   "capture": "p-360-open-company.png",
-  "defaults": true
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-555-open-company-keep-open-prompt.png"
  },
  "dlg:pawlegacy.dll:139": {
   "capture": "p-558-payments-window.png",
@@ -33,9 +42,21 @@
   "validation": true,
   "validation_capture": "p-556-archive-company-warning.png"
  },
+ "dlg:pawlegacy.dll:25040": {
+  "capture": "p-565-find-transactions-results.png",
+  "validation": true,
+  "validation_capture": "p-565-find-transactions-results.png"
+ },
  "dlg:pawlegacy.dll:284": {
   "capture": "p-360-open-company.png",
-  "defaults": true
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-555-open-company-keep-open-prompt.png"
+ },
+ "dlg:pawlegacy.dll:285": {
+  "capture": "p-565-find-transactions-results.png",
+  "validation": true,
+  "validation_capture": "p-565-find-transactions-results.png"
  },
  "dlg:pawlegacy.dll:391": {
   "capture": "p-532-maintain-item-defaults.png",
@@ -50,8 +71,10 @@
   "validation_capture": "p-542-select-for-payment-no-invoices.png"
  },
  "dlg:pawlegacy.dll:415": {
-  "capture": "p-34-action-items.png",
-  "defaults": true
+  "capture": "p-567-action-items-alerts.png",
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-567-action-items-alerts.png"
  },
  "dlg:pawlegacy.dll:416": {
   "capture": "p-197-vendor-defaults-terms.png",
@@ -85,7 +108,9 @@
  },
  "dlg:pawlegacy.dll:435": {
   "capture": "p-360-open-company.png",
-  "defaults": true
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-555-open-company-keep-open-prompt.png"
  },
  "dlg:pawlegacy.dll:667": {
   "capture": "p-557-data-verification-last-checked.png",
@@ -97,8 +122,10 @@
   "capture": "p-366-restore-archive.png"
  },
  "dlg:pawlegacy.dll:8001": {
-  "capture": "p-562-restore-wizard-select-company.png",
-  "defaults": true
+  "capture": "p-561-restore-wizard-select-backup-file.png",
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-561-restore-wizard-select-backup-file.png"
  },
  "dlg:pawlegacy.dll:8002": {
   "capture": "p-563-restore-wizard-restore-options.png",
@@ -106,7 +133,9 @@
  },
  "dlg:pawlegacy.dll:8003": {
   "capture": "p-564-restore-wizard-confirmation.png",
-  "defaults": true
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-566-restore-wizard-cancel-confirm.png"
  },
  "dlg:pawlegacy.dll:859": {
   "capture": "p-206-account-register.png",
@@ -115,12 +144,16 @@
   "validation_capture": "p-543-account-register-date-required.png"
  },
  "dlg:pawlegacy.dll:861": {
-  "capture": "p-261-find-transactions.png",
-  "defaults": true
+  "capture": "p-565-find-transactions-results.png",
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-565-find-transactions-results.png"
  },
  "dlg:sppeachw.dll:1025": {
   "capture": "p-360-open-company.png",
-  "defaults": true
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-555-open-company-keep-open-prompt.png"
  },
  "dlg:sppeachw.dll:139": {
   "capture": "p-558-payments-window.png",
@@ -149,9 +182,21 @@
   "validation": true,
   "validation_capture": "p-556-archive-company-warning.png"
  },
+ "dlg:sppeachw.dll:25040": {
+  "capture": "p-565-find-transactions-results.png",
+  "validation": true,
+  "validation_capture": "p-565-find-transactions-results.png"
+ },
  "dlg:sppeachw.dll:284": {
   "capture": "p-360-open-company.png",
-  "defaults": true
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-555-open-company-keep-open-prompt.png"
+ },
+ "dlg:sppeachw.dll:285": {
+  "capture": "p-565-find-transactions-results.png",
+  "validation": true,
+  "validation_capture": "p-565-find-transactions-results.png"
  },
  "dlg:sppeachw.dll:391": {
   "capture": "p-532-maintain-item-defaults.png",
@@ -166,8 +211,10 @@
   "validation_capture": "p-542-select-for-payment-no-invoices.png"
  },
  "dlg:sppeachw.dll:415": {
-  "capture": "p-34-action-items.png",
-  "defaults": true
+  "capture": "p-567-action-items-alerts.png",
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-567-action-items-alerts.png"
  },
  "dlg:sppeachw.dll:416": {
   "capture": "p-197-vendor-defaults-terms.png",
@@ -199,7 +246,9 @@
  },
  "dlg:sppeachw.dll:435": {
   "capture": "p-360-open-company.png",
-  "defaults": true
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-555-open-company-keep-open-prompt.png"
  },
  "dlg:sppeachw.dll:667": {
   "capture": "p-557-data-verification-last-checked.png",
@@ -217,7 +266,9 @@
   "validation_capture": "p-543-account-register-date-required.png"
  },
  "dlg:sppeachw.dll:861": {
-  "capture": "p-261-find-transactions.png",
-  "defaults": true
+  "capture": "p-565-find-transactions-results.png",
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-565-find-transactions-results.png"
  }
 }

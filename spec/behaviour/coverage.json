@@ -1,34 +1,34 @@
 {
- "row_count": 1912,
+ "row_count": 1915,
  "counts": {
   "screenshot": {
-   "proven": 1052,
+   "proven": 1055,
    "n/a": 852,
    "gap": 8
   },
   "tab_order": {
    "proven": 733,
-   "n/a": 1179,
+   "n/a": 1182,
    "gap": 0
   },
   "defaults": {
    "proven": 218,
-   "n/a": 1691,
+   "n/a": 1694,
    "gap": 3
   },
   "validation": {
-   "proven": 85,
-   "n/a": 1812,
-   "gap": 15
+   "proven": 100,
+   "n/a": 1815,
+   "gap": 0
   },
   "keyboard": {
    "proven": 935,
-   "n/a": 977,
+   "n/a": 980,
    "gap": 0
   },
   "posting": {
    "proven": 64,
-   "n/a": 1848,
+   "n/a": 1851,
    "gap": 0
   }
  },
@@ -37,15 +37,7 @@
    "id": "dlg:Pchapp32.dll:25040",
    "kind": "dialog",
    "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:1025",
-   "kind": "dialog",
-   "missing": [
-    "validation"
+    "defaults"
    ]
   },
   {
@@ -56,18 +48,10 @@
    ]
   },
   {
-   "id": "dlg:pawlegacy.dll:284",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
    "id": "dlg:pawlegacy.dll:285",
    "kind": "dialog",
    "missing": [
-    "defaults",
-    "validation"
+    "defaults"
    ]
   },
   {
@@ -92,48 +76,6 @@
    ]
   },
   {
-   "id": "dlg:pawlegacy.dll:415",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:435",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:8001",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:8003",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:861",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:1025",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
    "id": "dlg:sppeachw.dll:244",
    "kind": "dialog",
    "missing": [
@@ -141,18 +83,10 @@
    ]
   },
   {
-   "id": "dlg:sppeachw.dll:284",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
    "id": "dlg:sppeachw.dll:285",
    "kind": "dialog",
    "missing": [
-    "defaults",
-    "validation"
+    "defaults"
    ]
   },
   {
@@ -174,27 +108,6 @@
    "kind": "dialog",
    "missing": [
     "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:415",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:435",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:861",
-   "kind": "dialog",
-   "missing": [
-    "validation"
    ]
   }
  ],
@@ -1045,7 +958,7 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-555-open-company-keep-open-prompt.png"
+     "p-565-find-transactions-results.png"
     ],
     "tab_order": [
      "proven",
@@ -1056,8 +969,8 @@
      ""
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-565-find-transactions-results.png"
     ],
     "keyboard": [
      "proven",
@@ -1086,8 +999,8 @@
      "p-360-open-company.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-360-open-company.png"
     ],
     "keyboard": [
      "proven",
@@ -3666,8 +3579,8 @@
      "p-360-open-company.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-360-open-company.png"
     ],
     "keyboard": [
      "proven",
@@ -3685,7 +3598,7 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-261-find-transactions.png"
+     "p-565-find-transactions-results.png"
     ],
     "tab_order": [
      "proven",
@@ -3696,8 +3609,8 @@
      ""
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-565-find-transactions-results.png"
     ],
     "keyboard": [
      "proven",
@@ -5305,7 +5218,7 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-34-action-items.png"
+     "p-567-action-items-alerts.png"
     ],
     "tab_order": [
      "proven",
@@ -5313,11 +5226,11 @@
     ],
     "defaults": [
      "proven",
-     "p-34-action-items.png"
+     "p-567-action-items-alerts.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-567-action-items-alerts.png"
     ],
     "keyboard": [
      "proven",
@@ -5826,8 +5739,8 @@
      "p-360-open-company.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-360-open-company.png"
     ],
     "keyboard": [
      "proven",
@@ -10495,7 +10408,7 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-562-restore-wizard-select-company.png"
+     "p-561-restore-wizard-select-backup-file.png"
     ],
     "tab_order": [
      "proven",
@@ -10503,11 +10416,11 @@
     ],
     "defaults": [
      "proven",
-     "p-562-restore-wizard-select-company.png"
+     "p-561-restore-wizard-select-backup-file.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-561-restore-wizard-select-backup-file.png"
     ],
     "keyboard": [
      "proven",
@@ -10566,8 +10479,8 @@
      "p-564-restore-wizard-confirmation.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-564-restore-wizard-confirmation.png"
     ],
     "keyboard": [
      "proven",
@@ -11155,7 +11068,7 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-261-find-transactions.png"
+     "p-565-find-transactions-results.png"
     ],
     "tab_order": [
      "proven",
@@ -11163,11 +11076,11 @@
     ],
     "defaults": [
      "proven",
-     "p-261-find-transactions.png"
+     "p-565-find-transactions-results.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-565-find-transactions-results.png"
     ],
     "keyboard": [
      "proven",
@@ -11646,8 +11559,8 @@
      "p-360-open-company.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-360-open-company.png"
     ],
     "keyboard": [
      "proven",
@@ -14226,8 +14139,8 @@
      "p-360-open-company.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-360-open-company.png"
     ],
     "keyboard": [
      "proven",
@@ -14245,7 +14158,7 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-261-find-transactions.png"
+     "p-565-find-transactions-results.png"
     ],
     "tab_order": [
      "proven",
@@ -14256,8 +14169,8 @@
      ""
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-565-find-transactions-results.png"
     ],
     "keyboard": [
      "proven",
@@ -15865,7 +15778,7 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-34-action-items.png"
+     "p-567-action-items-alerts.png"
     ],
     "tab_order": [
      "proven",
@@ -15873,11 +15786,11 @@
     ],
     "defaults": [
      "proven",
-     "p-34-action-items.png"
+     "p-567-action-items-alerts.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-567-action-items-alerts.png"
     ],
     "keyboard": [
      "proven",
@@ -16386,8 +16299,8 @@
      "p-360-open-company.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-360-open-company.png"
     ],
     "keyboard": [
      "proven",
@@ -21715,7 +21628,7 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-261-find-transactions.png"
+     "p-565-find-transactions-results.png"
     ],
     "tab_order": [
      "proven",
@@ -21723,11 +21636,11 @@
     ],
     "defaults": [
      "proven",
-     "p-261-find-transactions.png"
+     "p-565-find-transactions-results.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-565-find-transactions-results.png"
     ],
     "keyboard": [
      "proven",
@@ -56246,6 +56159,96 @@
     "screenshot": [
      "proven",
      "p-564-restore-wizard-confirmation.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-565-find-transactions-results.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-565-find-transactions-results.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-566-restore-wizard-cancel-confirm.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-566-restore-wizard-cancel-confirm.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-567-action-items-alerts.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-567-action-items-alerts.png"
     ],
     "tab_order": [
      "n/a",

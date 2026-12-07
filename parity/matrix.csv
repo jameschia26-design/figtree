@@ -27,8 +27,8 @@ dlg:Pchapp32.dll:25035,dialog,Pchapp32.dll,25035,Copy Report to Excel,spec,"397x
 dlg:Pchapp32.dll:25036,dialog,Pchapp32.dll,25036,Print Forms: ,spec,"290x167, 7 controls"
 dlg:Pchapp32.dll:25037,dialog,Pchapp32.dll,25037,Preview Forms: ,spec,"290x167, 7 controls"
 dlg:Pchapp32.dll:25038,dialog,Pchapp32.dll,25038,Copy Report to Excel,spec,"397x156, 14 controls"
-dlg:Pchapp32.dll:25040,dialog,Pchapp32.dll,25040,Find ,spec,"210x60, 6 controls"
-dlg:pawlegacy.dll:1025,dialog,pawlegacy.dll,1025,Open,spec,"402x154, 15 controls"
+dlg:Pchapp32.dll:25040,dialog,Pchapp32.dll,25040,Find ,spec,capture p-565: Find with its filters at default lists every transaction in the period and shows no refusal.
+dlg:pawlegacy.dll:1025,dialog,pawlegacy.dll,1025,Open,spec,"capture p-555: opening another company asks ""Do you want to keep <company> open?"" before anything else."
 dlg:pawlegacy.dll:1078,dialog,pawlegacy.dll,1078,Figtree,spec,"300x140, 13 controls"
 dlg:pawlegacy.dll:1079,dialog,pawlegacy.dll,1079,Figtree,spec,"300x169, 11 controls"
 dlg:pawlegacy.dll:1080,dialog,pawlegacy.dll,1080,Figtree,spec,"300x148, 11 controls"
@@ -114,8 +114,8 @@ dlg:pawlegacy.dll:279,dialog,pawlegacy.dll,279,Apply Finance Charges,spec,"349x1
 dlg:pawlegacy.dll:280,dialog,pawlegacy.dll,280,Finance Charge Report Selection,spec,"268x101, 13 controls"
 dlg:pawlegacy.dll:281,dialog,pawlegacy.dll,281,Enter New Account,spec,"278x85, 9 controls"
 dlg:pawlegacy.dll:282,dialog,pawlegacy.dll,282,Chart of Accounts Beginning Balances,spec,"405x215, 23 controls"
-dlg:pawlegacy.dll:284,dialog,pawlegacy.dll,284,Open,spec,"273x146, 15 controls"
-dlg:pawlegacy.dll:285,dialog,pawlegacy.dll,285,Find,spec,"210x60, 6 controls"
+dlg:pawlegacy.dll:284,dialog,pawlegacy.dll,284,Open,spec,capture p-555: keep-open question before the replacement.
+dlg:pawlegacy.dll:285,dialog,pawlegacy.dll,285,Find,spec,"capture p-565: same Find, reached from the other DLL; no refusal."
 dlg:pawlegacy.dll:286,dialog,pawlegacy.dll,286,Payment Manager,gap,"greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens"
 dlg:pawlegacy.dll:287,dialog,pawlegacy.dll,287,Payment Selections,spec,"230x220, 20 controls"
 dlg:pawlegacy.dll:288,dialog,pawlegacy.dll,288,Inventory Beginning Balances,spec,"412x181, 23 controls"
@@ -169,7 +169,7 @@ dlg:pawlegacy.dll:410,dialog,pawlegacy.dll,410,Select For Payment,built,crates/f
 dlg:pawlegacy.dll:411,dialog,pawlegacy.dll,411,Invoice #,spec,"415x190, 23 controls"
 dlg:pawlegacy.dll:412,dialog,pawlegacy.dll,412,Reimbursable Expense,spec,"375x250, 62 controls"
 dlg:pawlegacy.dll:414,dialog,pawlegacy.dll,414,Action Items and Event Log Options,spec,"346x203, 26 controls"
-dlg:pawlegacy.dll:415,dialog,pawlegacy.dll,415,Action Items,built,"crates/figtree-app/src/action_items.rs from capture p-34; tabs, filter line, columns and the day banner are in place, the grid stays empty because nothing records alerts yet"
+dlg:pawlegacy.dll:415,dialog,pawlegacy.dll,415,Action Items,built,capture p-567. A bad date typed into the Date box is silently reset to today when the box loses focus; no refusal is shown.
 dlg:pawlegacy.dll:416,dialog,pawlegacy.dll,416,Vendor Defaults,built,crates/figtree-app/src/party_defaults.rs
 dlg:pawlegacy.dll:417,dialog,pawlegacy.dll,417,Customer Defaults,built,crates/figtree-app/src/party_defaults.rs
 dlg:pawlegacy.dll:419,dialog,pawlegacy.dll,419,Job Defaults,built,crates/figtree-app/src/job_defaults.rs from capture p-287
@@ -186,7 +186,7 @@ dlg:pawlegacy.dll:430,dialog,pawlegacy.dll,430,Select Import/Export,built,crates
 dlg:pawlegacy.dll:431,dialog,pawlegacy.dll,431,Select a Report or Form,built,"crates/figtree-app/src/selector.rs: Reports tab lists the captured catalogue, Forms tab groups the install CD's 38 FRM files by form type"
 dlg:pawlegacy.dll:432,dialog,pawlegacy.dll,432,Select a Report,spec,"404x222, 26 controls"
 dlg:pawlegacy.dll:433,dialog,pawlegacy.dll,433,"Copy Reports, Financial Statements & Letter Templates",spec,"331x226, 17 controls"
-dlg:pawlegacy.dll:435,dialog,pawlegacy.dll,435,Open,spec,"268x134, 11 controls"
+dlg:pawlegacy.dll:435,dialog,pawlegacy.dll,435,Open,spec,capture p-555: keep-open question before the replacement.
 dlg:pawlegacy.dll:440,dialog,pawlegacy.dll,440,Text,spec,"310x116, 13 controls"
 dlg:pawlegacy.dll:441,dialog,pawlegacy.dll,441,Insert Special Code,spec,"280x120, 5 controls"
 dlg:pawlegacy.dll:442,dialog,pawlegacy.dll,442,Column Title,spec,"335x186, 9 controls"
@@ -342,9 +342,9 @@ dlg:pawlegacy.dll:740,dialog,pawlegacy.dll,740,FRMprop,spec,"505x337, 85 control
 dlg:pawlegacy.dll:80,dialog,pawlegacy.dll,80,Maintain Company Information,built,crates/figtree-app/src/company_info.rs
 dlg:pawlegacy.dll:800,dialog,pawlegacy.dll,800,Select Employees - Filter Selection ,spec,"243x241, 28 controls"
 dlg:pawlegacy.dll:8000,dialog,pawlegacy.dll,8000,Restore Wizard - Select Backup File,built,crates/figtree-app/src/restore.rs
-dlg:pawlegacy.dll:8001,dialog,pawlegacy.dll,8001,Restore Wizard - Select Company,built,crates/figtree-app/src/restore.rs
+dlg:pawlegacy.dll:8001,dialog,pawlegacy.dll,8001,Restore Wizard - Select Company,built,capture p-561. Next accepts the shown backup file and moves on; no refusal appears at this step.
 dlg:pawlegacy.dll:8002,dialog,pawlegacy.dll,8002,Restore Wizard - Restore Options,spec,"410x156, 7 controls"
-dlg:pawlegacy.dll:8003,dialog,pawlegacy.dll,8003,Restore Wizard - Confirmation,spec,"410x156, 9 controls"
+dlg:pawlegacy.dll:8003,dialog,pawlegacy.dll,8003,Restore Wizard - Confirmation,spec,"capture p-566: Cancel asks ""Are you sure you want to cancel the Restore Wizard?"" before leaving."
 dlg:pawlegacy.dll:801,dialog,pawlegacy.dll,801,Maintain Memorized Sales Invoices,built,crates/figtree-app/src/memorized.rs from capture p-275
 dlg:pawlegacy.dll:802,dialog,pawlegacy.dll,802,Maintain Memorized Payments,built,"crates/figtree-app/src/memorized.rs, help-derived kind"
 dlg:pawlegacy.dll:803,dialog,pawlegacy.dll,803,Maintain Memorized Quotes,built,"crates/figtree-app/src/memorized.rs, help-derived kind"
@@ -364,7 +364,7 @@ dlg:pawlegacy.dll:829,dialog,pawlegacy.dll,829,Figtree,spec,"308x60, 5 controls"
 dlg:pawlegacy.dll:836,dialog,pawlegacy.dll,836,Select for Deposit,built,crates/figtree-app/src/deposit.rs from capture p-208
 dlg:pawlegacy.dll:859,dialog,pawlegacy.dll,859, Account Register,built,crates/figtree-app/src/register.rs (capture p-206)
 dlg:pawlegacy.dll:860,dialog,pawlegacy.dll,860,Manual Matching,spec,"380x260, 20 controls"
-dlg:pawlegacy.dll:861,dialog,pawlegacy.dll,861,Find,spec,"180x70, 7 controls"
+dlg:pawlegacy.dll:861,dialog,pawlegacy.dll,861,Find,spec,"capture p-565: same Find, reached from the register; no refusal."
 dlg:pawlegacy.dll:862,dialog,pawlegacy.dll,862,Clear Checks and Bank Credits,spec,"380x120, 16 controls"
 dlg:pawlegacy.dll:863,dialog,pawlegacy.dll,863,Build/Unbuild Assemblies,built,crates/figtree-app/src/assemblies.rs from capture p-322; posting derived
 dlg:pawlegacy.dll:864,dialog,pawlegacy.dll,864,Item Multi-Packs,spec,"307x263, 27 controls"
@@ -380,7 +380,7 @@ dlg:pawlegacy.dll:875,dialog,pawlegacy.dll,875,Registration Complete,spec,"350x1
 dlg:pawlegacy.dll:9876,dialog,pawlegacy.dll,9876,Crystal Expiration,spec,"300x65, 7 controls"
 dlg:pawlegacy.dll:IDDLG_SOSHIPTO,dialog,pawlegacy.dll,IDDLG_SOSHIPTO,Ship To Address,spec,"264x145, 17 controls"
 dlg:pawlegacy.dll:SETUP_AR_STAX,dialog,pawlegacy.dll,SETUP_AR_STAX,Inventory Item Tax Types,spec,"215x103, 6 controls"
-dlg:sppeachw.dll:1025,dialog,sppeachw.dll,1025,Open,spec,"402x154, 15 controls"
+dlg:sppeachw.dll:1025,dialog,sppeachw.dll,1025,Open,spec,capture p-555: keep-open question before the replacement.
 dlg:sppeachw.dll:1078,dialog,sppeachw.dll,1078,Figtree,built,crates/figtree-app/src/job_defaults.rs from capture p-287
 dlg:sppeachw.dll:1079,dialog,sppeachw.dll,1079,Figtree,built,crates/figtree-app/src/statement_defaults.rs from captures p-288 and p-289
 dlg:sppeachw.dll:1080,dialog,sppeachw.dll,1080,Figtree,spec,"300x148, 11 controls"
@@ -466,8 +466,8 @@ dlg:sppeachw.dll:279,dialog,sppeachw.dll,279,Apply Finance Charges,spec,"349x129
 dlg:sppeachw.dll:280,dialog,sppeachw.dll,280,Finance Charge Report Selection,spec,"268x101, 13 controls"
 dlg:sppeachw.dll:281,dialog,sppeachw.dll,281,Enter New Account,spec,"278x85, 9 controls"
 dlg:sppeachw.dll:282,dialog,sppeachw.dll,282,Chart of Accounts Beginning Balances,spec,"405x215, 23 controls"
-dlg:sppeachw.dll:284,dialog,sppeachw.dll,284,Open,spec,"273x146, 15 controls"
-dlg:sppeachw.dll:285,dialog,sppeachw.dll,285,Find,spec,"210x60, 6 controls"
+dlg:sppeachw.dll:284,dialog,sppeachw.dll,284,Open,spec,capture p-555: keep-open question before the replacement.
+dlg:sppeachw.dll:285,dialog,sppeachw.dll,285,Find,spec,capture p-565: same Find; no refusal.
 dlg:sppeachw.dll:286,dialog,sppeachw.dll,286,Payment Manager,gap,"greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens"
 dlg:sppeachw.dll:287,dialog,sppeachw.dll,287,Payment Selections,spec,"230x220, 20 controls"
 dlg:sppeachw.dll:288,dialog,sppeachw.dll,288,Inventory Beginning Balances,spec,"412x181, 23 controls"
@@ -521,7 +521,7 @@ dlg:sppeachw.dll:410,dialog,sppeachw.dll,410,Select For Payment,built,crates/fig
 dlg:sppeachw.dll:411,dialog,sppeachw.dll,411,Invoice #,spec,"415x190, 23 controls"
 dlg:sppeachw.dll:412,dialog,sppeachw.dll,412,Reimbursable Expense,spec,"375x250, 62 controls"
 dlg:sppeachw.dll:414,dialog,sppeachw.dll,414,Action Items and Event Log Options,spec,"346x203, 26 controls"
-dlg:sppeachw.dll:415,dialog,sppeachw.dll,415,Action Items,built,"crates/figtree-app/src/action_items.rs from capture p-34; tabs, filter line, columns and the day banner are in place, the grid stays empty because nothing records alerts yet"
+dlg:sppeachw.dll:415,dialog,sppeachw.dll,415,Action Items,built,capture p-567. Bad date silently reset on focus loss; no refusal.
 dlg:sppeachw.dll:416,dialog,sppeachw.dll,416,Vendor Defaults,built,crates/figtree-app/src/party_defaults.rs
 dlg:sppeachw.dll:417,dialog,sppeachw.dll,417,Customer Defaults,built,crates/figtree-app/src/party_defaults.rs
 dlg:sppeachw.dll:419,dialog,sppeachw.dll,419,Job Defaults,built,crates/figtree-app/src/job_defaults.rs from capture p-287
@@ -538,7 +538,7 @@ dlg:sppeachw.dll:430,dialog,sppeachw.dll,430,Select Import/Export,built,crates/f
 dlg:sppeachw.dll:431,dialog,sppeachw.dll,431,Select a Report or Form,built,"crates/figtree-app/src/selector.rs: Reports tab lists the captured catalogue, Forms tab groups the install CD's 38 FRM files by form type"
 dlg:sppeachw.dll:432,dialog,sppeachw.dll,432,Select a Report,spec,"404x222, 26 controls"
 dlg:sppeachw.dll:433,dialog,sppeachw.dll,433,"Copy Reports, Financial Statements & Letter Templates",spec,"331x226, 17 controls"
-dlg:sppeachw.dll:435,dialog,sppeachw.dll,435,Open,spec,"268x134, 11 controls"
+dlg:sppeachw.dll:435,dialog,sppeachw.dll,435,Open,spec,capture p-555: keep-open question before the replacement.
 dlg:sppeachw.dll:440,dialog,sppeachw.dll,440,Text,spec,"310x116, 13 controls"
 dlg:sppeachw.dll:441,dialog,sppeachw.dll,441,Insert Special Code,spec,"280x120, 5 controls"
 dlg:sppeachw.dll:442,dialog,sppeachw.dll,442,Column Title,spec,"335x186, 9 controls"
@@ -716,7 +716,7 @@ dlg:sppeachw.dll:829,dialog,sppeachw.dll,829,Figtree,spec,"308x60, 5 controls"
 dlg:sppeachw.dll:836,dialog,sppeachw.dll,836,Select for Deposit,built,crates/figtree-app/src/deposit.rs from capture p-208
 dlg:sppeachw.dll:859,dialog,sppeachw.dll,859, Account Register,built,"crates/figtree-app/src/register.rs from capture p-206; read-only, running balance and Total"
 dlg:sppeachw.dll:860,dialog,sppeachw.dll,860,Manual Matching,spec,"380x260, 20 controls"
-dlg:sppeachw.dll:861,dialog,sppeachw.dll,861,Find,spec,"180x70, 7 controls"
+dlg:sppeachw.dll:861,dialog,sppeachw.dll,861,Find,spec,capture p-565: same Find; no refusal.
 dlg:sppeachw.dll:862,dialog,sppeachw.dll,862,Clear Checks and Bank Credits,spec,"380x120, 16 controls"
 dlg:sppeachw.dll:863,dialog,sppeachw.dll,863,Build/Unbuild Assemblies,built,crates/figtree-app/src/assemblies.rs from capture p-322; posting derived
 dlg:sppeachw.dll:864,dialog,sppeachw.dll,864,Item Multi-Packs,spec,"307x263, 27 controls"
@@ -1868,6 +1868,9 @@ cap:p-561-restore-wizard-select-backup-file.png,capture,vm,p-561-restore-wizard-
 cap:p-562-restore-wizard-select-company.png,capture,vm,p-562-restore-wizard-select-company.png,restore wizard select company,captured,
 cap:p-563-restore-wizard-restore-options.png,capture,vm,p-563-restore-wizard-restore-options.png,restore wizard restore options,captured,
 cap:p-564-restore-wizard-confirmation.png,capture,vm,p-564-restore-wizard-confirmation.png,restore wizard confirmation,captured,
+cap:p-565-find-transactions-results.png,capture,vm,p-565-find-transactions-results.png,find transactions results,captured,
+cap:p-566-restore-wizard-cancel-confirm.png,capture,vm,p-566-restore-wizard-cancel-confirm.png,restore wizard cancel confirm,captured,
+cap:p-567-action-items-alerts.png,capture,vm,p-567-action-items-alerts.png,action items alerts,captured,
 cap:p-57-tasks-quotes-submenu.png,capture,vm,p-57-tasks-quotes-submenu.png,tasks quotes submenu,captured,
 cap:p-58-change-accounting-period.png,capture,vm,p-58-change-accounting-period.png,change accounting period,captured,
 cap:p-59-analysis-menu.png,capture,vm,p-59-analysis-menu.png,analysis menu,captured,
