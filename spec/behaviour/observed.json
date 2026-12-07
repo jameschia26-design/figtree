@@ -1550,5 +1550,56 @@
    "Next": "greyed until a backup is made"
   },
   "posting": "removes old transactions from closed years only"
+ },
+ "custom": {
+  "cap:p-409-modify-report-payroll-journal.png": {
+   "capture": "p-409-modify-report-payroll-journal.png",
+   "defaults": {
+    "Date": "This Period",
+    "From": "Dec 1, 2026",
+    "To": "Dec 31, 2026",
+    "Sort by": "Check Date",
+    "Summarize report": "unchecked",
+    "Filters on report": "empty",
+    "buttons": "OK, Cancel, Help"
+   },
+   "validation": {
+    "Columns and Fonts": "links, not buttons; each opens the report's Columns or Fonts dialog"
+   }
+  },
+  "cap:p-407-report-columns-dialog.png": {
+   "capture": "p-407-report-columns-dialog.png, p-411-columns-selection.png",
+   "defaults": {
+    "tabs": "Columns selected",
+    "Show": "All, None links",
+    "columns": "Transaction Date, Employee Name, GL Account ID, Transaction Reference and Amount as DR/CR ticked; Employee ID onward unticked",
+    "Title": "every row ticked",
+    "Column": "blank on every row",
+    "Column Break": "first row unticked and editable, the rest greyed and ticked",
+    "Col #": "1, 1, 2, 3, 4 for the first five rows and blank below",
+    "Order Columns": "Move Up and Move Down greyed until a row is chosen, then both enable",
+    "buttons": "OK, Cancel, Apply (greyed), Filters, Help"
+   },
+   "validation": {
+    "selection": "clicking a row selects it and enables Move Up and Move Down"
+   }
+  },
+  "cap:p-410-report-fonts-dialog.png": {
+   "capture": "p-410-report-fonts-dialog.png",
+   "defaults": {
+    "Style": "<Standard> Professional",
+    "Report Print Date": "unticked, Arial, 8pt, Bold, Black, Western",
+    "Company Name": "ticked, Arial, 12pt, Bold, Black, Western",
+    "Title 1": "ticked, Arial, 11pt, Bold, Black, Western",
+    "Title 2": "ticked, Arial, 11pt, Bold, Black, Western",
+    "Filter Settings": "ticked, Arial, 9pt, Bold, Black, Western",
+    "Field Titles": "ticked, Arial, 9pt, Bold, Black, Western",
+    "Report Data": "ticked, Arial, 9pt, Black, Western",
+    "Report Totals": "ticked, Arial, 9pt, Bold, Black, Western",
+    "Title 1 Report Label": "Payroll Journal",
+    "Title 2 Report Label": "$asofdate$",
+    "buttons": "OK, Cancel, Apply (greyed), Filters, Help"
+   }
+  }
  }
 }

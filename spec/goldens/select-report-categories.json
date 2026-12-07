@@ -351,5 +351,19 @@
  "crystal_notice": "If you have recently upgraded or added new reports you may need to update some of your Crystal reports. Click Verify Crystal Reports on the Select a Report window to see if any of your reports need to be updated. Depending on the number of reports, this process may take several minutes.",
  "crystal_loading_text": "Your data is loading...",
  "status": "pass",
- "notes": "Descriptions observed on screen in the reference VM; the Crystal Reports warning and its toolbar were observed at p-383/p-384."
+ "notes": "Descriptions observed on screen in the reference VM; the Crystal Reports warning and its toolbar were observed at p-383/p-384.",
+ "captures": {
+  "Time/Expense Reports": "p-373-select-report-time-expense.png",
+  "Accounts Receivable": "p-374-select-report-accounts-receivable.png",
+  "Accounts Payable": "p-375-select-report-accounts-payable.png",
+  "Payroll": "p-376-select-report-payroll.png",
+  "General Ledger": "p-377-select-report-general-ledger.png",
+  "Financial Statements": "p-378-select-report-financial-statements.png",
+  "Inventory": "p-379-select-report-inventory.png",
+  "Job Reports": "p-380-select-report-job-reports.png",
+  "Account Reconciliation": "p-381-select-report-account-reconciliation.png",
+  "Company Reports": "p-382-select-report-company-reports.png",
+  "Crystal Reports": "p-383-select-report-crystal-reports.png",
+  "Report Groups": "p-386-select-report-report-groups.png"
+ }
 }

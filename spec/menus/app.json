@@ -314,73 +314,88 @@
     {
      "text": "Customers/Prospects...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-147-maintain-menu-company.png"
     },
     {
      "text": "Vendors...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-147-maintain-menu-company.png"
     },
     {
      "text": "Employees/Sales Reps...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-147-maintain-menu-company.png"
     },
     {
      "text": "Payroll",
      "kind": "submenu",
-     "captured": false
+     "captured": false,
+     "source": "capture p-335-maintain-payroll-submenu.png"
     },
     {
      "text": "",
-     "kind": "separator"
+     "kind": "separator",
+     "source": "capture p-147-maintain-menu-company.png"
     },
     {
      "text": "Chart of Accounts...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-147-maintain-menu-company.png"
     },
     {
      "text": "Budgets...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-147-maintain-menu-company.png"
     },
     {
      "text": "",
-     "kind": "separator"
+     "kind": "separator",
+     "source": "capture p-147-maintain-menu-company.png"
     },
     {
      "text": "Inventory Items...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-147-maintain-menu-company.png"
     },
     {
      "text": "Item Prices...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-147-maintain-menu-company.png"
     },
     {
      "text": "",
-     "kind": "separator"
+     "kind": "separator",
+     "source": "capture p-147-maintain-menu-company.png"
     },
     {
      "text": "Job Costs",
      "kind": "submenu",
-     "captured": false
+     "captured": false,
+     "source": "capture p-327-maintain-job-costs-submenu.png"
     },
     {
      "text": "Fixed Assets",
      "kind": "submenu",
-     "captured": false
+     "captured": false,
+     "source": "capture p-147-maintain-menu-company.png"
     },
     {
      "text": "",
-     "kind": "separator"
+     "kind": "separator",
+     "source": "capture p-147-maintain-menu-company.png"
     },
     {
      "text": "Company Information...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-147-maintain-menu-company.png"
     },
     {
      "text": "Memorized Transactions",
@@ -390,42 +405,51 @@
       {
        "text": "Quotes...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-274-maintain-memorized-submenu.png"
       },
       {
        "text": "Sales Invoices...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-274-maintain-memorized-submenu.png"
       },
       {
        "text": "",
-       "kind": "separator"
+       "kind": "separator",
+       "source": "capture p-274-maintain-memorized-submenu.png"
       },
       {
        "text": "Purchase Orders...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-274-maintain-memorized-submenu.png"
       },
       {
        "text": "Payments...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-274-maintain-memorized-submenu.png"
       },
       {
        "text": "",
-       "kind": "separator"
+       "kind": "separator",
+       "source": "capture p-274-maintain-memorized-submenu.png"
       },
       {
        "text": "General Journal Entries...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-274-maintain-memorized-submenu.png"
       },
       {
        "text": "Inventory Transactions...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-274-maintain-memorized-submenu.png"
       }
-     ]
+     ],
+     "source": "capture p-274-maintain-memorized-submenu.png"
     },
     {
      "text": "Default Information",
@@ -435,61 +459,74 @@
       {
        "text": "Customers...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-276-maintain-default-information-submenu.png"
       },
       {
        "text": "Vendors...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-276-maintain-default-information-submenu.png"
       },
       {
        "text": "Employees...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-276-maintain-default-information-submenu.png"
       },
       {
        "text": "Payroll Setup Wizard",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-276-maintain-default-information-submenu.png"
       },
       {
        "text": "",
-       "kind": "separator"
+       "kind": "separator",
+       "source": "capture p-276-maintain-default-information-submenu.png"
       },
       {
        "text": "Inventory Items...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-276-maintain-default-information-submenu.png"
       },
       {
        "text": "Jobs...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-276-maintain-default-information-submenu.png"
       },
       {
        "text": "Statement/Invoices...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-276-maintain-default-information-submenu.png"
       },
       {
        "text": "",
-       "kind": "separator"
+       "kind": "separator",
+       "source": "capture p-276-maintain-default-information-submenu.png"
       },
       {
        "text": "General Ledger...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-276-maintain-default-information-submenu.png"
       }
-     ]
+     ],
+     "source": "capture p-276-maintain-default-information-submenu.png"
     },
     {
      "text": "",
-     "kind": "separator"
+     "kind": "separator",
+     "source": "capture p-147-maintain-menu-company.png"
     },
     {
      "text": "Sales Taxes...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-147-maintain-menu-company.png"
     },
     {
      "text": "Users",
@@ -500,13 +537,15 @@
        "text": "User Login Manager...",
        "kind": "item",
        "captured": true,
-       "disabled": true
+       "disabled": true,
+       "source": "capture p-312-maintain-users-submenu.png"
       },
       {
        "text": "Change My Password...",
        "kind": "item",
        "captured": true,
-       "disabled": true
+       "disabled": true,
+       "source": "capture p-312-maintain-users-submenu.png"
       },
       {
        "text": "Set Up Security...",
@@ -514,7 +553,8 @@
        "captured": true,
        "source": "captures/p-364-maintain-users-submenu.png"
       }
-     ]
+     ],
+     "source": "capture p-312-maintain-users-submenu.png"
     }
    ]
   },
@@ -531,24 +571,29 @@
       {
        "text": "Quotes...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-134-tasks-menu-company.png"
       },
       {
        "text": "Sales Orders...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-134-tasks-menu-company.png"
       },
       {
        "text": "Proposals...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-134-tasks-menu-company.png"
       }
-     ]
+     ],
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "Sales/Invoicing...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "Shipments",
@@ -558,64 +603,77 @@
       {
        "text": "Shipments",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-333-tasks-shipments-submenu.png"
       },
       {
        "text": "Track A Package",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-333-tasks-shipments-submenu.png"
       },
       {
        "text": "UPS.com",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-333-tasks-shipments-submenu.png"
       },
       {
        "text": "Shipping Registration Wizard",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-333-tasks-shipments-submenu.png"
       }
-     ]
+     ],
+     "source": "capture p-333-tasks-shipments-submenu.png"
     },
     {
      "text": "Receipts...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "Finance Charge...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "Select for Deposit...",
      "kind": "item",
      "captured": true,
-     "disabled": true
+     "disabled": true,
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "Credit Memos...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "",
-     "kind": "separator"
+     "kind": "separator",
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "Select for Purchase Orders...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "Purchase Orders...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "Purchases/Receive Inventory...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "Bills",
@@ -625,14 +683,17 @@
       {
        "text": "Enter Bills...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-32-tasks-bills-submenu.png"
       },
       {
        "text": "Pay Bills...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-32-tasks-bills-submenu.png"
       }
-     ]
+     ],
+     "source": "capture p-32-tasks-bills-submenu.png"
     },
     {
      "text": "Select for Payment",
@@ -642,48 +703,58 @@
       {
        "text": "Paper Checks...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-309-tasks-select-for-payment-submenu.png"
       },
       {
        "text": "Electronic Payments...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-309-tasks-select-for-payment-submenu.png"
       }
-     ]
+     ],
+     "source": "capture p-309-tasks-select-for-payment-submenu.png"
     },
     {
      "text": "Payments...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "Write Checks...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "Transmit Electronic Payments...",
      "kind": "item",
      "captured": true,
-     "disabled": true
+     "disabled": true,
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "Vendor Credit Memos...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "",
-     "kind": "separator"
+     "kind": "separator",
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "Account Register...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "",
-     "kind": "separator"
+     "kind": "separator",
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "Time/Expense",
@@ -693,66 +764,80 @@
       {
        "text": "Time Tickets...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-295-tasks-time-expense-submenu.png"
       },
       {
        "text": "Weekly Timesheet...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-295-tasks-time-expense-submenu.png"
       },
       {
        "text": "Expense Tickets...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-295-tasks-time-expense-submenu.png"
       }
-     ]
+     ],
+     "source": "capture p-295-tasks-time-expense-submenu.png"
     },
     {
      "text": "Select for Payroll Entry...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "Payroll Entry...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "",
-     "kind": "separator"
+     "kind": "separator",
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "General Journal Entry...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "",
-     "kind": "separator"
+     "kind": "separator",
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "Inventory Adjustments...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "Assemblies...",
      "kind": "submenu",
-     "captured": false
+     "captured": false,
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "",
-     "kind": "separator"
+     "kind": "separator",
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "Account Reconciliation...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "Void Checks...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "Write Letters",
@@ -762,28 +847,34 @@
       {
        "text": "Customer Letters...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-134-tasks-menu-company.png"
       },
       {
        "text": "Employee Letters...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-134-tasks-menu-company.png"
       },
       {
        "text": "Vendor Letters...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-134-tasks-menu-company.png"
       }
-     ]
+     ],
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "Action Items...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "",
-     "kind": "separator"
+     "kind": "separator",
+     "source": "capture p-134-tasks-menu-company.png"
     },
     {
      "text": "System",
@@ -794,42 +885,51 @@
        "text": "Post...",
        "kind": "item",
        "captured": true,
-       "greyed": true
+       "greyed": true,
+       "source": "capture p-330-tasks-system-submenu.png"
       },
       {
        "text": "Unpost...",
        "kind": "item",
        "captured": true,
-       "disabled": true
+       "disabled": true,
+       "source": "capture p-330-tasks-system-submenu.png"
       },
       {
        "text": "",
-       "kind": "separator"
+       "kind": "separator",
+       "source": "capture p-330-tasks-system-submenu.png"
       },
       {
        "text": "Change Accounting Period",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-330-tasks-system-submenu.png"
       },
       {
        "text": "",
-       "kind": "separator"
+       "kind": "separator",
+       "source": "capture p-330-tasks-system-submenu.png"
       },
       {
        "text": "Year-End Wizard",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-330-tasks-system-submenu.png"
       },
       {
        "text": "",
-       "kind": "separator"
+       "kind": "separator",
+       "source": "capture p-330-tasks-system-submenu.png"
       },
       {
        "text": "Purge Wizard",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-330-tasks-system-submenu.png"
       }
-     ]
+     ],
+     "source": "capture p-330-tasks-system-submenu.png"
     }
    ]
   },
@@ -843,34 +943,40 @@
      "text": "Cash Flow Manager...",
      "kind": "item",
      "captured": true,
-     "disabled": true
+     "disabled": true,
+     "source": "capture p-267-analysis-menu.png"
     },
     {
      "text": "Collection Manager...",
      "kind": "item",
      "captured": true,
-     "disabled": true
+     "disabled": true,
+     "source": "capture p-267-analysis-menu.png"
     },
     {
      "text": "Payment Manager...",
      "kind": "item",
      "captured": true,
-     "disabled": true
+     "disabled": true,
+     "source": "capture p-267-analysis-menu.png"
     },
     {
      "text": "Financial Manager...",
      "kind": "item",
      "captured": true,
-     "disabled": true
+     "disabled": true,
+     "source": "capture p-267-analysis-menu.png"
     },
     {
      "text": "",
-     "kind": "separator"
+     "kind": "separator",
+     "source": "capture p-267-analysis-menu.png"
     },
     {
      "text": "Business Analytics",
      "kind": "submenu",
-     "captured": false
+     "captured": false,
+     "source": "capture p-332-business-analytics-submenu.png"
     }
    ]
   },
@@ -883,31 +989,37 @@
     {
      "text": "Global...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-136-options-menu-company.png"
     },
     {
      "text": "Change System Date...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-136-options-menu-company.png"
     },
     {
      "text": "Define Internet Connection...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-136-options-menu-company.png"
     },
     {
      "text": "",
-     "kind": "separator"
+     "kind": "separator",
+     "source": "capture p-136-options-menu-company.png"
     },
     {
      "text": "Start with Last Opened Company",
      "kind": "item",
      "captured": true,
-     "checked": true
+     "checked": true,
+     "source": "capture p-136-options-menu-company.png"
     },
     {
      "text": "",
-     "kind": "separator"
+     "kind": "separator",
+     "source": "capture p-136-options-menu-company.png"
     },
     {
      "text": "Default Information",
@@ -917,52 +1029,63 @@
       {
        "text": "Customers...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-136-options-menu-company.png"
       },
       {
        "text": "Vendors...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-136-options-menu-company.png"
       },
       {
        "text": "Employees...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-136-options-menu-company.png"
       },
       {
        "text": "Payroll Setup Wizard",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-136-options-menu-company.png"
       },
       {
        "text": "",
-       "kind": "separator"
+       "kind": "separator",
+       "source": "capture p-136-options-menu-company.png"
       },
       {
        "text": "Inventory Items...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-136-options-menu-company.png"
       },
       {
        "text": "Jobs...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-136-options-menu-company.png"
       },
       {
        "text": "Statement/Invoices...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-136-options-menu-company.png"
       },
       {
        "text": "",
-       "kind": "separator"
+       "kind": "separator",
+       "source": "capture p-136-options-menu-company.png"
       },
       {
        "text": "General Ledger...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-136-options-menu-company.png"
       }
-     ]
+     ],
+     "source": "capture p-136-options-menu-company.png"
     }
    ]
   },
@@ -980,160 +1103,193 @@
       {
        "text": "Invoices and Packing Slips...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-124-reports-forms-menu-company.png"
       },
       {
        "text": "Checks...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-124-reports-forms-menu-company.png"
       },
       {
        "text": "Payroll Checks...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-124-reports-forms-menu-company.png"
       },
       {
        "text": "",
-       "kind": "separator"
+       "kind": "separator",
+       "source": "capture p-124-reports-forms-menu-company.png"
       },
       {
        "text": "Credit Memos...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-124-reports-forms-menu-company.png"
       },
       {
        "text": "Customer Labels and Letters...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-124-reports-forms-menu-company.png"
       },
       {
        "text": "Customer Statements...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-124-reports-forms-menu-company.png"
       },
       {
        "text": "Employee Labels and Letters...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-124-reports-forms-menu-company.png"
       },
       {
        "text": "Purchase Orders...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-124-reports-forms-menu-company.png"
       },
       {
        "text": "Receipts and Deposits...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-124-reports-forms-menu-company.png"
       },
       {
        "text": "Sales Orders, Proposals, and Quotes...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-124-reports-forms-menu-company.png"
       },
       {
        "text": "Tax Forms...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-124-reports-forms-menu-company.png"
       },
       {
        "text": "Vendor Labels and Letters...",
        "kind": "item",
-       "captured": true
+       "captured": true,
+       "source": "capture p-124-reports-forms-menu-company.png"
       }
-     ]
+     ],
+     "source": "capture p-124-reports-forms-menu-company.png"
     },
     {
      "text": "",
-     "kind": "separator"
+     "kind": "separator",
+     "source": "capture p-124-reports-forms-menu-company.png"
     },
     {
      "text": "Accounts Receivable...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-124-reports-forms-menu-company.png"
     },
     {
      "text": "Accounts Payable...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-124-reports-forms-menu-company.png"
     },
     {
      "text": "Payroll...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-124-reports-forms-menu-company.png"
     },
     {
      "text": "General Ledger...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-124-reports-forms-menu-company.png"
     },
     {
      "text": "Financial Statements...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-124-reports-forms-menu-company.png"
     },
     {
      "text": "Inventory...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-124-reports-forms-menu-company.png"
     },
     {
      "text": "Jobs...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-124-reports-forms-menu-company.png"
     },
     {
      "text": "Account Reconciliation...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-124-reports-forms-menu-company.png"
     },
     {
      "text": "Time/Expense...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-124-reports-forms-menu-company.png"
     },
     {
      "text": "Company...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-124-reports-forms-menu-company.png"
     },
     {
      "text": "Crystal Reports...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-124-reports-forms-menu-company.png"
     },
     {
      "text": "Internal Accounting Review...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-124-reports-forms-menu-company.png"
     },
     {
      "text": "Daily Register...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-124-reports-forms-menu-company.png"
     },
     {
      "text": "",
-     "kind": "separator"
+     "kind": "separator",
+     "source": "capture p-124-reports-forms-menu-company.png"
     },
     {
      "text": "Report Groups...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-124-reports-forms-menu-company.png"
     },
     {
      "text": "Report Styles...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-124-reports-forms-menu-company.png"
     },
     {
      "text": "",
-     "kind": "separator"
+     "kind": "separator",
+     "source": "capture p-124-reports-forms-menu-company.png"
     },
     {
      "text": "Crystal Report Designer...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-124-reports-forms-menu-company.png"
     }
    ]
   },
@@ -1146,72 +1302,85 @@
     {
      "text": "Check for Updates...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-85-services-menu.png"
     },
     {
      "text": "My Figtree Account...",
      "kind": "item",
-     "captured": true
+     "captured": true,
+     "source": "capture p-85-services-menu.png"
     },
     {
      "text": "",
-     "kind": "separator"
+     "kind": "separator",
+     "source": "capture p-85-services-menu.png"
     },
     {
      "text": "Credit Card Processing...",
      "kind": "item",
      "captured": true,
-     "disabled": true
+     "disabled": true,
+     "source": "capture p-85-services-menu.png"
     },
     {
      "text": "Bill Pay...",
      "kind": "item",
      "captured": true,
-     "disabled": true
+     "disabled": true,
+     "source": "capture p-85-services-menu.png"
     },
     {
      "text": "Remote Access...",
      "kind": "item",
      "captured": true,
-     "disabled": true
+     "disabled": true,
+     "source": "capture p-85-services-menu.png"
     },
     {
      "text": "Web Site Creation & Storefront...",
      "kind": "item",
      "captured": true,
-     "disabled": true
+     "disabled": true,
+     "source": "capture p-85-services-menu.png"
     },
     {
      "text": "",
-     "kind": "separator"
+     "kind": "separator",
+     "source": "capture p-85-services-menu.png"
     },
     {
      "text": "Obsolescence Information...",
      "kind": "item",
      "captured": true,
-     "disabled": true
+     "disabled": true,
+     "source": "capture p-85-services-menu.png"
     },
     {
      "text": "",
-     "kind": "separator"
+     "kind": "separator",
+     "source": "capture p-85-services-menu.png"
     },
     {
      "text": "Figtree Web Transaction Center...",
      "kind": "item",
      "captured": true,
-     "disabled": true
+     "disabled": true,
+     "source": "capture p-85-services-menu.png"
     },
     {
      "text": "PeachSync Wizard...",
      "kind": "item",
      "captured": true,
-     "disabled": true
+     "disabled": true,
+     "source": "capture p-85-services-menu.png"
     },
     {
      "text": "Figtree Resource Center...",
      "kind": "item",
      "captured": true,
-     "disabled": true
+     "disabled": true,
+     "source": "capture p-85-services-menu.png"
     }
    ]
   },

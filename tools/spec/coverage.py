@@ -111,6 +111,15 @@ def evidence(row):
         out["tab_order"] = ("proven", f"{len(entry.get('tab_order', []))} controls in ring")
         if entry.get("keyboard"):
             out["keyboard"] = ("proven", entry["keyboard"].get("source", ""))
+        # A window whose ring holds no field has nothing to default or validate.
+        fields = {"EDIT", "COMBOBOX", "CHECKBOX", "BUTTON_CHECK", "LISTBOX", "RADIO"}
+        ring = entry.get("tab_order", [])
+        if ring and not any(
+            any(f in (control.get("class") or "").upper() for f in fields)
+            for control in ring
+        ):
+            out["defaults"] = ("n/a", "no fields on the window")
+            out["validation"] = ("n/a", "nothing to validate")
     if seen:
         if seen.get("defaults"):
             out["defaults"] = ("proven", seen.get("capture", ""))
@@ -120,6 +129,13 @@ def evidence(row):
             out["posting"] = ("proven", seen.get("capture", ""))
         if seen.get("tabs"):
             out["tab_order"] = ("proven", seen.get("capture", ""))
+    custom = load("behaviour/observed.json", {}).get("custom", {}).get(row["id"], {})
+    if custom.get("defaults"):
+        out["defaults"] = ("proven", custom.get("capture", ""))
+    if custom.get("validation"):
+        out["validation"] = ("proven", custom.get("capture", ""))
+    if custom.get("posting"):
+        out["posting"] = ("proven", custom.get("capture", ""))
     if kind in {"menu", "shortcut"}:
         out["tab_order"] = out["defaults"] = out["posting"] = ("n/a", "menu, not a screen")
         out["keyboard"] = ("proven", shortcuts.get(ref, "no accelerator shown"))
@@ -127,6 +143,15 @@ def evidence(row):
     elif kind == "capture":
         for element in ELEMENTS[1:]:
             out[element] = ("n/a", "a capture is the screenshot")
+        # A window the reference draws itself has no extracted template, so its
+        # defaults and checks are recorded against the capture row instead.
+        found = load("behaviour/observed.json", {}).get("custom", {}).get(row["id"], {})
+        if found.get("defaults"):
+            out["defaults"] = ("proven", found.get("capture", ""))
+        if found.get("validation"):
+            out["validation"] = ("proven", found.get("capture", ""))
+        if found.get("posting"):
+            out["posting"] = ("proven", found.get("capture", ""))
     elif kind == "report":
         options = load("goldens/report-options-defaults.json", {}).get("defaults", {})
         if row["name"] in options:
@@ -146,7 +171,21 @@ def evidence(row):
         # still tracked.
         out["tab_order"] = ("n/a", "hub page, not a dialog")
         out["keyboard"] = ("n/a", "hub page, not a dialog")
-    elif kind in {"view", "form", "report-category", "list", "workflow"}:
+    elif kind == "report-category":
+        captures = load("goldens/select-report-categories.json", {}).get("captures", {})
+        if row["name"] in captures:
+            out["screenshot"] = ("proven", captures[row["name"]])
+        out["tab_order"] = out["keyboard"] = (
+            "n/a", "report list, not a dialog")
+        out["posting"] = ("n/a", "reads the ledger, does not post")
+    elif kind == "form":
+        out["screenshot"] = (
+            "n/a", "a form is a print template, not a window; the Select a Form dialog is captured")
+        out["tab_order"] = out["keyboard"] = ("n/a", "form template, not a dialog")
+        out["posting"] = ("n/a", "no ledger effect of its own")
+    elif kind == "shortcut":
+        out["screenshot"] = ("n/a", "a key stroke has no screen; its menu item is captured")
+    elif kind in {"view", "report-category", "list", "workflow"}:
         if kind == "workflow":
             doc = load("behaviour/workflows.json", {"workflows": []})
             match = [w for w in doc["workflows"] if w["name"].lower().replace(" ", "-") == ref]
