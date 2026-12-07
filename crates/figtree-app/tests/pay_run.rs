@@ -71,7 +71,7 @@ fn employee(code: &str, wage: i64) -> Employee {
 }
 
 #[test]
-fn two_employees_get_a_payslip_each_and_one_balanced_journal() {
+fn two_employees_get_a_payslip_and_a_balanced_journal_each() {
     let mut db = company();
     let employees = vec![employee("E001", 300_000), employee("E002", 250_000)];
     for e in &employees {
@@ -98,13 +98,23 @@ fn two_employees_get_a_payslip_each_and_one_balanced_journal() {
         cents(550_000 - 110_000 - run.employee_shg.cents())
     );
 
-    let (debit, credit) = run.journal.totals();
-    assert_eq!(debit, credit, "the payroll journal balances");
+    assert_eq!(run.journals.len(), 2, "one journal per employee");
+    let mut debit = figtree_core::money::Cents::ZERO;
+    let mut credit = figtree_core::money::Cents::ZERO;
+    for journal in &run.journals {
+        let (d, c) = journal.totals();
+        debit += d;
+        credit += c;
+    }
+    assert_eq!(debit, credit, "the payroll journals balance");
     assert_eq!(debit, run.employer_cost());
 
     let stored = db.payslips("12/31/26").unwrap();
     assert_eq!(stored.len(), 2);
-    assert!(stored.iter().all(|s| s.journal_id == Some(run.journal.id)));
+    let ids: Vec<_> = run.journals.iter().map(|journal| journal.id).collect();
+    assert!(stored
+        .iter()
+        .all(|s| s.journal_id.is_some_and(|id| ids.contains(&id))));
     let total = db.payroll_run_total("12/31/26").unwrap();
     assert_eq!(total.employees, 2);
     assert_eq!(total.gross, run.gross);

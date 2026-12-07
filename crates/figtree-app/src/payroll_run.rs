@@ -167,7 +167,8 @@ pub fn payroll_accounts(chart: &Chart) -> PayrollAccounts {
 /// What one whole pay period produced.
 pub struct PeriodRun {
     pub payslips: Vec<Payslip>,
-    pub journal: JournalEntry,
+    /// One journal per employee, because the reference posts one check each.
+    pub journals: Vec<JournalEntry>,
     pub gross: Cents,
     pub employee_cpf: Cents,
     pub employer_cpf: Cents,
@@ -183,7 +184,7 @@ impl PeriodRun {
 }
 
 /// Runs every active employee through the statutes, writes one payslip each and
-/// posts a single payroll journal for the period.
+/// posts that employee's own payroll journal, as one check each.
 pub fn run_period(
     db: &mut CompanyDb,
     employees: &[Employee],
@@ -193,6 +194,7 @@ pub fn run_period(
     reference: &str,
 ) -> Result<PeriodRun, String> {
     let mut slips = Vec::new();
+    let mut journals = Vec::new();
     let mut run = PayRun {
         gross: Cents::ZERO,
         employee_cpf: Cents::ZERO,
@@ -230,6 +232,20 @@ pub fn run_period(
             period.year.0,
             u32::from(period.month),
         );
+        // Each employee's own journal, the way a check posts one at a time.
+        let employee_run = PayRun {
+            gross: totals.gross,
+            employee_cpf: totals.employee_cpf,
+            employer_cpf: totals.employer_cpf,
+            sdl: totals.sdl,
+            employee_shg: totals.shg_employee,
+            employer_shg: totals.shg_employer,
+            other_deductions: Cents::ZERO,
+        };
+        let journal = payroll_journal(accounts, date, period, reference, &employee_run)
+            .map_err(|e| e.to_string())?;
+        db.save_journal(&journal)
+            .map_err(|e: StoreError| e.to_string())?;
         run.gross += totals.gross;
         run.employee_cpf += totals.employee_cpf;
         run.employer_cpf += totals.employer_cpf;
@@ -248,18 +264,14 @@ pub fn run_period(
             employer_shg: totals.shg_employer,
             other_deductions: Cents::ZERO,
             net_pay: totals.net_pay,
-            journal_id: None,
+            journal_id: Some(journal.id),
         });
+        journals.push(journal);
     }
     if slips.is_empty() {
         return Err("There are no active employees to pay.".to_string());
     }
-    let journal =
-        payroll_journal(accounts, date, period, reference, &run).map_err(|e| e.to_string())?;
-    db.save_journal(&journal)
-        .map_err(|e: StoreError| e.to_string())?;
-    for slip in &mut slips {
-        slip.journal_id = Some(journal.id);
+    for slip in &slips {
         db.save_payslip(slip)
             .map_err(|e: StoreError| e.to_string())?;
     }
@@ -271,7 +283,7 @@ pub fn run_period(
         employee_shg: run.employee_shg,
         net_pay: run.net_pay(),
         payslips: slips,
-        journal,
+        journals,
     })
 }
 

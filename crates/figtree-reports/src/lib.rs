@@ -125,6 +125,9 @@ pub struct Report {
     /// A sentence printed across the page where an empty report's body would be,
     /// as the reference does with "This report contains no data."
     pub note: Option<String>,
+    /// Titles that print flush left instead of centred, as a journal's filter
+    /// sentence does (capture p-408).
+    pub left_titles: Vec<usize>,
 }
 
 impl Report {
@@ -135,6 +138,7 @@ impl Report {
             lines: Vec::new(),
             extra_header: Vec::new(),
             note: None,
+            left_titles: Vec::new(),
         }
     }
 
@@ -164,7 +168,18 @@ impl Report {
             let pad = width.saturating_sub(text.chars().count()) / 2;
             format!("{}{}", " ".repeat(pad), text)
         };
-        let mut lines: Vec<String> = self.titles.iter().map(|t| centre(t)).collect();
+        let mut lines: Vec<String> = self
+            .titles
+            .iter()
+            .enumerate()
+            .map(|(index, title)| {
+                if self.left_titles.contains(&index) {
+                    title.clone()
+                } else {
+                    centre(title)
+                }
+            })
+            .collect();
         lines.push(String::new());
         let header: Vec<Cell> = self
             .columns
@@ -972,6 +987,10 @@ fn filter_line(title: &str) -> String {
     if title.contains("Purchase Order") {
         "Filter Criteria includes: 1) Includes Drop Shipments. Report order is by Date.          Report is printed in Detail Format."
             .to_string()
+    } else if title == "Payroll Journal" {
+        // The payroll journal orders by check date (capture p-408).
+        "Filter Criteria includes: Report order is by Check Date. Report is printed in Detail Format."
+            .to_string()
     } else if title == "General Journal" {
         "Filter Criteria includes: Report order is by Date. Report is printed with Accounts having Zero Amounts and with shortened descriptions and in Detail Format."
             .to_string()
@@ -984,6 +1003,83 @@ fn filter_line(title: &str) -> String {
 /// A journal-format report: the purchase journal, the cash receipts journal and
 /// their siblings. The account number sits on the line, its description beneath,
 /// and the two money columns total at the foot (capture p-224-purchase-journal.png).
+/// One row of the payroll journal: a check's date, the employee it paid, the
+/// account it hit, its reference and the amount (capture p-408).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PayrollJournalRow {
+    pub date: String,
+    pub employee: String,
+    pub account_id: String,
+    pub reference: String,
+    pub debit: Cents,
+    pub credit: Cents,
+}
+
+/// The Payroll Journal prints four columns, with "Employee" under "Date", and
+/// orders by check date (capture p-408).
+pub fn payroll_journal(company: &str, period: &str, rows: &[PayrollJournalRow]) -> Report {
+    let columns = vec![
+        money_column("Date", 20, Align::Left, false),
+        money_column("GL Acct ID", 22, Align::Left, false),
+        money_column("Reference", 16, Align::Left, false),
+        money_column("Amount as DR/CR", 16, Align::Right, true),
+    ];
+    let mut out = Report::new(
+        vec![
+            company.to_string(),
+            "Payroll Journal".to_string(),
+            period.to_string(),
+            "Filter Criteria includes: Report order is by Check Date. Report is printed in Detail Format."
+                .to_string(),
+        ],
+        columns,
+    );
+    out.left_titles = vec![3];
+    out.extra_header = vec![vec![
+        Cell::text("Employee"),
+        Cell::text(""),
+        Cell::text(""),
+        Cell::text(""),
+    ]];
+    if rows.is_empty() {
+        out.note = Some("This report contains no data.".to_string());
+        return out;
+    }
+    let mut previous: Option<(String, String)> = None;
+    for row in rows {
+        let amount = if row.debit != Cents::ZERO {
+            row.debit
+        } else {
+            Cents::ZERO - row.credit
+        };
+        // The check's date and reference print once, the employee beneath the
+        // date, and its other lines follow with those columns blank.
+        let key = (row.date.clone(), row.reference.clone());
+        let first = previous.as_ref() != Some(&key);
+        previous = Some(key);
+        let (date, reference) = if first {
+            (row.date.clone(), row.reference.clone())
+        } else {
+            (String::new(), String::new())
+        };
+        out.row(vec![
+            Cell::text(date),
+            Cell::text(row.account_id.clone()),
+            Cell::text(reference),
+            Cell::amount(amount),
+        ]);
+        if first && !row.employee.is_empty() {
+            out.row(vec![
+                Cell::text(row.employee.clone()),
+                Cell::text(""),
+                Cell::text(""),
+                Cell::text(""),
+            ]);
+        }
+    }
+    out
+}
+
 pub fn journal_report(
     company: &str,
     title: &str,

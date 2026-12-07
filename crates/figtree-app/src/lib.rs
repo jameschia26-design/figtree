@@ -59,6 +59,7 @@ pub mod reconcile;
 pub mod register;
 pub mod report_options;
 pub mod report_styles;
+pub mod report_view;
 pub mod restore;
 pub mod sales_tax_wizard;
 pub mod select_for_payment;
@@ -889,6 +890,7 @@ impl Shell {
         }
         let mut post: Option<usize> = None;
         let mut cancel: Option<usize> = None;
+        let mut report_action: Option<(String, String)> = None;
         let mut closed_dirty: Option<usize> = None;
         for (index, w) in self.windows.iter_mut().enumerate() {
             if !w.open {
@@ -901,6 +903,9 @@ impl Shell {
                 _ => w.title.clone(),
             };
             let mut window = egui::Window::new(&title).open(&mut open).resizable(false);
+            if matches!(&w.body, Body::Report(_)) {
+                window = window.min_width(900.0).min_height(520.0);
+            }
             if matches!(&w.body, Body::ColumnsEditor(_)) {
                 window = window.fixed_size(egui::vec2(620.0, 520.0));
             }
@@ -916,9 +921,17 @@ impl Shell {
                     }
                 }
                 Body::Report(lines) => {
-                    for line in lines {
-                        ui.monospace(line);
+                    if let Some(action) = report_view::toolbar(ui) {
+                        report_action = Some((title.clone(), action.to_string()));
                     }
+                    egui::ScrollArea::both().show(ui, |ui| {
+                        for line in lines {
+                            ui.add(
+                                egui::Label::new(egui::RichText::new(line.as_str()).monospace())
+                                    .wrap_mode(egui::TextWrapMode::Extend),
+                            );
+                        }
+                    });
                 }
                 Body::List(list) => draw_list(ui, list),
                 Body::Restore(state) => draw_restore(ui, state),
@@ -1017,6 +1030,9 @@ impl Shell {
                 closed_dirty = Some(index);
             }
             w.open = open;
+        }
+        if let Some((title, action)) = report_action {
+            self.handle_report_action(&title, &action);
         }
         if let Some(index) = closed_dirty {
             let title = "Figtree Accounting".to_string();
@@ -4717,12 +4733,36 @@ impl Shell {
     }
 
     /// The pay-run journals, flattened into the journal report's lines.
-    fn payroll_journal_rows(&self) -> Vec<figtree_reports::JournalLineRow> {
+    fn payroll_journal_rows(&self) -> Vec<figtree_reports::PayrollJournalRow> {
         let chart = self.db.chart().unwrap_or_default();
+        let employees: std::collections::HashMap<uuid::Uuid, String> = self
+            .db
+            .employees()
+            .unwrap_or_default()
+            .into_iter()
+            .map(|employee| (employee.id, employee.name))
+            .collect();
+        // A payslip names the employee whose check posted the journal.
+        let by_journal: std::collections::HashMap<uuid::Uuid, String> = self
+            .db
+            .all_payslips()
+            .unwrap_or_default()
+            .into_iter()
+            .filter_map(|slip| {
+                let journal = slip.journal_id?;
+                let name = employees
+                    .get(&slip.employee_id)
+                    .cloned()
+                    .unwrap_or_default();
+                Some((journal, name))
+            })
+            .collect();
         let mut rows = Vec::new();
-        for entry in self.db.journals().unwrap_or_default() {
+        let mut journals = self.db.journals().unwrap_or_default();
+        journals.sort_by(|a, b| a.date.cmp(&b.date));
+        for entry in journals {
             // A pay run posts its wages, its net pay and its statutory amounts as
-            // separate journals; the payroll journal prints all three.
+            // separate journals; the payroll journal prints them all.
             let description = entry.description.to_ascii_lowercase();
             if !(description.contains("payroll")
                 || description.starts_with("net pay")
@@ -4730,18 +4770,19 @@ impl Shell {
             {
                 continue;
             }
+            let employee = by_journal
+                .get(&entry.id)
+                .cloned()
+                .filter(|name| !name.is_empty());
             for row in &entry.rows {
-                let account = chart.get(&row.account);
-                rows.push(figtree_reports::JournalLineRow {
+                let _ = chart.get(&row.account);
+                rows.push(figtree_reports::PayrollJournalRow {
                     date: figtree_core::arap::Date::parse(&entry.date)
                         .map(|date| date.us_short())
                         .unwrap_or_else(|_| entry.date.clone()),
+                    employee: employee.clone().unwrap_or_default(),
                     account_id: row.account.clone(),
-                    account_description: account
-                        .map(|account| account.description.clone())
-                        .unwrap_or_default(),
-                    number: entry.reference.clone(),
-                    line_description: row.description.clone(),
+                    reference: entry.reference.clone(),
                     debit: row.debit,
                     credit: row.credit,
                 });
@@ -5654,6 +5695,55 @@ impl Shell {
             open: true,
         });
         self.status.message = report;
+    }
+
+    /// Acts on a report viewer toolbar entry (capture p-408).
+    fn handle_report_action(&mut self, title: &str, action: &str) {
+        match action {
+            "Close" => {
+                for window in &mut self.windows {
+                    if window.title == title && matches!(&window.body, Body::Report(_)) {
+                        window.open = false;
+                    }
+                }
+            }
+            "Columns" => {
+                if !self
+                    .windows
+                    .iter()
+                    .any(|window| matches!(&window.body, Body::ColumnsEditor(_)) && window.open)
+                {
+                    self.windows.push(OpenWindow {
+                        title: title.to_string(),
+                        body: Body::ColumnsEditor(Box::new(
+                            columns_editor::ColumnsEditor::for_report(title, &[]),
+                        )),
+                        open: true,
+                    });
+                }
+            }
+            "Options" => {
+                let (year, month) = self
+                    .db
+                    .info()
+                    .map(|info| (info.current_year, info.current_month))
+                    .unwrap_or((2026, 12));
+                let from = report_dates(year, month).2;
+                self.windows.push(OpenWindow {
+                    title: format!("{title} Options"),
+                    body: Body::ReportOptions(Box::new(report_options::ReportOptions::for_report(
+                        title, &from, &from,
+                    ))),
+                    open: true,
+                });
+            }
+            "Find" => {
+                self.open_screen("Find Transactions");
+            }
+            other => {
+                self.status.message = format!("{other} is not available in this build.");
+            }
+        }
     }
 
     /// OK stores the report's column choices; Cancel closes without storing.
@@ -7759,6 +7849,7 @@ impl Shell {
             .map(|info| (info.current_year, info.current_month))
             .unwrap_or((2026, 12));
         let (as_of_label, from_label, period_label, day) = report_dates(year, month);
+        let (_, for_period, _, _) = report_dates(year, month);
         let as_of = as_of_label.as_str();
         let period = figtree_core::period::Period::new(year, month);
         let report = match kind {
@@ -7982,18 +8073,18 @@ impl Shell {
             )),
             ReportKind::CashAccountRegister => Ok(figtree_reports::lists::cash_account_register(
                 &company,
-                from_label.as_str(),
+                for_period.as_str(),
                 &self.cash_account_label(),
                 &self.cash_register_rows(),
             )),
             ReportKind::InvoiceRegister => Ok(figtree_reports::lists::invoice_register(
                 &company,
-                from_label.as_str(),
+                for_period.as_str(),
                 &self.invoice_register_rows(),
             )),
             ReportKind::CustomerLedgers => Ok(figtree_reports::party_ledger(
                 &company,
-                from_label.as_str(),
+                for_period.as_str(),
                 figtree_reports::CUSTOMER_LEDGERS,
                 &self.ledger_rows(false),
             )),
@@ -8004,17 +8095,14 @@ impl Shell {
             ReportKind::CashReceiptsJournal => Ok(figtree_reports::journal_report(
                 &company,
                 "Cash Receipts Journal",
-                from_label.as_str(),
+                for_period.as_str(),
                 "Transaction Ref",
                 false,
                 &[],
             )),
-            ReportKind::PayrollJournal => Ok(figtree_reports::journal_report(
+            ReportKind::PayrollJournal => Ok(figtree_reports::payroll_journal(
                 &company,
-                "Payroll Journal",
-                from_label.as_str(),
-                "Reference",
-                false,
+                &period_label,
                 &self.payroll_journal_rows(),
             )),
             ReportKind::AuditTrail => {
@@ -8049,21 +8137,21 @@ impl Shell {
             ReportKind::CashDisbursementsJournal => Ok(figtree_reports::journal_report(
                 &company,
                 "Cash Disbursements Journal",
-                from_label.as_str(),
+                for_period.as_str(),
                 "Check #",
                 true,
                 &[],
             )),
             ReportKind::VendorLedgers => Ok(figtree_reports::party_ledger(
                 &company,
-                from_label.as_str(),
+                for_period.as_str(),
                 figtree_reports::VENDOR_LEDGERS,
                 &self.ledger_rows(true),
             )),
             ReportKind::GeneralJournal => Ok(figtree_reports::journal_report(
                 &company,
                 "General Journal",
-                from_label.as_str(),
+                for_period.as_str(),
                 "Reference",
                 false,
                 &self.general_journal_rows(),
@@ -8071,7 +8159,7 @@ impl Shell {
             ReportKind::PurchaseJournal => Ok(figtree_reports::journal_report(
                 &company,
                 "Purchase Journal",
-                from_label.as_str(),
+                for_period.as_str(),
                 "Invoice/CM #",
                 false,
                 &self.purchase_journal_rows(),
@@ -8079,7 +8167,7 @@ impl Shell {
             ReportKind::CheckRegister => Ok(figtree_reports::journal_report(
                 &company,
                 "Check Register",
-                from_label.as_str(),
+                for_period.as_str(),
                 "Check #",
                 true,
                 &[],

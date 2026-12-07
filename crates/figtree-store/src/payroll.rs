@@ -150,6 +150,35 @@ impl CompanyDb {
         Ok(())
     }
 
+    /// Every payslip, newest run first, for the payroll journal.
+    pub fn all_payslips(&self) -> Result<Vec<Payslip>, StoreError> {
+        let mut stmt = self.conn.prepare(
+            "SELECT id,employee_id,run_date,gross,employee_cpf,employer_cpf,sdl,
+                    employee_shg,employer_shg,other_deductions,net_pay,journal_id
+             FROM payslip ORDER BY run_date, employee_id",
+        )?;
+        let rows = stmt.query_map([], |r| {
+            Ok(Payslip {
+                id: Uuid::parse_str(&r.get::<_, String>(0)?).unwrap_or_else(|_| Uuid::nil()),
+                employee_id: Uuid::parse_str(&r.get::<_, String>(1)?)
+                    .unwrap_or_else(|_| Uuid::nil()),
+                run_date: r.get(2)?,
+                gross: Cents::from_cents(r.get(3)?),
+                employee_cpf: Cents::from_cents(r.get(4)?),
+                employer_cpf: Cents::from_cents(r.get(5)?),
+                sdl: Cents::from_cents(r.get(6)?),
+                employee_shg: Cents::from_cents(r.get(7)?),
+                employer_shg: Cents::from_cents(r.get(8)?),
+                other_deductions: Cents::from_cents(r.get(9)?),
+                net_pay: Cents::from_cents(r.get(10)?),
+                journal_id: r
+                    .get::<_, Option<String>>(11)?
+                    .and_then(|id| Uuid::parse_str(&id).ok()),
+            })
+        })?;
+        Ok(rows.collect::<Result<Vec<_>, _>>()?)
+    }
+
     pub fn payslips(&self, run_date: &str) -> Result<Vec<Payslip>, StoreError> {
         let mut stmt = self.conn.prepare(
             "SELECT id,employee_id,run_date,gross,employee_cpf,employer_cpf,sdl,

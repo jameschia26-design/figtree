@@ -1,0 +1,13 @@
+{
+  "source": "capture p-408-payroll-journal-output.png (synthetic company, empty payroll journal)",
+  "window_title": "Payroll Journal",
+  "toolbar": ["Close", "Save", "Print", "Options", "Columns", "Fonts", "Setup", "Hide", "E-mail", "Excel", "PDF", "Find", "Help"],
+  "titles": [
+    "SYNTHETIC PARITY FIXTURE",
+    "Payroll Journal",
+    "For the Period From Dec 1, 2026 to Dec 31, 2026"
+  ],
+  "filter": "Filter Criteria includes: Report order is by Check Date. Report is printed in Detail Format.",
+  "columns": ["Date", "Employee", "GL Acct ID", "Reference", "Amount as DR/CR"],
+  "empty_note": "This report contains no data."
+}

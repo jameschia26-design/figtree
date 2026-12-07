@@ -58,7 +58,13 @@ fn the_payroll_journal_prints_the_pay_run_lines() {
     assert!(shell.open_menu_item(&item("Payroll Journal")));
     let text = shell.report_text_for_test("Payroll Journal");
     assert!(text.contains("Payroll Journal"), "{text}");
-    assert!(text.contains("Debit Amount"), "{text}");
+    // The payroll journal's own four columns (capture p-408).
+    assert!(text.contains("GL Acct ID"), "{text}");
+    assert!(text.contains("Amount as DR/CR"), "{text}");
+    assert!(
+        text.contains("Filter Criteria includes: Report order is by Check Date."),
+        "{text}"
+    );
     // No pay run has been posted in the fixture, so the report says so.
     assert!(
         text.contains("This report contains no data."),
