@@ -195,10 +195,12 @@ mod tests {
 
     #[test]
     fn a_journal_that_does_not_balance_fails_the_reliability_test() {
-        let db = company();
+        let mut db = company();
         let mut entry = figtree_core::journal::JournalEntry {
             id: uuid::Uuid::new_v4(),
-            date: figtree_core::arap::Date::parse("12/06/26").expect("date"),
+            date: "12/06/26".to_string(),
+            period: figtree_core::period::Period::new(2026, 12),
+            posted: true,
             reference: "BAD".into(),
             description: "Out of balance".into(),
             rows: Vec::new(),
