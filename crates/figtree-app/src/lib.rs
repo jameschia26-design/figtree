@@ -1775,10 +1775,7 @@ impl Shell {
         let opened = self
             .windows
             .iter()
-            .enumerate()
-            .filter(|(_, window)| matches!(&window.body, Body::Settlement(_)))
-            .map(|(position, _)| position)
-            .last();
+            .rposition(|window| matches!(&window.body, Body::Settlement(_)));
         if let Some(position) = opened {
             if let Body::Settlement(form) = &mut self.windows[position].body {
                 form.party = vendor;
