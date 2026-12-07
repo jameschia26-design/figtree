@@ -64,6 +64,7 @@ impl InternetSetup {
 }
 
 pub fn draw_setup(ui: &mut egui::Ui, setup: &mut InternetSetup) {
+    ui.set_max_width(520.0);
     ui.heading("Internet Connection Setup");
     ui.label(INTRO);
     ui.radio_value(&mut setup.choice, 0, CHOICES[0]);
@@ -92,9 +93,19 @@ pub fn draw_setup(ui: &mut egui::Ui, setup: &mut InternetSetup) {
         });
     });
     ui.radio_value(&mut setup.choice, 2, CHOICES[2]);
-    if ui.button("OK").clicked() {
-        setup.save_requested = true;
-    }
+    ui.separator();
+    // The reference lines its three buttons up at the right (capture p-342).
+    ui.horizontal(|ui| {
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            let _ = ui.button("Help");
+            if ui.button("Cancel").clicked() {
+                ui.close();
+            }
+            if ui.button("OK").clicked() {
+                setup.save_requested = true;
+            }
+        });
+    });
 }
 
 #[cfg(test)]
