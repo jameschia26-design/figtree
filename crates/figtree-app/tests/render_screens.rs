@@ -29,6 +29,19 @@ fn render_every_screen() {
         let mut shell = Shell::default();
         shell.open_screen_for_test(label);
         if name == "reports" {
+            let mut groups = Shell::default();
+            groups.open_screen_for_test(label);
+            assert!(groups.open_report_category_for_test("Report Groups"));
+            {
+                let mut harness = egui_kittest::Harness::builder()
+                    .with_size(egui::vec2(1024.0, 768.0))
+                    .build_ui(|ui| groups.ui(ui.ctx()));
+                harness.run();
+                let image = harness.render().expect("render");
+                image
+                    .save(root.join("reports-groups.png"))
+                    .expect("save png");
+            }
             // The Forms tab has its own list and toolbar (capture p-49).
             let mut forms = Shell::default();
             forms.open_screen_for_test(label);

@@ -417,12 +417,27 @@ pub fn draw(
                 }
             }
         });
+    let reports = catalogue.reports(&category);
+    if reports.is_empty() {
+        // An empty category (Report Groups with no groups) shows its heading
+        // over one blank pane, not the two-column report view (capture p-386).
+        egui::Frame::group(ui.style()).show(ui, |ui| {
+            ui.set_min_size(egui::vec2(560.0, 320.0));
+            if let Some(title) = catalogue.title(&category) {
+                ui.label(title.clone());
+            }
+        });
+        if let Some(message) = &state.message {
+            ui.separator();
+            ui.label(message.as_str());
+        }
+        return;
+    }
     if let Some(title) = catalogue.title(&category) {
         ui.label(title.clone());
     }
     // The reference keeps report names and their descriptions in separate
     // panes (capture p-55): names in a narrow column, description on the right.
-    let reports = catalogue.reports(&category);
     egui::SidePanel::left("report-rows")
         .resizable(false)
         .default_width(230.0)
