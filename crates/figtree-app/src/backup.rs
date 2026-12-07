@@ -103,7 +103,8 @@ fn stamp() -> String {
 }
 
 pub fn draw_backup(ui: &mut egui::Ui, window: &mut BackupWindow) {
-    ui.heading(TITLE);
+    // The window title names it; the reference has no heading inside (p-349).
+    ui.set_max_width(377.0);
     ui.label(INTRO);
     ui.horizontal(|ui| {
         ui.checkbox(&mut window.remind, REMIND);
@@ -111,22 +112,19 @@ pub fn draw_backup(ui: &mut egui::Ui, window: &mut BackupWindow) {
         ui.label(DAYS_LABEL);
     });
     ui.group(|ui| {
+        ui.set_min_width(330.0);
         ui.label(GROUP);
         ui.checkbox(&mut window.include_name, INCLUDE_NAME);
         ui.checkbox(&mut window.include_archives, INCLUDE_ARCHIVES);
-        ui.add_enabled(
-            false,
-            egui::Checkbox::new(&mut window.include_attachments, INCLUDE_ATTACHMENTS),
-        );
+        ui.checkbox(&mut window.include_attachments, INCLUDE_ATTACHMENTS);
     });
-    ui.label(ONLINE_LINK);
+    let _ = ui.hyperlink(ONLINE_LINK);
     ui.horizontal(|ui| {
-        if ui.button(BUTTONS[0]).clicked() {
-            window.back_up_requested = true;
-        }
-        let _ = ui.button(BUTTONS[1]);
-        for label in &BUTTONS[2..] {
-            let _ = ui.button(*label);
+        for label in BUTTONS {
+            let button = egui::Button::new(label).min_size(egui::vec2(84.0, 20.0));
+            if ui.add(button).clicked() && label == BUTTONS[0] {
+                window.back_up_requested = true;
+            }
         }
     });
     if let Some(message) = &window.message {
