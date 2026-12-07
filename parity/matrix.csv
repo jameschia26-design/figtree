@@ -1204,18 +1204,18 @@ report:Payroll/Quarterly Earnings Report,report,vm,Payroll,Quarterly Earnings Re
 report:Payroll/Tax Liability Report,report,vm,Payroll,Tax Liability Report,spec,"Adjusted gross, taxable gross, tax withheld, and liability amounts for all payro"
 report:Payroll/Vacation and Sick Time Report,report,vm,Payroll,Vacation and Sick Time Report,built,"capture p-476: heading and the empty message. Leave accrual is not stored yet, so the report is empty; declared limitation."
 report:Payroll/Yearly Earnings Report,report,vm,Payroll,Yearly Earnings Report,built,capture p-477: the same layout on a year-to-date basis.
-report:Job Reports/Cost Code List,report,vm,Job Reports,Cost Code List,built,text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json
+report:Job Reports/Cost Code List,report,vm,Job Reports,Cost Code List,built,"capture p-507: cost code, description, cost type and active flag."
 report:Job Reports/Estimated Job Expenses,report,vm,Job Reports,Estimated Job Expenses,spec,Estimates for units and expenses vs. actuals (subtotaled by job)
 report:Job Reports/Estimated Job Revenue,report,vm,Job Reports,Estimated Job Revenue,spec,Estimated revenues vs. actual revenues (subtotaled by job)
-report:Job Reports/Job Costs by Type,report,vm,Job Reports,Job Costs by Type,spec,Costs and number of units broken down by cost type for jobs that have phases.
+report:Job Reports/Job Costs by Type,report,vm,Job Reports,Job Costs by Type,built,"capture p-510: job, cost type, estimated and actual units and expenses with the difference. Estimated figures print zero because the job record does not hold estimates yet, and the actual lands on one line per job; declared."
 report:Job Reports/Job Estimates,report,vm,Job Reports,Job Estimates,spec,"Estimated units and expenses for each job, including phases, and cost codes."
-report:Job Reports/Job Ledger,report,vm,Job Reports,Job Ledger,spec,"Transactions that are assigned to a job, including subtotals by phase and job."
-report:Job Reports/Job List,report,vm,Job Reports,Job List,built,text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json
-report:Job Reports/Job Master File List,report,vm,Job Reports,Job Master File List,spec,Jobs with complete detail as entered in Maintain Jobs.
-report:Job Reports/Job Profitability Report,report,vm,Job Reports,Job Profitability Report,spec,"Jobs with activity, actual expenses, revenues and gross job profit."
-report:Job Reports/Job Register,report,vm,Job Reports,Job Register,spec,"Job information, including transaction activity for a specific date and the curr"
-report:Job Reports/Phase List,report,vm,Job Reports,Phase List,built,text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json
-report:Job Reports/Unbilled Job Expense,report,vm,Job Reports,Unbilled Job Expense,spec,Expense transactions assigned to jobs that have not been applied to an invoice.
+report:Job Reports/Job Ledger,report,vm,Job Reports,Job Ledger,built,"capture p-512: one line per posted journal row tagged with a job, debit, credit and net, with the column totals. Phase and cost code print blank for the same reason; declared."
+report:Job Reports/Job List,report,vm,Job Reports,Job List,built,"capture p-513: job, description, starting and ending dates, customer, PO number and percent complete, with the no-data message."
+report:Job Reports/Job Master File List,report,vm,Job Reports,Job Master File List,built,"capture p-514: every stored job field in the reference's stacked columns, with the no-data message."
+report:Job Reports/Job Profitability Report,report,vm,Job Reports,Job Profitability Report,built,capture p-515: revenue and expense per job with profit and margin. Revenue is read from income accounts tagged with the job; phase and cost code print blank; declared.
+report:Job Reports/Job Register,report,vm,Job Reports,Job Register,built,"capture p-516: job, description and customer over phase, cost code, GL account, progress and the amount, with totals. Journal rows carry the job but not its phase or cost code yet, so those print blank; declared."
+report:Job Reports/Phase List,report,vm,Job Reports,Phase List,built,"capture p-517: phase, description, cost type, whether it uses cost codes, and active flag."
+report:Job Reports/Unbilled Job Expense,report,vm,Job Reports,Unbilled Job Expense,built,"capture p-518: cost rows tagged with a job that no invoice has billed, with the journal, reference, date and description. The activity column prints blank until time tickets carry the job; declared."
 report:Account Reconciliation/Account Reconciliation,report,vm,Account Reconciliation,Account Reconciliation,built,"the window itself (p-519): statement date, ending balance, cleared lines and the unreconciled difference. OK keeps the reconciliation per account and refuses an unbalanced one with 'The reconciliation is not in balance.'"
 report:Account Reconciliation/Account Register,report,vm,Account Reconciliation,Account Register,built,figtree_reports::lists::cash_account_register driven by lib.rs cash_register_rows (capture p-206 window)
 report:Account Reconciliation/Bank Deposit Report,report,vm,Account Reconciliation,Bank Deposit Report,built,"capture p-521: deposit ticket, ticket date, receipt date, reference, description and amount, with the total deposit, read from the saved deposit tickets."

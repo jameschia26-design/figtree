@@ -397,6 +397,12 @@ pub enum ReportKind {
     DepositsInTransit,
     OtherOutstandingItems,
     BankDepositReport,
+    JobMasterFileList,
+    JobRegister,
+    JobLedger,
+    JobCostsByType,
+    JobProfitability,
+    UnbilledJobExpense,
     EmployeeCompensation,
     VacationSick,
     ExceptionReport,
@@ -534,6 +540,12 @@ impl ReportKind {
             Self::PhaseList => "Phase List",
             Self::CostCodeList => "Cost Code List",
             Self::EmployeeList => "Employee List",
+            Self::JobMasterFileList => "Job Master File List",
+            Self::JobRegister => "Job Register",
+            Self::JobLedger => "Job Ledger",
+            Self::JobCostsByType => "Job Costs by Type",
+            Self::JobProfitability => "Job Profitability Report",
+            Self::UnbilledJobExpense => "Unbilled Job Expense",
         }
     }
 
@@ -542,6 +554,9 @@ impl ReportKind {
         // The selector's own labels for the financial statements, matched before
         // the looser contains-checks below.
         let plain = l.trim_start_matches("<standard> ").trim();
+        // Every branch below matches the label with the selector's own
+        // "<Standard> " prefix already removed.
+        let l = plain.to_string();
         match plain {
             "income - 12 period" => return Some(Self::Income12Periods),
             "income/budget" => return Some(Self::IncomeBudget),
@@ -623,6 +638,18 @@ impl ReportKind {
             Some(Self::ItemMasterList)
         } else if l == "item list" {
             Some(Self::ItemList)
+        } else if l == "job master file list" {
+            Some(Self::JobMasterFileList)
+        } else if l == "job register" {
+            Some(Self::JobRegister)
+        } else if l == "job ledger" {
+            Some(Self::JobLedger)
+        } else if l == "job costs by type" {
+            Some(Self::JobCostsByType)
+        } else if l == "job profitability report" || l == "job profitability" {
+            Some(Self::JobProfitability)
+        } else if l == "unbilled job expense" {
+            Some(Self::UnbilledJobExpense)
         } else if l == "job list" {
             Some(Self::JobList)
         } else if l == "phase list" {
@@ -4949,6 +4976,24 @@ impl Shell {
         saved
     }
 
+    /// Saves one job straight into the job list, for tests.
+    pub fn save_job_for_test(&mut self, code: &str, description: &str, customer: &str) -> String {
+        let mut window = jobs::JobsWindow::load(&self.db);
+        let record = jobs::JobRecord {
+            code: code.to_string(),
+            description: description.to_string(),
+            for_customer: customer.to_string(),
+            ..Default::default()
+        };
+        match window.upsert(record) {
+            Ok(()) => match window.store(&mut self.db) {
+                Ok(()) => String::new(),
+                Err(message) => message,
+            },
+            Err(message) => message,
+        }
+    }
+
     /// Keeps one reconciliation line on the books, for tests.
     pub fn save_reconciliation_for_test(&mut self, reference: &str, date: &str, cents: i64) {
         let (number, description) = self
@@ -8532,6 +8577,67 @@ impl Shell {
         rows
     }
 
+    /// Every stored job, shaped for the job lists and the master file list.
+    fn job_rows(&self) -> Vec<figtree_reports::job::JobRow> {
+        jobs::JobsWindow::load(&self.db)
+            .records
+            .iter()
+            .map(|record| figtree_reports::job::JobRow {
+                code: record.code.clone(),
+                description: record.description.clone(),
+                supervisor: record.supervisor.clone(),
+                for_customer: record.for_customer.clone(),
+                job_type: record.job_type.clone(),
+                address1: record.job_address.clone(),
+                city: record.city.clone(),
+                state: record.state.clone(),
+                zip: record.zip.clone(),
+                country: record.country.clone(),
+                second_contact: record.second_contact.clone(),
+                special: record.special_instructions.clone(),
+                site_phone: record.site_phone.clone(),
+                contract_date: record.contract_date.clone(),
+                work_phone: record.work_phone.clone(),
+                starting: record.start_date.clone(),
+                ending: record.end_date.clone(),
+                active: !record.inactive,
+                po_number: record.po_number.clone(),
+                percent_complete: record.percent_complete.clone(),
+                ..Default::default()
+            })
+            .collect()
+    }
+
+    /// Posted journal rows tagged with a job code, inside one period.
+    fn job_journal(
+        &self,
+        year: i64,
+        month: i64,
+    ) -> Vec<(
+        String,
+        figtree_core::journal::JournalRow,
+        figtree_core::journal::JournalEntry,
+    )> {
+        let mut out = Vec::new();
+        for entry in self.db.journals().unwrap_or_default() {
+            if !entry.posted {
+                continue;
+            }
+            let Some(date) = figtree_core::arap::Date::parse(&entry.date).ok() else {
+                continue;
+            };
+            if i64::from(date.year) != year || i64::from(date.month) != month {
+                continue;
+            }
+            for row in entry.rows.iter() {
+                if let Some(job) = row.job.clone() {
+                    out.push((job, row.clone(), entry.clone()));
+                }
+            }
+        }
+        out
+    }
+
     fn open_report(&mut self, kind: ReportKind) {
         let chart = self.db.chart().unwrap_or_default();
         let entries = self.db.journals().unwrap_or_default();
@@ -9625,38 +9731,217 @@ impl Shell {
                     &rows,
                 ))
             }
-            ReportKind::JobList | ReportKind::PhaseList | ReportKind::CostCodeList => {
-                let key = match kind {
-                    ReportKind::PhaseList => "phases",
-                    ReportKind::CostCodeList => "costcodes",
-                    _ => "jobs",
+
+            ReportKind::JobMasterFileList
+            | ReportKind::JobRegister
+            | ReportKind::JobLedger
+            | ReportKind::JobCostsByType
+            | ReportKind::JobProfitability
+            | ReportKind::UnbilledJobExpense => {
+                let jobs_window = jobs::JobsWindow::load(&self.db);
+                let records = jobs_window.records.clone();
+                let tagged = self.job_journal(i64::from(year), i64::from(month));
+                let cost_accounts: Vec<&str> = chart
+                    .accounts()
+                    .iter()
+                    .filter(|a| {
+                        matches!(
+                            a.kind,
+                            figtree_core::account::AccountType::Expenses
+                                | figtree_core::account::AccountType::CostOfSales
+                        )
+                    })
+                    .map(|a| a.number.as_str())
+                    .collect();
+                let revenue_accounts: Vec<&str> = chart
+                    .accounts()
+                    .iter()
+                    .filter(|a| a.kind == figtree_core::account::AccountType::Income)
+                    .map(|a| a.number.as_str())
+                    .collect();
+                let record_for = |job: &str| {
+                    records.iter().find(|record| {
+                        record.code == job
+                            || record.code.eq_ignore_ascii_case(job)
+                            || record.description == job
+                    })
                 };
-                let rows: Vec<Vec<String>> = self
-                    .db
-                    .setting(key)
-                    .ok()
-                    .flatten()
-                    .and_then(|text| serde_json::from_str::<Vec<serde_json::Value>>(&text).ok())
-                    .unwrap_or_default()
-                    .into_iter()
-                    .map(|record| {
-                        let field = |name: &str| {
-                            record
-                                .get(name)
-                                .and_then(|value| value.as_str())
-                                .unwrap_or_default()
-                                .to_string()
-                        };
-                        vec![field("id"), field("description")]
+                match kind {
+                    ReportKind::JobMasterFileList => {
+                        Ok(figtree_reports::job::job_master_file(&company, &self.job_rows()))
+                    }
+                    ReportKind::JobLedger => {
+                        let rows: Vec<figtree_reports::job::LedgerRow> = tagged
+                            .iter()
+                            .map(|(job, row, entry)| figtree_reports::job::LedgerRow {
+                                job: job.clone(),
+                                phase: String::new(),
+                                cost_code: String::new(),
+                                account: row.account.clone(),
+                                date: entry.date.clone(),
+                                description: row.description.clone(),
+                                journal: entry.description.clone(),
+                                reference: entry.reference.clone(),
+                                debit: row.debit,
+                                credit: row.credit,
+                                net: row.debit - row.credit,
+                            })
+                            .collect();
+                        Ok(figtree_reports::job::job_ledger(&company, &for_period, &rows))
+                    }
+                    ReportKind::JobRegister => {
+                        let rows: Vec<figtree_reports::job::RegisterRow> = records
+                            .iter()
+                            .map(|record| {
+                                let amount = tagged
+                                    .iter()
+                                    .filter(|(job, _, _)| *job == record.code)
+                                    .fold(figtree_core::money::Cents::ZERO, |sum, (_, row, _)| {
+                                        sum + row.debit - row.credit
+                                    });
+                                figtree_reports::job::RegisterRow {
+                                    job: record.code.clone(),
+                                    description: record.description.clone(),
+                                    for_customer: record.for_customer.clone(),
+                                    phase: String::new(),
+                                    cost_code: String::new(),
+                                    account: String::new(),
+                                    progress: record.percent_complete.clone(),
+                                    amount,
+                                }
+                            })
+                            .collect();
+                        Ok(figtree_reports::job::job_register(&company, &for_period, &rows))
+                    }
+                    ReportKind::JobCostsByType => {
+                        let phases = job_costs::PhasesWindow::load(&self.db);
+                        let mut rows = Vec::new();
+                        for record in &records {
+                            let actual = tagged
+                                .iter()
+                                .filter(|(job, _, _)| *job == record.code)
+                                .filter(|(_, row, _)| cost_accounts.contains(&row.account.as_str()))
+                                .fold(figtree_core::money::Cents::ZERO, |sum, (_, row, _)| {
+                                    sum + row.debit - row.credit
+                                });
+                            // Journal rows carry the job but not its phase, so the
+                            // cost lands on one line per job until phases ride on
+                            // the rows; declared on the tracked item.
+                            let cost_type = phases
+                                .records
+                                .first()
+                                .map(|record| record.cost_type.clone())
+                                .unwrap_or_default();
+                            rows.push(figtree_reports::job::TypeRow {
+                                job: record.code.clone(),
+                                cost_type,
+                                est_units: String::new(),
+                                act_units: String::new(),
+                                est_expense: figtree_core::money::Cents::ZERO,
+                                act_expense: actual,
+                            });
+                        }
+                        Ok(figtree_reports::job::job_costs_by_type(&company, as_of, &rows))
+                    }
+                    ReportKind::JobProfitability => {
+                        let rows: Vec<figtree_reports::job::ProfitRow> = records
+                            .iter()
+                            .map(|record| {
+                                let revenue = tagged
+                                    .iter()
+                                    .filter(|(job, _, _)| *job == record.code)
+                                    .filter(|(_, row, _)| {
+                                        revenue_accounts.contains(&row.account.as_str())
+                                    })
+                                    .fold(figtree_core::money::Cents::ZERO, |sum, (_, row, _)| {
+                                        sum + row.credit - row.debit
+                                    });
+                                let expense = tagged
+                                    .iter()
+                                    .filter(|(job, _, _)| *job == record.code)
+                                    .filter(|(_, row, _)| {
+                                        cost_accounts.contains(&row.account.as_str())
+                                    })
+                                    .fold(figtree_core::money::Cents::ZERO, |sum, (_, row, _)| {
+                                        sum + row.debit - row.credit
+                                    });
+                                figtree_reports::job::ProfitRow {
+                                    job: record.code.clone(),
+                                    phase: String::new(),
+                                    cost_code: String::new(),
+                                    account: String::new(),
+                                    revenue,
+                                    expense,
+                                }
+                            })
+                            .collect();
+                        Ok(figtree_reports::job::job_profitability(
+                            &company,
+                            &for_period,
+                            &rows,
+                        ))
+                    }
+                    _ => {
+                        let rows: Vec<figtree_reports::job::UnbilledRow> = tagged
+                            .iter()
+                            .filter(|(_, row, _)| cost_accounts.contains(&row.account.as_str()))
+                            .filter_map(|(job, row, entry)| {
+                                let record = record_for(job)?;
+                                Some(figtree_reports::job::UnbilledRow {
+                                    job: job.clone(),
+                                    for_customer: record.for_customer.clone(),
+                                    account: row.account.clone(),
+                                    phase: String::new(),
+                                    cost_code: String::new(),
+                                    journal: entry.description.clone(),
+                                    reference: entry.reference.clone(),
+                                    date: entry.date.clone(),
+                                    description: row.description.clone(),
+                                    activity: String::new(),
+                                })
+                            })
+                            .collect();
+                        Ok(figtree_reports::job::unbilled_job_expense(
+                            &company,
+                            &for_period,
+                            &rows,
+                        ))
+                    }
+                }
+            }
+            ReportKind::JobList => Ok(figtree_reports::job::job_list(&company, &self.job_rows())),
+            ReportKind::PhaseList => {
+                let phases = job_costs::PhasesWindow::load(&self.db);
+                let rows: Vec<figtree_reports::job::PhaseRow> = phases
+                    .records
+                    .iter()
+                    .map(|record| figtree_reports::job::PhaseRow {
+                        id: record.id.clone(),
+                        description: record.description.clone(),
+                        cost_type: record.cost_type.clone(),
+                        cost_codes: if record.uses_cost_codes {
+                            "Yes".to_string()
+                        } else {
+                            "No".to_string()
+                        },
+                        active: !record.inactive,
                     })
                     .collect();
-                Ok(figtree_reports::lists::text_list(
-                    &company,
-                    kind.title(),
-                    "Report order is by ID.",
-                    &["ID", "Description"],
-                    &rows,
-                ))
+                Ok(figtree_reports::job::phase_list(&company, &rows))
+            }
+            ReportKind::CostCodeList => {
+                let codes = job_costs::CostCodesWindow::load(&self.db);
+                let rows: Vec<figtree_reports::job::CostCodeRow> = codes
+                    .records
+                    .iter()
+                    .map(|record| figtree_reports::job::CostCodeRow {
+                        id: record.id.clone(),
+                        description: record.description.clone(),
+                        cost_type: record.cost_type.clone(),
+                        active: !record.inactive,
+                    })
+                    .collect();
+                Ok(figtree_reports::job::cost_code_list(&company, &rows))
             }
             ReportKind::EmployeeList => {
                 let rows: Vec<Vec<String>> = self

@@ -12,6 +12,7 @@ use figtree_core::period::Period;
 use serde::Deserialize;
 
 pub mod daily;
+pub mod job;
 pub mod lists;
 pub mod recon;
 pub mod review;
