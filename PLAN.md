@@ -8,8 +8,8 @@ Singapore rules (CPF, SDL, SHG, IR8A) inside Peachtree's payroll windows. Sync
 with Tidal Ledger comes after parity (Phase 10).
 
 Status (2026-12-07): phases 0, 1 and most of the shell and modules are built.
-The matrix carries 1774 rows: 662 captures, 218 built, 1 pass, 10 gaps, the
-rest still to be specified. Phase 2 (VM behaviour capture and goldens) is the
+The matrix carries 1879 rows: 768 captures, 262 built, 1 pass, 10 gaps, the
+rest still to be specified.
 one being worked through, one window at a time; phase 8 (polish and packages)
 still waits until parity, because polish must not move a verified control.
 
