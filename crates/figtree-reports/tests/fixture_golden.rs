@@ -6,8 +6,8 @@ use figtree_core::money::Cents;
 use figtree_core::period::Period;
 use figtree_reports::{
     balance_sheet, balance_sheet_with_budget, general_ledger, gl_account_summary, income_statement,
-    journal_report, statement_of_cash_flow, statement_of_changes, Cell, JournalLineRow,
-    LedgerHeading, Line,
+    journal_report, retained_earnings, statement_of_cash_flow, statement_of_changes, Cell,
+    JournalLineRow, LedgerHeading, Line,
 };
 use uuid::Uuid;
 
@@ -730,4 +730,58 @@ fn the_gl_account_summary_reproduces_the_captured_columns_and_totals() {
         .expect("totals row");
     assert!(totals.contains("8,250.00"), "{totals}");
     assert!(totals.contains("(8,250.00)"), "{totals}");
+}
+
+#[test]
+fn the_retained_earnings_statement_reproduces_the_captured_figures() {
+    // capture p-423: beginning 0.00, net income 1,750.00, dividends 0.00 and an
+    // ending balance of 1,750.00.
+    let mut chart = Chart::default();
+    for (number, description, kind) in [
+        ("1010", "Cash on Hand", AccountType::Cash),
+        ("3920", "Paid-in Capital", AccountType::EquityDoesntClose),
+        (
+            "3910",
+            "Retained Earnings",
+            AccountType::EquityRetainedEarnings,
+        ),
+        ("4000", "Professional Fees", AccountType::Income),
+    ] {
+        chart
+            .add(Chart::new_account(number, description, kind))
+            .expect("account");
+    }
+    let entry = posted(
+        "12/31/26",
+        "GJ1",
+        vec![
+            JournalRow::debit("1010", "", amount("1,750.00")),
+            JournalRow::credit("4000", "", amount("1,750.00")),
+        ],
+    );
+    let report = retained_earnings(
+        "SYNTHETIC PARITY FIXTURE",
+        "For the Twelve Months Ending December 31, 2026",
+        &chart,
+        &[entry],
+        Period::new(2026, 12),
+    );
+    let page = report.render_text();
+    let figure = |label: &str| {
+        page.lines
+            .iter()
+            .find(|line| line.trim_start().starts_with(label))
+            .and_then(|line| line.split_whitespace().last())
+            .unwrap_or("")
+            .to_string()
+    };
+    assert_eq!(figure("Beginning Retained Earnings"), "0.00");
+    assert_eq!(figure("Net Income"), "1,750.00");
+    // Ending Retained Earnings carries the same figure as the capture.
+    let ending = page
+        .lines
+        .iter()
+        .find(|line| line.trim_start().starts_with("Ending Retained Earnings"))
+        .expect("ending line");
+    assert!(ending.ends_with("1,750.00"), "{ending}");
 }

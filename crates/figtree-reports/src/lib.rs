@@ -792,6 +792,138 @@ pub fn balance_sheet(
     Ok(report)
 }
 
+/// `<Standard> Retained Earnings`: beginning retained earnings, adjustments,
+/// net income, dividends and the ending balance (capture p-423).
+pub fn retained_earnings(
+    company: &str,
+    label: &str,
+    chart: &Chart,
+    entries: &[JournalEntry],
+    period: Period,
+) -> Report {
+    let opening: Vec<JournalEntry> = entries
+        .iter()
+        .filter(|entry| entry.period.year.0 < period.year.0)
+        .cloned()
+        .collect();
+    let opening_nets = chart_nets(chart, &opening);
+    let year_nets = chart_nets(chart, &in_year(entries, period.year.0));
+    let beginning = retained_balance(&opening_nets);
+    let earnings = net_income(&year_nets);
+    let dividends = dividends_paid(&year_nets);
+    let columns = vec![
+        Column {
+            title: String::new(),
+            width: 40,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: String::new(),
+            width: 15,
+            align: Align::Right,
+            money: true,
+        },
+    ];
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Statement of Retained Earnings".into(),
+            label.into(),
+        ],
+        columns,
+    );
+    report.row(vec![
+        Cell::text("Beginning Retained Earnings"),
+        Cell::amount(beginning),
+    ]);
+    report.row(vec![
+        Cell::text("Adjustments To Date"),
+        Cell::amount(Cents::ZERO),
+    ]);
+    report.row(vec![Cell::text("Net Income"), Cell::amount(earnings)]);
+    report.subtotal(vec![
+        Cell::text("Subtotal"),
+        Cell::amount(beginning + earnings),
+    ]);
+    report.row(vec![Cell::text("Dividends Paid"), Cell::amount(dividends)]);
+    report.total(vec![
+        Cell::text("Ending Retained Earnings"),
+        Cell::amount(beginning + earnings - dividends),
+    ]);
+    report
+}
+
+/// `<Standard> Income/Earnings`: the income statement followed by the retained
+/// earnings lines (captures p-424 and p-425).
+pub fn income_and_retained_earnings(
+    company: &str,
+    label: &str,
+    chart: &Chart,
+    entries: &[JournalEntry],
+    period: Period,
+) -> Report {
+    let mut report = income_statement(company, label, chart, entries);
+    report.titles[1] = "Statement of Income and Retained Earnings".into();
+    let opening: Vec<JournalEntry> = entries
+        .iter()
+        .filter(|entry| entry.period.year.0 < period.year.0)
+        .cloned()
+        .collect();
+    let opening_nets = chart_nets(chart, &opening);
+    let year_nets = chart_nets(chart, &in_year(entries, period.year.0));
+    let beginning = retained_balance(&opening_nets);
+    let earnings = net_income(&year_nets);
+    let dividends = dividends_paid(&year_nets);
+    let blank_percent = Cell::text("0.00");
+    report.row(vec![
+        Cell::text("Beginning Retained Earnings"),
+        Cell::amount(beginning),
+        blank_percent.clone(),
+        Cell::amount(beginning),
+        blank_percent.clone(),
+    ]);
+    report.row(vec![
+        Cell::text("Adjustments To Date"),
+        Cell::amount(Cents::ZERO),
+        blank_percent.clone(),
+        Cell::amount(Cents::ZERO),
+        blank_percent.clone(),
+    ]);
+    report.row(vec![
+        Cell::text("Dividends Paid"),
+        Cell::amount(dividends),
+        blank_percent.clone(),
+        Cell::amount(dividends),
+        blank_percent.clone(),
+    ]);
+    report.total(vec![
+        Cell::text("Ending Retained Earnings"),
+        Cell::amount(beginning + earnings - dividends),
+        blank_percent.clone(),
+        Cell::amount(beginning + earnings - dividends),
+        blank_percent,
+    ]);
+    report
+}
+
+fn retained_balance(nets: &[(String, String, AccountType, Cents)]) -> Cents {
+    nets.iter()
+        .filter(|(_, _, kind, _)| *kind == AccountType::EquityRetainedEarnings)
+        .fold(Cents::ZERO, |total, (_, _, _, balance)| {
+            total + (Cents::ZERO - *balance)
+        })
+}
+
+fn dividends_paid(nets: &[(String, String, AccountType, Cents)]) -> Cents {
+    nets.iter()
+        .filter(|(_, description, kind, _)| {
+            *kind == AccountType::EquityRetainedEarnings
+                && description.to_ascii_lowercase().contains("dividend")
+        })
+        .fold(Cents::ZERO, |total, (_, _, _, balance)| total + *balance)
+}
+
 /// `<Standard> GL Account Summary`: beginning balance, debit and credit change,
 /// net change and ending balance for every account (capture p-422).
 pub fn gl_account_summary(

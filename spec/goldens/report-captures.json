@@ -9,6 +9,8 @@
   "<Standard> Income/Budget-YTD": "p-418-fs-income-budget-ytd.png",
   "<Standard> Stmnt Changes": "p-419-fs-statement-changes.png",
   "<Standard> Cash Flow": "p-420-fs-cash-flow.png",
-  "<Standard> GL Account Summary": "p-422-fs-gl-account-summary.png"
+  "<Standard> GL Account Summary": "p-422-fs-gl-account-summary.png",
+  "<Standard> Retained Earnings": "p-423-fs-retained-earnings.png",
+  "<Standard> Income/Earnings": "p-424-fs-income-and-retained-earnings.png"
  }
 }

@@ -332,6 +332,56 @@ fn the_year_to_date_budget_and_last_year_statement_prints_seven_columns() {
 }
 
 #[test]
+fn the_retained_earnings_statement_prints_the_captured_lines() {
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("Financial Statements"));
+    shell.select_report_for_test("Financial Statements", "<Standard> Retained Earnings");
+    shell.display_selected_report_for_test();
+    let title = shell
+        .window_titles()
+        .iter()
+        .find(|title| title.contains("Retained Earnings"))
+        .cloned()
+        .unwrap_or_default();
+    assert!(!title.is_empty(), "{:?}", shell.window_titles());
+    let text = shell.report_text_for_test(&title);
+    for line in [
+        "Statement of Retained Earnings",
+        "Beginning Retained Earnings",
+        "Adjustments To Date",
+        "Net Income",
+        "Subtotal",
+        "Dividends Paid",
+        "Ending Retained Earnings",
+        "For the Twelve Months Ending Dec 31, 2026",
+    ] {
+        assert!(text.contains(line), "missing {line}: {text}");
+    }
+}
+
+#[test]
+fn income_and_retained_earnings_ends_with_the_retained_lines() {
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("Financial Statements"));
+    shell.select_report_for_test("Financial Statements", "<Standard> Income/Earnings");
+    shell.display_selected_report_for_test();
+    let title = shell
+        .window_titles()
+        .iter()
+        .find(|title| title.contains("Income and Retained Earnings"))
+        .cloned()
+        .unwrap_or_default();
+    assert!(!title.is_empty(), "{:?}", shell.window_titles());
+    let text = shell.report_text_for_test(&title);
+    assert!(
+        text.contains("Statement of Income and Retained Earnings"),
+        "{text}"
+    );
+    assert!(text.contains("Total Revenues"), "{text}");
+    assert!(text.contains("Ending Retained Earnings"), "{text}");
+}
+
+#[test]
 fn the_gl_account_summary_opens_with_its_captured_columns() {
     let mut shell = Shell::default();
     shell.open_report_selector(Some("Financial Statements"));

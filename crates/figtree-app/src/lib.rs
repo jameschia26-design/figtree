@@ -351,6 +351,8 @@ pub enum ReportKind {
     StatementChanges,
     CashFlow,
     GlAccountSummary,
+    RetainedEarnings,
+    IncomeEarnings,
     GeneralLedger,
     AgedPayables,
     AgedReceivables,
@@ -396,6 +398,8 @@ impl ReportKind {
             Self::StatementChanges => "Statement of Changes in Financial Position",
             Self::CashFlow => "Cash Flow",
             Self::GlAccountSummary => "GL Account Summary",
+            Self::RetainedEarnings => "Retained Earnings",
+            Self::IncomeEarnings => "Income and Retained Earnings",
             Self::GeneralLedger => "General Ledger",
             Self::AgedPayables => "Aged Payables",
             Self::AgedReceivables => "Aged Receivables",
@@ -439,6 +443,8 @@ impl ReportKind {
             "stmnt changes" => return Some(Self::StatementChanges),
             "cash flow" => return Some(Self::CashFlow),
             "gl account summary" => return Some(Self::GlAccountSummary),
+            "retained earnings" => return Some(Self::RetainedEarnings),
+            "income/earnings" => return Some(Self::IncomeEarnings),
             "income stmnt" => return Some(Self::IncomeStatement),
             "balance sheet" => return Some(Self::BalanceSheet),
             "balance sheet/budg." => return Some(Self::BalanceSheetBudget),
@@ -8102,6 +8108,26 @@ impl Shell {
                     &entries,
                     figtree_core::period::Period::new(year, month),
                     &yearly,
+                ))
+            }
+            ReportKind::RetainedEarnings => {
+                let label = format!("For the Twelve Months Ending {day}");
+                Ok(figtree_reports::retained_earnings(
+                    &company,
+                    &label,
+                    &chart,
+                    &entries,
+                    figtree_core::period::Period::new(year, month),
+                ))
+            }
+            ReportKind::IncomeEarnings => {
+                let label = format!("For the Twelve Months Ending {day}");
+                Ok(figtree_reports::income_and_retained_earnings(
+                    &company,
+                    &label,
+                    &chart,
+                    &entries,
+                    figtree_core::period::Period::new(year, month),
                 ))
             }
             ReportKind::GlAccountSummary => {
