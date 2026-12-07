@@ -38,27 +38,27 @@ dlg:pawlegacy.dll:110,dialog,pawlegacy.dll,110,Change System Date,built,crates/f
 dlg:pawlegacy.dll:111,dialog,pawlegacy.dll,111,About Figtree,spec,"387x286, 8 controls"
 dlg:pawlegacy.dll:112,dialog,pawlegacy.dll,112,Product License Agreement,spec,"387x309, 5 controls"
 dlg:pawlegacy.dll:11227,dialog,pawlegacy.dll,11227,Update Company To,spec,"310x110, 5 controls"
-dlg:pawlegacy.dll:11228,dialog,pawlegacy.dll,11228,Open Company As,spec,"340x143, 8 controls"
+dlg:pawlegacy.dll:11228,dialog,pawlegacy.dll,11228,Open Company As,gap,not built; File > Open Company asks the keep-open question and opens the picker instead
 dlg:pawlegacy.dll:138,dialog,pawlegacy.dll,138,General Journal Entry,built,crates/figtree-app/src/entry.rs from capture p-54
 dlg:pawlegacy.dll:139,dialog,pawlegacy.dll,139,Payments,built,crates/figtree-app/src/settlement.rs
 dlg:pawlegacy.dll:140,dialog,pawlegacy.dll,140,Receipts,built,crates/figtree-app/src/settlement.rs from capture p-211
-dlg:pawlegacy.dll:141,dialog,pawlegacy.dll,141,Purchases/Receive Inventory,spec,"623x298, 95 controls"
-dlg:pawlegacy.dll:142,dialog,pawlegacy.dll,142,Sales/Invoicing,spec,"623x291, 109 controls"
+dlg:pawlegacy.dll:141,dialog,pawlegacy.dll,141,Purchases/Receive Inventory,built,crates/figtree-app/src/invoice.rs via Tasks > Purchases/Receive Inventory (capture p-161)
+dlg:pawlegacy.dll:142,dialog,pawlegacy.dll,142,Sales/Invoicing,built,"crates/figtree-app/src/invoice.rs, from capture p-160"
 dlg:pawlegacy.dll:143,dialog,pawlegacy.dll,143,Payroll Entry,built,"crates/figtree-app/src/payroll_run.rs, refused until setup (capture p-326)"
 dlg:pawlegacy.dll:144,dialog,pawlegacy.dll,144,Terms Information,spec,"173x64, 10 controls"
 dlg:pawlegacy.dll:145,dialog,pawlegacy.dll,145,Inventory Adjustments,built,crates/figtree-app/src/inventory_adjust.rs from captures p-215 and p-45; one balanced journal with the stock account
 dlg:pawlegacy.dll:147,dialog,pawlegacy.dll,147,Void Existing Checks,built,crates/figtree-app/src/void_checks.rs from capture p-321
 dlg:pawlegacy.dll:148,dialog,pawlegacy.dll,148,Purchase Orders,built,crates/figtree-app/src/orders.rs from capture p-213
 dlg:pawlegacy.dll:149,dialog,pawlegacy.dll,149,Sales Orders,built,crates/figtree-app/src/orders.rs from capture p-210
-dlg:pawlegacy.dll:150,dialog,pawlegacy.dll,150,Quotes,spec,"623x280, 80 controls"
+dlg:pawlegacy.dll:150,dialog,pawlegacy.dll,150,Quotes,built,crates/figtree-app/src/orders.rs (capture p-211)
 dlg:pawlegacy.dll:151,dialog,pawlegacy.dll,151,Convert Quote,spec,"290x75, 9 controls"
 dlg:pawlegacy.dll:152,dialog,pawlegacy.dll,152,Set Up Accounting Periods,spec,"368x171, 20 controls"
 dlg:pawlegacy.dll:153,dialog,pawlegacy.dll,153,General Ledger Defaults,built,crates/figtree-app/src/gl_defaults.rs from captures p-277 and p-278
 dlg:pawlegacy.dll:154,dialog,pawlegacy.dll,154,Find on Report,spec,"263x106, 11 controls"
 dlg:pawlegacy.dll:155,dialog,pawlegacy.dll,155,Report Groups,built,"crates/figtree-app/src/selector.rs shows the category and its own heading line, as capture p-56 does"
 dlg:pawlegacy.dll:160,dialog,pawlegacy.dll,160,Credit Memos,built,crates/figtree-app/src/credit_memo.rs from capture p-209
-dlg:pawlegacy.dll:161,dialog,pawlegacy.dll,161,Vendor Credit Memos,spec,"623x278, 70 controls"
-dlg:pawlegacy.dll:162,dialog,pawlegacy.dll,162,Proposals,spec,"580x275, 82 controls"
+dlg:pawlegacy.dll:161,dialog,pawlegacy.dll,161,Vendor Credit Memos,built,crates/figtree-app/src/credit_memo.rs (capture p-214)
+dlg:pawlegacy.dll:162,dialog,pawlegacy.dll,162,Proposals,built,crates/figtree-app/src/orders.rs (capture p-212)
 dlg:pawlegacy.dll:176,dialog,pawlegacy.dll,176,Maintain Inventory Items,built,crates/figtree-app/src/inventory_item.rs from capture p-167
 dlg:pawlegacy.dll:179,dialog,pawlegacy.dll,179,Purchase Order Transactions Found,spec,"220x155, 5 controls"
 dlg:pawlegacy.dll:180,dialog,pawlegacy.dll,180,Report Styles,built,"crates/figtree-app/src/report_styles.rs from capture p-272; the eight sections and their fonts with the show ticks, kept as a company setting"
@@ -85,10 +85,10 @@ dlg:pawlegacy.dll:222,dialog,pawlegacy.dll,222,,spec,"273x69, 5 controls"
 dlg:pawlegacy.dll:228,dialog,pawlegacy.dll,228,Account Reconciliation,built,crates/figtree-app/src/reconcile.rs from capture p-207
 dlg:pawlegacy.dll:230,dialog,pawlegacy.dll,230,,spec,"385x165, 16 controls"
 dlg:pawlegacy.dll:236,dialog,pawlegacy.dll,236,Print Forms 1099,spec,"188x94, 11 controls"
-dlg:pawlegacy.dll:2437,dialog,pawlegacy.dll,2437,Archive Company,spec,"416x158, 10 controls"
+dlg:pawlegacy.dll:2437,dialog,pawlegacy.dll,2437,Archive Company,built,crates/figtree-app/src/archive.rs (capture p-358)
 dlg:pawlegacy.dll:2438,dialog,pawlegacy.dll,2438,Back Up Company,spec,"257x139, 12 controls"
-dlg:pawlegacy.dll:2439,dialog,pawlegacy.dll,2439,Open Archived Company,spec,"374x150, 9 controls"
-dlg:pawlegacy.dll:244,dialog,pawlegacy.dll,244,Post,spec,"200x158, 14 controls"
+dlg:pawlegacy.dll:2439,dialog,pawlegacy.dll,2439,Open Archived Company,built,crates/figtree-app/src/open_archive.rs (capture p-365)
+dlg:pawlegacy.dll:244,dialog,pawlegacy.dll,244,Post,gap,"greyed in the reference (Tasks > System submenu, 2026-12-07); the menu greys it too"
 dlg:pawlegacy.dll:2440,dialog,pawlegacy.dll,2440,Figtree Trial Version,spec,"360x145, 6 controls"
 dlg:pawlegacy.dll:2448,dialog,pawlegacy.dll,2448,Figtree,spec,"268x93, 8 controls"
 dlg:pawlegacy.dll:245,dialog,pawlegacy.dll,245,,spec,"392x230, 3 controls"
@@ -116,7 +116,7 @@ dlg:pawlegacy.dll:281,dialog,pawlegacy.dll,281,Enter New Account,spec,"278x85, 9
 dlg:pawlegacy.dll:282,dialog,pawlegacy.dll,282,Chart of Accounts Beginning Balances,spec,"405x215, 23 controls"
 dlg:pawlegacy.dll:284,dialog,pawlegacy.dll,284,Open,spec,"273x146, 15 controls"
 dlg:pawlegacy.dll:285,dialog,pawlegacy.dll,285,Find,spec,"210x60, 6 controls"
-dlg:pawlegacy.dll:286,dialog,pawlegacy.dll,286,Payment Manager,spec,"405x237, 55 controls"
+dlg:pawlegacy.dll:286,dialog,pawlegacy.dll,286,Payment Manager,gap,"greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens"
 dlg:pawlegacy.dll:287,dialog,pawlegacy.dll,287,Payment Selections,spec,"230x220, 20 controls"
 dlg:pawlegacy.dll:288,dialog,pawlegacy.dll,288,Inventory Beginning Balances,spec,"412x181, 23 controls"
 dlg:pawlegacy.dll:289,dialog,pawlegacy.dll,289,Job Beginning Balances,spec,"365x195, 26 controls"
@@ -125,14 +125,14 @@ dlg:pawlegacy.dll:291,dialog,pawlegacy.dll,291,Vendor Beginning Balances,spec,"4
 dlg:pawlegacy.dll:292,dialog,pawlegacy.dll,292,Change Accounting Period,built,"crates/figtree-app/src/change_period.rs from capture p-58; choosing a period moves the company into it, a closed year is refused"
 dlg:pawlegacy.dll:293,dialog,pawlegacy.dll,293,About to Print Purchase Orders,spec,"200x80, 6 controls"
 dlg:pawlegacy.dll:294,dialog,pawlegacy.dll,294,How to Return to the Checklist,spec,"282x205, 2 controls"
-dlg:pawlegacy.dll:295,dialog,pawlegacy.dll,295,Collection Manager,spec,"405x237, 52 controls"
+dlg:pawlegacy.dll:295,dialog,pawlegacy.dll,295,Collection Manager,gap,"greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens"
 dlg:pawlegacy.dll:296,dialog,pawlegacy.dll,296,Collection Selections,spec,"230x220, 20 controls"
 dlg:pawlegacy.dll:298,dialog,pawlegacy.dll,298,Employee Beginning Balances,spec,"419x199, 26 controls"
 dlg:pawlegacy.dll:299,dialog,pawlegacy.dll,299,Convert Quote,spec,"290x63, 8 controls"
 dlg:pawlegacy.dll:302,dialog,pawlegacy.dll,302,Delete Recurring,spec,"254x110, 9 controls"
 dlg:pawlegacy.dll:303,dialog,pawlegacy.dll,303,Change Recurring,spec,"254x110, 9 controls"
 dlg:pawlegacy.dll:306,dialog,pawlegacy.dll,306,Job Beginning Balances,spec,"355x195, 26 controls"
-dlg:pawlegacy.dll:307,dialog,pawlegacy.dll,307,Financial Manager,spec,"423x215, 74 controls"
+dlg:pawlegacy.dll:307,dialog,pawlegacy.dll,307,Financial Manager,gap,"greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens"
 dlg:pawlegacy.dll:308,dialog,pawlegacy.dll,308,Open an Existing Company,spec,"374x150, 8 controls"
 dlg:pawlegacy.dll:330,dialog,pawlegacy.dll,330,Figtree,spec,"530x62, 5 controls"
 dlg:pawlegacy.dll:331,dialog,pawlegacy.dll,331,Figtree Complete Import Defaults,spec,"328x80, 12 controls"
@@ -180,9 +180,9 @@ dlg:pawlegacy.dll:423,dialog,pawlegacy.dll,423,Select Employees to Pay - Detail,
 dlg:pawlegacy.dll:424,dialog,pawlegacy.dll,424,Set Company Alerts,spec,"440x282, 27 controls"
 dlg:pawlegacy.dll:425,dialog,pawlegacy.dll,425,Save As,spec,"277x110, 8 controls"
 dlg:pawlegacy.dll:427,dialog,pawlegacy.dll,427,Multiple Pricing Levels,spec,"210x110, 17 controls"
-dlg:pawlegacy.dll:428,dialog,pawlegacy.dll,428,Select Import/Export,spec,"330x196, 11 controls"
+dlg:pawlegacy.dll:428,dialog,pawlegacy.dll,428,Select Import/Export,built,crates/figtree-app/src/import_export.rs (capture p-350)
 dlg:pawlegacy.dll:429,dialog,pawlegacy.dll,429,Figtree Complete Import AR/AP Link Accounts,spec,"260x80, 9 controls"
-dlg:pawlegacy.dll:430,dialog,pawlegacy.dll,430,Select Import/Export,spec,"330x200, 11 controls"
+dlg:pawlegacy.dll:430,dialog,pawlegacy.dll,430,Select Import/Export,built,crates/figtree-app/src/import_export.rs (capture p-350)
 dlg:pawlegacy.dll:431,dialog,pawlegacy.dll,431,Select a Report or Form,built,"crates/figtree-app/src/selector.rs: Reports tab lists the captured catalogue, Forms tab groups the install CD's 38 FRM files by form type"
 dlg:pawlegacy.dll:432,dialog,pawlegacy.dll,432,Select a Report,spec,"404x222, 26 controls"
 dlg:pawlegacy.dll:433,dialog,pawlegacy.dll,433,"Copy Reports, Financial Statements & Letter Templates",spec,"331x226, 17 controls"
@@ -362,7 +362,7 @@ dlg:pawlegacy.dll:821,dialog,pawlegacy.dll,821,Void Existing Invoice,spec,"310x5
 dlg:pawlegacy.dll:823,dialog,pawlegacy.dll,823,Register Figtree,spec,"407x220, 25 controls"
 dlg:pawlegacy.dll:829,dialog,pawlegacy.dll,829,Figtree,spec,"308x60, 5 controls"
 dlg:pawlegacy.dll:836,dialog,pawlegacy.dll,836,Select for Deposit,built,crates/figtree-app/src/deposit.rs from capture p-208
-dlg:pawlegacy.dll:859,dialog,pawlegacy.dll,859, Account Register,spec,"502x245, 26 controls"
+dlg:pawlegacy.dll:859,dialog,pawlegacy.dll,859, Account Register,built,crates/figtree-app/src/register.rs (capture p-206)
 dlg:pawlegacy.dll:860,dialog,pawlegacy.dll,860,Manual Matching,spec,"380x260, 20 controls"
 dlg:pawlegacy.dll:861,dialog,pawlegacy.dll,861,Find,spec,"180x70, 7 controls"
 dlg:pawlegacy.dll:862,dialog,pawlegacy.dll,862,Clear Checks and Bank Credits,spec,"380x120, 16 controls"
@@ -390,27 +390,27 @@ dlg:sppeachw.dll:110,dialog,sppeachw.dll,110,Change System Date,built,crates/fig
 dlg:sppeachw.dll:111,dialog,sppeachw.dll,111,About Figtree,spec,"387x286, 8 controls"
 dlg:sppeachw.dll:112,dialog,sppeachw.dll,112,Product License Agreement,spec,"387x309, 5 controls"
 dlg:sppeachw.dll:11227,dialog,sppeachw.dll,11227,Update Company To,spec,"310x110, 5 controls"
-dlg:sppeachw.dll:11228,dialog,sppeachw.dll,11228,Open Company As,spec,"340x143, 8 controls"
+dlg:sppeachw.dll:11228,dialog,sppeachw.dll,11228,Open Company As,gap,not built; File > Open Company asks the keep-open question and opens the picker instead
 dlg:sppeachw.dll:138,dialog,sppeachw.dll,138,General Journal Entry,pass,"31/31 template controls drawn as specified (figtree-parity controls); overlay aligns at scale 0.900 at (40,96) against capture p-54 and differs 18.4% of pixels, which is font rendering, not geometry; messages, tab order and posting verified against the VM; see PLAN.md section 5 for why the layout gate is the control inventory"
 dlg:sppeachw.dll:139,dialog,sppeachw.dll,139,Payments,built,Write Checks built in crates/figtree-app/src/write_checks.rs from capture p-189; posts a balanced cheque. The Payments window settles bills (settlement.rs).
 dlg:sppeachw.dll:140,dialog,sppeachw.dll,140,Receipts,built,crates/figtree-app/src/settlement.rs from capture p-258; posts a receipt and applies the oldest invoice
-dlg:sppeachw.dll:141,dialog,sppeachw.dll,141,Purchases/Receive Inventory,spec,"623x298, 95 controls"
-dlg:sppeachw.dll:142,dialog,sppeachw.dll,142,Sales/Invoicing,spec,"623x291, 109 controls"
+dlg:sppeachw.dll:141,dialog,sppeachw.dll,141,Purchases/Receive Inventory,built,crates/figtree-app/src/invoice.rs via Tasks > Purchases/Receive Inventory (capture p-161)
+dlg:sppeachw.dll:142,dialog,sppeachw.dll,142,Sales/Invoicing,built,"crates/figtree-app/src/invoice.rs, from capture p-160"
 dlg:sppeachw.dll:143,dialog,sppeachw.dll,143,Payroll Entry,built,"crates/figtree-app/src/payroll_run.rs, refused until setup (capture p-326)"
 dlg:sppeachw.dll:144,dialog,sppeachw.dll,144,Terms Information,spec,"173x64, 10 controls"
 dlg:sppeachw.dll:145,dialog,sppeachw.dll,145,Inventory Adjustments,built,crates/figtree-app/src/inventory_adjust.rs from captures p-215 and p-45; one balanced journal with the stock account
 dlg:sppeachw.dll:147,dialog,sppeachw.dll,147,Void Existing Checks,built,crates/figtree-app/src/void_checks.rs from capture p-321
 dlg:sppeachw.dll:148,dialog,sppeachw.dll,148,Purchase Orders,built,crates/figtree-app/src/orders.rs from capture p-213
 dlg:sppeachw.dll:149,dialog,sppeachw.dll,149,Sales Orders,built,crates/figtree-app/src/orders.rs from capture p-210
-dlg:sppeachw.dll:150,dialog,sppeachw.dll,150,Quotes,spec,"623x280, 80 controls"
+dlg:sppeachw.dll:150,dialog,sppeachw.dll,150,Quotes,built,crates/figtree-app/src/orders.rs (capture p-211)
 dlg:sppeachw.dll:151,dialog,sppeachw.dll,151,Convert Quote,spec,"290x75, 9 controls"
 dlg:sppeachw.dll:152,dialog,sppeachw.dll,152,Set Up Accounting Periods,spec,"368x171, 20 controls"
 dlg:sppeachw.dll:153,dialog,sppeachw.dll,153,General Ledger Defaults,built,crates/figtree-app/src/gl_defaults.rs from captures p-277 and p-278
 dlg:sppeachw.dll:154,dialog,sppeachw.dll,154,Find on Report,spec,"263x106, 11 controls"
 dlg:sppeachw.dll:155,dialog,sppeachw.dll,155,Report Groups,built,"crates/figtree-app/src/selector.rs shows the category and its own heading line, as capture p-56 does"
 dlg:sppeachw.dll:160,dialog,sppeachw.dll,160,Credit Memos,built,crates/figtree-app/src/credit_memo.rs from capture p-209
-dlg:sppeachw.dll:161,dialog,sppeachw.dll,161,Vendor Credit Memos,spec,"623x278, 70 controls"
-dlg:sppeachw.dll:162,dialog,sppeachw.dll,162,Proposals,spec,"580x275, 82 controls"
+dlg:sppeachw.dll:161,dialog,sppeachw.dll,161,Vendor Credit Memos,built,crates/figtree-app/src/credit_memo.rs (capture p-214)
+dlg:sppeachw.dll:162,dialog,sppeachw.dll,162,Proposals,built,crates/figtree-app/src/orders.rs (capture p-212)
 dlg:sppeachw.dll:176,dialog,sppeachw.dll,176,Maintain Inventory Items,built,crates/figtree-app/src/inventory_item.rs from capture p-167
 dlg:sppeachw.dll:179,dialog,sppeachw.dll,179,Purchase Order Transactions Found,spec,"220x155, 5 controls"
 dlg:sppeachw.dll:180,dialog,sppeachw.dll,180,Report Styles,built,"crates/figtree-app/src/report_styles.rs from capture p-272; the eight sections and their fonts with the show ticks, kept as a company setting"
@@ -437,10 +437,10 @@ dlg:sppeachw.dll:222,dialog,sppeachw.dll,222,,spec,"273x69, 5 controls"
 dlg:sppeachw.dll:228,dialog,sppeachw.dll,228,Account Reconciliation,built,"crates/figtree-app/src/reconcile.rs from capture p-207; cleared counts, Range, difference and the reference refusal"
 dlg:sppeachw.dll:230,dialog,sppeachw.dll,230,,spec,"385x165, 16 controls"
 dlg:sppeachw.dll:236,dialog,sppeachw.dll,236,Print Forms 1099,spec,"188x94, 11 controls"
-dlg:sppeachw.dll:2437,dialog,sppeachw.dll,2437,Archive Company,spec,"416x158, 10 controls"
+dlg:sppeachw.dll:2437,dialog,sppeachw.dll,2437,Archive Company,built,crates/figtree-app/src/archive.rs (capture p-358)
 dlg:sppeachw.dll:2438,dialog,sppeachw.dll,2438,Back Up Company,spec,"257x139, 12 controls"
-dlg:sppeachw.dll:2439,dialog,sppeachw.dll,2439,Open Archived Company,spec,"374x150, 9 controls"
-dlg:sppeachw.dll:244,dialog,sppeachw.dll,244,Post,spec,"200x158, 14 controls"
+dlg:sppeachw.dll:2439,dialog,sppeachw.dll,2439,Open Archived Company,built,crates/figtree-app/src/open_archive.rs (capture p-365)
+dlg:sppeachw.dll:244,dialog,sppeachw.dll,244,Post,gap,"greyed in the reference (Tasks > System submenu, 2026-12-07); the menu greys it too"
 dlg:sppeachw.dll:2440,dialog,sppeachw.dll,2440,Figtree Trial Version,spec,"360x145, 6 controls"
 dlg:sppeachw.dll:2448,dialog,sppeachw.dll,2448,Figtree,spec,"268x93, 8 controls"
 dlg:sppeachw.dll:245,dialog,sppeachw.dll,245,,spec,"392x230, 3 controls"
@@ -468,7 +468,7 @@ dlg:sppeachw.dll:281,dialog,sppeachw.dll,281,Enter New Account,spec,"278x85, 9 c
 dlg:sppeachw.dll:282,dialog,sppeachw.dll,282,Chart of Accounts Beginning Balances,spec,"405x215, 23 controls"
 dlg:sppeachw.dll:284,dialog,sppeachw.dll,284,Open,spec,"273x146, 15 controls"
 dlg:sppeachw.dll:285,dialog,sppeachw.dll,285,Find,spec,"210x60, 6 controls"
-dlg:sppeachw.dll:286,dialog,sppeachw.dll,286,Payment Manager,spec,"405x237, 55 controls"
+dlg:sppeachw.dll:286,dialog,sppeachw.dll,286,Payment Manager,gap,"greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens"
 dlg:sppeachw.dll:287,dialog,sppeachw.dll,287,Payment Selections,spec,"230x220, 20 controls"
 dlg:sppeachw.dll:288,dialog,sppeachw.dll,288,Inventory Beginning Balances,spec,"412x181, 23 controls"
 dlg:sppeachw.dll:289,dialog,sppeachw.dll,289,Job Beginning Balances,spec,"365x195, 26 controls"
@@ -477,14 +477,14 @@ dlg:sppeachw.dll:291,dialog,sppeachw.dll,291,Vendor Beginning Balances,spec,"413
 dlg:sppeachw.dll:292,dialog,sppeachw.dll,292,Change Accounting Period,built,"crates/figtree-app/src/change_period.rs from capture p-58; choosing a period moves the company into it, a closed year is refused"
 dlg:sppeachw.dll:293,dialog,sppeachw.dll,293,About to Print Purchase Orders,spec,"200x80, 6 controls"
 dlg:sppeachw.dll:294,dialog,sppeachw.dll,294,How to Return to the Checklist,spec,"282x205, 2 controls"
-dlg:sppeachw.dll:295,dialog,sppeachw.dll,295,Collection Manager,spec,"405x237, 52 controls"
+dlg:sppeachw.dll:295,dialog,sppeachw.dll,295,Collection Manager,gap,"greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens"
 dlg:sppeachw.dll:296,dialog,sppeachw.dll,296,Collection Selections,spec,"230x220, 20 controls"
 dlg:sppeachw.dll:298,dialog,sppeachw.dll,298,Employee Beginning Balances,spec,"419x199, 26 controls"
 dlg:sppeachw.dll:299,dialog,sppeachw.dll,299,Convert Quote,spec,"290x63, 8 controls"
 dlg:sppeachw.dll:302,dialog,sppeachw.dll,302,Delete Recurring,spec,"254x110, 9 controls"
 dlg:sppeachw.dll:303,dialog,sppeachw.dll,303,Change Recurring,spec,"254x110, 9 controls"
 dlg:sppeachw.dll:306,dialog,sppeachw.dll,306,Job Beginning Balances,spec,"355x195, 26 controls"
-dlg:sppeachw.dll:307,dialog,sppeachw.dll,307,Financial Manager,spec,"423x215, 74 controls"
+dlg:sppeachw.dll:307,dialog,sppeachw.dll,307,Financial Manager,gap,"greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens"
 dlg:sppeachw.dll:308,dialog,sppeachw.dll,308,Open an Existing Company,spec,"374x150, 8 controls"
 dlg:sppeachw.dll:330,dialog,sppeachw.dll,330,Figtree,spec,"530x62, 5 controls"
 dlg:sppeachw.dll:331,dialog,sppeachw.dll,331,Figtree Complete Import Defaults,spec,"328x80, 12 controls"
@@ -532,9 +532,9 @@ dlg:sppeachw.dll:423,dialog,sppeachw.dll,423,Select Employees to Pay - Detail,sp
 dlg:sppeachw.dll:424,dialog,sppeachw.dll,424,Set Company Alerts,spec,"440x282, 27 controls"
 dlg:sppeachw.dll:425,dialog,sppeachw.dll,425,Save As,spec,"277x110, 8 controls"
 dlg:sppeachw.dll:427,dialog,sppeachw.dll,427,Multiple Pricing Levels,spec,"210x110, 17 controls"
-dlg:sppeachw.dll:428,dialog,sppeachw.dll,428,Select Import/Export,spec,"330x196, 11 controls"
+dlg:sppeachw.dll:428,dialog,sppeachw.dll,428,Select Import/Export,built,crates/figtree-app/src/import_export.rs (capture p-350)
 dlg:sppeachw.dll:429,dialog,sppeachw.dll,429,Figtree Complete Import AR/AP Link Accounts,spec,"260x80, 9 controls"
-dlg:sppeachw.dll:430,dialog,sppeachw.dll,430,Select Import/Export,spec,"330x200, 11 controls"
+dlg:sppeachw.dll:430,dialog,sppeachw.dll,430,Select Import/Export,built,crates/figtree-app/src/import_export.rs (capture p-350)
 dlg:sppeachw.dll:431,dialog,sppeachw.dll,431,Select a Report or Form,built,"crates/figtree-app/src/selector.rs: Reports tab lists the captured catalogue, Forms tab groups the install CD's 38 FRM files by form type"
 dlg:sppeachw.dll:432,dialog,sppeachw.dll,432,Select a Report,spec,"404x222, 26 controls"
 dlg:sppeachw.dll:433,dialog,sppeachw.dll,433,"Copy Reports, Financial Statements & Letter Templates",spec,"331x226, 17 controls"
@@ -1216,8 +1216,8 @@ report:Job Reports/Job Profitability Report,report,vm,Job Reports,Job Profitabil
 report:Job Reports/Job Register,report,vm,Job Reports,Job Register,spec,"Job information, including transaction activity for a specific date and the curr"
 report:Job Reports/Phase List,report,vm,Job Reports,Phase List,built,text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json
 report:Job Reports/Unbilled Job Expense,report,vm,Job Reports,Unbilled Job Expense,spec,Expense transactions assigned to jobs that have not been applied to an invoice.
-report:Account Reconciliation/Account Reconciliation,report,vm,Account Reconciliation,Account Reconciliation,spec,Information from the last account or bank reconciliation.
-report:Account Reconciliation/Account Register,report,vm,Account Reconciliation,Account Register,spec,"Transactions for an account, including a running balance."
+report:Account Reconciliation/Account Reconciliation,report,vm,Account Reconciliation,Account Reconciliation,built,reconcile window and its report (capture p-207)
+report:Account Reconciliation/Account Register,report,vm,Account Reconciliation,Account Register,built,figtree_reports::lists::cash_account_register driven by lib.rs cash_register_rows (capture p-206 window)
 report:Account Reconciliation/Bank Deposit Report,report,vm,Account Reconciliation,Bank Deposit Report,spec,Details for each bank deposit.
 report:Account Reconciliation/Deposits in Transit,report,vm,Account Reconciliation,Deposits in Transit,spec,Deposits that have not yet cleared the bank.
 report:Account Reconciliation/Other Outstanding Items,report,vm,Account Reconciliation,Other Outstanding Items,spec,Miscellaneous transactions (other than deposits or checks) that have not yet cle

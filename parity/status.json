@@ -163,6 +163,10 @@
   "notes": "crates/figtree-app/src/system_date.rs from capture p-262; the date is kept as a company setting and every window starts on it",
   "status": "built"
  },
+ "dlg:pawlegacy.dll:11228": {
+  "notes": "not built; File > Open Company asks the keep-open question and opens the picker instead",
+  "status": "gap"
+ },
  "dlg:pawlegacy.dll:138": {
   "notes": "crates/figtree-app/src/entry.rs from capture p-54",
   "status": "built"
@@ -173,6 +177,14 @@
  },
  "dlg:pawlegacy.dll:140": {
   "notes": "crates/figtree-app/src/settlement.rs from capture p-211",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:141": {
+  "notes": "crates/figtree-app/src/invoice.rs via Tasks > Purchases/Receive Inventory (capture p-161)",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:142": {
+  "notes": "crates/figtree-app/src/invoice.rs, from capture p-160",
   "status": "built"
  },
  "dlg:pawlegacy.dll:143": {
@@ -195,6 +207,10 @@
   "notes": "crates/figtree-app/src/orders.rs from capture p-210",
   "status": "built"
  },
+ "dlg:pawlegacy.dll:150": {
+  "notes": "crates/figtree-app/src/orders.rs (capture p-211)",
+  "status": "built"
+ },
  "dlg:pawlegacy.dll:153": {
   "notes": "crates/figtree-app/src/gl_defaults.rs from captures p-277 and p-278",
   "status": "built"
@@ -205,6 +221,14 @@
  },
  "dlg:pawlegacy.dll:160": {
   "notes": "crates/figtree-app/src/credit_memo.rs from capture p-209",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:161": {
+  "notes": "crates/figtree-app/src/credit_memo.rs (capture p-214)",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:162": {
+  "notes": "crates/figtree-app/src/orders.rs (capture p-212)",
   "status": "built"
  },
  "dlg:pawlegacy.dll:176": {
@@ -227,6 +251,18 @@
   "notes": "crates/figtree-app/src/reconcile.rs from capture p-207",
   "status": "built"
  },
+ "dlg:pawlegacy.dll:2437": {
+  "notes": "crates/figtree-app/src/archive.rs (capture p-358)",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:2439": {
+  "notes": "crates/figtree-app/src/open_archive.rs (capture p-365)",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:244": {
+  "notes": "greyed in the reference (Tasks > System submenu, 2026-12-07); the menu greys it too",
+  "status": "gap"
+ },
  "dlg:pawlegacy.dll:265": {
   "notes": "crates/figtree-app/src/employee defaults handled in lib.rs, refusal from capture p-285",
   "status": "built"
@@ -235,9 +271,21 @@
   "notes": "crates/figtree-app/src/finance_charges.rs from capture p-320",
   "status": "built"
  },
+ "dlg:pawlegacy.dll:286": {
+  "notes": "greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens",
+  "status": "gap"
+ },
  "dlg:pawlegacy.dll:292": {
   "notes": "crates/figtree-app/src/change_period.rs from capture p-58; choosing a period moves the company into it, a closed year is refused",
   "status": "built"
+ },
+ "dlg:pawlegacy.dll:295": {
+  "notes": "greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens",
+  "status": "gap"
+ },
+ "dlg:pawlegacy.dll:307": {
+  "notes": "greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens",
+  "status": "gap"
  },
  "dlg:pawlegacy.dll:361": {
   "notes": "crates/figtree-app/src/purge_wizard.rs from captures p-303 and p-304",
@@ -273,6 +321,14 @@
  },
  "dlg:pawlegacy.dll:420": {
   "notes": "crates/figtree-app/src/statement_defaults.rs from captures p-288 and p-289",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:428": {
+  "notes": "crates/figtree-app/src/import_export.rs (capture p-350)",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:430": {
+  "notes": "crates/figtree-app/src/import_export.rs (capture p-350)",
   "status": "built"
  },
  "dlg:pawlegacy.dll:431": {
@@ -327,6 +383,10 @@
   "notes": "crates/figtree-app/src/deposit.rs from capture p-208",
   "status": "built"
  },
+ "dlg:pawlegacy.dll:859": {
+  "notes": "crates/figtree-app/src/register.rs (capture p-206)",
+  "status": "built"
+ },
  "dlg:pawlegacy.dll:863": {
   "notes": "crates/figtree-app/src/assemblies.rs from capture p-322; posting derived",
   "status": "built"
@@ -363,6 +423,10 @@
   "notes": "crates/figtree-app/src/system_date.rs from capture p-262; the date is kept as a company setting and every window starts on it",
   "status": "built"
  },
+ "dlg:sppeachw.dll:11228": {
+  "notes": "not built; File > Open Company asks the keep-open question and opens the picker instead",
+  "status": "gap"
+ },
  "dlg:sppeachw.dll:119": {
   "notes": "crates/figtree-app/src/inventory_defaults.rs from all six tab captures p-279 to p-284",
   "status": "built"
@@ -377,6 +441,14 @@
  },
  "dlg:sppeachw.dll:140": {
   "notes": "crates/figtree-app/src/settlement.rs from capture p-258; posts a receipt and applies the oldest invoice",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:141": {
+  "notes": "crates/figtree-app/src/invoice.rs via Tasks > Purchases/Receive Inventory (capture p-161)",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:142": {
+  "notes": "crates/figtree-app/src/invoice.rs, from capture p-160",
   "status": "built"
  },
  "dlg:sppeachw.dll:143": {
@@ -399,6 +471,10 @@
   "notes": "crates/figtree-app/src/orders.rs from capture p-210",
   "status": "built"
  },
+ "dlg:sppeachw.dll:150": {
+  "notes": "crates/figtree-app/src/orders.rs (capture p-211)",
+  "status": "built"
+ },
  "dlg:sppeachw.dll:153": {
   "notes": "crates/figtree-app/src/gl_defaults.rs from captures p-277 and p-278",
   "status": "built"
@@ -409,6 +485,14 @@
  },
  "dlg:sppeachw.dll:160": {
   "notes": "crates/figtree-app/src/credit_memo.rs from capture p-209",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:161": {
+  "notes": "crates/figtree-app/src/credit_memo.rs (capture p-214)",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:162": {
+  "notes": "crates/figtree-app/src/orders.rs (capture p-212)",
   "status": "built"
  },
  "dlg:sppeachw.dll:171": {
@@ -451,6 +535,18 @@
   "notes": "crates/figtree-app/src/reconcile.rs from capture p-207; cleared counts, Range, difference and the reference refusal",
   "status": "built"
  },
+ "dlg:sppeachw.dll:2437": {
+  "notes": "crates/figtree-app/src/archive.rs (capture p-358)",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:2439": {
+  "notes": "crates/figtree-app/src/open_archive.rs (capture p-365)",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:244": {
+  "notes": "greyed in the reference (Tasks > System submenu, 2026-12-07); the menu greys it too",
+  "status": "gap"
+ },
  "dlg:sppeachw.dll:255": {
   "notes": "crates/figtree-app/src/users.rs from capture p-313, opened by Maintain > Users > Set Up Security",
   "status": "built"
@@ -463,9 +559,21 @@
   "notes": "crates/figtree-app/src/finance_charges.rs from capture p-320",
   "status": "built"
  },
+ "dlg:sppeachw.dll:286": {
+  "notes": "greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens",
+  "status": "gap"
+ },
  "dlg:sppeachw.dll:292": {
   "notes": "crates/figtree-app/src/change_period.rs from capture p-58; choosing a period moves the company into it, a closed year is refused",
   "status": "built"
+ },
+ "dlg:sppeachw.dll:295": {
+  "notes": "greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens",
+  "status": "gap"
+ },
+ "dlg:sppeachw.dll:307": {
+  "notes": "greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens",
+  "status": "gap"
  },
  "dlg:sppeachw.dll:361": {
   "notes": "crates/figtree-app/src/purge_wizard.rs from captures p-303 and p-304",
@@ -501,6 +609,14 @@
  },
  "dlg:sppeachw.dll:420": {
   "notes": "crates/figtree-app/src/statement_defaults.rs from captures p-288 and p-289",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:428": {
+  "notes": "crates/figtree-app/src/import_export.rs (capture p-350)",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:430": {
+  "notes": "crates/figtree-app/src/import_export.rs (capture p-350)",
   "status": "built"
  },
  "dlg:sppeachw.dll:431": {
@@ -849,6 +965,14 @@
  },
  "payroll:sg-statutory-crosscheck": {
   "notes": "crates/figtree-payroll/tests/crosscheck.rs compares 8 CPF, 6 SDL and 7 SHG synthetic cases against spec/goldens/payroll-sg-crosscheck.json; generated by tools/payroll/crosscheck.go running the SG Payroll Go statutory package",
+  "status": "built"
+ },
+ "report:Account Reconciliation/Account Reconciliation": {
+  "notes": "reconcile window and its report (capture p-207)",
+  "status": "built"
+ },
+ "report:Account Reconciliation/Account Register": {
+  "notes": "figtree_reports::lists::cash_account_register driven by lib.rs cash_register_rows (capture p-206 window)",
   "status": "built"
  },
  "report:Accounts Payable/Aged Payables": {
