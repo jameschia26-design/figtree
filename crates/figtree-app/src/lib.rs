@@ -893,7 +893,12 @@ impl Shell {
                 continue;
             }
             let mut open = w.open;
-            egui::Window::new(&w.title)
+            // A wizard's title names the page it is on, so it follows the page.
+            let title = match &w.body {
+                Body::NewCompany(wizard) => wizard.title(),
+                _ => w.title.clone(),
+            };
+            egui::Window::new(&title)
                 .open(&mut open)
                 .resizable(false)
                 .show(ctx, |ui| match &mut w.body {

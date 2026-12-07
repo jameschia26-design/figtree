@@ -9,7 +9,8 @@ use figtree_core::period::{Period, PeriodSettings};
 
 use serde::{Deserialize, Serialize};
 
-pub const PAGES: [&str; 9] = [
+pub const PAGES: [&str; 10] = [
+    "Introduction",
     "Choice of Figtree Company",
     "Company Information",
     "Setup",
@@ -195,7 +196,7 @@ impl NewCompany {
     /// Next is refused while the company has no name (the reference marks the
     /// field with an asterisk).
     pub fn advance(&mut self) -> Result<(), String> {
-        if self.page == 1 && self.name.trim().is_empty() {
+        if self.page == 2 && self.name.trim().is_empty() {
             self.message = Some(NAME_REFUSAL.to_string());
             return Err(NAME_REFUSAL.to_string());
         }
@@ -240,10 +241,30 @@ pub fn starter_chart() -> Vec<(
     ]
 }
 
+/// What the reference's first page says (capture p-95).
+pub const INTRO_HEADING: &str = "Create a New Company";
+pub const INTRO: &str =
+    "This wizard will walk you through creating a new company.  You will be asked about your:";
+pub const INTRO_ITEMS: [&str; 5] = [
+    "Company name and address",
+    "Business type",
+    "Accounting method (cash or accrual)",
+    "Accounting periods",
+    "Fiscal year",
+];
+
 pub fn draw_new_company(ui: &mut egui::Ui, wizard: &mut NewCompany) {
-    ui.heading(PAGES[wizard.page]);
+    // The window title names the page (capture p-95); the page itself leads
+    // with its own heading.
     match wizard.page {
         0 => {
+            ui.heading(INTRO_HEADING);
+            ui.label(INTRO);
+            for item in INTRO_ITEMS {
+                ui.label(format!("\u{2022}   {item}"));
+            }
+        }
+        1 => {
             ui.label(PRODUCT_INTRO);
             ui.horizontal(|ui| {
                 ui.label(PRODUCT_LABEL);
@@ -256,7 +277,7 @@ pub fn draw_new_company(ui: &mut egui::Ui, wizard: &mut NewCompany) {
                     });
             });
         }
-        1 => {
+        2 => {
             ui.label(INFO_TITLE);
             egui::Grid::new("new-company-info").show(ui, |ui| {
                 ui.label("*Company Name:");
@@ -296,13 +317,13 @@ pub fn draw_new_company(ui: &mut egui::Ui, wizard: &mut NewCompany) {
             });
             ui.label(INFO_NOTE);
         }
-        2 => {
+        3 => {
             ui.label(SETUP_TITLE);
             for (index, method) in SETUP_METHODS.iter().enumerate() {
                 ui.radio_value(&mut wizard.setup, index, *method);
             }
         }
-        3 => {
+        4 => {
             ui.label(BUSINESS_TITLE);
             ui.label(BUSINESS_INTRO);
             ui.horizontal_top(|ui| {
@@ -344,7 +365,7 @@ pub fn draw_new_company(ui: &mut egui::Ui, wizard: &mut NewCompany) {
             });
             ui.label(BUSINESS_NOTE);
         }
-        4 => {
+        5 => {
             ui.label(ACCOUNTING_TITLE);
             ui.label(ACCOUNTING_INTRO);
             ui.radio_value(&mut wizard.accounting, 0, ACCRUAL);
@@ -353,7 +374,7 @@ pub fn draw_new_company(ui: &mut egui::Ui, wizard: &mut NewCompany) {
             ui.label(CASH_NOTE);
             ui.label(ACCOUNTING_NOTE);
         }
-        5 => {
+        6 => {
             ui.label(POSTING_TITLE);
             ui.label(POSTING_INTRO);
             ui.radio_value(&mut wizard.posting, 0, REALTIME);
@@ -362,13 +383,13 @@ pub fn draw_new_company(ui: &mut egui::Ui, wizard: &mut NewCompany) {
             ui.label(BATCH_NOTE);
             ui.label(POSTING_NOTE);
         }
-        6 => {
+        7 => {
             ui.label(PERIOD_TITLE);
             ui.label(PERIOD_INTRO);
             ui.radio_value(&mut wizard.periods, 0, MONTHLY);
             ui.radio_value(&mut wizard.periods, 1, NON_CALENDAR);
         }
-        7 => {
+        8 => {
             ui.label(FISCAL_TITLE);
             ui.label(FISCAL_INTRO);
             ui.horizontal(|ui| {
@@ -412,29 +433,26 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_wizard_opens_on_the_product_page_with_every_page_named() {
+    fn the_wizard_opens_on_the_introduction_page_with_every_page_named() {
         let wizard = NewCompany::default();
         assert_eq!(wizard.page, 0);
-        assert_eq!(
-            wizard.title(),
-            "Create a New Company - Choice of Figtree Company"
-        );
+        assert_eq!(wizard.title(), "Create a New Company - Introduction");
         assert_eq!(wizard.product, 0);
         assert_eq!(PRODUCTS[0], "Figtree Quantum Accounting 2010");
-        assert_eq!(PAGES.len(), 9);
+        assert_eq!(PAGES.len(), 10);
     }
 
     #[test]
     fn a_company_without_a_name_cannot_move_past_the_information_page() {
         let mut wizard = NewCompany {
-            page: 1,
+            page: 2,
             ..NewCompany::default()
         };
         assert_eq!(wizard.advance(), Err(NAME_REFUSAL.to_string()));
-        assert_eq!(wizard.page, 1);
+        assert_eq!(wizard.page, 2);
         wizard.name = "JAMES TRADING".into();
         assert_eq!(wizard.advance(), Ok(()));
-        assert_eq!(wizard.page, 2);
+        assert_eq!(wizard.page, 3);
     }
 
     #[test]
