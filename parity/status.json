@@ -79,6 +79,10 @@
   "notes": "built: the Style Defaults tab, crates/figtree-app/src/report_styles.rs",
   "status": "captured"
  },
+ "cap:p-371-daily-register.png": {
+  "notes": "built: Daily Register window, crates/figtree-app/src/daily_register.rs",
+  "status": "captured"
+ },
  "dialog:about": {
   "notes": "crates/figtree-app/src/about.rs from capture p-344; vendor name, web address and telephone removed",
   "status": "built"

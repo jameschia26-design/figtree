@@ -1,76 +1,63 @@
 {
- "source": "Daily Register captured from the offline reference",
- "capture": "p-308-daily-register.png",
+ "id": "daily-register",
  "window": "Daily Register",
- "heading": "Sunday, December 06, 2026",
- "groups": [
-  "Daily Register Totals",
-  "Current Period Totals"
- ],
- "columns": [
-  "Type",
-  "Total Transactions",
-  "Amount",
-  "Total Transactions",
-  "Amount"
- ],
- "rows": [
-  "Quotes",
-  "Sales Orders",
-  "Proposals",
-  "Invoices & Credits",
-  "Cash Receipts",
-  "Purchase Orders",
-  "Purchases & Credits",
-  "Payments",
-  "Payroll Checks",
-  "Expense Tickets",
-  "Journal Entries",
-  "Inventory Adjustments",
-  "Assembly Adjustments",
-  "Job Register"
- ],
- "captured_totals": {
-  "Invoices & Credits": {
-   "day": [
-    "1",
-    "1,000.00"
-   ],
-   "period": [
-    "1",
-    "1,000.00"
-   ]
-  },
-  "Cash Receipts": {
-   "period": [
-    "1",
-    "1,000.00"
-   ]
-  },
-  "Purchases & Credits": {
-   "period": [
-    "1",
-    "500.00"
-   ]
-  },
-  "Journal Entries": {
-   "period": [
-    "3",
-    "8,250.00"
-   ]
-  },
-  "total": {
-   "day": [
-    "1",
-    "1,000.00"
-   ],
-   "period": [
-    "6",
-    "9,750.00"
-   ]
-  }
+ "source": "capture p-371-daily-register.png",
+ "status": "built",
+ "captured": {
+  "menus": [
+   "File",
+   "Edit",
+   "Go To",
+   "Window",
+   "Help"
+  ],
+  "toolbar": [
+   "Back (greyed)",
+   "Forward (greyed)",
+   "Print"
+  ],
+  "heading": "Monday, December 07, 2026",
+  "right_heading": "Daily Register",
+  "subheading": "SYNTHETIC PARITY FIXTURE",
+  "link": "How Do I...",
+  "columns": [
+   "Daily Register Type",
+   "Daily Register Totals: Total Transactions, Amount",
+   "Current Period Totals: Total Transactions, Amount"
+  ],
+  "rows": [
+   "Quotes",
+   "Sales Orders",
+   "Proposals",
+   "Invoices & Credits",
+   "Cash Receipts",
+   "Purchase Orders",
+   "Purchases & Credits",
+   "Payments",
+   "Time Tickets",
+   "Expense Tickets",
+   "Payroll Checks",
+   "Journal Entries",
+   "Inventory Adjustments",
+   "Assembly Adjustments",
+   "Job Register"
+  ],
+  "footer": [
+   "Print Daily Register",
+   "0",
+   "$0.00",
+   "6",
+   "$9,750.00"
+  ]
  },
- "total_row_label": "Print Daily Register",
- "note": "the capture shows two rows with payroll wording; Figtree prints one Payroll Checks row and keeps the same order",
- "posting": "read only"
+ "built_here": [
+  "the window with its menu line, greyed Back and Forward, heading, company line, link and 15 rows",
+  "the weekday heading",
+  "journal-backed rows count real entries; the totals follow"
+ ],
+ "gaps": [
+  "only journal-backed rows are counted; quotes, orders, payroll and the rest print a true zero",
+  "Print and the two links do nothing",
+  "the reference's own figures depend on its data, not ours"
+ ]
 }

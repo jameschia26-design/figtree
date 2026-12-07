@@ -16,7 +16,8 @@ pub mod change_period;
 pub mod company_info;
 pub mod credit_memo;
 pub mod customer;
-pub mod data_verification;
+pub mod daily_register;
+mod data_verification;
 pub mod deposit;
 pub mod employee;
 pub mod entry;
@@ -270,6 +271,7 @@ enum Body {
     Archive(Box<archive::ArchiveWindow>),
     OpenArchive(Box<open_archive::OpenArchive>),
     ImportFile(Box<import_file::ImportFile>),
+    DailyRegister(Box<daily_register::DailyRegister>),
     NewCompany(Box<new_company::NewCompany>),
     OpenCompany(Box<open_company::OpenCompany>),
     ReportOptions(Box<report_options::ReportOptions>),
@@ -933,6 +935,7 @@ impl Shell {
                     Body::Archive(window) => archive::draw_archive(ui, window),
                     Body::OpenArchive(window) => open_archive::draw_open_archive(ui, window),
                     Body::ImportFile(window) => import_file::draw_import_file(ui, window),
+                    Body::DailyRegister(window) => daily_register::draw_daily_register(ui, window),
                     Body::NewCompany(wizard) => new_company::draw_new_company(ui, wizard),
                     Body::OpenCompany(window) => open_company::draw_open_company(ui, window),
                     Body::ReportOptions(window) => report_options::draw_options(ui, window),
@@ -5830,6 +5833,20 @@ impl Shell {
                 self.windows.push(OpenWindow {
                     title: title.clone(),
                     body: Body::Archive(Box::default()),
+                    open: true,
+                });
+            }
+            self.status.message = title;
+            return;
+        }
+        if plain == "Daily Register" || plain == "Daily Register..." {
+            let title = daily_register::TITLE.to_string();
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                self.windows.push(OpenWindow {
+                    title: title.clone(),
+                    body: Body::DailyRegister(Box::new(daily_register::DailyRegister::load(
+                        &self.db,
+                    ))),
                     open: true,
                 });
             }
