@@ -16,6 +16,11 @@ pub struct Notice {
     pub follow_up: FollowUp,
     pub yes_requested: bool,
     pub no_requested: bool,
+    pub ok_requested: bool,
+    /// The retired-service dialog carries a "do not show again" tick and one OK
+    /// button (capture p-325).
+    pub retired: bool,
+    pub do_not_show: bool,
 }
 
 impl Notice {
@@ -26,6 +31,21 @@ impl Notice {
             follow_up,
             yes_requested: false,
             no_requested: false,
+            ok_requested: false,
+            retired: false,
+            do_not_show: false,
+        }
+    }
+
+    /// The dialog the reference shows for a service it has retired (p-325).
+    pub fn retired_service() -> Self {
+        Self {
+            retired: true,
+            ..Self::new(
+                "Figtree Accounting",
+                "This service is no longer available with this version of Figtree. In order to use this service you must upgrade to the latest version of Figtree. For additional details, select the Services menu, then Obsolescence Information.",
+                FollowUp::None,
+            )
         }
     }
 
@@ -50,6 +70,16 @@ pub fn draw_notice(ui: &mut egui::Ui, notice: &mut Notice) {
         ui.label("!");
         ui.label(notice.text.clone());
     });
+    if notice.retired {
+        ui.checkbox(
+            &mut notice.do_not_show,
+            "Do not display this message again.",
+        );
+        if ui.button("OK").clicked() {
+            notice.ok_requested = true;
+        }
+        return;
+    }
     ui.horizontal(|ui| {
         if ui.button("Yes").clicked() {
             notice.yes_requested = true;

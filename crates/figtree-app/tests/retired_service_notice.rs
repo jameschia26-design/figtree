@@ -1,0 +1,11 @@
+//! A retired service answers with the reference's own notice.
+use figtree_app::Shell;
+
+#[test]
+fn select_for_payroll_entry_says_the_service_is_no_longer_available() {
+    let mut shell = Shell::default();
+    shell.open_screen_with_menu("Tasks", "Select for Payroll Entry...");
+    let text = shell.notice_for_test().expect("notice");
+    assert!(text.starts_with("This service is no longer available with this version of Figtree."));
+    assert!(text.contains("Obsolescence Information"));
+}

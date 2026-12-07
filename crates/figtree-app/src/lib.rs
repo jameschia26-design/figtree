@@ -1722,7 +1722,9 @@ impl Shell {
             self.save_statement_defaults(index);
         }
         let notice_follow = self.windows.iter().position(|window| match &window.body {
-            Body::Notice(notice) => notice.yes_requested || notice.no_requested,
+            Body::Notice(notice) => {
+                notice.yes_requested || notice.no_requested || notice.ok_requested
+            }
             _ => false,
         });
         if let Some(index) = notice_follow {
@@ -2690,6 +2692,7 @@ impl Shell {
                 let yes = notice.yes_requested;
                 notice.yes_requested = false;
                 notice.no_requested = false;
+                notice.ok_requested = false;
                 (yes, notice.follow_up)
             }
             _ => return,
@@ -4448,6 +4451,20 @@ impl Shell {
                 open: true,
             });
             self.status.message = "Time Ticket Weekly Timesheet".to_string();
+            return;
+        }
+        // Services the reference has retired answer with one and the same notice
+        // (capture p-325).
+        if RETIRED_SERVICES.contains(&plain) {
+            let title = "Figtree Accounting".to_string();
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                self.windows.push(OpenWindow {
+                    title: title.clone(),
+                    body: Body::Notice(Box::new(notice::Notice::retired_service())),
+                    open: true,
+                });
+            }
+            self.status.message = format!("{plain}: not available");
             return;
         }
         if plain == "Select for Purchase Orders" {
@@ -6350,6 +6367,23 @@ fn draw_internal_review(ui: &mut egui::Ui, review: &mut InternalReview) {
         });
     ui.label(figtree_reports::review::DISCLAIMER);
 }
+
+/// Menu entries whose service the reference has retired; each answers with the
+/// same notice.
+pub const RETIRED_SERVICES: [&str; 12] = [
+    "Select for Payroll Entry",
+    "Transmit Electronic Payments",
+    "Check for Updates",
+    "My Figtree Account",
+    "Credit Card Processing",
+    "Bill Pay",
+    "Remote Access",
+    "Web Site Creation & Storefront",
+    "Obsolescence Information",
+    "Figtree Web Transaction Center",
+    "PeachSync Wizard",
+    "Figtree Resource Center",
+];
 
 /// The category each Reports & Forms entry opens the chooser on.
 fn reports_category(label: &str) -> Option<&'static str> {

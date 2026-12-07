@@ -1,0 +1,13 @@
+{
+ "source": "Retired service notice captured from the offline reference",
+ "capture": "p-325-service-no-longer-available.png",
+ "title": "Figtree Accounting",
+ "text": "This service is no longer available with this version of Figtree. In order to use this service you must upgrade to the latest version of Figtree. For additional details, select the Services menu, then Obsolescence Information.",
+ "checkbox": "Do not display this message again.",
+ "buttons": [
+  "OK"
+ ],
+ "seen_on": "Tasks > Select for Payroll Entry",
+ "expect_same": "every retired service: the online payment and update entries, the web and storefront entries, the partner and resource-centre entries, and Obsolescence Information itself",
+ "posting": "none"
+}
