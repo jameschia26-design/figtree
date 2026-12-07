@@ -1,0 +1,32 @@
+{
+ "source": "Options > Define Internet Connection, captured from the offline reference",
+ "capture": "p-342-internet-connection-setup.png",
+ "title": "Internet Connection Setup",
+ "intro": "You must have an Internet connection to use certain features in Figtree. Select a method for Figtree to connect to the Internet from the options below.",
+ "choices": [
+  "Use an existing dial-up Internet connection.",
+  "Use a direct Internet connection (LAN, ISDN, ADSL, etc).",
+  "This computer is not connected to the Internet."
+ ],
+ "default_choice": "This computer is not connected to the Internet.",
+ "dial_up": [
+  "Select the dial-up connection that you want Figtree to use.",
+  "Add new...",
+  "Prompt before opening an Internet connection."
+ ],
+ "direct": [
+  "Use proxy server.",
+  "Address:",
+  "Port:",
+  "Advanced...",
+  "If you use AOL, select Help for more information."
+ ],
+ "port_default": "0",
+ "buttons": [
+  "OK",
+  "Cancel",
+  "Help"
+ ],
+ "note": "the reference draws a decorative drop bitmap on the left; ours leaves that area plain, per the clean-room rule",
+ "posting": "none"
+}

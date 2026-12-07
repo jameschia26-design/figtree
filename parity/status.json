@@ -3,6 +3,10 @@
   "notes": "General Ledger Trial Balance with the fixture postings",
   "status": "captured"
  },
+ "dialog:internet-connection-setup": {
+  "notes": "crates/figtree-app/src/internet_setup.rs from capture p-342",
+  "status": "built"
+ },
  "dialog:maintain-cost-codes": {
   "notes": "crates/figtree-app/src/job_costs.rs from capture p-329",
   "status": "built"

@@ -15,6 +15,7 @@ pub mod deposit;
 pub mod employee;
 pub mod entry;
 pub mod find_transactions;
+pub mod internet_setup;
 pub mod inventory_adjust;
 pub mod inventory_item;
 pub mod invoice;
@@ -245,6 +246,7 @@ enum Body {
     SelectForPo(Box<select_for_po::PoFilter>),
     Phases(Box<job_costs::PhasesWindow>),
     PayrollFormulas(Box<payroll_formulas::FormulasWindow>),
+    InternetSetup(Box<internet_setup::InternetSetup>),
     CostCodes(Box<job_costs::CostCodesWindow>),
 }
 
@@ -853,6 +855,7 @@ impl Shell {
                     Body::SelectForPo(filter) => select_for_po::draw_select_for_po(ui, filter),
                     Body::Phases(window) => job_costs::draw_phases(ui, window),
                     Body::PayrollFormulas(window) => payroll_formulas::draw_formulas(ui, window),
+                    Body::InternetSetup(setup) => internet_setup::draw_setup(ui, setup),
                     Body::CostCodes(window) => job_costs::draw_cost_codes(ui, window),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
@@ -1666,6 +1669,17 @@ impl Shell {
             Body::GlDefaults(defaults) => defaults.save_requested,
             _ => false,
         });
+        let internet_save = self.windows.iter().position(|window| match &window.body {
+            Body::InternetSetup(setup) => setup.save_requested,
+            _ => false,
+        });
+        if let Some(index) = internet_save {
+            if let Body::InternetSetup(setup) = &mut self.windows[index].body {
+                setup.save_requested = false;
+                let _ = setup.store(&self.db);
+            }
+            self.status.message = "Internet connection choice saved".to_string();
+        }
         let formula_save = self.windows.iter().position(|window| match &window.body {
             Body::PayrollFormulas(window) => window.save_requested,
             _ => false,
@@ -4606,6 +4620,20 @@ impl Shell {
                 });
             }
             self.status.message = format!("{plain}: not available");
+            return;
+        }
+        if plain == "Define Internet Connection" || plain == "Define Internet Connection..." {
+            let title = "Internet Connection Setup".to_string();
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                self.windows.push(OpenWindow {
+                    title: title.clone(),
+                    body: Body::InternetSetup(Box::new(internet_setup::InternetSetup::load(
+                        &self.db,
+                    ))),
+                    open: true,
+                });
+            }
+            self.status.message = title;
             return;
         }
         if plain == "Set Up Formulas Manually" {
