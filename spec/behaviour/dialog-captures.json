@@ -49,15 +49,15 @@
   "defaults": true
  },
  "dlg:pawlegacy.dll:419": {
-  "capture": "p-287-job-defaults.png",
+  "capture": "p-550-job-defaults-custom-fields.png",
   "defaults": true
  },
  "dlg:pawlegacy.dll:428": {
-  "capture": "p-350-select-import-export.png",
+  "capture": "p-554-select-import-export.png",
   "defaults": true
  },
  "dlg:pawlegacy.dll:430": {
-  "capture": "p-350-select-import-export.png",
+  "capture": "p-554-select-import-export.png",
   "defaults": true
  },
  "dlg:pawlegacy.dll:435": {
@@ -65,7 +65,7 @@
   "defaults": true
  },
  "dlg:pawlegacy.dll:667": {
-  "capture": "p-346-data-verification.png",
+  "capture": "p-549-account-reconciliation-cleared.png",
   "defaults": true
  },
  "dlg:pawlegacy.dll:8000": {
@@ -123,15 +123,15 @@
   "defaults": true
  },
  "dlg:sppeachw.dll:419": {
-  "capture": "p-287-job-defaults.png",
+  "capture": "p-550-job-defaults-custom-fields.png",
   "defaults": true
  },
  "dlg:sppeachw.dll:428": {
-  "capture": "p-350-select-import-export.png",
+  "capture": "p-554-select-import-export.png",
   "defaults": true
  },
  "dlg:sppeachw.dll:430": {
-  "capture": "p-350-select-import-export.png",
+  "capture": "p-554-select-import-export.png",
   "defaults": true
  },
  "dlg:sppeachw.dll:435": {
@@ -139,7 +139,7 @@
   "defaults": true
  },
  "dlg:sppeachw.dll:667": {
-  "capture": "p-346-data-verification.png",
+  "capture": "p-549-account-reconciliation-cleared.png",
   "defaults": true
  },
  "dlg:sppeachw.dll:8000": {

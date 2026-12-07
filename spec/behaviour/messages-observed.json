@@ -72,6 +72,12 @@
    "note": "Account Register: the new transaction row has a date but no GL account",
    "source": "capture p-544-account-register-gl-account-required.png",
    "text": "You must enter a GL account."
+  },
+  {
+   "kind": "warning",
+   "note": "File > Sync with Outlook: Outlook is not installed",
+   "source": "capture p-553-outlook-sync-refusal.png",
+   "text": "Outlook has not been installed or must be reinstalled before you can sync with it."
   }
  ]
 }
