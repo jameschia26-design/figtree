@@ -28,6 +28,28 @@ CAPTURES = sorted(
 behaviour = load("behaviour/dialogs.json", {})
 reach = load("behaviour/reachability.json", {})
 observed = load("behaviour/observed.json", {}).get("dialogs", {})
+
+# Menu path -> the captures its transcription names, so a menu row can cite its
+# own screenshot (captures p-94..p-114 and their submenus).
+def _menu_captures() -> dict:
+    doc = load("menus/app.json", {})
+    found = {}
+
+    def walk(items, path):
+        for item in items:
+            label = item.get("text", "")
+            here = f"{path}/{label}".strip("/") if path else label
+            source = item.get("source") or ""
+            names = [part.split("capture ")[-1].strip() for part in source.split(",")
+                     if "capture" in part]
+            if names:
+                found[here] = names
+            walk(item.get("items") or [], here)
+
+    walk(doc.get("menubar") or [], "")
+    return found
+
+menu_captures = _menu_captures()
 shortcuts = load("menus/shortcuts.json", {}).get("shortcuts", {})
 screens = {}
 for path in sorted((SPEC / "screens").glob("*.json")):
@@ -56,6 +78,13 @@ def evidence(row):
     if kind == "dialog":
         entry = behaviour.get(f"{row['source']}:{ref}")
         seen = observed.get(f"{row['source']}:{ref}")
+    elif kind == "menu":
+        # A menu row is evidenced by the capture its transcription names; the
+        # other elements are already answered in the branch below.
+        source = row.get("notes") or ""
+        for path in menu_captures.get(row["ref"], []):
+            out["screenshot"] = ("proven", path)
+            break
     elif kind == "screen":
         entry = behaviour.get(f"Pchapp32.dll:{ref}") if ref.isdigit() else None
         title = (screen or {}).get("title") or ""
@@ -104,10 +133,26 @@ def evidence(row):
             out["defaults"] = ("proven", "spec/goldens/report-options-defaults.json")
         out["tab_order"] = out["keyboard"] = ("n/a", "report, not a dialog")
         out["posting"] = ("n/a", "reads the ledger, does not post")
+    elif kind == "menu":
+        # A menu row is evidenced by the capture its transcription names; the
+        # other elements are already answered in the branch below.
+        source = row.get("notes") or ""
+        for path in menu_captures.get(row["ref"], []):
+            out["screenshot"] = ("proven", path)
+            break
+    elif kind == "screen":
+        # A hub page or an output window is not a dialog, so it has no tab ring
+        # or key map of its own; its screenshot, defaults and validation are
+        # still tracked.
+        out["tab_order"] = ("n/a", "hub page, not a dialog")
+        out["keyboard"] = ("n/a", "hub page, not a dialog")
     elif kind in {"view", "form", "report-category", "list", "workflow"}:
         if kind == "workflow":
             doc = load("behaviour/workflows.json", {"workflows": []})
             match = [w for w in doc["workflows"] if w["name"].lower().replace(" ", "-") == ref]
+            out["tab_order"] = ("n/a", "workflow, not a dialog")
+            out["keyboard"] = ("n/a", "workflow, not a dialog")
+            out["posting"] = ("n/a", "a workflow, not a single entry")
             if match:
                 out["screenshot"] = ("proven", match[0].get("capture", ""))
                 out["defaults"] = ("proven", "steps")
@@ -115,10 +160,17 @@ def evidence(row):
         else:
             out["tab_order"] = out["keyboard"] = ("n/a", f"{kind}, not a dialog")
             out["posting"] = ("n/a", "no ledger effect of its own")
+            if kind == "view":
+                # A VIEW is the column definition behind a report; it has no
+                # window of its own to photograph.
+                out["screenshot"] = ("n/a", "a VIEW is not a window")
     elif kind == "dialog":
         info = reach.get(f"{row['source']}:{ref}")
         if info is not None and not info["reachable"] and not seen:
-            for element in ("defaults", "validation", "posting"):
+            # An internal prompt is never shown as a window of its own, so it has
+            # no screenshot to take; the other elements are filled by the
+            # template's own defaults or left as gaps.
+            for element in ("screenshot", "defaults", "validation", "posting"):
                 out[element] = ("n/a", info["reason"])
     return out
 
