@@ -948,6 +948,236 @@ fn percent(amount: Cents, total: Cents) -> String {
     format!("{sign}{}.{:02}", a / 100, a % 100)
 }
 
+/// `<Standard> Income - 12 Periods`: one money column per fiscal period, with
+/// the date line the capture prints (p-415).
+pub fn income_statement_periods(
+    company: &str,
+    label: &str,
+    chart: &Chart,
+    entries: &[JournalEntry],
+    year: i32,
+) -> Report {
+    let mut columns = vec![Column {
+        title: String::new(),
+        width: 30,
+        align: Align::Left,
+        money: false,
+    }];
+    for month in 1..=12 {
+        columns.push(Column {
+            title: format!("Period {month}"),
+            width: 11,
+            align: Align::Right,
+            money: true,
+        });
+    }
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Income Statement - 12 Periods".into(),
+            label.into(),
+        ],
+        columns,
+    );
+    // One net per account per period, so each section row carries twelve amounts.
+    let mut per_period: Vec<Vec<(String, String, AccountType, Cents)>> = Vec::new();
+    for month in 1..=12u8 {
+        let slice: Vec<JournalEntry> = entries
+            .iter()
+            .filter(|entry| entry.period.year.0 == year && entry.period.month == month)
+            .cloned()
+            .collect();
+        per_period.push(chart_nets(chart, &slice));
+    }
+    let section_rows = |want: Section, credit_side: bool| {
+        let mut lines: Vec<(String, Vec<Cents>, Cents)> = Vec::new();
+        for account in chart.accounts() {
+            if section(account.kind) != want {
+                continue;
+            }
+            let mut amounts = Vec::new();
+            let mut total = Cents::ZERO;
+            for nets in &per_period {
+                let amount = nets
+                    .iter()
+                    .find(|(number, _, _, _)| number == &account.number)
+                    .map(|(_, _, _, balance)| {
+                        if credit_side {
+                            Cents::ZERO - *balance
+                        } else {
+                            *balance
+                        }
+                    })
+                    .unwrap_or(Cents::ZERO);
+                amounts.push(amount);
+                total += amount;
+            }
+            lines.push((format!("    {}", account.description), amounts, total));
+        }
+        lines
+    };
+    for (label, want, credit_side) in [
+        ("Revenues", Section::Income, true),
+        ("Cost of Sales", Section::CostOfSales, false),
+        ("Expenses", Section::Expenses, false),
+    ] {
+        report.row(vec![Cell::text(label)]);
+        let lines = section_rows(want, credit_side);
+        let mut section_total = vec![Cents::ZERO; 12];
+        for (text, amounts, _) in lines {
+            let mut cells = vec![Cell::text(text)];
+            for amount in &amounts {
+                cells.push(Cell::amount(*amount));
+            }
+            report.row(cells);
+            for (slot, amount) in section_total.iter_mut().zip(amounts) {
+                *slot += amount;
+            }
+        }
+        let mut cells = vec![Cell::text(format!("Total {label}"))];
+        for amount in &section_total {
+            cells.push(Cell::amount(*amount));
+        }
+        report.subtotal(cells);
+        report.row(Vec::new());
+    }
+    report
+}
+
+/// `<Standard> Income Stmnt` compared with a budget: Actual, Budget and Variance
+/// for the current month and the year to date (capture p-417). The budgets come
+/// from the company's own budget, one amount per account.
+pub fn income_statement_budget(
+    company: &str,
+    label: &str,
+    chart: &Chart,
+    entries: &[JournalEntry],
+    period: Period,
+    yearly_budget: &std::collections::BTreeMap<String, Cents>,
+    monthly_budget: &std::collections::BTreeMap<String, Cents>,
+) -> Report {
+    let month_nets = chart_nets(chart, &in_period(entries, period));
+    let year_nets = chart_nets(chart, &in_year(entries, period.year.0));
+    let mut columns = vec![Column {
+        title: String::new(),
+        width: 30,
+        align: Align::Left,
+        money: false,
+    }];
+    let titles = ["Current Month", "", "", "Year to Date", "", ""];
+    for title in titles {
+        columns.push(Column {
+            title: title.to_string(),
+            width: 13,
+            align: Align::Right,
+            money: true,
+        });
+    }
+    let mut report = Report::new(
+        vec![company.to_string(), "Income Statement".into(), label.into()],
+        columns,
+    );
+    // The group names sit above their three columns.
+    report.extra_header.push(vec![
+        Cell::text(""),
+        Cell::text("Actual"),
+        Cell::text("Budget"),
+        Cell::text("Variance"),
+        Cell::text("Actual"),
+        Cell::text("Budget"),
+        Cell::text("Variance"),
+    ]);
+    let line = |want: Section, credit_side: bool| -> Vec<(String, Cents, Cents, Cents, Cents)> {
+        let mut out = Vec::new();
+        for account in chart.accounts() {
+            if section(account.kind) != want {
+                continue;
+            }
+            let pick = |nets: &[(String, String, AccountType, Cents)]| {
+                nets.iter()
+                    .find(|(number, _, _, _)| number == &account.number)
+                    .map(|(_, _, _, balance)| {
+                        if credit_side {
+                            Cents::ZERO - *balance
+                        } else {
+                            *balance
+                        }
+                    })
+                    .unwrap_or(Cents::ZERO)
+            };
+            let actual_month = pick(&month_nets);
+            let actual_year = pick(&year_nets);
+            let budget_month = monthly_budget
+                .get(&account.number)
+                .copied()
+                .unwrap_or(Cents::ZERO);
+            let budget_year = yearly_budget
+                .get(&account.number)
+                .copied()
+                .unwrap_or(Cents::ZERO);
+            out.push((
+                format!("    {}", account.description),
+                actual_month,
+                budget_month,
+                actual_year,
+                budget_year,
+            ));
+        }
+        out
+    };
+    for (label, want, credit_side) in [
+        ("Revenues", Section::Income, true),
+        ("Cost of Sales", Section::CostOfSales, false),
+        ("Expenses", Section::Expenses, false),
+    ] {
+        report.row(vec![Cell::text(label)]);
+        let mut totals = [Cents::ZERO; 4];
+        for (text, actual_month, budget_month, actual_year, budget_year) in line(want, credit_side)
+        {
+            report.row(vec![
+                Cell::text(text),
+                Cell::amount(actual_month),
+                Cell::amount(budget_month),
+                Cell::amount(actual_month - budget_month),
+                Cell::amount(actual_year),
+                Cell::amount(budget_year),
+                Cell::amount(actual_year - budget_year),
+            ]);
+            totals[0] += actual_month;
+            totals[1] += budget_month;
+            totals[2] += actual_year;
+            totals[3] += budget_year;
+        }
+        report.subtotal(vec![
+            Cell::text(format!("Total {label}")),
+            Cell::amount(totals[0]),
+            Cell::amount(totals[1]),
+            Cell::amount(totals[0] - totals[1]),
+            Cell::amount(totals[2]),
+            Cell::amount(totals[3]),
+            Cell::amount(totals[2] - totals[3]),
+        ]);
+        report.row(Vec::new());
+    }
+    report
+}
+
+fn in_period(entries: &[JournalEntry], period: Period) -> Vec<JournalEntry> {
+    entries
+        .iter()
+        .filter(|entry| entry.period == period)
+        .cloned()
+        .collect()
+}
+
+fn in_year(entries: &[JournalEntry], year: i32) -> Vec<JournalEntry> {
+    entries
+        .iter()
+        .filter(|entry| entry.period.year.0 == year)
+        .cloned()
+        .collect()
+}
+
 /// Aged receivables or payables, one row per party plus the bucket totals.
 ///
 /// The wording and columns follow the reference's own report (capture

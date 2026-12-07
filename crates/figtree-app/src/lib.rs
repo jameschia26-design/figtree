@@ -344,6 +344,8 @@ pub enum ReportKind {
     TrialBalance,
     BalanceSheet,
     IncomeStatement,
+    Income12Periods,
+    IncomeBudget,
     GeneralLedger,
     AgedPayables,
     AgedReceivables,
@@ -380,6 +382,8 @@ impl ReportKind {
             Self::TrialBalance => "General Ledger Trial Balance",
             Self::BalanceSheet => "Balance Sheet",
             Self::IncomeStatement => "Income Statement",
+            Self::Income12Periods => "Income Statement - 12 Periods",
+            Self::IncomeBudget => "Income Statement Compared with Budget",
             Self::GeneralLedger => "General Ledger",
             Self::AgedPayables => "Aged Payables",
             Self::AgedReceivables => "Aged Receivables",
@@ -413,6 +417,27 @@ impl ReportKind {
 
     pub fn from_label(label: &str) -> Option<Self> {
         let l = label.to_ascii_lowercase();
+        // The selector's own labels for the financial statements, matched before
+        // the looser contains-checks below.
+        let plain = l.trim_start_matches("<standard> ").trim();
+        match plain {
+            "income - 12 period" => return Some(Self::Income12Periods),
+            "income/budget" => return Some(Self::IncomeBudget),
+            "income stmnt" => return Some(Self::IncomeStatement),
+            "balance sheet" => return Some(Self::BalanceSheet),
+            _ => {}
+        }
+        // Income statement variants that are not built yet stay unclaimed, so
+        // the selector never shows the plain statement in their place.
+        if l.contains("last year") {
+            return None;
+        }
+        if l.contains("income") && l.contains("12 period") {
+            return Some(Self::Income12Periods);
+        }
+        if l.contains("income") && l.contains("compared with budget") {
+            return Some(Self::IncomeBudget);
+        }
         if l.contains("item master list") {
             Some(Self::ItemMasterList)
         } else if l == "item list" {
@@ -4802,6 +4827,39 @@ impl Shell {
         rows
     }
 
+    /// The company's first saved budget as yearly and current-month figures per
+    /// account, which the income statement comparisons print.
+    fn budget_totals(
+        &self,
+    ) -> (
+        std::collections::BTreeMap<String, figtree_core::money::Cents>,
+        std::collections::BTreeMap<String, figtree_core::money::Cents>,
+    ) {
+        let mut yearly = std::collections::BTreeMap::new();
+        let mut monthly = std::collections::BTreeMap::new();
+        let saved = self.db.settings_with_prefix("budget.").unwrap_or_default();
+        let Some((_, text)) = saved.first() else {
+            return (yearly, monthly);
+        };
+        let Ok(budget) = serde_json::from_str::<figtree_core::budget::Budget>(text) else {
+            return (yearly, monthly);
+        };
+        let month = self.db.info().map(|info| info.current_month).unwrap_or(1);
+        for (account, months) in budget.amounts() {
+            let mut total = figtree_core::money::Cents::ZERO;
+            for amount in months {
+                total += *amount;
+            }
+            yearly.insert(account.clone(), total);
+            let period = months
+                .get(usize::from(month.saturating_sub(1)))
+                .copied()
+                .unwrap_or(figtree_core::money::Cents::ZERO);
+            monthly.insert(account.clone(), period);
+        }
+        (yearly, monthly)
+    }
+
     /// One account's balance from the posted journal, for tests.
     pub fn account_balance_for_test(&self, number: &str) -> String {
         let mut balance = figtree_core::money::Cents::ZERO;
@@ -7991,6 +8049,25 @@ impl Shell {
             ReportKind::BalanceSheet => {
                 // Capture p-128 prints the date alone, with no "As of".
                 figtree_reports::balance_sheet(&company, &day, &chart, &entries)
+            }
+            ReportKind::Income12Periods => {
+                let label = format!("For January 1, {year} through {day}");
+                Ok(figtree_reports::income_statement_periods(
+                    &company, &label, &chart, &entries, year,
+                ))
+            }
+            ReportKind::IncomeBudget => {
+                let label = format!("For the Twelve Months Ending {day}");
+                let (yearly, monthly) = self.budget_totals();
+                Ok(figtree_reports::income_statement_budget(
+                    &company,
+                    &label,
+                    &chart,
+                    &entries,
+                    figtree_core::period::Period::new(year, month),
+                    &yearly,
+                    &monthly,
+                ))
             }
             ReportKind::IncomeStatement => {
                 // Capture p-131 heads the page "For the Twelve Months Ending".

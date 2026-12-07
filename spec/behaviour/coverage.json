@@ -1,34 +1,34 @@
 {
- "row_count": 1759,
+ "row_count": 1767,
  "counts": {
   "screenshot": {
-   "proven": 753,
+   "proven": 768,
    "n/a": 793,
-   "gap": 213
+   "gap": 206
   },
   "tab_order": {
    "proven": 733,
-   "n/a": 1026,
+   "n/a": 1034,
    "gap": 0
   },
   "defaults": {
    "proven": 81,
-   "n/a": 1240,
+   "n/a": 1248,
    "gap": 438
   },
   "validation": {
    "proven": 61,
-   "n/a": 1242,
+   "n/a": 1250,
    "gap": 456
   },
   "keyboard": {
    "proven": 935,
-   "n/a": 824,
+   "n/a": 832,
    "gap": 0
   },
   "posting": {
    "proven": 67,
-   "n/a": 1576,
+   "n/a": 1584,
    "gap": 116
   }
  },
@@ -2400,7 +2400,6 @@
    "id": "report:Financial Statements/<Standard> Balance Sheet",
    "kind": "report",
    "missing": [
-    "screenshot",
     "validation"
    ]
   },
@@ -2408,7 +2407,6 @@
    "id": "report:Financial Statements/<Standard> Balance Sheet/Budg.",
    "kind": "report",
    "missing": [
-    "screenshot",
     "defaults",
     "validation"
    ]
@@ -2435,7 +2433,6 @@
    "id": "report:Financial Statements/<Standard> Income - 12 Period",
    "kind": "report",
    "missing": [
-    "screenshot",
     "defaults",
     "validation"
    ]
@@ -2453,7 +2450,6 @@
    "id": "report:Financial Statements/<Standard> Income Stmnt",
    "kind": "report",
    "missing": [
-    "screenshot",
     "validation"
    ]
   },
@@ -2479,7 +2475,6 @@
    "id": "report:Financial Statements/<Standard> Income/Budget",
    "kind": "report",
    "missing": [
-    "screenshot",
     "defaults",
     "validation"
    ]
@@ -2497,7 +2492,6 @@
    "id": "report:Financial Statements/<Standard> Income/Budget-YTD",
    "kind": "report",
    "missing": [
-    "screenshot",
     "defaults",
     "validation"
    ]
@@ -2524,7 +2518,6 @@
    "id": "report:Financial Statements/<Standard> Stmnt Changes",
    "kind": "report",
    "missing": [
-    "screenshot",
     "defaults",
     "validation"
    ]
@@ -38343,8 +38336,8 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-413-fs-balance-sheet.png"
     ],
     "tab_order": [
      "n/a",
@@ -38373,8 +38366,8 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-414-fs-balance-sheet-with-budget.png"
     ],
     "tab_order": [
      "n/a",
@@ -38463,8 +38456,8 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-415-fs-income-12-periods.png"
     ],
     "tab_order": [
      "n/a",
@@ -38523,8 +38516,8 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-416-fs-income-statement.png"
     ],
     "tab_order": [
      "n/a",
@@ -38613,8 +38606,8 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-417-fs-income-budget.png"
     ],
     "tab_order": [
      "n/a",
@@ -38673,8 +38666,8 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-418-fs-income-budget-ytd.png"
     ],
     "tab_order": [
      "n/a",
@@ -38763,8 +38756,8 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-419-fs-statement-changes.png"
     ],
     "tab_order": [
      "n/a",
@@ -55295,6 +55288,246 @@
     "screenshot": [
      "proven",
      "p-411-columns-selection.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-412-select-report-financial-statements-list.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-412-select-report-financial-statements-list.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-413-fs-balance-sheet.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-413-fs-balance-sheet.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-414-fs-balance-sheet-with-budget.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-414-fs-balance-sheet-with-budget.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-415-fs-income-12-periods.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-415-fs-income-12-periods.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-416-fs-income-statement.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-416-fs-income-statement.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-417-fs-income-budget.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-417-fs-income-budget.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-418-fs-income-budget-ytd.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-418-fs-income-budget-ytd.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-419-fs-statement-changes.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-419-fs-statement-changes.png"
     ],
     "tab_order": [
      "n/a",

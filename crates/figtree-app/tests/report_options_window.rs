@@ -264,6 +264,47 @@ fn the_report_selector_shows_the_captured_toolbars() {
 }
 
 #[test]
+fn the_twelve_period_income_statement_opens_with_twelve_money_columns() {
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("Financial Statements"));
+    shell.select_report_for_test("Financial Statements", "<Standard> Income - 12 Period");
+    shell.display_selected_report_for_test();
+    let title = shell
+        .window_titles()
+        .iter()
+        .find(|title| title.contains("Income Statement - 12 Periods"))
+        .cloned()
+        .unwrap_or_default();
+    assert!(!title.is_empty(), "{:?}", shell.window_titles());
+    let text = shell.report_text_for_test(&title);
+    assert!(text.contains("Period 1"), "{text}");
+    assert!(text.contains("Period 12"), "{text}");
+    assert!(text.contains("Total Revenues"), "{text}");
+    assert!(
+        text.contains("For January 1, 2026 through Dec 31, 2026"),
+        "{text}"
+    );
+}
+
+#[test]
+fn the_budget_income_statement_prints_actual_budget_and_variance() {
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("Financial Statements"));
+    shell.select_report_for_test("Financial Statements", "<Standard> Income/Budget");
+    shell.display_selected_report_for_test();
+    let title = shell
+        .window_titles()
+        .iter()
+        .find(|title| title.contains("Income Statement"))
+        .cloned()
+        .unwrap_or_default();
+    let text = shell.report_text_for_test(&title);
+    assert!(text.contains("Actual"), "{text}");
+    assert!(text.contains("Budget"), "{text}");
+    assert!(text.contains("Variance"), "{text}");
+}
+
+#[test]
 fn the_general_journal_report_opens_with_its_captured_columns() {
     let mut shell = Shell::default();
     shell.open_report_selector(Some("General Ledger"));

@@ -153,6 +153,9 @@ def evidence(row):
         if found.get("posting"):
             out["posting"] = ("proven", found.get("capture", ""))
     elif kind == "report":
+        captured = load("goldens/report-captures.json", {}).get("captures", {})
+        if row["name"] in captured:
+            out["screenshot"] = ("proven", captured[row["name"]])
         options = load("goldens/report-options-defaults.json", {}).get("defaults", {})
         if row["name"] in options:
             out["defaults"] = ("proven", "spec/goldens/report-options-defaults.json")

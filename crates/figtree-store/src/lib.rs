@@ -412,6 +412,17 @@ impl CompanyDb {
             .ok())
     }
 
+    /// Every stored setting whose key starts with the prefix, in key order.
+    pub fn settings_with_prefix(&self, prefix: &str) -> Result<Vec<(String, String)>, StoreError> {
+        let mut stmt = self
+            .conn
+            .prepare("SELECT key, value FROM meta WHERE key LIKE ?1 ORDER BY key")?;
+        let rows = stmt.query_map(params![format!("setting.{prefix}%")], |r| {
+            Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?))
+        })?;
+        Ok(rows.collect::<Result<Vec<_>, _>>()?)
+    }
+
     /// Updates the few company details Maintain Company Information can change
     /// on the company row itself.
     pub fn set_company_details(

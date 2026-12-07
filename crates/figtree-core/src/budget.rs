@@ -4,7 +4,7 @@ use crate::journal::{net, JournalEntry};
 use crate::money::Cents;
 use std::collections::BTreeMap;
 
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Budget {
     /// account number -> [12 monthly amounts, period 1 first]
     amounts: BTreeMap<String, [Cents; 12]>,
@@ -59,6 +59,11 @@ impl Budget {
             .entry(account.to_string())
             .or_insert([Cents::ZERO; 12]);
         *slot = [amount; 12];
+    }
+
+    /// Every account with its twelve monthly amounts, for the statements.
+    pub fn amounts(&self) -> impl Iterator<Item = (&String, &[Cents; 12])> {
+        self.amounts.iter()
     }
 
     pub fn accounts(&self) -> impl Iterator<Item = &str> {
