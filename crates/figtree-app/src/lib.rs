@@ -34,6 +34,7 @@ pub mod job_defaults;
 pub mod memorized;
 pub mod notice;
 pub mod payroll_setup;
+pub mod purge_wizard;
 pub mod reconcile;
 pub mod register;
 pub mod report_styles;
@@ -228,6 +229,7 @@ enum Body {
     Ticket(Box<time_expense::Ticket>),
     Timesheet(Box<time_expense::Week>),
     YearEnd(Box<year_end::YearEndWizard>),
+    Purge(Box<purge_wizard::PurgeWizard>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -825,6 +827,7 @@ impl Shell {
                     Body::Ticket(ticket) => time_expense::draw_ticket(ui, ticket),
                     Body::Timesheet(week) => time_expense::draw_timesheet(ui, week),
                     Body::YearEnd(wizard) => year_end::draw_year_end(ui, wizard),
+                    Body::Purge(wizard) => purge_wizard::draw_purge_wizard(ui, wizard),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
                             select_for_payment::draw_filter(ui, &mut window.filter);
@@ -1637,6 +1640,13 @@ impl Shell {
             Body::GlDefaults(defaults) => defaults.save_requested,
             _ => false,
         });
+        let purge_request = self.windows.iter().position(|window| match &window.body {
+            Body::Purge(wizard) => wizard.purge_requested,
+            _ => false,
+        });
+        if let Some(index) = purge_request {
+            self.run_purge(index);
+        }
         let close_request = self.windows.iter().position(|window| match &window.body {
             Body::YearEnd(wizard) => wizard.close_requested,
             _ => false,
@@ -2000,6 +2010,52 @@ impl Shell {
             }
         }
         String::new()
+    }
+
+    /// Runs the purge the wizard is showing: journals older than the last closed
+    /// year go, and the count is reported on the window.
+    pub fn run_purge(&mut self, index: usize) {
+        let (year, backed_up) = match &mut self.windows[index].body {
+            Body::Purge(wizard) => {
+                wizard.purge_requested = false;
+                (wizard.last_closed, wizard.backup_made)
+            }
+            _ => return,
+        };
+        let message = if !backed_up {
+            "You must back up the company before purging.".to_string()
+        } else {
+            match self.db.purge_before(year) {
+                Ok(count) => {
+                    self.status.message = format!("Purged {count} old journals.");
+                    format!("{count} old journals purged.")
+                }
+                Err(error) => error.to_string(),
+            }
+        };
+        if let Body::Purge(wizard) = &mut self.windows[index].body {
+            wizard.message = Some(message);
+        }
+    }
+
+    /// Runs the purge on the open wizard after making a backup, for tests.
+    pub fn purge_for_test(&mut self) -> String {
+        let index = self
+            .windows
+            .iter()
+            .position(|window| matches!(&window.body, Body::Purge(_)));
+        let Some(index) = index else {
+            return "no wizard".to_string();
+        };
+        if let Body::Purge(wizard) = &mut self.windows[index].body {
+            wizard.backup_made = true;
+            wizard.purge_requested = true;
+        }
+        self.run_purge(index);
+        match &self.windows[index].body {
+            Body::Purge(wizard) => wizard.message.clone().unwrap_or_default(),
+            _ => "no wizard".to_string(),
+        }
     }
 
     /// Runs the year-end close the wizard is showing, reporting on the window.
@@ -3853,6 +3909,20 @@ impl Shell {
                 open: true,
             });
             self.status.message = "Time Ticket Weekly Timesheet".to_string();
+            return;
+        }
+        if plain == "Purge Wizard" {
+            let year = self
+                .db
+                .info()
+                .map(|info| figtree_core::period::FiscalYear(info.current_year - 1))
+                .unwrap_or(figtree_core::period::FiscalYear(2025));
+            self.windows.push(OpenWindow {
+                title: "Purge Wizard - Welcome".to_string(),
+                body: Body::Purge(Box::new(purge_wizard::PurgeWizard::new(year))),
+                open: true,
+            });
+            self.status.message = "Purge Wizard".to_string();
             return;
         }
         if plain == "Year-End Wizard" {

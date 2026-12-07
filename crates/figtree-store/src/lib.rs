@@ -505,6 +505,35 @@ impl CompanyDb {
         Ok(closing_id)
     }
 
+    /// Removes every journal dated before `year`, as the purge does once that
+    /// year is closed. One transaction, and one audit row per purged journal.
+    pub fn purge_before(
+        &mut self,
+        year: figtree_core::period::FiscalYear,
+    ) -> Result<usize, StoreError> {
+        let doomed: Vec<(String, String)> = {
+            let mut stmt = self
+                .conn
+                .prepare("SELECT id, reference FROM journal WHERE year < ?1")?;
+            let rows = stmt.query_map(params![year.0], |r| Ok((r.get(0)?, r.get(1)?)))?;
+            rows.collect::<Result<Vec<_>, _>>()?
+        };
+        let tx = self.conn.transaction()?;
+        for (id, reference) in &doomed {
+            tx.execute("DELETE FROM journal_row WHERE journal_id=?1", params![id])?;
+            tx.execute("DELETE FROM journal WHERE id=?1", params![id])?;
+            audit(&tx, "purge", "journal", reference)?;
+        }
+        if !doomed.is_empty() {
+            tx.execute(
+                "INSERT INTO change_log(entity,entity_id,op) VALUES('journal','purge','delete')",
+                [],
+            )?;
+        }
+        tx.commit()?;
+        Ok(doomed.len())
+    }
+
     pub fn journals(&self) -> Result<Vec<JournalEntry>, StoreError> {
         let mut stmt = self.conn.prepare(
             "SELECT id,date,year,month,reference,description,reversing,posted FROM journal ORDER BY date, id",

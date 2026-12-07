@@ -1535,5 +1535,20 @@
    "years to close": "Fiscal and Payroll Tax Years"
   },
   "posting": "writes the closing entry and opens the next year"
+ },
+ "pawlegacy.dll:9001": {
+  "captures": [
+   "p-303-purge-wizard-welcome.png",
+   "p-304-purge-wizard-back-up.png"
+  ],
+  "pages": [
+   "Welcome",
+   "Back Up Company Data"
+  ],
+  "defaults": {
+   "include company name in the backup file name": true,
+   "Next": "greyed until a backup is made"
+  },
+  "posting": "removes old transactions from closed years only"
  }
 }

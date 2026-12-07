@@ -1,0 +1,25 @@
+{
+ "source": "Purge Wizard captured from the offline reference",
+ "captures": [
+  "p-303-purge-wizard-welcome.png",
+  "p-304-purge-wizard-back-up.png"
+ ],
+ "pages": [
+  "Welcome",
+  "Back Up Company Data"
+ ],
+ "welcome": {
+  "heading": "Welcome to the Figtree Purge Wizard",
+  "closed years": "You can purge old transactions only in years that have been closed. For this company, the most recently closed fiscal year ends on December 31, 2025.",
+  "payroll": "You can purge payroll and 1099 transactions only when both the fiscal and payroll tax years are closed. For this company, the last closed payroll tax year ends on December 31, 2025."
+ },
+ "back_up": {
+  "checkbox": "Include company name in the backup file name",
+  "button": "Back Up",
+  "note": "NOTE: It is highly recommended that you make at least two backup files before purging. Keep one backup file for reference in case you have to retrieve old data or repeat the purge process. Store a second backup file in a secure, offsite location for audit trail purposes.",
+  "rule": "Next stays greyed until a backup has been made"
+ },
+ "third_page": "not captured; the purge step is help-derived and says what will go",
+ "posting": "removes journals dated before the last closed fiscal year, one transaction, one audit row per purged journal",
+ "also_captured": "p-302-year-end-cancel-prompt.png: Are you sure you want to cancel the Year-End Wizard?"
+}

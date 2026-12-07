@@ -107,3 +107,40 @@ fn close_is_refused_without_a_retained_earnings_account() {
     assert_eq!(db.journals().unwrap().len(), 1);
     assert_eq!(db.info().unwrap().current_year, 2026);
 }
+
+#[test]
+fn purging_removes_only_the_closed_years() {
+    use figtree_core::arap::Date;
+    use figtree_core::period::{FiscalYear, Period, PeriodSettings};
+    let mut db = figtree_store::CompanyDb::open_memory().expect("company");
+    db.create_company(
+        "SYNTHETIC",
+        &PeriodSettings::new(1, Period::new(2025, 12)),
+        true,
+        true,
+    )
+    .expect("create");
+    for (date, reference) in [("12/31/25", "PURGE-OLD"), ("1/2/26", "PURGE-NEW")] {
+        let day = Date::parse(date).expect("date");
+        db.save_journal(&JournalEntry {
+            id: Uuid::new_v4(),
+            date: date.to_string(),
+            period: Period::new(day.year, day.month),
+            reference: reference.to_string(),
+            description: "purge test".to_string(),
+            reversing: false,
+            rows: vec![
+                JournalRow::debit("1000", "cash", Cents::from_cents(100)),
+                JournalRow::credit("4000", "sales", Cents::from_cents(100)),
+            ],
+            posted: true,
+        })
+        .expect("journal");
+    }
+    assert_eq!(db.journals().expect("journals").len(), 2);
+    let purged = db.purge_before(FiscalYear(2026)).expect("purge");
+    assert_eq!(purged, 1);
+    let left = db.journals().expect("journals");
+    assert_eq!(left.len(), 1);
+    assert_eq!(left[0].reference, "PURGE-NEW");
+}

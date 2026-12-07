@@ -462,5 +462,9 @@
  "dlg:pawlegacy.dll:9000": {
   "status": "built",
   "notes": "crates/figtree-app/src/year_end.rs from captures p-300 and p-301; the close calls CompanyDb::close_year"
+ },
+ "dlg:pawlegacy.dll:9001": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/purge_wizard.rs from captures p-303 and p-304; the purge step itself was not captured and is marked help-derived in the golden"
  }
 }
