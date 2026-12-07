@@ -325,6 +325,71 @@ pub fn out_of_sequence_check(chart: &Chart, docs: &[DocFact]) -> Check {
     }
 }
 
+/// Checks the journals themselves: entries that do not balance, entries outside
+/// the chosen period, entries with no amount, and repeated document numbers.
+/// Their wording is help-derived, not read off a capture.
+pub fn journal_checks(entries: &[JournalEntry], from: Date, to: Date) -> Vec<Check> {
+    let mut unbalanced = Vec::new();
+    let mut outside = Vec::new();
+    let mut empty = Vec::new();
+    let mut seen: std::collections::BTreeMap<String, usize> = std::collections::BTreeMap::new();
+    let mut duplicates = Vec::new();
+    for entry in entries {
+        let (debit, credit) = entry.totals();
+        if debit != credit {
+            unbalanced.push(vec![
+                entry.date.clone(),
+                entry.reference.clone(),
+                debit.display(),
+                credit.display(),
+                (debit - credit).display(),
+            ]);
+        }
+        if let Ok(date) = Date::parse(&entry.date) {
+            if date < from || date > to {
+                outside.push(vec![
+                    entry.date.clone(),
+                    entry.reference.clone(),
+                    entry.description.clone(),
+                ]);
+            }
+        }
+        if debit == Cents::ZERO && credit == Cents::ZERO {
+            empty.push(vec![entry.date.clone(), entry.reference.clone()]);
+        }
+        *seen.entry(entry.reference.clone()).or_insert(0) += 1;
+        if seen[&entry.reference] == 2 {
+            duplicates.push(vec![entry.reference.clone(), "2 or more".to_string()]);
+        }
+    }
+    vec![
+        Check {
+            title: "Journal entries that do not balance".to_string(),
+            columns: vec!["Date", "Ref No.", "Debits", "Credits", "Difference"],
+            rows: unbalanced,
+            explanation: "This check lists journal entries whose debits and credits are not equal. Every posting must balance before it can be trusted.",
+        },
+        Check {
+            title: "Transactions dated outside the selected period".to_string(),
+            columns: vec!["Date", "Ref No.", "Description"],
+            rows: outside,
+            explanation: "This check lists transactions whose date falls outside the period chosen above, which would affect reports for another period.",
+        },
+        Check {
+            title: "Transactions with a zero amount".to_string(),
+            columns: vec!["Date", "Ref No."],
+            rows: empty,
+            explanation: "This check lists transactions with no value, which usually mean a posting was started and never filled in.",
+        },
+        Check {
+            title: "Duplicate document numbers".to_string(),
+            columns: vec!["Ref No.", "Occurrences"],
+            rows: duplicates,
+            explanation: "This check lists document numbers used more than once, which makes a transaction hard to trace.",
+        },
+    ]
+}
+
 /// Runs every built check and returns them in the reference's order.
 pub fn internal_review(
     chart: &Chart,
@@ -339,6 +404,7 @@ pub fn internal_review(
     checks.push(unreconciled_check(chart, reconciled, from, to));
     checks.push(out_of_sequence_check(chart, docs));
     checks.extend(subledger_checks(chart, entries, docs, to));
+    checks.extend(journal_checks(entries, from, to));
     checks
 }
 
@@ -559,5 +625,57 @@ mod tests {
         assert!(lines
             .iter()
             .any(|line| line.contains("of the checks need to be reviewed")));
+    }
+}
+
+#[cfg(test)]
+mod journal_check_tests {
+    use super::*;
+    use figtree_core::journal::{JournalEntry, JournalRow};
+    use figtree_core::period::Period;
+
+    fn entry(reference: &str, date: &str, amount: Cents) -> JournalEntry {
+        JournalEntry {
+            id: uuid::Uuid::new_v4(),
+            date: date.to_string(),
+            period: Period::new(2026, 12),
+            reference: reference.to_string(),
+            description: String::new(),
+            reversing: false,
+            posted: true,
+            rows: vec![
+                JournalRow {
+                    account: "1100".to_string(),
+                    description: String::new(),
+                    debit: amount,
+                    credit: Cents::ZERO,
+                    job: None,
+                },
+                JournalRow {
+                    account: "4000".to_string(),
+                    description: String::new(),
+                    debit: Cents::ZERO,
+                    credit: amount,
+                    job: None,
+                },
+            ],
+        }
+    }
+
+    #[test]
+    fn a_duplicate_reference_and_a_foreign_date_are_both_listed() {
+        let from = Date::parse("2026-12-01").expect("date");
+        let to = Date::parse("2026-12-31").expect("date");
+        let entries = vec![
+            entry("GJ-1", "2026-12-05", Cents::from_cents(100)),
+            entry("GJ-1", "2026-11-05", Cents::from_cents(100)),
+            entry("GJ-2", "2026-12-06", Cents::ZERO),
+        ];
+        let checks = journal_checks(&entries, from, to);
+        assert_eq!(checks.len(), 4);
+        assert_eq!(checks[0].rows.len(), 0, "the entries balance");
+        assert_eq!(checks[1].rows.len(), 1, "one entry is outside December");
+        assert_eq!(checks[2].rows.len(), 1, "one entry has no amount");
+        assert_eq!(checks[3].rows.len(), 1, "GJ-1 appears twice");
     }
 }
