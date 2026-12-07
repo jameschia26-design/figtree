@@ -1245,8 +1245,8 @@ report:Inventory/Inventory Profitability Report,report,vm,Inventory,Inventory Pr
 report:Inventory/Inventory Reorder Worksheet,report,vm,Inventory,Inventory Reorder Worksheet,spec,Worksheet to determine reorder amounts for stock and assembly inventory items th
 report:Inventory/Inventory Stock Status Report,report,vm,Inventory,Inventory Stock Status Report,spec,"Quantity on hand, minimum stocking level, and reorder quantity for all inventory"
 report:Inventory/Inventory Unit Activity Report,report,vm,Inventory,Inventory Unit Activity Report,spec,Item purchases and sales for the current period or a selected date range.
-report:Inventory/Inventory Valuation Report,report,vm,Inventory,Inventory Valuation Report,spec,Value and average cost for all items that are in stock.
-report:Inventory/Item Costing Report,report,vm,Inventory,Item Costing Report,spec,Items with costing information for quantities received and sold.
+report:Inventory/Inventory Valuation Report,report,vm,Inventory,Inventory Valuation Report,built,"capture p-489: item, description, stocking unit, cost method, quantity on hand, item value, average cost and share of the whole stock value; the captured empty message."
+report:Inventory/Item Costing Report,report,vm,Inventory,Item Costing Report,built,"capture p-490: receipts and issues per item with quantity, item cost, actual cost and remaining quantity. Assembly and adjustment columns are not printed yet because those movements are not stored."
 report:Inventory/Item List,report,vm,Inventory,Item List,built,text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json
 report:Inventory/Item Master List,report,vm,Inventory,Item Master List,built,text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json
 report:Inventory/Item Price List,report,vm,Inventory,Item Price List,spec,Items with quantity on hand and each available sales price.

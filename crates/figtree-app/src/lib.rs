@@ -361,6 +361,8 @@ pub enum ReportKind {
     VendorManagementDetail,
     CustomerTransactionHistory,
     VendorTransactionHistory,
+    InventoryValuation,
+    ItemCosting,
     StatementChanges,
     CashFlow,
     GlAccountSummary,
@@ -423,6 +425,8 @@ impl ReportKind {
             Self::VendorManagementDetail => "Vendor Management Detail",
             Self::CustomerTransactionHistory => "Customer Transaction History",
             Self::VendorTransactionHistory => "Vendor Transaction History",
+            Self::InventoryValuation => "Inventory Valuation Report",
+            Self::ItemCosting => "Item Costing Report",
             Self::StatementChanges => "Statement of Changes in Financial Position",
             Self::CashFlow => "Cash Flow",
             Self::GlAccountSummary => "GL Account Summary",
@@ -481,6 +485,8 @@ impl ReportKind {
             "vendor management detail" => return Some(Self::VendorManagementDetail),
             "customer transaction history" => return Some(Self::CustomerTransactionHistory),
             "vendor transaction history" => return Some(Self::VendorTransactionHistory),
+            "inventory valuation report" => return Some(Self::InventoryValuation),
+            "item costing report" => return Some(Self::ItemCosting),
             "stmnt changes" => return Some(Self::StatementChanges),
             "cash flow" => return Some(Self::CashFlow),
             "gl account summary" => return Some(Self::GlAccountSummary),
@@ -8336,6 +8342,64 @@ impl Shell {
                     &entries,
                     year,
                     &monthly,
+                ))
+            }
+            ReportKind::InventoryValuation => {
+                let items = self.db.items().unwrap_or_default();
+                let rows: Vec<figtree_reports::lists::ValuationRow> = items
+                    .iter()
+                    .map(|item| figtree_reports::lists::ValuationRow {
+                        id: item.id.clone(),
+                        description: item.description.clone(),
+                        method: match item.method {
+                            figtree_core::inventory::CostingMethod::Fifo => "FIFO",
+                            figtree_core::inventory::CostingMethod::Lifo => "LIFO",
+                            figtree_core::inventory::CostingMethod::Average => "Average",
+                            figtree_core::inventory::CostingMethod::Specific => "Specific",
+                        }
+                        .to_string(),
+                        qty: item.on_hand.thousandths(),
+                        value: item.value,
+                        unit_cost: item.unit_cost(),
+                    })
+                    .collect();
+                Ok(figtree_reports::lists::inventory_valuation(
+                    &company, as_of, &rows,
+                ))
+            }
+            ReportKind::ItemCosting => {
+                let items = self.db.items().unwrap_or_default();
+                let mut rows = Vec::new();
+                for item in &items {
+                    for receipt in &item.receipts {
+                        rows.push(figtree_reports::lists::CostingRow {
+                            id: item.id.clone(),
+                            description: item.description.clone(),
+                            date: receipt.date.clone(),
+                            qty_received: receipt.qty.thousandths(),
+                            item_cost: receipt.cost,
+                            actual_cost: receipt.cost,
+                            qty_sold: 0,
+                            remaining: item.on_hand.thousandths(),
+                        });
+                    }
+                    for issue in &item.issues {
+                        rows.push(figtree_reports::lists::CostingRow {
+                            id: item.id.clone(),
+                            description: item.description.clone(),
+                            date: issue.date.clone(),
+                            qty_received: 0,
+                            item_cost: issue.cost,
+                            actual_cost: issue.cost,
+                            qty_sold: issue.qty.thousandths(),
+                            remaining: item.on_hand.thousandths(),
+                        });
+                    }
+                }
+                Ok(figtree_reports::lists::item_costing(
+                    &company,
+                    &for_period,
+                    &rows,
                 ))
             }
             ReportKind::CustomerManagementDetail | ReportKind::VendorManagementDetail => {

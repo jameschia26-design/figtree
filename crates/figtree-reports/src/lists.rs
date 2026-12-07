@@ -764,3 +764,197 @@ pub fn transaction_history(
     report.total(vec![Cell::text("Report Total"), Cell::amount(total)]);
     report
 }
+
+/// A quantity as the reference prints it: whole units, and up to three decimals
+/// when the item is stocked in fractions.
+pub fn qty_text(thousandths: i64) -> String {
+    let sign = if thousandths < 0 { "-" } else { "" };
+    let value = thousandths.unsigned_abs();
+    let whole = value / 1000;
+    let fraction = value % 1000;
+    if fraction == 0 {
+        format!("{sign}{whole}.00")
+    } else {
+        format!("{sign}{whole}.{fraction:03}")
+    }
+}
+
+/// One stocked item on the Inventory Valuation Report (capture p-489).
+pub struct ValuationRow {
+    pub id: String,
+    pub description: String,
+    pub method: String,
+    pub qty: i64,
+    pub value: Cents,
+    pub unit_cost: Cents,
+}
+
+/// `Inventory Valuation Report`: what each item is worth, and its share of the
+/// whole stock value.
+pub fn inventory_valuation(company: &str, as_of: &str, rows: &[ValuationRow]) -> Report {
+    let columns = vec![
+        Column {
+            title: String::new(),
+            width: 22,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Item Description".into(),
+            width: 26,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Stocking UM".into(),
+            width: 13,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Cost Method".into(),
+            width: 12,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Qty on Hand".into(),
+            width: 12,
+            align: Align::Right,
+            money: false,
+        },
+        Column {
+            title: "Item Value".into(),
+            width: 13,
+            align: Align::Right,
+            money: true,
+        },
+        Column {
+            title: "Avg Cost".into(),
+            width: 12,
+            align: Align::Right,
+            money: true,
+        },
+        Column {
+            title: "% of Inv Value".into(),
+            width: 15,
+            align: Align::Right,
+            money: false,
+        },
+    ];
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Inventory Valuation Report".into(),
+            format!("As of {as_of}"),
+        ],
+        columns,
+    );
+    report.titles.push(
+        "Filter Criteria includes: 1) Stock/Assembly/Serialized. Report order is by ID. Report is printed with shortened descriptions."
+            .into(),
+    );
+    let total: Cents = rows.iter().fold(Cents::ZERO, |sum, row| sum + row.value);
+    for row in rows {
+        report.row(vec![
+            Cell::text(row.id.clone()),
+            Cell::text(row.description.clone()),
+            Cell::text("Each"),
+            Cell::text(row.method.clone()),
+            Cell::text(qty_text(row.qty)),
+            Cell::amount(row.value),
+            Cell::amount(row.unit_cost),
+            Cell::text(crate::percent(row.value, total)),
+        ]);
+    }
+    if rows.is_empty() {
+        report.note = Some("This report contains no data.".into());
+    }
+    report
+}
+
+/// One movement on the Item Costing Report (capture p-490).
+pub struct CostingRow {
+    pub id: String,
+    pub description: String,
+    pub date: String,
+    pub qty_received: i64,
+    pub item_cost: Cents,
+    pub actual_cost: Cents,
+    pub qty_sold: i64,
+    pub remaining: i64,
+}
+
+/// `Item Costing Report`: the receipts and sales per item with the cost of each.
+pub fn item_costing(company: &str, period: &str, rows: &[CostingRow]) -> Report {
+    let columns = vec![
+        Column {
+            title: String::new(),
+            width: 20,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Date".into(),
+            width: 11,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Qty Received".into(),
+            width: 13,
+            align: Align::Right,
+            money: false,
+        },
+        Column {
+            title: "Item Cost".into(),
+            width: 12,
+            align: Align::Right,
+            money: true,
+        },
+        Column {
+            title: "Actual Cost".into(),
+            width: 12,
+            align: Align::Right,
+            money: true,
+        },
+        Column {
+            title: "Quantity Sold".into(),
+            width: 13,
+            align: Align::Right,
+            money: false,
+        },
+        Column {
+            title: "Remaining Qty".into(),
+            width: 14,
+            align: Align::Right,
+            money: false,
+        },
+    ];
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Item Costing Report".into(),
+            period.to_string(),
+        ],
+        columns,
+    );
+    report
+        .titles
+        .push("Filter Criteria includes: Report order is by ID.".into());
+    for row in rows {
+        report.row(vec![
+            Cell::text(format!("{}  {}", row.id, row.description)),
+            Cell::text(row.date.clone()),
+            Cell::text(qty_text(row.qty_received)),
+            Cell::amount(row.item_cost),
+            Cell::amount(row.actual_cost),
+            Cell::text(qty_text(row.qty_sold)),
+            Cell::text(qty_text(row.remaining)),
+        ]);
+    }
+    if rows.is_empty() {
+        report.note = Some("This report contains no data.".into());
+    }
+    report
+}

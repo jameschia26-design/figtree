@@ -1163,6 +1163,14 @@
   "notes": "capture p-430: balance sheet accounts with last year, current balance, debit and credit adjustments, ending balance and reference; filter sentence above the table.",
   "status": "built"
  },
+ "report:Inventory/Inventory Valuation Report": {
+  "notes": "capture p-489: item, description, stocking unit, cost method, quantity on hand, item value, average cost and share of the whole stock value; the captured empty message.",
+  "status": "built"
+ },
+ "report:Inventory/Item Costing Report": {
+  "notes": "capture p-490: receipts and issues per item with quantity, item cost, actual cost and remaining quantity. Assembly and adjustment columns are not printed yet because those movements are not stored.",
+  "status": "built"
+ },
  "report:Inventory/Item List": {
   "notes": "text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json",
   "status": "built"

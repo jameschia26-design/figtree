@@ -1313,7 +1313,7 @@ fn write_income_section(
 }
 
 /// A percentage of total revenue, to two decimals, as the reference prints it.
-fn percent(amount: Cents, total: Cents) -> String {
+pub(crate) fn percent(amount: Cents, total: Cents) -> String {
     if total.is_zero() {
         return "0.00".to_string();
     }
