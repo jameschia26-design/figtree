@@ -1071,6 +1071,10 @@
   "notes": "party_list from lists.rs; layout help-derived, columns and filter line recorded in spec/goldens/master-file-lists.json",
   "status": "built"
  },
+ "report:Accounts Receivable/Customer Sales History": {
+  "notes": "capture p-439: sales per customer with cost of sales, gross profit and gross margin, and the report totals. Cost of sales prints zero until item costing is carried on the invoice lines; declared.",
+  "status": "built"
+ },
  "report:Accounts Receivable/Customer Transaction History": {
   "notes": "capture p-440: party, invoice number, transaction, transaction number, date, amount, a sub total per party and the report total.",
   "status": "built"
@@ -1189,6 +1193,10 @@
  },
  "report:General Ledger/Working Trial Balance": {
   "notes": "capture p-430: balance sheet accounts with last year, current balance, debit and credit adjustments, ending balance and reference; filter sentence above the table.",
+  "status": "built"
+ },
+ "report:Inventory/Inventory Unit Activity Report": {
+  "notes": "capture p-488: beginning quantity, units sold, units purchased, adjustment and assembly quantities, and the quantity on hand. Adjustment and assembly movements stay zero until those windows store their own history.",
   "status": "built"
  },
  "report:Inventory/Inventory Valuation Report": {

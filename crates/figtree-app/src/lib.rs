@@ -368,6 +368,8 @@ pub enum ReportKind {
     YearlyEarnings,
     PayrollCheckRegister,
     QuarterlyEarnings,
+    InventoryUnitActivity,
+    CustomerSalesHistory,
     EmployeeCompensation,
     VacationSick,
     ExceptionReport,
@@ -440,6 +442,8 @@ impl ReportKind {
             Self::YearlyEarnings => "Yearly Earnings Report",
             Self::PayrollCheckRegister => "Payroll Check Register",
             Self::QuarterlyEarnings => "Quarterly Earnings Report",
+            Self::InventoryUnitActivity => "Inventory Unit Activity Report",
+            Self::CustomerSalesHistory => "Customer Sales History",
             Self::EmployeeCompensation => "Employee Compensation Report",
             Self::VacationSick => "Vacation and Sick Time Report",
             Self::ExceptionReport => "Exception Report",
@@ -508,6 +512,8 @@ impl ReportKind {
             "yearly earnings report" => return Some(Self::YearlyEarnings),
             "payroll check register" => return Some(Self::PayrollCheckRegister),
             "quarterly earnings report" => return Some(Self::QuarterlyEarnings),
+            "inventory unit activity report" => return Some(Self::InventoryUnitActivity),
+            "customer sales history" => return Some(Self::CustomerSalesHistory),
             "employee compensation report" => return Some(Self::EmployeeCompensation),
             "vacation and sick time report" => return Some(Self::VacationSick),
             "exception report" => return Some(Self::ExceptionReport),
@@ -8409,6 +8415,69 @@ impl Shell {
                     &entries,
                     year,
                     &monthly,
+                ))
+            }
+            ReportKind::InventoryUnitActivity => {
+                let items = self.db.items().unwrap_or_default();
+                let rows: Vec<figtree_reports::lists::ActivityRow> = items
+                    .iter()
+                    .map(|item| {
+                        let purchased: i64 = item
+                            .receipts
+                            .iter()
+                            .map(|receipt| receipt.qty.thousandths())
+                            .sum();
+                        let sold: i64 = item
+                            .issues
+                            .iter()
+                            .map(|issue| issue.qty.thousandths())
+                            .sum();
+                        figtree_reports::lists::ActivityRow {
+                            id: item.id.clone(),
+                            description: item.description.clone(),
+                            begin: item.on_hand.thousandths() - purchased + sold,
+                            sold,
+                            purchased,
+                            adjust: 0,
+                            assembly: 0,
+                            on_hand: item.on_hand.thousandths(),
+                        }
+                    })
+                    .collect();
+                Ok(figtree_reports::lists::inventory_unit_activity(
+                    &company,
+                    &for_period,
+                    &rows,
+                ))
+            }
+            ReportKind::CustomerSalesHistory => {
+                let parties = self.db.parties().unwrap_or_default();
+                let documents = self.db.documents().unwrap_or_default();
+                let mut rows = Vec::new();
+                for party in parties
+                    .iter()
+                    .filter(|p| p.kind == figtree_store::subledger::PartyKind::Customer)
+                {
+                    let amount: figtree_core::money::Cents = documents
+                        .iter()
+                        .filter(|d| d.document.party == party.party.id)
+                        .fold(figtree_core::money::Cents::ZERO, |sum, d| {
+                            sum + d.document.amount
+                        });
+                    if amount.cents() == 0 {
+                        continue;
+                    }
+                    rows.push(figtree_reports::lists::SalesRow {
+                        id: self.party_code(party, false),
+                        name: party.party.name.clone(),
+                        amount,
+                        cost: figtree_core::money::Cents::ZERO,
+                    });
+                }
+                Ok(figtree_reports::lists::customer_sales_history(
+                    &company,
+                    &for_period,
+                    &rows,
                 ))
             }
             ReportKind::PayrollCheckRegister => {

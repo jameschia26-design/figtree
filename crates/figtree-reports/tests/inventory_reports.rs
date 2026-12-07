@@ -90,3 +90,63 @@ fn the_item_costing_report_prints_the_captured_columns() {
     }
     assert!(text.contains("2.00"), "{text}");
 }
+
+/// Capture p-488: the movements behind the quantity on hand.
+#[test]
+fn the_unit_activity_report_prints_the_captured_columns() {
+    let rows = vec![figtree_reports::lists::ActivityRow {
+        id: "SYN-ITEM".into(),
+        description: "Synthetic Item".into(),
+        begin: 0,
+        sold: 1_000,
+        purchased: 2_000,
+        adjust: 0,
+        assembly: 0,
+        on_hand: 1_000,
+    }];
+    let report = figtree_reports::lists::inventory_unit_activity(
+        "SYNTHETIC PARITY FIXTURE",
+        "For the Period From Dec 1, 2026 to Dec 31, 2026",
+        &rows,
+    );
+    let text = report.render_text().lines.join("\n");
+    for title in [
+        "Inventory Unit Activity Report",
+        "Beg Qty",
+        "Units Sold",
+        "Units Purc",
+        "Adjust Qty",
+        "Assembly Qty",
+        "Qty on Hand",
+    ] {
+        assert!(text.contains(title), "{title} missing:\n{text}");
+    }
+}
+
+/// Capture p-439: sales, cost of sales, gross profit and margin per customer.
+#[test]
+fn the_customer_sales_history_prints_the_captured_columns_and_totals() {
+    let rows = vec![figtree_reports::lists::SalesRow {
+        id: "SYN-C1".into(),
+        name: "Synthetic Customer".into(),
+        amount: amount("1,000.00"),
+        cost: Cents::ZERO,
+    }];
+    let report = figtree_reports::lists::customer_sales_history(
+        "SYNTHETIC PARITY FIXTURE",
+        "For the Period From Dec 1, 2026 to Dec 31, 2026",
+        &rows,
+    );
+    let text = report.render_text().lines.join("\n");
+    for title in [
+        "Customer Sales History",
+        "Amount",
+        "Cost of Sales",
+        "Gross Profit",
+        "Gross Margin",
+        "Report Totals",
+    ] {
+        assert!(text.contains(title), "{title} missing:\n{text}");
+    }
+    assert!(text.contains("1,000.00"), "{text}");
+}

@@ -1208,3 +1208,177 @@ pub fn payroll_empty(company: &str, title: &str, filter: &str) -> Report {
     report.note = Some("This report contains no data.".into());
     report
 }
+
+/// One item on the Inventory Unit Activity Report (capture p-488).
+pub struct ActivityRow {
+    pub id: String,
+    pub description: String,
+    pub begin: i64,
+    pub sold: i64,
+    pub purchased: i64,
+    pub adjust: i64,
+    pub assembly: i64,
+    pub on_hand: i64,
+}
+
+/// `Inventory Unit Activity Report`: the movements behind the quantity on hand.
+pub fn inventory_unit_activity(company: &str, period: &str, rows: &[ActivityRow]) -> Report {
+    let columns = vec![
+        Column {
+            title: String::new(),
+            width: 24,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Beg Qty".into(),
+            width: 12,
+            align: Align::Right,
+            money: false,
+        },
+        Column {
+            title: "Units Sold".into(),
+            width: 12,
+            align: Align::Right,
+            money: false,
+        },
+        Column {
+            title: "Units Purc".into(),
+            width: 12,
+            align: Align::Right,
+            money: false,
+        },
+        Column {
+            title: "Adjust Qty".into(),
+            width: 12,
+            align: Align::Right,
+            money: false,
+        },
+        Column {
+            title: "Assembly Qty".into(),
+            width: 13,
+            align: Align::Right,
+            money: false,
+        },
+        Column {
+            title: "Qty on Hand".into(),
+            width: 13,
+            align: Align::Right,
+            money: false,
+        },
+    ];
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Inventory Unit Activity Report".into(),
+            period.to_string(),
+        ],
+        columns,
+    );
+    report.titles.push(
+        "Filter Criteria includes: 1) Stock/Assembly/Serialized. Report order is by ID. Report is printed with shortened descriptions."
+            .into(),
+    );
+    for row in rows {
+        report.row(vec![
+            Cell::text(format!("{}  {}", row.id, row.description)),
+            Cell::text(qty_text(row.begin)),
+            Cell::text(qty_text(row.sold)),
+            Cell::text(qty_text(row.purchased)),
+            Cell::text(qty_text(row.adjust)),
+            Cell::text(qty_text(row.assembly)),
+            Cell::text(qty_text(row.on_hand)),
+        ]);
+    }
+    if rows.is_empty() {
+        report.note = Some("This report contains no data.".into());
+    }
+    report
+}
+
+/// One customer on the Customer Sales History report (capture p-439).
+pub struct SalesRow {
+    pub id: String,
+    pub name: String,
+    pub amount: Cents,
+    pub cost: Cents,
+}
+
+/// `Customer Sales History`: sales per customer with the cost of sales, gross
+/// profit and gross margin, then the report totals.
+pub fn customer_sales_history(company: &str, period: &str, rows: &[SalesRow]) -> Report {
+    let columns = vec![
+        Column {
+            title: String::new(),
+            width: 22,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Name".into(),
+            width: 26,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Amount".into(),
+            width: 12,
+            align: Align::Right,
+            money: true,
+        },
+        Column {
+            title: "Cost of Sales".into(),
+            width: 14,
+            align: Align::Right,
+            money: true,
+        },
+        Column {
+            title: "Gross Profit".into(),
+            width: 13,
+            align: Align::Right,
+            money: true,
+        },
+        Column {
+            title: "Gross Margin".into(),
+            width: 13,
+            align: Align::Right,
+            money: false,
+        },
+    ];
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Customer Sales History".into(),
+            period.to_string(),
+        ],
+        columns,
+    );
+    report.titles.push(
+        "Filter Criteria includes: Report order is by Customer ID. Report is printed in Summary Format."
+            .into(),
+    );
+    let mut totals = [Cents::ZERO; 3];
+    for row in rows {
+        let profit = row.amount - row.cost;
+        totals[0] += row.amount;
+        totals[1] += row.cost;
+        totals[2] += profit;
+        report.row(vec![
+            Cell::text(row.id.clone()),
+            Cell::text(row.name.clone()),
+            Cell::amount(row.amount),
+            Cell::amount(row.cost),
+            Cell::amount(profit),
+            Cell::text(crate::percent(profit, row.amount)),
+        ]);
+    }
+    report.subtotal(vec![
+        Cell::text("Report Totals"),
+        Cell::text(""),
+        Cell::amount(totals[0]),
+        Cell::amount(totals[1]),
+        Cell::amount(totals[2]),
+        Cell::text(crate::percent(totals[2], totals[0])),
+    ]);
+    report
+}
