@@ -7,6 +7,10 @@
   "notes": "built: Modify Report - Purchase Journal, crates/figtree-app/src/modify_report.rs",
   "status": "captured"
  },
+ "cap:p-227-vendor-ledgers-options.png": {
+  "notes": "built: Modify Report - Vendor Ledgers, crates/figtree-app/src/modify_report.rs",
+  "status": "captured"
+ },
  "cap:p-229-cash-disbursements-journal-options.png": {
   "notes": "built: Modify Report - Cash Disbursements Journal, crates/figtree-app/src/modify_report.rs",
   "status": "captured"

@@ -1,0 +1,45 @@
+{
+ "id": "modify-report-vendor-ledgers",
+ "window": "Modify Report - Vendor Ledgers",
+ "source": "capture p-227-vendor-ledgers-options.png",
+ "status": "built",
+ "captured": {
+  "title": "Modify Report - Vendor Ledgers",
+  "dates": [
+   "Date: This Period",
+   "From: Dec 1, 2026",
+   "To: Dec 31, 2026"
+  ],
+  "sorting_and_summary": [
+   "Sort by: Vendor ID"
+  ],
+  "filters": [
+   "Vendor ID",
+   "Vendor Name",
+   "Vendor Type"
+  ],
+  "ticks": [
+   "Include vendors with no activity and a zero balance (ticked)"
+  ],
+  "filters_on_report": [],
+  "buttons": [
+   "OK",
+   "Cancel",
+   "Help",
+   "Clear All Filters"
+  ],
+  "other_options": [
+   "Columns",
+   "Fonts"
+  ]
+ },
+ "built_here": [
+  "the window with the captured range, sort, filter names and tick",
+  "OK stores the filters under report.filters.vendor-ledgers"
+ ],
+ "gaps": [
+  "the customer ledgers window is built from the vendor one; its tick wording is help-derived",
+  "the ledger output is the shared one",
+  "Columns and Fonts open nothing"
+ ]
+}

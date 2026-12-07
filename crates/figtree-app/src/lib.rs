@@ -4867,6 +4867,17 @@ impl Shell {
         self.status.message = format!("{} options saved", side.title());
     }
 
+    /// Whether the no-activity tick is set in the open Modify Report, for tests.
+    pub fn modify_no_activity_for_test(&self) -> bool {
+        self.windows
+            .iter()
+            .find_map(|window| match &window.body {
+                Body::ModifyReport(options) => Some(options.no_activity),
+                _ => None,
+            })
+            .unwrap_or(false)
+    }
+
     /// Whether Summarize report is ticked in the open Modify Report, for tests.
     pub fn modify_summarise_for_test(&self) -> bool {
         self.windows

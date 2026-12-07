@@ -206,3 +206,18 @@ fn the_vendor_list_offers_no_dates_and_no_starting_filter() {
     assert!(shell.modify_filters_for_test().is_empty());
     assert_eq!(shell.modify_sort_for_test(), "Vendor ID");
 }
+
+#[test]
+fn the_vendor_ledgers_open_with_the_no_activity_tick() {
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("Accounts Payable"));
+    shell.select_report_for_test("Accounts Payable", "Vendor Ledgers");
+    shell.press_selector_options_for_test();
+    let titles = shell.window_titles();
+    assert!(
+        titles.iter().any(|t| t == "Modify Report - Vendor Ledgers"),
+        "{titles:?}"
+    );
+    assert_eq!(shell.modify_sort_for_test(), "Vendor ID");
+    assert!(shell.modify_no_activity_for_test());
+}

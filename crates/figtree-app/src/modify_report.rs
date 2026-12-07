@@ -46,6 +46,8 @@ pub enum Kind {
     InvoiceRegister,
     CustomerList,
     VendorList,
+    VendorLedgers,
+    CustomerLedgers,
 }
 
 impl Kind {
@@ -62,6 +64,8 @@ impl Kind {
             Self::InvoiceRegister => "Modify Report - Invoice Register",
             Self::CustomerList => "Modify Report - Customer List",
             Self::VendorList => "Modify Report - Vendor List",
+            Self::VendorLedgers => "Modify Report - Vendor Ledgers",
+            Self::CustomerLedgers => "Modify Report - Customer Ledgers",
         }
     }
 
@@ -85,6 +89,8 @@ impl Kind {
             ],
             Self::CustomerList => &["Customer ID", "Customer Name", "Customer Type", "Balance"],
             Self::VendorList => &["Vendor ID", "Vendor Name", "Vendor Type", "Balance"],
+            Self::VendorLedgers => &["Vendor ID", "Vendor Name"],
+            Self::CustomerLedgers => &["Customer ID", "Customer Name"],
             Self::CheckRegister | Self::PurchaseJournal | Self::CashDisbursementsJournal => {
                 &["Date", "Check Number", "Cash Account ID"]
             }
@@ -169,6 +175,8 @@ impl Kind {
                 "Office Manager",
                 "Account Rep",
             ],
+            Self::VendorLedgers => &["Vendor ID", "Vendor Name", "Vendor Type"],
+            Self::CustomerLedgers => &["Customer ID", "Customer Name", "Customer Type"],
         }
     }
 
@@ -187,6 +195,8 @@ impl Kind {
                 | Self::CashDisbursementsJournal
                 | Self::CashReceiptsJournal
                 | Self::InvoiceRegister
+                | Self::VendorLedgers
+                | Self::CustomerLedgers
         )
     }
 
@@ -201,6 +211,8 @@ impl Kind {
             Self::InvoiceRegister => "report.filters.invoice-register",
             Self::CustomerList => "report.filters.customer-list",
             Self::VendorList => "report.filters.vendor-list",
+            Self::VendorLedgers => "report.filters.vendor-ledgers",
+            Self::CustomerLedgers => "report.filters.customer-ledgers",
         }
     }
 
@@ -211,6 +223,16 @@ impl Kind {
             Self::InvoiceRegister => &[("Credit Memos", "Yes")],
             Self::CustomerList => &[("Customer/Prospect", "Customer")],
             _ => &[],
+        }
+    }
+
+    /// The ledger windows carry the no-activity tick; the reference opens it
+    /// already set.
+    pub fn no_activity_label(self) -> Option<&'static str> {
+        match self {
+            Self::VendorLedgers => Some("Include vendors with no activity and a zero balance"),
+            Self::CustomerLedgers => Some("Include customers with no activity and a zero balance"),
+            _ => None,
         }
     }
 
@@ -241,6 +263,10 @@ impl Kind {
             Some(Self::TrialBalance)
         } else if name.contains("Chart of Accounts") {
             Some(Self::ChartOfAccounts)
+        } else if name.contains("Vendor Ledgers") {
+            Some(Self::VendorLedgers)
+        } else if name.contains("Customer Ledgers") {
+            Some(Self::CustomerLedgers)
         } else if name.contains("Vendor List") {
             Some(Self::VendorList)
         } else if name.contains("Customer List") {
@@ -279,6 +305,7 @@ pub struct ModifyReport {
     pub chosen_filter: usize,
     pub filters: Vec<(String, String)>,
     pub shorten_description: bool,
+    pub no_activity: bool,
     #[serde(skip)]
     pub filter_value: String,
     #[serde(skip)]
@@ -301,6 +328,7 @@ impl ModifyReport {
             summarise: kind.default_summarise(),
             chosen_filter: 0,
             shorten_description: false,
+            no_activity: kind.no_activity_label().is_some(),
             filters: kind
                 .starting_filters()
                 .iter()
