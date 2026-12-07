@@ -359,6 +359,10 @@ pub enum ReportKind {
     AuditTrail,
     PayrollJournal,
     GeneralJournal,
+    VendorMasterFile,
+    CustomerMasterFile,
+    ProspectList,
+    ContactList,
 }
 
 impl ReportKind {
@@ -385,12 +389,24 @@ impl ReportKind {
             Self::AuditTrail => "Audit Trail Report",
             Self::PayrollJournal => "Payroll Journal",
             Self::GeneralJournal => "General Journal",
+            Self::VendorMasterFile => "Vendor Master File List",
+            Self::CustomerMasterFile => "Customer Master File List",
+            Self::ProspectList => "Prospect List",
+            Self::ContactList => "Contact List",
         }
     }
 
     pub fn from_label(label: &str) -> Option<Self> {
         let l = label.to_ascii_lowercase();
-        if l == "general journal" || l.contains("general journal report") {
+        if l.contains("vendor master file") {
+            Some(Self::VendorMasterFile)
+        } else if l.contains("customer master file") {
+            Some(Self::CustomerMasterFile)
+        } else if l.contains("prospect list") {
+            Some(Self::ProspectList)
+        } else if l.contains("contact list") {
+            Some(Self::ContactList)
+        } else if l == "general journal" || l.contains("general journal report") {
             Some(Self::GeneralJournal)
         } else if l.contains("trial balance") {
             Some(Self::TrialBalance)
@@ -7488,6 +7504,52 @@ impl Shell {
                 day.as_str(),
                 "Customer ID",
                 &self.aged_rows(false),
+            )),
+            ReportKind::VendorMasterFile => Ok(figtree_reports::lists::party_list(
+                &company,
+                "Vendor Master File List",
+                "Report order is by ID.",
+                ["Vendor ID", "Vendor Name", "Contact", "Telephone", "Tax ID"],
+                &self.party_list_rows(true),
+            )),
+            ReportKind::CustomerMasterFile => Ok(figtree_reports::lists::party_list(
+                &company,
+                "Customer Master File List",
+                "Report order is by ID.",
+                [
+                    "Customer ID",
+                    "Customer Name",
+                    "Contact",
+                    "Telephone",
+                    "Tax ID",
+                ],
+                &self.party_list_rows(false),
+            )),
+            ReportKind::ProspectList => Ok(figtree_reports::lists::party_list(
+                &company,
+                "Prospect List",
+                "Report order is by ID.",
+                [
+                    "Customer ID",
+                    "Customer Name",
+                    "Contact",
+                    "Telephone",
+                    "Tax ID",
+                ],
+                &self.party_list_rows(false),
+            )),
+            ReportKind::ContactList => Ok(figtree_reports::lists::party_list(
+                &company,
+                "Contact List",
+                "Report order is by ID.",
+                [
+                    "Customer ID",
+                    "Customer Name",
+                    "Contact",
+                    "Telephone",
+                    "Tax ID",
+                ],
+                &self.party_list_rows(false),
             )),
             ReportKind::VendorList => Ok(figtree_reports::lists::vendor_list(
                 &company,

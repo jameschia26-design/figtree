@@ -1161,11 +1161,11 @@ report:General Ledger/Transaction Detail Report,report,vm,General Ledger,Transac
 report:General Ledger/Working Trial Balance,report,vm,General Ledger,Working Trial Balance,spec,Worksheet to make adjustments to account balances.
 report:Accounts Receivable/Aged Receivables,report,vm,Accounts Receivable,Aged Receivables,built,spec/goldens/aged-receivables-with-invoice.json; aged_report_detail with stacked party headers
 report:Accounts Receivable/Cash Receipts Journal,report,vm,Accounts Receivable,Cash Receipts Journal,built,spec/goldens/cash-receipts-journal.json; Transaction Ref heading; needs receipt data to fill
-report:Accounts Receivable/Contact List,report,vm,Accounts Receivable,Contact List,spec,"Contact information for each customer, including contact name, phone number, job"
+report:Accounts Receivable/Contact List,report,vm,Accounts Receivable,Contact List,built,"party_list from lists.rs; layout help-derived, columns and filter line recorded in spec/goldens/master-file-lists.json"
 report:Accounts Receivable/Customer Ledgers,report,vm,Accounts Receivable,Customer Ledgers,built,spec/goldens/customer-ledgers-with-invoice.json; type code SJ for sales invoices
 report:Accounts Receivable/Customer List,report,vm,Accounts Receivable,Customer List,built,spec/goldens/customer-list.json; party_list with the customers-only filter
 report:Accounts Receivable/Customer Management Detail,report,vm,Accounts Receivable,Customer Management Detail,spec,Invoices that are due with customer credit and balance information.
-report:Accounts Receivable/Customer Master File List,report,vm,Accounts Receivable,Customer Master File List,spec,Detail information for every customer.
+report:Accounts Receivable/Customer Master File List,report,vm,Accounts Receivable,Customer Master File List,built,"party_list from lists.rs; layout help-derived, columns and filter line recorded in spec/goldens/master-file-lists.json"
 report:Accounts Receivable/Customer Sales History,report,vm,Accounts Receivable,Customer Sales History,spec,"Sales history for each customer, including cash sales (receipts)."
 report:Accounts Receivable/Customer Transaction History,report,vm,Accounts Receivable,Customer Transaction History,spec,"Invoices and related transactions, by customer."
 report:Accounts Receivable/Invoice Register,report,vm,Accounts Receivable,Invoice Register,built,spec/goldens/invoice-register.json; footer is Total not Report Total
@@ -1173,7 +1173,7 @@ report:Accounts Receivable/Items Sold to Customers,report,vm,Accounts Receivable
 report:Accounts Receivable/Picklist Report,report,vm,Accounts Receivable,Picklist Report,spec,Items on open sales orders and proposals. Used to pull items to fulfill a sales 
 report:Accounts Receivable/Proposal Register,report,vm,Accounts Receivable,Proposal Register,spec,Proposals and their open or closed status.
 report:Accounts Receivable/Proposal Report,report,vm,Accounts Receivable,Proposal Report,spec,"Open, accepted proposals showing the proposal amount, previously billed amount, "
-report:Accounts Receivable/Prospect List,report,vm,Accounts Receivable,Prospect List,spec,"Contact information for prospects, including name and telephone number."
+report:Accounts Receivable/Prospect List,report,vm,Accounts Receivable,Prospect List,built,"party_list from lists.rs; layout help-derived, columns and filter line recorded in spec/goldens/master-file-lists.json"
 report:Accounts Receivable/Quote Register,report,vm,Accounts Receivable,Quote Register,spec,"Quote list showing quote date, quote-good-thru date, customer name, and quote am"
 report:Accounts Receivable/Sales Backorder Report,report,vm,Accounts Receivable,Sales Backorder Report,spec,Items on open sales orders and proposals. Can include drop shipments.
 report:Accounts Payable/1099 Vendor Report,report,vm,Accounts Payable,1099 Vendor Report,spec,1099 vendor information with transaction amounts.
@@ -1190,7 +1190,7 @@ report:Accounts Payable/Purchase Order Report,report,vm,Accounts Payable,Purchas
 report:Accounts Payable/Vendor Ledgers,report,vm,Accounts Payable,Vendor Ledgers,built,window opens from the company's own documents; golden in spec/goldens
 report:Accounts Payable/Vendor List,report,vm,Accounts Payable,Vendor List,built,spec/goldens/vendor-list.json; figtree_reports::lists::vendor_list
 report:Accounts Payable/Vendor Management Detail,report,vm,Accounts Payable,Vendor Management Detail,spec,Invoices that are due with vendor terms and balance information.
-report:Accounts Payable/Vendor Master File List,report,vm,Accounts Payable,Vendor Master File List,spec,Detail information for every vendor.
+report:Accounts Payable/Vendor Master File List,report,vm,Accounts Payable,Vendor Master File List,built,"party_list from lists.rs; layout help-derived, columns and filter line recorded in spec/goldens/master-file-lists.json"
 report:Accounts Payable/Vendor Transaction History,report,vm,Accounts Payable,Vendor Transaction History,spec,Purchases by vendor with detail invoice information.
 report:Payroll/Current Earnings Report,report,vm,Payroll,Current Earnings Report,spec,"Detailed payroll check information for the current period, by employee."
 report:Payroll/Employee Compensation Report,report,vm,Payroll,Employee Compensation Report,spec,"Raise dates, amounts, and percentages in detail, by employee. Print in landscape"

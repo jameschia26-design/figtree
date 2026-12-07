@@ -300,3 +300,30 @@ fn the_chart_of_accounts_report_dates_itself_from_the_period() {
     );
     assert!(!text.contains("2025"), "{text}");
 }
+
+#[test]
+fn the_master_file_lists_open_with_their_own_titles() {
+    for (category, name) in [
+        ("Accounts Payable", "Vendor Master File List"),
+        ("Accounts Receivable", "Customer Master File List"),
+        ("Accounts Receivable", "Prospect List"),
+        ("Accounts Receivable", "Contact List"),
+    ] {
+        let mut shell = Shell::default();
+        shell.open_report_selector(Some(category));
+        shell.select_report_for_test(category, name);
+        shell.display_selected_report_for_test();
+        let title = shell
+            .window_titles()
+            .iter()
+            .find(|title| title.contains(name))
+            .cloned()
+            .unwrap_or_default();
+        let text = shell.report_text_for_test(&title);
+        assert!(text.contains(name), "{name} missing from {text}");
+        assert!(
+            text.contains("Report order is by ID."),
+            "{name} has no filter line: {text}"
+        );
+    }
+}

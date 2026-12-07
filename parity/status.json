@@ -879,12 +879,20 @@
   "notes": "spec/goldens/vendor-list.json; figtree_reports::lists::vendor_list",
   "status": "built"
  },
+ "report:Accounts Payable/Vendor Master File List": {
+  "notes": "party_list from lists.rs; layout help-derived, columns and filter line recorded in spec/goldens/master-file-lists.json",
+  "status": "built"
+ },
  "report:Accounts Receivable/Aged Receivables": {
   "notes": "spec/goldens/aged-receivables-with-invoice.json; aged_report_detail with stacked party headers",
   "status": "built"
  },
  "report:Accounts Receivable/Cash Receipts Journal": {
   "notes": "spec/goldens/cash-receipts-journal.json; Transaction Ref heading; needs receipt data to fill",
+  "status": "built"
+ },
+ "report:Accounts Receivable/Contact List": {
+  "notes": "party_list from lists.rs; layout help-derived, columns and filter line recorded in spec/goldens/master-file-lists.json",
   "status": "built"
  },
  "report:Accounts Receivable/Customer Ledgers": {
@@ -895,8 +903,16 @@
   "notes": "spec/goldens/customer-list.json; party_list with the customers-only filter",
   "status": "built"
  },
+ "report:Accounts Receivable/Customer Master File List": {
+  "notes": "party_list from lists.rs; layout help-derived, columns and filter line recorded in spec/goldens/master-file-lists.json",
+  "status": "built"
+ },
  "report:Accounts Receivable/Invoice Register": {
   "notes": "spec/goldens/invoice-register.json; footer is Total not Report Total",
+  "status": "built"
+ },
+ "report:Accounts Receivable/Prospect List": {
+  "notes": "party_list from lists.rs; layout help-derived, columns and filter line recorded in spec/goldens/master-file-lists.json",
   "status": "built"
  },
  "report:Company Reports/Audit Trail Report": {

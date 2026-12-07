@@ -1,0 +1,15 @@
+{
+ "id": "master-file-lists",
+ "window": "Vendor Master File List, Customer Master File List, Prospect List, Contact List",
+ "source": "help-derived (the reference pages were not captured)",
+ "status": "built",
+ "help_derived": true,
+ "built_here": [
+  "the four list reports open with their own titles, a Report order is by ID filter line, and the five captured party columns (ID, Name, Contact, Telephone, Tax ID)",
+  "rows come from the company's parties and their stored fields"
+ ],
+ "gaps": [
+  "the reference's page layouts for these four were never captured",
+  "the prospect list shows every customer, since prospects are not stored separately yet"
+ ]
+}
