@@ -195,6 +195,10 @@
   "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
   "status": "built"
  },
+ "dlg:Pchapp32.dll:25036": {
+  "notes": "capture p-579: the Select Form list Print Forms opens, with its six captured form names, the description line rebranded to Figtree forms, and OK/Cancel/Help; crates/figtree-app/src/print_form.rs",
+  "status": "built"
+ },
  "dlg:Pchapp32.dll:25040": {
   "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
   "status": "built"

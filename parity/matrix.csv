@@ -24,7 +24,7 @@ dlg:Pchapp32.dll:25032,dialog,Pchapp32.dll,25032,Group Object Properties,spec,"4
 dlg:Pchapp32.dll:25033,dialog,Pchapp32.dll,25033,Number Formatting,spec,"160x70, 5 controls"
 dlg:Pchapp32.dll:25034,dialog,Pchapp32.dll,25034,Font,spec,"298x192, 21 controls"
 dlg:Pchapp32.dll:25035,dialog,Pchapp32.dll,25035,Copy Report to Excel,spec,"397x306, 19 controls"
-dlg:Pchapp32.dll:25036,dialog,Pchapp32.dll,25036,Print Forms: ,spec,"290x167, 7 controls"
+dlg:Pchapp32.dll:25036,dialog,Pchapp32.dll,25036,Print Forms: ,built,"capture p-579: the Select Form list Print Forms opens, with its six captured form names, the description line rebranded to Figtree forms, and OK/Cancel/Help; crates/figtree-app/src/print_form.rs"
 dlg:Pchapp32.dll:25037,dialog,Pchapp32.dll,25037,Preview Forms: ,spec,"290x167, 7 controls"
 dlg:Pchapp32.dll:25038,dialog,Pchapp32.dll,25038,Copy Report to Excel,spec,"397x156, 14 controls"
 dlg:Pchapp32.dll:25040,dialog,Pchapp32.dll,25040,Find ,built,"captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs"
@@ -1884,7 +1884,9 @@ cap:p-574-payments-close-prompt-yes-no-cancel.png,capture,vm,p-574-payments-clos
 cap:p-575-print-forms-disbursement-checks.png,capture,vm,p-575-print-forms-disbursement-checks.png,print forms disbursement checks,captured,
 cap:p-577-activation-error-printer.png,capture,vm,p-577-activation-error-printer.png,activation error printer,captured,
 cap:p-578-form-printing-canceled-printer-error.png,capture,vm,p-578-form-printing-canceled-printer-error.png,form printing canceled printer error,captured,
+cap:p-579-select-form.png,capture,vm,p-579-select-form.png,select form,captured,
 cap:p-58-change-accounting-period.png,capture,vm,p-58-change-accounting-period.png,change accounting period,captured,
+cap:p-580-form-selector-help.png,capture,vm,p-580-form-selector-help.png,form selector help,captured,
 cap:p-59-analysis-menu.png,capture,vm,p-59-analysis-menu.png,analysis menu,captured,
 cap:p-60-year-end-wizard-welcome.png,capture,vm,p-60-year-end-wizard-welcome.png,year end wizard welcome,captured,
 cap:p-61-year-end-cancel-prompt.png,capture,vm,p-61-year-end-cancel-prompt.png,year end cancel prompt,captured,

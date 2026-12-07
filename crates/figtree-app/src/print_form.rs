@@ -19,6 +19,20 @@ pub const JOB_FIRST_LINE: &str = "Printing";
 pub const JOB_PAGE: &str = "Page";
 pub const JOB_PAGE_NUMBER: &str = "1";
 
+/// The forms the Select Form list offers, in the capture's order (p-579).
+pub const FORMS: [&str; 6] = [
+    "OCR AP Laser Preprinted",
+    "OCR AP Preprinted Continuous",
+    "OCR Multi-PurP AP Continuous",
+    "OCR Multi-PurP AP Detail Cont",
+    "OCR Multi-PurP AP Detail Laser",
+    "OCR Multi-Purpose AP Laser",
+];
+
+/// The description the window prints under the list for the chosen form
+/// (capture p-579), with the vendor's form name rebranded.
+pub const DEFAULT_FORM_DESCRIPTION: &str = "ANSI Compliant Form. Use for A/P; includes accounts payable headings. Use Figtree forms PAM60 or MP58. Compatible with envelope CE 1545.";
+
 /// The little window a print puts up while it runs (capture p-576).
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct PrintJob {
@@ -58,6 +72,10 @@ pub struct PrintForm {
     pub close_requested: bool,
     /// Print was pressed; the shell puts up the job window (capture p-576).
     pub print_requested: bool,
+    /// Select Form was pressed; its list is over the window (capture p-579).
+    pub select_open: bool,
+    /// Which form in the list is highlighted.
+    pub selected: usize,
 }
 
 impl Default for PrintForm {
@@ -74,11 +92,26 @@ impl Default for PrintForm {
             message: None,
             close_requested: false,
             print_requested: false,
+            select_open: false,
+            selected: 2,
         }
     }
 }
 
 impl PrintForm {
+    /// The line under the list, for the form the list highlights.
+    pub fn description(&self) -> &'static str {
+        DEFAULT_FORM_DESCRIPTION
+    }
+
+    /// OK in the list takes the chosen form.
+    pub fn choose_form(&mut self) {
+        if let Some(name) = FORMS.get(self.selected) {
+            self.form = (*name).to_string();
+        }
+        self.select_open = false;
+    }
+
     /// The buttons down the right, in the capture's order.
     pub const BUTTONS: [&'static str; 6] = [
         "Print",
@@ -151,6 +184,26 @@ impl PrintForm {
                 ui.end_row();
             });
         let _ = ui.button("Printer Setup");
+        if self.select_open {
+            ui.separator();
+            ui.label("Select a form to print");
+            for (index, name) in FORMS.iter().enumerate() {
+                if ui.selectable_label(self.selected == index, *name).clicked() {
+                    self.selected = index;
+                }
+            }
+            ui.separator();
+            ui.label(self.description());
+            ui.horizontal(|ui| {
+                if ui.button("OK").clicked() {
+                    self.choose_form();
+                }
+                if ui.button("Cancel").clicked() {
+                    self.select_open = false;
+                }
+                let _ = ui.button("Help");
+            });
+        }
         if let Some(message) = &self.message {
             ui.separator();
             ui.label(message.clone());
@@ -172,6 +225,19 @@ mod tests {
         assert_eq!(form.printer_name, "Figtree E-mail Writer v2");
         assert_eq!(form.printer_where, "COM1:");
         assert_eq!(PrintForm::BUTTONS[0], "Print");
+    }
+
+    #[test]
+    fn the_form_list_offers_the_captured_six_and_takes_the_chosen_one() {
+        let mut form = PrintForm::default();
+        assert_eq!(form.selected, 2);
+        form.select_open = true;
+        form.selected = 5;
+        form.choose_form();
+        assert_eq!(form.form, "OCR Multi-Purpose AP Laser");
+        assert!(!form.select_open);
+        assert!(form.description().contains("Figtree forms PAM60"));
+        assert!(!form.description().contains("Peachtree"));
     }
 
     #[test]
