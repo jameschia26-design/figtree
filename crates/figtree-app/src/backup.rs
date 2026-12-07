@@ -175,7 +175,7 @@ mod tests {
         let window = BackupWindow::default();
         let path = window.back_up(&db, &dir).expect("backup");
         assert!(path.exists());
-        assert_eq!(std::fs::read(&path).map(|bytes| bytes.len() > 0), Ok(true));
+        assert!(!std::fs::read(&path).expect("read back").is_empty());
         std::fs::remove_dir_all(&dir).ok();
     }
 }
