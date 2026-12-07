@@ -13,6 +13,7 @@ pub mod customer;
 pub mod deposit;
 pub mod employee;
 pub mod entry;
+pub mod find_transactions;
 pub mod inventory_adjust;
 pub mod inventory_item;
 pub mod invoice;
@@ -201,6 +202,7 @@ enum Body {
     Adjust(Box<inventory_adjust::AdjustForm>),
     ActionItems(Box<action_items::ActionItemsWindow>),
     ChangeId(Box<change_id::ChangeIdForm>),
+    Find(Box<find_transactions::FindForm>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -773,6 +775,7 @@ impl Shell {
                     Body::Adjust(form) => inventory_adjust::draw_adjust(ui, form),
                     Body::ActionItems(window) => action_items::draw_action_items(ui, window),
                     Body::ChangeId(form) => change_id::draw_change_id(ui, form),
+                    Body::Find(form) => find_transactions::draw_find(ui, form),
                 });
             w.open = open;
         }
@@ -1565,6 +1568,17 @@ impl Shell {
             self.save_customer(index);
         }
         self.handle_selector_display();
+        let mut press_find: Option<usize> = None;
+        for (index, window) in self.windows.iter().enumerate() {
+            if let Body::Find(form) = &window.body {
+                if form.find_requested {
+                    press_find = Some(index);
+                }
+            }
+        }
+        if let Some(index) = press_find {
+            self.run_find(index);
+        }
         let mut save_adjust: Option<usize> = None;
         for (index, window) in self.windows.iter().enumerate() {
             if let Body::Adjust(form) = &window.body {
@@ -1707,6 +1721,41 @@ impl Shell {
         }
         if let Some(index) = save_settlement {
             self.save_settlement(index);
+        }
+    }
+
+    /// Runs the Find Transactions search over the posted journal.
+    pub fn run_find(&mut self, index: usize) {
+        let entries = self.db.journals().unwrap_or_default();
+        let Body::Find(form) = &mut self.windows[index].body else {
+            return;
+        };
+        form.find_requested = false;
+        form.press_find(&entries);
+        self.status.message = format!("{} transactions found", form.results.len());
+    }
+
+    /// Types a reference into Find Transactions and presses Find, for tests.
+    pub fn find_for_test(&mut self, reference: &str) -> Vec<String> {
+        let mut index = None;
+        for (position, window) in self.windows.iter_mut().enumerate() {
+            if let Body::Find(form) = &mut window.body {
+                form.reference = reference.into();
+                form.find_requested = true;
+                index = Some(position);
+            }
+        }
+        let Some(index) = index else {
+            return Vec::new();
+        };
+        self.run_find(index);
+        match &self.windows[index].body {
+            Body::Find(form) => form
+                .results
+                .iter()
+                .map(|row| format!("{}|{}|{}", row.reference, row.kind, row.amount.display()))
+                .collect(),
+            _ => Vec::new(),
         }
     }
 
@@ -3030,6 +3079,21 @@ impl Shell {
         }
         if let Some(kind) = ReportKind::from_label(plain) {
             self.open_report(kind);
+            return;
+        }
+        if plain == "Find Transactions" || plain == "Find Transactions..." {
+            if !self
+                .windows
+                .iter()
+                .any(|window| window.title == "Find Transactions" && window.open)
+            {
+                self.windows.push(OpenWindow {
+                    title: "Find Transactions".to_string(),
+                    body: Body::Find(Box::default()),
+                    open: true,
+                });
+            }
+            self.status.message = "Find Transactions".to_string();
             return;
         }
         if plain == "Action Items" {

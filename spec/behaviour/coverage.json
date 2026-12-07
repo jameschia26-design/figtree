@@ -1,35 +1,35 @@
 {
- "row_count": 1608,
+ "row_count": 1612,
  "counts": {
   "screenshot": {
-   "proven": 426,
+   "proven": 439,
    "n/a": 757,
-   "gap": 425
+   "gap": 416
   },
   "tab_order": {
    "proven": 733,
-   "n/a": 875,
+   "n/a": 879,
    "gap": 0
   },
   "defaults": {
-   "proven": 64,
-   "n/a": 1062,
-   "gap": 482
+   "proven": 70,
+   "n/a": 1066,
+   "gap": 476
   },
   "validation": {
-   "proven": 45,
-   "n/a": 1062,
-   "gap": 501
+   "proven": 51,
+   "n/a": 1066,
+   "gap": 495
   },
   "keyboard": {
    "proven": 935,
-   "n/a": 673,
+   "n/a": 677,
    "gap": 0
   },
   "posting": {
-   "proven": 53,
-   "n/a": 1427,
-   "gap": 128
+   "proven": 59,
+   "n/a": 1431,
+   "gap": 122
   }
  },
  "gaps": [
@@ -37,7 +37,6 @@
    "id": "dlg:Pchapp32.dll:25040",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -94,16 +93,6 @@
   },
   {
    "id": "dlg:pawlegacy.dll:1082",
-   "kind": "dialog",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:110",
    "kind": "dialog",
    "missing": [
     "screenshot",
@@ -209,7 +198,6 @@
    "id": "dlg:pawlegacy.dll:285",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -406,16 +394,6 @@
    ]
   },
   {
-   "id": "dlg:pawlegacy.dll:735",
-   "kind": "dialog",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
    "id": "dlg:pawlegacy.dll:8000",
    "kind": "dialog",
    "missing": [
@@ -461,15 +439,6 @@
    ]
   },
   {
-   "id": "dlg:pawlegacy.dll:811",
-   "kind": "dialog",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
    "id": "dlg:pawlegacy.dll:829",
    "kind": "dialog",
    "missing": [
@@ -490,7 +459,6 @@
    "id": "dlg:pawlegacy.dll:861",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -547,16 +515,6 @@
   },
   {
    "id": "dlg:sppeachw.dll:1082",
-   "kind": "dialog",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:110",
    "kind": "dialog",
    "missing": [
     "screenshot",
@@ -662,7 +620,6 @@
    "id": "dlg:sppeachw.dll:285",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -845,29 +802,10 @@
    ]
   },
   {
-   "id": "dlg:sppeachw.dll:735",
-   "kind": "dialog",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
    "id": "dlg:sppeachw.dll:808",
    "kind": "dialog",
    "missing": [
     "screenshot",
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:811",
-   "kind": "dialog",
-   "missing": [
     "defaults",
     "validation",
     "posting"
@@ -894,7 +832,6 @@
    "id": "dlg:sppeachw.dll:861",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "defaults",
     "validation",
     "posting"
@@ -6316,8 +6253,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-261-find-transactions.png"
     ],
     "tab_order": [
      "proven",
@@ -6526,28 +6463,28 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-262-change-system-date.png"
     ],
     "tab_order": [
      "proven",
      "4 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-262-change-system-date.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-262-change-system-date.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-262-change-system-date.png"
     ]
    }
   },
@@ -8956,8 +8893,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-261-find-transactions.png"
     ],
     "tab_order": [
      "proven",
@@ -15586,28 +15523,28 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-261-find-transactions.png"
     ],
     "tab_order": [
      "proven",
      "11 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-261-find-transactions.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-261-find-transactions.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-261-find-transactions.png"
     ]
    }
   },
@@ -16067,27 +16004,27 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-58-change-accounting-period.png"
+     "p-262-change-system-date.png"
     ],
     "tab_order": [
      "proven",
      "4 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-263-change-customer-id.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-263-change-customer-id.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-263-change-customer-id.png"
     ]
    }
   },
@@ -16426,8 +16363,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-261-find-transactions.png"
     ],
     "tab_order": [
      "proven",
@@ -17086,28 +17023,28 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-262-change-system-date.png"
     ],
     "tab_order": [
      "proven",
      "4 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-262-change-system-date.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-262-change-system-date.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-262-change-system-date.png"
     ]
    }
   },
@@ -19516,8 +19453,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-261-find-transactions.png"
     ],
     "tab_order": [
      "proven",
@@ -26146,28 +26083,28 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-261-find-transactions.png"
     ],
     "tab_order": [
      "proven",
      "11 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-261-find-transactions.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-261-find-transactions.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-261-find-transactions.png"
     ]
    }
   },
@@ -26627,27 +26564,27 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-58-change-accounting-period.png"
+     "p-262-change-system-date.png"
     ],
     "tab_order": [
      "proven",
      "4 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-263-change-customer-id.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-263-change-customer-id.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-263-change-customer-id.png"
     ]
    }
   },
@@ -26986,8 +26923,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-261-find-transactions.png"
     ],
     "tab_order": [
      "proven",
@@ -51498,6 +51435,126 @@
     "screenshot": [
      "proven",
      "p-260-payroll-setup-refusal.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-261-find-transactions.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-261-find-transactions.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-262-change-system-date.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-262-change-system-date.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-263-change-customer-id.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-263-change-customer-id.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-264-maintain-customers-loaded.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-264-maintain-customers-loaded.png"
     ],
     "tab_order": [
      "n/a",

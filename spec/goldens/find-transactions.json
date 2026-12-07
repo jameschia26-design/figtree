@@ -1,0 +1,54 @@
+{
+ "source": "Find Transactions window captured from the offline reference",
+ "capture": "p-261-find-transactions.png",
+ "toolbar": [
+  "Close",
+  "Print",
+  "Detail",
+  "Reset",
+  "Help"
+ ],
+ "steps": [
+  "1. Select a filter range.",
+  "2. Click the Find button to search for specific transactions.",
+  "3. To display a transaction listed below, double-click it or select the Detail toolbar button."
+ ],
+ "filter_table": {
+  "columns": [
+   "Filter",
+   "Type",
+   "From",
+   "To"
+  ],
+  "rows": [
+   "Transaction Type",
+   "Reference Number",
+   "Cust. or Vend. or Emp. ID",
+   "Job ID",
+   "Item ID",
+   "Transaction Amount",
+   "Account ID"
+  ],
+  "default": "every row set to All"
+ },
+ "defaults": {
+  "Date range": "This Period, From Dec 1, 2026 to Dec 31, 2026",
+  "result grid": "empty until Find is pressed"
+ },
+ "results": {
+  "columns": [
+   "Date",
+   "Type",
+   "Reference",
+   "ID",
+   "Name",
+   "Amount"
+  ]
+ },
+ "validation": {
+  "bad date": "Invalid date",
+  "no matches": "the grid stays empty"
+ },
+ "notes": "Figtree filters by type, reference, party, account and amount; the Job ID and Item ID rows are shown but not yet used because a journal row does not carry them",
+ "posting": "none; the window only searches"
+}

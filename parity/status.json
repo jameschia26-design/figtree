@@ -390,5 +390,13 @@
  "dlg:sppeachw.dll:110": {
   "status": "spec",
   "notes": "captured as p-262; the dialog's own window is not built (the date is set from the shell)"
+ },
+ "dlg:pawlegacy.dll:735": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/find_transactions.rs from capture p-261; searches the posted journal by date range, type, reference, party, account and amount"
+ },
+ "dlg:sppeachw.dll:735": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/find_transactions.rs from capture p-261; searches the posted journal by date range, type, reference, party, account and amount"
  }
 }
