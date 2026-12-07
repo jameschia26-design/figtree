@@ -48,7 +48,8 @@ pub mod memorized;
 pub mod modify_report;
 pub mod new_company;
 pub mod notice;
-pub mod open_company;
+pub mod open_archive;
+mod open_company;
 pub mod payroll_setup;
 pub mod purge_wizard;
 pub mod reconcile;
@@ -266,6 +267,7 @@ enum Body {
     AutoBackup(Box<auto_backup::AutoBackup>),
     JournalList(Box<journal_list::JournalList>),
     Archive(Box<archive::ArchiveWindow>),
+    OpenArchive(Box<open_archive::OpenArchive>),
     NewCompany(Box<new_company::NewCompany>),
     OpenCompany(Box<open_company::OpenCompany>),
     ReportOptions(Box<report_options::ReportOptions>),
@@ -481,6 +483,8 @@ pub struct Shell {
     windows: Vec<OpenWindow>,
     status: Status,
     db: figtree_store::CompanyDb,
+    /// The open company's own file, so the archive picker can look beside it.
+    company_file: Option<std::path::PathBuf>,
 }
 
 impl Default for Shell {
@@ -497,6 +501,7 @@ impl Default for Shell {
             exit_requested: false,
             company_open: true,
             pending_defaults: None,
+            company_file: None,
             catalogue: selector::ReportCatalogue::from_json(
                 &std::fs::read_to_string(spec_path("spec/reports.json")).unwrap_or_default(),
             ),
@@ -921,6 +926,7 @@ impl Shell {
                     Body::AutoBackup(window) => auto_backup::draw_auto_backup(ui, window),
                     Body::JournalList(list) => journal_list::draw_journal_list(ui, list),
                     Body::Archive(window) => archive::draw_archive(ui, window),
+                    Body::OpenArchive(window) => open_archive::draw_open_archive(ui, window),
                     Body::NewCompany(wizard) => new_company::draw_new_company(ui, wizard),
                     Body::OpenCompany(window) => open_company::draw_open_company(ui, window),
                     Body::ReportOptions(window) => report_options::draw_options(ui, window),
@@ -2478,6 +2484,7 @@ impl Shell {
                 );
                 self.status.message = format!("Opened {}", path.display());
                 self.db = db;
+                self.company_file = Some(path.clone());
                 self.company_open = true;
                 self.remember_company(&path);
                 for window in self.windows.iter_mut() {
@@ -3224,6 +3231,30 @@ impl Shell {
         self.windows[index].open = false;
         match follow_up {
             notice::FollowUp::PayrollSetup if yes => self.open_screen("Payroll Setup"),
+            notice::FollowUp::OpenArchive if yes => {
+                self.company_open = false;
+                let title = open_archive::TITLE.to_string();
+                if !self.windows.iter().any(|w| w.title == title && w.open) {
+                    let file = self.company_file.clone().unwrap_or_default();
+                    let current = file
+                        .file_stem()
+                        .and_then(|text| text.to_str())
+                        .unwrap_or_default()
+                        .to_string();
+                    let dir = file
+                        .parent()
+                        .map(|path| path.to_path_buf())
+                        .unwrap_or_else(|| std::path::PathBuf::from("."));
+                    self.windows.push(OpenWindow {
+                        title: title.clone(),
+                        body: Body::OpenArchive(Box::new(open_archive::OpenArchive::load(
+                            &dir, &current,
+                        ))),
+                        open: true,
+                    });
+                }
+                self.status.message = title;
+            }
             notice::FollowUp::Unsaved(target) => {
                 if yes {
                     self.save_draft(target);
@@ -4867,6 +4898,20 @@ impl Shell {
         self.status.message = format!("{} options saved", side.title());
     }
 
+    /// Presses OK on the open notice, for tests.
+    pub fn press_notice_ok_for_test(&mut self) {
+        let index = self
+            .windows
+            .iter()
+            .position(|window| matches!(&window.body, Body::Notice(_)));
+        if let Some(index) = index {
+            if let Body::Notice(notice) = &mut self.windows[index].body {
+                notice.ok_requested = true;
+            }
+            self.answer_notice(index);
+        }
+    }
+
     /// Whether the 1099 lower-limits tick is set, for tests.
     pub fn modify_lower_limits_for_test(&self) -> bool {
         self.windows
@@ -5572,6 +5617,24 @@ impl Shell {
                 });
             }
             self.status.message = title;
+            return;
+        }
+        if plain == "Open Archived Company" || plain == "Open Archived Company..." {
+            let title = "Figtree Accounting".to_string();
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                let notice = notice::Notice::new(
+                    "Figtree Accounting",
+                    "This will close the current company.",
+                    notice::FollowUp::OpenArchive,
+                )
+                .with_buttons_ok_cancel();
+                self.windows.push(OpenWindow {
+                    title,
+                    body: Body::Notice(Box::new(notice)),
+                    open: true,
+                });
+            }
+            self.status.message = "Open Archived Company".to_string();
             return;
         }
         if plain == "General Journal Entries" {

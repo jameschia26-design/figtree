@@ -9,6 +9,8 @@ pub enum FollowUp {
     PayrollSetup,
     /// The window index whose unsaved record is being asked about.
     Unsaved(usize),
+    /// Open Archived Company asked first whether the open company may close.
+    OpenArchive,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -28,6 +30,8 @@ pub struct Notice {
     /// The retired-service notice also carries a "do not show again" tick,
     /// except when it comes from a menu entry that is gone for good (p-334).
     pub show_tick: bool,
+    /// An OK with a Cancel beside it, as the close-company question shows.
+    pub cancel: bool,
 }
 
 impl Notice {
@@ -43,7 +47,17 @@ impl Notice {
             do_not_show: false,
             ok_only: false,
             show_tick: true,
+            cancel: false,
         }
+    }
+
+    /// The close-company question the archive picker asks first (File menu,
+    /// "This will close the current company.").
+    pub fn with_buttons_ok_cancel(mut self) -> Self {
+        self.ok_only = true;
+        self.cancel = true;
+        self.show_tick = true;
+        self
     }
 
     /// Closing a record that was typed but not saved (capture p-340).
@@ -117,6 +131,23 @@ pub fn draw_notice(ui: &mut egui::Ui, notice: &mut Notice) {
         );
         if ui.button("OK").clicked() {
             notice.ok_requested = true;
+        }
+        return;
+    }
+    if notice.ok_only {
+        ui.horizontal(|ui| {
+            if ui.button("OK").clicked() {
+                notice.ok_requested = true;
+            }
+            if notice.cancel && ui.button("Cancel").clicked() {
+                notice.no_requested = true;
+            }
+        });
+        if notice.cancel {
+            ui.checkbox(
+                &mut notice.do_not_show,
+                "Do not display this message again.",
+            );
         }
         return;
     }

@@ -1,0 +1,34 @@
+{
+ "id": "open-archived-company",
+ "window": "Open Archived Company",
+ "source": "capture p-365-open-archived-company.png",
+ "status": "built",
+ "captured": {
+  "title": "Open Archived Company",
+  "text": "Select an archive from the list.",
+  "toolbar": [
+   "Open"
+  ],
+  "columns": [
+   "Archive Name",
+   "Date Archived",
+   "Directory"
+  ],
+  "empty": "<No archived companies found.>",
+  "buttons": [
+   "OK",
+   "Close",
+   "Help"
+  ],
+  "before": "File > Open Archived Company asks \"This will close the current company.\" with OK, Cancel and a do-not-show tick"
+ },
+ "built_here": [
+  "the window with its columns, empty line and buttons",
+  "the close-company question first, as captured",
+  "the list is filled from the *.figtree copies beside the open company"
+ ],
+ "gaps": [
+  "opening an archive read-only is not built",
+  "the Open button and the do-not-show tick do nothing"
+ ]
+}

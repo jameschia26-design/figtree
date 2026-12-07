@@ -1,4 +1,8 @@
 {
+ "behaviour:File > Open Archived Company": {
+  "notes": "asks This will close the current company, then lists the archives; read-only opening is a gap",
+  "status": "built"
+ },
  "behaviour:Tasks > System > Post": {
   "notes": "greyed in the reference (capture 2026-12-07 Tasks > System submenu); the menu now greys it too, so nothing opens",
   "status": "built"
@@ -45,6 +49,10 @@
  },
  "cap:p-253-trial-balance-with-data.png": {
   "notes": "General Ledger Trial Balance with the fixture postings",
+  "status": "captured"
+ },
+ "cap:p-365-open-archived-company.png": {
+  "notes": "built: Open Archived Company, crates/figtree-app/src/open_archive.rs",
   "status": "captured"
  },
  "dialog:about": {
