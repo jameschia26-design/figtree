@@ -30,6 +30,26 @@
   ],
   [
    "12/5/26",
+   "9:11 AM",
+   "Not Available",
+   "Add",
+   "Maintain Chart of A...",
+   "3000",
+   "",
+   ""
+  ],
+  [
+   "12/5/26",
+   "9:16 AM",
+   "Not Available",
+   "Add",
+   "Maintain Chart of A...",
+   "3100",
+   "",
+   ""
+  ],
+  [
+   "12/5/26",
    "9:16 AM",
    "Not Available",
    "Add",
@@ -37,7 +57,38 @@
    "",
    "",
    "1,250.00"
+  ],
+  [
+   "12/5/26",
+   "10:53 PM",
+   "Not Available",
+   "Add",
+   "Maintain Chart of A...",
+   "(I)",
+   "",
+   ""
+  ],
+  [
+   "12/5/26",
+   "11:40 PM",
+   "Not Available",
+   "Add",
+   "Maintain Chart of A...",
+   "1100",
+   "",
+   ""
+  ],
+  [
+   "12/5/26",
+   "11:41 PM",
+   "Not Available",
+   "Add",
+   "Maintain Chart of A...",
+   "2100",
+   "",
+   ""
   ]
  ],
- "notes": "the user column prints Not Available when nobody is signed on; the amount appears only on transactions that carry one"
+ "notes": "the user column prints Not Available when nobody is signed on; the amount appears only on transactions that carry one",
+ "verified": "2026-12-07: header, filter line, columns and the seven rows checked against p-48; crates/figtree-reports/tests/fixture_golden.rs pins the same header and columns"
 }

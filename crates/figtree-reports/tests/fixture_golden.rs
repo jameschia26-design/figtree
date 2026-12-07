@@ -221,3 +221,53 @@ fn the_general_ledger_prints_the_captured_closing_balances() {
     assert!(text.contains("GJ1"), "{text}");
     assert!(text.contains("GJ3"), "{text}");
 }
+
+#[test]
+fn the_audit_trail_prints_the_captured_header_and_rows() {
+    use figtree_reports::{audit_trail, AuditLine};
+    let lines = vec![
+        AuditLine {
+            at: "12/05/26 9:10 AM".into(),
+            action: "Add".into(),
+            subject: "Maintain Chart of Accounts".into(),
+            detail: "1000".into(),
+        },
+        AuditLine {
+            at: "12/05/26 9:16 AM".into(),
+            action: "Add".into(),
+            subject: "General Journal Entry".into(),
+            detail: "1,250.00".into(),
+        },
+    ];
+    let page = audit_trail(
+        "SYNTHETIC PARITY FIXTURE",
+        "Dec 5, 2026",
+        "Dec 5, 2026",
+        &lines,
+    )
+    .render_text();
+    let text = page.lines.join("\n");
+    assert!(text.contains("Audit Trail Report"), "{text}");
+    assert!(
+        text.contains("For the Period From Dec 5, 2026 to Dec 5, 2026"),
+        "{text}"
+    );
+    assert!(
+        text.contains("Filter Criteria includes: 1) All Actions."),
+        "{text}"
+    );
+    for heading in [
+        "Date",
+        "Time",
+        "User Name",
+        "Action",
+        "Window Name",
+        "Transaction ID",
+        "Transaction Reference",
+        "Amount",
+    ] {
+        assert!(text.contains(heading), "missing {heading}: {text}");
+    }
+    assert!(text.contains("Not Available"), "{text}");
+    assert!(text.contains("9:10 AM"), "{text}");
+}

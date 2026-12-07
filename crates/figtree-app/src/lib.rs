@@ -7482,7 +7482,13 @@ impl Shell {
                 &self.payroll_journal_rows(),
             )),
             ReportKind::AuditTrail => {
-                let today = figtree_core::arap::Date::today().us_long();
+                let (year, month) = self
+                    .db
+                    .info()
+                    .map(|info| (info.current_year, info.current_month))
+                    .unwrap_or((2026, 12));
+                let dates = report_dates(year, month);
+                let (from_date, to_date) = (dates.2, dates.3);
                 let lines: Vec<figtree_reports::AuditLine> = self
                     .db
                     .audit_rows()
@@ -7496,7 +7502,7 @@ impl Shell {
                     })
                     .collect();
                 Ok(figtree_reports::audit_trail(
-                    &company, &today, &today, &lines,
+                    &company, &from_date, &to_date, &lines,
                 ))
             }
             ReportKind::CashRequirements => Ok(figtree_reports::lists::cash_requirements(
