@@ -1019,6 +1019,10 @@
   "notes": "capture p-524: uncleared checks with the total, on the account line the reference prints.",
   "status": "built"
  },
+ "report:Accounts Payable/1099 Vendor Report": {
+  "notes": "capture p-449: vendor, 1099 type, box and description, date, transaction and amount, with whether the reporting limit was met. A vendor with no 1099 type is left out, as the reference does; the box fields print blank until they are stored on the vendor; declared.",
+  "status": "built"
+ },
  "report:Accounts Payable/Aged Payables": {
   "notes": "window opens from the company's own documents; golden in spec/goldens",
   "status": "built"
@@ -1041,6 +1045,10 @@
  },
  "report:Accounts Payable/Purchase Journal": {
   "notes": "spec/goldens/purchase-journal.json; options window built in modify_report.rs from p-225 with the captured starting filters",
+  "status": "built"
+ },
+ "report:Accounts Payable/Purchase Order Journal": {
+  "notes": "capture p-457: each ordered line against its account, with the PO number, description and both amount columns, balanced by the payable and ordered by date.",
   "status": "built"
  },
  "report:Accounts Payable/Purchase Order Register": {
@@ -1347,9 +1355,17 @@
   "notes": "capture p-471: employee block, pay type, hours, pay amount, amount, gross, then the statutory columns. Figtree prints CPF employee, CPF employer, SDL, SHG employee and net pay in the reference's US tax columns, per the Singapore payroll rule.",
   "status": "built"
  },
+ "report:Payroll/Payroll Tax Report": {
+  "notes": "capture p-472 and p-474: until a tax is chosen in the report's options, the window answers with 'No tax was selected for the report.' in the reference's own words. Printing a chosen tax is still open because Singapore has no US tax codes to carry; declared.",
+  "status": "built"
+ },
  "report:Payroll/Quarterly Earnings Report": {
   "notes": "capture p-473: the earnings layout over the current quarter; Singapore statutory columns in place of the US taxes.",
   "status": "built"
+ },
+ "report:Payroll/Tax Liability Report": {
+  "notes": "capture p-475 lays the report out around the US 940 and 941 forms, social security and Medicare. Singapore replacement figures need a decision on which CPF, SDL and SHG lines take those slots, so the row stays a declared gap rather than a guessed layout.",
+  "status": "gap"
  },
  "report:Payroll/Vacation and Sick Time Report": {
   "notes": "capture p-476: heading and the empty message. Leave accrual is not stored yet, so the report is empty; declared limitation.",

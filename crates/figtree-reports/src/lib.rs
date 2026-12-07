@@ -11,6 +11,7 @@ use figtree_core::money::Cents;
 use figtree_core::period::Period;
 use serde::Deserialize;
 
+pub mod ap;
 pub mod daily;
 pub mod job;
 pub mod lists;

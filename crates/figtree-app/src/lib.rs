@@ -397,6 +397,9 @@ pub enum ReportKind {
     DepositsInTransit,
     OtherOutstandingItems,
     BankDepositReport,
+    PurchaseOrderJournal,
+    Vendor1099,
+    PayrollTaxReport,
     JobMasterFileList,
     JobRegister,
     JobLedger,
@@ -540,6 +543,9 @@ impl ReportKind {
             Self::PhaseList => "Phase List",
             Self::CostCodeList => "Cost Code List",
             Self::EmployeeList => "Employee List",
+            Self::PurchaseOrderJournal => "Purchase Order Journal",
+            Self::Vendor1099 => "1099 Vendor Report",
+            Self::PayrollTaxReport => "Payroll Tax Report",
             Self::JobMasterFileList => "Job Master File List",
             Self::JobRegister => "Job Register",
             Self::JobLedger => "Job Ledger",
@@ -638,6 +644,12 @@ impl ReportKind {
             Some(Self::ItemMasterList)
         } else if l == "item list" {
             Some(Self::ItemList)
+        } else if l == "purchase order journal" {
+            Some(Self::PurchaseOrderJournal)
+        } else if l.contains("1099 vendor report") {
+            Some(Self::Vendor1099)
+        } else if l == "payroll tax report" {
+            Some(Self::PayrollTaxReport)
         } else if l == "job master file list" {
             Some(Self::JobMasterFileList)
         } else if l == "job register" {
@@ -4204,6 +4216,18 @@ impl Shell {
     }
 
     /// True when the open notice carries the "do not show again" tick.
+    /// The words on the notice with that title, for tests.
+    pub fn notice_text_for_test(&self, title: &str) -> String {
+        self.windows
+            .iter()
+            .find(|window| window.title == title)
+            .map(|window| match &window.body {
+                Body::Notice(notice) => notice.text.clone(),
+                _ => String::new(),
+            })
+            .unwrap_or_default()
+    }
+
     pub fn notice_has_tick_for_test(&self) -> bool {
         self.windows.iter().any(|window| match &window.body {
             Body::Notice(notice) => notice.retired && notice.show_tick,
@@ -8639,6 +8663,25 @@ impl Shell {
     }
 
     fn open_report(&mut self, kind: ReportKind) {
+        // The reference refuses this report until a tax is chosen in its options
+        // window (capture p-472), so Figtree says the same words.
+        if matches!(kind, ReportKind::PayrollTaxReport) {
+            self.windows.push(OpenWindow {
+                title: "Payroll Tax Report".to_string(),
+                body: Body::Notice(Box::new(
+                    notice::Notice::new(
+                        "Figtree Accounting",
+                        "No tax was selected for the report.",
+                        notice::FollowUp::None,
+                    )
+                    .with_buttons_ok_cancel()
+                    .without_cancel(),
+                )),
+                open: true,
+            });
+            self.status.message = "Payroll Tax Report".to_string();
+            return;
+        }
         let chart = self.db.chart().unwrap_or_default();
         let entries = self.db.journals().unwrap_or_default();
         let info = self.db.info().ok();
@@ -9732,6 +9775,121 @@ impl Shell {
                 ))
             }
 
+            // The payroll tax report is answered by its own notice before this
+            // point, so this arm is never printed.
+            ReportKind::PayrollTaxReport => unreachable!("payroll tax report shows a notice"),
+            ReportKind::PurchaseOrderJournal | ReportKind::Vendor1099 => {
+                let parties = self.db.parties().unwrap_or_default();
+                let documents = self.db.documents().unwrap_or_default();
+                Ok(if matches!(kind, ReportKind::PurchaseOrderJournal) {
+                    let window = orders::OrdersWindow::load(&self.db);
+                    let mut rows = Vec::new();
+                    for order in window
+                        .orders
+                        .iter()
+                        .filter(|order| order.kind == orders::OrderKind::PurchaseOrder)
+                    {
+                        let date = order.date.clone();
+                        let in_period = figtree_core::arap::Date::parse(&date)
+                            .map(|date| date.year == year && date.month == month)
+                            .unwrap_or(false);
+                        if !in_period {
+                            continue;
+                        }
+                        for line in &order.lines {
+                            if line.account.trim().is_empty() {
+                                continue;
+                            }
+                            let description = chart
+                                .accounts()
+                                .iter()
+                                .find(|a| a.number == line.account)
+                                .map(|a| a.description.clone())
+                                .unwrap_or_default();
+                            rows.push(figtree_reports::ap::PoLine {
+                                date: date.clone(),
+                                account: line.account.clone(),
+                                account_description: description,
+                                po_number: order.number.clone(),
+                                description: line.description.clone(),
+                                debit: line_amount(line),
+                                credit: figtree_core::money::Cents::ZERO,
+                            });
+                        }
+                        let total: figtree_core::money::Cents = order
+                            .lines
+                            .iter()
+                            .filter(|line| !line.account.trim().is_empty())
+                            .fold(figtree_core::money::Cents::ZERO, |sum, line| {
+                                sum + line_amount(line)
+                            });
+                        if total > figtree_core::money::Cents::ZERO {
+                            rows.push(figtree_reports::ap::PoLine {
+                                date: date.clone(),
+                                account: if order.ap_account.trim().is_empty() {
+                                    invoice::posting_accounts(&chart)
+                                        .map(|accounts| accounts.accounts_payable)
+                                        .unwrap_or_default()
+                                } else {
+                                    order.ap_account.clone()
+                                },
+                                account_description: String::new(),
+                                po_number: order.number.clone(),
+                                description: String::new(),
+                                debit: figtree_core::money::Cents::ZERO,
+                                credit: total,
+                            });
+                        }
+                    }
+                    figtree_reports::ap::purchase_order_journal(&company, &for_period, &rows)
+                } else {
+                let limit = figtree_core::money::Cents::from_str_amount(
+                    &self
+                        .db
+                        .setting("report.1099.lower_limit")
+                        .ok()
+                        .flatten()
+                        .unwrap_or_else(|| "600.00".to_string()),
+                )
+                .unwrap_or(figtree_core::money::Cents::ZERO);
+                let mut rows = Vec::new();
+                for document in &documents {
+                    if document.kind != figtree_store::subledger::DocumentKind::Bill {
+                        continue;
+                    }
+                    let date = document.document.date;
+                    if date.year != year {
+                        continue;
+                    }
+                    let Some(party) = parties
+                        .iter()
+                        .find(|party| party.party.id == document.document.party)
+                    else {
+                        continue;
+                    };
+                    let fields = self.db.party_fields(party.party.id).unwrap_or_default();
+                    let kind_text = fields.get("1099 Type:").cloned().unwrap_or_default();
+                    if kind_text.trim().is_empty() {
+                        continue;
+                    }
+                    rows.push(figtree_reports::ap::VendorPayment {
+                        vendor_id: self.party_code(party, true),
+                        vendor: party.party.name.clone(),
+                        kind: kind_text,
+                        box_number: fields.get("1099 Box:").cloned().unwrap_or_default(),
+                        box_description: fields
+                            .get("1099 Box Description:")
+                            .cloned()
+                            .unwrap_or_default(),
+                        date: document.document.date.us_short(),
+                        transaction: document.number.clone(),
+                        amount: document.document.amount,
+                        limit,
+                    });
+                }
+                figtree_reports::ap::vendor_1099(&company, i64::from(year), &rows)
+                })
+            }
             ReportKind::JobMasterFileList
             | ReportKind::JobRegister
             | ReportKind::JobLedger
@@ -10892,6 +11050,14 @@ fn quantity_thousandths(text: &str) -> i64 {
         fraction.push('0');
     }
     whole * 1000 + fraction.parse::<i64>().unwrap_or(0)
+}
+
+/// One ordered line's amount, as the grid prints it.
+fn line_amount(line: &orders::OrderLine) -> figtree_core::money::Cents {
+    let quantity: i64 = line.quantity.trim().parse().unwrap_or(0);
+    let price = figtree_core::money::Cents::from_str_amount(line.unit_price.trim())
+        .unwrap_or(figtree_core::money::Cents::ZERO);
+    price.times(quantity)
 }
 
 /// Keyboard mnemonic: the first letter of the menu label, as `Alt+F` opens File.
