@@ -252,10 +252,8 @@ pub fn draw_select_for_po(ui: &mut egui::Ui, filter: &mut PoFilter) {
         draw_po_list(ui, filter);
         return;
     }
-    if filter.message.is_some() {
-        if ui.button("Back to the filter").clicked() {
-            filter.stage = 0;
-        }
+    if filter.message.is_some() && ui.button("Back to the filter").clicked() {
+        filter.stage = 0;
     }
     ui.group(|ui| {
         ui.label("Select items with");
