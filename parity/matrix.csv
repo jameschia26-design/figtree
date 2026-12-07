@@ -1164,10 +1164,10 @@ report:Accounts Receivable/Cash Receipts Journal,report,vm,Accounts Receivable,C
 report:Accounts Receivable/Contact List,report,vm,Accounts Receivable,Contact List,built,"party_list from lists.rs; layout help-derived, columns and filter line recorded in spec/goldens/master-file-lists.json"
 report:Accounts Receivable/Customer Ledgers,report,vm,Accounts Receivable,Customer Ledgers,built,spec/goldens/customer-ledgers-with-invoice.json; type code SJ for sales invoices
 report:Accounts Receivable/Customer List,report,vm,Accounts Receivable,Customer List,built,spec/goldens/customer-list.json; party_list with the customers-only filter
-report:Accounts Receivable/Customer Management Detail,report,vm,Accounts Receivable,Customer Management Detail,spec,Invoices that are due with customer credit and balance information.
+report:Accounts Receivable/Customer Management Detail,report,vm,Accounts Receivable,Customer Management Detail,built,"capture p-437: customer, credit limit, current balance, invoice, due date, amount remaining and 'Unpaid' in the days column, with the report total."
 report:Accounts Receivable/Customer Master File List,report,vm,Accounts Receivable,Customer Master File List,built,"party_list from lists.rs; layout help-derived, columns and filter line recorded in spec/goldens/master-file-lists.json"
 report:Accounts Receivable/Customer Sales History,report,vm,Accounts Receivable,Customer Sales History,spec,"Sales history for each customer, including cash sales (receipts)."
-report:Accounts Receivable/Customer Transaction History,report,vm,Accounts Receivable,Customer Transaction History,spec,"Invoices and related transactions, by customer."
+report:Accounts Receivable/Customer Transaction History,report,vm,Accounts Receivable,Customer Transaction History,built,"capture p-440: party, invoice number, transaction, transaction number, date, amount, a sub total per party and the report total."
 report:Accounts Receivable/Invoice Register,report,vm,Accounts Receivable,Invoice Register,built,spec/goldens/invoice-register.json; footer is Total not Report Total
 report:Accounts Receivable/Items Sold to Customers,report,vm,Accounts Receivable,Items Sold to Customers,spec,"Quantity, amount, cost of sales, gross profit, and gross margin of items sold to"
 report:Accounts Receivable/Picklist Report,report,vm,Accounts Receivable,Picklist Report,spec,Items on open sales orders and proposals. Used to pull items to fulfill a sales 
@@ -1189,9 +1189,9 @@ report:Accounts Payable/Purchase Order Register,report,vm,Accounts Payable,Purch
 report:Accounts Payable/Purchase Order Report,report,vm,Accounts Payable,Purchase Order Report,spec,"Purchase order information including quantity ordered, quantity received, and qu"
 report:Accounts Payable/Vendor Ledgers,report,vm,Accounts Payable,Vendor Ledgers,built,window opens from the company's own documents; golden in spec/goldens
 report:Accounts Payable/Vendor List,report,vm,Accounts Payable,Vendor List,built,spec/goldens/vendor-list.json; figtree_reports::lists::vendor_list
-report:Accounts Payable/Vendor Management Detail,report,vm,Accounts Payable,Vendor Management Detail,spec,Invoices that are due with vendor terms and balance information.
+report:Accounts Payable/Vendor Management Detail,report,vm,Accounts Payable,Vendor Management Detail,built,"capture p-494: vendor, current balance, invoice, terms, due date, net to pay and the days column, with the report total."
 report:Accounts Payable/Vendor Master File List,report,vm,Accounts Payable,Vendor Master File List,built,"party_list from lists.rs; layout help-derived, columns and filter line recorded in spec/goldens/master-file-lists.json"
-report:Accounts Payable/Vendor Transaction History,report,vm,Accounts Payable,Vendor Transaction History,spec,Purchases by vendor with detail invoice information.
+report:Accounts Payable/Vendor Transaction History,report,vm,Accounts Payable,Vendor Transaction History,built,capture p-496: the same layout for vendor bills.
 report:Payroll/Current Earnings Report,report,vm,Payroll,Current Earnings Report,spec,"Detailed payroll check information for the current period, by employee."
 report:Payroll/Employee Compensation Report,report,vm,Payroll,Employee Compensation Report,spec,"Raise dates, amounts, and percentages in detail, by employee. Print in landscape"
 report:Payroll/Employee List,report,vm,Payroll,Employee List,built,text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json

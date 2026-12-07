@@ -357,6 +357,10 @@ pub enum ReportKind {
     AccountVariance,
     AccountVarianceDual,
     TransactionDetail,
+    CustomerManagementDetail,
+    VendorManagementDetail,
+    CustomerTransactionHistory,
+    VendorTransactionHistory,
     StatementChanges,
     CashFlow,
     GlAccountSummary,
@@ -415,6 +419,10 @@ impl ReportKind {
             Self::AccountVariance => "Account Variance",
             Self::AccountVarianceDual => "Account Variance - Dual Budgets",
             Self::TransactionDetail => "Transaction Detail Report",
+            Self::CustomerManagementDetail => "Customer Management Detail",
+            Self::VendorManagementDetail => "Vendor Management Detail",
+            Self::CustomerTransactionHistory => "Customer Transaction History",
+            Self::VendorTransactionHistory => "Vendor Transaction History",
             Self::StatementChanges => "Statement of Changes in Financial Position",
             Self::CashFlow => "Cash Flow",
             Self::GlAccountSummary => "GL Account Summary",
@@ -469,6 +477,10 @@ impl ReportKind {
             "account variance" => return Some(Self::AccountVariance),
             "account variance-dual budgets" => return Some(Self::AccountVarianceDual),
             "transaction detail report" => return Some(Self::TransactionDetail),
+            "customer management detail" => return Some(Self::CustomerManagementDetail),
+            "vendor management detail" => return Some(Self::VendorManagementDetail),
+            "customer transaction history" => return Some(Self::CustomerTransactionHistory),
+            "vendor transaction history" => return Some(Self::VendorTransactionHistory),
             "stmnt changes" => return Some(Self::StatementChanges),
             "cash flow" => return Some(Self::CashFlow),
             "gl account summary" => return Some(Self::GlAccountSummary),
@@ -7996,6 +8008,89 @@ impl Shell {
             .collect()
     }
 
+    /// Open documents per party, for the Management Detail reports (p-437, p-494).
+    fn management_rows(&self, vendor: bool) -> Vec<figtree_reports::lists::ManagementRow> {
+        let parties = self.db.parties().unwrap_or_default();
+        let documents = self.db.documents().unwrap_or_default();
+        let mut rows = Vec::new();
+        for party in parties
+            .iter()
+            .filter(|p| (p.kind == figtree_store::subledger::PartyKind::Vendor) == vendor)
+        {
+            let id = self.party_code(party, vendor);
+            let fields = self.db.party_fields(party.party.id).unwrap_or_default();
+            let field = |name: &str| fields.get(name).cloned().unwrap_or_default();
+            let extra = if vendor {
+                field("Account No")
+            } else {
+                field("Telephone 1")
+            };
+            let mut mine: Vec<_> = documents
+                .iter()
+                .filter(|d| d.document.party == party.party.id)
+                .collect();
+            mine.sort_by(|a, b| a.document.date.cmp(&b.document.date));
+            if mine.is_empty() {
+                rows.push(figtree_reports::lists::ManagementRow {
+                    id: id.clone(),
+                    name: party.party.name.clone(),
+                    extra: extra.clone(),
+                    balance: party.party.open_balance,
+                    credit_limit: party.party.credit_limit,
+                    number: String::new(),
+                    terms: String::new(),
+                    due: String::new(),
+                    remaining: figtree_core::money::Cents::ZERO,
+                });
+            }
+            for document in mine {
+                let remaining = document.document.amount - document.document.paid;
+                rows.push(figtree_reports::lists::ManagementRow {
+                    id: id.clone(),
+                    name: party.party.name.clone(),
+                    extra: extra.clone(),
+                    balance: party.party.open_balance,
+                    credit_limit: party.party.credit_limit,
+                    number: document.number.clone(),
+                    terms: format!("Net {} Days", document.terms.net_days),
+                    due: document.document.due_date.us_short(),
+                    remaining,
+                });
+            }
+        }
+        rows
+    }
+
+    /// One line per open document, for the Transaction History reports.
+    fn history_rows(&self, vendor: bool) -> Vec<figtree_reports::lists::HistoryRow> {
+        let parties = self.db.parties().unwrap_or_default();
+        let documents = self.db.documents().unwrap_or_default();
+        let mut rows = Vec::new();
+        for party in parties
+            .iter()
+            .filter(|p| (p.kind == figtree_store::subledger::PartyKind::Vendor) == vendor)
+        {
+            let id = self.party_code(party, vendor);
+            let mut mine: Vec<_> = documents
+                .iter()
+                .filter(|d| d.document.party == party.party.id)
+                .collect();
+            mine.sort_by(|a, b| a.document.date.cmp(&b.document.date));
+            for document in mine {
+                rows.push(figtree_reports::lists::HistoryRow {
+                    id: id.clone(),
+                    name: party.party.name.clone(),
+                    number: document.number.clone(),
+                    transaction: if vendor { "Bill" } else { "Invoice" }.to_string(),
+                    trans_no: document.number.clone(),
+                    date: document.document.date.us_short(),
+                    amount: document.document.amount - document.document.paid,
+                });
+            }
+        }
+        rows
+    }
+
     /// Unpaid bills, for the Cash Requirements report.
     fn cash_requirement_rows(&self) -> Vec<figtree_reports::lists::CashRequirementRow> {
         let parties = self.db.parties().unwrap_or_default();
@@ -8241,6 +8336,24 @@ impl Shell {
                     &entries,
                     year,
                     &monthly,
+                ))
+            }
+            ReportKind::CustomerManagementDetail | ReportKind::VendorManagementDetail => {
+                let vendor = matches!(kind, ReportKind::VendorManagementDetail);
+                Ok(figtree_reports::lists::management_detail(
+                    &company,
+                    &for_period,
+                    !vendor,
+                    &self.management_rows(vendor),
+                ))
+            }
+            ReportKind::CustomerTransactionHistory | ReportKind::VendorTransactionHistory => {
+                let vendor = matches!(kind, ReportKind::VendorTransactionHistory);
+                Ok(figtree_reports::lists::transaction_history(
+                    &company,
+                    &for_period,
+                    !vendor,
+                    &self.history_rows(vendor),
                 ))
             }
             ReportKind::TransactionDetail => Ok(figtree_reports::transaction_detail(

@@ -1031,8 +1031,16 @@
   "notes": "spec/goldens/vendor-list.json; figtree_reports::lists::vendor_list",
   "status": "built"
  },
+ "report:Accounts Payable/Vendor Management Detail": {
+  "notes": "capture p-494: vendor, current balance, invoice, terms, due date, net to pay and the days column, with the report total.",
+  "status": "built"
+ },
  "report:Accounts Payable/Vendor Master File List": {
   "notes": "party_list from lists.rs; layout help-derived, columns and filter line recorded in spec/goldens/master-file-lists.json",
+  "status": "built"
+ },
+ "report:Accounts Payable/Vendor Transaction History": {
+  "notes": "capture p-496: the same layout for vendor bills.",
   "status": "built"
  },
  "report:Accounts Receivable/Aged Receivables": {
@@ -1055,8 +1063,16 @@
   "notes": "spec/goldens/customer-list.json; party_list with the customers-only filter",
   "status": "built"
  },
+ "report:Accounts Receivable/Customer Management Detail": {
+  "notes": "capture p-437: customer, credit limit, current balance, invoice, due date, amount remaining and 'Unpaid' in the days column, with the report total.",
+  "status": "built"
+ },
  "report:Accounts Receivable/Customer Master File List": {
   "notes": "party_list from lists.rs; layout help-derived, columns and filter line recorded in spec/goldens/master-file-lists.json",
+  "status": "built"
+ },
+ "report:Accounts Receivable/Customer Transaction History": {
+  "notes": "capture p-440: party, invoice number, transaction, transaction number, date, amount, a sub total per party and the report total.",
   "status": "built"
  },
  "report:Accounts Receivable/Invoice Register": {

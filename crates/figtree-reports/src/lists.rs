@@ -4,7 +4,7 @@
 //! line, while Cash Requirements is dated "As of" and repeats a second header
 //! row holding "Vendor" under "Vendor ID".
 
-use crate::{money_cell, money_column, Align, Cell, Report};
+use crate::{money_cell, money_column, Align, Cell, Column, Report};
 use figtree_core::money::Cents;
 
 /// One row of the Vendor List or the Customer List.
@@ -538,4 +538,229 @@ pub fn cash_account_register(
         Cell::text(""),
     ]);
     out
+}
+
+/// One open document on a Management Detail report (captures p-437, p-494).
+pub struct ManagementRow {
+    pub id: String,
+    pub name: String,
+    pub extra: String,
+    pub balance: Cents,
+    pub credit_limit: Option<Cents>,
+    pub number: String,
+    pub terms: String,
+    pub due: String,
+    pub remaining: Cents,
+}
+
+/// `Vendor Management Detail` or `Customer Management Detail`: the parties with
+/// their open documents and the remaining amount of each.
+pub fn management_detail(
+    company: &str,
+    period: &str,
+    customer: bool,
+    rows: &[ManagementRow],
+) -> Report {
+    let mut columns = vec![Column {
+        title: String::new(),
+        width: 24,
+        align: Align::Left,
+        money: false,
+    }];
+    let mut push = |title: &str, width: usize, money: bool| {
+        columns.push(Column {
+            title: title.to_string(),
+            width,
+            align: if money { Align::Right } else { Align::Left },
+            money,
+        });
+    };
+    if customer {
+        push("Credit Limit", 12, true);
+        push("Current Balance", 15, true);
+    } else {
+        push("Current Balance", 15, true);
+    }
+    push("Invoice No.", 12, false);
+    if customer {
+        push("Date Due", 11, false);
+    } else {
+        push("Terms", 14, false);
+        push("Date Due", 11, false);
+    }
+    push(
+        if customer {
+            "Amount Remaining"
+        } else {
+            "Net to Pay"
+        },
+        16,
+        true,
+    );
+    push("Days to Pay", 12, false);
+    let (title, filtered) = if customer {
+        (
+            "Customer Management Detail",
+            "Filter Criteria includes: Report order is by Customer ID. Report is printed in Summary Format.",
+        )
+    } else {
+        (
+            "Vendor Management Detail",
+            "Filter Criteria includes: Report order is by Vendor ID. Report is printed in Summary Format.",
+        )
+    };
+    let mut report = Report::new(
+        vec![company.to_string(), title.into(), period.to_string()],
+        columns,
+    );
+    report.titles.push(filtered.to_string());
+    let mut total = Cents::ZERO;
+    let mut last_id = String::new();
+    for row in rows {
+        if row.id != last_id {
+            report.row(vec![Cell::text(format!("{}", row.id))]);
+            last_id = row.id.clone();
+        }
+        let mut cells = vec![Cell::text(format!(
+            "{}  {}\n{}",
+            row.id, row.name, row.extra
+        ))];
+        if customer {
+            cells.push(Cell::amount(row.credit_limit.unwrap_or(Cents::ZERO)));
+            cells.push(Cell::amount(row.balance));
+        } else {
+            cells.push(Cell::amount(row.balance));
+        }
+        cells.push(Cell::text(row.number.clone()));
+        if !customer {
+            cells.push(Cell::text(row.terms.clone()));
+        }
+        cells.push(Cell::text(row.due.clone()));
+        cells.push(Cell::amount(row.remaining));
+        cells.push(Cell::text(if row.remaining.is_zero() {
+            "0".to_string()
+        } else {
+            "Unpaid".to_string()
+        }));
+        total += row.remaining;
+        report.row(cells);
+    }
+    report.total(vec![
+        Cell::text("Report Total"),
+        Cell::text(""),
+        Cell::text(""),
+        Cell::text(""),
+        Cell::amount(total),
+    ]);
+    report
+}
+
+/// One document line on a Transaction History report (captures p-440, p-496).
+pub struct HistoryRow {
+    pub id: String,
+    pub name: String,
+    pub number: String,
+    pub transaction: String,
+    pub trans_no: String,
+    pub date: String,
+    pub amount: Cents,
+}
+
+/// `Vendor Transaction History` or `Customer Transaction History`: each party
+/// followed by its transactions and a party sub total, then the report total.
+pub fn transaction_history(
+    company: &str,
+    period: &str,
+    customer: bool,
+    rows: &[HistoryRow],
+) -> Report {
+    let columns = vec![
+        Column {
+            title: String::new(),
+            width: 22,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Invoice No.".into(),
+            width: 12,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Transaction".into(),
+            width: 12,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Trans No.".into(),
+            width: 12,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Date".into(),
+            width: 11,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Amount".into(),
+            width: 13,
+            align: Align::Right,
+            money: true,
+        },
+    ];
+    let (title, filtered) = if customer {
+        (
+            "Customer Transaction History",
+            "Filter Criteria includes: Report order is by Customer ID. Report is printed in Detail Format.",
+        )
+    } else {
+        (
+            "Vendor Transaction History",
+            "Filter Criteria includes: Report order is by Vendor ID. Report is printed in Detail Format.",
+        )
+    };
+    let mut report = Report::new(
+        vec![company.to_string(), title.into(), period.to_string()],
+        columns,
+    );
+    report.titles.push(filtered.to_string());
+    let mut total = Cents::ZERO;
+    let mut party_total = Cents::ZERO;
+    let mut current = String::new();
+    let mut party_name = String::new();
+    for row in rows {
+        if row.id != current {
+            if !current.is_empty() {
+                report.subtotal(vec![Cell::text(""), Cell::amount(party_total)]);
+                report.row(Vec::new());
+            }
+            current = row.id.clone();
+            party_name = row.name.clone();
+            party_total = Cents::ZERO;
+            report.row(vec![
+                Cell::text(format!("{}  {}", row.id, row.name)),
+                Cell::text(String::new()),
+            ]);
+        }
+        let _ = &party_name;
+        party_total += row.amount;
+        total += row.amount;
+        report.row(vec![
+            Cell::text(String::new()),
+            Cell::text(row.number.clone()),
+            Cell::text(row.transaction.clone()),
+            Cell::text(row.trans_no.clone()),
+            Cell::text(row.date.clone()),
+            Cell::amount(row.amount),
+        ]);
+    }
+    if !current.is_empty() {
+        report.subtotal(vec![Cell::text(""), Cell::amount(party_total)]);
+    }
+    report.total(vec![Cell::text("Report Total"), Cell::amount(total)]);
+    report
 }

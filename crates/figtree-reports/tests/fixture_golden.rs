@@ -988,3 +988,85 @@ fn the_transaction_detail_prints_one_line_per_posted_transaction() {
         .count();
     assert_eq!(lines, posted);
 }
+
+/// Capture p-437: the customer's documents with the remaining amount and the
+/// report total.
+#[test]
+fn the_management_detail_prints_the_captured_columns_and_total() {
+    let rows = vec![
+        figtree_reports::lists::ManagementRow {
+            id: "SYN-C1".into(),
+            name: "Synthetic Customer".into(),
+            extra: "555-0100".into(),
+            balance: amount("2,500.00"),
+            credit_limit: Some(amount("5,000.00")),
+            number: "INV-1".into(),
+            terms: "Net 30 Days".into(),
+            due: "1/5/27".into(),
+            remaining: amount("1,000.00"),
+        },
+        figtree_reports::lists::ManagementRow {
+            id: "SYN-C1".into(),
+            name: "Synthetic Customer".into(),
+            extra: "555-0100".into(),
+            balance: amount("2,500.00"),
+            credit_limit: Some(amount("5,000.00")),
+            number: "INV-2".into(),
+            terms: "Net 30 Days".into(),
+            due: "2/5/27".into(),
+            remaining: amount("1,500.00"),
+        },
+    ];
+    let report = figtree_reports::lists::management_detail(
+        "SYNTHETIC PARITY FIXTURE",
+        "For the Period From Dec 1, 2026 to Dec 31, 2026",
+        true,
+        &rows,
+    );
+    let text = report.render_text().lines.join("\n");
+    for title in [
+        "Customer Management Detail",
+        "Credit Limit",
+        "Current Balance",
+        "Invoice No.",
+        "Date Due",
+        "Amount Remaining",
+        "Days to Pay",
+    ] {
+        assert!(text.contains(title), "{title} missing:\n{text}");
+    }
+    assert!(text.contains("2,500.00"), "{text}");
+    assert!(text.contains("Unpaid"), "{text}");
+}
+
+/// Capture p-440: a party line, its transactions, a sub total and the report
+/// total.
+#[test]
+fn the_transaction_history_prints_a_sub_total_per_party_and_a_report_total() {
+    let rows = vec![figtree_reports::lists::HistoryRow {
+        id: "SYN-C1".into(),
+        name: "Synthetic Customer".into(),
+        number: "INV-1".into(),
+        transaction: "Invoice".into(),
+        trans_no: "INV-1".into(),
+        date: "12/6/26".into(),
+        amount: amount("1,000.00"),
+    }];
+    let report = figtree_reports::lists::transaction_history(
+        "SYNTHETIC PARITY FIXTURE",
+        "For the Period From Dec 1, 2026 to Dec 31, 2026",
+        true,
+        &rows,
+    );
+    let text = report.render_text().lines.join("\n");
+    for title in [
+        "Customer Transaction History",
+        "Transaction",
+        "Trans No.",
+        "Report Total",
+    ] {
+        assert!(text.contains(title), "{title} missing:\n{text}");
+    }
+    assert!(text.contains("SYN-C1"), "{text}");
+    assert!(text.matches("1,000.00").count() >= 2, "{text}");
+}
