@@ -413,7 +413,7 @@ pub fn draw_wizard(ui: &mut egui::Ui, wizard: &mut Wizard) {
                 // Information (capture p-396).
                 if index == 2 && wizard.step == 2 {
                     ui.indent("company-information-children", |ui| {
-                        ui.selectable_label(wizard.company_child, "Pay Types");
+                        let _ = ui.selectable_label(wizard.company_child, "Pay Types");
                     });
                 }
             }
