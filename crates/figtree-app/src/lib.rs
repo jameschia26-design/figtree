@@ -23,6 +23,7 @@ pub mod job_costs;
 pub mod jobs;
 pub mod orders;
 pub mod party_defaults;
+pub mod payroll_formulas;
 pub mod payroll_run;
 
 /// The reference's own sentence when payroll is not set up yet.
@@ -243,6 +244,7 @@ enum Body {
     Assemblies(Box<assemblies::AssemblyForm>),
     SelectForPo(Box<select_for_po::PoFilter>),
     Phases(Box<job_costs::PhasesWindow>),
+    PayrollFormulas(Box<payroll_formulas::FormulasWindow>),
     CostCodes(Box<job_costs::CostCodesWindow>),
 }
 
@@ -850,6 +852,7 @@ impl Shell {
                     Body::Assemblies(form) => assemblies::draw_assemblies(ui, form),
                     Body::SelectForPo(filter) => select_for_po::draw_select_for_po(ui, filter),
                     Body::Phases(window) => job_costs::draw_phases(ui, window),
+                    Body::PayrollFormulas(window) => payroll_formulas::draw_formulas(ui, window),
                     Body::CostCodes(window) => job_costs::draw_cost_codes(ui, window),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
@@ -1663,6 +1666,13 @@ impl Shell {
             Body::GlDefaults(defaults) => defaults.save_requested,
             _ => false,
         });
+        let formula_save = self.windows.iter().position(|window| match &window.body {
+            Body::PayrollFormulas(window) => window.save_requested,
+            _ => false,
+        });
+        if let Some(index) = formula_save {
+            self.save_payroll_formula(index);
+        }
         let phase_save = self.windows.iter().position(|window| match &window.body {
             Body::Phases(window) => window.save_requested,
             _ => false,
@@ -2094,6 +2104,43 @@ impl Shell {
             }
         }
         String::new()
+    }
+
+    /// Types a formula and saves it, for tests. Returns the refusal, if any.
+    pub fn save_payroll_formula_for_test(&mut self, id: &str, name: &str, formula: &str) -> String {
+        let index = self
+            .windows
+            .iter()
+            .position(|window| matches!(&window.body, Body::PayrollFormulas(_)));
+        let Some(index) = index else {
+            return "no window".to_string();
+        };
+        if let Body::PayrollFormulas(window) = &mut self.windows[index].body {
+            window.draft.id = id.to_string();
+            window.draft.name = name.to_string();
+            window.draft.formula = formula.to_string();
+            window.save_requested = true;
+            window.message = None;
+        }
+        self.save_payroll_formula(index);
+        match &self.windows[index].body {
+            Body::PayrollFormulas(window) => window.message.clone().unwrap_or_default(),
+            _ => "no window".to_string(),
+        }
+    }
+
+    /// Saves the payroll formula window, reporting any refusal on it.
+    pub fn save_payroll_formula(&mut self, index: usize) {
+        let message = match &mut self.windows[index].body {
+            Body::PayrollFormulas(window) => {
+                window.save_requested = false;
+                window.save(&self.db).err()
+            }
+            _ => None,
+        };
+        if let Body::PayrollFormulas(window) = &mut self.windows[index].body {
+            window.message = message;
+        }
     }
 
     /// Saves the phase window, reporting any refusal on it.
@@ -4559,6 +4606,20 @@ impl Shell {
                 });
             }
             self.status.message = format!("{plain}: not available");
+            return;
+        }
+        if plain == "Set Up Formulas Manually" {
+            let title = "User-Maintained Payroll Formulas".to_string();
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                self.windows.push(OpenWindow {
+                    title: title.clone(),
+                    body: Body::PayrollFormulas(Box::new(payroll_formulas::FormulasWindow::load(
+                        &self.db,
+                    ))),
+                    open: true,
+                });
+            }
+            self.status.message = title;
             return;
         }
         if plain == "Phases" || plain == "Phases..." {
