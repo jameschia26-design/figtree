@@ -183,6 +183,8 @@ pub struct InvoiceForm {
     pub paid: String,
     pub error: Option<String>,
     pub save_requested: bool,
+    /// The List button was pressed; the shell opens the matching list window.
+    pub list_requested: bool,
     pub close_requested: bool,
 }
 
@@ -216,6 +218,7 @@ impl InvoiceForm {
             paid: String::new(),
             error: None,
             save_requested: false,
+            list_requested: false,
             close_requested: false,
         }
     }
@@ -281,6 +284,7 @@ pub fn draw_invoice(ui: &mut egui::Ui, form: &mut InvoiceForm) {
                     "Close" => form.close_requested = true,
                     "Save" => form.save_requested = true,
                     "New" => *form = InvoiceForm::new(form.kind),
+                    "List" => form.list_requested = true,
                     _ => {}
                 }
             }

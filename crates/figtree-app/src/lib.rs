@@ -33,6 +33,7 @@ pub mod item_prices;
 pub mod job_costs;
 pub mod jobs;
 pub mod journal_list;
+pub mod lists_window;
 pub mod orders;
 pub mod party_defaults;
 pub mod payroll_formulas;
@@ -222,6 +223,7 @@ enum Body {
     Settlement(Box<settlement::SettlementForm>),
     CashPrompt(Box<settlement::CashPrompt>),
     Register(Box<register::RegisterView>),
+    ListWindow(Box<lists_window::ListWindow>),
     Reconcile(Box<reconcile::ReconcileView>),
     Budget(Box<budgets::BudgetWindow>),
     CompanyInfo(Box<company_info::CompanyInfoForm>),
@@ -1321,6 +1323,7 @@ impl Shell {
                 Body::Settlement(form) => settlement::draw_settlement(ui, form),
                 Body::CashPrompt(prompt) => settlement::draw_cash_prompt(ui, prompt),
                 Body::Register(view) => register::draw_register(ui, view),
+                Body::ListWindow(list) => list.draw(ui),
                 Body::Reconcile(view) => reconcile::draw_reconcile(ui, view),
                 Body::Budget(window) => budgets::draw_budget(ui, window),
                 Body::CompanyInfo(form) => company_info::draw_company_info(ui, form),
@@ -1496,14 +1499,22 @@ impl Shell {
         if let Some(index) = close_restore {
             self.windows[index].open = false;
         }
+        let mut want_list: Option<usize> = None;
         let mut save_customer: Option<usize> = None;
         let mut save_invoice: Option<usize> = None;
         for (index, w) in self.windows.iter().enumerate() {
             match &w.body {
                 Body::Customer(form) if form.save_requested => save_customer = Some(index),
+                Body::Invoice(form) if form.list_requested => want_list = Some(index),
                 Body::Invoice(form) if form.save_requested => save_invoice = Some(index),
                 _ => {}
             }
+        }
+        if let Some(index) = want_list {
+            if let Body::Invoice(form) = &mut self.windows[index].body {
+                form.list_requested = false;
+            }
+            self.open_invoice_list();
         }
         if let Some(index) = save_invoice {
             self.save_invoice(index);
@@ -5162,6 +5173,99 @@ impl Shell {
             }
         }
         String::new()
+    }
+
+    /// Presses the invoice window's List button, for tests.
+    pub fn press_invoice_list_for_test(&mut self) {
+        let mut index = None;
+        for (position, window) in self.windows.iter_mut().enumerate() {
+            if let Body::Invoice(form) = &mut window.body {
+                form.list_requested = true;
+                index = Some(position);
+            }
+        }
+        let Some(index) = index else {
+            return;
+        };
+        if let Body::Invoice(form) = &mut self.windows[index].body {
+            form.list_requested = false;
+        }
+        self.open_invoice_list();
+    }
+
+    /// The drawn text of a list window, for tests.
+    pub fn list_window_text_for_test(&self, title: &str) -> String {
+        self.windows
+            .iter()
+            .find(|window| window.title == title)
+            .map(|window| match &window.body {
+                Body::ListWindow(list) => {
+                    let mut text = list.columns.join(" ");
+                    for row in &list.rows {
+                        text.push('\n');
+                        text.push_str(&row.join(" "));
+                    }
+                    text.push('\n');
+                    text.push_str(&list.counted_line());
+                    text
+                }
+                _ => String::new(),
+            })
+            .unwrap_or_default()
+    }
+
+    /// Opens the Sales Invoice List the invoice window's List button shows
+    /// (capture p-573).
+    pub fn open_invoice_list(&mut self) {
+        let parties = self.db.parties().unwrap_or_default();
+        let code_of = |id: uuid::Uuid| {
+            parties
+                .iter()
+                .find(|record| record.party.id == id)
+                .map(|record| self.party_code(record, false))
+                .unwrap_or_default()
+        };
+        let mut rows: Vec<Vec<String>> = Vec::new();
+        for document in self.db.documents().unwrap_or_default() {
+            if document.kind != figtree_store::subledger::DocumentKind::Invoice {
+                continue;
+            }
+            let total = document.document.amount;
+            let due = document.document.outstanding();
+            rows.push(vec![
+                code_of(document.document.party),
+                document.number.clone(),
+                format!("{}", document.document.date.month),
+                document.document.date.us_short(),
+                if due > figtree_core::money::Cents::ZERO {
+                    "Unpaid".to_string()
+                } else {
+                    "Paid".to_string()
+                },
+                total.display(),
+                due.display(),
+            ]);
+        }
+        let list = lists_window::invoice_list(rows, &self.current_period_range());
+        let title = list.title.clone();
+        if !self.windows.iter().any(|w| w.title == title && w.open) {
+            self.windows.push(OpenWindow {
+                title: title.clone(),
+                body: Body::ListWindow(Box::new(list)),
+                open: true,
+            });
+        }
+        self.status.message = title;
+    }
+
+    /// "12/01/2026 to 12/31/2026", the range the lists print.
+    fn current_period_range(&self) -> String {
+        let info = self.db.info().ok();
+        let (year, month) = info
+            .map(|i| (i.current_year, i.current_month))
+            .unwrap_or((2026, 12));
+        let last = crate::days_in_month(year, month);
+        format!("{:02}/01/{year} to {:02}/{last:02}/{year}", month, month)
     }
 
     /// Posts the register's blank entry row and rebuilds the register.
