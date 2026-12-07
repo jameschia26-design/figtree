@@ -34,6 +34,22 @@
   "Budget": "p-429-budget-report.png",
   "Working Trial Balance": "p-430-working-trial-balance.png",
   "Transaction Detail Report": "p-431-transaction-detail-report.png",
-  "Income Stmnt": "p-426-fs-income-statement-full.png"
+  "Income Stmnt": "p-426-fs-income-statement-full.png",
+  "1099 Vendor Report": "p-449-ap-1099-vendor-report.png",
+  "Aged Payables": "p-450-ap-aged-payables.png",
+  "Cash Disbursements Journal": "p-451-ap-cash-disbursements-journal.png",
+  "Cash Requirements": "p-452-ap-cash-requirements.png",
+  "Check Register": "p-453-ap-check-register.png",
+  "Electronic Payment Register": "p-454-ap-electronic-payment-register.png",
+  "Items Purchased from Vendors": "p-455-ap-items-purchased-from-vendors.png",
+  "Purchase Journal": "p-456-ap-purchase-journal.png",
+  "Purchase Order Journal": "p-457-ap-purchase-order-journal.png",
+  "Purchase Order Register": "p-458-ap-purchase-order-register.png",
+  "Purchase Order Report": "p-459-ap-purchase-order-report.png",
+  "Vendor Ledgers": "p-460-ap-vendor-ledgers.png",
+  "Vendor List": "p-461-ap-vendor-list.png",
+  "Vendor Management Detail": "p-462-ap-vendor-management-detail.png",
+  "Vendor Master File List": "p-463-ap-vendor-master-file-list.png",
+  "Vendor Transaction History": "p-464-ap-vendor-transaction-history.png"
  }
 }
