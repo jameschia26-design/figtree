@@ -470,5 +470,9 @@
  "view:internal-accounting-review": {
   "status": "built",
   "notes": "crates/figtree-reports/src/review.rs behind the window in crates/figtree-app/src/lib.rs, from captures p-305 to p-307; seven of the fifteen checks are built and the rest are listed in spec/goldens/internal-accounting-review.json"
+ },
+ "view:daily-register": {
+  "status": "built",
+  "notes": "crates/figtree-reports/src/daily.rs behind the window in crates/figtree-app/src/lib.rs, from capture p-308"
  }
 }

@@ -1,0 +1,76 @@
+{
+ "source": "Daily Register captured from the offline reference",
+ "capture": "p-308-daily-register.png",
+ "window": "Daily Register",
+ "heading": "Sunday, December 06, 2026",
+ "groups": [
+  "Daily Register Totals",
+  "Current Period Totals"
+ ],
+ "columns": [
+  "Type",
+  "Total Transactions",
+  "Amount",
+  "Total Transactions",
+  "Amount"
+ ],
+ "rows": [
+  "Quotes",
+  "Sales Orders",
+  "Proposals",
+  "Invoices & Credits",
+  "Cash Receipts",
+  "Purchase Orders",
+  "Purchases & Credits",
+  "Payments",
+  "Payroll Checks",
+  "Expense Tickets",
+  "Journal Entries",
+  "Inventory Adjustments",
+  "Assembly Adjustments",
+  "Job Register"
+ ],
+ "captured_totals": {
+  "Invoices & Credits": {
+   "day": [
+    "1",
+    "1,000.00"
+   ],
+   "period": [
+    "1",
+    "1,000.00"
+   ]
+  },
+  "Cash Receipts": {
+   "period": [
+    "1",
+    "1,000.00"
+   ]
+  },
+  "Purchases & Credits": {
+   "period": [
+    "1",
+    "500.00"
+   ]
+  },
+  "Journal Entries": {
+   "period": [
+    "3",
+    "8,250.00"
+   ]
+  },
+  "total": {
+   "day": [
+    "1",
+    "1,000.00"
+   ],
+   "period": [
+    "6",
+    "9,750.00"
+   ]
+  }
+ },
+ "total_row_label": "Print Daily Register",
+ "note": "the capture shows two rows with payroll wording; Figtree prints one Payroll Checks row and keeps the same order",
+ "posting": "read only"
+}

@@ -231,6 +231,7 @@ enum Body {
     YearEnd(Box<year_end::YearEndWizard>),
     Purge(Box<purge_wizard::PurgeWizard>),
     Review(Box<InternalReview>),
+    Daily(Box<figtree_reports::daily::Register>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -830,6 +831,7 @@ impl Shell {
                     Body::YearEnd(wizard) => year_end::draw_year_end(ui, wizard),
                     Body::Purge(wizard) => purge_wizard::draw_purge_wizard(ui, wizard),
                     Body::Review(review) => draw_internal_review(ui, review),
+                    Body::Daily(register) => draw_daily_register(ui, register),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
                             select_for_payment::draw_filter(ui, &mut window.filter);
@@ -2087,6 +2089,28 @@ impl Shell {
             open: true,
         });
         self.status.message = "Internal Accounting Review".to_string();
+    }
+
+    /// The daily register row labels, for tests.
+    pub fn daily_rows_for_test(&self) -> Vec<&'static str> {
+        self.windows
+            .iter()
+            .find_map(|window| match &window.body {
+                Body::Daily(register) => Some(register.rows.iter().map(|row| row.kind).collect()),
+                _ => None,
+            })
+            .unwrap_or_default()
+    }
+
+    /// The daily register totals (day count, period count), for tests.
+    pub fn daily_register_for_test(&self) -> (usize, usize) {
+        self.windows
+            .iter()
+            .find_map(|window| match &window.body {
+                Body::Daily(register) => Some((register.day_count, register.period_count)),
+                _ => None,
+            })
+            .unwrap_or((0, 0))
     }
 
     /// The review's summary counts, for tests.
@@ -3999,6 +4023,22 @@ impl Shell {
             self.status.message = "Time Ticket Weekly Timesheet".to_string();
             return;
         }
+        if plain == "Daily Register" {
+            let today = figtree_core::arap::Date::today();
+            let entries = self.db.journals().unwrap_or_default();
+            let register =
+                figtree_reports::daily::daily_register(today, (today.year, today.month), &entries);
+            let title = "Daily Register".to_string();
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                self.windows.push(OpenWindow {
+                    title,
+                    body: Body::Daily(Box::new(register)),
+                    open: true,
+                });
+            }
+            self.status.message = "Daily Register".to_string();
+            return;
+        }
         if plain == "Internal Accounting Review" {
             self.open_internal_review();
             return;
@@ -5714,6 +5754,42 @@ fn demo_company() -> figtree_store::CompanyDb {
 }
 
 /// Returns the label the user clicked, if any.
+/// The Daily Register window: one line per transaction type with the day and the
+/// period side by side, and the total row at the foot (capture p-308).
+fn draw_daily_register(ui: &mut egui::Ui, register: &mut figtree_reports::daily::Register) {
+    ui.horizontal(|ui| {
+        ui.label(figtree_reports::daily::heading(
+            figtree_core::arap::Date::today(),
+        ));
+        ui.heading("Daily Register");
+    });
+    egui::Grid::new("daily-register")
+        .num_columns(5)
+        .striped(true)
+        .show(ui, |ui| {
+            ui.strong(figtree_reports::daily::COLUMNS[0]);
+            ui.strong("Daily Register Totals");
+            ui.label("");
+            ui.strong("Current Period Totals");
+            ui.label("");
+            ui.end_row();
+            for row in &register.rows {
+                ui.label(row.kind);
+                ui.monospace(row.day_count.to_string());
+                ui.monospace(row.day_amount.display());
+                ui.monospace(row.period_count.to_string());
+                ui.monospace(row.period_amount.display());
+                ui.end_row();
+            }
+            ui.strong("Print Daily Register");
+            ui.monospace(register.day_count.to_string());
+            ui.monospace(register.day_amount.display());
+            ui.monospace(register.period_count.to_string());
+            ui.monospace(register.period_amount.display());
+            ui.end_row();
+        });
+}
+
 /// The Internal Accounting Review window: the summary lines, then every check
 /// with its rows or its "nothing found" line, and the disclaimer at the foot.
 #[derive(Debug, Clone, PartialEq, Eq)]
