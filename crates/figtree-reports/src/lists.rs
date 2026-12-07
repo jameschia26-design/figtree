@@ -618,7 +618,7 @@ pub fn management_detail(
     let mut last_id = String::new();
     for row in rows {
         if row.id != last_id {
-            report.row(vec![Cell::text(format!("{}", row.id))]);
+            report.row(vec![Cell::text(row.id.clone())]);
             last_id = row.id.clone();
         }
         let mut cells = vec![Cell::text(format!(
