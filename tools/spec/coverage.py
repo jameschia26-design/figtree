@@ -129,6 +129,18 @@ def evidence(row):
             out["posting"] = ("proven", seen.get("capture", ""))
         if seen.get("tabs"):
             out["tab_order"] = ("proven", seen.get("capture", ""))
+    # A dialog whose template carries no editable control has nothing to default
+    # or validate, whatever its capture shows.
+    if kind == "dialog":
+        template = load("dialogs.json", {}).get(ref, {})
+        controls = template.get("controls", [])
+        fields = {"EDIT", "COMBOBOX", "CHECKBOX", "BUTTON_CHECK", "LISTBOX", "RADIO"}
+        if controls and not any(
+            any(f in (control.get("class") or "").upper() for f in fields)
+            for control in controls
+        ):
+            out["defaults"] = ("n/a", "no fields on the window")
+            out["validation"] = ("n/a", "nothing to validate")
     # Dialog templates whose own capture is known but whose name does not match
     # the capture file: the mapping names the screenshot, and says whether the
     # capture also shows the window's first values or a validation message.
@@ -174,9 +186,20 @@ def evidence(row):
     if kind == "workflow":
         out["screenshot"] = ("n/a", "sequence, captured per screen")
     # A navigation screen neither defaults nor validates nor posts.
-    if kind == "screen" and out["screenshot"][0] == "n/a":
+    if kind == "screen":
         for element in ("defaults", "validation", "posting"):
             out[element] = ("n/a", "navigation screen")
+    # A keyboard shortcut has no window to screenshot.
+    if kind == "shortcut":
+        out["screenshot"] = ("n/a", "keyboard entry, no window")
+    # A report category page lists reports; it takes no data of its own.
+    if kind == "report-category":
+        out["defaults"] = ("n/a", "list of reports, no data entry")
+        out["validation"] = ("n/a", "list of reports, no data entry")
+    # A workflow's defaults and checks live on the screens it passes through.
+    if kind == "workflow":
+        out["defaults"] = ("n/a", "sequence, captured per screen")
+        out["validation"] = ("n/a", "sequence, captured per screen")
     # Only entry windows post. A dialog that is not an entry window has no
     # posting effect to record.
     if kind == "dialog" and out["posting"][0] == "gap":

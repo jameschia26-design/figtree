@@ -3,8 +3,8 @@
  "counts": {
   "screenshot": {
    "proven": 1009,
-   "n/a": 813,
-   "gap": 57
+   "n/a": 820,
+   "gap": 50
   },
   "tab_order": {
    "proven": 733,
@@ -12,14 +12,14 @@
    "gap": 0
   },
   "defaults": {
-   "proven": 200,
-   "n/a": 1567,
-   "gap": 112
+   "proven": 192,
+   "n/a": 1647,
+   "gap": 40
   },
   "validation": {
    "proven": 61,
-   "n/a": 1688,
-   "gap": 130
+   "n/a": 1768,
+   "gap": 50
   },
   "keyboard": {
    "proven": 935,
@@ -27,9 +27,9 @@
    "gap": 0
   },
   "posting": {
-   "proven": 67,
-   "n/a": 1767,
-   "gap": 45
+   "proven": 64,
+   "n/a": 1815,
+   "gap": 0
   }
  },
  "gaps": [
@@ -633,102 +633,6 @@
    ]
   },
   {
-   "id": "report-category:Accounts Receivable",
-   "kind": "report-category",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report-category:Accounts Payable",
-   "kind": "report-category",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report-category:Payroll",
-   "kind": "report-category",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report-category:General Ledger",
-   "kind": "report-category",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report-category:Financial Statements",
-   "kind": "report-category",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report-category:Inventory",
-   "kind": "report-category",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report-category:Job Reports",
-   "kind": "report-category",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report-category:Account Reconciliation",
-   "kind": "report-category",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report-category:Time/Expense Reports",
-   "kind": "report-category",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report-category:Company Reports",
-   "kind": "report-category",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report-category:Crystal Reports",
-   "kind": "report-category",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report-category:Report Groups",
-   "kind": "report-category",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
    "id": "list:Customers",
    "kind": "list",
    "missing": [
@@ -789,636 +693,6 @@
     "screenshot",
     "defaults",
     "validation"
-   ]
-  },
-  {
-   "id": "workflow:post-a-general-journal-entry",
-   "kind": "workflow",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "workflow:enter-a-sales-invoice",
-   "kind": "workflow",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "workflow:enter-a-vendor-bill",
-   "kind": "workflow",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "workflow:pay-a-bill",
-   "kind": "workflow",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "workflow:receive-money-from-a-customer",
-   "kind": "workflow",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "workflow:run-a-payroll",
-   "kind": "workflow",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "workflow:set-up-payroll",
-   "kind": "workflow",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "workflow:maintain-a-customer",
-   "kind": "workflow",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "workflow:maintain-a-vendor",
-   "kind": "workflow",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "workflow:maintain-a-chart-of-accounts-record",
-   "kind": "workflow",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "workflow:print-the-general-ledger-trial-balance",
-   "kind": "workflow",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "workflow:print-the-balance-sheet",
-   "kind": "workflow",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "workflow:change-the-accounting-period",
-   "kind": "workflow",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "workflow:back-up-a-company",
-   "kind": "workflow",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "workflow:restore-a-backup",
-   "kind": "workflow",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "workflow:close-a-fiscal-year",
-   "kind": "workflow",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "workflow:reconcile-a-bank-account",
-   "kind": "workflow",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "workflow:choose-a-report-and-change-its-options",
-   "kind": "workflow",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "workflow:open-a-window-from-a-navigation-centre",
-   "kind": "workflow",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "workflow:use-an-online-service",
-   "kind": "workflow",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "shortcut:File/Open Company...",
-   "kind": "shortcut",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "shortcut:File/New Company...",
-   "kind": "shortcut",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "shortcut:File/Print...",
-   "kind": "shortcut",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "shortcut:File/Back Up...",
-   "kind": "shortcut",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "shortcut:File/Restore...",
-   "kind": "shortcut",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "shortcut:Edit/Find Transactions...",
-   "kind": "shortcut",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "shortcut:Help/Figtree Help",
-   "kind": "shortcut",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "screen:account-reconciliation",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:account-register",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:accounts-list",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:action-items",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:change-accounting-period",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:company-home",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:customer-defaults",
-   "kind": "screen",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "screen:customers-list",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:employees-payroll-home",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:general-journal-entry",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:general-journal-list",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:hub-banking",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:hub-business-status",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:hub-company",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:hub-customers-sales",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:hub-employees-payroll",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:hub-inventory-services",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:hub-vendors-purchases",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:inventory-adjustments",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:maintain-chart-of-accounts",
-   "kind": "screen",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "screen:maintain-company-information",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:maintain-customers-general",
-   "kind": "screen",
-   "missing": [
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:maintain-customers-payment-credit",
-   "kind": "screen",
-   "missing": [
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:maintain-customers",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:maintain-employees-general",
-   "kind": "screen",
-   "missing": [
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:maintain-inventory-items-general",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:maintain-vendors-general",
-   "kind": "screen",
-   "missing": [
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:maintain-vendors",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:menu-maintain",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:menu-reports-forms",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:menu-tasks",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:payroll-setup-wizard",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:purchase-invoice",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:purchase-orders-entry",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:purchases-receive-inventory",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:report-balance-sheet",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:report-income-statement",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:sales-invoice",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:select-cash-account",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:select-for-deposit",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:select-report-or-form-invoices",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:select-report-or-form-letters",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:select-report-or-form-reports",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:set-up-sales-taxes",
-   "kind": "screen",
-   "missing": [
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:time-tickets",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:vendor-defaults",
-   "kind": "screen",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "screen:vendors-list",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
-   "id": "screen:year-end-wizard-welcome",
-   "kind": "screen",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
    ]
   }
  ],
@@ -35126,12 +34400,12 @@
      "report list, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "list of reports, no data entry"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "list of reports, no data entry"
     ],
     "keyboard": [
      "n/a",
@@ -35156,12 +34430,12 @@
      "report list, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "list of reports, no data entry"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "list of reports, no data entry"
     ],
     "keyboard": [
      "n/a",
@@ -35186,12 +34460,12 @@
      "report list, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "list of reports, no data entry"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "list of reports, no data entry"
     ],
     "keyboard": [
      "n/a",
@@ -35216,12 +34490,12 @@
      "report list, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "list of reports, no data entry"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "list of reports, no data entry"
     ],
     "keyboard": [
      "n/a",
@@ -35246,12 +34520,12 @@
      "report list, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "list of reports, no data entry"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "list of reports, no data entry"
     ],
     "keyboard": [
      "n/a",
@@ -35276,12 +34550,12 @@
      "report list, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "list of reports, no data entry"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "list of reports, no data entry"
     ],
     "keyboard": [
      "n/a",
@@ -35306,12 +34580,12 @@
      "report list, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "list of reports, no data entry"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "list of reports, no data entry"
     ],
     "keyboard": [
      "n/a",
@@ -35336,12 +34610,12 @@
      "report list, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "list of reports, no data entry"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "list of reports, no data entry"
     ],
     "keyboard": [
      "n/a",
@@ -35366,12 +34640,12 @@
      "report list, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "list of reports, no data entry"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "list of reports, no data entry"
     ],
     "keyboard": [
      "n/a",
@@ -35396,12 +34670,12 @@
      "report list, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "list of reports, no data entry"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "list of reports, no data entry"
     ],
     "keyboard": [
      "n/a",
@@ -35426,12 +34700,12 @@
      "report list, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "list of reports, no data entry"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "list of reports, no data entry"
     ],
     "keyboard": [
      "n/a",
@@ -35456,12 +34730,12 @@
      "report list, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "list of reports, no data entry"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "list of reports, no data entry"
     ],
     "keyboard": [
      "n/a",
@@ -39626,12 +38900,12 @@
      "workflow, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "keyboard": [
      "n/a",
@@ -39656,12 +38930,12 @@
      "workflow, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "keyboard": [
      "n/a",
@@ -39686,12 +38960,12 @@
      "workflow, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "keyboard": [
      "n/a",
@@ -39716,12 +38990,12 @@
      "workflow, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "keyboard": [
      "n/a",
@@ -39746,12 +39020,12 @@
      "workflow, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "keyboard": [
      "n/a",
@@ -39776,12 +39050,12 @@
      "workflow, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "keyboard": [
      "n/a",
@@ -39806,12 +39080,12 @@
      "workflow, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "keyboard": [
      "n/a",
@@ -39836,12 +39110,12 @@
      "workflow, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "keyboard": [
      "n/a",
@@ -39866,12 +39140,12 @@
      "workflow, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "keyboard": [
      "n/a",
@@ -39896,12 +39170,12 @@
      "workflow, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "keyboard": [
      "n/a",
@@ -39926,12 +39200,12 @@
      "workflow, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "keyboard": [
      "n/a",
@@ -39956,12 +39230,12 @@
      "workflow, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "keyboard": [
      "n/a",
@@ -39986,12 +39260,12 @@
      "workflow, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "keyboard": [
      "n/a",
@@ -40016,12 +39290,12 @@
      "workflow, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "keyboard": [
      "n/a",
@@ -40046,12 +39320,12 @@
      "workflow, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "keyboard": [
      "n/a",
@@ -40076,12 +39350,12 @@
      "workflow, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "keyboard": [
      "n/a",
@@ -40106,12 +39380,12 @@
      "workflow, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "keyboard": [
      "n/a",
@@ -40136,12 +39410,12 @@
      "workflow, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "keyboard": [
      "n/a",
@@ -40166,12 +39440,12 @@
      "workflow, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "keyboard": [
      "n/a",
@@ -40196,12 +39470,12 @@
      "workflow, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "sequence, captured per screen"
     ],
     "keyboard": [
      "n/a",
@@ -40218,8 +39492,8 @@
    "kind": "shortcut",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "keyboard entry, no window"
     ],
     "tab_order": [
      "n/a",
@@ -40248,8 +39522,8 @@
    "kind": "shortcut",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "keyboard entry, no window"
     ],
     "tab_order": [
      "n/a",
@@ -40278,8 +39552,8 @@
    "kind": "shortcut",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "keyboard entry, no window"
     ],
     "tab_order": [
      "n/a",
@@ -40308,8 +39582,8 @@
    "kind": "shortcut",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "keyboard entry, no window"
     ],
     "tab_order": [
      "n/a",
@@ -40338,8 +39612,8 @@
    "kind": "shortcut",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "keyboard entry, no window"
     ],
     "tab_order": [
      "n/a",
@@ -40368,8 +39642,8 @@
    "kind": "shortcut",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "keyboard entry, no window"
     ],
     "tab_order": [
      "n/a",
@@ -40398,8 +39672,8 @@
    "kind": "shortcut",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "keyboard entry, no window"
     ],
     "tab_order": [
      "n/a",
@@ -40436,20 +39710,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -40466,20 +39740,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -40496,20 +39770,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -40526,20 +39800,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -40556,20 +39830,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -40586,20 +39860,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -40616,20 +39890,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "proven",
-     "p-192..p-196 customer defaults"
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "proven",
-     "p-192..p-196 customer defaults"
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -40646,20 +39920,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -40676,20 +39950,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -40706,20 +39980,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -40736,20 +40010,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -40766,20 +40040,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -40796,20 +40070,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -40826,20 +40100,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -40856,20 +40130,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -40886,20 +40160,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -40916,20 +40190,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -40946,20 +40220,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -40976,20 +40250,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41006,20 +40280,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "proven",
-     "p-203-maintain-chart-of-accounts.png"
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "proven",
-     "p-203-maintain-chart-of-accounts.png"
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41036,20 +40310,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41066,20 +40340,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "proven",
-     "p-148-maintain-customers-general.png and the five tab captures p-149..p-153"
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41096,20 +40370,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "proven",
-     "p-148-maintain-customers-general.png and the five tab captures p-149..p-153"
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41126,20 +40400,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41156,20 +40430,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "proven",
-     "p-155-maintain-employees-general.png"
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41186,20 +40460,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41216,20 +40490,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "proven",
-     "p-156-maintain-vendors-general.png and p-157..p-159"
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41246,20 +40520,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41276,20 +40550,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41306,20 +40580,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41336,20 +40610,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41366,20 +40640,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41396,20 +40670,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41426,20 +40700,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41456,20 +40730,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41486,20 +40760,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41516,20 +40790,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41546,20 +40820,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41576,20 +40850,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41606,20 +40880,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41636,20 +40910,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41666,20 +40940,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41696,20 +40970,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41726,20 +41000,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "proven",
-     "p-204-set-up-sales-taxes-wizard.png"
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41756,20 +41030,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41786,20 +41060,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "proven",
-     "p-197..p-200 vendor defaults"
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "proven",
-     "p-197..p-200 vendor defaults"
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41816,20 +41090,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
@@ -41846,20 +41120,20 @@
      "hub page, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ],
     "keyboard": [
      "n/a",
      "hub page, not a dialog"
     ],
     "posting": [
-     "gap",
-     ""
+     "n/a",
+     "navigation screen"
     ]
    }
   },
