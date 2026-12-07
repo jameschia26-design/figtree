@@ -1107,6 +1107,14 @@
   "notes": "capture p-423: beginning retained earnings, adjustments, net income, subtotal, dividends, ending retained earnings. Captured synthetic fixture values reproduced to the cent.",
   "status": "built"
  },
+ "report:General Ledger/Account Variance": {
+  "notes": "capture p-427: one line per period end with actual, budget, over amount and over percent, and a sub total for each account.",
+  "status": "built"
+ },
+ "report:General Ledger/Account Variance-Dual Budgets": {
+  "notes": "capture p-428: the same rows with a second budget and its own over amount and percent. Figtree keeps one budget set, so budget 2 repeats budget 1.",
+  "status": "built"
+ },
  "report:General Ledger/Budget": {
   "notes": "capture p-429: one column per period end, income statement accounts, 'Budget Name:' line and the reference's 'This report contains no data.' when nothing is budgeted.",
   "status": "built"
@@ -1129,6 +1137,10 @@
  },
  "report:General Ledger/General Ledger Trial Balance": {
   "notes": "spec/goldens/trial-balance.json reproduced to the cent; test in tests/report_selector.rs",
+  "status": "built"
+ },
+ "report:General Ledger/Transaction Detail Report": {
+  "notes": "capture p-431: one line per posted transaction with date, type, reference, name and amount; the captured empty message when nothing is posted in the range.",
   "status": "built"
  },
  "report:General Ledger/Working Trial Balance": {

@@ -354,6 +354,9 @@ pub enum ReportKind {
     IncomeBudgetPer,
     WorkingTrialBalance,
     BudgetReport,
+    AccountVariance,
+    AccountVarianceDual,
+    TransactionDetail,
     StatementChanges,
     CashFlow,
     GlAccountSummary,
@@ -409,6 +412,9 @@ impl ReportKind {
             Self::IncomeBudgetPer => "Period Income Statement Compared with Budget and Last Year",
             Self::WorkingTrialBalance => "Working Trial Balance",
             Self::BudgetReport => "Budget",
+            Self::AccountVariance => "Account Variance",
+            Self::AccountVarianceDual => "Account Variance - Dual Budgets",
+            Self::TransactionDetail => "Transaction Detail Report",
             Self::StatementChanges => "Statement of Changes in Financial Position",
             Self::CashFlow => "Cash Flow",
             Self::GlAccountSummary => "GL Account Summary",
@@ -460,6 +466,9 @@ impl ReportKind {
             "income/budget-per" => return Some(Self::IncomeBudgetPer),
             "working trial balance" => return Some(Self::WorkingTrialBalance),
             "budget" => return Some(Self::BudgetReport),
+            "account variance" => return Some(Self::AccountVariance),
+            "account variance-dual budgets" => return Some(Self::AccountVarianceDual),
+            "transaction detail report" => return Some(Self::TransactionDetail),
             "stmnt changes" => return Some(Self::StatementChanges),
             "cash flow" => return Some(Self::CashFlow),
             "gl account summary" => return Some(Self::GlAccountSummary),
@@ -8223,6 +8232,22 @@ impl Shell {
                     &yearly,
                 ))
             }
+            ReportKind::AccountVariance | ReportKind::AccountVarianceDual => {
+                let (_, monthly) = self.budget_totals();
+                Ok(figtree_reports::account_variance(
+                    &company,
+                    matches!(kind, ReportKind::AccountVarianceDual),
+                    &chart,
+                    &entries,
+                    year,
+                    &monthly,
+                ))
+            }
+            ReportKind::TransactionDetail => Ok(figtree_reports::transaction_detail(
+                &company,
+                &format!("For the Period From Dec 7, {year} to Dec 7, {year}"),
+                &entries,
+            )),
             ReportKind::WorkingTrialBalance => Ok(figtree_reports::working_trial_balance(
                 &company, as_of, &chart, &entries, year,
             )),

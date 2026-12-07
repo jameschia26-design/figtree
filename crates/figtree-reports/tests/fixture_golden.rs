@@ -925,3 +925,66 @@ fn the_budget_report_prints_the_no_data_message_when_nothing_is_budgeted() {
     assert!(text.contains("This report contains no data."), "{text}");
     assert!(text.contains("Budget Name:"), "{text}");
 }
+
+/// Captures p-427 and p-428: a line per period end, the over amount and its
+/// percentage, and a sub total for each account.
+#[test]
+fn the_account_variance_prints_the_captured_columns_and_sub_totals() {
+    for dual in [false, true] {
+        let report = figtree_reports::account_variance(
+            "SYNTHETIC PARITY FIXTURE",
+            dual,
+            &fixture_chart(),
+            &fixture_entries(),
+            2026,
+            &std::collections::BTreeMap::new(),
+        );
+        let page = report.render_text();
+        let text = page.lines.join("\n");
+        for title in [
+            "Period End",
+            "Actual Amount",
+            "Budget Amount",
+            "Over Amount",
+            "Over Percent",
+            "Sub Total",
+            "The Variance Calculation is Actual - Budget.",
+        ] {
+            assert!(text.contains(title), "{title} missing:\n{text}");
+        }
+        if dual {
+            assert!(text.contains("Account Variance - Dual Budgets"), "{text}");
+            assert!(text.contains("Over 2 Amount"), "{text}");
+        } else {
+            assert!(text.contains("Account Variance"), "{text}");
+        }
+    }
+}
+
+/// Capture p-431: one line per posted transaction.
+#[test]
+fn the_transaction_detail_prints_one_line_per_posted_transaction() {
+    let report = figtree_reports::transaction_detail(
+        "SYNTHETIC PARITY FIXTURE",
+        "For the Period From Dec 7, 2026 to Dec 7, 2026",
+        &fixture_entries(),
+    );
+    let page = report.render_text();
+    let text = page.lines.join("\n");
+    for title in [
+        "Transaction Detail Report",
+        "Transaction Type",
+        "Reference",
+        "Amount",
+        "All Transaction Types",
+    ] {
+        assert!(text.contains(title), "{title} missing:\n{text}");
+    }
+    let posted = fixture_entries().iter().filter(|e| e.posted).count();
+    let lines = page
+        .lines
+        .iter()
+        .filter(|line| line.contains("General Journal"))
+        .count();
+    assert_eq!(lines, posted);
+}

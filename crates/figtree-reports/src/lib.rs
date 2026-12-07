@@ -2936,17 +2936,22 @@ const MONTH_NAMES: [&str; 12] = [
     "December",
 ];
 
-/// "December 31, 2026" for the fiscal year the period closes.
-fn period_end_label(period: Period) -> String {
-    let month = period.month.clamp(1, 12) as usize;
-    let year = period.year.0;
+/// The last day of one month, leap years included.
+fn last_day_of(year: i32, month: u8) -> u8 {
     let leap = (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
-    let day = match month {
+    match month {
         2 if leap => 29,
         2 => 28,
         4 | 6 | 9 | 11 => 30,
         _ => 31,
-    };
+    }
+}
+
+/// "December 31, 2026" for the fiscal year the period closes.
+fn period_end_label(period: Period) -> String {
+    let month = period.month.clamp(1, 12) as usize;
+    let year = period.year.0;
+    let day = last_day_of(year, month as u8);
     format!("{} {day}, {year}", MONTH_NAMES[month - 1])
 }
 
@@ -3335,6 +3340,208 @@ pub fn budget_report(
         report.row(cells);
     }
     if !any {
+        report.note = Some("This report contains no data.".into());
+    }
+    report
+}
+
+/// `<Standard> Account Variance` and `-Dual Budgets` (captures p-427, p-428):
+/// one line per period end with the actual, the budget, the over amount and the
+/// over percent, and a sub total for each account.
+pub fn account_variance(
+    company: &str,
+    dual: bool,
+    chart: &Chart,
+    entries: &[JournalEntry],
+    year: i32,
+    monthly_budget: &std::collections::BTreeMap<String, Cents>,
+) -> Report {
+    let mut columns = vec![Column {
+        title: String::new(),
+        width: 22,
+        align: Align::Left,
+        money: false,
+    }];
+    let mut push = |title: &str, width: usize| {
+        columns.push(Column {
+            title: title.to_string(),
+            width,
+            align: Align::Right,
+            money: true,
+        });
+    };
+    push("Period End", 12);
+    push("Actual Amount", 13);
+    push("Budget Amount", 13);
+    push("Over Amount", 12);
+    push("Over Percent", 12);
+    if dual {
+        push("Budget 2 Amount", 15);
+        push("Over 2 Amount", 14);
+        push("Over 2 Percent", 14);
+    }
+    let title = if dual {
+        "Account Variance - Dual Budgets"
+    } else {
+        "Account Variance"
+    };
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            title.to_string(),
+            format!("For the Period From Jan 1, {year} to Dec 31, {year}"),
+        ],
+        columns,
+    );
+    report
+        .titles
+        .push("Filter Criteria includes: The Variance Calculation is Actual - Budget.".into());
+    let month_nets: Vec<Nets> = (1..=12u8)
+        .map(|month| {
+            chart_nets(
+                chart,
+                &entries
+                    .iter()
+                    .filter(|entry| entry.period.year.0 == year && entry.period.month == month)
+                    .cloned()
+                    .collect::<Vec<_>>(),
+            )
+        })
+        .collect();
+    for (index, account) in chart.accounts().iter().enumerate() {
+        let credit = section(account.kind) == Section::Income;
+        let budget = monthly_budget
+            .get(&account.number)
+            .copied()
+            .unwrap_or(Cents::ZERO);
+        let mut totals = [Cents::ZERO; 5];
+        let mut printed = false;
+        let mut lines: Vec<Vec<Cell>> = Vec::new();
+        for (month, nets) in month_nets.iter().enumerate() {
+            let balance = nets.get(index).map(|row| row.3).unwrap_or(Cents::ZERO);
+            let actual = if credit {
+                Cents::ZERO - balance
+            } else {
+                balance
+            };
+            if actual.is_zero() && budget.is_zero() {
+                continue;
+            }
+            printed = true;
+            let over = actual - budget;
+            totals[0] += actual;
+            totals[1] += budget;
+            totals[2] += over;
+            totals[3] += budget;
+            totals[4] += over;
+            let month_number = month as u8 + 1;
+            let day = last_day_of(year, month_number);
+            let mut cells = vec![Cell::text(String::new())];
+            cells.push(Cell::text(format!(
+                "{month_number}/{day}/{:02}",
+                year % 100
+            )));
+            cells.push(Cell::amount(actual));
+            cells.push(Cell::amount(budget));
+            cells.push(Cell::amount(over));
+            cells.push(Cell::text(percent(over, budget)));
+            if dual {
+                cells.push(Cell::amount(budget));
+                cells.push(Cell::amount(over));
+                cells.push(Cell::text(percent(over, budget)));
+            }
+            lines.push(cells);
+        }
+        if !printed {
+            continue;
+        }
+        let mut first = lines[0].clone();
+        first[0] = Cell::text(format!("{}  {}", account.number, account.description));
+        lines[0] = first;
+        for line in lines {
+            report.row(line);
+        }
+        let mut cells = vec![Cell::text("Sub Total")];
+        cells.push(Cell::text(""));
+        cells.push(Cell::amount(totals[0]));
+        cells.push(Cell::amount(totals[1]));
+        cells.push(Cell::amount(totals[2]));
+        cells.push(Cell::text(percent(totals[2], totals[1])));
+        if dual {
+            cells.push(Cell::amount(totals[3]));
+            cells.push(Cell::amount(totals[4]));
+            cells.push(Cell::text(percent(totals[4], totals[3])));
+        }
+        report.subtotal(cells);
+        report.row(Vec::new());
+    }
+    report
+}
+
+/// `<Standard> Transaction Detail Report` (capture p-431): one line per posted
+/// transaction with its type, reference, name and amount.
+pub fn transaction_detail(company: &str, heading: &str, entries: &[JournalEntry]) -> Report {
+    let columns = vec![
+        Column {
+            title: "Date".into(),
+            width: 12,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Transaction Type".into(),
+            width: 16,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Reference".into(),
+            width: 14,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "ID  Name".into(),
+            width: 20,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Amount".into(),
+            width: 13,
+            align: Align::Right,
+            money: true,
+        },
+    ];
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Transaction Detail Report".into(),
+            heading.to_string(),
+        ],
+        columns,
+    );
+    report.titles.push(
+        "Filter Criteria includes: 1) All Transaction Types. Report order is by Date. Report is printed in Summary Format."
+            .into(),
+    );
+    let mut rows: Vec<&JournalEntry> = entries.iter().filter(|entry| entry.posted).collect();
+    rows.sort_by(|a, b| a.date.cmp(&b.date));
+    let empty = rows.is_empty();
+    for entry in rows {
+        let date = figtree_core::arap::Date::parse(&entry.date)
+            .map(|date| date.us_short())
+            .unwrap_or_else(|_| entry.date.clone());
+        let (debit, _) = entry.totals();
+        report.row(vec![
+            Cell::text(date),
+            Cell::text("General Journal"),
+            Cell::text(entry.reference.clone()),
+            Cell::text(entry.description.clone()),
+            Cell::amount(debit),
+        ]);
+    }
+    if empty {
         report.note = Some("This report contains no data.".into());
     }
     report
