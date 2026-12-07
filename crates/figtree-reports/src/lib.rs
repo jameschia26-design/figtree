@@ -909,6 +909,18 @@ pub struct JournalLineRow {
     pub credit: Cents,
 }
 
+/// The filter sentence under a journal report's heading. The purchase order
+/// journals say they include drop shipments (capture p-224); the rest do not.
+fn filter_line(title: &str) -> String {
+    if title.contains("Purchase Order") {
+        "Filter Criteria includes: 1) Includes Drop Shipments. Report order is by Date.          Report is printed in Detail Format."
+            .to_string()
+    } else {
+        "Filter Criteria includes: Report order is by Date. Report is printed in Detail Format."
+            .to_string()
+    }
+}
+
 /// A journal-format report: the purchase journal, the cash receipts journal and
 /// their siblings. The account number sits on the line, its description beneath,
 /// and the two money columns total at the foot (capture p-224-purchase-journal.png).
@@ -936,9 +948,7 @@ pub fn journal_report(
             company.to_string(),
             title.to_string(),
             period.to_string(),
-            "Filter Criteria includes: 1) Includes Drop Shipments. Report order is by Date. \
-             Report is printed in Detail Format."
-                .to_string(),
+            filter_line(title),
         ],
         columns,
     );

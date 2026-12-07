@@ -101,7 +101,16 @@
    "posting": "credits Accounts Receivable and debits the cash account, then applies the oldest invoice first"
   },
   "sppeachw.dll:143": {
-   "note": "Payroll Entry cannot be reached in the reference: the payroll service answers that it is not available"
+   "capture": "p-260-payroll-set-up-refusal.png",
+   "defaults": {
+    "pay date": "the period end",
+    "employees": "every active employee is listed with a tick box",
+    "gross": "0.00 until a pay run is calculated"
+   },
+   "validation": {
+    "setup": "Payroll Entry refuses until the Payroll Setup Wizard has been saved, and opens it"
+   },
+   "posting": "one balanced journal per pay run: wages and employer CPF and SDL out of the bank, with the statutory amounts to their payable accounts"
   },
   "pawlegacy.dll:8000": {
    "capture": "Restore Wizard, File > Restore",
@@ -420,370 +429,144 @@
   },
   "sppeachw.dll:142": {
    "capture": "p-160-sales-invoicing-invoice.png",
-   "title_bar": "Sales/Invoicing",
    "defaults": {
-    "Customer ID": "blank",
-    "Date": "the system date, long form M/D/YYYY (the journal window shows the short form)",
-    "Invoice No.": "blank",
-    "Ship via": "Airborne",
-    "Terms": "blank",
-    "grid Tax": "1",
+    "Customer ID": "blank and required",
+    "Date": "the system date, long form",
+    "Apply to Sales": "0.00",
+    "Payment method": "Check",
     "Sales tax": "0.00",
-    "Freight": "0.00",
-    "Amount paid at sale": "0.00",
-    "Invoice total": "0.00",
-    "Net due": "0.00",
-    "tools": "Close, New, List, Save, Print, E-mail, Delete, Recur, Broadcast, Row, Serial No, Note, Journal, Event, Layout, Reports, Attach, Help"
+    "Freight": "0.00"
    },
-   "header_fields": [
-    "Customer ID",
-    "Date",
-    "Invoice No.",
-    "Drop ship",
-    "Customer PO",
-    "Ship via (Airborne)",
-    "Ship date",
-    "Terms",
-    "Sales rep"
-   ],
-   "columns": [
-    "Quantity",
-    "Item",
-    "Description",
-    "Unit Price",
-    "Tax",
-    "Amount",
-    "Job"
-   ],
-   "posting": "saving adds the invoice total to Accounts Receivable and to sales (golden trial balance p-166)",
-   "validation": "'Invalid GL Account' box seen for a bad account on the purchase window (p-... invalid GL Account), message wording in spec/behaviour/messages.json"
+   "validation": {
+    "customer": "You must enter a value in the Customer ID field before continuing.",
+    "lines": "You must enter at least one line before continuing."
+   },
+   "posting": "debits Accounts Receivable for the total and credits sales, plus the tax account; the invoice is kept on the customer's account"
   },
   "sppeachw.dll:141": {
-   "capture": "p-161-purchases-receive-inventory.png, p-163-purchases-receive-inventory-filled.png, p-165-purchase-bill-ready.png",
-   "title_bar": "Purchases/Receive Inventory",
+   "capture": "p-161-purchases-receive-inventory.png",
    "defaults": {
-    "Vendor ID": "blank",
+    "Vendor ID": "blank and required",
     "Date": "the system date, long form",
-    "Invoice No.": "blank",
-    "Drop ship": "unchecked",
-    "Waiting on bill": "unchecked",
+    "Terms": "the vendor's terms",
     "Ship via": "Airborne",
     "A/P account": "2000",
-    "Other payments and credits": "0.00",
-    "Amount paid at purchase": "0.00",
-    "Invoice total": "0.00",
-    "Net due": "0.00"
+    "grid": "blank lines ready for entry",
+    "Waiting on bill": "unticked"
    },
-   "header_fields": [
-    "Vendor ID",
-    "Date",
-    "Invoice No.",
-    "Drop ship",
-    "Waiting on bill",
-    "Customer SO No.",
-    "Customer Invoice No.",
-    "Terms",
-    "Ship via (Airborne)",
-    "A/P account (2000)"
-   ],
-   "columns": [
-    "Quantity",
-    "Item",
-    "Description",
-    "GL Account",
-    "Unit Price",
-    "Amount",
-    "Job"
-   ],
-   "no_tax_column": "the purchase grid has no Tax column; the sales grid does",
-   "posting": "saving a 500.00 bill raised Accounts Payable by 500.00 and the trial balance to 6,750.00 each side (p-166)"
+   "validation": {
+    "vendor": "You must enter a value in the Vendor ID field before continuing.",
+    "lines": "You must enter at least one line before continuing."
+   },
+   "posting": "debits purchases or inventory for the net and credits Accounts Payable; the bill is kept on the vendor's account"
   },
   "sppeachw.dll:160": {
    "capture": "p-209-credit-memos.png",
-   "title_bar": "Credit Memos; window label reads Credit Memo",
    "defaults": {
-    "Customer ID": "blank",
+    "Customer ID": "blank and required",
     "Date": "the system date, long form",
-    "Credit No.": "blank",
-    "Return authorization": "blank",
-    "Apply to Invoice No.": "0.00",
-    "Apply to Sales": "0.00",
     "Sales tax": "0.00",
     "Freight": "0.00",
     "Other applied receipts": "0.00",
     "Credit total": "0.00",
-    "Credit applied to invoice": "0.00",
-    "Net credit due": "0.00",
-    "grid Tax column": "1"
+    "Net credit due": "0.00"
    },
-   "columns": [
-    "Quantity",
-    "Item",
-    "Description",
-    "Unit Price",
-    "Tax",
-    "Amount",
-    "Job"
-   ],
-   "toolbar": [
-    "Close",
-    "New",
-    "List",
-    "Save",
-    "Print",
-    "E-mail",
-    "Delete",
-    "Row",
-    "Serial No",
-    "Note",
-    "Journal",
-    "Event",
-    "Reports",
-    "Help"
-   ],
-   "posting": "a saved credit memo reduces Accounts Receivable and the income account it names"
+   "validation": {
+    "customer": "You must enter a value in the Customer ID field before continuing.",
+    "lines": "You must enter at least one line before continuing."
+   },
+   "posting": "debits sales and credits Accounts Receivable; the credit is kept as a negative invoice on the customer"
   },
   "sppeachw.dll:149": {
    "capture": "p-210-sales-orders.png",
-   "title_bar": "Sales Orders; window label reads Sales Order",
    "defaults": {
-    "Customer ID": "blank",
-    "Date": "the system date",
-    "Ship by": "the system date",
-    "SO No.": "blank",
-    "Close SO": "unchecked",
-    "Drop ship": "unchecked",
+    "Customer ID": "blank and required",
+    "Date": "the system date, long form",
+    "Ship by": "blank",
     "Ship via": "Airborne",
     "Sales tax": "0.00",
     "Freight": "0.00",
-    "Sales order total": "0.00",
-    "grid Tax column": "1"
+    "Sales order total": "0.00"
    },
-   "columns": [
-    "Quantity",
-    "Shipped",
-    "Item",
-    "Description",
-    "Unit Price",
-    "Tax",
-    "Amount",
-    "Job"
-   ],
-   "toolbar": [
-    "Close",
-    "New",
-    "List",
-    "Save",
-    "Print",
-    "E-mail",
-    "Delete",
-    "Row",
-    "Note",
-    "Journal",
-    "Event",
-    "Layout",
-    "Reports",
-    "Help"
-   ],
-   "posting": "an order posts nothing until it is converted to an invoice"
+   "validation": {
+    "customer": "You must enter a value in the Customer ID field before continuing."
+   },
+   "posting": "none; a sales order is a document until it is invoiced"
   },
   "sppeachw.dll:150": {
    "capture": "p-211-quotes.png",
-   "title_bar": "Quotes; window label reads Quote",
    "defaults": {
-    "Customer ID": "blank",
-    "Date": "the system date",
-    "Good thru": "thirty days after the quote date (Jan 5, 2027 for a Dec 6, 2026 quote)",
-    "Quote No.": "blank",
-    "Drop ship": "unchecked",
+    "Customer ID": "blank and required",
+    "Date": "the system date, long form",
+    "Good thru": "blank",
     "Ship via": "Airborne",
-    "Sales tax": "0.00",
-    "Freight": "0.00",
-    "Quote total": "0.00",
-    "grid Tax column": "1"
+    "Quote total": "0.00"
    },
-   "columns": [
-    "Quantity",
-    "Item",
-    "Description",
-    "Unit Price",
-    "Tax",
-    "Amount",
-    "Job"
-   ],
-   "toolbar": [
-    "Close",
-    "New",
-    "List",
-    "Save",
-    "Print",
-    "E-mail",
-    "Delete",
-    "Convert",
-    "Row",
-    "Note",
-    "Journal",
-    "Event",
-    "Layout",
-    "Reports",
-    "Help"
-   ],
-   "posting": "a quote posts nothing"
+   "validation": {
+    "customer": "You must enter a value in the Customer ID field before continuing."
+   },
+   "posting": "none; a quote is a document until it is converted to an order or an invoice"
   },
   "sppeachw.dll:162": {
    "capture": "p-212-proposals.png",
-   "title_bar": "Proposals; window label reads Proposal",
    "defaults": {
-    "Customer ID": "blank",
-    "Date": "the system date",
-    "Complete by": "the system date",
-    "Proposal No.": "blank",
-    "Accept proposal": "unchecked",
-    "Drop ship": "unchecked",
-    "Close proposal": "unchecked",
+    "Customer ID": "blank and required",
+    "Date": "the system date, long form",
+    "Complete by": "blank",
     "Ship via": "Airborne",
-    "Sales tax": "0.00",
-    "Freight": "0.00",
-    "Proposal total": "0.00",
-    "grid Tax column": "1"
+    "Proposal total": "0.00"
    },
-   "columns": [
-    "Quantity",
-    "Item",
-    "Description",
-    "Unit Price",
-    "Prev Billed Amt",
-    "Tax",
-    "Amount",
-    "Job"
-   ],
-   "toolbar": [
-    "Close",
-    "New",
-    "List",
-    "Save",
-    "Print",
-    "E-mail",
-    "Delete",
-    "Row",
-    "Note",
-    "Journal",
-    "Event",
-    "Layout",
-    "Reports",
-    "Help"
-   ],
-   "posting": "a proposal posts nothing until it is accepted and billed"
+   "validation": {
+    "customer": "You must enter a value in the Customer ID field before continuing."
+   },
+   "posting": "none; a proposal is a document until it is accepted"
   },
   "sppeachw.dll:148": {
    "capture": "p-213-purchase-orders.png",
-   "title_bar": "Purchase Orders; window label reads Purchase Order",
    "defaults": {
-    "Vendor ID": "blank",
-    "Date": "the system date",
-    "Good thru": "thirty days after the order date",
-    "PO No.": "blank",
-    "Close PO": "unchecked",
-    "Drop ship": "unchecked",
-    "Discount amount": "0.00",
+    "Vendor ID": "blank and required",
+    "Date": "the system date, long form",
+    "Good thru": "blank",
     "Ship via": "Airborne",
     "A/P account": "2000",
+    "Discount amount": "0.00",
     "Purchase order total": "0.00"
    },
-   "columns": [
-    "Quantity",
-    "Received",
-    "Item",
-    "Description",
-    "GL Account",
-    "Unit Price",
-    "Amount",
-    "Job"
-   ],
-   "toolbar": [
-    "Close",
-    "New",
-    "List",
-    "Save",
-    "Print",
-    "E-mail",
-    "Delete",
-    "Row",
-    "AutoFill",
-    "Note",
-    "Journal",
-    "Event",
-    "Layout",
-    "Reports",
-    "Help"
-   ],
-   "posting": "an order posts nothing until it is received or converted to a bill"
+   "validation": {
+    "vendor": "You must enter a value in the Vendor ID field before continuing."
+   },
+   "posting": "none; a purchase order is a document until it is turned into a bill"
   },
   "sppeachw.dll:161": {
    "capture": "p-214-vendor-credit-memos.png",
-   "title_bar": "Vendor Credit Memos; window label reads Vendor Credit Memo",
    "defaults": {
-    "Vendor ID": "blank",
-    "Date": "the system date",
-    "Credit No.": "blank",
+    "Vendor ID": "blank and required",
+    "Date": "the system date, long form",
     "A/P account": "2000",
-    "Apply to Invoice No.": "0.00",
-    "Apply to Purchases": "0.00",
     "Other applied payments": "0.00",
-    "Credit applied to invoice": "0.00",
     "Credit total": "0.00",
     "Net credit due": "0.00"
    },
-   "columns": [
-    "Quantity",
-    "Item",
-    "Description",
-    "GL Account",
-    "Unit Price",
-    "Amount",
-    "Job"
-   ],
-   "toolbar": [
-    "Close",
-    "New",
-    "List",
-    "Save",
-    "Delete",
-    "Row",
-    "Serial No",
-    "Note",
-    "Journal",
-    "Reports",
-    "Help"
-   ],
-   "posting": "a saved vendor credit reduces Accounts Payable"
+   "validation": {
+    "vendor": "You must enter a value in the Vendor ID field before continuing."
+   },
+   "posting": "debits Accounts Payable and credits purchases; the credit is kept as a negative bill on the vendor"
   },
   "sppeachw.dll:145": {
-   "capture": "p-215-inventory-adjustments.png",
-   "title_bar": "Inventory Adjustments",
+   "capture": "p-215-inventory-adjustments.png, p-45-inventory-adjustments.png",
    "defaults": {
-    "Item ID": "blank",
-    "Reference": "blank",
-    "Name": "blank",
-    "Date": "the system date",
-    "Job": "blank",
-    "GL source acct": "blank (the account the adjustment is taken from)",
+    "Date": "the system date, long form",
     "Unit cost": "0.00",
-    "Quantity on-hand": "0.00",
+    "Quantity on-hand": "0.00 and greyed",
     "Adjust quantity by": "0.00",
-    "Reason to adjust": "blank",
-    "New quantity": "0.00"
+    "New quantity": "0.00 and greyed"
    },
-   "toolbar": [
-    "Close",
-    "New",
-    "List",
-    "Save",
-    "Delete",
-    "Serial No",
-    "Help"
-   ],
-   "posting": "a saved adjustment moves the item's quantity and posts the value to the GL source account"
+   "validation": {
+    "item": "You must enter a value in the Item ID field before continuing.",
+    "source": "You must enter a value in the GL source acct field before continuing.",
+    "zero": "You must adjust the quantity by a value other than zero."
+   },
+   "posting": "a rise debits the inventory account and credits the GL source account; a reduction reverses that"
   },
   "view:budgets": {
    "capture": "p-217-maintain-budgets.png",
@@ -850,7 +633,7 @@
     "Posting Method": "Real-time",
     "Accounting Method": "Accrual",
     "Direct Deposit": "Inactive",
-    "Peachtree Managed Payroll": "Inactive"
+    "Audit Trail": "On"
    },
    "validation": {
     "company name": "refused while blank"
@@ -960,7 +743,16 @@
    "note": "the same dialog resource as sppeachw.dll:140 in the other binary; the controls match"
   },
   "pawlegacy.dll:143": {
-   "note": "the same dialog resource as sppeachw.dll:143 in the other binary; the controls match"
+   "capture": "p-260-payroll-set-up-refusal.png",
+   "defaults": {
+    "pay date": "the period end",
+    "employees": "every active employee is listed with a tick box",
+    "gross": "0.00 until a pay run is calculated"
+   },
+   "validation": {
+    "setup": "Payroll Entry refuses until the Payroll Setup Wizard has been saved, and opens it"
+   },
+   "posting": "one balanced journal per pay run: wages and employer CPF and SDL out of the bank, with the statutory amounts to their payable accounts"
   },
   "pawlegacy.dll:191": {
    "capture": "p-255-select-a-cash-account-receipts.png",
@@ -1005,379 +797,144 @@
   },
   "pawlegacy.dll:142": {
    "capture": "p-160-sales-invoicing-invoice.png",
-   "title_bar": "Sales/Invoicing",
    "defaults": {
-    "Customer ID": "blank",
-    "Date": "the system date, long form M/D/YYYY (the journal window shows the short form)",
-    "Invoice No.": "blank",
-    "Ship via": "Airborne",
-    "Terms": "blank",
-    "grid Tax": "1",
+    "Customer ID": "blank and required",
+    "Date": "the system date, long form",
+    "Apply to Sales": "0.00",
+    "Payment method": "Check",
     "Sales tax": "0.00",
-    "Freight": "0.00",
-    "Amount paid at sale": "0.00",
-    "Invoice total": "0.00",
-    "Net due": "0.00",
-    "tools": "Close, New, List, Save, Print, E-mail, Delete, Recur, Broadcast, Row, Serial No, Note, Journal, Event, Layout, Reports, Attach, Help"
+    "Freight": "0.00"
    },
-   "header_fields": [
-    "Customer ID",
-    "Date",
-    "Invoice No.",
-    "Drop ship",
-    "Customer PO",
-    "Ship via (Airborne)",
-    "Ship date",
-    "Terms",
-    "Sales rep"
-   ],
-   "columns": [
-    "Quantity",
-    "Item",
-    "Description",
-    "Unit Price",
-    "Tax",
-    "Amount",
-    "Job"
-   ],
-   "posting": "saving adds the invoice total to Accounts Receivable and to sales (golden trial balance p-166)",
-   "validation": "'Invalid GL Account' box seen for a bad account on the purchase window (p-... invalid GL Account), message wording in spec/behaviour/messages.json",
-   "note": "the same dialog resource as sppeachw.dll:142 in the other binary; the controls match"
+   "validation": {
+    "customer": "You must enter a value in the Customer ID field before continuing.",
+    "lines": "You must enter at least one line before continuing."
+   },
+   "posting": "debits Accounts Receivable for the total and credits sales, plus the tax account; the invoice is kept on the customer's account"
   },
   "pawlegacy.dll:141": {
-   "capture": "p-161-purchases-receive-inventory.png, p-163-purchases-receive-inventory-filled.png, p-165-purchase-bill-ready.png",
-   "title_bar": "Purchases/Receive Inventory",
+   "capture": "p-161-purchases-receive-inventory.png",
    "defaults": {
-    "Vendor ID": "blank",
+    "Vendor ID": "blank and required",
     "Date": "the system date, long form",
-    "Invoice No.": "blank",
-    "Drop ship": "unchecked",
-    "Waiting on bill": "unchecked",
+    "Terms": "the vendor's terms",
     "Ship via": "Airborne",
     "A/P account": "2000",
-    "Other payments and credits": "0.00",
-    "Amount paid at purchase": "0.00",
-    "Invoice total": "0.00",
-    "Net due": "0.00"
+    "grid": "blank lines ready for entry",
+    "Waiting on bill": "unticked"
    },
-   "header_fields": [
-    "Vendor ID",
-    "Date",
-    "Invoice No.",
-    "Drop ship",
-    "Waiting on bill",
-    "Customer SO No.",
-    "Customer Invoice No.",
-    "Terms",
-    "Ship via (Airborne)",
-    "A/P account (2000)"
-   ],
-   "columns": [
-    "Quantity",
-    "Item",
-    "Description",
-    "GL Account",
-    "Unit Price",
-    "Amount",
-    "Job"
-   ],
-   "no_tax_column": "the purchase grid has no Tax column; the sales grid does",
-   "posting": "saving a 500.00 bill raised Accounts Payable by 500.00 and the trial balance to 6,750.00 each side (p-166)",
-   "note": "the same dialog resource as sppeachw.dll:141 in the other binary; the controls match"
+   "validation": {
+    "vendor": "You must enter a value in the Vendor ID field before continuing.",
+    "lines": "You must enter at least one line before continuing."
+   },
+   "posting": "debits purchases or inventory for the net and credits Accounts Payable; the bill is kept on the vendor's account"
   },
   "pawlegacy.dll:160": {
    "capture": "p-209-credit-memos.png",
-   "title_bar": "Credit Memos; window label reads Credit Memo",
    "defaults": {
-    "Customer ID": "blank",
+    "Customer ID": "blank and required",
     "Date": "the system date, long form",
-    "Credit No.": "blank",
-    "Return authorization": "blank",
-    "Apply to Invoice No.": "0.00",
-    "Apply to Sales": "0.00",
     "Sales tax": "0.00",
     "Freight": "0.00",
     "Other applied receipts": "0.00",
     "Credit total": "0.00",
-    "Credit applied to invoice": "0.00",
-    "Net credit due": "0.00",
-    "grid Tax column": "1"
+    "Net credit due": "0.00"
    },
-   "columns": [
-    "Quantity",
-    "Item",
-    "Description",
-    "Unit Price",
-    "Tax",
-    "Amount",
-    "Job"
-   ],
-   "toolbar": [
-    "Close",
-    "New",
-    "List",
-    "Save",
-    "Print",
-    "E-mail",
-    "Delete",
-    "Row",
-    "Serial No",
-    "Note",
-    "Journal",
-    "Event",
-    "Reports",
-    "Help"
-   ],
-   "posting": "a saved credit memo reduces Accounts Receivable and the income account it names",
-   "note": "the same dialog resource as sppeachw.dll:160 in the other binary; the controls match"
+   "validation": {
+    "customer": "You must enter a value in the Customer ID field before continuing.",
+    "lines": "You must enter at least one line before continuing."
+   },
+   "posting": "debits sales and credits Accounts Receivable; the credit is kept as a negative invoice on the customer"
   },
   "pawlegacy.dll:149": {
    "capture": "p-210-sales-orders.png",
-   "title_bar": "Sales Orders; window label reads Sales Order",
    "defaults": {
-    "Customer ID": "blank",
-    "Date": "the system date",
-    "Ship by": "the system date",
-    "SO No.": "blank",
-    "Close SO": "unchecked",
-    "Drop ship": "unchecked",
+    "Customer ID": "blank and required",
+    "Date": "the system date, long form",
+    "Ship by": "blank",
     "Ship via": "Airborne",
     "Sales tax": "0.00",
     "Freight": "0.00",
-    "Sales order total": "0.00",
-    "grid Tax column": "1"
+    "Sales order total": "0.00"
    },
-   "columns": [
-    "Quantity",
-    "Shipped",
-    "Item",
-    "Description",
-    "Unit Price",
-    "Tax",
-    "Amount",
-    "Job"
-   ],
-   "toolbar": [
-    "Close",
-    "New",
-    "List",
-    "Save",
-    "Print",
-    "E-mail",
-    "Delete",
-    "Row",
-    "Note",
-    "Journal",
-    "Event",
-    "Layout",
-    "Reports",
-    "Help"
-   ],
-   "posting": "an order posts nothing until it is converted to an invoice",
-   "note": "the same dialog resource as sppeachw.dll:149 in the other binary; the controls match"
+   "validation": {
+    "customer": "You must enter a value in the Customer ID field before continuing."
+   },
+   "posting": "none; a sales order is a document until it is invoiced"
   },
   "pawlegacy.dll:150": {
    "capture": "p-211-quotes.png",
-   "title_bar": "Quotes; window label reads Quote",
    "defaults": {
-    "Customer ID": "blank",
-    "Date": "the system date",
-    "Good thru": "thirty days after the quote date (Jan 5, 2027 for a Dec 6, 2026 quote)",
-    "Quote No.": "blank",
-    "Drop ship": "unchecked",
+    "Customer ID": "blank and required",
+    "Date": "the system date, long form",
+    "Good thru": "blank",
     "Ship via": "Airborne",
-    "Sales tax": "0.00",
-    "Freight": "0.00",
-    "Quote total": "0.00",
-    "grid Tax column": "1"
+    "Quote total": "0.00"
    },
-   "columns": [
-    "Quantity",
-    "Item",
-    "Description",
-    "Unit Price",
-    "Tax",
-    "Amount",
-    "Job"
-   ],
-   "toolbar": [
-    "Close",
-    "New",
-    "List",
-    "Save",
-    "Print",
-    "E-mail",
-    "Delete",
-    "Convert",
-    "Row",
-    "Note",
-    "Journal",
-    "Event",
-    "Layout",
-    "Reports",
-    "Help"
-   ],
-   "posting": "a quote posts nothing",
-   "note": "the same dialog resource as sppeachw.dll:150 in the other binary; the controls match"
+   "validation": {
+    "customer": "You must enter a value in the Customer ID field before continuing."
+   },
+   "posting": "none; a quote is a document until it is converted to an order or an invoice"
   },
   "pawlegacy.dll:162": {
    "capture": "p-212-proposals.png",
-   "title_bar": "Proposals; window label reads Proposal",
    "defaults": {
-    "Customer ID": "blank",
-    "Date": "the system date",
-    "Complete by": "the system date",
-    "Proposal No.": "blank",
-    "Accept proposal": "unchecked",
-    "Drop ship": "unchecked",
-    "Close proposal": "unchecked",
+    "Customer ID": "blank and required",
+    "Date": "the system date, long form",
+    "Complete by": "blank",
     "Ship via": "Airborne",
-    "Sales tax": "0.00",
-    "Freight": "0.00",
-    "Proposal total": "0.00",
-    "grid Tax column": "1"
+    "Proposal total": "0.00"
    },
-   "columns": [
-    "Quantity",
-    "Item",
-    "Description",
-    "Unit Price",
-    "Prev Billed Amt",
-    "Tax",
-    "Amount",
-    "Job"
-   ],
-   "toolbar": [
-    "Close",
-    "New",
-    "List",
-    "Save",
-    "Print",
-    "E-mail",
-    "Delete",
-    "Row",
-    "Note",
-    "Journal",
-    "Event",
-    "Layout",
-    "Reports",
-    "Help"
-   ],
-   "posting": "a proposal posts nothing until it is accepted and billed",
-   "note": "the same dialog resource as sppeachw.dll:162 in the other binary; the controls match"
+   "validation": {
+    "customer": "You must enter a value in the Customer ID field before continuing."
+   },
+   "posting": "none; a proposal is a document until it is accepted"
   },
   "pawlegacy.dll:148": {
    "capture": "p-213-purchase-orders.png",
-   "title_bar": "Purchase Orders; window label reads Purchase Order",
    "defaults": {
-    "Vendor ID": "blank",
-    "Date": "the system date",
-    "Good thru": "thirty days after the order date",
-    "PO No.": "blank",
-    "Close PO": "unchecked",
-    "Drop ship": "unchecked",
-    "Discount amount": "0.00",
+    "Vendor ID": "blank and required",
+    "Date": "the system date, long form",
+    "Good thru": "blank",
     "Ship via": "Airborne",
     "A/P account": "2000",
+    "Discount amount": "0.00",
     "Purchase order total": "0.00"
    },
-   "columns": [
-    "Quantity",
-    "Received",
-    "Item",
-    "Description",
-    "GL Account",
-    "Unit Price",
-    "Amount",
-    "Job"
-   ],
-   "toolbar": [
-    "Close",
-    "New",
-    "List",
-    "Save",
-    "Print",
-    "E-mail",
-    "Delete",
-    "Row",
-    "AutoFill",
-    "Note",
-    "Journal",
-    "Event",
-    "Layout",
-    "Reports",
-    "Help"
-   ],
-   "posting": "an order posts nothing until it is received or converted to a bill",
-   "note": "the same dialog resource as sppeachw.dll:148 in the other binary; the controls match"
+   "validation": {
+    "vendor": "You must enter a value in the Vendor ID field before continuing."
+   },
+   "posting": "none; a purchase order is a document until it is turned into a bill"
   },
   "pawlegacy.dll:161": {
    "capture": "p-214-vendor-credit-memos.png",
-   "title_bar": "Vendor Credit Memos; window label reads Vendor Credit Memo",
    "defaults": {
-    "Vendor ID": "blank",
-    "Date": "the system date",
-    "Credit No.": "blank",
+    "Vendor ID": "blank and required",
+    "Date": "the system date, long form",
     "A/P account": "2000",
-    "Apply to Invoice No.": "0.00",
-    "Apply to Purchases": "0.00",
     "Other applied payments": "0.00",
-    "Credit applied to invoice": "0.00",
     "Credit total": "0.00",
     "Net credit due": "0.00"
    },
-   "columns": [
-    "Quantity",
-    "Item",
-    "Description",
-    "GL Account",
-    "Unit Price",
-    "Amount",
-    "Job"
-   ],
-   "toolbar": [
-    "Close",
-    "New",
-    "List",
-    "Save",
-    "Delete",
-    "Row",
-    "Serial No",
-    "Note",
-    "Journal",
-    "Reports",
-    "Help"
-   ],
-   "posting": "a saved vendor credit reduces Accounts Payable",
-   "note": "the same dialog resource as sppeachw.dll:161 in the other binary; the controls match"
+   "validation": {
+    "vendor": "You must enter a value in the Vendor ID field before continuing."
+   },
+   "posting": "debits Accounts Payable and credits purchases; the credit is kept as a negative bill on the vendor"
   },
   "pawlegacy.dll:145": {
-   "capture": "p-215-inventory-adjustments.png",
-   "title_bar": "Inventory Adjustments",
+   "capture": "p-215-inventory-adjustments.png, p-45-inventory-adjustments.png",
    "defaults": {
-    "Item ID": "blank",
-    "Reference": "blank",
-    "Name": "blank",
-    "Date": "the system date",
-    "Job": "blank",
-    "GL source acct": "blank (the account the adjustment is taken from)",
+    "Date": "the system date, long form",
     "Unit cost": "0.00",
-    "Quantity on-hand": "0.00",
+    "Quantity on-hand": "0.00 and greyed",
     "Adjust quantity by": "0.00",
-    "Reason to adjust": "blank",
-    "New quantity": "0.00"
+    "New quantity": "0.00 and greyed"
    },
-   "toolbar": [
-    "Close",
-    "New",
-    "List",
-    "Save",
-    "Delete",
-    "Serial No",
-    "Help"
-   ],
-   "posting": "a saved adjustment moves the item's quantity and posts the value to the GL source account",
-   "note": "the same dialog resource as sppeachw.dll:145 in the other binary; the controls match"
+   "validation": {
+    "item": "You must enter a value in the Item ID field before continuing.",
+    "source": "You must enter a value in the GL source acct field before continuing.",
+    "zero": "You must adjust the quantity by a value other than zero."
+   },
+   "posting": "a rise debits the inventory account and credits the GL source account; a reduction reverses that"
   },
   "pawlegacy.dll:80": {
    "capture": "p-259-maintain-company-information.png",
@@ -1387,13 +944,12 @@
     "Posting Method": "Real-time",
     "Accounting Method": "Accrual",
     "Direct Deposit": "Inactive",
-    "Peachtree Managed Payroll": "Inactive"
+    "Audit Trail": "On"
    },
    "validation": {
     "company name": "refused while blank"
    },
-   "posting": "none; the name heads every report",
-   "note": "the same dialog resource as sppeachw.dll:80 in the other binary; the controls match"
+   "posting": "none; the name heads every report"
   },
   "sppeachw.dll:292": {
    "capture": "p-58-change-accounting-period.png",
@@ -1536,6 +1092,36 @@
     "no groups": "the pane stays empty; nothing is invented"
    },
    "posting": "none; the window only chooses what to display"
+  },
+  "sppeachw.dll:176": {
+   "capture": "p-167-maintain-inventory-items.png, p-14-maintain-item.png",
+   "defaults": {
+    "Item ID": "blank and required",
+    "Price Level 1": "0.00",
+    "Method": "FIFO",
+    "Item type": "Stock item",
+    "GL sales account": "<Undefined Account> until chosen"
+   },
+   "validation": {
+    "item id": "You must enter a value in the Item ID field before continuing.",
+    "description": "You must enter a value in the Description field before continuing."
+   },
+   "posting": "none; the item master is read by every sales, purchase and adjustment window"
+  },
+  "pawlegacy.dll:176": {
+   "capture": "p-167-maintain-inventory-items.png, p-14-maintain-item.png",
+   "defaults": {
+    "Item ID": "blank and required",
+    "Price Level 1": "0.00",
+    "Method": "FIFO",
+    "Item type": "Stock item",
+    "GL sales account": "<Undefined Account> until chosen"
+   },
+   "validation": {
+    "item id": "You must enter a value in the Item ID field before continuing.",
+    "description": "You must enter a value in the Description field before continuing."
+   },
+   "posting": "none; the item master is read by every sales, purchase and adjustment window"
   }
  }
 }

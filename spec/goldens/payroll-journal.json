@@ -1,0 +1,15 @@
+{
+ "source": "Payroll Journal, drawn from a pay run posted by Figtree",
+ "capture": "layout from the captured purchase-journal output (p-224); the payroll content has no VM capture yet",
+ "columns": [
+  "Date",
+  "Account ID",
+  "Reference",
+  "Line Description",
+  "Debit Amount",
+  "Credit Amount"
+ ],
+ "filter_line": "Filter Criteria includes: Report order is by Date. Report is printed in Detail Format.",
+ "notes": "help-derived content: the journal layout is the captured journal-report layout, and the lines come from the pay run's own journal. The reference's Payroll Journal has not been captured, so this row is not pass.",
+ "posting": "read-only"
+}

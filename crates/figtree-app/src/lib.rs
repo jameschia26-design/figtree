@@ -278,6 +278,7 @@ pub enum ReportKind {
     CashRequirements,
     CashReceiptsJournal,
     AuditTrail,
+    PayrollJournal,
 }
 
 impl ReportKind {
@@ -302,6 +303,7 @@ impl ReportKind {
             Self::CashReceiptsJournal => "Cash Receipts Journal",
             Self::CashRequirements => "Cash Requirements",
             Self::AuditTrail => "Audit Trail Report",
+            Self::PayrollJournal => "Payroll Journal",
         }
     }
 
@@ -341,6 +343,8 @@ impl ReportKind {
             Some(Self::CashReceiptsJournal)
         } else if l.contains("cash requirements") {
             Some(Self::CashRequirements)
+        } else if l.contains("payroll journal") {
+            Some(Self::PayrollJournal)
         } else if l.contains("audit trail") {
             Some(Self::AuditTrail)
         } else if l.contains("general ledger") {
@@ -1118,6 +1122,11 @@ impl Shell {
     pub fn run_payroll_for_test(&mut self) -> String {
         for w in &mut self.windows {
             if let Body::PayRun(form) = &mut w.body {
+                // The reference starts with every employee unticked; a test that
+                // asks for a pay run wants them all.
+                for employee in &mut form.employees {
+                    employee.5 = true;
+                }
                 form.run_requested = true;
             }
         }
@@ -1698,6 +1707,25 @@ impl Shell {
         }
     }
 
+    /// Saves the payroll wizard with its default settings, for tests.
+    pub fn save_payroll_defaults_for_test(&mut self) {
+        self.open_payroll_setup_for_test();
+        let mut index = None;
+        for (position, window) in self.windows.iter_mut().enumerate() {
+            if let Body::PayrollSetup(wizard) = &mut window.body {
+                // The gate wants a UEN, so a test wizard gets a made-up one.
+                if wizard.settings.uen.trim().is_empty() {
+                    wizard.settings.uen = "S0000000A".to_string();
+                }
+                wizard.save_requested = true;
+                index = Some(position);
+            }
+        }
+        if let Some(index) = index {
+            self.save_payroll_setup(index);
+        }
+    }
+
     /// How many rows the Action Items grid holds, for tests.
     pub fn action_items_rows_for_test(&self) -> usize {
         for window in &self.windows {
@@ -2130,6 +2158,40 @@ impl Shell {
             Body::CreditMemo(form) => form.error.clone().unwrap_or_default(),
             _ => String::new(),
         }
+    }
+
+    /// The pay-run journals, flattened into the journal report's lines.
+    fn payroll_journal_rows(&self) -> Vec<figtree_reports::JournalLineRow> {
+        let chart = self.db.chart().unwrap_or_default();
+        let mut rows = Vec::new();
+        for entry in self.db.journals().unwrap_or_default() {
+            // A pay run posts its wages, its net pay and its statutory amounts as
+            // separate journals; the payroll journal prints all three.
+            let description = entry.description.to_ascii_lowercase();
+            if !(description.contains("payroll")
+                || description.starts_with("net pay")
+                || description.starts_with("statutory payment"))
+            {
+                continue;
+            }
+            for row in &entry.rows {
+                let account = chart.get(&row.account);
+                rows.push(figtree_reports::JournalLineRow {
+                    date: figtree_core::arap::Date::parse(&entry.date)
+                        .map(|date| date.us_short())
+                        .unwrap_or_else(|_| entry.date.clone()),
+                    account_id: row.account.clone(),
+                    account_description: account
+                        .map(|account| account.description.clone())
+                        .unwrap_or_default(),
+                    number: entry.reference.clone(),
+                    line_description: row.description.clone(),
+                    debit: row.debit,
+                    credit: row.credit,
+                });
+            }
+        }
+        rows
     }
 
     /// One account's balance from the posted journal, for tests.
@@ -3925,6 +3987,14 @@ impl Shell {
                 false,
                 &[],
             )),
+            ReportKind::PayrollJournal => Ok(figtree_reports::journal_report(
+                &company,
+                "Payroll Journal",
+                "For the Period From Dec 1, 2026 to Dec 31, 2026",
+                "Reference",
+                false,
+                &self.payroll_journal_rows(),
+            )),
             ReportKind::AuditTrail => {
                 let today = figtree_core::arap::Date::today().us_long();
                 let lines: Vec<figtree_reports::AuditLine> = self
@@ -4116,7 +4186,11 @@ fn sort_rows(rows: &mut [Vec<String>], column: usize, ascending: bool, money: bo
 /// opened. Mirrors the reference fixture: 1,250.00 funding.
 /// Reads a date the way the windows show it (`M/D/YY`).
 fn figtree_app_date(text: &str) -> Option<figtree_core::arap::Date> {
-    invoice::parse_window_date(text)
+    // The windows accept a spelled month as well as M/D/YY, so the shared date
+    // reader is the one to use; the invoice parser stays for its own wording.
+    figtree_core::arap::Date::parse(text)
+        .ok()
+        .or_else(|| invoice::parse_window_date(text))
 }
 
 fn demo_company() -> figtree_store::CompanyDb {

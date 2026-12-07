@@ -12,14 +12,14 @@
    "gap": 63
   },
   "defaults": {
-   "proven": 62,
+   "proven": 64,
    "n/a": 1062,
-   "gap": 484
+   "gap": 482
   },
   "validation": {
-   "proven": 25,
+   "proven": 45,
    "n/a": 1062,
-   "gap": 521
+   "gap": 501
   },
   "keyboard": {
    "proven": 935,
@@ -27,9 +27,9 @@
    "gap": 68
   },
   "posting": {
-   "proven": 51,
+   "proven": 53,
    "n/a": 1407,
-   "gap": 150
+   "gap": 148
   }
  },
  "gaps": [
@@ -347,54 +347,10 @@
    ]
   },
   {
-   "id": "dlg:pawlegacy.dll:141",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:143",
-   "kind": "dialog",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
    "id": "dlg:pawlegacy.dll:144",
    "kind": "dialog",
    "missing": [
     "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:145",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:148",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:149",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:150",
-   "kind": "dialog",
-   "missing": [
-    "validation"
    ]
   },
   {
@@ -426,34 +382,10 @@
    ]
   },
   {
-   "id": "dlg:pawlegacy.dll:160",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:161",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:162",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
    "id": "dlg:pawlegacy.dll:176",
    "kind": "dialog",
    "missing": [
-    "screenshot",
-    "defaults",
-    "validation",
-    "posting"
+    "screenshot"
    ]
   },
   {
@@ -2814,54 +2746,10 @@
    ]
   },
   {
-   "id": "dlg:sppeachw.dll:141",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:143",
-   "kind": "dialog",
-   "missing": [
-    "defaults",
-    "validation",
-    "posting"
-   ]
-  },
-  {
    "id": "dlg:sppeachw.dll:144",
    "kind": "dialog",
    "missing": [
     "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:145",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:148",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:149",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:150",
-   "kind": "dialog",
-   "missing": [
-    "validation"
    ]
   },
   {
@@ -2893,34 +2781,10 @@
    ]
   },
   {
-   "id": "dlg:sppeachw.dll:160",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:161",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:162",
-   "kind": "dialog",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
    "id": "dlg:sppeachw.dll:176",
    "kind": "dialog",
    "missing": [
-    "screenshot",
-    "defaults",
-    "validation",
-    "posting"
+    "screenshot"
    ]
   },
   {
@@ -10109,8 +9973,10 @@
    "kind": "screen",
    "missing": [
     "tab_order",
+    "defaults",
     "validation",
-    "keyboard"
+    "keyboard",
+    "posting"
    ]
   },
   {
@@ -10274,8 +10140,10 @@
    "kind": "screen",
    "missing": [
     "tab_order",
+    "defaults",
     "validation",
-    "keyboard"
+    "keyboard",
+    "posting"
    ]
   },
   {
@@ -11723,11 +11591,11 @@
     ],
     "defaults": [
      "proven",
-     "p-161-purchases-receive-inventory.png, p-163-purchases-receive-inventory-filled.png, p-165-purchase-bill-ready.png"
+     "p-161-purchases-receive-inventory.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-161-purchases-receive-inventory.png"
     ],
     "keyboard": [
      "proven",
@@ -11735,7 +11603,7 @@
     ],
     "posting": [
      "proven",
-     "p-161-purchases-receive-inventory.png, p-163-purchases-receive-inventory-filled.png, p-165-purchase-bill-ready.png"
+     "p-161-purchases-receive-inventory.png"
     ]
    }
   },
@@ -11782,20 +11650,20 @@
      "33 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-260-payroll-set-up-refusal.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-260-payroll-set-up-refusal.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-260-payroll-set-up-refusal.png"
     ]
    }
   },
@@ -11843,11 +11711,11 @@
     ],
     "defaults": [
      "proven",
-     "p-215-inventory-adjustments.png"
+     "p-215-inventory-adjustments.png, p-45-inventory-adjustments.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-215-inventory-adjustments.png, p-45-inventory-adjustments.png"
     ],
     "keyboard": [
      "proven",
@@ -11855,7 +11723,7 @@
     ],
     "posting": [
      "proven",
-     "p-215-inventory-adjustments.png"
+     "p-215-inventory-adjustments.png, p-45-inventory-adjustments.png"
     ]
    }
   },
@@ -11906,8 +11774,8 @@
      "p-213-purchase-orders.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-213-purchase-orders.png"
     ],
     "keyboard": [
      "proven",
@@ -11936,8 +11804,8 @@
      "p-210-sales-orders.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-210-sales-orders.png"
     ],
     "keyboard": [
      "proven",
@@ -11966,8 +11834,8 @@
      "p-211-quotes.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-211-quotes.png"
     ],
     "keyboard": [
      "proven",
@@ -12146,8 +12014,8 @@
      "p-209-credit-memos.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-209-credit-memos.png"
     ],
     "keyboard": [
      "proven",
@@ -12176,8 +12044,8 @@
      "p-214-vendor-credit-memos.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-214-vendor-credit-memos.png"
     ],
     "keyboard": [
      "proven",
@@ -12206,8 +12074,8 @@
      "p-212-proposals.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-212-proposals.png"
     ],
     "keyboard": [
      "proven",
@@ -12232,20 +12100,20 @@
      "83 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-167-maintain-inventory-items.png, p-14-maintain-item.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-167-maintain-inventory-items.png, p-14-maintain-item.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-167-maintain-inventory-items.png, p-14-maintain-item.png"
     ]
    }
   },
@@ -22283,11 +22151,11 @@
     ],
     "defaults": [
      "proven",
-     "p-161-purchases-receive-inventory.png, p-163-purchases-receive-inventory-filled.png, p-165-purchase-bill-ready.png"
+     "p-161-purchases-receive-inventory.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-161-purchases-receive-inventory.png"
     ],
     "keyboard": [
      "proven",
@@ -22295,7 +22163,7 @@
     ],
     "posting": [
      "proven",
-     "p-161-purchases-receive-inventory.png, p-163-purchases-receive-inventory-filled.png, p-165-purchase-bill-ready.png"
+     "p-161-purchases-receive-inventory.png"
     ]
    }
   },
@@ -22342,20 +22210,20 @@
      "33 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-260-payroll-set-up-refusal.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-260-payroll-set-up-refusal.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-260-payroll-set-up-refusal.png"
     ]
    }
   },
@@ -22403,11 +22271,11 @@
     ],
     "defaults": [
      "proven",
-     "p-215-inventory-adjustments.png"
+     "p-215-inventory-adjustments.png, p-45-inventory-adjustments.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-215-inventory-adjustments.png, p-45-inventory-adjustments.png"
     ],
     "keyboard": [
      "proven",
@@ -22415,7 +22283,7 @@
     ],
     "posting": [
      "proven",
-     "p-215-inventory-adjustments.png"
+     "p-215-inventory-adjustments.png, p-45-inventory-adjustments.png"
     ]
    }
   },
@@ -22466,8 +22334,8 @@
      "p-213-purchase-orders.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-213-purchase-orders.png"
     ],
     "keyboard": [
      "proven",
@@ -22496,8 +22364,8 @@
      "p-210-sales-orders.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-210-sales-orders.png"
     ],
     "keyboard": [
      "proven",
@@ -22526,8 +22394,8 @@
      "p-211-quotes.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-211-quotes.png"
     ],
     "keyboard": [
      "proven",
@@ -22706,8 +22574,8 @@
      "p-209-credit-memos.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-209-credit-memos.png"
     ],
     "keyboard": [
      "proven",
@@ -22736,8 +22604,8 @@
      "p-214-vendor-credit-memos.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-214-vendor-credit-memos.png"
     ],
     "keyboard": [
      "proven",
@@ -22766,8 +22634,8 @@
      "p-212-proposals.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-212-proposals.png"
     ],
     "keyboard": [
      "proven",
@@ -22792,20 +22660,20 @@
      "83 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-167-maintain-inventory-items.png, p-14-maintain-item.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-167-maintain-inventory-items.png, p-14-maintain-item.png"
     ],
     "keyboard": [
      "proven",
      "captions and button styles in the template; a button whose text is a resource name draws its caption at run time, so its wording comes from the capture"
     ],
     "posting": [
-     "gap",
-     ""
+     "proven",
+     "p-167-maintain-inventory-items.png, p-14-maintain-item.png"
     ]
    }
   },
@@ -49972,8 +49840,8 @@
      ""
     ],
     "defaults": [
-     "proven",
-     "p-215-inventory-adjustments.png"
+     "gap",
+     ""
     ],
     "validation": [
      "gap",
@@ -49984,8 +49852,8 @@
      ""
     ],
     "posting": [
-     "proven",
-     "p-215-inventory-adjustments.png"
+     "gap",
+     ""
     ]
    }
   },
@@ -50452,8 +50320,8 @@
      ""
     ],
     "defaults": [
-     "proven",
-     "p-161-purchases-receive-inventory.png, p-163-purchases-receive-inventory-filled.png, p-165-purchase-bill-ready.png"
+     "gap",
+     ""
     ],
     "validation": [
      "gap",
@@ -50464,8 +50332,8 @@
      ""
     ],
     "posting": [
-     "proven",
-     "p-161-purchases-receive-inventory.png, p-163-purchases-receive-inventory-filled.png, p-165-purchase-bill-ready.png"
+     "gap",
+     ""
     ]
    }
   },

@@ -289,9 +289,18 @@ pub struct PayRunForm {
 }
 
 impl PayRunForm {
+    /// A blank window: the pay-through date starts on today, as every reference
+    /// window's date does, and no employee is ticked.
+    pub fn new() -> Self {
+        Self {
+            date: figtree_core::arap::Date::today().us_long(),
+            ..Self::default()
+        }
+    }
+
     /// Fills the window from the company's employee list.
     pub fn load(db: &CompanyDb) -> Self {
-        let mut form = Self::default();
+        let mut form = Self::new();
         for employee in db.employees().unwrap_or_default() {
             form.employees.push((
                 employee.id,

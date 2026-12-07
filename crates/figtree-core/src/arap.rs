@@ -32,6 +32,11 @@ impl Date {
             }
             return Ok(Self { year, month, day });
         }
+        // "Dec 6, 2026" and "December 6, 2026": the month is spelled, as several
+        // reference windows print it.
+        if let Some(date) = parse_month_name(s) {
+            return Ok(date);
+        }
         let mut parts = s.split('-');
         let (Some(y), Some(m), Some(d), None) =
             (parts.next(), parts.next(), parts.next(), parts.next())
@@ -118,6 +123,37 @@ impl Date {
             day: day as u8,
         }
     }
+}
+
+/// Reads a spelled month: "Dec 6, 2026" or "December 6, 2026".
+fn parse_month_name(s: &str) -> Option<Date> {
+    let cleaned = s.replace(',', " ");
+    let mut parts = cleaned.split_whitespace();
+    let (month_word, day, year) = (parts.next()?, parts.next()?, parts.next()?);
+    if parts.next().is_some() {
+        return None;
+    }
+    let month = match month_word.to_ascii_lowercase().as_str() {
+        "jan" | "january" => 1,
+        "feb" | "february" => 2,
+        "mar" | "march" => 3,
+        "apr" | "april" => 4,
+        "may" => 5,
+        "jun" | "june" => 6,
+        "jul" | "july" => 7,
+        "aug" | "august" => 8,
+        "sep" | "september" => 9,
+        "oct" | "october" => 10,
+        "nov" | "november" => 11,
+        "dec" | "december" => 12,
+        _ => return None,
+    };
+    let day: u8 = day.trim_end_matches(',').parse().ok()?;
+    let year: i32 = year.parse().ok()?;
+    if !(1..=12).contains(&month) || day == 0 || day > days_in_month(year, month) {
+        return None;
+    }
+    Some(Date { year, month, day })
 }
 
 fn days_in_month(year: i32, month: u8) -> u8 {
@@ -436,4 +472,24 @@ pub fn aging(documents: &[Document], parties: &[Party], as_of: Date) -> AgingRep
         });
     }
     report
+}
+
+#[cfg(test)]
+mod month_name_tests {
+    use super::*;
+
+    #[test]
+    fn a_spelled_month_reads_as_a_date() {
+        let long = Date::parse("December 6, 2026").expect("long");
+        assert_eq!((long.year, long.month, long.day), (2026, 12, 6));
+        let short = Date::parse("Dec 6, 2026").expect("short");
+        assert_eq!((short.year, short.month, short.day), (2026, 12, 6));
+    }
+
+    #[test]
+    fn a_spelled_month_that_is_not_a_date_is_refused() {
+        assert!(Date::parse("Snack 6, 2026").is_err());
+        assert!(Date::parse("December 32, 2026").is_err());
+        assert!(Date::parse("December 2026").is_err());
+    }
 }

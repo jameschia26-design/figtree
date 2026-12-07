@@ -51,3 +51,39 @@ fn the_audit_trail_report_prints_the_reference_columns() {
     assert!(text.contains("Transaction Reference"), "{text}");
     assert!(text.contains("Not Available"), "{text}");
 }
+
+#[test]
+fn the_payroll_journal_prints_the_pay_run_lines() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Payroll Journal")));
+    let text = shell.report_text_for_test("Payroll Journal");
+    assert!(text.contains("Payroll Journal"), "{text}");
+    assert!(text.contains("Debit Amount"), "{text}");
+    // No pay run has been posted in the fixture, so the report says so.
+    assert!(
+        text.contains("This report contains no data."),
+        "an empty payroll journal should say so: {text}"
+    );
+}
+
+#[test]
+fn a_posted_pay_run_shows_up_in_the_payroll_journal() {
+    let mut shell = Shell::default();
+    // Save the payroll wizard's settings, then run a pay run for the fixture employee.
+    shell.save_payroll_defaults_for_test();
+    assert!(shell.open_menu_item(&item("Employees/Sales Reps...")));
+    assert_eq!(
+        shell.save_employee_for_test("E010", "Synthetic", "Worker", "3,000.00"),
+        ""
+    );
+    assert!(shell.open_menu_item(&item("Payroll Entry...")));
+    let message = shell.run_payroll_for_test();
+    assert!(
+        message.starts_with("Paid "),
+        "the pay run reported {message}"
+    );
+    assert!(shell.open_menu_item(&item("Payroll Journal")));
+    let text = shell.report_text_for_test("Payroll Journal");
+    assert!(!text.contains("This report contains no data."), "{text}");
+    assert!(text.contains("Wages") || text.contains("6000"), "{text}");
+}

@@ -370,5 +370,9 @@
  "report:Company Reports/Audit Trail Report": {
   "status": "built",
   "notes": "figtree_reports::audit_trail from capture p-48, fed by the store's audit_rows; date and time come from the audit stamp"
+ },
+ "report:Payroll/Payroll Journal": {
+  "status": "built",
+  "notes": "figtree_reports::journal_report fed by the pay run's journal; layout from the captured journal report, content help-derived until the reference's Payroll Journal is captured"
  }
 }

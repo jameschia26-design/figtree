@@ -1197,7 +1197,7 @@ report:Payroll/Employee Compensation Report,report,vm,Payroll,Employee Compensat
 report:Payroll/Employee List,report,vm,Payroll,Employee List,spec,"Employee address, social security number, federal filing status, and pay type."
 report:Payroll/Exception Report,report,vm,Payroll,Exception Report,spec,Identify and update employees with incorrect withholdings.
 report:Payroll/Payroll Check Register,report,vm,Payroll,Payroll Check Register,spec,Payroll checks (printed and unprinted).
-report:Payroll/Payroll Journal,report,vm,Payroll,Payroll Journal,spec,Payroll transactions displayed in journal format (showing debits and credits).
+report:Payroll/Payroll Journal,report,vm,Payroll,Payroll Journal,built,"figtree_reports::journal_report fed by the pay run's journal; layout from the captured journal report, content help-derived until the reference's Payroll Journal is captured"
 report:Payroll/Payroll Register,report,vm,Payroll,Payroll Register,spec,"Employee paycheck information for the selected date range showing hours, deducti"
 report:Payroll/Payroll Tax Report,report,vm,Payroll,Payroll Tax Report,spec,"Adjusted gross, taxable gross, and the amount of tax for a specified deduction."
 report:Payroll/Quarterly Earnings Report,report,vm,Payroll,Quarterly Earnings Report,spec,Detailed information per payroll check for the quarter (by employee).
