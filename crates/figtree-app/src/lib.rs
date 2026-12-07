@@ -765,6 +765,7 @@ impl Shell {
 
         let mut post: Option<usize> = None;
         let mut cancel: Option<usize> = None;
+        let mut closed_dirty: Option<usize> = None;
         for (index, w) in self.windows.iter_mut().enumerate() {
             if !w.open {
                 continue;
@@ -865,7 +866,27 @@ impl Shell {
                         }
                     }
                 });
+            // A record still being typed survives the close button; the
+            // reference asks first (capture p-340).
+            if !open && draft_dirty(&w.body) {
+                open = true;
+                closed_dirty = Some(index);
+            }
             w.open = open;
+        }
+        if let Some(index) = closed_dirty {
+            let title = "Figtree Accounting".to_string();
+            if !self
+                .windows
+                .iter()
+                .any(|window| window.title == title && window.open)
+            {
+                self.windows.push(OpenWindow {
+                    title: title.clone(),
+                    body: Body::Notice(Box::new(notice::Notice::unsaved_record(index))),
+                    open: true,
+                });
+            }
         }
         // The cash account prompt hands over to the entry window on OK.
         let prompted: Option<(settlement::Kind, String, String)> =
@@ -2120,6 +2141,52 @@ impl Shell {
         String::new()
     }
 
+    /// Types a formula without saving it, for tests.
+    pub fn type_payroll_formula_for_test(&mut self, id: &str, name: &str, formula: &str) {
+        if let Some(window) = self
+            .windows
+            .iter_mut()
+            .find(|window| matches!(&window.body, Body::PayrollFormulas(_)))
+        {
+            if let Body::PayrollFormulas(formulas) = &mut window.body {
+                formulas.draft.id = id.to_string();
+                formulas.draft.name = name.to_string();
+                formulas.draft.formula = formula.to_string();
+            }
+        }
+    }
+
+    /// The saved payroll formula IDs, for tests.
+    pub fn payroll_formula_ids_for_test(&self) -> Vec<String> {
+        payroll_formulas::FormulasWindow::load(&self.db)
+            .records
+            .into_iter()
+            .map(|record| record.id)
+            .collect()
+    }
+
+    /// Clicks the window's close button, for tests. Returns the prompt shown,
+    /// or the empty string when the window closed straight away.
+    pub fn close_window_for_test(&mut self, index: usize) -> String {
+        if self
+            .windows
+            .get(index)
+            .map(|window| draft_dirty(&window.body))
+            == Some(true)
+        {
+            self.windows.push(OpenWindow {
+                title: "Figtree Accounting".to_string(),
+                body: Body::Notice(Box::new(notice::Notice::unsaved_record(index))),
+                open: true,
+            });
+            return "You have modified the current record and have not saved it. Do you want to save this record first?".to_string();
+        }
+        if let Some(window) = self.windows.get_mut(index) {
+            window.open = false;
+        }
+        String::new()
+    }
+
     /// Types a formula and saves it, for tests. Returns the refusal, if any.
     pub fn save_payroll_formula_for_test(&mut self, id: &str, name: &str, formula: &str) -> String {
         let index = self
@@ -2836,8 +2903,47 @@ impl Shell {
             _ => return,
         };
         self.windows[index].open = false;
-        if yes && follow_up == notice::FollowUp::PayrollSetup {
-            self.open_screen("Payroll Setup");
+        match follow_up {
+            notice::FollowUp::PayrollSetup if yes => self.open_screen("Payroll Setup"),
+            notice::FollowUp::Unsaved(target) => {
+                if yes {
+                    self.save_draft(target);
+                }
+                self.discard_draft(target);
+                if let Some(window) = self.windows.get_mut(target) {
+                    window.open = false;
+                }
+            }
+            _ => {}
+        }
+    }
+
+    /// Saves whatever draft a window of this kind holds. Unknown kinds are
+    /// left alone.
+    fn save_draft(&mut self, index: usize) {
+        let kind = match self.windows.get(index).map(|window| &window.body) {
+            Some(Body::PayrollFormulas(_)) => 1,
+            Some(Body::Phases(_)) => 2,
+            Some(Body::CostCodes(_)) => 3,
+            _ => return,
+        };
+        match kind {
+            1 => self.save_payroll_formula(index),
+            2 => self.save_phases(index),
+            _ => self.save_cost_codes(index),
+        }
+    }
+
+    /// Clears a window's draft, leaving its saved records alone.
+    fn discard_draft(&mut self, index: usize) {
+        let Some(window) = self.windows.get_mut(index) else {
+            return;
+        };
+        match &mut window.body {
+            Body::PayrollFormulas(window) => window.draft = Default::default(),
+            Body::Phases(window) => window.draft = Default::default(),
+            Body::CostCodes(window) => window.draft = Default::default(),
+            _ => {}
         }
     }
 
@@ -6590,6 +6696,30 @@ pub const RETIRED_SERVICES: [&str; 16] = [
     "UPS.com",
     "Shipping Registration Wizard",
 ];
+
+/// True when the window holds a record that has not been saved yet.
+fn draft_dirty(body: &Body) -> bool {
+    match body {
+        Body::PayrollFormulas(window) => {
+            let draft = &window.draft;
+            let typed = !draft.id.trim().is_empty()
+                || !draft.name.trim().is_empty()
+                || !draft.formula.trim().is_empty();
+            typed && !window.records.iter().any(|record| record == draft)
+        }
+        Body::Phases(window) => {
+            let draft = &window.draft;
+            let typed = !draft.id.trim().is_empty() || !draft.description.trim().is_empty();
+            typed && !window.records.iter().any(|record| record == draft)
+        }
+        Body::CostCodes(window) => {
+            let draft = &window.draft;
+            let typed = !draft.id.trim().is_empty() || !draft.description.trim().is_empty();
+            typed && !window.records.iter().any(|record| record == draft)
+        }
+        _ => false,
+    }
+}
 
 /// Retired entries that answer without the "do not show again" tick.
 pub const RETIRED_WITHOUT_TICK: [&str; 4] = [

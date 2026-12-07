@@ -1,0 +1,23 @@
+{
+ "source": "Closing a record with unsaved typing, captured from the offline reference",
+ "capture": "p-340-payroll-formula-unsaved-prompt.png",
+ "title": "Figtree Accounting",
+ "text": "You have modified the current record and have not saved it. Do you want to save this record first?",
+ "buttons": [
+  "Yes",
+  "No",
+  "Cancel"
+ ],
+ "answers": {
+  "Yes": "saves the record and closes the window",
+  "No": "throws the typing away and closes the window",
+  "Cancel": "leaves the window and its typing open"
+ },
+ "applies_to": [
+  "User-Maintained Payroll Formulas",
+  "Maintain Phases",
+  "Maintain Cost Codes"
+ ],
+ "note": "the reference asks this from every record window; Figtree asks from the three record windows it draws a draft for so far, and the rest are listed as a gap",
+ "posting": "none"
+}

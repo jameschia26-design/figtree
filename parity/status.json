@@ -23,6 +23,10 @@
   "notes": "crates/figtree-app/src/notice.rs from capture p-325, shown from spec list RETIRED_SERVICES in lib.rs",
   "status": "built"
  },
+ "dialog:unsaved-record-prompt": {
+  "notes": "crates/figtree-app/src/notice.rs and lib.rs from capture p-340",
+  "status": "built"
+ },
  "dialog:user-maintained-payroll-formulas": {
   "notes": "crates/figtree-app/src/payroll_formulas.rs from captures p-336 to p-339",
   "status": "built"

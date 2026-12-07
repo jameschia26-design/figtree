@@ -7,6 +7,8 @@
 pub enum FollowUp {
     None,
     PayrollSetup,
+    /// The window index whose unsaved record is being asked about.
+    Unsaved(usize),
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -42,6 +44,15 @@ impl Notice {
             ok_only: false,
             show_tick: true,
         }
+    }
+
+    /// Closing a record that was typed but not saved (capture p-340).
+    pub fn unsaved_record(window: usize) -> Self {
+        Self::new(
+            "Figtree Accounting",
+            "You have modified the current record and have not saved it. Do you want to save this record first?",
+            FollowUp::Unsaved(window),
+        )
     }
 
     /// Payroll Entry before the setup wizard has been run (capture p-326).
