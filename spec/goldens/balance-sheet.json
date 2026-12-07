@@ -105,5 +105,6 @@
   "the first line of a multi-line amount carries a leading \"$\"",
   "sections with no accounts still print their heading and a zero total",
   "the lower lines of the Capital section (Net Income, Total Capital, Total Liabilities & Capital) fall past the visible page and were not captured"
- ]
+ ],
+ "verified": "2026-12-07: header, section order and the absence of a grand total checked against p-128/p-129; crates/figtree-reports/tests/fixture_golden.rs pins it"
 }

@@ -349,3 +349,36 @@ fn the_general_journal_prints_the_captured_page() {
         "the reference prints the reference once per entry: {text}"
     );
 }
+
+#[test]
+fn the_financial_statements_head_the_page_as_captured() {
+    use figtree_reports::{balance_sheet, income_statement};
+    let sheet = balance_sheet(
+        "SYNTHETIC PARITY FIXTURE",
+        "December 31, 2026",
+        &fixture_chart(),
+        &fixture_entries(),
+    )
+    .expect("balanced");
+    let text = sheet.render_text().lines.join("\n");
+    assert!(text.contains("December 31, 2026"), "{text}");
+    assert!(
+        !text.contains("As of"),
+        "capture p-128 prints the date alone: {text}"
+    );
+    assert!(text.contains("LIABILITIES AND CAPITAL"), "{text}");
+    assert!(text.contains("Total Capital"), "{text}");
+    assert!(!text.contains("Total Liabilities & Equity"), "{text}");
+
+    let statement = income_statement(
+        "SYNTHETIC PARITY FIXTURE",
+        "For the Twelve Months Ending December 31, 2026",
+        &fixture_chart(),
+        &fixture_entries(),
+    );
+    let text = statement.render_text().lines.join("\n");
+    assert!(
+        text.contains("For the Twelve Months Ending December 31, 2026"),
+        "{text}"
+    );
+}

@@ -289,9 +289,10 @@ fn balance_sheet_carries_earnings_and_balances() {
     assert!(assets.ends_with("10,450.00"), "{assets}");
     assert!(line_with(&lines, "Net Income").ends_with("450.00"));
     assert!(line_with(&lines, "Total Capital").ends_with("10,450.00"));
-    let total = line_with(&lines, "Total Liabilities & Equity");
-    assert!(total.ends_with("10,450.00"), "{total}");
-    assert_eq!(assets.len(), total.len());
+    // Capture p-128 stops at Total Capital, so no grand total is printed.
+    assert!(!lines
+        .iter()
+        .any(|line| line.contains("Total Liabilities & Equity")));
 }
 
 #[test]

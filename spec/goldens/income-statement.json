@@ -133,5 +133,6 @@
    "year_to_date": "1,250.00",
    "year_to_date_percent": "100.00"
   }
- }
+ },
+ "verified": "2026-12-07: header wording checked against p-131; crates/figtree-reports/tests/fixture_golden.rs pins it"
 }

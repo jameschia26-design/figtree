@@ -7462,14 +7462,16 @@ impl Shell {
                 )
             }
             ReportKind::BalanceSheet => {
-                figtree_reports::balance_sheet(&company, as_of, &chart, &entries)
+                // Capture p-128 prints the date alone, with no "As of".
+                figtree_reports::balance_sheet(&company, &day, &chart, &entries)
             }
-            ReportKind::IncomeStatement => Ok(figtree_reports::income_statement(
-                &company,
-                period_label.as_str(),
-                &chart,
-                &entries,
-            )),
+            ReportKind::IncomeStatement => {
+                // Capture p-131 heads the page "For the Twelve Months Ending".
+                let label = format!("For the Twelve Months Ending {day}");
+                Ok(figtree_reports::income_statement(
+                    &company, &label, &chart, &entries,
+                ))
+            }
             ReportKind::AgedPayables => Ok(figtree_reports::aged_report_detail(
                 &company,
                 "Aged Payables",

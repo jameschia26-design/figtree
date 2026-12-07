@@ -765,16 +765,14 @@ pub fn balance_sheet(
     equity_rows.push(("    Net Income".to_string(), earnings));
     total_equity += earnings;
     push_section(&mut report, "Capital", &equity_rows, total_equity);
+    // The capture ends at Total Capital, so nothing is printed after it; the
+    // sheet is still refused when the two sides disagree.
     let liab_and_equity = total_liabilities + total_equity;
     if liab_and_equity != total_assets {
         return Err(ReportError::BalanceSheetOutOfBalance(
             total_assets - liab_and_equity,
         ));
     }
-    report.total(vec![
-        Cell::text("Total Liabilities & Equity"),
-        Cell::amount(liab_and_equity),
-    ]);
     Ok(report)
 }
 
