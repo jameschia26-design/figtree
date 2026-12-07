@@ -1372,6 +1372,17 @@
     "General Ledger..."
    ],
    "note": "each opens a defaults window of its own; Payroll Setup Wizard opens the wizard"
+  },
+  "Options": {
+   "capture": "p-290-options-menu.png",
+   "items": [
+    "Global...",
+    "Change System Date...",
+    "Define Internet Connection...",
+    "Start with Last Opened Company",
+    "Default Information"
+   ],
+   "note": "Start with Last Opened Company carries a tick in the captured company"
   }
  },
  "sppeachw.dll:1075": {
@@ -1442,5 +1453,35 @@
    "print company details": true
   },
   "posting": "none"
+ },
+ "sppeachw.dll:171": {
+  "captures": [
+   "p-291-maintain-global-options.png",
+   "p-292-maintain-global-options-general.png",
+   "p-293-maintain-global-options-partners.png",
+   "p-294-maintain-global-options-spelling.png"
+  ],
+  "title": "Maintain Global Options",
+  "tabs": [
+   "Accounting",
+   "General",
+   "Partners",
+   "Spelling"
+  ],
+  "defaults": {
+   "decimal entry": "Manual",
+   "decimals": "2",
+   "hide receivable": true,
+   "hide payable": false,
+   "hide payroll": true,
+   "warn unsaved": true,
+   "secondary sort": "Reference Number",
+   "line entry": "1 Line",
+   "colour scheme": "Sand",
+   "partner level": "Medium",
+   "spell as you type": true,
+   "dictionary": "American English"
+  },
+  "posting": "none; these are company-wide switches"
  }
 }

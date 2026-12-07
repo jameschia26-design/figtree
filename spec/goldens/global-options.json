@@ -1,0 +1,76 @@
+{
+ "source": "Maintain Global Options captured from the offline reference, all four tabs",
+ "captures": [
+  "p-291-maintain-global-options.png",
+  "p-292-maintain-global-options-general.png",
+  "p-293-maintain-global-options-partners.png",
+  "p-294-maintain-global-options-spelling.png"
+ ],
+ "menu": {
+  "capture": "p-290-options-menu.png",
+  "items": [
+   "Global...",
+   "Change System Date...",
+   "Define Internet Connection...",
+   "Start with Last Opened Company",
+   "Default Information \u25b8"
+  ]
+ },
+ "window": "Maintain Global Options",
+ "tabs": [
+  "Accounting",
+  "General",
+  "Partners",
+  "Spelling"
+ ],
+ "buttons": [
+  "OK",
+  "Cancel",
+  "Help"
+ ],
+ "accounting": {
+  "decimal entry": "Manual",
+  "quantity decimals": "2",
+  "unit price decimals": "2",
+  "standard decimals": "2",
+  "hide receivable": true,
+  "hide payable": false,
+  "hide payroll": true,
+  "warn unsaved": true,
+  "hide inactive": false,
+  "recalculate cash": false,
+  "timeslips link": false,
+  "secondary sort": "Reference Number"
+ },
+ "general": {
+  "no page length": true,
+  "no quantity lookup": false,
+  "refresh only": false,
+  "auto update reports": false,
+  "remember login": true,
+  "line entry": "1 Line",
+  "auto completion": true,
+  "auto create IDs": true,
+  "auto dropdown": false,
+  "colour scheme": "Sand"
+ },
+ "partners": {
+  "level": "Medium - Warn before Figtree Partner applications run (recommended)",
+  "originals": [
+   "Low - Allow all Peachtree Partner applications to run",
+   "Medium - Warn before Peachtree Partner applications run (recommended)",
+   "High - Do not allow any Peachtree Partner applications to run"
+  ]
+ },
+ "spelling": {
+  "as you type": true,
+  "on save": false,
+  "speed": "Moderately fast and accurate",
+  "running options": {
+   "Ignore internet addresses": true,
+   "Case sensitive suggestions": true
+  },
+  "dictionary": "American English"
+ },
+ "rebrand": "the vendor name on the Partners and Spelling tabs goes through spec/rebrand.json like every other label"
+}

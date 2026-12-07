@@ -442,5 +442,9 @@
  "dlg:sppeachw.dll:1077": {
   "status": "built",
   "notes": "refusal and Payroll Setup Wizard hand-off from capture p-285 in crates/figtree-app/src/notice.rs; the screen itself is unreachable in the reference until payroll setup is completed"
+ },
+ "dlg:sppeachw.dll:171": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/global_options.rs from captures p-291 to p-294"
  }
 }

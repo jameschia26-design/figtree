@@ -28,6 +28,7 @@ pub const PAYROLL_SETUP_REFUSAL: &str =
     "You cannot run payroll until you complete the Payroll Set Up Wizard. \
      Click OK to continue setting up payroll.";
 pub mod gl_defaults;
+pub mod global_options;
 pub mod inventory_defaults;
 pub mod job_defaults;
 pub mod memorized;
@@ -221,6 +222,7 @@ enum Body {
     JobDefaults(Box<job_defaults::JobDefaults>),
     StatementDefaults(Box<statement_defaults::StatementDefaults>),
     Notice(Box<notice::Notice>),
+    GlobalOptions(Box<global_options::GlobalOptions>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -812,6 +814,9 @@ impl Shell {
                         statement_defaults::draw_statement_defaults(ui, defaults)
                     }
                     Body::Notice(notice) => notice::draw_notice(ui, notice),
+                    Body::GlobalOptions(options) => {
+                        global_options::draw_global_options(ui, options)
+                    }
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
                             select_for_payment::draw_filter(ui, &mut window.filter);
@@ -1624,6 +1629,13 @@ impl Shell {
             Body::GlDefaults(defaults) => defaults.save_requested,
             _ => false,
         });
+        let options_save = self.windows.iter().position(|window| match &window.body {
+            Body::GlobalOptions(options) => options.save_requested,
+            _ => false,
+        });
+        if let Some(index) = options_save {
+            self.save_global_options(index);
+        }
         let job_save = self.windows.iter().position(|window| match &window.body {
             Body::JobDefaults(defaults) => defaults.save_requested,
             _ => false,
@@ -1973,6 +1985,41 @@ impl Shell {
             }
         }
         String::new()
+    }
+
+    /// Saves Maintain Global Options into the company's settings.
+    pub fn save_global_options(&mut self, index: usize) {
+        let message = match &mut self.windows[index].body {
+            Body::GlobalOptions(options) => {
+                options.save_requested = false;
+                options.store(&self.db).err()
+            }
+            _ => None,
+        };
+        if let Body::GlobalOptions(options) = &mut self.windows[index].body {
+            options.message = message;
+        }
+    }
+
+    /// The stored global options, for tests.
+    pub fn global_options_for_test(&self) -> global_options::GlobalOptions {
+        global_options::GlobalOptions::load(&self.db)
+    }
+
+    /// Turns the payable accounts back on and presses OK, for tests.
+    pub fn show_payable_accounts_for_test(&mut self) {
+        let index = self
+            .windows
+            .iter()
+            .position(|window| matches!(&window.body, Body::GlobalOptions(_)));
+        let Some(index) = index else {
+            return;
+        };
+        if let Body::GlobalOptions(options) = &mut self.windows[index].body {
+            options.hide_payable = true;
+            options.save_requested = true;
+        }
+        self.save_global_options(index);
     }
 
     /// Saves the Job Defaults window into the company's settings.
@@ -3704,6 +3751,20 @@ impl Shell {
                 open: true,
             });
             self.status.message = "Restore: choose a backup file".to_string();
+            return;
+        }
+        if plain == "Global" || plain == "Maintain Global Options" {
+            let title = "Maintain Global Options".to_string();
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                self.windows.push(OpenWindow {
+                    title,
+                    body: Body::GlobalOptions(Box::new(global_options::GlobalOptions::load(
+                        &self.db,
+                    ))),
+                    open: true,
+                });
+            }
+            self.status.message = "Maintain Global Options".to_string();
             return;
         }
         if plain == "Default Information/Jobs" || plain == "Job Defaults" {
