@@ -1122,6 +1122,84 @@
     "description": "You must enter a value in the Description field before continuing."
    },
    "posting": "none; the item master is read by every sales, purchase and adjustment window"
+  },
+  "sppeachw.dll:110": {
+   "capture": "p-262-change-system-date.png",
+   "defaults": {
+    "buttons": "OK, Cancel, Help down the left side",
+    "Date": "the system date, spelled long: Dec 6, 2026",
+    "calendar button": "opens the date picker"
+   },
+   "validation": {
+    "cancel": "closes the dialog and leaves the system date alone"
+   },
+   "posting": "none; the choice sets the date the windows open on"
+  },
+  "pawlegacy.dll:110": {
+   "capture": "p-262-change-system-date.png",
+   "defaults": {
+    "buttons": "OK, Cancel, Help down the left side",
+    "Date": "the system date, spelled long: Dec 6, 2026",
+    "calendar button": "opens the date picker"
+   },
+   "validation": {
+    "cancel": "closes the dialog and leaves the system date alone"
+   },
+   "posting": "none; the choice sets the date the windows open on"
+  },
+  "sppeachw.dll:811": {
+   "capture": "p-263-change-customer-id.png",
+   "defaults": {
+    "title": "Change Customer ID",
+    "Current Customer ID": "the record's ID, greyed (SYN-C1)",
+    "Enter New Customer ID": "the same ID, selected ready to type over",
+    "buttons": "OK, Cancel, Help"
+   },
+   "validation": {
+    "blank": "a blank new ID is refused; the dialog stays open",
+    "same": "the current ID is refused as a new ID"
+   },
+   "posting": "none; only the record's ID changes, and every report that prints it follows"
+  },
+  "pawlegacy.dll:811": {
+   "capture": "p-263-change-customer-id.png",
+   "defaults": {
+    "title": "Change Customer ID",
+    "Current Customer ID": "the record's ID, greyed (SYN-C1)",
+    "Enter New Customer ID": "the same ID, selected ready to type over",
+    "buttons": "OK, Cancel, Help"
+   },
+   "validation": {
+    "blank": "a blank new ID is refused; the dialog stays open",
+    "same": "the current ID is refused as a new ID"
+   },
+   "posting": "none; only the record's ID changes, and every report that prints it follows"
+  },
+  "sppeachw.dll:735": {
+   "capture": "p-261-find-transactions.png",
+   "defaults": {
+    "Date range": "This Period, From Dec 1, 2026 to Dec 31, 2026",
+    "filter rows": "Transaction Type, Reference Number, Cust. or Vend. or Emp. ID, Job ID, Item ID, Transaction Amount, Account ID, each set to All",
+    "result grid": "empty until Find is pressed",
+    "toolbar": "Close, Print, Detail, Reset, Help"
+   },
+   "validation": {
+    "no matches": "the grid stays empty and nothing is invented"
+   },
+   "posting": "none; the window only searches transactions"
+  },
+  "pawlegacy.dll:735": {
+   "capture": "p-261-find-transactions.png",
+   "defaults": {
+    "Date range": "This Period, From Dec 1, 2026 to Dec 31, 2026",
+    "filter rows": "Transaction Type, Reference Number, Cust. or Vend. or Emp. ID, Job ID, Item ID, Transaction Amount, Account ID, each set to All",
+    "result grid": "empty until Find is pressed",
+    "toolbar": "Close, Print, Detail, Reset, Help"
+   },
+   "validation": {
+    "no matches": "the grid stays empty and nothing is invented"
+   },
+   "posting": "none; the window only searches transactions"
   }
  }
 }

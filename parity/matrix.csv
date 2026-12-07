@@ -34,7 +34,7 @@ dlg:pawlegacy.dll:1079,dialog,pawlegacy.dll,1079,Figtree,spec,"300x169, 11 contr
 dlg:pawlegacy.dll:1080,dialog,pawlegacy.dll,1080,Figtree,spec,"300x148, 11 controls"
 dlg:pawlegacy.dll:1081,dialog,pawlegacy.dll,1081,Figtree,spec,"300x140, 11 controls"
 dlg:pawlegacy.dll:1082,dialog,pawlegacy.dll,1082,Figtree,spec,"300x140, 11 controls"
-dlg:pawlegacy.dll:110,dialog,pawlegacy.dll,110,Change System Date,spec,"173x70, 5 controls"
+dlg:pawlegacy.dll:110,dialog,pawlegacy.dll,110,Change System Date,spec,captured as p-262; the dialog's own window is not built (the date is set from the shell)
 dlg:pawlegacy.dll:111,dialog,pawlegacy.dll,111,About Figtree,spec,"387x286, 8 controls"
 dlg:pawlegacy.dll:112,dialog,pawlegacy.dll,112,Product License Agreement,spec,"387x309, 5 controls"
 dlg:pawlegacy.dll:11227,dialog,pawlegacy.dll,11227,Update Company To,spec,"310x110, 5 controls"
@@ -352,7 +352,7 @@ dlg:pawlegacy.dll:804,dialog,pawlegacy.dll,804,Maintain Memorized Purchase Order
 dlg:pawlegacy.dll:805,dialog,pawlegacy.dll,805,Maintain Memorized General Journal Entries,spec,"559x215, 28 controls"
 dlg:pawlegacy.dll:806,dialog,pawlegacy.dll,806,Display Passwords,spec,"160x146, 8 controls"
 dlg:pawlegacy.dll:808,dialog,pawlegacy.dll,808,Figtree Add-on,spec,"278x63, 6 controls"
-dlg:pawlegacy.dll:811,dialog,pawlegacy.dll,811,Change ID,spec,"266x64, 7 controls"
+dlg:pawlegacy.dll:811,dialog,pawlegacy.dll,811,Change ID,built,crates/figtree-app/src/change_id.rs from capture p-263; renames the party's ID field and nothing else
 dlg:pawlegacy.dll:812,dialog,pawlegacy.dll,812,Back Up Company,spec,"257x122, 11 controls"
 dlg:pawlegacy.dll:813,dialog,pawlegacy.dll,813,BRView3,spec,"375x223, 69 controls"
 dlg:pawlegacy.dll:8130,dialog,pawlegacy.dll,8130,Revisions,spec,"480x250, 12 controls"
@@ -386,7 +386,7 @@ dlg:sppeachw.dll:1079,dialog,sppeachw.dll,1079,Figtree,spec,"300x169, 11 control
 dlg:sppeachw.dll:1080,dialog,sppeachw.dll,1080,Figtree,spec,"300x148, 11 controls"
 dlg:sppeachw.dll:1081,dialog,sppeachw.dll,1081,Figtree,spec,"300x140, 11 controls"
 dlg:sppeachw.dll:1082,dialog,sppeachw.dll,1082,Figtree,spec,"300x140, 11 controls"
-dlg:sppeachw.dll:110,dialog,sppeachw.dll,110,Change System Date,spec,"173x70, 5 controls"
+dlg:sppeachw.dll:110,dialog,sppeachw.dll,110,Change System Date,spec,captured as p-262; the dialog's own window is not built (the date is set from the shell)
 dlg:sppeachw.dll:111,dialog,sppeachw.dll,111,About Figtree,spec,"387x286, 8 controls"
 dlg:sppeachw.dll:112,dialog,sppeachw.dll,112,Product License Agreement,spec,"387x309, 5 controls"
 dlg:sppeachw.dll:11227,dialog,sppeachw.dll,11227,Update Company To,spec,"310x110, 5 controls"
@@ -704,7 +704,7 @@ dlg:sppeachw.dll:804,dialog,sppeachw.dll,804,Maintain Memorized Purchase Orders,
 dlg:sppeachw.dll:805,dialog,sppeachw.dll,805,Maintain Memorized General Journal Entries,spec,"559x215, 28 controls"
 dlg:sppeachw.dll:806,dialog,sppeachw.dll,806,Display Passwords,spec,"160x146, 8 controls"
 dlg:sppeachw.dll:808,dialog,sppeachw.dll,808,Figtree Add-on,spec,"278x63, 6 controls"
-dlg:sppeachw.dll:811,dialog,sppeachw.dll,811,Change ID,spec,"266x64, 7 controls"
+dlg:sppeachw.dll:811,dialog,sppeachw.dll,811,Change ID,built,crates/figtree-app/src/change_id.rs from capture p-263; renames the party's ID field and nothing else
 dlg:sppeachw.dll:812,dialog,sppeachw.dll,812,Back Up Company,spec,"257x122, 11 controls"
 dlg:sppeachw.dll:813,dialog,sppeachw.dll,813,BRView3,spec,"375x223, 69 controls"
 dlg:sppeachw.dll:8130,dialog,sppeachw.dll,8130,Revisions,spec,"480x250, 12 controls"
@@ -1534,6 +1534,10 @@ cap:p-258-receipts-window.png,capture,vm,p-258-receipts-window.png,receipts wind
 cap:p-259-maintain-company-information.png,capture,vm,p-259-maintain-company-information.png,maintain company information,captured,
 cap:p-26-account-types-full.png,capture,vm,p-26-account-types-full.png,account types full,captured,
 cap:p-260-payroll-setup-refusal.png,capture,vm,p-260-payroll-setup-refusal.png,payroll setup refusal,captured,
+cap:p-261-find-transactions.png,capture,vm,p-261-find-transactions.png,find transactions,captured,
+cap:p-262-change-system-date.png,capture,vm,p-262-change-system-date.png,change system date,captured,
+cap:p-263-change-customer-id.png,capture,vm,p-263-change-customer-id.png,change customer id,captured,
+cap:p-264-maintain-customers-loaded.png,capture,vm,p-264-maintain-customers-loaded.png,maintain customers loaded,captured,
 cap:p-27-tasks-menu-clean.png,capture,vm,p-27-tasks-menu-clean.png,tasks menu clean,captured,
 cap:p-28-tasks-shipments-submenu.png,capture,vm,p-28-tasks-shipments-submenu.png,tasks shipments submenu,captured,
 cap:p-29-service-obsolescence-nag.png,capture,vm,p-29-service-obsolescence-nag.png,service obsolescence nag,captured,

@@ -374,5 +374,21 @@
  "report:Payroll/Payroll Journal": {
   "status": "built",
   "notes": "figtree_reports::journal_report fed by the pay run's journal; layout from the captured journal report, content help-derived until the reference's Payroll Journal is captured"
+ },
+ "dlg:pawlegacy.dll:811": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/change_id.rs from capture p-263; renames the party's ID field and nothing else"
+ },
+ "dlg:sppeachw.dll:811": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/change_id.rs from capture p-263; renames the party's ID field and nothing else"
+ },
+ "dlg:pawlegacy.dll:110": {
+  "status": "spec",
+  "notes": "captured as p-262; the dialog's own window is not built (the date is set from the shell)"
+ },
+ "dlg:sppeachw.dll:110": {
+  "status": "spec",
+  "notes": "captured as p-262; the dialog's own window is not built (the date is set from the shell)"
  }
 }

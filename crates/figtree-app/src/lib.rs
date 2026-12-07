@@ -5,6 +5,7 @@
 //! from `spec/dialogs.json`. Nothing here is hand-written where a spec exists.
 pub mod action_items;
 pub mod budgets;
+pub mod change_id;
 pub mod change_period;
 pub mod company_info;
 pub mod credit_memo;
@@ -199,6 +200,7 @@ enum Body {
     ChangePeriod(Box<change_period::ChangePeriodWindow>),
     Adjust(Box<inventory_adjust::AdjustForm>),
     ActionItems(Box<action_items::ActionItemsWindow>),
+    ChangeId(Box<change_id::ChangeIdForm>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -770,6 +772,7 @@ impl Shell {
                     Body::ChangePeriod(window) => change_period::draw_change_period(ui, window),
                     Body::Adjust(form) => inventory_adjust::draw_adjust(ui, form),
                     Body::ActionItems(window) => action_items::draw_action_items(ui, window),
+                    Body::ChangeId(form) => change_id::draw_change_id(ui, form),
                 });
             w.open = open;
         }
@@ -1704,6 +1707,81 @@ impl Shell {
         }
         if let Some(index) = save_settlement {
             self.save_settlement(index);
+        }
+    }
+
+    /// Opens the Change Customer ID dialog for the customer named in `code`.
+    pub fn open_change_id(&mut self, kind: &str, code: &str) -> String {
+        if code.trim().is_empty() {
+            return format!(
+                "You must enter a value in the {} ID field before continuing.",
+                kind
+            );
+        }
+        if !self
+            .windows
+            .iter()
+            .any(|window| matches!(&window.body, Body::ChangeId(_)))
+        {
+            self.windows.push(OpenWindow {
+                title: format!("Change {kind} ID"),
+                body: Body::ChangeId(Box::new(change_id::ChangeIdForm::new(kind, code))),
+                open: true,
+            });
+        }
+        self.status.message = format!("Change {kind} ID");
+        String::new()
+    }
+
+    /// Renames the record through the Change ID dialog, for tests.
+    pub fn change_id_for_test(&mut self, new_id: &str) -> String {
+        let mut index = None;
+        let mut form = None;
+        for (position, window) in self.windows.iter().enumerate() {
+            if let Body::ChangeId(dialog) = &window.body {
+                form = Some((**dialog).clone());
+                index = Some(position);
+            }
+        }
+        let (Some(index), Some(mut dialog)) = (index, form) else {
+            return "no change id dialog".to_string();
+        };
+        dialog.new_id = new_id.to_string();
+        if let Err(message) = dialog.validate() {
+            dialog.error = Some(message.clone());
+            if let Body::ChangeId(slot) = &mut self.windows[index].body {
+                **slot = dialog;
+            }
+            return message;
+        }
+        let vendor = dialog.kind == "Vendor";
+        let wanted = dialog.current.trim().to_ascii_uppercase();
+        let party = if vendor {
+            self.vendor_matching(&wanted)
+        } else {
+            self.customer_matching(&wanted)
+        };
+        let Some(record) = party else {
+            let message = format!(
+                "You must enter a value in the {} ID field before continuing.",
+                dialog.kind
+            );
+            if let Body::ChangeId(slot) = &mut self.windows[index].body {
+                dialog.error = Some(message.clone());
+                **slot = dialog;
+            }
+            return message;
+        };
+        let label = format!("{} ID", dialog.kind);
+        let mut fields = self.db.party_fields(record.party.id).unwrap_or_default();
+        fields.insert(label, dialog.new_id.trim().to_string());
+        match self.db.save_party_fields(record.party.id, &fields) {
+            Ok(()) => {
+                self.windows[index].open = false;
+                self.status.message = format!("{} ID changed", dialog.kind);
+                String::new()
+            }
+            Err(error) => error.to_string(),
         }
     }
 
@@ -3779,19 +3857,18 @@ impl Shell {
             .unwrap_or_default()
             .into_iter()
             .filter(|p| (p.kind == figtree_store::subledger::PartyKind::Vendor) == vendor)
-            .map(|p| figtree_reports::lists::PartyListRow {
-                id: p
-                    .party
-                    .id
-                    .to_string()
-                    .split('-')
-                    .next()
-                    .unwrap_or("")
-                    .into(),
-                name: p.party.name.clone(),
-                contact: String::new(),
-                telephone: String::new(),
-                tax_id: String::new(),
+            .map(|p| {
+                // The reference prints the ID the operator typed, then the bill
+                // to contact and telephone from the record (capture p-234).
+                let fields = self.db.party_fields(p.party.id).unwrap_or_default();
+                let field = |name: &str| fields.get(name).cloned().unwrap_or_default();
+                figtree_reports::lists::PartyListRow {
+                    id: self.party_code(&p, vendor),
+                    name: p.party.name.clone(),
+                    contact: field("Bill To Contact"),
+                    telephone: field("Telephone 1"),
+                    tax_id: field("Tax ID"),
+                }
             })
             .collect()
     }
