@@ -11,7 +11,14 @@ pub enum FollowUp {
     Unsaved(usize),
     /// Open Archived Company asked first whether the open company may close.
     OpenArchive,
+    /// Opening another company asked whether the open one should stay open.
+    KeepOpen,
 }
+
+/// The question the reference asks before another company replaces this one
+/// (capture p-367).
+pub const KEEP_PROMPT: &str = "Do you want to keep %s open?";
+pub const DO_NOT_SHOW: &str = "Do not display this message again.";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Notice {
@@ -32,6 +39,9 @@ pub struct Notice {
     pub show_tick: bool,
     /// An OK with a Cancel beside it, as the close-company question shows.
     pub cancel: bool,
+    /// Yes, No and Cancel, as the keep-company-open question shows (p-367).
+    pub three_way: bool,
+    pub cancel_requested: bool,
 }
 
 impl Notice {
@@ -48,6 +58,8 @@ impl Notice {
             ok_only: false,
             show_tick: true,
             cancel: false,
+            three_way: false,
+            cancel_requested: false,
         }
     }
 
@@ -58,6 +70,18 @@ impl Notice {
         self.cancel = true;
         self.show_tick = true;
         self
+    }
+
+    /// Opening another company while one is open (capture p-367).
+    pub fn keep_company_open(company: &str) -> Self {
+        Self {
+            three_way: true,
+            ..Self::new(
+                "Open Company",
+                &KEEP_PROMPT.replacen("%s", company, 1),
+                FollowUp::KeepOpen,
+            )
+        }
     }
 
     /// Closing a record that was typed but not saved (capture p-340).
@@ -132,6 +156,22 @@ pub fn draw_notice(ui: &mut egui::Ui, notice: &mut Notice) {
         if ui.button("OK").clicked() {
             notice.ok_requested = true;
         }
+        return;
+    }
+    if notice.three_way {
+        ui.horizontal(|ui| {
+            if ui.button("Yes").clicked() {
+                notice.yes_requested = true;
+            }
+            if ui.button("No").clicked() {
+                notice.no_requested = true;
+            }
+            if ui.button("Cancel").clicked() {
+                notice.cancel_requested = true;
+            }
+            let _ = ui.button("Help");
+        });
+        ui.checkbox(&mut notice.do_not_show, DO_NOT_SHOW);
         return;
     }
     if notice.ok_only {

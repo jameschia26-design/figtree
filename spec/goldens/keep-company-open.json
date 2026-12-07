@@ -1,0 +1,29 @@
+{
+ "id": "keep-company-open",
+ "window": "Open Company",
+ "source": "capture p-367-keep-company-open.png",
+ "status": "built",
+ "captured": {
+  "title": "Open Company",
+  "question": "Do you want to keep SYNTHETIC PARITY FIXTURE open?",
+  "buttons": [
+   "Yes",
+   "No",
+   "Cancel",
+   "Help"
+  ],
+  "ticks": [
+   "Do not display this message again."
+  ]
+ },
+ "built_here": [
+  "File > Open Company with a company already open asks this first",
+  "Yes keeps the company open and shows the picker",
+  "No closes it first, then shows the picker",
+  "Cancel closes the question and does nothing else"
+ ],
+ "gaps": [
+  "keeping two companies open at once is not built: the picker replaces the company on OK",
+  "the do-not-show tick and Help do nothing"
+ ]
+}

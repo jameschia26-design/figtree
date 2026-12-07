@@ -3256,6 +3256,20 @@ impl Shell {
         self.read_only
     }
 
+    /// Shows the Open Company picker, with the folder the program runs from.
+    pub fn open_company_picker(&mut self) {
+        let title = open_company::TITLE.to_string();
+        if !self.windows.iter().any(|w| w.title == title && w.open) {
+            let dir = std::env::current_dir().unwrap_or_default();
+            self.windows.push(OpenWindow {
+                title: title.clone(),
+                body: Body::OpenCompany(Box::new(open_company::OpenCompany::load(&dir))),
+                open: true,
+            });
+        }
+        self.status.message = title;
+    }
+
     /// Opens the archive picked in the Open Archived Company window, read-only.
     pub fn open_chosen_archive(&mut self, index: usize) {
         let path = match &mut self.windows[index].body {
@@ -3297,19 +3311,30 @@ impl Shell {
     /// Answers a Yes/No notice: Yes runs its follow-up, and the notice closes
     /// either way.
     pub fn answer_notice(&mut self, index: usize) {
-        let (yes, follow_up) = match &mut self.windows[index].body {
+        let (yes, cancel, follow_up) = match &mut self.windows[index].body {
             Body::Notice(notice) => {
                 let yes = notice.yes_requested || notice.ok_requested;
+                let cancel = notice.cancel_requested;
                 notice.yes_requested = false;
                 notice.no_requested = false;
                 notice.ok_requested = false;
-                (yes, notice.follow_up)
+                notice.cancel_requested = false;
+                (yes, cancel, notice.follow_up)
             }
             _ => return,
         };
         self.windows[index].open = false;
+        if cancel {
+            return;
+        }
         match follow_up {
             notice::FollowUp::PayrollSetup if yes => self.open_screen("Payroll Setup"),
+            notice::FollowUp::KeepOpen => {
+                if !yes {
+                    self.company_open = false;
+                }
+                self.open_company_picker();
+            }
             notice::FollowUp::OpenArchive if yes => {
                 self.company_open = false;
                 let title = open_archive::TITLE.to_string();
@@ -3495,6 +3520,19 @@ impl Shell {
     }
 
     /// Answers the open notice with Yes, for tests.
+    pub fn answer_notice_no_for_test(&mut self) {
+        let index = self
+            .windows
+            .iter()
+            .position(|window| matches!(&window.body, Body::Notice(_)));
+        if let Some(index) = index {
+            if let Body::Notice(notice) = &mut self.windows[index].body {
+                notice.no_requested = true;
+            }
+            self.answer_notice(index);
+        }
+    }
+
     pub fn answer_notice_yes_for_test(&mut self) {
         let index = self
             .windows
@@ -5648,6 +5686,23 @@ impl Shell {
         if plain == STARTUP_NEW || plain == "New Company" || plain == "New Company..." {
             // Creating a company leaves the startup screen behind.
             self.company_open = true;
+        }
+        if plain == "Open Company" || plain == "Open Company..." {
+            if self.company_open && !self.read_only {
+                let title = "Open Company".to_string();
+                if !self.windows.iter().any(|w| w.title == title && w.open) {
+                    let company = self.status.company.clone();
+                    self.windows.push(OpenWindow {
+                        title,
+                        body: Body::Notice(Box::new(notice::Notice::keep_company_open(&company))),
+                        open: true,
+                    });
+                }
+                self.status.message = "Open Company".to_string();
+                return;
+            }
+            self.open_company_picker();
+            return;
         }
         if plain == "Open Company" || plain == "Open Company..." {
             let title = open_company::TITLE.to_string();
