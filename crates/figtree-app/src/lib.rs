@@ -1536,6 +1536,7 @@ impl Shell {
         }
         let mut want_list: Option<usize> = None;
         let mut want_payment_list: Option<usize> = None;
+        let mut want_print_form: Option<usize> = None;
         let mut save_customer: Option<usize> = None;
         let mut save_invoice: Option<usize> = None;
         for (index, w) in self.windows.iter().enumerate() {
@@ -1543,9 +1544,20 @@ impl Shell {
                 Body::Customer(form) if form.save_requested => save_customer = Some(index),
                 Body::Invoice(form) if form.list_requested => want_list = Some(index),
                 Body::Settlement(form) if form.list_requested => want_payment_list = Some(index),
+                Body::Settlement(form) if form.print_requested => want_print_form = Some(index),
                 Body::Invoice(form) if form.save_requested => save_invoice = Some(index),
                 _ => {}
             }
+        }
+        if let Some(index) = want_print_form {
+            let number = match &self.windows[index].body {
+                Body::Settlement(form) => form.check_number.trim().to_string(),
+                _ => String::new(),
+            };
+            if let Body::Settlement(form) = &mut self.windows[index].body {
+                form.print_requested = false;
+            }
+            self.open_print_form(number);
         }
         if let Some(index) = want_payment_list {
             if let Body::Settlement(form) = &mut self.windows[index].body {
@@ -7481,6 +7493,48 @@ impl Shell {
         }
     }
 
+    /// Opens Print Forms for a check number, once.
+    pub fn open_print_form(&mut self, number: String) {
+        if !self
+            .windows
+            .iter()
+            .any(|window| window.title == print_form::TITLE && window.open)
+        {
+            let form = print_form::PrintForm {
+                first_check_number: number,
+                ..print_form::PrintForm::default()
+            };
+            self.windows.push(OpenWindow {
+                title: print_form::TITLE.to_string(),
+                body: Body::PrintForm(Box::new(form)),
+                open: true,
+            });
+        }
+        self.status.message = print_form::TITLE.to_string();
+    }
+
+    /// Presses the Payments window's Print button, for tests.
+    pub fn press_payment_print_for_test(&mut self) {
+        let mut index = None;
+        for (position, window) in self.windows.iter_mut().enumerate() {
+            if let Body::Settlement(form) = &mut window.body {
+                form.print_requested = true;
+                index = Some(position);
+            }
+        }
+        let Some(index) = index else {
+            return;
+        };
+        let number = match &self.windows[index].body {
+            Body::Settlement(form) => form.check_number.trim().to_string(),
+            _ => String::new(),
+        };
+        if let Body::Settlement(form) = &mut self.windows[index].body {
+            form.print_requested = false;
+        }
+        self.open_print_form(number);
+    }
+
     /// Write Checks' Print opens Print Forms (capture p-575); Cancel shuts it.
     pub fn handle_write_check_print(&mut self) {
         let mut print: Option<String> = None;
@@ -7512,22 +7566,7 @@ impl Shell {
             }
         }
         if let Some(number) = print {
-            if !self
-                .windows
-                .iter()
-                .any(|window| window.title == print_form::TITLE && window.open)
-            {
-                let form = print_form::PrintForm {
-                    first_check_number: number,
-                    ..print_form::PrintForm::default()
-                };
-                self.windows.push(OpenWindow {
-                    title: print_form::TITLE.to_string(),
-                    body: Body::PrintForm(Box::new(form)),
-                    open: true,
-                });
-            }
-            self.status.message = print_form::TITLE.to_string();
+            self.open_print_form(number);
         }
     }
 

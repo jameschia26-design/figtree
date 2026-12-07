@@ -108,6 +108,8 @@ pub struct SettlementForm {
     pub prepayment: bool,
     pub close_requested: bool,
     pub list_requested: bool,
+    /// The toolbar's Print opens Print Forms (capture p-575).
+    pub print_requested: bool,
     /// The reference greys this tick; e-payments are a switched-off service.
     pub electronic_payment: bool,
     pub error: Option<String>,
@@ -140,6 +142,7 @@ impl SettlementForm {
             prepayment: false,
             close_requested: false,
             list_requested: false,
+            print_requested: false,
             electronic_payment: false,
             error: None,
             save_requested: false,
@@ -256,6 +259,7 @@ pub fn draw_settlement(ui: &mut egui::Ui, form: &mut SettlementForm) {
                     "Close" => form.close_requested = true,
                     "Save" => form.save_requested = true,
                     "List" => form.list_requested = true,
+                    "Print" => form.print_requested = true,
                     "New" => *form = SettlementForm::new(form.kind, form.cash_account.clone()),
                     _ => {}
                 }

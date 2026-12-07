@@ -44,3 +44,17 @@ fn printing_with_no_printer_answers_in_the_captured_words() {
         "{text}"
     );
 }
+
+#[test]
+fn the_payments_print_button_opens_the_same_window() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Payments...")));
+    shell.choose_cash_account_for_test("1020");
+    shell.set_settlement_party_for_test("SYN-V1");
+    shell.set_settlement_amount_for_test("500.00");
+    shell.set_settlement_check_number_for_test("1042");
+    shell.press_payment_print_for_test();
+    let text = shell.print_form_text_for_test();
+    assert!(text.contains("Print Forms: Disbursement Checks"), "{text}");
+    assert!(text.contains("1042"), "{text}");
+}
