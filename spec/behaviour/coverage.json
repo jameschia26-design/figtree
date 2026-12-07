@@ -2,9 +2,9 @@
  "row_count": 1774,
  "counts": {
   "screenshot": {
-   "proven": 874,
+   "proven": 882,
    "n/a": 813,
-   "gap": 87
+   "gap": 79
   },
   "tab_order": {
    "proven": 733,
@@ -12,14 +12,14 @@
    "gap": 0
   },
   "defaults": {
-   "proven": 182,
+   "proven": 190,
    "n/a": 1450,
-   "gap": 142
+   "gap": 134
   },
   "validation": {
    "proven": 61,
-   "n/a": 1553,
-   "gap": 160
+   "n/a": 1561,
+   "gap": 152
   },
   "keyboard": {
    "proven": 935,
@@ -811,78 +811,6 @@
   },
   {
    "id": "report:Accounts Receivable/Sales Backorder Report",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Account Reconciliation/Account Reconciliation",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Account Reconciliation/Account Register",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Account Reconciliation/Bank Deposit Report",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Account Reconciliation/Deposits in Transit",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Account Reconciliation/Other Outstanding Items",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Account Reconciliation/Outstanding Checks",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Company Reports/Audit Trail Report",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Company Reports/Find Transactions Report",
    "kind": "report",
    "missing": [
     "screenshot",
@@ -38208,20 +38136,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-519-rec-account-reconciliation.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-519-rec-account-reconciliation.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38238,20 +38166,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-520-rec-account-register.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-520-rec-account-register.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38268,20 +38196,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-521-rec-bank-deposit-report.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-521-rec-bank-deposit-report.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38298,20 +38226,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-522-rec-deposits-in-transit.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-522-rec-deposits-in-transit.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38328,20 +38256,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-523-rec-other-outstanding-items.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-523-rec-other-outstanding-items.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38358,20 +38286,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-524-rec-outstanding-checks.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-524-rec-outstanding-checks.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38688,20 +38616,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-48-audit-trail-report-output.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-48-audit-trail-report-output.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38718,20 +38646,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-525-co-find-transactions-report.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-525-co-find-transactions-report.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",

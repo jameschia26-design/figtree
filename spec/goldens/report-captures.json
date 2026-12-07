@@ -103,6 +103,14 @@
   "Job Profitability Report": "p-515-job-job-profitability-report.png",
   "Job Register": "p-516-job-job-register.png",
   "Phase List": "p-517-job-phase-list.png",
-  "Unbilled Job Expense": "p-518-job-unbilled-job-expense.png"
+  "Unbilled Job Expense": "p-518-job-unbilled-job-expense.png",
+  "Account Reconciliation": "p-519-rec-account-reconciliation.png",
+  "Account Register": "p-520-rec-account-register.png",
+  "Bank Deposit Report": "p-521-rec-bank-deposit-report.png",
+  "Deposits in Transit": "p-522-rec-deposits-in-transit.png",
+  "Other Outstanding Items": "p-523-rec-other-outstanding-items.png",
+  "Outstanding Checks": "p-524-rec-outstanding-checks.png",
+  "Find Transactions Report": "p-525-co-find-transactions-report.png",
+  "Audit Trail Report": "p-48-audit-trail-report-output.png"
  }
 }
