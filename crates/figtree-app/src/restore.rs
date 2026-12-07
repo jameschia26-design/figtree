@@ -6,6 +6,9 @@
 use serde::{Deserialize, Serialize};
 
 /// One company found inside a backup file.
+/// Asked before the wizard closes on its last step (capture p-566).
+pub const CANCEL_PROMPT: &str = "Are you sure you want to cancel the Restore Wizard?";
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct BackupCompany {
     pub name: String,
@@ -88,6 +91,8 @@ pub struct RestoreWizard {
     selected: Option<usize>,
     pub mode: RestoreMode,
     pub error: Option<String>,
+    /// Cancel was answered and the wizard should close.
+    pub closed: bool,
 }
 
 impl Default for RestoreWizard {
@@ -98,6 +103,7 @@ impl Default for RestoreWizard {
             companies: Vec::new(),
             selected: None,
             mode: RestoreMode::CopyToNewCompany,
+            closed: false,
             error: None,
         }
     }
@@ -157,6 +163,17 @@ impl RestoreWizard {
         Ok(self.step)
     }
 
+    /// Whether Cancel must ask first. Only the Confirmation step was captured
+    /// asking (p-566), so earlier steps close without a question.
+    pub fn cancel_asks(&self) -> bool {
+        matches!(self.step(), Step::Confirm)
+    }
+
+    /// Closes the wizard, as Cancel does once it has been answered.
+    pub fn cancel(&mut self) {
+        self.closed = true;
+    }
+
     pub fn back(&mut self) {
         if let Some(prev) = self.step.back() {
             self.step = prev;
@@ -203,6 +220,32 @@ pub fn read_backup(path: &std::path::Path) -> Result<Vec<BackupCompany>, WizardE
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn cancelling_on_the_confirmation_step_asks_first() {
+        let mut wizard = super::RestoreWizard::default();
+        wizard.set_backup(
+            "C:\\backup.ptb",
+            vec![super::BackupCompany {
+                name: "SYNTHETIC PARITY FIXTURE".into(),
+                period: "Dec 2026".into(),
+                tables: 0,
+            }],
+        );
+        wizard.select(0);
+        assert!(
+            !wizard.cancel_asks(),
+            "the first step closes without a question"
+        );
+        for _ in 0..3 {
+            wizard.advance().expect("step");
+        }
+        assert!(wizard.cancel_asks());
+        assert_eq!(
+            super::CANCEL_PROMPT,
+            "Are you sure you want to cancel the Restore Wizard?"
+        );
+    }
+
     use super::*;
 
     fn companies() -> Vec<BackupCompany> {

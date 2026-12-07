@@ -107,6 +107,14 @@ impl ActionItemsWindow {
             .unwrap_or_default()
     }
 
+    /// A date that cannot be read is put back to today when the box loses
+    /// focus, as the reference does silently (capture p-567).
+    pub fn normalise_date(&mut self) {
+        if Date::parse(self.date.trim()).is_err() {
+            self.date = Date::today().us_long();
+        }
+    }
+
     /// Rows for the chosen tab. Nothing records alerts yet, so every tab is
     /// empty and the window prints no rows.
     pub fn rows(&self) -> Vec<[String; 4]> {
@@ -122,7 +130,9 @@ pub fn draw_action_items(ui: &mut egui::Ui, window: &mut ActionItemsWindow) {
     });
     ui.horizontal(|ui| {
         ui.label("Date");
-        ui.text_edit_singleline(&mut window.date);
+        if ui.text_edit_singleline(&mut window.date).lost_focus() {
+            window.normalise_date();
+        }
         egui::ComboBox::from_id_salt("action-filter")
             .selected_text(FILTER_CHOICES[window.filter.min(FILTER_CHOICES.len() - 1)])
             .show_ui(ui, |ui| {

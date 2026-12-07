@@ -290,6 +290,8 @@ pub struct RestoreState {
     pub path: String,
     pub wizard: restore::RestoreWizard,
     pub error: Option<String>,
+    /// Cancel was pressed on the last step and is waiting for an answer.
+    pub cancel_ask: bool,
 }
 
 fn draw_restore(ui: &mut egui::Ui, state: &mut RestoreState) {
@@ -334,7 +336,26 @@ fn draw_restore(ui: &mut egui::Ui, state: &mut RestoreState) {
                 Err(e) => state.error = Some(e.to_string()),
             }
         }
+        if ui.button("Cancel").clicked() {
+            if state.wizard.cancel_asks() {
+                state.cancel_ask = true;
+            } else {
+                state.wizard.cancel();
+            }
+        }
     });
+    if state.cancel_ask {
+        ui.label(restore::CANCEL_PROMPT);
+        ui.horizontal(|ui| {
+            if ui.button("Yes").clicked() {
+                state.cancel_ask = false;
+                state.wizard.cancel();
+            }
+            if ui.button("No").clicked() {
+                state.cancel_ask = false;
+            }
+        });
+    }
     ui.label(state.wizard.summary());
 }
 
@@ -1435,6 +1456,17 @@ impl Shell {
         }
         if let Some((vendor, index)) = open_record {
             self.open_party_form(vendor, index);
+        }
+        let mut close_restore: Option<usize> = None;
+        for (index, w) in self.windows.iter().enumerate() {
+            if let Body::Restore(state) = &w.body {
+                if state.wizard.closed {
+                    close_restore = Some(index);
+                }
+            }
+        }
+        if let Some(index) = close_restore {
+            self.windows[index].open = false;
         }
         let mut save_customer: Option<usize> = None;
         let mut save_invoice: Option<usize> = None;
