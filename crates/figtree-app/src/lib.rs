@@ -402,6 +402,7 @@ pub enum ReportKind {
     PayrollTaxReport,
     TaxLiability,
     InventoryAdjustmentJournal,
+    InventoryProfitability,
     JobMasterFileList,
     JobRegister,
     JobLedger,
@@ -550,6 +551,7 @@ impl ReportKind {
             Self::PayrollTaxReport => "Payroll Tax Report",
             Self::TaxLiability => "Tax Liability Report",
             Self::InventoryAdjustmentJournal => "Inventory Adjustment Journal",
+            Self::InventoryProfitability => "Inventory Profitability Report",
             Self::JobMasterFileList => "Job Master File List",
             Self::JobRegister => "Job Register",
             Self::JobLedger => "Job Ledger",
@@ -658,6 +660,8 @@ impl ReportKind {
             Some(Self::TaxLiability)
         } else if l == "inventory adjustment journal" {
             Some(Self::InventoryAdjustmentJournal)
+        } else if l == "inventory profitability report" {
+            Some(Self::InventoryProfitability)
         } else if l == "job master file list" {
             Some(Self::JobMasterFileList)
         } else if l == "job register" {
@@ -1621,18 +1625,38 @@ impl Shell {
                     .iter()
                     .filter(|line| !line.is_blank())
                     .enumerate()
-                    .map(
-                        |(index, line)| figtree_store::subledger::DocumentLineRecord {
+                    .map(|(index, line)| {
+                        let item = line.item.trim().to_string();
+                        // The item's own cost, from the last unit cost the item
+                        // window keeps, so cost of sales is real.
+                        let cost = self
+                            .db
+                            .setting(&format!("item.{item}.last_unit_cost"))
+                            .ok()
+                            .flatten()
+                            .and_then(|text| {
+                                figtree_core::money::Cents::from_str_amount(&text).ok()
+                            })
+                            .map(|unit| {
+                                figtree_core::money::Cents::from_cents(
+                                    unit.cents()
+                                        .saturating_mul(quantity_thousandths(&line.quantity))
+                                        / 1000,
+                                )
+                            })
+                            .unwrap_or(figtree_core::money::Cents::ZERO);
+                        figtree_store::subledger::DocumentLineRecord {
                             document_id: document.document.id,
                             line_no: index as i64 + 1,
-                            item: line.item.trim().to_string(),
+                            item,
                             description: line.description.trim().to_string(),
                             quantity: line.quantity.trim().to_string(),
                             unit_price: line.unit_price.trim().to_string(),
                             amount: line.amount(),
+                            cost,
                             account: line.third.trim().to_string(),
-                        },
-                    )
+                        }
+                    })
                     .collect();
                 if let Err(error) = self.db.save_document_lines(document.document.id, &lines) {
                     form.error = Some(error.to_string());
@@ -1671,6 +1695,25 @@ impl Shell {
                 form.lines[0].description = "Synthetic line".into();
             }
         }
+    }
+
+    /// Types an item code and quantity into the open invoice's first line.
+    pub fn set_invoice_line_item_for_test(&mut self, item: &str, quantity: &str, price: &str) {
+        for w in &mut self.windows {
+            if let Body::Invoice(form) = &mut w.body {
+                form.lines[0].item = item.into();
+                form.lines[0].quantity = quantity.into();
+                form.lines[0].unit_price = price.into();
+                form.lines[0].description = "Synthetic line".into();
+            }
+        }
+    }
+
+    /// Sets an item's last unit cost, as Maintain Inventory Items would.
+    pub fn set_item_last_cost_for_test(&mut self, item: &str, cost: &str) {
+        let _ = self
+            .db
+            .set_setting(&format!("item.{item}.last_unit_cost"), cost);
     }
 
     /// Saves the open invoice window and returns the status line it produced.
@@ -9170,7 +9213,7 @@ impl Shell {
                         description: line.description.clone(),
                         quantity: quantity_thousandths(&line.quantity),
                         amount: line.amount,
-                        cost: figtree_core::money::Cents::ZERO,
+                        cost: line.cost,
                     });
                 }
                 if sold {
@@ -9804,6 +9847,52 @@ impl Shell {
                 ))
             }
 
+            ReportKind::InventoryProfitability => {
+                let items = self.db.items().unwrap_or_default();
+                let documents = self.db.documents().unwrap_or_default();
+                let mut rows: Vec<figtree_reports::lists::ProfitabilityRow> = Vec::new();
+                for line in self.db.document_lines().unwrap_or_default() {
+                    let Some(document) = documents
+                        .iter()
+                        .find(|document| document.document.id == line.document_id)
+                    else {
+                        continue;
+                    };
+                    if document.kind != figtree_store::subledger::DocumentKind::Invoice {
+                        continue;
+                    }
+                    let date = document.document.date;
+                    if date.year != year || date.month != month {
+                        continue;
+                    }
+                    let description = items
+                        .iter()
+                        .find(|item| item.id == line.item)
+                        .map(|item| item.description.clone())
+                        .unwrap_or_default();
+                    let units = quantity_thousandths(&line.quantity);
+                    match rows.iter_mut().find(|row| row.item == line.item) {
+                        Some(row) => {
+                            row.units_sold += units;
+                            row.sales += line.amount;
+                            row.cost += line.cost;
+                        }
+                        None => rows.push(figtree_reports::lists::ProfitabilityRow {
+                            item: line.item.clone(),
+                            description,
+                            units_sold: units,
+                            sales: line.amount,
+                            cost: line.cost,
+                        }),
+                    }
+                }
+                rows.sort_by(|a, b| a.item.cmp(&b.item));
+                Ok(figtree_reports::lists::inventory_profitability(
+                    &company,
+                    &for_period,
+                    &rows,
+                ))
+            }
             ReportKind::InventoryAdjustmentJournal => {
                 let rows: Vec<figtree_reports::lists::AdjustmentLine> =
                     inventory_adjust::AdjustmentRecord::all(&self.db)

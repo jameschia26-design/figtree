@@ -13,7 +13,7 @@ pub mod payroll;
 pub mod subledger;
 pub use subledger::{DocumentKind, DocumentRecord, ItemMove, MoveKind, PartyKind, PartyRecord};
 
-const SCHEMA_VERSION: i64 = 7;
+const SCHEMA_VERSION: i64 = 8;
 
 pub const MIGRATIONS: &[&str] = &[
     // v1
@@ -172,6 +172,9 @@ pub const MIGRATIONS: &[&str] = &[
        account TEXT NOT NULL DEFAULT '',
        PRIMARY KEY (document_id, line_no)
      );",
+    // v8: the item's own cost on each line, so the reports can print cost of
+    // sales and gross profit instead of zero.
+    "ALTER TABLE document_line ADD COLUMN cost_cents INTEGER NOT NULL DEFAULT 0",
 ];
 
 #[derive(Debug, thiserror::Error)]

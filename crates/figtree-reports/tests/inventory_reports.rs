@@ -150,3 +150,35 @@ fn the_customer_sales_history_prints_the_captured_columns_and_totals() {
     }
     assert!(text.contains("1,000.00"), "{text}");
 }
+
+#[test]
+fn the_inventory_profitability_report_prints_cost_and_profit() {
+    use figtree_core::money::Cents;
+    use figtree_reports::lists::{inventory_profitability, ProfitabilityRow};
+    let report = inventory_profitability(
+        "SYNTHETIC PARITY FIXTURE",
+        "For the Period From Dec 1, 2026 to Dec 31, 2026",
+        &[ProfitabilityRow {
+            item: "SYN-1".into(),
+            description: "Synthetic item".into(),
+            units_sold: 4_000,
+            sales: Cents::from_cents(50_000),
+            cost: Cents::from_cents(30_000),
+        }],
+    );
+    let text = report.render_text().lines.join("\n");
+    for title in [
+        "Inventory Profitability Report",
+        "Units Sold",
+        "Sales($)",
+        "Cost($)",
+        "Gross Profit($)",
+        "Gross Profit(%)",
+        "% of Total",
+        "Report Totals",
+    ] {
+        assert!(text.contains(title), "{title} missing:\n{text}");
+    }
+    assert!(text.contains("200.00"), "{text}");
+    assert!(text.contains("40.00"), "{text}");
+}

@@ -793,6 +793,8 @@ pub struct DocumentLineRecord {
     pub quantity: String,
     pub unit_price: String,
     pub amount: Cents,
+    /// What the item cost the company, from its last unit cost.
+    pub cost: Cents,
     pub account: String,
 }
 
@@ -812,8 +814,8 @@ impl CompanyDb {
         for line in lines {
             tx.execute(
                 "INSERT INTO document_line(document_id,line_no,item,description,quantity,
-                                           unit_price,amount_cents,account)
-                 VALUES(?1,?2,?3,?4,?5,?6,?7,?8)",
+                                           unit_price,amount_cents,cost_cents,account)
+                 VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9)",
                 params![
                     line.document_id.to_string(),
                     line.line_no,
@@ -822,6 +824,7 @@ impl CompanyDb {
                     line.quantity,
                     line.unit_price,
                     line.amount.cents(),
+                    line.cost.cents(),
                     line.account
                 ],
             )?;
@@ -834,7 +837,8 @@ impl CompanyDb {
     /// Every stored item line, in document and line order.
     pub fn document_lines(&self) -> Result<Vec<DocumentLineRecord>, StoreError> {
         let mut stmt = self.conn.prepare(
-            "SELECT document_id,line_no,item,description,quantity,unit_price,amount_cents,account
+            "SELECT document_id,line_no,item,description,quantity,unit_price,amount_cents,
+                    cost_cents,account
              FROM document_line ORDER BY document_id, line_no",
         )?;
         let rows = stmt.query_map([], |row| {
@@ -847,7 +851,8 @@ impl CompanyDb {
                 quantity: text(row, 4)?,
                 unit_price: text(row, 5)?,
                 amount: Cents::from_cents(row.get(6)?),
-                account: text(row, 7)?,
+                cost: Cents::from_cents(row.get(7)?),
+                account: text(row, 8)?,
             })
         })?;
         let mut out = Vec::new();

@@ -1120,7 +1120,7 @@
   "status": "built"
  },
  "report:Accounts Receivable/Items Sold to Customers": {
-  "notes": "capture p-442: customer, item, quantity, amount, cost of sales, gross profit and margin, with the report totals. Cost prints zero until item costing is carried on the invoice lines; declared.",
+  "notes": "capture p-442: customer, item, quantity, amount, cost of sales, gross profit and margin, with the report totals. Cost of sales now rides on each invoice line from the item's last unit cost.",
   "status": "built"
  },
  "report:Accounts Receivable/Picklist Report": {
@@ -1261,6 +1261,10 @@
  },
  "report:Inventory/Inventory Adjustment Journal": {
   "notes": "capture p-484: each posted adjustment by date with its account, reference, quantity, line description and both amounts. Adjustments are now kept when the window posts, so the journal reads the real records.",
+  "status": "built"
+ },
+ "report:Inventory/Inventory Profitability Report": {
+  "notes": "capture p-485: per item units sold, sales, cost, gross profit and margin, and the item's share of total sales, with the report totals. Cost comes from each invoice line's stored item cost; a line whose item has no last unit cost carries zero; declared.",
   "status": "built"
  },
  "report:Inventory/Inventory Reorder Worksheet": {

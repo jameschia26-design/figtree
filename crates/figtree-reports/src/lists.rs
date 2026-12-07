@@ -2006,3 +2006,105 @@ pub fn inventory_adjustment_journal(
     }
     report
 }
+
+/// One item on the Inventory Profitability Report (capture p-485).
+pub struct ProfitabilityRow {
+    pub item: String,
+    pub description: String,
+    pub units_sold: i64,
+    pub sales: Cents,
+    pub cost: Cents,
+}
+
+/// `Inventory Profitability Report`: sales, cost, gross profit and the item's
+/// share of the whole, as the reference prints it.
+pub fn inventory_profitability(company: &str, period: &str, rows: &[ProfitabilityRow]) -> Report {
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Inventory Profitability Report".into(),
+            period.to_string(),
+        ],
+        vec![
+            Column {
+                title: "Item ID\nItem Description".into(),
+                width: 22,
+                align: Align::Left,
+                money: false,
+            },
+            Column {
+                title: "Units Sold".into(),
+                width: 10,
+                align: Align::Right,
+                money: false,
+            },
+            Column {
+                title: "Sales($)".into(),
+                width: 11,
+                align: Align::Right,
+                money: true,
+            },
+            Column {
+                title: "Cost($)".into(),
+                width: 11,
+                align: Align::Right,
+                money: true,
+            },
+            Column {
+                title: "Gross Profit($)".into(),
+                width: 16,
+                align: Align::Right,
+                money: true,
+            },
+            Column {
+                title: "Gross Profit(%)".into(),
+                width: 16,
+                align: Align::Right,
+                money: false,
+            },
+            Column {
+                title: "% of Total".into(),
+                width: 11,
+                align: Align::Right,
+                money: false,
+            },
+        ],
+    );
+    report.titles.push(
+        "Filter Criteria includes: 1) Stock/Assembly/Serialized. Report order is by ID. Report is printed with shortened descriptions."
+            .into(),
+    );
+    let sales_total: Cents = rows.iter().fold(Cents::ZERO, |sum, row| sum + row.sales);
+    let mut sales = Cents::ZERO;
+    let mut cost = Cents::ZERO;
+    let mut units = 0;
+    for row in rows {
+        sales += row.sales;
+        cost += row.cost;
+        units += row.units_sold;
+        let profit = row.sales - row.cost;
+        report.row(vec![
+            Cell::text(format!("{}\n{}", row.item, row.description)),
+            Cell::text(qty_text(row.units_sold)),
+            Cell::amount(row.sales),
+            Cell::amount(row.cost),
+            Cell::amount(profit),
+            Cell::text(crate::percent(profit, row.sales)),
+            Cell::text(crate::percent(row.sales, sales_total)),
+        ]);
+    }
+    let profit = sales - cost;
+    report.subtotal(vec![
+        Cell::text("Report Totals"),
+        Cell::text(qty_text(units)),
+        Cell::amount(sales),
+        Cell::amount(cost),
+        Cell::amount(profit),
+        Cell::text(crate::percent(profit, sales)),
+        Cell::text(crate::percent(sales, sales_total)),
+    ]);
+    if rows.is_empty() {
+        report.note = Some("This report contains no data.".into());
+    }
+    report
+}

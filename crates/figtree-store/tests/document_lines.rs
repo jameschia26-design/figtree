@@ -16,6 +16,7 @@ fn the_lines_of_a_document_are_stored_and_read_back_in_order() {
         quantity: "4".into(),
         unit_price: "125.00".into(),
         amount: Cents::from_str_amount(amount).expect("amount"),
+        cost: Cents::from_cents(0),
         account: "5000".into(),
     };
     db.save_document_lines(
@@ -28,6 +29,7 @@ fn the_lines_of_a_document_are_stored_and_read_back_in_order() {
     assert_eq!(stored[0].item, "SYN-1");
     assert_eq!(stored[1].line_no, 2);
     assert_eq!(stored[1].amount.cents(), 25_000);
+    assert_eq!(stored[0].cost.cents(), 0);
 
     // Re-saving replaces the set rather than appending to it.
     db.save_document_lines(document_id, &[line(1, "SYN-3", "10.00")])
