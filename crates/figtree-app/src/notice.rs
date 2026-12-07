@@ -11,6 +11,8 @@ pub enum FollowUp {
     Unsaved(usize),
     /// Open Archived Company asked first whether the open company may close.
     OpenArchive,
+    /// The tax service prompt's OK opens Payroll Entry (capture p-402).
+    PayrollRun,
     /// Opening another company asked whether the open one should stay open.
     KeepOpen,
 }
@@ -18,6 +20,10 @@ pub enum FollowUp {
 /// The question the reference asks before another company replaces this one
 /// (capture p-367).
 pub const KEEP_PROMPT: &str = "Do you want to keep %s open?";
+/// The payroll tax service prompt (capture p-402), with the vendor's web
+/// address and telephone numbers removed.
+pub const TAX_SERVICE: &str = "Before processing payroll using the most current payroll formulas, you must enter your tax registration number on the tax service registration window. If you've already purchased this year's payroll tax solutions for Figtree, click on the Register button below to enter your tax registration number.\n\nTo obtain a Figtree tax registration number, contact your Figtree dealer.\n\nTo purchase one of this year's payroll tax solutions for Figtree, contact your Figtree dealer.\n\nTo manually create and maintain payroll formulas go to File/Payroll Formulas/User-Maintained.";
+
 pub const DO_NOT_SHOW: &str = "Do not display this message again.";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -41,6 +47,9 @@ pub struct Notice {
     pub cancel: bool,
     /// Yes, No and Cancel, as the keep-company-open question shows (p-367).
     pub three_way: bool,
+    /// The payroll tax service prompt with Register, OK, Cancel and Help
+    /// (capture p-402).
+    pub tax_service: bool,
     pub cancel_requested: bool,
 }
 
@@ -59,6 +68,7 @@ impl Notice {
             show_tick: true,
             cancel: false,
             three_way: false,
+            tax_service: false,
             cancel_requested: false,
         }
     }
@@ -108,6 +118,15 @@ impl Notice {
                 "You cannot run payroll until you complete the Payroll Set Up Wizard. Click OK to continue setting up payroll.",
                 FollowUp::PayrollSetup,
             )
+        }
+    }
+
+    /// The payroll tax service prompt shown before Payroll Entry opens
+    /// (capture p-402).
+    pub fn tax_service_notice() -> Self {
+        Self {
+            tax_service: true,
+            ..Self::new("Figtree Accounting", TAX_SERVICE, FollowUp::PayrollRun)
         }
     }
 
@@ -162,6 +181,20 @@ pub fn draw_notice(ui: &mut egui::Ui, notice: &mut Notice) {
         if ui.button("OK").clicked() {
             notice.ok_requested = true;
         }
+        return;
+    }
+    if notice.tax_service {
+        ui.horizontal(|ui| {
+            let _ = ui.add_enabled(false, egui::Button::new("Register"));
+            if ui.button("OK").clicked() {
+                notice.ok_requested = true;
+            }
+            if ui.button("Cancel").clicked() {
+                notice.no_requested = true;
+            }
+            let _ = ui.button("Help");
+        });
+        ui.checkbox(&mut notice.do_not_show, DO_NOT_SHOW);
         return;
     }
     if notice.three_way {

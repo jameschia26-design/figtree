@@ -1,0 +1,20 @@
+{
+ "source": "capture p-402-payroll-tax-registration-prompt.png (Tasks > Payroll Entry)",
+ "title": "Figtree Accounting",
+ "text": "Before processing payroll using the most current payroll formulas, you must enter your tax registration number on the tax service registration window. If you've already purchased this year's payroll tax solutions for Figtree, click on the Register button below to enter your tax registration number.\n\nTo obtain a Figtree tax registration number, contact your Figtree dealer.\n\nTo purchase one of this year's payroll tax solutions for Figtree, contact your Figtree dealer.\n\nTo manually create and maintain payroll formulas go to File/Payroll Formulas/User-Maintained.",
+ "buttons": [
+  "Register",
+  "OK",
+  "Cancel",
+  "Help"
+ ],
+ "register_enabled": false,
+ "tick": "Do not display this message again.",
+ "rebrand": [
+  "Peachtree becomes Figtree",
+  "the vendor web address and both telephone numbers are removed; the reference directs the reader to their dealer instead",
+  "the year is left to the company's own year"
+ ],
+ "status": "built",
+ "notes": "The prompt stands between the Tasks entry and the Pay Employees window, as the reference does; OK records that it has been shown and opens the window."
+}

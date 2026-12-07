@@ -251,6 +251,10 @@ fn the_pay_employees_window_pays_the_ticked_employees() {
     shell.set_payroll_uen_for_test("202612345K");
     shell.save_payroll_for_test();
     assert!(shell.open_menu_item(&item));
+    // The tax service prompt comes first (capture p-402); OK opens the window.
+    if shell.notice_for_test().is_some() {
+        shell.press_notice_ok_for_test();
+    }
     assert_eq!(shell.window_titles(), vec!["Pay Employees".to_string()]);
     shell.set_pay_run_date_for_test("12/31/26");
     let message = shell.run_payroll_for_test();

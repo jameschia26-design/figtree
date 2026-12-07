@@ -3591,6 +3591,10 @@ impl Shell {
         }
         match follow_up {
             notice::FollowUp::PayrollSetup if yes => self.open_screen("Payroll Setup"),
+            notice::FollowUp::PayrollRun if yes => {
+                let _ = self.db.set_setting("payroll.tax_service.seen", "1");
+                self.open_screen("Payroll Entry");
+            }
             notice::FollowUp::KeepOpen => {
                 if !yes {
                     self.company_open = false;
@@ -6914,6 +6918,26 @@ impl Shell {
                 .flatten()
                 .map(|value| !value.trim().is_empty())
                 .unwrap_or(false);
+            let tax_seen = self
+                .db
+                .setting("payroll.tax_service.seen")
+                .ok()
+                .flatten()
+                .as_deref()
+                == Some("1");
+            if configured && !tax_seen {
+                // The reference asks for a tax registration number first
+                // (capture p-402).
+                let title = "Figtree Accounting".to_string();
+                if !self.windows.iter().any(|w| w.title == title && w.open) {
+                    self.windows.push(OpenWindow {
+                        title: title.clone(),
+                        body: Body::Notice(Box::new(notice::Notice::tax_service_notice())),
+                        open: true,
+                    });
+                }
+                return;
+            }
             if !configured {
                 // The reference shows its sentence first and hands over to the
                 // wizard when OK is pressed (capture p-326).

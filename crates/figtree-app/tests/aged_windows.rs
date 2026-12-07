@@ -77,6 +77,10 @@ fn a_posted_pay_run_shows_up_in_the_payroll_journal() {
         ""
     );
     assert!(shell.open_menu_item(&item("Payroll Entry...")));
+    // The reference asks for a tax registration number first (capture p-402).
+    if shell.notice_for_test().is_some() {
+        shell.press_notice_ok_for_test();
+    }
     let message = shell.run_payroll_for_test();
     assert!(
         message.starts_with("Paid "),

@@ -41,6 +41,34 @@ pub enum PayrollOption {
     InHouse,
 }
 
+/// The Benefits page's five choices with their sub-captions (capture p-399).
+pub const BENEFITS: [(&str, &str); 5] = [
+    ("Vacation", ""),
+    ("Sick Time", ""),
+    (
+        "Insurance Plans",
+        "(Medical, Dental, Vision, Long and short-term disability)",
+    ),
+    (
+        "Retirement Plans",
+        "(SIMPLE, 401(k), Roth 401(k), IRA, Roth IRA, 403(b), etc.)",
+    ),
+    (
+        "Flexible Spending Accounts",
+        "(Medical Care, Dependent Care, Health Savings Account, Adoption Assistance)",
+    ),
+];
+
+pub const COMPLETE_STEPS: [&str; 3] = [
+    "Open the Employees & Payroll Navigation Center",
+    "Click the Payroll Setup button",
+    "Select Payroll Settings",
+];
+pub const COMPLETE_BENEFITS: &str = "For information about adding additional benefits, deductions, or reimbursements not mentioned in the Payroll Setup Wizard, click here.";
+pub const COMPLETE_TAXES: &str = "For information about adding additional taxes, click here.";
+pub const COMPLETE_EMPLOYEES: &str =
+    "For information on how to set up individual employees, click here.";
+
 pub const EXTRA_HEADING: &str = "Other Payroll Options";
 pub const EXTRA_INTRO: &str = "Did you know we also offer Direct Deposit and e-filing options?";
 pub const DIRECT_DEPOSIT: &str = "Direct Deposit";
@@ -107,6 +135,13 @@ pub struct PayrollSettings {
     pub sdl_minimum: String,
     pub sdl_maximum: String,
     pub shg_rates: String,
+    /// The reference's account choices (captures p-398 and p-400).
+    pub tax_liability_account: String,
+    pub tax_expense_account: String,
+    pub hourly_accounts: [String; 4],
+    pub salary_accounts: [String; 4],
+    /// Benefits ticked on the Benefits page (capture p-399).
+    pub benefits: [bool; 5],
 }
 
 impl Default for PayrollSettings {
@@ -121,6 +156,21 @@ impl Default for PayrollSettings {
             sdl_minimum: "2.00".into(),
             sdl_maximum: "11.25".into(),
             shg_rates: "2.00, 3.50, 5.00, 7.50, 11.00".into(),
+            tax_liability_account: "2330 - CPF Payable".into(),
+            tax_expense_account: "6100 - Payroll Tax Expense".into(),
+            hourly_accounts: [
+                "6000 - Wages Expense".into(),
+                "6000 - Wages Expense".into(),
+                String::new(),
+                String::new(),
+            ],
+            salary_accounts: [
+                "6000 - Wages Expense".into(),
+                String::new(),
+                String::new(),
+                String::new(),
+            ],
+            benefits: [false; 5],
         }
     }
 }
@@ -209,6 +259,8 @@ pub struct Wizard {
     pub options_detail: bool,
     /// The third Payroll Options page, Direct Deposit and E-filing (p-395).
     pub options_extra: bool,
+    /// The Pay Types child page under Company Information (p-398).
+    pub company_child: bool,
     pub ordered_service: bool,
     /// The pay period the rates are checked against.
     pub period: (i32, u32),
@@ -236,6 +288,11 @@ impl Wizard {
             return;
         }
         self.error = None;
+        if self.step == 2 && self.company_child {
+            self.company_child = false;
+            self.step = 3;
+            return;
+        }
         if self.step == 1 && self.settings.option == PayrollOption::InHouse {
             if !self.options_detail {
                 self.options_detail = true;
@@ -255,6 +312,11 @@ impl Wizard {
 
     pub fn back(&mut self) {
         self.error = None;
+        if self.step == 3 {
+            self.step = 2;
+            self.company_child = true;
+            return;
+        }
         if self.step == 2 && self.settings.option == PayrollOption::InHouse {
             // Company Information backs onto the last options page.
             self.step = 1;
@@ -351,7 +413,7 @@ pub fn draw_wizard(ui: &mut egui::Ui, wizard: &mut Wizard) {
                 // Information (capture p-396).
                 if index == 2 && wizard.step == 2 {
                     ui.indent("company-information-children", |ui| {
-                        let _ = ui.selectable_label(false, "Pay Types");
+                        ui.selectable_label(wizard.company_child, "Pay Types");
                     });
                 }
             }
@@ -451,6 +513,38 @@ pub fn draw_wizard(ui: &mut egui::Ui, wizard: &mut Wizard) {
                     ui.add_space(6.0);
                     ui.label(IN_HOUSE_CLOSING);
                 }
+                2 if wizard.company_child => {
+                    ui.heading("Pay Types");
+                    ui.label("Enter the pay types (types of compensation offered to employees) and GL accounts you want to use to pay both hourly and salaried employees.");
+                    ui.label("You can change the names and GL accounts of the pay types already listed below. You can also change the GL account for individual employees later.");
+                    for (title, names, accounts) in [
+                        (
+                            "Hourly",
+                            ["Regular", "Overtime", "Rate3", "Rate4"],
+                            &mut wizard.settings.hourly_accounts,
+                        ),
+                        (
+                            "Salary",
+                            ["Salary", "Salary2", "Salary3", "Salary4"],
+                            &mut wizard.settings.salary_accounts,
+                        ),
+                    ] {
+                        ui.label(title);
+                        egui::Grid::new(format!("pay-types-{title}"))
+                            .num_columns(2)
+                            .striped(true)
+                            .show(ui, |ui| {
+                                ui.strong("Pay Type");
+                                ui.strong("GL Account Number");
+                                ui.end_row();
+                                for (name, account) in names.iter().zip(accounts.iter_mut()) {
+                                    ui.label(*name);
+                                    ui.text_edit_singleline(account);
+                                    ui.end_row();
+                                }
+                            });
+                    }
+                }
                 2 => {
                     ui.heading("Company Information");
                     egui::Grid::new("company-info").show(ui, |ui| {
@@ -484,11 +578,32 @@ pub fn draw_wizard(ui: &mut egui::Ui, wizard: &mut Wizard) {
                     });
                 }
                 3 => {
-                    ui.label("Benefits");
-                    ui.label("CPF, SDL and SHG are statutory; any further benefit is added to an employee's pay.");
+                    ui.heading("Benefits");
+                    ui.label("Select the benefits your company offers. Check all that apply regardless of who contributes to the plan.");
+                    for (index, (name, detail)) in BENEFITS.iter().enumerate() {
+                        ui.checkbox(&mut wizard.settings.benefits[index], *name);
+                        if !detail.is_empty() {
+                            ui.indent(format!("benefit-{index}"), |ui| {
+                                ui.add(egui::Label::new(*detail).wrap());
+                            });
+                        }
+                    }
                 }
                 4 => {
-                    ui.label("Taxes");
+                    ui.heading("Payroll Taxes");
+                    ui.label("Select the default GL accounts you want to use to track the amount owed (liability) and the expense amount for payroll taxes.");
+                    egui::Grid::new("payroll-tax-accounts").show(ui, |ui| {
+                        ui.label("Tax liability acct no.:");
+                        ui.text_edit_singleline(&mut wizard.settings.tax_liability_account);
+                        let _ = ui.link("What is this?");
+                        ui.end_row();
+                        ui.label("Tax expense acct no.:");
+                        ui.text_edit_singleline(&mut wizard.settings.tax_expense_account);
+                        let _ = ui.link("What is this?");
+                        ui.end_row();
+                    });
+                    ui.add_space(8.0);
+                    ui.label("Statutory rates");
                     egui::Grid::new("payroll-rates").show(ui, |ui| {
                         for (label, value) in [
                             ("Employee CPF percent", &mut wizard.settings.employee_cpf_percent),
@@ -505,8 +620,17 @@ pub fn draw_wizard(ui: &mut egui::Ui, wizard: &mut Wizard) {
                     });
                 }
                 _ => {
-                    ui.label("Setup Complete");
-                    ui.label("The payroll settings above are saved when you click Save for Later or finish.");
+                    ui.heading("Setup Complete");
+                    ui.label("Congratulations! You have completed the Payroll Setup Wizard.");
+                    ui.add_space(6.0);
+                    ui.label("To edit your settings in this wizard later:");
+                    for (index, line) in COMPLETE_STEPS.iter().enumerate() {
+                        ui.label(format!("{}. {line}", index + 1));
+                    }
+                    ui.add_space(6.0);
+                    ui.label(COMPLETE_BENEFITS);
+                    ui.label(COMPLETE_TAXES);
+                    ui.label(COMPLETE_EMPLOYEES);
                 }
             }
             if wizard.step == 4 {
@@ -526,6 +650,20 @@ pub fn draw_wizard(ui: &mut egui::Ui, wizard: &mut Wizard) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_pay_types_child_page_sits_between_company_information_and_benefits() {
+        let mut wizard = Wizard::new();
+        wizard.step = 2;
+        wizard.settings.uen = "202612345A".into();
+        wizard.company_child = true;
+        wizard.next();
+        assert_eq!(wizard.step, 3, "the child page goes on to Benefits");
+        assert!(!wizard.company_child);
+        wizard.back();
+        assert_eq!(wizard.step, 2);
+        assert!(wizard.company_child, "Benefits backs onto the child page");
+    }
 
     #[test]
     fn the_options_step_has_the_reference_s_second_page() {
