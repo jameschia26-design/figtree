@@ -42,8 +42,16 @@ for path in glob.glob(str(SPEC / "screens" / "*.json")):
 
 out = {}
 for key, dialog in json.loads((SPEC / "dialogs.json").read_text()).items():
-    target = words(dialog.get("title", ""))
-    reachable = bool(target) and any(all(w in k for w in target) for k in known)
+    title = dialog.get("title", "")
+    target = words(title)
+    # A title that is only the brand name names nothing: every capture would
+    # match it, so those prompts count as unreachable until one is seen.
+    generic = {"figtree", "addon"}
+    reachable = (
+        bool(target)
+        and not set(target).issubset(generic)
+        and any(all(w in k for w in target) for k in known)
+    )
     out[key] = {
         "title": dialog.get("title", ""),
         "reachable": reachable,

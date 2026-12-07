@@ -98,7 +98,7 @@ def evidence(row):
         out["screenshot"] = ("proven", screen.get("capture", ""))
     if kind == "capture":
         out["screenshot"] = ("proven", ref)
-    if kind == "dialog" and row["name"]:
+    if kind in {"dialog", "list"} and row["name"]:
         slug = [w for w in "".join(
             c if c.isalnum() else " " for c in row["name"].lower()).split() if len(w) > 3]
         if slug:
@@ -189,6 +189,11 @@ def evidence(row):
     if kind == "screen":
         for element in ("defaults", "validation", "posting"):
             out[element] = ("n/a", "navigation screen")
+    # A list window browses records; it starts with empty search boxes and has
+    # nothing of its own to validate.
+    if kind == "list":
+        out["defaults"] = ("n/a", "list window, no entry fields")
+        out["validation"] = ("n/a", "list window, no entry to validate")
     # A keyboard shortcut has no window to screenshot.
     if kind == "shortcut":
         out["screenshot"] = ("n/a", "keyboard entry, no window")

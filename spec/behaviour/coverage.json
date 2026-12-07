@@ -2,9 +2,9 @@
  "row_count": 1879,
  "counts": {
   "screenshot": {
-   "proven": 1009,
-   "n/a": 820,
-   "gap": 50
+   "proven": 1016,
+   "n/a": 852,
+   "gap": 11
   },
   "tab_order": {
    "proven": 733,
@@ -13,13 +13,13 @@
   },
   "defaults": {
    "proven": 192,
-   "n/a": 1647,
-   "gap": 40
+   "n/a": 1658,
+   "gap": 29
   },
   "validation": {
    "proven": 61,
-   "n/a": 1768,
-   "gap": 50
+   "n/a": 1779,
+   "gap": 39
   },
   "keyboard": {
    "proven": 935,
@@ -47,41 +47,6 @@
    "missing": [
     "defaults",
     "validation"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:1078",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:1079",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:1080",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:1081",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:1082",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
    ]
   },
   {
@@ -122,20 +87,6 @@
    ]
   },
   {
-   "id": "dlg:pawlegacy.dll:2448",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:2596",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
    "id": "dlg:pawlegacy.dll:284",
    "kind": "dialog",
    "missing": [
@@ -167,34 +118,6 @@
   },
   {
    "id": "dlg:pawlegacy.dll:307",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:330",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:339",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:340",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:342",
    "kind": "dialog",
    "missing": [
     "screenshot"
@@ -279,31 +202,6 @@
    ]
   },
   {
-   "id": "dlg:pawlegacy.dll:7056",
-   "kind": "dialog",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:7057",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:730",
-   "kind": "dialog",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
    "id": "dlg:pawlegacy.dll:8001",
    "kind": "dialog",
    "missing": [
@@ -327,20 +225,6 @@
    ]
   },
   {
-   "id": "dlg:pawlegacy.dll:808",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:829",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
    "id": "dlg:pawlegacy.dll:859",
    "kind": "dialog",
    "missing": [
@@ -361,41 +245,6 @@
    "missing": [
     "defaults",
     "validation"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:1078",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:1079",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:1080",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:1081",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:1082",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
    ]
   },
   {
@@ -436,20 +285,6 @@
    ]
   },
   {
-   "id": "dlg:sppeachw.dll:2448",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:2596",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
    "id": "dlg:sppeachw.dll:284",
    "kind": "dialog",
    "missing": [
@@ -481,34 +316,6 @@
   },
   {
    "id": "dlg:sppeachw.dll:307",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:330",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:339",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:340",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:342",
    "kind": "dialog",
    "missing": [
     "screenshot"
@@ -579,45 +386,6 @@
    ]
   },
   {
-   "id": "dlg:sppeachw.dll:7056",
-   "kind": "dialog",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:7057",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:730",
-   "kind": "dialog",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:808",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:829",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
-   ]
-  },
-  {
    "id": "dlg:sppeachw.dll:859",
    "kind": "dialog",
    "missing": [
@@ -628,69 +396,6 @@
    "id": "dlg:sppeachw.dll:861",
    "kind": "dialog",
    "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "list:Customers",
-   "kind": "list",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "list:Vendors",
-   "kind": "list",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "list:Chart of Accounts",
-   "kind": "list",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "list:General Journal",
-   "kind": "list",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "list:Employees",
-   "kind": "list",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "list:Inventory Items",
-   "kind": "list",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "list:Action Items",
-   "kind": "list",
-   "missing": [
-    "screenshot",
     "defaults",
     "validation"
    ]
@@ -1602,8 +1307,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
@@ -1611,11 +1316,11 @@
     ],
     "defaults": [
      "n/a",
-     "no fields on the window"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
      "n/a",
-     "nothing to validate"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -1623,7 +1328,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -1632,8 +1337,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
@@ -1641,11 +1346,11 @@
     ],
     "defaults": [
      "n/a",
-     "no fields on the window"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
      "n/a",
-     "nothing to validate"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -1653,7 +1358,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -1662,8 +1367,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
@@ -1671,11 +1376,11 @@
     ],
     "defaults": [
      "n/a",
-     "no fields on the window"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
      "n/a",
-     "nothing to validate"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -1683,7 +1388,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -1692,8 +1397,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
@@ -1701,11 +1406,11 @@
     ],
     "defaults": [
      "n/a",
-     "no fields on the window"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
      "n/a",
-     "nothing to validate"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -1713,7 +1418,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -1722,8 +1427,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
@@ -1731,11 +1436,11 @@
     ],
     "defaults": [
      "n/a",
-     "no fields on the window"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
      "n/a",
-     "nothing to validate"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -1743,7 +1448,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -3432,8 +3137,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
@@ -3441,11 +3146,11 @@
     ],
     "defaults": [
      "n/a",
-     "no fields on the window"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
      "n/a",
-     "nothing to validate"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -3453,7 +3158,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -3792,8 +3497,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
@@ -3801,11 +3506,11 @@
     ],
     "defaults": [
      "n/a",
-     "no fields on the window"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
      "n/a",
-     "nothing to validate"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -3813,7 +3518,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -4752,8 +4457,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
@@ -4761,11 +4466,11 @@
     ],
     "defaults": [
      "n/a",
-     "no fields on the window"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
      "n/a",
-     "nothing to validate"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -4773,7 +4478,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -4992,8 +4697,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
@@ -5001,11 +4706,11 @@
     ],
     "defaults": [
      "n/a",
-     "no fields on the window"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
      "n/a",
-     "nothing to validate"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -5013,7 +4718,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -5022,8 +4727,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
@@ -5031,11 +4736,11 @@
     ],
     "defaults": [
      "n/a",
-     "no fields on the window"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
      "n/a",
-     "nothing to validate"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -5043,7 +4748,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -5082,8 +4787,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
@@ -5091,11 +4796,11 @@
     ],
     "defaults": [
      "n/a",
-     "no fields on the window"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
      "n/a",
-     "nothing to validate"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -5103,7 +4808,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -10512,20 +10217,20 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
      "0 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -10533,7 +10238,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -10542,8 +10247,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
@@ -10551,11 +10256,11 @@
     ],
     "defaults": [
      "n/a",
-     "no fields on the window"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
      "n/a",
-     "nothing to validate"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -10563,7 +10268,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -10662,20 +10367,20 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
      "5 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -10683,7 +10388,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -11262,8 +10967,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
@@ -11271,11 +10976,11 @@
     ],
     "defaults": [
      "n/a",
-     "no fields on the window"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
      "n/a",
-     "nothing to validate"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -11283,7 +10988,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -11532,8 +11237,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
@@ -11541,11 +11246,11 @@
     ],
     "defaults": [
      "n/a",
-     "no fields on the window"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
      "n/a",
-     "nothing to validate"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -11553,7 +11258,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -12162,8 +11867,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
@@ -12171,11 +11876,11 @@
     ],
     "defaults": [
      "n/a",
-     "no fields on the window"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
      "n/a",
-     "nothing to validate"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -12183,7 +11888,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -12192,8 +11897,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
@@ -12201,11 +11906,11 @@
     ],
     "defaults": [
      "n/a",
-     "no fields on the window"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
      "n/a",
-     "nothing to validate"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -12213,7 +11918,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -12222,8 +11927,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
@@ -12231,11 +11936,11 @@
     ],
     "defaults": [
      "n/a",
-     "no fields on the window"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
      "n/a",
-     "nothing to validate"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -12243,7 +11948,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -12252,8 +11957,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
@@ -12261,11 +11966,11 @@
     ],
     "defaults": [
      "n/a",
-     "no fields on the window"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
      "n/a",
-     "nothing to validate"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -12273,7 +11978,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -12282,8 +11987,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
@@ -12291,11 +11996,11 @@
     ],
     "defaults": [
      "n/a",
-     "no fields on the window"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
      "n/a",
-     "nothing to validate"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -12303,7 +12008,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -13992,8 +13697,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
@@ -14001,11 +13706,11 @@
     ],
     "defaults": [
      "n/a",
-     "no fields on the window"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
      "n/a",
-     "nothing to validate"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -14013,7 +13718,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -14352,8 +14057,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
@@ -14361,11 +14066,11 @@
     ],
     "defaults": [
      "n/a",
-     "no fields on the window"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
      "n/a",
-     "nothing to validate"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -14373,7 +14078,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -15312,8 +15017,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
@@ -15321,11 +15026,11 @@
     ],
     "defaults": [
      "n/a",
-     "no fields on the window"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
      "n/a",
-     "nothing to validate"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -15333,7 +15038,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -15552,8 +15257,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
@@ -15561,11 +15266,11 @@
     ],
     "defaults": [
      "n/a",
-     "no fields on the window"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
      "n/a",
-     "nothing to validate"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -15573,7 +15278,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -15582,8 +15287,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
@@ -15591,11 +15296,11 @@
     ],
     "defaults": [
      "n/a",
-     "no fields on the window"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
      "n/a",
-     "nothing to validate"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -15603,7 +15308,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -15642,8 +15347,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
@@ -15651,11 +15356,11 @@
     ],
     "defaults": [
      "n/a",
-     "no fields on the window"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
      "n/a",
-     "nothing to validate"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -15663,7 +15368,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -21072,20 +20777,20 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
      "0 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -21093,7 +20798,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -21102,8 +20807,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
@@ -21111,11 +20816,11 @@
     ],
     "defaults": [
      "n/a",
-     "no fields on the window"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
      "n/a",
-     "nothing to validate"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -21123,7 +20828,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -21222,20 +20927,20 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
      "5 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -21243,7 +20948,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -21822,8 +21527,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
@@ -21831,11 +21536,11 @@
     ],
     "defaults": [
      "n/a",
-     "no fields on the window"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
      "n/a",
-     "nothing to validate"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -21843,7 +21548,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -22092,8 +21797,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "n/a",
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "tab_order": [
      "proven",
@@ -22101,11 +21806,11 @@
     ],
     "defaults": [
      "n/a",
-     "no fields on the window"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "validation": [
      "n/a",
-     "nothing to validate"
+     "no captured menu, hub tile or window opens this template directly"
     ],
     "keyboard": [
      "proven",
@@ -22113,7 +21818,7 @@
     ],
     "posting": [
      "n/a",
-     "not an entry window"
+     "no captured menu, hub tile or window opens this template directly"
     ]
    }
   },
@@ -38682,20 +38387,20 @@
    "kind": "list",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-01-customers-list.png"
     ],
     "tab_order": [
      "n/a",
      "list, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "list window, no entry fields"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "list window, no entry to validate"
     ],
     "keyboard": [
      "n/a",
@@ -38712,20 +38417,20 @@
    "kind": "list",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-116-hub-vendors-purchases.png"
     ],
     "tab_order": [
      "n/a",
      "list, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "list window, no entry fields"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "list window, no entry to validate"
     ],
     "keyboard": [
      "n/a",
@@ -38742,20 +38447,20 @@
    "kind": "list",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-17-chart-of-accounts.png"
     ],
     "tab_order": [
      "n/a",
      "list, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "list window, no entry fields"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "list window, no entry to validate"
     ],
     "keyboard": [
      "n/a",
@@ -38772,20 +38477,20 @@
    "kind": "list",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-135-general-journal-entry-fixture.png"
     ],
     "tab_order": [
      "n/a",
      "list, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "list window, no entry fields"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "list window, no entry to validate"
     ],
     "keyboard": [
      "n/a",
@@ -38802,20 +38507,20 @@
    "kind": "list",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-02-employees-payroll-home.png"
     ],
     "tab_order": [
      "n/a",
      "list, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "list window, no entry fields"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "list window, no entry to validate"
     ],
     "keyboard": [
      "n/a",
@@ -38832,20 +38537,20 @@
    "kind": "list",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-202-inventory-items-window-open.png"
     ],
     "tab_order": [
      "n/a",
      "list, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "list window, no entry fields"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "list window, no entry to validate"
     ],
     "keyboard": [
      "n/a",
@@ -38862,20 +38567,20 @@
    "kind": "list",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-34-action-items.png"
     ],
     "tab_order": [
      "n/a",
      "list, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "n/a",
+     "list window, no entry fields"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "list window, no entry to validate"
     ],
     "keyboard": [
      "n/a",
