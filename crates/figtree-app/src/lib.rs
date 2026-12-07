@@ -4805,9 +4805,71 @@ impl Shell {
 
     /// Answers the selector's Display button: a report we can build opens, the
     /// rest say plainly that they are not built yet.
+    /// Stores what the aged report's options window was set to, then closes it
+    /// so Display runs with those choices.
+    fn apply_aged_options(&mut self, index: usize) {
+        let Some(Body::AgedOptions(window)) = self.windows.get(index).map(|w| &w.body) else {
+            return;
+        };
+        let (side, as_of, credit_memos) = (
+            window.side,
+            window.as_of.clone(),
+            window
+                .filters
+                .iter()
+                .find(|(name, _)| name == "Credit Memos")
+                .map(|(_, value)| value.clone()),
+        );
+        let prefix = match side {
+            aged_options::Side::Receivable => "report.aged.receivable",
+            aged_options::Side::Payable => "report.aged.payable",
+        };
+        let parsed = figtree_core::arap::Date::parse(&as_of)
+            .map(|date| format!("{}-{:02}-{:02}", date.year, date.month, date.day));
+        if let Ok(text) = parsed {
+            let _ = self.db.set_setting(&format!("{prefix}.as_of"), &text);
+        }
+        if let Some(value) = credit_memos {
+            let _ = self
+                .db
+                .set_setting(&format!("{prefix}.credit_memos"), &value);
+        }
+        if let Some(window) = self.windows.get_mut(index) {
+            window.open = false;
+        }
+        self.status.message = format!("{} options saved", side.title());
+    }
+
+    /// Types an as-of date into the open aged options window, for tests.
+    pub fn set_aged_as_of_for_test(&mut self, text: &str) {
+        for window in &mut self.windows {
+            if let Body::AgedOptions(options) = &mut window.body {
+                options.as_of = text.to_string();
+            }
+        }
+    }
+
+    /// Presses OK on the open aged options window, for tests.
+    pub fn press_aged_options_ok_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::AgedOptions(options) = &mut window.body {
+                options.ok_requested = true;
+            }
+        }
+        let ctx = egui::Context::default();
+        let _ = ctx.run(egui::RawInput::default(), |ctx| self.ui(ctx));
+    }
+
     /// Opens the chosen report's Options window, as the selector's Options
     /// button does (capture p-127).
     fn handle_selector_options(&mut self) {
+        let aged_ok = self.windows.iter().position(|window| match &window.body {
+            Body::AgedOptions(window) => window.ok_requested,
+            _ => false,
+        });
+        if let Some(index) = aged_ok {
+            self.apply_aged_options(index);
+        }
         let options_requested = self.windows.iter().position(|window| match &window.body {
             Body::Selector(state) => state.options_requested,
             _ => false,
@@ -6470,7 +6532,29 @@ impl Shell {
     /// reports print them.
     fn aged_rows(&self, vendor: bool) -> Vec<figtree_reports::AgedDetailRow> {
         use figtree_core::arap::{bucket_for, Date};
-        let as_of = Date::parse("2026-12-31").unwrap_or(Date::today());
+        // The as-of date is whatever the report's options window was set to
+        // (capture p-218), falling back to the company's period end.
+        let as_of = self
+            .db
+            .setting(if vendor {
+                "report.aged.payable.as_of"
+            } else {
+                "report.aged.receivable.as_of"
+            })
+            .ok()
+            .flatten()
+            .and_then(|text| Date::parse(&text).ok())
+            .unwrap_or_else(|| {
+                let (year, month) = self
+                    .db
+                    .info()
+                    .map(|info| (info.current_year, info.current_month))
+                    .unwrap_or((2026, 12));
+                let last = days_in_month(year, month);
+                Date::parse(&format!("{year}-{month}-{last}"))
+                    .ok()
+                    .unwrap_or_else(Date::today)
+            });
         let parties = self.db.parties().unwrap_or_default();
         let wanted = if vendor {
             figtree_store::subledger::PartyKind::Vendor
@@ -6480,12 +6564,24 @@ impl Shell {
         let mut rows = Vec::new();
         for record in parties.iter().filter(|p| p.kind == wanted) {
             let code = self.party_code(record, vendor);
+            let show_credit_memos = self
+                .db
+                .setting(if vendor {
+                    "report.aged.payable.credit_memos"
+                } else {
+                    "report.aged.receivable.credit_memos"
+                })
+                .ok()
+                .flatten()
+                .map(|value| value != "No")
+                .unwrap_or(true);
             for doc in self
                 .db
                 .documents()
                 .unwrap_or_default()
                 .into_iter()
                 .filter(|d| d.document.party == record.party.id)
+                .filter(|d| show_credit_memos || !d.number.starts_with("CM"))
             {
                 let outstanding = doc.document.outstanding();
                 if outstanding <= figtree_core::money::Cents::ZERO {
@@ -6692,12 +6788,24 @@ impl Shell {
         for record in parties.iter().filter(|p| p.kind == wanted) {
             let code = self.party_code(record, vendor);
             let mut balance = figtree_core::money::Cents::ZERO;
+            let show_credit_memos = self
+                .db
+                .setting(if vendor {
+                    "report.aged.payable.credit_memos"
+                } else {
+                    "report.aged.receivable.credit_memos"
+                })
+                .ok()
+                .flatten()
+                .map(|value| value != "No")
+                .unwrap_or(true);
             for doc in self
                 .db
                 .documents()
                 .unwrap_or_default()
                 .into_iter()
                 .filter(|d| d.document.party == record.party.id)
+                .filter(|d| show_credit_memos || !d.number.starts_with("CM"))
             {
                 balance += doc.document.outstanding();
                 rows.push(figtree_reports::LedgerRow {

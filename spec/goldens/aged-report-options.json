@@ -59,7 +59,12 @@
  ],
  "gaps": [
   "the Columns and Fonts editors",
-  "applying the filters to the report output"
+  "the Select an option panel",
+  "the other filters and aging categories"
  ],
- "posting": "none"
+ "posting": "none",
+ "built_here": [
+  "the window",
+  "the as-of date and the credit-memo filter are stored when OK is pressed and used by the aged report"
+ ]
 }

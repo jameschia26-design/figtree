@@ -23,3 +23,23 @@ fn the_aged_report_opens_its_own_options_window() {
         .window_titles()
         .contains(&"Modify Report - Aged Receivables".to_string()));
 }
+
+#[test]
+fn the_aged_options_as_of_date_is_remembered_for_the_report() {
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("Accounts Receivable"));
+    shell.select_report_for_test("Accounts Receivable", "Aged Receivables");
+    shell.press_selector_options_for_test();
+    shell.set_aged_as_of_for_test("Nov 30, 2026");
+    shell.press_aged_options_ok_for_test();
+    assert_eq!(
+        shell
+            .setting_for_test("report.aged.receivable.as_of")
+            .as_deref(),
+        Some("2026-11-30")
+    );
+    assert!(shell
+        .window_titles()
+        .iter()
+        .all(|title| !title.starts_with("Modify Report")));
+}

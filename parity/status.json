@@ -8,7 +8,7 @@
   "status": "built"
  },
  "dialog:aged-report-options": {
-  "notes": "crates/figtree-app/src/aged_options.rs from captures p-218 and p-222",
+  "notes": "crates/figtree-app/src/aged_options.rs from captures p-218 and p-222; the as-of date and the credit-memo filter reach the report",
   "status": "built"
  },
  "dialog:archive-company": {
