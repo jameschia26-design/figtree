@@ -41,6 +41,15 @@ pub enum PayrollOption {
     InHouse,
 }
 
+pub const EXTRA_HEADING: &str = "Other Payroll Options";
+pub const EXTRA_INTRO: &str = "Did you know we also offer Direct Deposit and e-filing options?";
+pub const DIRECT_DEPOSIT: &str = "Direct Deposit";
+pub const DIRECT_DEPOSIT_NOTE: &str = "You can add direct deposit to any in-house solution to make paying your employees even easier. Our direct deposit solution seamlessly integrates with Figtree.";
+pub const ORDER_DIRECT_DEPOSIT: &str = "Order Direct Deposit online now";
+pub const E_FILING: &str = "E-filing (available only as a part of Figtree Select Payroll)";
+pub const E_FILING_NOTE: &str = "We will handle your payroll tax form filing and deposits for you. We will also file your company's IR8As to the tax authority. This will help speed up your tax form processing.";
+pub const ORDER_SELECT_PAYROLL: &str = "Order Figtree Select Payroll online now";
+pub const HOW_REGISTER: &str = "How do I register?";
 pub const SUB_HEADING: &str = "Payroll Options \u{2014} Do It Yourself In-House";
 pub const SUB_INTRO: &str =
     "Choose between our two different Do It Yourself In-House payroll options.";
@@ -198,6 +207,8 @@ pub struct Wizard {
     /// The Payroll Options step has a second page once In-House is chosen
     /// (capture p-394).
     pub options_detail: bool,
+    /// The third Payroll Options page, Direct Deposit and E-filing (p-395).
+    pub options_extra: bool,
     pub ordered_service: bool,
     /// The pay period the rates are checked against.
     pub period: (i32, u32),
@@ -225,12 +236,18 @@ impl Wizard {
             return;
         }
         self.error = None;
-        if self.step == 1 && !self.options_detail && self.settings.option == PayrollOption::InHouse
-        {
-            self.options_detail = true;
-            return;
+        if self.step == 1 && self.settings.option == PayrollOption::InHouse {
+            if !self.options_detail {
+                self.options_detail = true;
+                return;
+            }
+            if !self.options_extra {
+                self.options_extra = true;
+                return;
+            }
         }
         self.options_detail = false;
+        self.options_extra = false;
         if self.step + 1 < STEPS.len() {
             self.step += 1;
         }
@@ -239,9 +256,13 @@ impl Wizard {
     pub fn back(&mut self) {
         self.error = None;
         if self.step == 2 && self.settings.option == PayrollOption::InHouse {
-            // Company Information backs onto the In-House options page.
+            // Company Information backs onto the last options page.
             self.step = 1;
-            self.options_detail = true;
+            self.options_extra = true;
+            return;
+        }
+        if self.step == 1 && self.options_extra {
+            self.options_extra = false;
             return;
         }
         if self.step == 1 && self.options_detail {
@@ -323,6 +344,15 @@ pub fn draw_wizard(ui: &mut egui::Ui, wizard: &mut Wizard) {
                     .clicked()
                 {
                     wizard.step = index;
+                    wizard.options_detail = false;
+                    wizard.options_extra = false;
+                }
+                // The reference shows Pay Types as a child of Company
+                // Information (capture p-396).
+                if index == 2 && wizard.step == 2 {
+                    ui.indent("company-information-children", |ui| {
+                        let _ = ui.selectable_label(false, "Pay Types");
+                    });
                 }
             }
             },
@@ -345,6 +375,21 @@ pub fn draw_wizard(ui: &mut egui::Ui, wizard: &mut Wizard) {
                     }
                     ui.add_space(6.0);
                     ui.label("Click Next to begin setting up the payroll options for your company.");
+                }
+                1 if wizard.options_extra => {
+                    ui.heading(EXTRA_HEADING);
+                    ui.label(EXTRA_INTRO);
+                    ui.add_space(6.0);
+                    ui.label(DIRECT_DEPOSIT);
+                    let _ = ui.link(LEARN_MORE);
+                    ui.label(DIRECT_DEPOSIT_NOTE);
+                    let _ = ui.link(ORDER_DIRECT_DEPOSIT);
+                    ui.add_space(6.0);
+                    ui.label(E_FILING);
+                    let _ = ui.link(LEARN_MORE);
+                    ui.label(E_FILING_NOTE);
+                    let _ = ui.link(ORDER_SELECT_PAYROLL);
+                    let _ = ui.link(HOW_REGISTER);
                 }
                 1 if wizard.options_detail => {
                     ui.heading(SUB_HEADING);
@@ -407,22 +452,36 @@ pub fn draw_wizard(ui: &mut egui::Ui, wizard: &mut Wizard) {
                     ui.label(IN_HOUSE_CLOSING);
                 }
                 2 => {
-                    ui.label("Company Information");
+                    ui.heading("Company Information");
                     egui::Grid::new("company-info").show(ui, |ui| {
-                        ui.label("Company name");
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                            ui.label("Company name:");
+                        });
                         ui.label("(the open company)");
                         ui.end_row();
-                        ui.label("UEN");
-                        ui.add(egui::TextEdit::singleline(&mut wizard.settings.uen).desired_width(140.0));
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                            ui.label("* UEN:");
+                        });
+                        ui.add(
+                            egui::TextEdit::singleline(&mut wizard.settings.uen)
+                                .desired_width(140.0),
+                        );
+                        let _ = ui.link("What is this?");
                         ui.end_row();
-                        ui.label("CPF submission number");
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                            ui.label("CPF submission number:");
+                        });
                         ui.add(
                             egui::TextEdit::singleline(&mut wizard.settings.cpf_submission_no)
                                 .desired_width(140.0),
                         );
+                        let _ = ui.link("What is this?");
                         ui.end_row();
                     });
-                    ui.label("* = required field");
+                    ui.add_space(40.0);
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        ui.label("* = required field");
+                    });
                 }
                 3 => {
                     ui.label("Benefits");
@@ -476,15 +535,21 @@ mod tests {
         wizard.next();
         assert_eq!(wizard.step, 1);
         assert!(wizard.options_detail);
+        // The step has three pages: the choice, the In-House detail and the
+        // Direct Deposit/E-filing page.
+        wizard.next();
+        assert_eq!(wizard.step, 1);
+        assert!(wizard.options_extra);
         wizard.next();
         assert_eq!(wizard.step, 2);
-        assert!(!wizard.options_detail);
+        assert!(!wizard.options_detail && !wizard.options_extra);
         wizard.back();
         assert_eq!(wizard.step, 1);
-        assert!(wizard.options_detail);
+        assert!(wizard.options_extra);
         wizard.back();
-        assert_eq!(wizard.step, 1);
-        assert!(!wizard.options_detail);
+        assert!(!wizard.options_extra);
+        wizard.back();
+        assert_eq!(wizard.step, 0, "the first options page backs to Home");
     }
 
     #[test]
