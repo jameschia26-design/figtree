@@ -113,8 +113,9 @@ impl AssemblyForm {
             if component.per_build.thousandths() / 1000 <= 0 {
                 continue;
             }
-            let possible =
-                component.on_hand.thousandths() / 1000 / component.per_build.thousandths() / 1000;
+            let on_hand = component.on_hand.thousandths() / 1000;
+            let per_build = component.per_build.thousandths() / 1000;
+            let possible = on_hand / per_build;
             limit = limit.min(possible);
         }
         if limit == i64::MAX {
@@ -263,15 +264,16 @@ mod tests {
         let mut form = AssemblyForm::new();
         form.item_id = "ASM-1".into();
         form.qty = "2".into();
-        form.components = vec![component("PART-A", 1, 5), component("PART-B", 2, 3)];
+        form.components = vec![component("PART-A", 1, 5), component("PART-B", 2, 4)];
         assert_eq!(form.check(), Ok(()));
-        // Two assemblies need four of PART-B, and only three exist.
+        // Two assemblies need four of PART-B, and exactly four exist; three
+        // assemblies would need six.
         form.qty = "3".into();
         assert_eq!(
             form.check(),
             Err("There is not enough of PART-B in stock to build this assembly.".to_string())
         );
-        assert_eq!(form.buildable(), 1);
+        assert_eq!(form.buildable(), 2);
     }
 
     #[test]
