@@ -3202,3 +3202,140 @@ pub fn income_statement_budget_last_year(
         &sources,
     )
 }
+
+/// `<Standard> Working Trial Balance` (capture p-430): last year, this year,
+/// two adjustment columns, the ending balance and a reference.
+pub fn working_trial_balance(
+    company: &str,
+    as_of: &str,
+    chart: &Chart,
+    entries: &[JournalEntry],
+    year: i32,
+) -> Report {
+    let net_for = |period_year: i32| -> Nets {
+        let kept: Vec<JournalEntry> = entries
+            .iter()
+            .filter(|entry| entry.period.year.0 == period_year)
+            .cloned()
+            .collect();
+        chart_nets(chart, &kept)
+    };
+    let last = net_for(year - 1);
+    let current = net_for(year);
+    let mut columns = vec![Column {
+        title: String::new(),
+        width: 26,
+        align: Align::Left,
+        money: false,
+    }];
+    for (title, width) in [
+        ("Last FY Bal", 12),
+        ("Current Bal", 12),
+        ("Debit Adj", 10),
+        ("Credit Adj", 10),
+        ("End Bal", 12),
+        ("Reference", 12),
+    ] {
+        columns.push(Column {
+            title: title.to_string(),
+            width,
+            align: Align::Right,
+            money: !matches!(title, "Reference"),
+        });
+    }
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Working Trial Balance".into(),
+            format!("As of {as_of}"),
+        ],
+        columns,
+    );
+    report.titles.push(
+        "Filter Criteria includes: Report order is by ID. Report is printed with Accounts having Zero Amounts and in Detail Format."
+            .into(),
+    );
+    for (index, (number, description, kind, balance)) in current.iter().enumerate() {
+        if !kind.is_balance_sheet() {
+            continue;
+        }
+        let last_balance = last.get(index).map(|row| row.3).unwrap_or(Cents::ZERO);
+        report.row(vec![
+            Cell::text(format!("{number}  {description}")),
+            Cell::amount(last_balance),
+            Cell::amount(*balance),
+            Cell::text(""),
+            Cell::text(""),
+            Cell::amount(*balance),
+            Cell::text(""),
+        ]);
+    }
+    report
+}
+
+/// `<Standard> Budget` (capture p-429): one column per period end, income
+/// statement accounts only, and the reference's empty message when nothing is
+/// budgeted.
+pub fn budget_report(
+    company: &str,
+    chart: &Chart,
+    period: Period,
+    monthly_budget: &std::collections::BTreeMap<String, Cents>,
+) -> Report {
+    let mut columns = vec![Column {
+        title: String::new(),
+        width: 28,
+        align: Align::Left,
+        money: false,
+    }];
+    for month in 1..=12u8 {
+        columns.push(Column {
+            title: format!("{}/{}/{}", month, 31, period.year.0),
+            width: 10,
+            align: Align::Right,
+            money: true,
+        });
+    }
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Budget".into(),
+            "Budget Name:".into(),
+            format!(
+                "For the Period From Jan 1, {} to Dec 31, {}",
+                period.year.0, period.year.0
+            ),
+        ],
+        columns,
+    );
+    report.titles.push(
+        "Filter Criteria includes: 1) Types: Income Statement Accounts, Budget Description.".into(),
+    );
+    let mut any = false;
+    for account in chart.accounts() {
+        if matches!(
+            section(account.kind),
+            Section::Assets | Section::Liabilities | Section::Equity
+        ) {
+            continue;
+        }
+        let amount = monthly_budget
+            .get(&account.number)
+            .copied()
+            .unwrap_or(Cents::ZERO);
+        if amount.is_zero() {
+            continue;
+        }
+        any = true;
+        let mut cells = vec![Cell::text(format!(
+            "{}  {}",
+            account.number, account.description
+        ))];
+        cells.extend((0..12).map(|_| Cell::amount(amount)));
+        report.row(cells);
+    }
+    if !any {
+        report.note = Some("This report contains no data.".into());
+    }
+    report
+}

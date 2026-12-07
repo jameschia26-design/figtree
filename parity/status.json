@@ -1107,6 +1107,10 @@
   "notes": "capture p-423: beginning retained earnings, adjustments, net income, subtotal, dividends, ending retained earnings. Captured synthetic fixture values reproduced to the cent.",
   "status": "built"
  },
+ "report:General Ledger/Budget": {
+  "notes": "capture p-429: one column per period end, income statement accounts, 'Budget Name:' line and the reference's 'This report contains no data.' when nothing is budgeted.",
+  "status": "built"
+ },
  "report:General Ledger/Cash Account Register": {
   "notes": "spec/goldens/cash-account-register.json",
   "status": "built"
@@ -1125,6 +1129,10 @@
  },
  "report:General Ledger/General Ledger Trial Balance": {
   "notes": "spec/goldens/trial-balance.json reproduced to the cent; test in tests/report_selector.rs",
+  "status": "built"
+ },
+ "report:General Ledger/Working Trial Balance": {
+  "notes": "capture p-430: balance sheet accounts with last year, current balance, debit and credit adjustments, ending balance and reference; filter sentence above the table.",
   "status": "built"
  },
  "report:Inventory/Item List": {

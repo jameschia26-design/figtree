@@ -352,6 +352,8 @@ pub enum ReportKind {
     Income2BudgetPer,
     Income2BudgetYtd,
     IncomeBudgetPer,
+    WorkingTrialBalance,
+    BudgetReport,
     StatementChanges,
     CashFlow,
     GlAccountSummary,
@@ -405,6 +407,8 @@ impl ReportKind {
                 "Year to Date Income Statement Compared with Budget 1 and Budget 2"
             }
             Self::IncomeBudgetPer => "Period Income Statement Compared with Budget and Last Year",
+            Self::WorkingTrialBalance => "Working Trial Balance",
+            Self::BudgetReport => "Budget",
             Self::StatementChanges => "Statement of Changes in Financial Position",
             Self::CashFlow => "Cash Flow",
             Self::GlAccountSummary => "GL Account Summary",
@@ -454,6 +458,8 @@ impl ReportKind {
             "income/2 budget-per" => return Some(Self::Income2BudgetPer),
             "income/2 budget-ytd" => return Some(Self::Income2BudgetYtd),
             "income/budget-per" => return Some(Self::IncomeBudgetPer),
+            "working trial balance" => return Some(Self::WorkingTrialBalance),
+            "budget" => return Some(Self::BudgetReport),
             "stmnt changes" => return Some(Self::StatementChanges),
             "cash flow" => return Some(Self::CashFlow),
             "gl account summary" => return Some(Self::GlAccountSummary),
@@ -8215,6 +8221,15 @@ impl Shell {
                     &entries,
                     figtree_core::period::Period::new(year, month),
                     &yearly,
+                ))
+            }
+            ReportKind::WorkingTrialBalance => Ok(figtree_reports::working_trial_balance(
+                &company, as_of, &chart, &entries, year,
+            )),
+            ReportKind::BudgetReport => {
+                let (_, monthly) = self.budget_totals();
+                Ok(figtree_reports::budget_report(
+                    &company, &chart, period, &monthly,
                 ))
             }
             ReportKind::Income2Years => Ok(figtree_reports::income_statement_two_years(

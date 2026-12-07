@@ -1151,14 +1151,14 @@ report:Financial Statements/<Standard> Retained Earnings,report,vm,Financial Sta
 report:Financial Statements/<Standard> Stmnt Changes,report,vm,Financial Statements,<Standard> Stmnt Changes,spec,Statement of changes in financial position for the current period and year-to-da
 report:General Ledger/Account Variance,report,vm,General Ledger,Account Variance,spec,"Actual amount, budget amount, variance amount, and variance percent for the peri"
 report:General Ledger/Account Variance-Dual Budgets,report,vm,General Ledger,Account Variance-Dual Budgets,spec,"Actual amount, budget amount, variance amount, and variance percent for two budg"
-report:General Ledger/Budget,report,vm,General Ledger,Budget,spec,Budget amounts for the period and year-to-date.
+report:General Ledger/Budget,report,vm,General Ledger,Budget,built,"capture p-429: one column per period end, income statement accounts, 'Budget Name:' line and the reference's 'This report contains no data.' when nothing is budgeted."
 report:General Ledger/Cash Account Register,report,vm,General Ledger,Cash Account Register,built,spec/goldens/cash-account-register.json
 report:General Ledger/Chart of Accounts,report,vm,General Ledger,Chart of Accounts,built,spec/goldens/chart-of-accounts.json; reference account-type wording in kind_label
 report:General Ledger/General Journal,report,vm,General Ledger,General Journal,built,figtree_reports::journal_report with the general journal's own headings; rows from lib.rs general_journal_rows
 report:General Ledger/General Ledger,report,vm,General Ledger,General Ledger,built,spec/goldens/general-ledger-with-data.json; per-account beginning/ending balance structure still to fold into general_ledger
 report:General Ledger/General Ledger Trial Balance,report,vm,General Ledger,General Ledger Trial Balance,built,spec/goldens/trial-balance.json reproduced to the cent; test in tests/report_selector.rs
 report:General Ledger/Transaction Detail Report,report,vm,General Ledger,Transaction Detail Report,spec,All transactions matching your search criteria.
-report:General Ledger/Working Trial Balance,report,vm,General Ledger,Working Trial Balance,spec,Worksheet to make adjustments to account balances.
+report:General Ledger/Working Trial Balance,report,vm,General Ledger,Working Trial Balance,built,"capture p-430: balance sheet accounts with last year, current balance, debit and credit adjustments, ending balance and reference; filter sentence above the table."
 report:Accounts Receivable/Aged Receivables,report,vm,Accounts Receivable,Aged Receivables,built,spec/goldens/aged-receivables-with-invoice.json; aged_report_detail with stacked party headers
 report:Accounts Receivable/Cash Receipts Journal,report,vm,Accounts Receivable,Cash Receipts Journal,built,spec/goldens/cash-receipts-journal.json; Transaction Ref heading; needs receipt data to fill
 report:Accounts Receivable/Contact List,report,vm,Accounts Receivable,Contact List,built,"party_list from lists.rs; layout help-derived, columns and filter line recorded in spec/goldens/master-file-lists.json"

@@ -881,3 +881,47 @@ fn the_period_statement_compares_budget_and_last_year_with_percentages() {
         .unwrap();
     assert!(revenues.contains("-1,250.00"), "{revenues}");
 }
+
+/// Capture p-430: last year, this year, adjustments, ending balance, reference.
+#[test]
+fn the_working_trial_balance_prints_the_captured_columns() {
+    let report = figtree_reports::working_trial_balance(
+        "SYNTHETIC PARITY FIXTURE",
+        "Dec 31, 2026",
+        &fixture_chart(),
+        &fixture_entries(),
+        2026,
+    );
+    let page = report.render_text();
+    let header = page.lines.join("\n");
+    for title in [
+        "Last FY Bal",
+        "Current Bal",
+        "Debit Adj",
+        "Credit Adj",
+        "End Bal",
+        "Reference",
+    ] {
+        assert!(header.contains(title), "{title} missing:\n{header}");
+    }
+    assert!(header.contains("Cash on Hand"), "{header}");
+    assert!(
+        !header.contains("Professional Fees"),
+        "only balance sheet accounts print:\n{header}"
+    );
+}
+
+/// Capture p-429: the empty budget report prints its own message.
+#[test]
+fn the_budget_report_prints_the_no_data_message_when_nothing_is_budgeted() {
+    let report = figtree_reports::budget_report(
+        "SYNTHETIC PARITY FIXTURE",
+        &fixture_chart(),
+        Period::new(2026, 12),
+        &std::collections::BTreeMap::new(),
+    );
+    let page = report.render_text();
+    let text = page.lines.join("\n");
+    assert!(text.contains("This report contains no data."), "{text}");
+    assert!(text.contains("Budget Name:"), "{text}");
+}
