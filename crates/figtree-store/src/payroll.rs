@@ -21,6 +21,12 @@ pub struct Employee {
     pub residency: String,
     pub base_wage: Cents,
     pub active: bool,
+    /// `Chinese`, `Malay`, `Indian`, `Eurasian` or blank.
+    pub race: String,
+    /// `Muslim` or blank; religion outranks race for SHG.
+    pub religion: String,
+    /// `Auto`, `None`, `CDAC`, `SINDA`, `ECF` or `MBMF`.
+    pub shg_override: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -62,12 +68,14 @@ impl CompanyDb {
     pub fn save_employee(&mut self, employee: &Employee) -> Result<(), StoreError> {
         let tx = self.conn.transaction()?;
         tx.execute(
-            "INSERT INTO employee(id,code,name,birth_year,residency,base_wage,active)
-             VALUES(?1,?2,?3,?4,?5,?6,?7)
+            "INSERT INTO employee(id,code,name,birth_year,residency,base_wage,active,
+                                  race,religion,shg_override)
+             VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)
              ON CONFLICT(id) DO UPDATE SET
                code=excluded.code, name=excluded.name, birth_year=excluded.birth_year,
                residency=excluded.residency, base_wage=excluded.base_wage,
-               active=excluded.active",
+               active=excluded.active, race=excluded.race, religion=excluded.religion,
+               shg_override=excluded.shg_override",
             params![
                 employee.id.to_string(),
                 employee.code,
@@ -75,7 +83,10 @@ impl CompanyDb {
                 employee.birth_year,
                 employee.residency,
                 employee.base_wage.cents(),
-                employee.active as i64
+                employee.active as i64,
+                employee.race,
+                employee.religion,
+                employee.shg_override
             ],
         )?;
         audit(&tx, "save", "employee", &employee.code)?;
@@ -86,7 +97,8 @@ impl CompanyDb {
 
     pub fn employees(&self) -> Result<Vec<Employee>, StoreError> {
         let mut stmt = self.conn.prepare(
-            "SELECT id,code,name,birth_year,residency,base_wage,active FROM employee ORDER BY code",
+            "SELECT id,code,name,birth_year,residency,base_wage,active,race,religion,
+                    shg_override FROM employee ORDER BY code",
         )?;
         let rows = stmt.query_map([], |r| {
             Ok(Employee {
@@ -97,6 +109,9 @@ impl CompanyDb {
                 residency: r.get(4)?,
                 base_wage: Cents::from_cents(r.get(5)?),
                 active: r.get::<_, i64>(6)? != 0,
+                race: r.get(7)?,
+                religion: r.get(8)?,
+                shg_override: r.get(9)?,
             })
         })?;
         Ok(rows.collect::<Result<Vec<_>, _>>()?)

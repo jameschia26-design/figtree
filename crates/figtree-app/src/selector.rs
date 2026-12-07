@@ -329,6 +329,9 @@ pub const FORMS_TOOLBAR: [&str; 4] = ["Close", "Delete", "Copy", "Help"];
 /// Entries the reference greys when no report group is selected (p-368).
 pub const GROUP_ENTRIES_NEED_A_GROUP: [&str; 2] = ["Delete", "Group"];
 
+/// Entries the reference greys on the Report Groups list (capture p-385b).
+pub const GROUP_LIST_GREYED: [&str; 2] = ["Columns", "Fonts"];
+
 /// The Financial Statements list swaps Columns and Fonts for Design (p-378).
 pub const FINANCIAL_STATEMENTS_TOOLBAR: [&str; 11] = [
     "Close", "Delete", "Group", "Print", "Display", "Options", "Design", "Send To", "Styles",
@@ -343,6 +346,12 @@ pub const CRYSTAL_TOOLBAR: [&str; 10] = [
 /// What the reference says when the Crystal Reports list is opened (p-383).
 pub const CRYSTAL_NOTICE: &str = "If you have recently upgraded or added new reports you may need to update some of your Crystal reports. Click Verify Crystal Reports on the Select a Report window to see if any of your reports need to be updated. Depending on the number of reports, this process may take several minutes.";
 pub const CRYSTAL_VERIFY: &str = "Verify Crystal Reports";
+
+/// True when the reference greys this toolbar entry.
+pub fn entry_greyed(label: &str, group_list: bool) -> bool {
+    group_list
+        && (GROUP_ENTRIES_NEED_A_GROUP.contains(&label) || GROUP_LIST_GREYED.contains(&label))
+}
 
 /// The toolbar a report category carries.
 pub fn toolbar_for(category: &str) -> Vec<&'static str> {
@@ -380,10 +389,8 @@ pub fn draw(
             toolbar_for(&category)
         };
         for label in buttons {
-            let needs_group = !state.forms_tab
-                && GROUP_ENTRIES_NEED_A_GROUP.contains(&label)
-                && state.category_is_group_list(catalogue);
-            let _ = ui.add_enabled(!needs_group, egui::Button::new(label));
+            let group_list = !state.forms_tab && state.category_is_group_list(catalogue);
+            let _ = ui.add_enabled(!entry_greyed(label, group_list), egui::Button::new(label));
         }
     });
     if state.forms_tab {
@@ -457,6 +464,15 @@ pub fn draw(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_group_list_greys_columns_and_fonts() {
+        assert!(entry_greyed("Columns", true));
+        assert!(entry_greyed("Fonts", true));
+        assert!(entry_greyed("Delete", true));
+        assert!(!entry_greyed("Columns", false));
+        assert!(!entry_greyed("Print", true));
+    }
 
     const SPEC: &str = r#"{
       "categories": {

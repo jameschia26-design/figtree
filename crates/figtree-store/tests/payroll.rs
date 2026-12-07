@@ -17,6 +17,9 @@ fn employee(code: &str) -> Employee {
         residency: "SC".into(),
         base_wage: cents(300_000),
         active: true,
+        race: String::new(),
+        religion: String::new(),
+        shg_override: "Auto".into(),
     }
 }
 

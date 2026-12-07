@@ -64,6 +64,9 @@ fn employee(code: &str, wage: i64) -> Employee {
         residency: "SC".into(),
         base_wage: cents(wage),
         active: true,
+        race: String::new(),
+        religion: String::new(),
+        shg_override: "Auto".into(),
     }
 }
 
@@ -105,6 +108,52 @@ fn two_employees_get_a_payslip_each_and_one_balanced_journal() {
     let total = db.payroll_run_total("12/31/26").unwrap();
     assert_eq!(total.employees, 2);
     assert_eq!(total.gross, run.gross);
+}
+
+#[test]
+fn self_help_group_routing_comes_from_the_employee_record() {
+    let mut db = company();
+    let mut chinese = employee("E101", 480_000);
+    chinese.race = "Chinese".into();
+    let mut muslim = employee("E102", 200_000);
+    muslim.religion = "Muslim".into();
+    muslim.residency = "EP".into();
+    let mut opted_out = employee("E103", 480_000);
+    opted_out.race = "Chinese".into();
+    opted_out.shg_override = "None".into();
+    let employees = vec![chinese, muslim, opted_out];
+    for e in &employees {
+        db.save_employee(e).unwrap();
+    }
+    let accounts = payroll_run::payroll_accounts(&db.chart().unwrap());
+    let run = payroll_run::run_period(
+        &mut db,
+        &employees,
+        &accounts,
+        "12/31/26",
+        Period::new(2026, 12),
+        "PR-2026-12",
+    )
+    .expect("pay run");
+    let of = |code: &str| {
+        let id = employees
+            .iter()
+            .find(|employee| employee.code == code)
+            .expect("employee")
+            .id;
+        run.payslips
+            .iter()
+            .find(|slip| slip.employee_id == id)
+            .expect("slip")
+            .employee_shg
+    };
+    assert_eq!(of("E101"), cents(150), "Chinese citizen, CDAC band <= 5000");
+    assert_eq!(
+        of("E102"),
+        cents(450),
+        "Muslim EP holder, MBMF band <= 2000"
+    );
+    assert_eq!(of("E103"), cents(0), "the override beats the race");
 }
 
 #[test]

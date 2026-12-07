@@ -13,7 +13,7 @@ pub mod payroll;
 pub mod subledger;
 pub use subledger::{DocumentKind, DocumentRecord, ItemMove, MoveKind, PartyKind, PartyRecord};
 
-const SCHEMA_VERSION: i64 = 5;
+const SCHEMA_VERSION: i64 = 6;
 
 pub const MIGRATIONS: &[&str] = &[
     // v1
@@ -154,6 +154,11 @@ pub const MIGRATIONS: &[&str] = &[
      );",
     // v5: the reference prints an invoice or bill number on its aged reports
     "ALTER TABLE party_document ADD COLUMN number TEXT NOT NULL DEFAULT ''",
+    // v6: SHG routing needs the employee's race and religion, and any explicit
+    // fund choice the reference stores as an override.
+    "ALTER TABLE employee ADD COLUMN race TEXT NOT NULL DEFAULT '';
+     ALTER TABLE employee ADD COLUMN religion TEXT NOT NULL DEFAULT '';
+     ALTER TABLE employee ADD COLUMN shg_override TEXT NOT NULL DEFAULT '';",
 ];
 
 #[derive(Debug, thiserror::Error)]

@@ -47,6 +47,10 @@ pub struct EmployeeForm {
     /// Pay details: birth year, residency and the monthly base wage.
     pub birth_year: String,
     pub residency: String,
+    /// SHG routing: race, religion and any explicit fund choice.
+    pub race: String,
+    pub religion: String,
+    pub shg_override: String,
     pub base_wage: String,
     #[serde(skip)]
     pub tab: usize,
@@ -86,6 +90,9 @@ impl EmployeeForm {
             employee_type: "Regular".into(),
             birth_year: "1990".into(),
             residency: "SC".into(),
+            race: String::new(),
+            religion: String::new(),
+            shg_override: "Auto".into(),
             base_wage: "0.00".into(),
             tab: 0,
             save_requested: false,
@@ -132,6 +139,9 @@ impl EmployeeForm {
         self.inactive = !employee.active;
         self.birth_year = employee.birth_year.to_string();
         self.residency = employee.residency.clone();
+        self.race = employee.race.clone();
+        self.religion = employee.religion.clone();
+        self.shg_override = employee.shg_override.clone();
         self.base_wage = employee.base_wage.display();
     }
 
@@ -171,6 +181,13 @@ impl EmployeeForm {
             residency: self.residency.trim().to_uppercase(),
             base_wage,
             active: !self.inactive,
+            race: self.race.trim().to_string(),
+            religion: self.religion.trim().to_string(),
+            shg_override: if self.shg_override.trim().is_empty() {
+                "Auto".to_string()
+            } else {
+                self.shg_override.trim().to_string()
+            },
         })
     }
 
@@ -262,6 +279,8 @@ pub fn draw_employee(ui: &mut egui::Ui, form: &mut EmployeeForm) {
                     for (label, field) in [
                         ("Birth year", &mut form.birth_year),
                         ("Residency", &mut form.residency),
+                        ("Race", &mut form.race),
+                        ("Religion", &mut form.religion),
                         ("Base wage", &mut form.base_wage),
                     ] {
                         ui.label(label);
@@ -269,6 +288,18 @@ pub fn draw_employee(ui: &mut egui::Ui, form: &mut EmployeeForm) {
                         ui.end_row();
                     }
                 });
+            // The fund the reference lets you pick, or Auto to route by race
+            // and religion.
+            ui.horizontal(|ui| {
+                ui.label("SHG");
+                egui::ComboBox::from_id_salt("employee-shg")
+                    .selected_text(form.shg_override.clone())
+                    .show_ui(ui, |ui| {
+                        for choice in ["Auto", "None", "CDAC", "SINDA", "ECF", "MBMF"] {
+                            ui.selectable_value(&mut form.shg_override, choice.to_string(), choice);
+                        }
+                    });
+            });
         }
         _ => {
             ui.label(format!("The {} tab is not built yet.", TABS[form.tab]));

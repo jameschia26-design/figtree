@@ -8322,6 +8322,9 @@ fn demo_company() -> figtree_store::CompanyDb {
             residency: "SC".into(),
             base_wage: Cents::from_cents(wage),
             active: true,
+            race: String::new(),
+            religion: String::new(),
+            shg_override: "Auto".into(),
         })
         .expect("employee");
     }

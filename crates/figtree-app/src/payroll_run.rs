@@ -219,9 +219,9 @@ pub fn run_period(
             &EmployeePay {
                 residency: residency_of(&employee.residency),
                 birth_year: employee.birth_year,
-                race: String::new(),
-                religion: String::new(),
-                shg: ShgOverride::Auto,
+                race: employee.race.clone(),
+                religion: employee.religion.clone(),
+                shg: ShgOverride::parse(&employee.shg_override).unwrap_or(ShgOverride::Auto),
                 ow_wages: employee.base_wage,
                 aw_wages: Cents::ZERO,
                 ytd_ow_subject: Cents::ZERO,
