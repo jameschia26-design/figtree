@@ -1905,9 +1905,26 @@ impl Shell {
     /// and for tests.
     pub fn apply_payment_filter(&mut self, index: usize) {
         let bills = self.selectable_bills();
+        // The list starts on the company's first cash account, the way the
+        // reference fills the Cash Acct box on entry.
+        let cash = self
+            .db
+            .chart()
+            .ok()
+            .and_then(|chart| {
+                chart
+                    .accounts()
+                    .iter()
+                    .find(|account| account.kind == figtree_core::account::AccountType::Cash)
+                    .map(|account| account.number.clone())
+            })
+            .unwrap_or_default();
         let Body::SelectForPayment(window) = &mut self.windows[index].body else {
             return;
         };
+        if window.cash_account.is_empty() {
+            window.cash_account = cash;
+        }
         window.apply(bills);
         window.filter_open = false;
         self.status.message = format!("{} bills to pay", window.lines.len());

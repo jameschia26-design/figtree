@@ -1,0 +1,71 @@
+{
+ "source": "Select for Payment path captured from the offline reference",
+ "captures": [
+  "p-309-tasks-select-for-payment-submenu.png",
+  "p-310-select-for-payment-filter-paper-checks.png",
+  "p-311-select-for-payment-empty.png"
+ ],
+ "submenu": [
+  "Paper Checks...",
+  "Electronic Payments..."
+ ],
+ "filter_window": {
+  "title": "Select for Payment - Filter Selection",
+  "fields": [
+   "Check Date:",
+   "Invoices Due Before:",
+   "or Discounts Lost By:"
+  ],
+  "include invoices": [
+   "All Invoices",
+   "Only Invoices",
+   "days past Due Date",
+   "with balances over:"
+  ],
+  "include vendors": [
+   "All Vendors",
+   "From:",
+   "To:",
+   "Type Mask:"
+  ],
+  "checkbox": "Always Take Discounts regardless of due date",
+  "defaults": {
+   "Check Date": "Dec 6, 2026",
+   "Invoices Due Before": "Dec 6, 2026",
+   "or Discounts Lost By": "Dec 6, 2026",
+   "All Invoices": true,
+   "All Vendors": true
+  }
+ },
+ "list_window": {
+  "title": "Select For Payment",
+  "toolbar": [
+   "Close",
+   "Select",
+   "Print",
+   "All",
+   "Detail",
+   "Help"
+  ],
+  "row": [
+   "Check Date:",
+   "Cash Acct:",
+   "Discount Acct:",
+   "Sort By: Inv. Date"
+  ],
+  "banner": "These Invoices are: 1) For all Invoice amounts 2) For all Vendors 3) and Discounts expire on the discount date.",
+  "columns": [
+   "Inv. Date",
+   "Due Date",
+   "Vendor Name",
+   "Invoice#",
+   "Balance",
+   "Discount Amt",
+   "Pay Amount",
+   "Pay"
+  ],
+  "empty": "There are no outstanding invoices that meet the filter criteria.",
+  "captured_state": "no bills fell inside the filter, so the list is empty and the message is shown"
+ },
+ "posting": "choosing Select carries the ticked bills into Payments"
+}

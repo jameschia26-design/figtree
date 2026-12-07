@@ -30,7 +30,7 @@ pub const COLUMNS: [&str; 8] = [
     "Pay",
 ];
 
-pub const BANNER: &str = "These invoices are: 1) For all invoice amounts 2) For all Vendors 3) and Discounts expire on the discount date.";
+pub const BANNER: &str = "These Invoices are: 1) For all Invoice amounts 2) For all Vendors 3) and Discounts expire on the discount date.";
 
 pub const NO_MATCH: &str = "There are no outstanding invoices that meet the filter criteria.";
 
@@ -95,7 +95,7 @@ pub struct PayableLine {
     pub ticked: bool,
 }
 
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SelectForPaymentWindow {
     pub filter: PaymentFilter,
     pub lines: Vec<PayableLine>,
@@ -103,6 +103,26 @@ pub struct SelectForPaymentWindow {
     pub filter_open: bool,
     /// Set by the list's Select box, read by the shell.
     pub select_requested: bool,
+    /// The bank account the checks will come out of, and the account discounts
+    /// go to (capture p-310 shows both boxes empty on a fresh window).
+    pub cash_account: String,
+    pub discount_account: String,
+    pub sort_by: String,
+}
+
+impl Default for SelectForPaymentWindow {
+    fn default() -> Self {
+        Self {
+            filter: PaymentFilter::new(),
+            lines: Vec::new(),
+            message: None,
+            filter_open: true,
+            select_requested: false,
+            cash_account: String::new(),
+            discount_account: String::new(),
+            sort_by: "Inv. Date".to_string(),
+        }
+    }
 }
 
 impl SelectForPaymentWindow {
@@ -214,11 +234,11 @@ pub fn draw_payments(ui: &mut egui::Ui, window: &mut SelectForPaymentWindow) {
         ui.label("Check Date:");
         ui.text_edit_singleline(&mut window.filter.check_date);
         ui.label("Cash Acct:");
-        ui.label("");
+        ui.text_edit_singleline(&mut window.cash_account);
         ui.label("Discount Acct:");
-        ui.label("");
+        ui.text_edit_singleline(&mut window.discount_account);
         ui.label("Sort By:");
-        ui.label("Inv. Date");
+        ui.text_edit_singleline(&mut window.sort_by);
     });
     ui.label(BANNER);
     egui::Grid::new("payment-lines")
