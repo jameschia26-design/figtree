@@ -383,6 +383,16 @@ pub enum ReportKind {
     InventoryReorder,
     BuyerReport,
     ItemPriceList,
+    TimeTicketRegister,
+    ExpenseTicketRegister,
+    EmployeeTime,
+    TicketListingByCustomer,
+    TicketsRecordedBy,
+    TicketsUsedInInvoicing,
+    TicketsByItem,
+    PayrollTimeSheet,
+    ReimbursableExpense,
+    AgedTickets,
     EmployeeCompensation,
     VacationSick,
     ExceptionReport,
@@ -470,6 +480,16 @@ impl ReportKind {
             Self::InventoryReorder => "Inventory Reorder Worksheet",
             Self::BuyerReport => "Buyer Report",
             Self::ItemPriceList => "Item Price List",
+            Self::TimeTicketRegister => "Time Ticket Register",
+            Self::ExpenseTicketRegister => "Expense Ticket Register",
+            Self::EmployeeTime => "Employee Time",
+            Self::TicketListingByCustomer => "Ticket Listing by Customer",
+            Self::TicketsRecordedBy => "Tickets Recorded By",
+            Self::TicketsUsedInInvoicing => "Tickets Used in Sales Invoicing",
+            Self::TicketsByItem => "Tickets by Item ID",
+            Self::PayrollTimeSheet => "Payroll Time Sheet",
+            Self::ReimbursableExpense => "Reimbursable Employee Expense",
+            Self::AgedTickets => "Aged Tickets",
             Self::EmployeeCompensation => "Employee Compensation Report",
             Self::VacationSick => "Vacation and Sick Time Report",
             Self::ExceptionReport => "Exception Report",
@@ -553,6 +573,16 @@ impl ReportKind {
             "inventory reorder worksheet" => return Some(Self::InventoryReorder),
             "buyer report" => return Some(Self::BuyerReport),
             "item price list" => return Some(Self::ItemPriceList),
+            "time ticket register" => return Some(Self::TimeTicketRegister),
+            "expense ticket register" => return Some(Self::ExpenseTicketRegister),
+            "employee time" => return Some(Self::EmployeeTime),
+            "ticket listing by customer" => return Some(Self::TicketListingByCustomer),
+            "tickets recorded by" => return Some(Self::TicketsRecordedBy),
+            "tickets used in sales invoicing" => return Some(Self::TicketsUsedInInvoicing),
+            "tickets by item id" => return Some(Self::TicketsByItem),
+            "payroll time sheet" => return Some(Self::PayrollTimeSheet),
+            "reimbursable employee expense" => return Some(Self::ReimbursableExpense),
+            "aged tickets" => return Some(Self::AgedTickets),
             "employee compensation report" => return Some(Self::EmployeeCompensation),
             "vacation and sick time report" => return Some(Self::VacationSick),
             "exception report" => return Some(Self::ExceptionReport),
@@ -4821,6 +4851,62 @@ impl Shell {
     }
 
     /// How many tickets have been saved, for tests.
+    /// Saves one ticket of either kind straight into the book, for tests.
+    #[allow(clippy::too_many_arguments)]
+    pub fn save_ticket_for_test(
+        &mut self,
+        time: bool,
+        employee: &str,
+        customer: &str,
+        item: &str,
+        date: &str,
+        duration: &str,
+        amount: &str,
+        status: usize,
+    ) -> String {
+        let mut book = time_expense::TicketBook::load(&self.db);
+        let mut ticket = time_expense::Ticket::new(
+            if time {
+                time_expense::Kind::Time
+            } else {
+                time_expense::Kind::Expense
+            },
+            &book.next_number(),
+        );
+        ticket.employee_id = employee.to_string();
+        ticket.employee_name = employee.to_string();
+        ticket.customer_id = customer.to_string();
+        ticket.customer_name = customer.to_string();
+        ticket.item = item.to_string();
+        ticket.date = date.to_string();
+        ticket.duration = duration.to_string();
+        ticket.unit_duration = duration.to_string();
+        ticket.billing_status = status;
+        let cents = figtree_core::money::Cents::from_str_amount(amount)
+            .map(|money| money.cents())
+            .unwrap_or_default();
+        // The book recomputes the amount from the rate and the duration.
+        ticket.billing_rate = match (time, ticket.hours()) {
+            (true, hours) if hours > 0.0 => format!("{:.2}", cents as f64 / 100.0 / hours),
+            _ => "0.00".to_string(),
+        };
+        ticket.quantity = "1.00".to_string();
+        ticket.unit_price = format!("{:.2}", cents as f64 / 100.0);
+        let saved = match book.save(ticket) {
+            Ok(number) => number,
+            Err(message) => return message,
+        };
+        if let Err(message) = book.store(&self.db) {
+            return message;
+        }
+        saved
+    }
+
+    /// How many tickets the book holds, for tests.
+    pub fn ticket_count_for_test(&self) -> usize {
+        time_expense::TicketBook::load(&self.db).tickets.len()
+    }
+
     pub fn deposit_tickets_for_test(&self) -> usize {
         self.db
             .setting("deposits")
@@ -8479,6 +8565,106 @@ impl Shell {
                     year,
                     &monthly,
                 ))
+            }
+            ReportKind::TimeTicketRegister
+            | ReportKind::ExpenseTicketRegister
+            | ReportKind::EmployeeTime
+            | ReportKind::TicketListingByCustomer
+            | ReportKind::TicketsRecordedBy
+            | ReportKind::TicketsUsedInInvoicing
+            | ReportKind::TicketsByItem
+            | ReportKind::PayrollTimeSheet
+            | ReportKind::ReimbursableExpense
+            | ReportKind::AgedTickets => {
+                let book = time_expense::TicketBook::load(&self.db);
+                let in_period = |date: &str| -> bool {
+                    figtree_core::arap::Date::parse(date)
+                        .map(|date| date.year == year && date.month == month)
+                        .unwrap_or(false)
+                };
+                let period_report = !matches!(
+                    kind,
+                    ReportKind::PayrollTimeSheet | ReportKind::AgedTickets
+                );
+                let rows: Vec<figtree_reports::tickets::TicketRow> = book
+                    .tickets
+                    .iter()
+                    .filter(|ticket| !period_report || in_period(&ticket.date))
+                    .map(|ticket| figtree_reports::tickets::TicketRow {
+                        number: ticket.number.clone(),
+                        date: ticket.date.clone(),
+                        kind: match ticket.kind {
+                            time_expense::Kind::Time => "Time".into(),
+                            time_expense::Kind::Expense => "Expense".into(),
+                        },
+                        recorded_by_id: ticket.employee_id.clone(),
+                        recorded_by_name: ticket.employee_name.clone(),
+                        employee_id: ticket.employee_id.clone(),
+                        employee_name: ticket.employee_name.clone(),
+                        employee_or_vendor: ticket.employee_name.clone(),
+                        customer_id: ticket.customer_id.clone(),
+                        customer_name: ticket.customer_name.clone(),
+                        item: ticket.item.clone(),
+                        item_name: ticket.item_name.clone(),
+                        invoice_number: String::new(),
+                        billing_status: time_expense::BILLING_STATUSES
+                            .get(ticket.billing_status)
+                            .copied()
+                            .unwrap_or_default()
+                            .to_string(),
+                        unit_duration: ticket.unit_duration.clone(),
+                        billing_amount: ticket.billing_amount,
+                        reimbursable: ticket.reimbursable,
+                        applied_to_invoice: ticket.applied_to_invoice,
+                        applied_to_payroll: ticket.applied_to_payroll,
+                        pay_method: String::new(),
+                        pay_frequency: String::new(),
+                    })
+                    .collect();
+                Ok(match kind {
+                    ReportKind::TimeTicketRegister => {
+                        figtree_reports::tickets::time_ticket_register(&company, &for_period, &rows)
+                    }
+                    ReportKind::ExpenseTicketRegister => {
+                        figtree_reports::tickets::expense_ticket_register(
+                            &company,
+                            &for_period,
+                            &rows,
+                        )
+                    }
+                    ReportKind::EmployeeTime => {
+                        figtree_reports::tickets::employee_time(&company, &for_period, &rows)
+                    }
+                    ReportKind::TicketListingByCustomer => {
+                        figtree_reports::tickets::ticket_listing_by_customer(
+                            &company,
+                            &for_period,
+                            &rows,
+                        )
+                    }
+                    ReportKind::TicketsRecordedBy => {
+                        figtree_reports::tickets::tickets_recorded_by(&company, &for_period, &rows)
+                    }
+                    ReportKind::TicketsUsedInInvoicing => {
+                        figtree_reports::tickets::tickets_used_in_invoicing(
+                            &company,
+                            &for_period,
+                            &rows,
+                        )
+                    }
+                    ReportKind::TicketsByItem => {
+                        figtree_reports::tickets::tickets_by_item(&company, &for_period, &rows)
+                    }
+                    ReportKind::PayrollTimeSheet => {
+                        figtree_reports::tickets::payroll_time_sheet(&company, as_of, &rows)
+                    }
+                    ReportKind::ReimbursableExpense => figtree_reports::tickets::reimbursable_employee_expense(
+                        &company,
+                        &for_period,
+                        &rows,
+                    ),
+                    _ => figtree_reports::tickets::aged_tickets(&company, as_of, &rows),
+                })
             }
             ReportKind::BuyerReport | ReportKind::ItemPriceList => {
                 let items = self.db.items().unwrap_or_default();

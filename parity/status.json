@@ -1319,6 +1319,46 @@
   "notes": "capture p-477: the same layout on a year-to-date basis.",
   "status": "built"
  },
+ "report:Time/Expense Reports/Aged Tickets": {
+  "notes": "capture p-497: tickets aged into 0-30, 31-60, 61-90 and over 90 days by billing amount, with the totals columns.",
+  "status": "built"
+ },
+ "report:Time/Expense Reports/Employee Time": {
+  "notes": "capture p-498: employee, billing status, unit duration and billing amount, summarised by billing status.",
+  "status": "built"
+ },
+ "report:Time/Expense Reports/Expense Ticket Register": {
+  "notes": "capture p-499: expense tickets only, by ticket number, with the no-data message.",
+  "status": "built"
+ },
+ "report:Time/Expense Reports/Payroll Time Sheet": {
+  "notes": "capture p-500: employee, pay method and frequency, ticket, PR-used flag, unit duration and total.",
+  "status": "built"
+ },
+ "report:Time/Expense Reports/Reimbursable Employee Expense": {
+  "notes": "capture p-501: reimbursable tickets by employee, with the AR-used flag, customer, item, billing amount and total.",
+  "status": "built"
+ },
+ "report:Time/Expense Reports/Ticket Listing by Customer": {
+  "notes": "capture p-502: customer, item and billing amount, summarised by item.",
+  "status": "built"
+ },
+ "report:Time/Expense Reports/Tickets Recorded By": {
+  "notes": "capture p-503: who recorded each ticket, with employee or vendor, ticket date, type, item and amount.",
+  "status": "built"
+ },
+ "report:Time/Expense Reports/Tickets Used in Sales Invoicing": {
+  "notes": "capture p-504: only tickets applied to an invoice, with the invoice number; the invoice number is not carried on the ticket yet, so it prints blank until invoicing links back.",
+  "status": "built"
+ },
+ "report:Time/Expense Reports/Tickets by Item ID": {
+  "notes": "capture p-505: item, ticket number and date, recorder, unit duration, billing amount and total billing.",
+  "status": "built"
+ },
+ "report:Time/Expense Reports/Time Ticket Register": {
+  "notes": "capture p-506: time tickets only, by ticket number, with the no-data message.",
+  "status": "built"
+ },
  "screen:customer-defaults": {
   "notes": "window built from the capture with the same tabs and starting values; see spec/behaviour/observed.json",
   "status": "built"

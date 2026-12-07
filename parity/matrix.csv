@@ -1222,16 +1222,16 @@ report:Account Reconciliation/Bank Deposit Report,report,vm,Account Reconciliati
 report:Account Reconciliation/Deposits in Transit,report,vm,Account Reconciliation,Deposits in Transit,spec,Deposits that have not yet cleared the bank.
 report:Account Reconciliation/Other Outstanding Items,report,vm,Account Reconciliation,Other Outstanding Items,spec,Miscellaneous transactions (other than deposits or checks) that have not yet cle
 report:Account Reconciliation/Outstanding Checks,report,vm,Account Reconciliation,Outstanding Checks,spec,Checks that have not yet cleared the bank.
-report:Time/Expense Reports/Aged Tickets,report,vm,Time/Expense Reports,Aged Tickets,spec,Aging status of unbilled time and expense tickets.
-report:Time/Expense Reports/Employee Time,report,vm,Time/Expense Reports,Employee Time,spec,Time tickets and their billing status.
-report:Time/Expense Reports/Expense Ticket Register,report,vm,Time/Expense Reports,Expense Ticket Register,spec,"Expense ticket information, including ticket number, date, who recorded the tick"
-report:Time/Expense Reports/Payroll Time Sheet,report,vm,Time/Expense Reports,Payroll Time Sheet,spec,Time tickets for a specified pay period.
-report:Time/Expense Reports/Reimbursable Employee Expense,report,vm,Time/Expense Reports,Reimbursable Employee Expense,spec,Expense tickets that are reimbursable to an employee.
-report:Time/Expense Reports/Ticket Listing by Customer,report,vm,Time/Expense Reports,Ticket Listing by Customer,spec,Work performed and billing amount by customer.
-report:Time/Expense Reports/Tickets Recorded By,report,vm,Time/Expense Reports,Tickets Recorded By,spec,"Tickets by each employee and vendor, including ticket number and date, type of t"
+report:Time/Expense Reports/Aged Tickets,report,vm,Time/Expense Reports,Aged Tickets,built,"capture p-497: tickets aged into 0-30, 31-60, 61-90 and over 90 days by billing amount, with the totals columns."
+report:Time/Expense Reports/Employee Time,report,vm,Time/Expense Reports,Employee Time,built,"capture p-498: employee, billing status, unit duration and billing amount, summarised by billing status."
+report:Time/Expense Reports/Expense Ticket Register,report,vm,Time/Expense Reports,Expense Ticket Register,built,"capture p-499: expense tickets only, by ticket number, with the no-data message."
+report:Time/Expense Reports/Payroll Time Sheet,report,vm,Time/Expense Reports,Payroll Time Sheet,built,"capture p-500: employee, pay method and frequency, ticket, PR-used flag, unit duration and total."
+report:Time/Expense Reports/Reimbursable Employee Expense,report,vm,Time/Expense Reports,Reimbursable Employee Expense,built,"capture p-501: reimbursable tickets by employee, with the AR-used flag, customer, item, billing amount and total."
+report:Time/Expense Reports/Ticket Listing by Customer,report,vm,Time/Expense Reports,Ticket Listing by Customer,built,"capture p-502: customer, item and billing amount, summarised by item."
+report:Time/Expense Reports/Tickets Recorded By,report,vm,Time/Expense Reports,Tickets Recorded By,built,"capture p-503: who recorded each ticket, with employee or vendor, ticket date, type, item and amount."
 report:Time/Expense Reports/Tickets Used in Invoicing,report,vm,Time/Expense Reports,Tickets Used in Invoicing,spec,Tickets billed to customers (applied to a sales invoice).
-report:Time/Expense Reports/Tickets by Item ID,report,vm,Time/Expense Reports,Tickets by Item ID,spec,"Tickets summarized by Item ID, or all tickets that reference each item."
-report:Time/Expense Reports/Time Ticket Register,report,vm,Time/Expense Reports,Time Ticket Register,spec,"Time ticket information including ticket number, date, who recorded the ticket, "
+report:Time/Expense Reports/Tickets by Item ID,report,vm,Time/Expense Reports,Tickets by Item ID,built,"capture p-505: item, ticket number and date, recorder, unit duration, billing amount and total billing."
+report:Time/Expense Reports/Time Ticket Register,report,vm,Time/Expense Reports,Time Ticket Register,built,"capture p-506: time tickets only, by ticket number, with the no-data message."
 report:Company Reports/Audit Trail Report,report,vm,Company Reports,Audit Trail Report,built,"figtree_reports::audit_trail from capture p-48, fed by the store's audit_rows; date and time come from the audit stamp"
 report:Company Reports/Find Transactions Report,report,vm,Company Reports,Find Transactions Report,spec,Find transactions based on search criteria that you provide.
 report:Inventory/Assemblies Adjustment Journal,report,vm,Inventory,Assemblies Adjustment Journal,spec,General ledger transactions generated when assemblies were built or unbuilt.

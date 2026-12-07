@@ -14,6 +14,7 @@ use serde::Deserialize;
 pub mod daily;
 pub mod lists;
 pub mod review;
+pub mod tickets;
 
 #[derive(Debug, Clone, Deserialize)]
 pub struct ViewField {
