@@ -8,7 +8,9 @@
  },
  "dlg:pawlegacy.dll:180": {
   "capture": "p-272-report-styles.png",
-  "defaults": true
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-547-report-styles-blank-name-saved.png"
  },
  "dlg:pawlegacy.dll:2437": {
   "capture": "p-358-archive-company.png",
@@ -30,7 +32,9 @@
  },
  "dlg:pawlegacy.dll:410": {
   "capture": "p-270-select-for-payment.png",
-  "defaults": true
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-542-select-for-payment-no-invoices.png"
  },
  "dlg:pawlegacy.dll:415": {
   "capture": "p-34-action-items.png",
@@ -69,7 +73,9 @@
  },
  "dlg:pawlegacy.dll:859": {
   "capture": "p-206-account-register.png",
-  "defaults": true
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-543-account-register-date-required.png"
  },
  "dlg:pawlegacy.dll:861": {
   "capture": "p-261-find-transactions.png",
@@ -84,7 +90,9 @@
  },
  "dlg:sppeachw.dll:180": {
   "capture": "p-272-report-styles.png",
-  "defaults": true
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-547-report-styles-blank-name-saved.png"
  },
  "dlg:sppeachw.dll:2437": {
   "capture": "p-358-archive-company.png",
@@ -106,7 +114,9 @@
  },
  "dlg:sppeachw.dll:410": {
   "capture": "p-270-select-for-payment.png",
-  "defaults": true
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-542-select-for-payment-no-invoices.png"
  },
  "dlg:sppeachw.dll:415": {
   "capture": "p-34-action-items.png",
@@ -137,7 +147,9 @@
  },
  "dlg:sppeachw.dll:859": {
   "capture": "p-206-account-register.png",
-  "defaults": true
+  "defaults": true,
+  "validation": true,
+  "validation_capture": "p-543-account-register-date-required.png"
  },
  "dlg:sppeachw.dll:861": {
   "capture": "p-261-find-transactions.png",

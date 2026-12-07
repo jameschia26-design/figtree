@@ -54,6 +54,24 @@
    "note": "raised by Save on Maintain Inventory Items when Item Class is blank; buttons OK and Help",
    "source": "capture p-534-item-class-required.png",
    "text": "A valid Item Class must be selected before continuing."
+  },
+  {
+   "kind": "information",
+   "note": "Select For Payment: no invoice matches the filter, raised when Select is pressed",
+   "source": "capture p-542-select-for-payment-no-invoices.png",
+   "text": "There are no outstanding invoices that meet the filter criteria."
+  },
+  {
+   "kind": "error",
+   "note": "Account Register: the new transaction row has no date",
+   "source": "capture p-543-account-register-date-required.png",
+   "text": "You must enter a date."
+  },
+  {
+   "kind": "error",
+   "note": "Account Register: the new transaction row has a date but no GL account",
+   "source": "capture p-544-account-register-gl-account-required.png",
+   "text": "You must enter a GL account."
   }
  ]
 }

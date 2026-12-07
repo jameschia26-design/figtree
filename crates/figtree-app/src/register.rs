@@ -41,18 +41,18 @@ impl RegisterDraft {
         account: &str,
         period: figtree_core::period::Period,
     ) -> Result<figtree_core::journal::JournalEntry, String> {
+        // Captured order (p-543, p-544): the date is asked for first, then the
+        // GL account, and only then the amount.
+        let date = figtree_core::arap::Date::parse(self.date.trim())
+            .map_err(|_| "You must enter a date.".to_string())?;
         if self.offset_account.trim().is_empty() {
-            return Err(
-                "You must enter a value in the Account field before continuing.".to_string(),
-            );
+            return Err("You must enter a GL account.".to_string());
         }
         let amount = Cents::from_str_amount(self.amount.trim())
             .map_err(|_| "The amount is not a valid amount.".to_string())?;
         if amount <= Cents::ZERO {
             return Err("The amount must be more than zero.".to_string());
         }
-        let date = figtree_core::arap::Date::parse(self.date.trim())
-            .map_err(|_| "Invalid date".to_string())?;
         let row = if self.payment {
             figtree_core::journal::JournalRow::credit(account, &self.memo, amount)
         } else {
