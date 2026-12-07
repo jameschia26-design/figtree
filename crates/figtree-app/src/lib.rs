@@ -8029,7 +8029,7 @@ impl Shell {
                 .iter()
                 .filter(|d| d.document.party == party.party.id)
                 .collect();
-            mine.sort_by(|a, b| a.document.date.cmp(&b.document.date));
+            mine.sort_by_key(|document| document.document.date);
             if mine.is_empty() {
                 rows.push(figtree_reports::lists::ManagementRow {
                     id: id.clone(),
@@ -8075,7 +8075,7 @@ impl Shell {
                 .iter()
                 .filter(|d| d.document.party == party.party.id)
                 .collect();
-            mine.sort_by(|a, b| a.document.date.cmp(&b.document.date));
+            mine.sort_by_key(|document| document.document.date);
             for document in mine {
                 rows.push(figtree_reports::lists::HistoryRow {
                     id: id.clone(),
