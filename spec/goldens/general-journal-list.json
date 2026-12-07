@@ -1,0 +1,17 @@
+{
+ "source": "Lists > General Journal Entries; the entry is in the captured Lists menu, the window itself is not captured yet",
+ "capture": "spec/menus/app.json (Lists)",
+ "title": "General Journal Entries",
+ "columns": [
+  "Date",
+  "Reference",
+  "Description",
+  "Amount",
+  "Source"
+ ],
+ "empty": "There are no general journal entries for this company.",
+ "help_derived": [
+  "the window's column set and layout, which have not been photographed; the columns follow the journal register the reference prints"
+ ],
+ "posting": "none"
+}

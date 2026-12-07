@@ -27,6 +27,7 @@ pub mod invoice;
 pub mod item_prices;
 pub mod job_costs;
 pub mod jobs;
+pub mod journal_list;
 pub mod orders;
 pub mod party_defaults;
 pub mod payroll_formulas;
@@ -257,6 +258,7 @@ enum Body {
     Backup(Box<backup::BackupWindow>),
     ImportExport(Box<import_export::ImportExport>),
     AutoBackup(Box<auto_backup::AutoBackup>),
+    JournalList(Box<journal_list::JournalList>),
     CostCodes(Box<job_costs::CostCodesWindow>),
 }
 
@@ -877,6 +879,7 @@ impl Shell {
                     Body::Backup(window) => backup::draw_backup(ui, window),
                     Body::ImportExport(window) => import_export::draw_import_export(ui, window),
                     Body::AutoBackup(window) => auto_backup::draw_auto_backup(ui, window),
+                    Body::JournalList(list) => journal_list::draw_journal_list(ui, list),
                     Body::CostCodes(window) => job_costs::draw_cost_codes(ui, window),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
@@ -4942,6 +4945,18 @@ impl Shell {
                 self.windows.push(OpenWindow {
                     title: title.clone(),
                     body: Body::ImportExport(Box::default()),
+                    open: true,
+                });
+            }
+            self.status.message = title;
+            return;
+        }
+        if plain == "General Journal Entries" {
+            let title = journal_list::TITLE.to_string();
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                self.windows.push(OpenWindow {
+                    title: title.clone(),
+                    body: Body::JournalList(Box::new(journal_list::JournalList::load(&self.db))),
                     open: true,
                 });
             }

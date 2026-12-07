@@ -627,6 +627,10 @@
   "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
   "status": "built"
  },
+ "list:general-journal-entries": {
+  "notes": "crates/figtree-app/src/journal_list.rs; layout help-derived until captured",
+  "status": "built"
+ },
  "menu:Maintain/Budgets...": {
   "notes": "crates/figtree-app/src/budgets.rs; the Maintain Budgets window opens from this item",
   "status": "built"
