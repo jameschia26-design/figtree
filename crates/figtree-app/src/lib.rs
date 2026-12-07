@@ -4,6 +4,7 @@
 //! `spec/screens/*.json`, list columns from `spec/views.json` and window layout
 //! from `spec/dialogs.json`. Nothing here is hand-written where a spec exists.
 pub mod action_items;
+pub mod assemblies;
 pub mod budgets;
 pub mod change_id;
 pub mod change_period;
@@ -237,6 +238,7 @@ enum Body {
     TicketList(Box<time_expense::TicketList>),
     FinanceCharge(Box<finance_charges::FinanceChargeForm>),
     VoidChecks(Box<void_checks::VoidChecksForm>),
+    Assemblies(Box<assemblies::AssemblyForm>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -840,6 +842,7 @@ impl Shell {
                     Body::TicketList(list) => time_expense::draw_ticket_list(ui, list),
                     Body::FinanceCharge(form) => finance_charges::draw_finance_charges(ui, form),
                     Body::VoidChecks(form) => void_checks::draw_void_checks(ui, form),
+                    Body::Assemblies(form) => assemblies::draw_assemblies(ui, form),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
                             select_for_payment::draw_filter(ui, &mut window.filter);
@@ -1652,6 +1655,13 @@ impl Shell {
             Body::GlDefaults(defaults) => defaults.save_requested,
             _ => false,
         });
+        let build_request = self.windows.iter().position(|window| match &window.body {
+            Body::Assemblies(form) => form.save_requested,
+            _ => false,
+        });
+        if let Some(index) = build_request {
+            self.save_assembly(index);
+        }
         let void_request = self.windows.iter().position(|window| match &window.body {
             Body::VoidChecks(form) => form.void_requested,
             _ => false,
@@ -2053,6 +2063,51 @@ impl Shell {
             }
         }
         String::new()
+    }
+
+    /// Checks the build and keeps it in the company's settings. The stock moves
+    /// themselves land once the build is posted; the window refuses a build the
+    /// components cannot cover.
+    pub fn save_assembly(&mut self, index: usize) {
+        let message = match &mut self.windows[index].body {
+            Body::Assemblies(form) => {
+                form.save_requested = false;
+                match form.check() {
+                    Ok(()) => {
+                        let key = format!("assembly.build.{}", form.item_id.trim());
+                        let text = serde_json::to_string(&form.action).unwrap_or_default();
+                        let saved = self.db.set_setting(&key, &text).err();
+                        saved.map(|error| error.to_string())
+                    }
+                    Err(refusal) => Some(refusal),
+                }
+            }
+            _ => None,
+        };
+        if let Body::Assemblies(form) = &mut self.windows[index].body {
+            form.message = message;
+        }
+    }
+
+    /// Types a build into the open window and saves it, for tests.
+    pub fn build_assembly_for_test(&mut self, item: &str, qty: &str) -> String {
+        let index = self
+            .windows
+            .iter()
+            .position(|window| matches!(&window.body, Body::Assemblies(_)));
+        let Some(index) = index else {
+            return "no window".to_string();
+        };
+        if let Body::Assemblies(form) = &mut self.windows[index].body {
+            form.item_id = item.to_string();
+            form.qty = qty.to_string();
+            form.save_requested = true;
+        }
+        self.save_assembly(index);
+        match &self.windows[index].body {
+            Body::Assemblies(form) => form.message.clone().unwrap_or_default(),
+            _ => "no window".to_string(),
+        }
     }
 
     /// Voids the picked check by writing its reversal.
@@ -4319,6 +4374,18 @@ impl Shell {
                 open: true,
             });
             self.status.message = "Time Ticket Weekly Timesheet".to_string();
+            return;
+        }
+        if plain == "Assemblies" || plain == "Assemblies..." {
+            let title = assemblies::TITLE.to_string();
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                self.windows.push(OpenWindow {
+                    title: title.clone(),
+                    body: Body::Assemblies(Box::default()),
+                    open: true,
+                });
+            }
+            self.status.message = title;
             return;
         }
         if plain == "Void Checks" {

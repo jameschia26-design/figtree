@@ -490,5 +490,9 @@
  "dlg:sppeachw.dll:186": {
   "status": "built",
   "notes": "crates/figtree-app/src/finance_charges.rs from capture p-320"
+ },
+ "dlg:sppeachw.dll:196": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/assemblies.rs from capture p-322"
  }
 }

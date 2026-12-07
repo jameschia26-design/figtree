@@ -1,0 +1,304 @@
+//! Build/Unbuild Assemblies.
+//!
+//! Capture p-322. An assembly is an item built from other items: the window
+//! names the assembly, how many to build or unbuild, and lists the components
+//! with how many are required against how many are on hand.
+
+use figtree_core::arap::Date;
+use figtree_core::inventory::Qty;
+use serde::{Deserialize, Serialize};
+
+pub const TITLE: &str = "Build/Unbuild Assemblies";
+
+/// Whole units of an item, the way the build window counts them.
+fn whole_qty(units: i64) -> Qty {
+    Qty::from_thousandths(units * 1000)
+}
+pub const TOOLBAR: [&str; 8] = [
+    "Close",
+    "New",
+    "Open",
+    "Save",
+    "Delete",
+    "Serial No",
+    "Reports",
+    "Help",
+];
+pub const COLUMNS: [&str; 4] = ["Item ID", "Description", "Qty Required", "Qty on Hand"];
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Action {
+    Build,
+    Unbuild,
+}
+
+impl Action {
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::Build => "Build",
+            Self::Unbuild => "Unbuild",
+        }
+    }
+}
+
+/// One part of an assembly, with how many are wanted and how many exist.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Component {
+    pub item: String,
+    pub description: String,
+    /// How many go into one assembly.
+    pub per_build: Qty,
+    pub on_hand: Qty,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AssemblyForm {
+    pub item_id: String,
+    pub description: String,
+    pub date: String,
+    pub action: Action,
+    pub reference: String,
+    pub qty: String,
+    pub qty_available: Qty,
+    pub qty_on_hand: Qty,
+    pub components: Vec<Component>,
+    pub supervisor: String,
+    pub reason: String,
+    pub save_requested: bool,
+    pub message: Option<String>,
+}
+
+impl Default for AssemblyForm {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl AssemblyForm {
+    pub fn new() -> Self {
+        Self {
+            item_id: String::new(),
+            description: String::new(),
+            date: Date::today().us_long(),
+            action: Action::Build,
+            reference: String::new(),
+            qty: "0.00".to_string(),
+            qty_available: Qty::ZERO,
+            qty_on_hand: Qty::ZERO,
+            components: Vec::new(),
+            supervisor: String::new(),
+            reason: String::new(),
+            save_requested: false,
+            message: None,
+        }
+    }
+
+    /// The quantity typed in the Qty box.
+    pub fn quantity(&self) -> Qty {
+        let whole: i64 = self
+            .qty
+            .trim()
+            .split('.')
+            .next()
+            .unwrap_or("0")
+            .parse()
+            .unwrap_or(0);
+        whole_qty(whole)
+    }
+
+    /// How many of an assembly the components on hand allow.
+    pub fn buildable(&self) -> i64 {
+        let mut limit = i64::MAX;
+        for component in &self.components {
+            if component.per_build.thousandths() / 1000 <= 0 {
+                continue;
+            }
+            let possible =
+                component.on_hand.thousandths() / 1000 / component.per_build.thousandths() / 1000;
+            limit = limit.min(possible);
+        }
+        if limit == i64::MAX {
+            0
+        } else {
+            limit
+        }
+    }
+
+    /// "Qty to Build" and "New Qty on Hand", as the window shows them.
+    pub fn qty_to_build(&self) -> Qty {
+        self.quantity()
+    }
+
+    pub fn new_qty_on_hand(&self) -> Qty {
+        match self.action {
+            Action::Build => whole_qty(
+                self.qty_on_hand.thousandths() / 1000 + self.quantity().thousandths() / 1000,
+            ),
+            Action::Unbuild => whole_qty(
+                self.qty_on_hand.thousandths() / 1000 - self.quantity().thousandths() / 1000,
+            ),
+        }
+    }
+
+    /// Every component needed for the typed quantity must be in stock.
+    pub fn check(&self) -> Result<(), String> {
+        if self.item_id.trim().is_empty() {
+            return Err("You must enter an item ID.".to_string());
+        }
+        if Date::parse(&self.date).is_err() {
+            return Err("You must enter a valid date.".to_string());
+        }
+        if self.quantity().thousandths() / 1000 <= 0 {
+            return Err("The quantity must be more than zero.".to_string());
+        }
+        if self.components.is_empty() {
+            return Err("This item has no components to build.".to_string());
+        }
+        if self.action == Action::Unbuild {
+            if self.qty_on_hand < self.quantity() {
+                return Err("You cannot unbuild more than you have on hand.".to_string());
+            }
+            return Ok(());
+        }
+        for component in &self.components {
+            let needed =
+                component.per_build.thousandths() / 1000 * self.quantity().thousandths() / 1000;
+            if component.on_hand.thousandths() / 1000 < needed {
+                return Err(format!(
+                    "There is not enough of {} in stock to build this assembly.",
+                    component.item
+                ));
+            }
+        }
+        Ok(())
+    }
+}
+
+pub fn draw_assemblies(ui: &mut egui::Ui, form: &mut AssemblyForm) {
+    for label in TOOLBAR {
+        let _ = ui.button(label);
+    }
+    ui.horizontal(|ui| {
+        ui.label("Item ID:");
+        ui.text_edit_singleline(&mut form.item_id);
+        ui.label("Description:");
+        ui.text_edit_singleline(&mut form.description);
+    });
+    ui.horizontal(|ui| {
+        ui.label("Action:");
+        ui.radio_value(&mut form.action, Action::Build, "Build");
+        ui.radio_value(&mut form.action, Action::Unbuild, "Unbuild");
+        ui.label("Date");
+        ui.text_edit_singleline(&mut form.date);
+    });
+    ui.horizontal(|ui| {
+        ui.label("Reference");
+        ui.text_edit_singleline(&mut form.reference);
+        ui.label("Qty:");
+        ui.text_edit_singleline(&mut form.qty);
+    });
+    egui::Grid::new("assembly-qty")
+        .num_columns(2)
+        .show(ui, |ui| {
+            for (label, value) in [
+                ("Qty Available:", form.qty_available.thousandths() / 1000),
+                ("Qty on Hand:", form.qty_on_hand.thousandths() / 1000),
+                ("Qty to Build:", form.qty_to_build().thousandths() / 1000),
+                (
+                    "New Qty on Hand:",
+                    form.new_qty_on_hand().thousandths() / 1000,
+                ),
+            ] {
+                ui.label(label);
+                ui.monospace(value.to_string());
+                ui.end_row();
+            }
+        });
+    ui.label("Components Used in Build");
+    egui::Grid::new("assembly-components")
+        .num_columns(COLUMNS.len())
+        .striped(true)
+        .show(ui, |ui| {
+            for column in COLUMNS {
+                ui.strong(column);
+            }
+            ui.end_row();
+            for component in &form.components {
+                ui.label(component.item.clone());
+                ui.label(component.description.clone());
+                ui.monospace((component.per_build.thousandths() / 1000).to_string());
+                ui.monospace((component.on_hand.thousandths() / 1000).to_string());
+                ui.end_row();
+            }
+        });
+    ui.horizontal(|ui| {
+        ui.label("Supervisor:");
+        ui.text_edit_singleline(&mut form.supervisor);
+        ui.label("Reason:");
+        ui.text_edit_singleline(&mut form.reason);
+    });
+    if let Some(message) = &form.message {
+        ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), message.clone());
+    }
+    if ui.button("Save").clicked() {
+        form.save_requested = true;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn component(item: &str, per: i64, on_hand: i64) -> Component {
+        Component {
+            item: item.to_string(),
+            description: item.to_string(),
+            per_build: whole_qty(per),
+            on_hand: whole_qty(on_hand),
+        }
+    }
+
+    #[test]
+    fn building_needs_every_component_in_stock() {
+        let mut form = AssemblyForm::new();
+        form.item_id = "ASM-1".into();
+        form.qty = "2".into();
+        form.components = vec![component("PART-A", 1, 5), component("PART-B", 2, 3)];
+        assert_eq!(form.check(), Ok(()));
+        // Two assemblies need four of PART-B, and only three exist.
+        form.qty = "3".into();
+        assert_eq!(
+            form.check(),
+            Err("There is not enough of PART-B in stock to build this assembly.".to_string())
+        );
+        assert_eq!(form.buildable(), 1);
+    }
+
+    #[test]
+    fn unbuilding_takes_what_is_on_hand_and_adds_it_back() {
+        let mut form = AssemblyForm::new();
+        form.item_id = "ASM-1".into();
+        form.qty = "2".into();
+        form.qty_on_hand = whole_qty(3);
+        form.components = vec![component("PART-A", 1, 5)];
+        form.action = Action::Unbuild;
+        assert_eq!(form.new_qty_on_hand().thousandths() / 1000, 1);
+        assert_eq!(form.check(), Ok(()));
+        form.qty = "5".into();
+        assert_eq!(
+            form.check(),
+            Err("You cannot unbuild more than you have on hand.".to_string())
+        );
+    }
+
+    #[test]
+    fn a_blank_item_and_a_zero_quantity_are_refused() {
+        let mut form = AssemblyForm::new();
+        assert_eq!(form.check(), Err("You must enter an item ID.".to_string()));
+        form.item_id = "ASM-1".into();
+        assert_eq!(
+            form.check(),
+            Err("The quantity must be more than zero.".to_string())
+        );
+    }
+}

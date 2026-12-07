@@ -1,0 +1,53 @@
+{
+ "source": "Build/Unbuild Assemblies captured from the offline reference",
+ "capture": "p-322-build-unbuild-assemblies.png",
+ "window": "Build/Unbuild Assemblies",
+ "toolbar": [
+  "Close",
+  "New",
+  "Open",
+  "Save",
+  "Delete",
+  "Serial No",
+  "Reports",
+  "Help"
+ ],
+ "fields": [
+  "Item ID:",
+  "Description:",
+  "Date",
+  "Action: Build / Unbuild",
+  "Reference",
+  "Qty:",
+  "Supervisor:",
+  "Reason:"
+ ],
+ "quantity_block": [
+  "Qty Available:",
+  "Qty on Hand:",
+  "Qty to Build:",
+  "New Qty on Hand:"
+ ],
+ "component_columns": [
+  "Item ID",
+  "Description",
+  "Qty Required",
+  "Qty on Hand"
+ ],
+ "defaults": {
+  "Date": "Dec 6, 2026",
+  "Action": "Build",
+  "Qty": "0.00",
+  "all quantities": "0.00"
+ },
+ "validation": [
+  "You must enter an item ID.",
+  "You must enter a valid date.",
+  "The quantity must be more than zero.",
+  "This item has no components to build.",
+  "There is not enough of <item> in stock to build this assembly.",
+  "You cannot unbuild more than you have on hand."
+ ],
+ "validation_note": "help-derived; the capture shows a blank window, not a refusal",
+ "posting": "the build is recorded; the stock moves and their journal land when the build is posted, which the capture does not show"
+}
