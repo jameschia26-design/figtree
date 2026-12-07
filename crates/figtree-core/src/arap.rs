@@ -53,8 +53,11 @@ impl Date {
     }
 
     /// The machine's own date, so a window can start on today as the reference
-    /// does.
+    /// does. Change System Date moves it, as it does in the reference.
     pub fn today() -> Self {
+        if let Some(date) = system_date_override() {
+            return date;
+        }
         let seconds = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .map(|d| d.as_secs() as i64)
@@ -122,6 +125,54 @@ impl Date {
             month: month as u8,
             day: day as u8,
         }
+    }
+}
+
+/// The date the operator set with Change System Date, held as days since the
+/// Unix epoch so it can live in one atomic; `i64::MIN` means "not set".
+static SYSTEM_DATE: std::sync::atomic::AtomicI64 = std::sync::atomic::AtomicI64::new(i64::MIN);
+
+/// Sets the date every window starts on, or clears it back to the machine's own.
+pub fn set_system_date(date: Option<Date>) {
+    let days = date
+        .map(|date| days_from_civil(date.year, date.month, date.day))
+        .unwrap_or(i64::MIN);
+    SYSTEM_DATE.store(days, std::sync::atomic::Ordering::Relaxed);
+}
+
+fn system_date_override() -> Option<Date> {
+    let days = SYSTEM_DATE.load(std::sync::atomic::Ordering::Relaxed);
+    if days == i64::MIN {
+        return None;
+    }
+    Some(civil_from_days(days))
+}
+
+/// Howard Hinnant's days-from-civil, the inverse of the civil-from-days above.
+fn days_from_civil(year: i32, month: u8, day: u8) -> i64 {
+    let y = i64::from(year) - i64::from(month <= 2);
+    let era = y.div_euclid(400);
+    let yoe = y - era * 400;
+    let m = i64::from(month);
+    let doy = (153 * (if m > 2 { m - 3 } else { m + 9 }) + 2) / 5 + i64::from(day) - 1;
+    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    era * 146_097 + doe - 719_468
+}
+
+fn civil_from_days(days: i64) -> Date {
+    let z = days + 719_468;
+    let era = z.div_euclid(146_097);
+    let doe = z - era * 146_097;
+    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+    let y = yoe + era * 400;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = doy - (153 * mp + 2) / 5 + 1;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 };
+    Date {
+        year: (y + i64::from(m <= 2)) as i32,
+        month: m as u8,
+        day: d as u8,
     }
 }
 
@@ -491,5 +542,33 @@ mod month_name_tests {
         assert!(Date::parse("Snack 6, 2026").is_err());
         assert!(Date::parse("December 32, 2026").is_err());
         assert!(Date::parse("December 2026").is_err());
+    }
+}
+
+#[cfg(test)]
+mod system_date_tests {
+    use super::*;
+
+    #[test]
+    fn the_system_date_can_be_moved_and_cleared() {
+        let machine = Date::today();
+        let moved = Date {
+            year: 2026,
+            month: 12,
+            day: 6,
+        };
+        set_system_date(Some(moved));
+        assert_eq!(Date::today(), moved);
+        set_system_date(None);
+        assert_eq!(Date::today(), machine);
+    }
+
+    #[test]
+    fn the_day_count_round_trips_for_any_date_in_the_open_years() {
+        for (year, month, day) in [(2026, 1, 1), (2026, 12, 31), (2027, 2, 28), (2024, 2, 29)] {
+            let days = days_from_civil(year, month, day);
+            let back = civil_from_days(days);
+            assert_eq!((back.year, back.month, back.day), (year, month, day));
+        }
     }
 }

@@ -35,6 +35,7 @@ pub mod sales_tax_wizard;
 pub mod selector;
 pub mod settlement;
 pub mod status;
+pub mod system_date;
 pub mod users;
 pub mod write_checks;
 
@@ -203,6 +204,7 @@ enum Body {
     ActionItems(Box<action_items::ActionItemsWindow>),
     ChangeId(Box<change_id::ChangeIdForm>),
     Find(Box<find_transactions::FindForm>),
+    SystemDate(Box<system_date::SystemDateWindow>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -412,6 +414,12 @@ pub struct Shell {
 impl Default for Shell {
     fn default() -> Self {
         let db = demo_company();
+        // A company that was left on a system date keeps opening on it; a fresh
+        // company goes back to the machine's own date.
+        let saved = db.setting("system.date").ok().flatten();
+        figtree_core::arap::set_system_date(
+            saved.and_then(|text| figtree_core::arap::Date::parse(&text).ok()),
+        );
         let info = db.info().expect("company row");
         Self {
             pending_defaults: None,
@@ -776,6 +784,7 @@ impl Shell {
                     Body::ActionItems(window) => action_items::draw_action_items(ui, window),
                     Body::ChangeId(form) => change_id::draw_change_id(ui, form),
                     Body::Find(form) => find_transactions::draw_find(ui, form),
+                    Body::SystemDate(window) => system_date::draw_system_date(ui, window),
                 });
             w.open = open;
         }
@@ -1722,6 +1731,46 @@ impl Shell {
         if let Some(index) = save_settlement {
             self.save_settlement(index);
         }
+    }
+
+    /// Applies Change System Date: the setting and the date every window starts on.
+    pub fn set_system_date_for_test(&mut self, date: &str) -> String {
+        let mut index = None;
+        for (position, window) in self.windows.iter().enumerate() {
+            if matches!(&window.body, Body::SystemDate(_)) {
+                index = Some(position);
+            }
+        }
+        let Some(index) = index else {
+            return "no system date window".to_string();
+        };
+        let Body::SystemDate(window) = &mut self.windows[index].body else {
+            return String::new();
+        };
+        window.date = date.to_string();
+        match window.chosen() {
+            Err(message) => {
+                window.error = Some(message.clone());
+                message
+            }
+            Ok(chosen) => {
+                self.windows[index].open = false;
+                if let Err(error) = self.db.set_setting(
+                    "system.date",
+                    &format!("{:04}-{:02}-{:02}", chosen.year, chosen.month, chosen.day),
+                ) {
+                    return error.to_string();
+                }
+                figtree_core::arap::set_system_date(Some(chosen));
+                self.status.message = format!("System date {}", chosen.us_long());
+                String::new()
+            }
+        }
+    }
+
+    /// The date a new window would start on, for tests.
+    pub fn today_for_test(&self) -> String {
+        figtree_core::arap::Date::today().us_long()
     }
 
     /// Runs the Find Transactions search over the posted journal.
@@ -3079,6 +3128,15 @@ impl Shell {
         }
         if let Some(kind) = ReportKind::from_label(plain) {
             self.open_report(kind);
+            return;
+        }
+        if plain == "Change System Date" || plain == "Change System Date..." {
+            self.windows.push(OpenWindow {
+                title: "Change System Date".to_string(),
+                body: Body::SystemDate(Box::default()),
+                open: true,
+            });
+            self.status.message = "Change System Date".to_string();
             return;
         }
         if plain == "Find Transactions" || plain == "Find Transactions..." {

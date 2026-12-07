@@ -384,12 +384,12 @@
   "notes": "crates/figtree-app/src/change_id.rs from capture p-263; renames the party's ID field and nothing else"
  },
  "dlg:pawlegacy.dll:110": {
-  "status": "spec",
-  "notes": "captured as p-262; the dialog's own window is not built (the date is set from the shell)"
+  "status": "built",
+  "notes": "crates/figtree-app/src/system_date.rs from capture p-262; the date is kept as a company setting and every window starts on it"
  },
  "dlg:sppeachw.dll:110": {
-  "status": "spec",
-  "notes": "captured as p-262; the dialog's own window is not built (the date is set from the shell)"
+  "status": "built",
+  "notes": "crates/figtree-app/src/system_date.rs from capture p-262; the date is kept as a company setting and every window starts on it"
  },
  "dlg:pawlegacy.dll:735": {
   "status": "built",

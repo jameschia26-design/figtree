@@ -1,0 +1,18 @@
+{
+ "source": "Change System Date dialog captured from the offline reference",
+ "capture": "p-262-change-system-date.png",
+ "fields": [
+  "OK",
+  "Cancel",
+  "Help",
+  "Date"
+ ],
+ "defaults": {
+  "Date": "the system date, spelled long: Dec 6, 2026",
+  "buttons": "stacked down the left side"
+ },
+ "validation": {
+  "invalid date": "Invalid date"
+ },
+ "posting": "none; the chosen date is where every window starts and it is kept with the company"
+}
