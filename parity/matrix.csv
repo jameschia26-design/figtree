@@ -1272,6 +1272,8 @@ list:General Journal,list,capture,p-168-general-journal-list.png,General Journal
 list:Employees,list,capture,p-170-maintain-employees.png,Employees,built,"employee list, spec/screens/maintain-employees-general.json"
 list:Inventory Items,list,capture,p-167-maintain-inventory-items.png,Inventory Items,built,"item list, spec/screens/maintain-inventory-items-general.json"
 list:Action Items,list,capture,p-165-action-items.png,Action Items,built,"task list, spec/screens/action-items.json"
+list:Sales Invoice List,list,capture,p-573-sales-invoice-list.png,Sales Invoice List,built,"capture p-573: the Sales/Invoicing List button opens it with customer, invoice number, period, date, status, total and net due, plus the date range, search row and Customers & Sales sidebar. crates/figtree-app/src/lists_window.rs"
+list:Payment List,list,capture,p-559-payment-list.png,Payment List,built,"capture p-559: the Payments List button opens it with customer or vendor, check number, period, date and amount, plus the search row and Vendors & Purchases sidebar. crates/figtree-app/src/lists_window.rs"
 workflow:post-a-general-journal-entry,workflow,spec/behaviour/post-a-general-journal-entry.json,p-54-general-journal-entry-clean.png,post-a-general-journal-entry,captured,"6 steps, 3 checks"
 workflow:enter-a-sales-invoice,workflow,spec/behaviour/enter-a-sales-invoice.json,p-131..p-134 sales invoice series,enter-a-sales-invoice,captured,"5 steps, 2 checks"
 workflow:enter-a-vendor-bill,workflow,spec/behaviour/enter-a-vendor-bill.json,p-135..p-140 purchase series,enter-a-vendor-bill,captured,"5 steps, 2 checks"

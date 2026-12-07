@@ -975,6 +975,14 @@
   "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
   "status": "built"
  },
+ "list:Payment List": {
+  "notes": "capture p-559: the Payments List button opens it with customer or vendor, check number, period, date and amount, plus the search row and Vendors & Purchases sidebar. crates/figtree-app/src/lists_window.rs",
+  "status": "built"
+ },
+ "list:Sales Invoice List": {
+  "notes": "capture p-573: the Sales/Invoicing List button opens it with customer, invoice number, period, date, status, total and net due, plus the date range, search row and Customers & Sales sidebar. crates/figtree-app/src/lists_window.rs",
+  "status": "built"
+ },
  "list:general-journal-entries": {
   "notes": "crates/figtree-app/src/journal_list.rs; layout help-derived until captured",
   "status": "built"
@@ -1669,6 +1677,10 @@
  },
  "report:Time/Expense Reports/Time Ticket Register": {
   "notes": "capture p-506: time tickets only, by ticket number, with the no-data message.",
+  "status": "built"
+ },
+ "screen:business-status": {
+  "notes": "capture p-115: page tabs, toolbar, Account Balances, Revenue: Year to Date, Customers Who Owe Money, Vendors to Pay and the two Aged panels; chart axes and pie shading are declared divergences",
   "status": "built"
  },
  "screen:customer-defaults": {

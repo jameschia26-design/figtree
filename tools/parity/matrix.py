@@ -36,6 +36,8 @@ LISTS = [
     ("Employees", "p-170-maintain-employees.png", "employee list, spec/screens/maintain-employees-general.json"),
     ("Inventory Items", "p-167-maintain-inventory-items.png", "item list, spec/screens/maintain-inventory-items-general.json"),
     ("Action Items", "p-165-action-items.png", "task list, spec/screens/action-items.json"),
+    ("Sales Invoice List", "p-573-sales-invoice-list.png", "list window, crates/figtree-app/src/lists_window.rs"),
+    ("Payment List", "p-559-payment-list.png", "list window, crates/figtree-app/src/lists_window.rs"),
 ]
 
 
