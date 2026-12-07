@@ -169,3 +169,17 @@ fn the_cash_receipts_journal_sorts_by_check_date() {
     );
     assert_eq!(shell.modify_sort_for_test(), "Check Date");
 }
+
+#[test]
+fn the_invoice_register_opens_summarised_and_sorted_by_invoice_number() {
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("Accounts Receivable"));
+    shell.select_report_for_test("Accounts Receivable", "Invoice Register");
+    shell.press_selector_options_for_test();
+    assert_eq!(shell.modify_sort_for_test(), "Invoice / Credit Memo Number");
+    assert!(shell.modify_summarise_for_test());
+    assert_eq!(
+        shell.modify_filters_for_test(),
+        vec![("Credit Memos".to_string(), "Yes".to_string())]
+    );
+}

@@ -4867,6 +4867,17 @@ impl Shell {
         self.status.message = format!("{} options saved", side.title());
     }
 
+    /// Whether Summarize report is ticked in the open Modify Report, for tests.
+    pub fn modify_summarise_for_test(&self) -> bool {
+        self.windows
+            .iter()
+            .find_map(|window| match &window.body {
+                Body::ModifyReport(options) => Some(options.summarise),
+                _ => None,
+            })
+            .unwrap_or(false)
+    }
+
     /// The chosen sort column in the open Modify Report, for tests.
     pub fn modify_sort_for_test(&self) -> String {
         self.windows

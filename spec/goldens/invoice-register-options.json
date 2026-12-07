@@ -1,0 +1,48 @@
+{
+ "id": "modify-report-invoice-register",
+ "window": "Modify Report - Invoice Register",
+ "source": "capture p-240-invoice-register-options.png",
+ "status": "built",
+ "captured": {
+  "title": "Modify Report - Invoice Register",
+  "dates": [
+   "Date: This Period",
+   "From: Dec 1, 2026",
+   "To: Dec 31, 2026"
+  ],
+  "sorting_and_summary": [
+   "Sort by: Invoice / Credit Memo Number",
+   "Summarize report ticked"
+  ],
+  "filters": [
+   "AR Account ID",
+   "Invoice/CM Number",
+   "Customer ID",
+   "Customer Type",
+   "Ship To Name/Contact",
+   "Printed Status",
+   "Credit Memos"
+  ],
+  "filters_on_report": [
+   "Credit Memos = Yes"
+  ],
+  "buttons": [
+   "OK",
+   "Cancel",
+   "Help",
+   "Clear All Filters"
+  ],
+  "other_options": [
+   "Columns",
+   "Fonts"
+  ]
+ },
+ "built_here": [
+  "the window with the captured range, sort, tick and starting filter",
+  "OK stores the filters under report.filters.invoice-register"
+ ],
+ "gaps": [
+  "the register output is the shared one",
+  "Columns and Fonts open nothing"
+ ]
+}

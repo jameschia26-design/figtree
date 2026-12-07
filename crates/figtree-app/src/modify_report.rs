@@ -42,6 +42,7 @@ pub enum Kind {
     PurchaseJournal,
     CashDisbursementsJournal,
     CashReceiptsJournal,
+    InvoiceRegister,
 }
 
 impl Kind {
@@ -55,6 +56,7 @@ impl Kind {
             Self::PurchaseJournal => "Modify Report - Purchase Journal",
             Self::CashDisbursementsJournal => "Modify Report - Cash Disbursements Journal",
             Self::CashReceiptsJournal => "Modify Report - Cash Receipts Journal",
+            Self::InvoiceRegister => "Modify Report - Invoice Register",
         }
     }
 
@@ -69,6 +71,12 @@ impl Kind {
                 "Customer ID",
                 "Cash Account ID",
                 "Reference Number",
+            ],
+            Self::InvoiceRegister => &[
+                "Invoice / Credit Memo Number",
+                "Date",
+                "Customer ID",
+                "AR Account ID",
             ],
             Self::CheckRegister | Self::PurchaseJournal | Self::CashDisbursementsJournal => {
                 &["Date", "Check Number", "Cash Account ID"]
@@ -127,6 +135,15 @@ impl Kind {
                 "Approval Status",
                 "Customer Name",
             ],
+            Self::InvoiceRegister => &[
+                "AR Account ID",
+                "Invoice/CM Number",
+                "Customer ID",
+                "Customer Type",
+                "Ship To Name/Contact",
+                "Printed Status",
+                "Credit Memos",
+            ],
         }
     }
 
@@ -138,6 +155,7 @@ impl Kind {
                 | Self::PurchaseJournal
                 | Self::CashDisbursementsJournal
                 | Self::CashReceiptsJournal
+                | Self::InvoiceRegister
         )
     }
 
@@ -149,6 +167,7 @@ impl Kind {
             Self::PurchaseJournal => "report.filters.purchase-journal",
             Self::CashDisbursementsJournal => "report.filters.cash-disbursements",
             Self::CashReceiptsJournal => "report.filters.cash-receipts",
+            Self::InvoiceRegister => "report.filters.invoice-register",
         }
     }
 
@@ -156,6 +175,7 @@ impl Kind {
     pub fn starting_filters(self) -> &'static [(&'static str, &'static str)] {
         match self {
             Self::PurchaseJournal => &[("Credit Memos", "Yes"), ("Include Drop Shipments", "Yes")],
+            Self::InvoiceRegister => &[("Credit Memos", "Yes")],
             _ => &[],
         }
     }
@@ -176,12 +196,19 @@ impl Kind {
         self != Self::TrialBalance
     }
 
+    /// The invoice register opens with Summarize report already ticked.
+    pub fn default_summarise(self) -> bool {
+        self == Self::InvoiceRegister
+    }
+
     /// Which report a chosen name opens, if it is one of these.
     pub fn from_report_name(name: &str) -> Option<Self> {
         if name.contains("Trial Balance") {
             Some(Self::TrialBalance)
         } else if name.contains("Chart of Accounts") {
             Some(Self::ChartOfAccounts)
+        } else if name.contains("Invoice Register") {
+            Some(Self::InvoiceRegister)
         } else if name.contains("Cash Receipts Journal") {
             Some(Self::CashReceiptsJournal)
         } else if name.contains("Cash Disbursements Journal") {
@@ -233,7 +260,7 @@ impl ModifyReport {
             as_of_choice: 0,
             sort: 0,
             zero_amounts: false,
-            summarise: false,
+            summarise: kind.default_summarise(),
             chosen_filter: 0,
             shorten_description: false,
             filters: kind

@@ -11,6 +11,10 @@
   "notes": "built: Modify Report - Cash Disbursements Journal, crates/figtree-app/src/modify_report.rs",
   "status": "captured"
  },
+ "cap:p-240-invoice-register-options.png": {
+  "notes": "built: Modify Report - Invoice Register, crates/figtree-app/src/modify_report.rs",
+  "status": "captured"
+ },
  "cap:p-247-cash-receipts-journal-options.png": {
   "notes": "built: Modify Report - Cash Receipts Journal, crates/figtree-app/src/modify_report.rs",
   "status": "captured"
