@@ -131,10 +131,14 @@ pub fn draw_verification(ui: &mut egui::Ui, window: &mut Verification) {
     if let Some(result) = &window.result {
         ui.label(result.clone());
         ui.label(RESULT_NOTE);
-        if ui.button("View Error Log").clicked() {
-            window.result = None;
-            window.started = false;
-        }
+        ui.horizontal(|ui| {
+            for (index, label) in RESULT_BUTTONS.iter().enumerate() {
+                if ui.button(*label).clicked() && index == 1 {
+                    window.result = None;
+                    window.started = false;
+                }
+            }
+        });
         return;
     }
     ui.group(|ui| {
