@@ -1,57 +1,43 @@
 {
- "row_count": 1915,
+ "row_count": 1916,
  "counts": {
   "screenshot": {
-   "proven": 1055,
+   "proven": 1056,
    "n/a": 852,
    "gap": 8
   },
   "tab_order": {
    "proven": 733,
-   "n/a": 1182,
+   "n/a": 1183,
    "gap": 0
   },
   "defaults": {
-   "proven": 218,
-   "n/a": 1694,
-   "gap": 3
+   "proven": 221,
+   "n/a": 1695,
+   "gap": 0
   },
   "validation": {
    "proven": 100,
-   "n/a": 1815,
+   "n/a": 1816,
    "gap": 0
   },
   "keyboard": {
    "proven": 935,
-   "n/a": 980,
+   "n/a": 981,
    "gap": 0
   },
   "posting": {
    "proven": 64,
-   "n/a": 1851,
+   "n/a": 1852,
    "gap": 0
   }
  },
  "gaps": [
   {
-   "id": "dlg:Pchapp32.dll:25040",
-   "kind": "dialog",
-   "missing": [
-    "defaults"
-   ]
-  },
-  {
    "id": "dlg:pawlegacy.dll:244",
    "kind": "dialog",
    "missing": [
     "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:285",
-   "kind": "dialog",
-   "missing": [
-    "defaults"
    ]
   },
   {
@@ -80,13 +66,6 @@
    "kind": "dialog",
    "missing": [
     "screenshot"
-   ]
-  },
-  {
-   "id": "dlg:sppeachw.dll:285",
-   "kind": "dialog",
-   "missing": [
-    "defaults"
    ]
   },
   {
@@ -965,8 +944,8 @@
      "3 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-565-find-transactions-results.png"
     ],
     "validation": [
      "proven",
@@ -3605,8 +3584,8 @@
      "3 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-565-find-transactions-results.png"
     ],
     "validation": [
      "proven",
@@ -14165,8 +14144,8 @@
      "3 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-565-find-transactions-results.png"
     ],
     "validation": [
      "proven",
@@ -56249,6 +56228,36 @@
     "screenshot": [
      "proven",
      "p-567-action-items-alerts.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-568-find-transactions-filters.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-568-find-transactions-filters.png"
     ],
     "tab_order": [
      "n/a",

@@ -1,11 +1,13 @@
 {
  "dlg:Pchapp32.dll:25040": {
   "capture": "p-565-find-transactions-results.png",
+  "defaults": true,
   "validation": true,
   "validation_capture": "p-565-find-transactions-results.png"
  },
  "dlg:Pchapp32.dll:285": {
   "capture": "p-565-find-transactions-results.png",
+  "defaults": true,
   "validation": true,
   "validation_capture": "p-565-find-transactions-results.png"
  },
@@ -55,6 +57,7 @@
  },
  "dlg:pawlegacy.dll:285": {
   "capture": "p-565-find-transactions-results.png",
+  "defaults": true,
   "validation": true,
   "validation_capture": "p-565-find-transactions-results.png"
  },
@@ -195,6 +198,7 @@
  },
  "dlg:sppeachw.dll:285": {
   "capture": "p-565-find-transactions-results.png",
+  "defaults": true,
   "validation": true,
   "validation_capture": "p-565-find-transactions-results.png"
  },
