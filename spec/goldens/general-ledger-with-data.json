@@ -26,5 +26,41 @@
   "Current Period Change row with period totals",
   "Ending Balance row dated the period end with the closing balance"
  ],
- "notes": "credit balances print negative in the Balance column (Accounts Payable shows -500.00); journal codes are GJ1/GJ3 for general journal, SJ for a sales invoice and PJ for a vendor bill"
+ "notes": "credit balances print negative in the Balance column (Accounts Payable shows -500.00); journal codes are GJ1/GJ3 for general journal, SJ for a sales invoice and PJ for a vendor bill",
+ "figures": {
+  "1010 Cash on Hand": {
+   "beginning": "0.00",
+   "postings": [
+    "12/05/26 GJ1 debit 5,000.00",
+    "12/15/26 GJ3 credit 2,000.00"
+   ],
+   "period_change": "debit 5,000.00, credit 2,000.00",
+   "ending": "3,000.00"
+  },
+  "1100 Accounts Receivable": {
+   "postings": [
+    "12/06/26 INV-1 SJ debit 1,000.00",
+    "12/10/26 GJ2 debit 1,250.00"
+   ],
+   "ending": "2,250.00"
+  },
+  "1500 Property and Equipment": {
+   "postings": [
+    "12/05/26 GJ3 debit 2,000.00"
+   ],
+   "ending": "2,000.00"
+  },
+  "2000 Accounts Payable": {
+   "postings": [
+    "12/12/26 B-1 PJ credit 500.00"
+   ],
+   "ending": "-500.00"
+  },
+  "3920 Paid-In Capital": {
+   "postings": [
+    "12/05/26 GJ1 credit 5,000.00"
+   ]
+  }
+ },
+ "verified": "2026-12-07: checked against p-250 line by line; crates/figtree-reports/tests/fixture_golden.rs covers the arithmetic of the same shape"
 }

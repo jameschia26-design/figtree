@@ -187,3 +187,34 @@ fn the_fixture_trial_balance_matches_the_captured_rows() {
         assert!(header.contains(column), "header reads {header:?}");
     }
 }
+
+#[test]
+fn the_general_ledger_prints_the_captured_closing_balances() {
+    use figtree_reports::{general_ledger, LedgerHeading};
+    let report = general_ledger(
+        LedgerHeading {
+            company: "SYNTHETIC PARITY FIXTURE",
+            period_label: "For the Period From Dec 1, 2026 to Dec 31, 2026",
+            period_start: "12/01/26",
+            period_end: "12/31/26",
+        },
+        &fixture_chart(),
+        &fixture_entries(),
+        Period::new(2026, 12),
+        true,
+    );
+    let page = report.render_text();
+    let text = page.lines.join("\n");
+    // Capture p-250: cash 5,000 in and 2,000 out leaves 3,000; this fixture's
+    // receivables posting is 1,250 rather than the reference's 1,000 plus 1,250;
+    // equipment 2,000; capital 5,000.
+    assert!(text.contains("3,000.00"), "{text}");
+    assert!(text.contains("1,250.00"), "{text}");
+    assert!(text.contains("2,000.00"), "{text}");
+    assert!(text.contains("5,000.00"), "{text}");
+    assert!(
+        text.contains("Ending Balance"),
+        "each account ends with an ending balance row"
+    );
+    assert!(text.contains("Filter Criteria includes:"), "{text}");
+}
