@@ -659,6 +659,14 @@
   "notes": "opens Select a Report or Form on the Report Groups category, as capture p-273 shows",
   "status": "built"
  },
+ "menu:Tasks/Bills/Enter Bills...": {
+  "notes": "opens the purchases window; capture p-352",
+  "status": "built"
+ },
+ "menu:Tasks/Bills/Pay Bills...": {
+  "notes": "asks for a cash account then opens Payments; capture p-353",
+  "status": "built"
+ },
  "menu:Tasks/Credit Memos...": {
   "notes": "crates/figtree-app/src/credit_memo.rs from capture p-209; posts the mirror of an invoice (posting::ar_credit_memo, store post_credit_memo) and keeps the credit as a negative invoice on the customer",
   "status": "built"

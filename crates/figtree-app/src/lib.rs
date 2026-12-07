@@ -4751,6 +4751,17 @@ impl Shell {
 
     fn open_screen(&mut self, label: &str) {
         let plain = trim_label(label);
+        // Tasks > Bills reaches the same two windows the long way round:
+        // Enter Bills opens Purchases/Receive Inventory (capture p-352) and Pay
+        // Bills opens Payments (capture p-353).
+        if plain == "Enter Bills" {
+            self.open_screen("Purchases/Receive Inventory");
+            return;
+        }
+        if plain == "Pay Bills" {
+            self.open_screen("Payments");
+            return;
+        }
         if plain.eq_ignore_ascii_case("Restore") {
             if self.windows.iter().any(|w| w.title == "Restore" && w.open) {
                 return;

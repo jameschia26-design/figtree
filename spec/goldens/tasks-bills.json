@@ -1,0 +1,16 @@
+{
+ "source": "Tasks > Bills, captured from the offline reference",
+ "captures": [
+  "p-351-tasks-bills-submenu.png",
+  "p-352-enter-bills-opens-purchases.png",
+  "p-353-pay-bills-cash-account.png"
+ ],
+ "submenu": [
+  "Enter Bills...",
+  "Pay Bills..."
+ ],
+ "enter_bills": "opens the Purchases/Receive Inventory window, headed Purchase, with its own toolbar of Close, New, List, Save, Delete, Recur, Row, Serial No, Note, Journal, Event, Layout, Reports, Attach and Help",
+ "pay_bills": "asks for a cash account first, the same prompt Payments uses",
+ "figtree_behaviour": "both entries reach the windows already built for Purchases/Receive Inventory and Payments, so nothing is duplicated",
+ "posting": "unchanged from those two windows"
+}

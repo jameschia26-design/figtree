@@ -1036,8 +1036,8 @@ menu:Tasks/Time/Expense/Weekly Timesheet...,menu,capture,Tasks/Time/Expense/Week
 menu:Tasks/Time/Expense/Expense Tickets...,menu,capture,Tasks/Time/Expense/Expense Tickets...,Expense Tickets...,captured,item
 menu:Tasks/Select for Payment/Paper Checks...,menu,capture,Tasks/Select for Payment/Paper Checks...,Paper Checks...,captured,item
 menu:Tasks/Select for Payment/Electronic Payments...,menu,capture,Tasks/Select for Payment/Electronic Payments...,Electronic Payments...,captured,item
-menu:Tasks/Bills/Enter Bills...,menu,capture,Tasks/Bills/Enter Bills...,Enter Bills...,captured,item
-menu:Tasks/Bills/Pay Bills...,menu,capture,Tasks/Bills/Pay Bills...,Pay Bills...,captured,item
+menu:Tasks/Bills/Enter Bills...,menu,capture,Tasks/Bills/Enter Bills...,Enter Bills...,built,opens the purchases window; capture p-352
+menu:Tasks/Bills/Pay Bills...,menu,capture,Tasks/Bills/Pay Bills...,Pay Bills...,built,asks for a cash account then opens Payments; capture p-353
 menu:Tasks/Shipments/Shipments,menu,capture,Tasks/Shipments/Shipments,Shipments,captured,item
 menu:Tasks/Shipments/Track A Package,menu,capture,Tasks/Shipments/Track A Package,Track A Package,captured,item
 menu:Tasks/Shipments/UPS.com,menu,capture,Tasks/Shipments/UPS.com,UPS.com,captured,item
@@ -1613,8 +1613,29 @@ cap:p-33-purchases-receive-inventory.png,capture,vm,p-33-purchases-receive-inven
 cap:p-330-tasks-system-submenu.png,capture,vm,p-330-tasks-system-submenu.png,tasks system submenu,captured,
 cap:p-331-analysis-menu.png,capture,vm,p-331-analysis-menu.png,analysis menu,captured,
 cap:p-332-business-analytics-submenu.png,capture,vm,p-332-business-analytics-submenu.png,business analytics submenu,captured,
+cap:p-333-tasks-shipments-submenu.png,capture,vm,p-333-tasks-shipments-submenu.png,tasks shipments submenu,captured,
+cap:p-334-shipments-service-no-longer-available.png,capture,vm,p-334-shipments-service-no-longer-available.png,shipments service no longer available,captured,
+cap:p-335-maintain-payroll-submenu.png,capture,vm,p-335-maintain-payroll-submenu.png,maintain payroll submenu,captured,
+cap:p-336-user-maintained-payroll-formulas.png,capture,vm,p-336-user-maintained-payroll-formulas.png,user maintained payroll formulas,captured,
+cap:p-337-payroll-formula-id-refusal.png,capture,vm,p-337-payroll-formula-id-refusal.png,payroll formula id refusal,captured,
+cap:p-338-payroll-formula-name-refusal.png,capture,vm,p-338-payroll-formula-name-refusal.png,payroll formula name refusal,captured,
+cap:p-339-payroll-formula-text-refusal.png,capture,vm,p-339-payroll-formula-text-refusal.png,payroll formula text refusal,captured,
 cap:p-34-action-items.png,capture,vm,p-34-action-items.png,action items,captured,
+cap:p-340-payroll-formula-unsaved-prompt.png,capture,vm,p-340-payroll-formula-unsaved-prompt.png,payroll formula unsaved prompt,captured,
+cap:p-341-options-menu.png,capture,vm,p-341-options-menu.png,options menu,captured,
+cap:p-342-internet-connection-setup.png,capture,vm,p-342-internet-connection-setup.png,internet connection setup,captured,
+cap:p-343-help-menu.png,capture,vm,p-343-help-menu.png,help menu,captured,
+cap:p-344-about.png,capture,vm,p-344-about.png,about,captured,
+cap:p-345-file-menu.png,capture,vm,p-345-file-menu.png,file menu,captured,
+cap:p-346-data-verification.png,capture,vm,p-346-data-verification.png,data verification,captured,
+cap:p-347-data-verification-backup-prompt.png,capture,vm,p-347-data-verification-backup-prompt.png,data verification backup prompt,captured,
+cap:p-348-data-verification-result.png,capture,vm,p-348-data-verification-result.png,data verification result,captured,
+cap:p-349-back-up-company.png,capture,vm,p-349-back-up-company.png,back up company,captured,
 cap:p-35-payroll-setup-wizard.png,capture,vm,p-35-payroll-setup-wizard.png,payroll setup wizard,captured,
+cap:p-350-select-import-export.png,capture,vm,p-350-select-import-export.png,select import export,captured,
+cap:p-351-tasks-bills-submenu.png,capture,vm,p-351-tasks-bills-submenu.png,tasks bills submenu,captured,
+cap:p-352-enter-bills-opens-purchases.png,capture,vm,p-352-enter-bills-opens-purchases.png,enter bills opens purchases,captured,
+cap:p-353-pay-bills-cash-account.png,capture,vm,p-353-pay-bills-cash-account.png,pay bills cash account,captured,
 cap:p-36-customer-defaults.png,capture,vm,p-36-customer-defaults.png,customer defaults,captured,
 cap:p-37-payroll-setup-required.png,capture,vm,p-37-payroll-setup-required.png,payroll setup required,captured,
 cap:p-38-account-register.png,capture,vm,p-38-account-register.png,account register,captured,
