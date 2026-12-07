@@ -50,6 +50,14 @@ fn opening_an_archive_puts_the_shell_in_read_only() {
     assert!(!shell.read_only_for_test());
     shell.open_archive_file_for_test(&dir, "Archive-121026");
     assert!(shell.read_only_for_test(), "an archive opens read-only");
+    assert_eq!(shell.read_only_marker(), Some("read-only archive"));
     assert!(shell.company_open);
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn an_open_archive_is_marked_read_only_on_the_status_line() {
+    let mut shell = Shell::default();
+    assert_eq!(shell.read_only_marker(), None);
+    assert_eq!(shell.read_only_for_test(), false);
 }

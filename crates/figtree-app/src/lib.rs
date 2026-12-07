@@ -744,6 +744,9 @@ impl Shell {
         egui::TopBottomPanel::bottom("status").show(ctx, |ui| {
             ui.horizontal(|ui| {
                 ui.label(&self.status.company);
+                if self.read_only {
+                    ui.label("read-only archive");
+                }
                 ui.separator();
                 ui.label(&self.status.period);
                 ui.separator();
@@ -3290,6 +3293,11 @@ impl Shell {
         });
         let index = self.windows.len() - 1;
         self.open_chosen_archive(index);
+    }
+
+    /// The status line's read-only marker, for tests.
+    pub fn read_only_marker(&self) -> Option<&'static str> {
+        self.read_only.then_some("read-only archive")
     }
 
     /// True while an archived company is open, for tests.
