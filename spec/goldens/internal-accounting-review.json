@@ -29,10 +29,9 @@
   "the heading, For row, greyed Apply, Display line and How do I link",
   "the two status lines from the checks that are built",
   "each panel with its columns, empty line and explanation beside the table",
-  "twelve checks: the three posting checks, inactive records, unreconciled cash, out-of-sequence checks, the two subledger balances, unbalanced entries, entries outside the period, zero-amount entries and duplicate document numbers"
+  "all fifteen checks: the three posting checks, inactive records, unreconciled cash, out-of-sequence checks, the two subledger balances, unbalanced entries, entries outside the period, zero-amount entries, duplicate document numbers, unknown accounts, negative cash and entries with no lines"
  ],
  "gaps": [
-  "the reference runs 15 checks; twelve are built, so its figures (13 and 2) do not appear",
   "the vendor banner picture is not copied",
   "From and To are printed, not editable",
   "drill-down to a flagged transaction is not built"
@@ -41,6 +40,6 @@
   "the reference's status numbers depend on its own data and its fifteen checks"
  ],
  "help_derived": [
-  "the wording of the four journal checks (unbalanced, outside the period, zero amount, duplicate numbers) is ours, not captured"
+  "the wording of the seven checks that were never captured (unbalanced, outside the period, zero amount, duplicate numbers, unknown accounts, negative cash, no lines) is ours"
  ]
 }

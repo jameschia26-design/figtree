@@ -390,6 +390,62 @@ pub fn journal_checks(entries: &[JournalEntry], from: Date, to: Date) -> Vec<Che
     ]
 }
 
+/// Accounts named by a transaction that the chart does not hold, cash accounts
+/// that end up negative, and entries with no lines at all.
+pub fn structure_checks(chart: &Chart, entries: &[JournalEntry]) -> Vec<Check> {
+    let mut missing = Vec::new();
+    let mut blank = Vec::new();
+    for entry in entries {
+        if entry.rows.is_empty() {
+            blank.push(vec![entry.date.clone(), entry.reference.clone()]);
+        }
+        for row in &entry.rows {
+            if chart.accounts().iter().any(|a| a.number == row.account) {
+                continue;
+            }
+            missing.push(vec![
+                entry.date.clone(),
+                entry.reference.clone(),
+                row.account.clone(),
+            ]);
+        }
+    }
+    let mut negative = Vec::new();
+    for account in chart.accounts() {
+        if account.kind != AccountType::Cash {
+            continue;
+        }
+        let balance = balance(chart, entries, &account.number);
+        if balance.cents() < 0 {
+            negative.push(vec![
+                account.number.clone(),
+                account.description.clone(),
+                balance.display(),
+            ]);
+        }
+    }
+    vec![
+        Check {
+            title: "Transactions that name an account the chart does not hold".to_string(),
+            columns: vec!["Date", "Ref No.", "Account ID"],
+            rows: missing,
+            explanation: "This check lists postings to an account that is not in the chart of accounts, which would leave the trial balance unable to place the amount.",
+        },
+        Check {
+            title: "Cash accounts with a negative balance".to_string(),
+            columns: vec!["Account ID", "Account Name", "Balance"],
+            rows: negative,
+            explanation: "This check lists cash accounts whose balance has gone below zero, which usually means a payment was recorded before its deposit.",
+        },
+        Check {
+            title: "Transactions with no lines".to_string(),
+            columns: vec!["Date", "Ref No."],
+            rows: blank,
+            explanation: "This check lists transactions that hold no debit or credit lines at all.",
+        },
+    ]
+}
+
 /// Runs every built check and returns them in the reference's order.
 pub fn internal_review(
     chart: &Chart,
@@ -405,6 +461,7 @@ pub fn internal_review(
     checks.push(out_of_sequence_check(chart, docs));
     checks.extend(subledger_checks(chart, entries, docs, to));
     checks.extend(journal_checks(entries, from, to));
+    checks.extend(structure_checks(chart, entries));
     checks
 }
 
@@ -660,6 +717,35 @@ mod journal_check_tests {
                 },
             ],
         }
+    }
+
+    #[test]
+    fn the_structure_checks_find_missing_accounts_and_blank_entries() {
+        let chart = {
+            let mut chart = Chart::default();
+            let _ = chart.add(figtree_core::account::Chart::new_account(
+                "1100",
+                "Cash",
+                AccountType::Cash,
+            ));
+            chart
+        };
+        let mut blank = entry("GJ-3", "2026-12-07", Cents::from_cents(50));
+        blank.rows.clear();
+        let good = entry("GJ-4", "2026-12-08", Cents::from_cents(20));
+        let mut spend = entry("GJ-5", "2026-12-09", Cents::from_cents(80));
+        spend.rows[0].debit = Cents::ZERO;
+        spend.rows[0].credit = Cents::from_cents(80);
+        spend.rows[1].credit = Cents::ZERO;
+        spend.rows[1].debit = Cents::from_cents(80);
+        let checks = structure_checks(&chart, &[blank, good, spend]);
+        assert_eq!(
+            checks[0].rows.len(),
+            2,
+            "the revenue account is not in the chart"
+        );
+        assert_eq!(checks[1].rows.len(), 1, "cash went negative");
+        assert_eq!(checks[2].rows.len(), 1, "one entry has no lines");
     }
 
     #[test]
