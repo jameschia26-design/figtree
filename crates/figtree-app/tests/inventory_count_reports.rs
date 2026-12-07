@@ -40,3 +40,22 @@ fn the_shipment_register_prints_no_empty_notice() {
     assert!(text.contains("Shipment Status"), "{text}");
     assert!(!text.contains("This report contains no data."), "{text}");
 }
+
+#[test]
+fn the_job_estimate_reports_print_the_captured_columns_and_their_empty_notice() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("<Standard> Job Estimates")));
+    let text = shell.report_text_for_test("Job Estimates");
+    assert!(text.contains("Est. Expenses"), "{text}");
+    assert!(text.contains("For Customer"), "{text}");
+    assert!(text.contains("This report contains no data."), "{text}");
+
+    assert!(shell.open_menu_item(&item("<Standard> Estimated Job Expenses")));
+    let expenses = shell.report_text_for_test("Estimated Job Expenses");
+    assert!(expenses.contains("Diff. Expenses"), "{expenses}");
+    assert!(expenses.contains("Act. Exp. Units"), "{expenses}");
+
+    assert!(shell.open_menu_item(&item("<Standard> Estimated Job Revenue")));
+    let revenue = shell.report_text_for_test("Estimated Job Revenue");
+    assert!(revenue.contains("Diff. Revenue"), "{revenue}");
+}

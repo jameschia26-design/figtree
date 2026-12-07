@@ -1474,8 +1474,20 @@
     "notes": "capture p-507: cost code, description, cost type and active flag.",
     "status": "built"
   },
+  "report:Job Reports/Estimated Job Expenses": {
+    "notes": "capture p-508: Est./Act./Diff. expense units and Est./Act./Diff. expense columns; empty prints the captured notice. Rows come from job.estimates (declared).",
+    "status": "built"
+  },
+  "report:Job Reports/Estimated Job Revenue": {
+    "notes": "capture p-509: Phase ID, Cost Code ID, Est./Act./Diff. Revenue; empty prints the captured notice. Rows come from job.estimates (declared).",
+    "status": "built"
+  },
   "report:Job Reports/Job Costs by Type": {
     "notes": "capture p-510: job, cost type, estimated and actual units and expenses with the difference. Estimated figures print zero because the job record does not hold estimates yet, and the actual lands on one line per job; declared.",
+    "status": "built"
+  },
+  "report:Job Reports/Job Estimates": {
+    "notes": "capture p-511: Job ID over description over customer, Phase ID, Cost Code ID, Est. Exp. Units and Est. Expenses, with the captured filter sentence and \"This report contains no data.\" Rows come from the setting job.estimates; no estimate window fills it yet (declared).",
     "status": "built"
   },
   "report:Job Reports/Job Ledger": {

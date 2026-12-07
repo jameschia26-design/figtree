@@ -432,6 +432,9 @@ pub enum ReportKind {
     PhysicalInventoryList,
     SerialNumberHistory,
     ShipmentRegister,
+    JobEstimates,
+    EstimatedJobExpenses,
+    EstimatedJobRevenue,
     FindTransactionsReport,
     JobMasterFileList,
     JobRegister,
@@ -590,6 +593,9 @@ impl ReportKind {
             Self::PhysicalInventoryList => "Physical Inventory List",
             Self::SerialNumberHistory => "Serial Number History Report",
             Self::ShipmentRegister => "Shipment Register",
+            Self::JobEstimates => "Job Estimates",
+            Self::EstimatedJobExpenses => "Estimated Job Expenses",
+            Self::EstimatedJobRevenue => "Estimated Job Revenue",
             Self::FindTransactionsReport => "Find Transactions Report",
             Self::JobMasterFileList => "Job Master File List",
             Self::JobRegister => "Job Register",
@@ -717,6 +723,12 @@ impl ReportKind {
             Some(Self::SerialNumberHistory)
         } else if l == "shipment register" {
             Some(Self::ShipmentRegister)
+        } else if l == "job estimates" {
+            Some(Self::JobEstimates)
+        } else if l == "estimated job expenses" {
+            Some(Self::EstimatedJobExpenses)
+        } else if l == "estimated job revenue" {
+            Some(Self::EstimatedJobRevenue)
         } else if l == "find transactions report" {
             Some(Self::FindTransactionsReport)
         } else if l == "job master file list" {
@@ -10287,6 +10299,33 @@ impl Shell {
                     &for_period,
                     &rows,
                 ))
+            }
+
+            ReportKind::JobEstimates
+            | ReportKind::EstimatedJobExpenses
+            | ReportKind::EstimatedJobRevenue => {
+                let company = self.db.company_name().unwrap_or_default();
+                let as_of = figtree_core::arap::Date::today().us_long();
+                let rows: Vec<figtree_reports::job::EstimateRow> = self
+                    .db
+                    .setting("job.estimates")
+                    .ok()
+                    .flatten()
+                    .and_then(|text| serde_json::from_str(&text).ok())
+                    .unwrap_or_default();
+                match kind {
+                    ReportKind::JobEstimates => Ok(figtree_reports::job::job_estimates(
+                        &company, &as_of, &rows,
+                    )),
+                    ReportKind::EstimatedJobExpenses => {
+                        Ok(figtree_reports::job::estimated_job_expenses(
+                            &company, &as_of, &rows,
+                        ))
+                    }
+                    _ => Ok(figtree_reports::job::estimated_job_revenue(
+                        &company, &as_of, &rows,
+                    )),
+                }
             }
 
             ReportKind::CostOfGoodsJournal => {

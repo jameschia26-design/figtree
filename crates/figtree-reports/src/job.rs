@@ -1,6 +1,7 @@
 //! Job reports, laid out from captures p-507 to p-518. The reference prints its
 //! group captions stacked over their columns, which the engine renders as a
 //! multi-line column title.
+use crate::lists::qty_text;
 use crate::{Align, Cell, Column, Report};
 use figtree_core::money::Cents;
 
@@ -539,6 +540,180 @@ pub fn unbilled_job_expense(company: &str, period: &str, rows: &[UnbilledRow]) -
             Cell::text(row.date.clone()),
             Cell::text(row.description.clone()),
             Cell::text(row.activity.clone()),
+        ]);
+    }
+    if rows.is_empty() {
+        report.note = Some("This report contains no data.".into());
+    }
+    report
+}
+
+/// One estimate line kept against a job (captures p-508, p-509, p-511).
+#[derive(Debug, Clone, serde::Deserialize)]
+pub struct EstimateRow {
+    pub job: String,
+    #[serde(default)]
+    pub description: String,
+    #[serde(default)]
+    pub customer: String,
+    #[serde(default)]
+    pub phase: String,
+    #[serde(default)]
+    pub cost_code: String,
+    #[serde(default)]
+    pub est_units: String,
+    #[serde(default)]
+    pub act_units: String,
+    #[serde(default)]
+    pub est_amount: Cents,
+    #[serde(default)]
+    pub act_amount: Cents,
+}
+
+fn estimate_columns(trailing: &[&str]) -> Vec<Column> {
+    let mut columns = vec![
+        Column {
+            title: "Job ID\nJob Description\nFor Customer".into(),
+            width: 18,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Phase ID".into(),
+            width: 8,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Cost Code ID".into(),
+            width: 12,
+            align: Align::Left,
+            money: false,
+        },
+    ];
+    for title in trailing {
+        let money = title.contains("Expense") || title.contains("Revenue");
+        columns.push(Column {
+            title: (*title).to_string(),
+            width: if title.ends_with("Units") { 15 } else { 14 },
+            align: Align::Right,
+            money,
+        });
+    }
+    columns
+}
+
+fn units(text: &str) -> String {
+    if text.is_empty() {
+        String::new()
+    } else {
+        qty_text(text.parse::<i64>().unwrap_or(0))
+    }
+}
+
+fn diff(est: &str, act: &str) -> String {
+    let est: i64 = est.parse().unwrap_or(0);
+    let act: i64 = act.parse().unwrap_or(0);
+    qty_text(act - est)
+}
+
+/// `Job Estimates` (capture p-511).
+pub fn job_estimates(company: &str, as_of: &str, rows: &[EstimateRow]) -> Report {
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Job Estimates".into(),
+            format!("As of {as_of}"),
+        ],
+        estimate_columns(&["Est. Exp. Units", "Est. Expenses"]),
+    );
+    report
+        .titles
+        .push("Filter Criteria includes: Report order is by ID.".into());
+    for row in rows {
+        report.row(vec![
+            Cell::text(format!(
+                "{}\n{}\n{}",
+                row.job, row.description, row.customer
+            )),
+            Cell::text(row.phase.clone()),
+            Cell::text(row.cost_code.clone()),
+            Cell::text(units(&row.est_units)),
+            Cell::amount(row.est_amount),
+        ]);
+    }
+    if rows.is_empty() {
+        report.note = Some("This report contains no data.".into());
+    }
+    report
+}
+
+/// `Estimated Job Expenses` (capture p-508).
+pub fn estimated_job_expenses(company: &str, as_of: &str, rows: &[EstimateRow]) -> Report {
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Estimated Job Expenses".into(),
+            format!("As of {as_of}"),
+        ],
+        estimate_columns(&[
+            "Est. Exp. Units",
+            "Act. Exp. Units",
+            "Diff. Exp. Units",
+            "Est. Expense",
+            "Act. Expense",
+            "Diff. Expenses",
+        ]),
+    );
+    report
+        .titles
+        .push("Filter Criteria includes: Report order is by ID.".into());
+    for row in rows {
+        report.row(vec![
+            Cell::text(format!(
+                "{}\n{}\n{}",
+                row.job, row.description, row.customer
+            )),
+            Cell::text(row.phase.clone()),
+            Cell::text(row.cost_code.clone()),
+            Cell::text(units(&row.est_units)),
+            Cell::text(units(&row.act_units)),
+            Cell::text(diff(&row.est_units, &row.act_units)),
+            Cell::amount(row.est_amount),
+            Cell::amount(row.act_amount),
+            Cell::amount(row.act_amount - row.est_amount),
+        ]);
+    }
+    if rows.is_empty() {
+        report.note = Some("This report contains no data.".into());
+    }
+    report
+}
+
+/// `Estimated Job Revenue` (capture p-509).
+pub fn estimated_job_revenue(company: &str, as_of: &str, rows: &[EstimateRow]) -> Report {
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Estimated Job Revenue".into(),
+            format!("As of {as_of}"),
+        ],
+        estimate_columns(&["Est. Revenue", "Act. Revenue", "Diff. Revenue"]),
+    );
+    report
+        .titles
+        .push("Filter Criteria includes: Report order is by ID.".into());
+    for row in rows {
+        report.row(vec![
+            Cell::text(format!(
+                "{}\n{}\n{}",
+                row.job, row.description, row.customer
+            )),
+            Cell::text(row.phase.clone()),
+            Cell::text(row.cost_code.clone()),
+            Cell::amount(row.est_amount),
+            Cell::amount(row.act_amount),
+            Cell::amount(row.act_amount - row.est_amount),
         ]);
     }
     if rows.is_empty() {
