@@ -212,8 +212,10 @@ mod tests {
             figtree_core::money::Cents::from_cents(100),
         ));
         db.save_journal(&entry).expect("save");
-        let mut window = Verification::default();
-        window.choice = 0;
+        let mut window = Verification {
+            choice: 0,
+            ..Verification::default()
+        };
         window.run(&db);
         assert!(window
             .log
