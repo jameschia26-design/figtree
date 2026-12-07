@@ -254,3 +254,11 @@ fn the_1099_vendor_report_asks_for_a_year_and_opens_on_lower_limits() {
     assert_eq!(shell.modify_sort_for_test(), "Vendor ID");
     assert!(shell.modify_lower_limits_for_test());
 }
+
+#[test]
+fn the_report_selector_shows_the_captured_toolbars() {
+    use figtree_app::selector::{FORMS_TOOLBAR, GROUP_ENTRIES_NEED_A_GROUP, TOOLBAR};
+    assert_eq!(TOOLBAR[3], "Edit", "the Reports tab toolbar says Edit");
+    assert_eq!(FORMS_TOOLBAR, ["Close", "Delete", "Copy", "Help"]);
+    assert_eq!(GROUP_ENTRIES_NEED_A_GROUP, ["Delete", "Group", "Edit"]);
+}

@@ -1,0 +1,39 @@
+{
+ "id": "report-groups-view",
+ "window": "Select a Report or Form - Report Groups",
+ "source": "capture p-368-report-groups.png",
+ "status": "built",
+ "captured": {
+  "toolbar": [
+   "Close",
+   "Delete",
+   "Group",
+   "Edit",
+   "Display",
+   "Options",
+   "Columns",
+   "Fonts",
+   "Send To",
+   "Styles",
+   "Copy",
+   "Help"
+  ],
+  "greyed": [
+   "Delete",
+   "Group",
+   "Edit"
+  ],
+  "category_list": "Accounts Receivable ... Report Groups",
+  "heading": "Report Groups: Customized Groups of Reports",
+  "body": "empty when no group exists"
+ },
+ "built_here": [
+  "the category and its heading",
+  "the twelve Reports-tab buttons with Edit in fourth place, Delete/Group/Edit greyed while no group is chosen",
+  "the Forms tab shows its own four buttons"
+ ],
+ "gaps": [
+  "no group can be created; Group, Delete and Edit open nothing",
+  "a tooltip bubble the reference shows over Send To is not copied"
+ ]
+}

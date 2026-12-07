@@ -18,6 +18,18 @@ pub struct ReportCatalogue {
     pub category_titles: std::collections::BTreeMap<String, String>,
 }
 
+impl SelectorState {
+    /// True when the left list is the Report Groups category, where Delete,
+    /// Group and Edit wait for a group to be chosen.
+    pub fn category_is_group_list(&self, catalogue: &ReportCatalogue) -> bool {
+        catalogue
+            .categories()
+            .get(self.category)
+            .map(|name| name.as_str() == "Report Groups")
+            .unwrap_or(false)
+    }
+}
+
 impl ReportCatalogue {
     /// Reads the captured catalogue; anything unreadable leaves an empty list,
     /// never an invented report.
@@ -230,10 +242,17 @@ pub fn draw_forms(ui: &mut egui::Ui, forms: &FormCatalogue, state: &mut Selector
 }
 
 /// The window's toolbar, in the reference's order (capture p-56).
+/// The Reports tab's toolbar (capture p-368).
 pub const TOOLBAR: [&str; 12] = [
-    "Close", "Delete", "Group", "Print", "Display", "Options", "Columns", "Fonts", "Send To",
+    "Close", "Delete", "Group", "Edit", "Display", "Options", "Columns", "Fonts", "Send To",
     "Styles", "Copy", "Help",
 ];
+
+/// The Forms tab carries a shorter toolbar (capture p-49).
+pub const FORMS_TOOLBAR: [&str; 4] = ["Close", "Delete", "Copy", "Help"];
+
+/// Entries the reference greys when no report group is selected (p-368).
+pub const GROUP_ENTRIES_NEED_A_GROUP: [&str; 3] = ["Delete", "Group", "Edit"];
 
 pub fn draw(
     ui: &mut egui::Ui,
@@ -247,8 +266,16 @@ pub fn draw(
     });
     ui.separator();
     ui.horizontal(|ui| {
-        for label in TOOLBAR {
-            let _ = ui.button(label);
+        let buttons: &[&str] = if state.forms_tab {
+            &FORMS_TOOLBAR
+        } else {
+            &TOOLBAR
+        };
+        for label in buttons {
+            let needs_group = !state.forms_tab
+                && GROUP_ENTRIES_NEED_A_GROUP.contains(label)
+                && state.category_is_group_list(catalogue);
+            let _ = ui.add_enabled(!needs_group, egui::Button::new(*label));
         }
     });
     if state.forms_tab {

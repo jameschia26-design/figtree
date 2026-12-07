@@ -67,6 +67,10 @@
   "notes": "built: the keep-open question, crates/figtree-app/src/notice.rs + lib.rs",
   "status": "captured"
  },
+ "cap:p-368-report-groups.png": {
+  "notes": "built: the Report Groups category view and the selector toolbars, crates/figtree-app/src/selector.rs",
+  "status": "captured"
+ },
  "dialog:about": {
   "notes": "crates/figtree-app/src/about.rs from capture p-344; vendor name, web address and telephone removed",
   "status": "built"

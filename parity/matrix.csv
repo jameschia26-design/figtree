@@ -1489,36 +1489,36 @@ cap:p-217-maintain-budgets.png,capture,vm,p-217-maintain-budgets.png,maintain bu
 cap:p-218-aged-receivables-options.png,capture,vm,p-218-aged-receivables-options.png,aged receivables options,captured,
 cap:p-219-aged-receivables-report.png,capture,vm,p-219-aged-receivables-report.png,aged receivables report,captured,
 cap:p-22-maintain-chart-of-accounts.png,capture,vm,p-22-maintain-chart-of-accounts.png,maintain chart of accounts,captured,
-cap:p-220-1099-vendor-report-options.png,capture,vm,p-220-1099-vendor-report-options.png,1099 vendor report options,captured,
+cap:p-220-1099-vendor-report-options.png,capture,vm,p-220-1099-vendor-report-options.png,1099 vendor report options,captured,"built: Modify Report - 1099 Vendor Report, crates/figtree-app/src/modify_report.rs"
 cap:p-221-aged-payables-report.png,capture,vm,p-221-aged-payables-report.png,aged payables report,captured,
 cap:p-222-aged-payables-options.png,capture,vm,p-222-aged-payables-options.png,aged payables options,captured,
 cap:p-223-check-register-options.png,capture,vm,p-223-check-register-options.png,check register options,captured,"built: Modify Report - Check Register, crates/figtree-app/src/modify_report.rs"
 cap:p-224-purchase-journal.png,capture,vm,p-224-purchase-journal.png,purchase journal,captured,
 cap:p-225-purchase-journal-options.png,capture,vm,p-225-purchase-journal-options.png,purchase journal options,captured,"built: Modify Report - Purchase Journal, crates/figtree-app/src/modify_report.rs"
 cap:p-226-vendor-ledgers.png,capture,vm,p-226-vendor-ledgers.png,vendor ledgers,captured,
-cap:p-227-vendor-ledgers-options.png,capture,vm,p-227-vendor-ledgers-options.png,vendor ledgers options,captured,
+cap:p-227-vendor-ledgers-options.png,capture,vm,p-227-vendor-ledgers-options.png,vendor ledgers options,captured,"built: Modify Report - Vendor Ledgers, crates/figtree-app/src/modify_report.rs"
 cap:p-228-cash-disbursements-journal.png,capture,vm,p-228-cash-disbursements-journal.png,cash disbursements journal,captured,
-cap:p-229-cash-disbursements-journal-options.png,capture,vm,p-229-cash-disbursements-journal-options.png,cash disbursements journal options,captured,
+cap:p-229-cash-disbursements-journal-options.png,capture,vm,p-229-cash-disbursements-journal-options.png,cash disbursements journal options,captured,"built: Modify Report - Cash Disbursements Journal, crates/figtree-app/src/modify_report.rs"
 cap:p-23-account-types.png,capture,vm,p-23-account-types.png,account types,captured,
 cap:p-230-vendor-list.png,capture,vm,p-230-vendor-list.png,vendor list,captured,
-cap:p-231-vendor-list-options.png,capture,vm,p-231-vendor-list-options.png,vendor list options,captured,
+cap:p-231-vendor-list-options.png,capture,vm,p-231-vendor-list-options.png,vendor list options,captured,"built: Modify Report - Vendor List, crates/figtree-app/src/modify_report.rs"
 cap:p-232-cash-requirements.png,capture,vm,p-232-cash-requirements.png,cash requirements,captured,
-cap:p-233-cash-requirements-options.png,capture,vm,p-233-cash-requirements-options.png,cash requirements options,captured,
+cap:p-233-cash-requirements-options.png,capture,vm,p-233-cash-requirements-options.png,cash requirements options,captured,"built: Modify Report - Cash Requirements, crates/figtree-app/src/modify_report.rs"
 cap:p-234-customer-list.png,capture,vm,p-234-customer-list.png,customer list,captured,
 cap:p-235-customer-ledgers.png,capture,vm,p-235-customer-ledgers.png,customer ledgers,captured,
 cap:p-236-cash-receipts-journal.png,capture,vm,p-236-cash-receipts-journal.png,cash receipts journal,captured,
 cap:p-237-items-sold-to-customers.png,capture,vm,p-237-items-sold-to-customers.png,items sold to customers,captured,
-cap:p-238-customer-list-options.png,capture,vm,p-238-customer-list-options.png,customer list options,captured,
+cap:p-238-customer-list-options.png,capture,vm,p-238-customer-list-options.png,customer list options,captured,"built: Modify Report - Customer List, crates/figtree-app/src/modify_report.rs"
 cap:p-239-invoice-register.png,capture,vm,p-239-invoice-register.png,invoice register,captured,
 cap:p-24-account-reconciliation.png,capture,vm,p-24-account-reconciliation.png,account reconciliation,captured,
-cap:p-240-invoice-register-options.png,capture,vm,p-240-invoice-register-options.png,invoice register options,captured,
+cap:p-240-invoice-register-options.png,capture,vm,p-240-invoice-register-options.png,invoice register options,captured,"built: Modify Report - Invoice Register, crates/figtree-app/src/modify_report.rs"
 cap:p-241-aged-receivables-with-invoice.png,capture,vm,p-241-aged-receivables-with-invoice.png,aged receivables with invoice,captured,
 cap:p-242-aged-receivables-with-invoice-options.png,capture,vm,p-242-aged-receivables-with-invoice-options.png,aged receivables with invoice options,captured,
 cap:p-243-invoice-register-with-invoice.png,capture,vm,p-243-invoice-register-with-invoice.png,invoice register with invoice,captured,
 cap:p-244-invoice-register-with-invoice-options.png,capture,vm,p-244-invoice-register-with-invoice-options.png,invoice register with invoice options,captured,
 cap:p-245-customer-ledgers-with-invoice.png,capture,vm,p-245-customer-ledgers-with-invoice.png,customer ledgers with invoice,captured,
 cap:p-246-customer-ledgers-with-invoice-options.png,capture,vm,p-246-customer-ledgers-with-invoice-options.png,customer ledgers with invoice options,captured,
-cap:p-247-cash-receipts-journal-options.png,capture,vm,p-247-cash-receipts-journal-options.png,cash receipts journal options,captured,
+cap:p-247-cash-receipts-journal-options.png,capture,vm,p-247-cash-receipts-journal-options.png,cash receipts journal options,captured,"built: Modify Report - Cash Receipts Journal, crates/figtree-app/src/modify_report.rs"
 cap:p-248-chart-of-accounts.png,capture,vm,p-248-chart-of-accounts.png,chart of accounts,captured,
 cap:p-249-cash-account-register.png,capture,vm,p-249-cash-account-register.png,cash account register,captured,
 cap:p-25-options-menu.png,capture,vm,p-25-options-menu.png,options menu,captured,
@@ -1648,6 +1648,10 @@ cap:p-361-startup-screen.png,capture,vm,p-361-startup-screen.png,startup screen,
 cap:p-362-open-existing-company.png,capture,vm,p-362-open-existing-company.png,open existing company,captured,
 cap:p-363-whats-new.png,capture,vm,p-363-whats-new.png,whats new,captured,
 cap:p-364-maintain-users-submenu.png,capture,vm,p-364-maintain-users-submenu.png,maintain users submenu,captured,
+cap:p-365-open-archived-company.png,capture,vm,p-365-open-archived-company.png,open archived company,captured,"built: Open Archived Company, crates/figtree-app/src/open_archive.rs"
+cap:p-366-restore-archive.png,capture,vm,p-366-restore-archive.png,restore archive,captured,"built: File > Restore Archive opens the backup picker, crates/figtree-app/src/lib.rs"
+cap:p-367-keep-company-open.png,capture,vm,p-367-keep-company-open.png,keep company open,captured,"built: the keep-open question, crates/figtree-app/src/notice.rs + lib.rs"
+cap:p-368-report-groups.png,capture,vm,p-368-report-groups.png,report groups,captured,"built: the Report Groups category view and the selector toolbars, crates/figtree-app/src/selector.rs"
 cap:p-37-payroll-setup-required.png,capture,vm,p-37-payroll-setup-required.png,payroll setup required,captured,
 cap:p-38-account-register.png,capture,vm,p-38-account-register.png,account register,captured,
 cap:p-39-employee-setup-gate.png,capture,vm,p-39-employee-setup-gate.png,employee setup gate,captured,
