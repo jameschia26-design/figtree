@@ -122,9 +122,17 @@ pub fn draw_daily_register(ui: &mut egui::Ui, window: &mut DailyRegister) {
             ui.hyperlink(HOW_DO_I);
         });
     });
+    // Numbers line up under their right-aligned headings, and the totals row
+    // carries the Print link, exactly as the reference does (capture p-371).
+    let right = |ui: &mut egui::Ui, text: &str| {
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.label(text);
+        });
+    };
     egui::Grid::new("daily-register")
         .num_columns(5)
         .striped(true)
+        .min_col_width(90.0)
         .show(ui, |ui| {
             ui.strong(COLUMNS[0]);
             ui.strong(GROUP_HEADINGS[0]);
@@ -140,21 +148,19 @@ pub fn draw_daily_register(ui: &mut egui::Ui, window: &mut DailyRegister) {
             ui.end_row();
             for row in &window.rows {
                 ui.label(row.kind);
-                ui.label(row.day_count.to_string());
-                ui.label(row.day_amount.to_string());
-                ui.label(row.period_count.to_string());
-                ui.label(row.period_amount.to_string());
+                right(ui, &row.day_count.to_string());
+                right(ui, &row.day_amount.to_string());
+                right(ui, &row.period_count.to_string());
+                right(ui, &row.period_amount.to_string());
                 ui.end_row();
             }
+            ui.hyperlink(PRINT_LINK);
+            right(ui, &window.total.day_count.to_string());
+            right(ui, &window.total.day_amount.to_string());
+            right(ui, &window.total.period_count.to_string());
+            right(ui, &window.total.period_amount.to_string());
+            ui.end_row();
         });
-    ui.separator();
-    ui.horizontal(|ui| {
-        ui.hyperlink(PRINT_LINK);
-        ui.label(window.total.day_count.to_string());
-        ui.label(window.total.day_amount.to_string());
-        ui.label(window.total.period_count.to_string());
-        ui.label(window.total.period_amount.to_string());
-    });
 }
 
 #[cfg(test)]
