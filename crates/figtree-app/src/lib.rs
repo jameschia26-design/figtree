@@ -2781,6 +2781,14 @@ impl Shell {
     }
 
     /// The notice text on the open window, if any, for tests.
+    /// True when the open notice carries the "do not show again" tick.
+    pub fn notice_has_tick_for_test(&self) -> bool {
+        self.windows.iter().any(|window| match &window.body {
+            Body::Notice(notice) => notice.retired && notice.show_tick,
+            _ => false,
+        })
+    }
+
     pub fn notice_for_test(&self) -> Option<String> {
         self.windows.iter().find_map(|window| match &window.body {
             Body::Notice(notice) => Some(notice.text.clone()),
@@ -4539,9 +4547,14 @@ impl Shell {
         if RETIRED_SERVICES.contains(&plain) {
             let title = "Figtree Accounting".to_string();
             if !self.windows.iter().any(|w| w.title == title && w.open) {
+                let body = if RETIRED_WITHOUT_TICK.contains(&plain) {
+                    notice::Notice::retired_service_plain()
+                } else {
+                    notice::Notice::retired_service()
+                };
                 self.windows.push(OpenWindow {
                     title: title.clone(),
-                    body: Body::Notice(Box::new(notice::Notice::retired_service())),
+                    body: Body::Notice(Box::new(body)),
                     open: true,
                 });
             }
@@ -6470,7 +6483,7 @@ fn draw_internal_review(ui: &mut egui::Ui, review: &mut InternalReview) {
 
 /// Menu entries whose service the reference has retired; each answers with the
 /// same notice.
-pub const RETIRED_SERVICES: [&str; 12] = [
+pub const RETIRED_SERVICES: [&str; 16] = [
     "Select for Payroll Entry",
     "Transmit Electronic Payments",
     "Check for Updates",
@@ -6483,6 +6496,18 @@ pub const RETIRED_SERVICES: [&str; 12] = [
     "Figtree Web Transaction Center",
     "PeachSync Wizard",
     "Figtree Resource Center",
+    "Shipments",
+    "Track A Package",
+    "UPS.com",
+    "Shipping Registration Wizard",
+];
+
+/// Retired entries that answer without the "do not show again" tick.
+pub const RETIRED_WITHOUT_TICK: [&str; 4] = [
+    "Shipments",
+    "Track A Package",
+    "UPS.com",
+    "Shipping Registration Wizard",
 ];
 
 /// The category each Reports & Forms entry opens the chooser on.

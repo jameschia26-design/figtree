@@ -25,3 +25,12 @@ fn payroll_entry_asks_for_the_setup_wizard_first() {
         .iter()
         .any(|title| title.contains("Payroll Setup")));
 }
+
+#[test]
+fn shipments_is_retired_without_the_tick() {
+    let mut shell = Shell::default();
+    shell.open_screen_with_menu("Tasks", "Shipments/Shipments");
+    let text = shell.notice_for_test().expect("notice");
+    assert!(text.contains("no longer available"));
+    assert!(!shell.notice_has_tick_for_test());
+}

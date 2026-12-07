@@ -8,6 +8,12 @@
   "OK"
  ],
  "seen_on": "Tasks > Select for Payroll Entry",
- "expect_same": "every retired service: the online payment and update entries, the web and storefront entries, the partner and resource-centre entries, and Obsolescence Information itself",
- "posting": "none"
+ "expect_same": "every retired service: the online payment and update entries, the web and storefront entries, the partner and resource-centre entries, and Obsolescence Information itself plus the four Shipments entries, which show it without the tick",
+ "posting": "none",
+ "captures": [
+  "p-325-service-no-longer-available.png",
+  "p-334-shipments-service-no-longer-available.png"
+ ],
+ "checkbox_present_for": "Select for Payroll Entry and the other Services menu entries (p-325)",
+ "checkbox_absent_for": "the Shipments entries (p-334)"
 }

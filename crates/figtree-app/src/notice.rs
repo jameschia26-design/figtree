@@ -23,6 +23,9 @@ pub struct Notice {
     pub do_not_show: bool,
     /// Some notices carry a single OK instead of Yes and No.
     pub ok_only: bool,
+    /// The retired-service notice also carries a "do not show again" tick,
+    /// except when it comes from a menu entry that is gone for good (p-334).
+    pub show_tick: bool,
 }
 
 impl Notice {
@@ -37,6 +40,7 @@ impl Notice {
             retired: false,
             do_not_show: false,
             ok_only: false,
+            show_tick: true,
         }
     }
 
@@ -52,10 +56,20 @@ impl Notice {
         }
     }
 
-    /// The dialog the reference shows for a service it has retired (p-325).
+    /// The dialog the reference shows for a service it has retired (p-325,
+    /// p-334). `tick` is false for entries that have no repeat warning.
     pub fn retired_service() -> Self {
+        Self::retired_with_tick(true)
+    }
+
+    pub fn retired_service_plain() -> Self {
+        Self::retired_with_tick(false)
+    }
+
+    fn retired_with_tick(tick: bool) -> Self {
         Self {
             retired: true,
+            show_tick: tick,
             ..Self::new(
                 "Figtree Accounting",
                 "This service is no longer available with this version of Figtree. In order to use this service you must upgrade to the latest version of Figtree. For additional details, select the Services menu, then Obsolescence Information.",
