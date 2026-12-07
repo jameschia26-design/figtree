@@ -3,6 +3,8 @@
 //! A VIEW gives each report its columns, widths, alignment and titles; the
 //! engine adds the reference page furniture (company name, report title,
 //! period line) and renders rows.
+pub mod output;
+
 use figtree_core::account::{AccountType, Chart};
 use figtree_core::journal::{net, trial_balance, JournalEntry, TrialRow};
 use figtree_core::money::Cents;

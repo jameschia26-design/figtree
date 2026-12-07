@@ -7,6 +7,10 @@
   "notes": "asks This will close the current company, then lists the archives; read-only opening is a gap",
   "status": "built"
  },
+ "behaviour:Report Viewer > Excel/PDF": {
+  "notes": "Excel writes a CSV and PDF writes a text PDF of the displayed report lines beside a file-backed company, or in the system temp directory for an in-memory company. No spreadsheet application automation; CSV is Excel-readable.",
+  "status": "built"
+ },
  "behaviour:Reports & Forms > Columns": {
   "notes": "opens Modify Report - <report> (capture p-409), whose Other Options group links to the Columns dialog (p-407) and the Fonts tab (p-410). Reports with no Modify Report window fall back to the Columns dialog. The date boxes print as text fields, not the reference's drop-down date pickers, and OK still prints the report's built-in columns.",
   "status": "built"
@@ -1065,6 +1069,18 @@
  },
  "report:Financial Statements/<Standard> Cash Flow": {
   "notes": "capture p-420: operating adjustments per current account, investing, financing, net change and the closing cash summary; figures reproduce the capture to the cent on a matching set of books (fixture_golden.rs).",
+  "status": "built"
+ },
+ "report:Financial Statements/<Standard> Income - 12 Period": {
+  "notes": "capture p-421: twelve period columns, revenues, cost of sales, expenses, totals; row-level heading/source captured. Values calculated from each period's posted journal.",
+  "status": "built"
+ },
+ "report:Financial Statements/<Standard> Income/Earnings": {
+  "notes": "captures p-424/p-425: income statement followed by beginning retained earnings, adjustments, dividends and ending retained earnings. Combined header is 'Statement of Income and Retained Earnings'.",
+  "status": "built"
+ },
+ "report:Financial Statements/<Standard> Retained Earnings": {
+  "notes": "capture p-423: beginning retained earnings, adjustments, net income, subtotal, dividends, ending retained earnings. Captured synthetic fixture values reproduced to the cent.",
   "status": "built"
  },
  "report:General Ledger/Cash Account Register": {

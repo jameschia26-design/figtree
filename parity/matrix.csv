@@ -1138,7 +1138,7 @@ report:Financial Statements/<Standard> Balance Sheet,report,vm,Financial Stateme
 report:Financial Statements/<Standard> Balance Sheet/Budg.,report,vm,Financial Statements,<Standard> Balance Sheet/Budg.,spec,"Assets, liabilities, and capital as of a specific date and the corresponding bud"
 report:Financial Statements/<Standard> Cash Flow,report,vm,Financial Statements,<Standard> Cash Flow,built,"capture p-420: operating adjustments per current account, investing, financing, net change and the closing cash summary; figures reproduce the capture to the cent on a matching set of books (fixture_golden.rs)."
 report:Financial Statements/<Standard> GL Account Summary,report,vm,Financial Statements,<Standard> GL Account Summary,spec,"Beginning balance, activity, and ending balances."
-report:Financial Statements/<Standard> Income - 12 Period,report,vm,Financial Statements,<Standard> Income - 12 Period,spec,Income and expenses for companies that use 12 periods per fiscal year.
+report:Financial Statements/<Standard> Income - 12 Period,report,vm,Financial Statements,<Standard> Income - 12 Period,built,"capture p-421: twelve period columns, revenues, cost of sales, expenses, totals; row-level heading/source captured. Values calculated from each period's posted journal."
 report:Financial Statements/<Standard> Income 2 yrs,report,vm,Financial Statements,<Standard> Income 2 yrs,spec,Income and expenses for the current period and year-to-date for this year and la
 report:Financial Statements/<Standard> Income Stmnt,report,vm,Financial Statements,<Standard> Income Stmnt,spec,"Income and expenses for the current period and the year-to-date, including perce"
 report:Financial Statements/<Standard> Income/2 Budget-Per,report,vm,Financial Statements,<Standard> Income/2 Budget-Per,spec,Compares period income and expenses to two budgets.
@@ -1146,8 +1146,8 @@ report:Financial Statements/<Standard> Income/2 Budget-YTD,report,vm,Financial S
 report:Financial Statements/<Standard> Income/Budget,report,vm,Financial Statements,<Standard> Income/Budget,spec,Compares period and year-to-date income and expenses to budgeted amounts.
 report:Financial Statements/<Standard> Income/Budget-Per,report,vm,Financial Statements,<Standard> Income/Budget-Per,spec,Compares period income and expenses to the budgeted amounts and to actual amount
 report:Financial Statements/<Standard> Income/Budget-YTD,report,vm,Financial Statements,<Standard> Income/Budget-YTD,spec,Compares period income and expenses to the year-to-date budgeted amounts and to 
-report:Financial Statements/<Standard> Income/Earnings,report,vm,Financial Statements,<Standard> Income/Earnings,spec,Combines the Income Statement and Statement of Retained Earnings for the current
-report:Financial Statements/<Standard> Retained Earnings,report,vm,Financial Statements,<Standard> Retained Earnings,spec,Shows the Statement of Retained Earnings for the current period and year-to-date
+report:Financial Statements/<Standard> Income/Earnings,report,vm,Financial Statements,<Standard> Income/Earnings,built,"captures p-424/p-425: income statement followed by beginning retained earnings, adjustments, dividends and ending retained earnings. Combined header is 'Statement of Income and Retained Earnings'."
+report:Financial Statements/<Standard> Retained Earnings,report,vm,Financial Statements,<Standard> Retained Earnings,built,"capture p-423: beginning retained earnings, adjustments, net income, subtotal, dividends, ending retained earnings. Captured synthetic fixture values reproduced to the cent."
 report:Financial Statements/<Standard> Stmnt Changes,report,vm,Financial Statements,<Standard> Stmnt Changes,spec,Statement of changes in financial position for the current period and year-to-da
 report:General Ledger/Account Variance,report,vm,General Ledger,Account Variance,spec,"Actual amount, budget amount, variance amount, and variance percent for the peri"
 report:General Ledger/Account Variance-Dual Budgets,report,vm,General Ledger,Account Variance-Dual Budgets,spec,"Actual amount, budget amount, variance amount, and variance percent for two budg"
@@ -1715,6 +1715,7 @@ cap:p-422-fs-gl-account-summary.png,capture,vm,p-422-fs-gl-account-summary.png,f
 cap:p-423-fs-retained-earnings.png,capture,vm,p-423-fs-retained-earnings.png,fs retained earnings,captured,
 cap:p-424-fs-income-and-retained-earnings.png,capture,vm,p-424-fs-income-and-retained-earnings.png,fs income and retained earnings,captured,
 cap:p-425-fs-income-and-retained-earnings-end.png,capture,vm,p-425-fs-income-and-retained-earnings-end.png,fs income and retained earnings end,captured,
+cap:p-426-fs-income-statement-full.png,capture,vm,p-426-fs-income-statement-full.png,fs income statement full,captured,
 cap:p-43-maintain-jobs.png,capture,vm,p-43-maintain-jobs.png,maintain jobs,captured,
 cap:p-44-build-unbuild-assemblies.png,capture,vm,p-44-build-unbuild-assemblies.png,build unbuild assemblies,captured,
 cap:p-45-inventory-adjustments.png,capture,vm,p-45-inventory-adjustments.png,inventory adjustments,captured,

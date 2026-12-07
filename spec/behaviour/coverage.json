@@ -1,34 +1,34 @@
 {
- "row_count": 1769,
+ "row_count": 1774,
  "counts": {
   "screenshot": {
-   "proven": 771,
+   "proven": 779,
    "n/a": 793,
-   "gap": 205
+   "gap": 202
   },
   "tab_order": {
    "proven": 733,
-   "n/a": 1036,
+   "n/a": 1041,
    "gap": 0
   },
   "defaults": {
    "proven": 81,
-   "n/a": 1250,
+   "n/a": 1255,
    "gap": 438
   },
   "validation": {
    "proven": 61,
-   "n/a": 1252,
+   "n/a": 1257,
    "gap": 456
   },
   "keyboard": {
    "proven": 935,
-   "n/a": 834,
+   "n/a": 839,
    "gap": 0
   },
   "posting": {
    "proven": 67,
-   "n/a": 1586,
+   "n/a": 1591,
    "gap": 116
   }
  },
@@ -2423,7 +2423,6 @@
    "id": "report:Financial Statements/<Standard> GL Account Summary",
    "kind": "report",
    "missing": [
-    "screenshot",
     "defaults",
     "validation"
    ]
@@ -2499,7 +2498,6 @@
    "id": "report:Financial Statements/<Standard> Income/Earnings",
    "kind": "report",
    "missing": [
-    "screenshot",
     "defaults",
     "validation"
    ]
@@ -2508,7 +2506,6 @@
    "id": "report:Financial Statements/<Standard> Retained Earnings",
    "kind": "report",
    "missing": [
-    "screenshot",
     "defaults",
     "validation"
    ]
@@ -38425,8 +38422,8 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-422-fs-gl-account-summary.png"
     ],
     "tab_order": [
      "n/a",
@@ -38695,8 +38692,8 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-424-fs-income-and-retained-earnings.png"
     ],
     "tab_order": [
      "n/a",
@@ -38725,8 +38722,8 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-423-fs-retained-earnings.png"
     ],
     "tab_order": [
      "n/a",
@@ -55617,6 +55614,156 @@
     "screenshot": [
      "proven",
      "p-421-fs-income-12-periods-rows.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-422-fs-gl-account-summary.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-422-fs-gl-account-summary.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-423-fs-retained-earnings.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-423-fs-retained-earnings.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-424-fs-income-and-retained-earnings.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-424-fs-income-and-retained-earnings.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-425-fs-income-and-retained-earnings-end.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-425-fs-income-and-retained-earnings-end.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-426-fs-income-statement-full.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-426-fs-income-statement-full.png"
     ],
     "tab_order": [
      "n/a",

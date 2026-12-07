@@ -5900,6 +5900,48 @@ impl Shell {
         });
     }
 
+    /// Writes the report's printed lines beside the company file, or into the
+    /// temporary folder when the company was never opened from a file.
+    pub fn export_report(&self, title: &str, kind: &str) -> Result<std::path::PathBuf, String> {
+        let lines = self
+            .windows
+            .iter()
+            .find(|window| window.title == title && window.open)
+            .and_then(|window| match &window.body {
+                Body::Report(lines) => Some(lines.clone()),
+                _ => None,
+            })
+            .ok_or_else(|| format!("{title} has no report to export"))?;
+        let dir = self
+            .db
+            .path()
+            .and_then(|path| path.parent().map(std::path::Path::to_path_buf))
+            .unwrap_or_else(std::env::temp_dir);
+        let stem: String = title
+            .chars()
+            .map(|ch| {
+                if ch.is_ascii_alphanumeric() || ch == '-' || ch == '_' || ch == ' ' {
+                    ch
+                } else {
+                    '_'
+                }
+            })
+            .collect();
+        let extension = match kind {
+            "PDF" => "pdf",
+            _ => "csv",
+        };
+        let path = dir.join(format!("{}.{}", stem.trim(), extension));
+        let written = if extension == "pdf" {
+            std::fs::write(&path, figtree_reports::output::report_pdf(title, &lines))
+        } else {
+            std::fs::write(&path, figtree_reports::output::to_csv(&lines))
+        };
+        written
+            .map(|()| path.clone())
+            .map_err(|error| error.to_string())
+    }
+
     /// Acts on a report viewer toolbar entry (capture p-408).
     fn handle_report_action(&mut self, title: &str, action: &str) {
         match action {
@@ -5943,6 +5985,11 @@ impl Shell {
             "Find" => {
                 self.open_screen("Find Transactions");
             }
+            // Excel writes a CSV and PDF a one-dependency PDF of the same lines.
+            "Excel" | "PDF" => match self.export_report(title, action) {
+                Ok(path) => self.status.message = format!("Saved {}", path.display()),
+                Err(message) => self.status.message = message,
+            },
             other => {
                 self.status.message = format!("{other} is not available in this build.");
             }

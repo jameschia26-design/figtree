@@ -211,6 +211,8 @@ pub struct CompanyInfo {
 /// One company file.
 pub struct CompanyDb {
     conn: Connection,
+    /// Where the company file lives, so exports land beside it.
+    path: Option<std::path::PathBuf>,
 }
 
 impl CompanyDb {
@@ -222,25 +224,38 @@ impl CompanyDb {
     }
 
     pub fn open(path: impl AsRef<std::path::Path>) -> Result<Self, StoreError> {
-        let conn = Connection::open(path)?;
+        let path = path.as_ref().to_path_buf();
+        let conn = Connection::open(&path)?;
         conn.pragma_update(None, "foreign_keys", "ON")?;
-        let db = Self { conn };
+        let db = Self {
+            conn,
+            path: Some(path),
+        };
         db.migrate()?;
         Ok(db)
+    }
+
+    /// The company file's path, when it was opened from one.
+    pub fn path(&self) -> Option<&std::path::Path> {
+        self.path.as_deref()
     }
 
     /// Opens an archived company read-only: SQLite itself refuses every write,
     /// so an archived company can be read and printed but never changed.
     pub fn open_read_only(path: impl AsRef<std::path::Path>) -> Result<Self, StoreError> {
-        let conn = Connection::open(path)?;
+        let path = path.as_ref().to_path_buf();
+        let conn = Connection::open(&path)?;
         conn.pragma_update(None, "query_only", "ON")?;
-        Ok(Self { conn })
+        Ok(Self {
+            conn,
+            path: Some(path),
+        })
     }
 
     pub fn open_memory() -> Result<Self, StoreError> {
         let conn = Connection::open_in_memory()?;
         conn.pragma_update(None, "foreign_keys", "ON")?;
-        let db = Self { conn };
+        let db = Self { conn, path: None };
         db.migrate()?;
         Ok(db)
     }

@@ -332,6 +332,30 @@ fn the_year_to_date_budget_and_last_year_statement_prints_seven_columns() {
 }
 
 #[test]
+fn reports_export_to_csv_and_pdf_in_the_temporary_folder_for_memory_companies() {
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("Financial Statements"));
+    shell.select_report_for_test("Financial Statements", "<Standard> Income Stmnt");
+    shell.display_selected_report_for_test();
+    let title = shell
+        .window_titles()
+        .iter()
+        .find(|title| title.as_str() == "Income Statement")
+        .cloned()
+        .unwrap();
+    let csv = shell.export_report(&title, "Excel").expect("CSV export");
+    let csv_text = std::fs::read_to_string(&csv).expect("read CSV");
+    assert!(csv_text.contains("SYNTHETIC PARITY FIXTURE"), "{csv_text}");
+    assert!(csv_text.contains("Total Revenues"), "{csv_text}");
+    std::fs::remove_file(csv).expect("remove CSV fixture");
+    let pdf = shell.export_report(&title, "PDF").expect("PDF export");
+    let bytes = std::fs::read(&pdf).expect("read PDF");
+    assert!(bytes.starts_with(b"%PDF-1.4"));
+    assert!(String::from_utf8_lossy(&bytes).contains("Total Revenues"));
+    std::fs::remove_file(pdf).expect("remove PDF fixture");
+}
+
+#[test]
 fn the_retained_earnings_statement_prints_the_captured_lines() {
     let mut shell = Shell::default();
     shell.open_report_selector(Some("Financial Statements"));
