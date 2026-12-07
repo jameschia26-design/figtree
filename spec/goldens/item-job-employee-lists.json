@@ -1,0 +1,17 @@
+{
+ "id": "item-job-employee-lists",
+ "window": "Item List, Item Master List, Job List, Phase List, Cost Code List, Employee List",
+ "source": "help-derived (reference pages not captured)",
+ "status": "built",
+ "help_derived": true,
+ "built_here": [
+  "six list reports with a Report order is by ID filter line",
+  "items show ID, description, costing method, quantity on hand and value",
+  "jobs, phases and cost codes list their stored IDs and descriptions",
+  "employees show ID, name, residency and status"
+ ],
+ "gaps": [
+  "the reference page layouts for these six were never captured",
+  "the item list prints the costing method's internal name, not the reference's wording"
+ ]
+}

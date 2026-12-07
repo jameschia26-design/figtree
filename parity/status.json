@@ -939,6 +939,30 @@
   "notes": "spec/goldens/trial-balance.json reproduced to the cent; test in tests/report_selector.rs",
   "status": "built"
  },
+ "report:Inventory/Item List": {
+  "notes": "text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json",
+  "status": "built"
+ },
+ "report:Inventory/Item Master List": {
+  "notes": "text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json",
+  "status": "built"
+ },
+ "report:Job Reports/Cost Code List": {
+  "notes": "text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json",
+  "status": "built"
+ },
+ "report:Job Reports/Job List": {
+  "notes": "text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json",
+  "status": "built"
+ },
+ "report:Job Reports/Phase List": {
+  "notes": "text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json",
+  "status": "built"
+ },
+ "report:Payroll/Employee List": {
+  "notes": "text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json",
+  "status": "built"
+ },
  "report:Payroll/Payroll Journal": {
   "notes": "figtree_reports::journal_report fed by the pay run's journal; layout from the captured journal report, content help-derived until the reference's Payroll Journal is captured",
   "status": "built"

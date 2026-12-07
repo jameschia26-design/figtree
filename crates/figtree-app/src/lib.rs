@@ -363,6 +363,12 @@ pub enum ReportKind {
     CustomerMasterFile,
     ProspectList,
     ContactList,
+    ItemList,
+    ItemMasterList,
+    JobList,
+    PhaseList,
+    CostCodeList,
+    EmployeeList,
 }
 
 impl ReportKind {
@@ -393,12 +399,30 @@ impl ReportKind {
             Self::CustomerMasterFile => "Customer Master File List",
             Self::ProspectList => "Prospect List",
             Self::ContactList => "Contact List",
+            Self::ItemList => "Item List",
+            Self::ItemMasterList => "Item Master List",
+            Self::JobList => "Job List",
+            Self::PhaseList => "Phase List",
+            Self::CostCodeList => "Cost Code List",
+            Self::EmployeeList => "Employee List",
         }
     }
 
     pub fn from_label(label: &str) -> Option<Self> {
         let l = label.to_ascii_lowercase();
-        if l.contains("vendor master file") {
+        if l.contains("item master list") {
+            Some(Self::ItemMasterList)
+        } else if l == "item list" {
+            Some(Self::ItemList)
+        } else if l == "job list" {
+            Some(Self::JobList)
+        } else if l == "phase list" {
+            Some(Self::PhaseList)
+        } else if l.contains("cost code list") {
+            Some(Self::CostCodeList)
+        } else if l == "employee list" {
+            Some(Self::EmployeeList)
+        } else if l.contains("vendor master file") {
             Some(Self::VendorMasterFile)
         } else if l.contains("customer master file") {
             Some(Self::CustomerMasterFile)
@@ -7505,6 +7529,98 @@ impl Shell {
                 "Customer ID",
                 &self.aged_rows(false),
             )),
+            ReportKind::ItemList | ReportKind::ItemMasterList => {
+                let rows: Vec<Vec<String>> = self
+                    .db
+                    .items()
+                    .unwrap_or_default()
+                    .into_iter()
+                    .map(|item| {
+                        vec![
+                            item.id.clone(),
+                            item.description.clone(),
+                            format!("{:?}", item.method),
+                            item.on_hand.to_string(),
+                            item.value.display(),
+                        ]
+                    })
+                    .collect();
+                let title = kind.title();
+                Ok(figtree_reports::lists::text_list(
+                    &company,
+                    title,
+                    "Report order is by ID.",
+                    &[
+                        "Item ID",
+                        "Description",
+                        "Costing Method",
+                        "On Hand",
+                        "Value",
+                    ],
+                    &rows,
+                ))
+            }
+            ReportKind::JobList | ReportKind::PhaseList | ReportKind::CostCodeList => {
+                let key = match kind {
+                    ReportKind::PhaseList => "phases",
+                    ReportKind::CostCodeList => "costcodes",
+                    _ => "jobs",
+                };
+                let rows: Vec<Vec<String>> = self
+                    .db
+                    .setting(key)
+                    .ok()
+                    .flatten()
+                    .and_then(|text| serde_json::from_str::<Vec<serde_json::Value>>(&text).ok())
+                    .unwrap_or_default()
+                    .into_iter()
+                    .map(|record| {
+                        let field = |name: &str| {
+                            record
+                                .get(name)
+                                .and_then(|value| value.as_str())
+                                .unwrap_or_default()
+                                .to_string()
+                        };
+                        vec![field("id"), field("description")]
+                    })
+                    .collect();
+                Ok(figtree_reports::lists::text_list(
+                    &company,
+                    kind.title(),
+                    "Report order is by ID.",
+                    &["ID", "Description"],
+                    &rows,
+                ))
+            }
+            ReportKind::EmployeeList => {
+                let rows: Vec<Vec<String>> = self
+                    .db
+                    .employees()
+                    .unwrap_or_default()
+                    .into_iter()
+                    .map(|employee| {
+                        vec![
+                            employee.code.clone(),
+                            employee.name.clone(),
+                            employee.residency.clone(),
+                            if employee.active {
+                                "Active"
+                            } else {
+                                "Inactive"
+                            }
+                            .to_string(),
+                        ]
+                    })
+                    .collect();
+                Ok(figtree_reports::lists::text_list(
+                    &company,
+                    "Employee List",
+                    "Report order is by ID.",
+                    &["Employee ID", "Name", "Residency", "Status"],
+                    &rows,
+                ))
+            }
             ReportKind::VendorMasterFile => Ok(figtree_reports::lists::party_list(
                 &company,
                 "Vendor Master File List",

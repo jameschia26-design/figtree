@@ -327,3 +327,31 @@ fn the_master_file_lists_open_with_their_own_titles() {
         );
     }
 }
+
+#[test]
+fn the_item_job_and_employee_lists_open() {
+    for (category, name) in [
+        ("Inventory", "Item List"),
+        ("Inventory", "Item Master List"),
+        ("Job Reports", "Job List"),
+        ("Job Reports", "Phase List"),
+        ("Job Reports", "Cost Code List"),
+        ("Payroll", "Employee List"),
+    ] {
+        let mut shell = Shell::default();
+        shell.open_report_selector(Some(category));
+        shell.select_report_for_test(category, name);
+        shell.display_selected_report_for_test();
+        let title = shell
+            .window_titles()
+            .iter()
+            .find(|title| title.contains(name))
+            .cloned()
+            .unwrap_or_default();
+        let text = shell.report_text_for_test(&title);
+        assert!(
+            text.contains(name) || text.contains("This report contains no data."),
+            "{name} produced {text}"
+        );
+    }
+}

@@ -1194,7 +1194,7 @@ report:Accounts Payable/Vendor Master File List,report,vm,Accounts Payable,Vendo
 report:Accounts Payable/Vendor Transaction History,report,vm,Accounts Payable,Vendor Transaction History,spec,Purchases by vendor with detail invoice information.
 report:Payroll/Current Earnings Report,report,vm,Payroll,Current Earnings Report,spec,"Detailed payroll check information for the current period, by employee."
 report:Payroll/Employee Compensation Report,report,vm,Payroll,Employee Compensation Report,spec,"Raise dates, amounts, and percentages in detail, by employee. Print in landscape"
-report:Payroll/Employee List,report,vm,Payroll,Employee List,spec,"Employee address, social security number, federal filing status, and pay type."
+report:Payroll/Employee List,report,vm,Payroll,Employee List,built,text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json
 report:Payroll/Exception Report,report,vm,Payroll,Exception Report,spec,Identify and update employees with incorrect withholdings.
 report:Payroll/Payroll Check Register,report,vm,Payroll,Payroll Check Register,spec,Payroll checks (printed and unprinted).
 report:Payroll/Payroll Journal,report,vm,Payroll,Payroll Journal,built,"figtree_reports::journal_report fed by the pay run's journal; layout from the captured journal report, content help-derived until the reference's Payroll Journal is captured"
@@ -1204,17 +1204,17 @@ report:Payroll/Quarterly Earnings Report,report,vm,Payroll,Quarterly Earnings Re
 report:Payroll/Tax Liability Report,report,vm,Payroll,Tax Liability Report,spec,"Adjusted gross, taxable gross, tax withheld, and liability amounts for all payro"
 report:Payroll/Vacation and Sick Time Report,report,vm,Payroll,Vacation and Sick Time Report,spec,"Vacation and sick time accrued, taken and balance for the selected date range."
 report:Payroll/Yearly Earnings Report,report,vm,Payroll,Yearly Earnings Report,spec,Detailed information per payroll check for the entire year-to-date (by employee)
-report:Job Reports/Cost Code List,report,vm,Job Reports,Cost Code List,spec,Job cost code list showing type and active or inactive status.
+report:Job Reports/Cost Code List,report,vm,Job Reports,Cost Code List,built,text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json
 report:Job Reports/Estimated Job Expenses,report,vm,Job Reports,Estimated Job Expenses,spec,Estimates for units and expenses vs. actuals (subtotaled by job)
 report:Job Reports/Estimated Job Revenue,report,vm,Job Reports,Estimated Job Revenue,spec,Estimated revenues vs. actual revenues (subtotaled by job)
 report:Job Reports/Job Costs by Type,report,vm,Job Reports,Job Costs by Type,spec,Costs and number of units broken down by cost type for jobs that have phases.
 report:Job Reports/Job Estimates,report,vm,Job Reports,Job Estimates,spec,"Estimated units and expenses for each job, including phases, and cost codes."
 report:Job Reports/Job Ledger,report,vm,Job Reports,Job Ledger,spec,"Transactions that are assigned to a job, including subtotals by phase and job."
-report:Job Reports/Job List,report,vm,Job Reports,Job List,spec,"Jobs with starting and ending date, Customer ID, and completion status."
+report:Job Reports/Job List,report,vm,Job Reports,Job List,built,text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json
 report:Job Reports/Job Master File List,report,vm,Job Reports,Job Master File List,spec,Jobs with complete detail as entered in Maintain Jobs.
 report:Job Reports/Job Profitability Report,report,vm,Job Reports,Job Profitability Report,spec,"Jobs with activity, actual expenses, revenues and gross job profit."
 report:Job Reports/Job Register,report,vm,Job Reports,Job Register,spec,"Job information, including transaction activity for a specific date and the curr"
-report:Job Reports/Phase List,report,vm,Job Reports,Phase List,spec,Job phase list showing the active or inactive status and whether a phase uses co
+report:Job Reports/Phase List,report,vm,Job Reports,Phase List,built,text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json
 report:Job Reports/Unbilled Job Expense,report,vm,Job Reports,Unbilled Job Expense,spec,Expense transactions assigned to jobs that have not been applied to an invoice.
 report:Account Reconciliation/Account Reconciliation,report,vm,Account Reconciliation,Account Reconciliation,spec,Information from the last account or bank reconciliation.
 report:Account Reconciliation/Account Register,report,vm,Account Reconciliation,Account Register,spec,"Transactions for an account, including a running balance."
@@ -1247,8 +1247,8 @@ report:Inventory/Inventory Stock Status Report,report,vm,Inventory,Inventory Sto
 report:Inventory/Inventory Unit Activity Report,report,vm,Inventory,Inventory Unit Activity Report,spec,Item purchases and sales for the current period or a selected date range.
 report:Inventory/Inventory Valuation Report,report,vm,Inventory,Inventory Valuation Report,spec,Value and average cost for all items that are in stock.
 report:Inventory/Item Costing Report,report,vm,Inventory,Item Costing Report,spec,Items with costing information for quantities received and sold.
-report:Inventory/Item List,report,vm,Inventory,Item List,spec,"Item information including ID, description, class, type, and quantity on hand."
-report:Inventory/Item Master List,report,vm,Inventory,Item Master List,spec,Detail information for all items.
+report:Inventory/Item List,report,vm,Inventory,Item List,built,text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json
+report:Inventory/Item Master List,report,vm,Inventory,Item Master List,built,text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json
 report:Inventory/Item Price List,report,vm,Inventory,Item Price List,spec,Items with quantity on hand and each available sales price.
 report:Inventory/Physical Inventory List,report,vm,Inventory,Physical Inventory List,spec,Worksheet to check the actual number of items in a physical inventory vs. what F
 report:Inventory/Serial Number History Report,report,vm,Inventory,Serial Number History Report,spec,Status of serial numbers and their transaction history.

@@ -59,6 +59,38 @@ pub fn party_list(
     out
 }
 
+/// A plain list: a title, a filter line and as many text columns as the caller
+/// wants. The reference's own pages for these lists were never captured, so the
+/// column sets are help-derived and named in each caller.
+pub fn text_list(
+    company: &str,
+    title: &str,
+    filter: &str,
+    headings: &[&str],
+    rows: &[Vec<String>],
+) -> Report {
+    let columns = headings
+        .iter()
+        .map(|heading| money_column(heading, 20, Align::Left, false))
+        .collect();
+    let mut out = Report::new(
+        vec![
+            company.to_string(),
+            title.to_string(),
+            format!("Filter Criteria includes: {filter}"),
+        ],
+        columns,
+    );
+    if rows.is_empty() {
+        out.note = Some("This report contains no data.".to_string());
+        return out;
+    }
+    for row in rows {
+        out.row(row.iter().cloned().map(Cell::text).collect());
+    }
+    out
+}
+
 /// One unpaid bill as Cash Requirements shows it.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CashRequirementRow {
