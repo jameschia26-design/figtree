@@ -7491,9 +7491,7 @@ impl Shell {
                 &self.party_list_rows(true),
             )),
             ReportKind::ChartOfAccounts => Ok(figtree_reports::lists::chart_of_accounts(
-                &company,
-                "Dec 31, 2026",
-                &chart,
+                &company, &day, &chart,
             )),
             ReportKind::CashAccountRegister => Ok(figtree_reports::lists::cash_account_register(
                 &company,

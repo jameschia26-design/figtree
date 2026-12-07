@@ -62,5 +62,17 @@
   "7,750.00",
   "7,750.00"
  ],
- "notes": "accounts with no balance are omitted; the total row is labelled Total: and both money columns are underlined"
+ "notes": "accounts with no balance are omitted; the total row is labelled Total: and both money columns are underlined",
+ "with_bill": {
+  "capture": "p-166-golden-trial-balance-with-bill.png",
+  "rows": {
+   "2000 Accounts Payable": "credit 500.00",
+   "5000 Cost of Sales": "debit 500.00"
+  },
+  "total": [
+   "6,750.00",
+   "6,750.00"
+  ]
+ },
+ "verified": "2026-12-07: header, filter line, columns, blank unused side and totals checked against p-145 and p-166"
 }

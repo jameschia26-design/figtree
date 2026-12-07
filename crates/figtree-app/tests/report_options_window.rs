@@ -280,3 +280,23 @@ fn the_general_journal_report_opens_with_its_captured_columns() {
     assert!(text.contains("Debit Amt"), "{text}");
     assert!(text.contains("General Journal"), "{text}");
 }
+
+#[test]
+fn the_chart_of_accounts_report_dates_itself_from_the_period() {
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("General Ledger"));
+    shell.select_report_for_test("General Ledger", "Chart of Accounts");
+    shell.display_selected_report_for_test();
+    let title = shell
+        .window_titles()
+        .iter()
+        .find(|title| title.contains("Chart of Accounts"))
+        .cloned()
+        .unwrap_or_default();
+    let text = shell.report_text_for_test(&title);
+    assert!(
+        text.contains("December 31, 2026") || text.contains("Dec 31, 2026"),
+        "{text}"
+    );
+    assert!(!text.contains("2025"), "{text}");
+}
