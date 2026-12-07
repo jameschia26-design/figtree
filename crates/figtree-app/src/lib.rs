@@ -6723,9 +6723,13 @@ impl Shell {
             .as_ref()
             .map(|i| i.name.clone())
             .unwrap_or_else(|| "Figtree".into());
-        let as_of = "As of Dec 31, 2026";
-        let period_label = "Period 12, Dec 2026";
-        let period = figtree_core::period::Period::new(2026, 12);
+        let (year, month) = info
+            .as_ref()
+            .map(|info| (info.current_year, info.current_month))
+            .unwrap_or((2026, 12));
+        let (as_of_label, from_label, period_label, day) = report_dates(year, month);
+        let as_of = as_of_label.as_str();
+        let period = figtree_core::period::Period::new(year, month);
         let report = match kind {
             ReportKind::TrialBalance => {
                 figtree_reports::trial_balance_report(&company, as_of, &chart, &entries)
@@ -6735,21 +6739,21 @@ impl Shell {
             }
             ReportKind::IncomeStatement => Ok(figtree_reports::income_statement(
                 &company,
-                period_label,
+                period_label.as_str(),
                 &chart,
                 &entries,
             )),
             ReportKind::AgedPayables => Ok(figtree_reports::aged_report_detail(
                 &company,
                 "Aged Payables",
-                "Dec 31, 2026",
+                day.as_str(),
                 "Vendor ID",
                 &self.aged_rows(true),
             )),
             ReportKind::AgedReceivables => Ok(figtree_reports::aged_report_detail(
                 &company,
                 "Aged Receivables",
-                "Dec 31, 2026",
+                day.as_str(),
                 "Customer ID",
                 &self.aged_rows(false),
             )),
@@ -6764,18 +6768,18 @@ impl Shell {
             )),
             ReportKind::CashAccountRegister => Ok(figtree_reports::lists::cash_account_register(
                 &company,
-                "For the Period From Dec 1, 2026 to Dec 31, 2026",
+                from_label.as_str(),
                 &self.cash_account_label(),
                 &self.cash_register_rows(),
             )),
             ReportKind::InvoiceRegister => Ok(figtree_reports::lists::invoice_register(
                 &company,
-                "For the Period From Dec 1, 2026 to Dec 31, 2026",
+                from_label.as_str(),
                 &self.invoice_register_rows(),
             )),
             ReportKind::CustomerLedgers => Ok(figtree_reports::party_ledger(
                 &company,
-                "For the Period From Dec 1, 2026 to Dec 31, 2026",
+                from_label.as_str(),
                 figtree_reports::CUSTOMER_LEDGERS,
                 &self.ledger_rows(false),
             )),
@@ -6786,7 +6790,7 @@ impl Shell {
             ReportKind::CashReceiptsJournal => Ok(figtree_reports::journal_report(
                 &company,
                 "Cash Receipts Journal",
-                "For the Period From Dec 1, 2026 to Dec 31, 2026",
+                from_label.as_str(),
                 "Transaction Ref",
                 false,
                 &[],
@@ -6794,7 +6798,7 @@ impl Shell {
             ReportKind::PayrollJournal => Ok(figtree_reports::journal_report(
                 &company,
                 "Payroll Journal",
-                "For the Period From Dec 1, 2026 to Dec 31, 2026",
+                from_label.as_str(),
                 "Reference",
                 false,
                 &self.payroll_journal_rows(),
@@ -6825,21 +6829,21 @@ impl Shell {
             ReportKind::CashDisbursementsJournal => Ok(figtree_reports::journal_report(
                 &company,
                 "Cash Disbursements Journal",
-                "For the Period From Dec 1, 2026 to Dec 31, 2026",
+                from_label.as_str(),
                 "Check #",
                 true,
                 &[],
             )),
             ReportKind::VendorLedgers => Ok(figtree_reports::party_ledger(
                 &company,
-                "For the Period From Dec 1, 2026 to Dec 31, 2026",
+                from_label.as_str(),
                 figtree_reports::VENDOR_LEDGERS,
                 &self.ledger_rows(true),
             )),
             ReportKind::PurchaseJournal => Ok(figtree_reports::journal_report(
                 &company,
                 "Purchase Journal",
-                "For the Period From Dec 1, 2026 to Dec 31, 2026",
+                from_label.as_str(),
                 "Invoice/CM #",
                 false,
                 &self.purchase_journal_rows(),
@@ -6847,7 +6851,7 @@ impl Shell {
             ReportKind::CheckRegister => Ok(figtree_reports::journal_report(
                 &company,
                 "Check Register",
-                "For the Period From Dec 1, 2026 to Dec 31, 2026",
+                from_label.as_str(),
                 "Check #",
                 true,
                 &[],
@@ -6855,9 +6859,9 @@ impl Shell {
             ReportKind::GeneralLedger => Ok(figtree_reports::general_ledger(
                 figtree_reports::LedgerHeading {
                     company: &company,
-                    period_label,
-                    period_start: "12/1/26",
-                    period_end: "12/31/26",
+                    period_label: period_label.as_str(),
+                    period_start: &format!("{month}/1/{year}"),
+                    period_end: &format!("{month}/{}/{year}", days_in_month(year, month)),
                 },
                 &chart,
                 &entries,
@@ -7442,6 +7446,34 @@ fn draft_dirty(body: &Body) -> bool {
     }
 }
 
+/// The month names the reference prints, and how many days each has.
+const MONTH_NAMES: [&str; 12] = [
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+];
+
+fn days_in_month(year: i32, month: u8) -> u8 {
+    match month {
+        1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
+        4 | 6 | 9 | 11 => 30,
+        2 if (year % 4 == 0 && year % 100 != 0) || year % 400 == 0 => 29,
+        2 => 28,
+        _ => 31,
+    }
+}
+
+/// The four date phrases a stock report prints, worked out from the company's
+/// own period rather than fixed to one company's dates.
+fn report_dates(year: i32, month: u8) -> (String, String, String, String) {
+    let name = MONTH_NAMES[(month.clamp(1, 12) - 1) as usize];
+    let last = days_in_month(year, month);
+    (
+        format!("As of {name} {last}, {year}"),
+        format!("For the Period From {name} 1, {year} to {name} {last}, {year}"),
+        format!("Period {month}, {name} {year}"),
+        format!("{name} {last}, {year}"),
+    )
+}
+
 /// The startup screen's own words, captured from p-361.
 pub const STARTUP_OPEN: &str = "Open an existing company";
 pub const STARTUP_NEW: &str = "Create a new company";
@@ -7613,4 +7645,27 @@ fn draw_business_status(ui: &mut egui::Ui, status: &status::BusinessStatus) {
             }
             ui.separator();
         });
+}
+
+#[cfg(test)]
+mod report_date_tests {
+    use super::*;
+
+    #[test]
+    fn the_report_dates_follow_the_company_period() {
+        let (as_of, from, period, day) = report_dates(2026, 2);
+        assert_eq!(as_of, "As of Feb 28, 2026");
+        assert_eq!(from, "For the Period From Feb 1, 2026 to Feb 28, 2026");
+        assert_eq!(period, "Period 2, Feb 2026");
+        assert_eq!(day, "Feb 28, 2026");
+    }
+
+    #[test]
+    fn february_knows_about_leap_years() {
+        assert_eq!(days_in_month(2024, 2), 29);
+        assert_eq!(days_in_month(2025, 2), 28);
+        assert_eq!(days_in_month(2000, 2), 29);
+        assert_eq!(days_in_month(1900, 2), 28);
+        assert_eq!(days_in_month(2026, 12), 31);
+    }
 }
