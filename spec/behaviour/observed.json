@@ -1483,5 +1483,43 @@
    "dictionary": "American English"
   },
   "posting": "none; these are company-wide switches"
+ },
+ "sppeachw.dll:572": {
+  "capture": "p-296-time-tickets.png",
+  "title": "Time Tickets",
+  "form_title": "Time Ticket",
+  "defaults": {
+   "ticket number": "000001",
+   "applied to an invoice": "No",
+   "party": "Employee",
+   "apply to": "To a Customer Invoice",
+   "duration": "0:00",
+   "billing status": "Billable",
+   "billing type": "Employee Rate",
+   "rate": "0.00"
+  },
+  "posting": "none until applied to an invoice or payroll"
+ },
+ "sppeachw.dll:573": {
+  "capture": "p-297-weekly-timesheet.png",
+  "title": "Time Ticket Weekly Timesheet",
+  "defaults": {
+   "week including": "Dec 6, 2026",
+   "work week": "Monday to Sunday"
+  },
+  "posting": "none"
+ },
+ "sppeachw.dll:574": {
+  "capture": "p-298-expense-tickets.png",
+  "title": "Expense Tickets",
+  "form_title": "Expense Ticket",
+  "defaults": {
+   "ticket number": "000001",
+   "party": "Employee",
+   "billing status": "Billable",
+   "quantity": "0.00",
+   "unit price": "0.00"
+  },
+  "posting": "none"
  }
 }

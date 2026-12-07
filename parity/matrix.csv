@@ -637,9 +637,9 @@ dlg:sppeachw.dll:568,dialog,sppeachw.dll,568,FRMvlab,spec,"505x337, 76 controls"
 dlg:sppeachw.dll:569,dialog,sppeachw.dll,569,FRMprc,spec,"505x337, 65 controls"
 dlg:sppeachw.dll:570,dialog,sppeachw.dll,570,FRMstqp,spec,"499x337, 66 controls"
 dlg:sppeachw.dll:571,dialog,sppeachw.dll,571,FRM940,spec,"499x337, 58 controls"
-dlg:sppeachw.dll:572,dialog,sppeachw.dll,572,FRM941,spec,"499x337, 61 controls"
-dlg:sppeachw.dll:573,dialog,sppeachw.dll,573,FRMw2,spec,"499x337, 54 controls"
-dlg:sppeachw.dll:574,dialog,sppeachw.dll,574,FRMw3,spec,"499x337, 57 controls"
+dlg:sppeachw.dll:572,dialog,sppeachw.dll,572,FRM941,built,"crates/figtree-app/src/time_expense.rs, Time Tickets from capture p-296"
+dlg:sppeachw.dll:573,dialog,sppeachw.dll,573,FRMw2,built,"crates/figtree-app/src/time_expense.rs, Weekly Timesheet from capture p-297"
+dlg:sppeachw.dll:574,dialog,sppeachw.dll,574,FRMw3,built,"crates/figtree-app/src/time_expense.rs, Expense Tickets from capture p-298"
 dlg:sppeachw.dll:575,dialog,sppeachw.dll,575,FRMelab,spec,"505x337, 57 controls"
 dlg:sppeachw.dll:576,dialog,sppeachw.dll,576,Insert Special Code ,spec,"263x125, 6 controls"
 dlg:sppeachw.dll:577,dialog,sppeachw.dll,577,Alignment Options,spec,"230x104, 7 controls"
@@ -1571,6 +1571,10 @@ cap:p-291-maintain-global-options.png,capture,vm,p-291-maintain-global-options.p
 cap:p-292-maintain-global-options-general.png,capture,vm,p-292-maintain-global-options-general.png,maintain global options general,captured,
 cap:p-293-maintain-global-options-partners.png,capture,vm,p-293-maintain-global-options-partners.png,maintain global options partners,captured,
 cap:p-294-maintain-global-options-spelling.png,capture,vm,p-294-maintain-global-options-spelling.png,maintain global options spelling,captured,
+cap:p-295-tasks-time-expense-submenu.png,capture,vm,p-295-tasks-time-expense-submenu.png,tasks time expense submenu,captured,
+cap:p-296-time-tickets.png,capture,vm,p-296-time-tickets.png,time tickets,captured,
+cap:p-297-weekly-timesheet.png,capture,vm,p-297-weekly-timesheet.png,weekly timesheet,captured,
+cap:p-298-expense-tickets.png,capture,vm,p-298-expense-tickets.png,expense tickets,captured,
 cap:p-30-receipts-select-cash-account.png,capture,vm,p-30-receipts-select-cash-account.png,receipts select cash account,captured,
 cap:p-31-select-for-deposit.png,capture,vm,p-31-select-for-deposit.png,select for deposit,captured,
 cap:p-32-tasks-bills-submenu.png,capture,vm,p-32-tasks-bills-submenu.png,tasks bills submenu,captured,

@@ -94,6 +94,12 @@ impl Date {
         Self::from_day_number(self.day_number() + days)
     }
 
+    /// The weekday with Sunday as 0, as the timesheet grid counts it.
+    pub fn weekday_sun0(self) -> u8 {
+        // 1970-01-01 was a Thursday, which is 4 when Sunday is 0.
+        (self.day_number() + 4).rem_euclid(7) as u8
+    }
+
     /// Whole days from `self` to `later`; negative when `later` is earlier.
     pub fn days_until(self, later: Self) -> i64 {
         later.day_number() - self.day_number()
@@ -528,6 +534,13 @@ pub fn aging(documents: &[Document], parties: &[Party], as_of: Date) -> AgingRep
 #[cfg(test)]
 mod month_name_tests {
     use super::*;
+
+    #[test]
+    fn the_weekday_runs_sunday_first() {
+        // 2026-12-06 was a Sunday, 2026-12-07 a Monday.
+        assert_eq!(Date::parse("12/6/26").unwrap().weekday_sun0(), 0);
+        assert_eq!(Date::parse("12/7/26").unwrap().weekday_sun0(), 1);
+    }
 
     #[test]
     fn a_spelled_month_reads_as_a_date() {

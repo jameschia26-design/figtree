@@ -1,0 +1,82 @@
+{
+ "source": "Time & Expense windows captured from the offline reference",
+ "submenu": {
+  "capture": "p-295-tasks-time-expense-submenu.png",
+  "items": [
+   "Time Tickets...",
+   "Weekly Timesheet...",
+   "Expense Tickets..."
+  ]
+ },
+ "time_tickets": {
+  "capture": "p-296-time-tickets.png",
+  "window": "Time Tickets",
+  "form_title": "Time Ticket",
+  "banner": "Ticket Number 000001 / Has this ticket been applied to an invoice? No",
+  "groups": [
+   "Whose Time Is To Be Billed?",
+   "Why Is This Ticket Being Recorded?",
+   "Ticket Details",
+   "Time Details",
+   "Billing Details",
+   "Payroll Details"
+  ],
+  "fields": {
+   "party": "Employee / Vendor",
+   "apply": "To a Customer Invoice",
+   "item": "* Activity Item:",
+   "date": "* Ticket date:",
+   "duration": "0:00",
+   "billing status": "Billable",
+   "billing type": "Employee Rate"
+  },
+  "note": "billing type, status and apply-to are combo boxes; only the shown value is recorded"
+ },
+ "expense_tickets": {
+  "capture": "p-298-expense-tickets.png",
+  "window": "Expense Tickets",
+  "form_title": "Expense Ticket",
+  "differences": [
+   "Whose Expense Is Being Recorded?",
+   "* Charge Item: / Charge name:",
+   "Reimbursable to employee?",
+   "Quantity and Unit Price instead of Duration and rate",
+   "no Payroll Details"
+  ]
+ },
+ "weekly_timesheet": {
+  "capture": "p-297-weekly-timesheet.png",
+  "window": "Time Ticket Weekly Timesheet",
+  "week_including": "Dec 6, 2026",
+  "columns": [
+   "Customer / Job / Administrative?",
+   "Customer / Job ID",
+   "Activity Item ID",
+   "Billing Status",
+   "Billing type",
+   "Billing rate / amount",
+   "Pay level",
+   "Mon",
+   "Tue",
+   "Wed",
+   "Thu",
+   "Fri",
+   "Sat",
+   "Sun",
+   "Total Hours"
+  ],
+  "footer": "Daily Hours",
+  "note": "Each row in the Weekly Timesheet represents a week of daily tickets. To see the detail of a particular saved time ticket, use the List button to display all saved time tickets, and then open the ticket you wish to view from there.",
+  "work_week": "Monday to Sunday: the week including Sunday 12/6/2026 runs 11/30 to 12/6"
+ },
+ "validation": [
+  "You must enter an employee ID.",
+  "You must enter an activity item.",
+  "You must enter a charge item.",
+  "You must enter a valid M/D/YY date.",
+  "The duration must be more than zero.",
+  "You must enter a quantity and unit price."
+ ],
+ "validation_note": "help-derived; the captures show a blank ticket, not a refusal",
+ "posting": "none until the ticket is applied to an invoice or payroll"
+}

@@ -446,5 +446,17 @@
  "dlg:sppeachw.dll:171": {
   "status": "built",
   "notes": "crates/figtree-app/src/global_options.rs from captures p-291 to p-294"
+ },
+ "dlg:sppeachw.dll:572": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/time_expense.rs, Time Tickets from capture p-296"
+ },
+ "dlg:sppeachw.dll:573": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/time_expense.rs, Weekly Timesheet from capture p-297"
+ },
+ "dlg:sppeachw.dll:574": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/time_expense.rs, Expense Tickets from capture p-298"
  }
 }

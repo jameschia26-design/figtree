@@ -45,6 +45,7 @@ pub mod settlement;
 pub mod statement_defaults;
 pub mod status;
 pub mod system_date;
+pub mod time_expense;
 pub mod users;
 pub mod write_checks;
 
@@ -223,6 +224,8 @@ enum Body {
     StatementDefaults(Box<statement_defaults::StatementDefaults>),
     Notice(Box<notice::Notice>),
     GlobalOptions(Box<global_options::GlobalOptions>),
+    Ticket(Box<time_expense::Ticket>),
+    Timesheet(Box<time_expense::Week>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -817,6 +820,8 @@ impl Shell {
                     Body::GlobalOptions(options) => {
                         global_options::draw_global_options(ui, options)
                     }
+                    Body::Ticket(ticket) => time_expense::draw_ticket(ui, ticket),
+                    Body::Timesheet(week) => time_expense::draw_timesheet(ui, week),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
                             select_for_payment::draw_filter(ui, &mut window.filter);
@@ -3751,6 +3756,32 @@ impl Shell {
                 open: true,
             });
             self.status.message = "Restore: choose a backup file".to_string();
+            return;
+        }
+        if let Some(kind) = match plain {
+            "Time Tickets" => Some(time_expense::Kind::Time),
+            "Expense Tickets" => Some(time_expense::Kind::Expense),
+            _ => None,
+        } {
+            let book = time_expense::TicketBook::load(&self.db);
+            let number = book.next_number();
+            self.windows.push(OpenWindow {
+                title: kind.title().to_string(),
+                body: Body::Ticket(Box::new(time_expense::Ticket::new(kind, &number))),
+                open: true,
+            });
+            self.status.message = kind.title().to_string();
+            return;
+        }
+        if plain == "Weekly Timesheet" {
+            self.windows.push(OpenWindow {
+                title: "Time Ticket Weekly Timesheet".to_string(),
+                body: Body::Timesheet(Box::new(time_expense::Week::including(
+                    figtree_core::arap::Date::today(),
+                ))),
+                open: true,
+            });
+            self.status.message = "Time Ticket Weekly Timesheet".to_string();
             return;
         }
         if plain == "Global" || plain == "Maintain Global Options" {
