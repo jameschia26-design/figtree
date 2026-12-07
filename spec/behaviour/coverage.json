@@ -1,34 +1,34 @@
 {
- "row_count": 1767,
+ "row_count": 1768,
  "counts": {
   "screenshot": {
-   "proven": 768,
+   "proven": 770,
    "n/a": 793,
-   "gap": 206
+   "gap": 205
   },
   "tab_order": {
    "proven": 733,
-   "n/a": 1034,
+   "n/a": 1035,
    "gap": 0
   },
   "defaults": {
    "proven": 81,
-   "n/a": 1248,
+   "n/a": 1249,
    "gap": 438
   },
   "validation": {
    "proven": 61,
-   "n/a": 1250,
+   "n/a": 1251,
    "gap": 456
   },
   "keyboard": {
    "proven": 935,
-   "n/a": 832,
+   "n/a": 833,
    "gap": 0
   },
   "posting": {
    "proven": 67,
-   "n/a": 1584,
+   "n/a": 1585,
    "gap": 116
   }
  },
@@ -2415,7 +2415,6 @@
    "id": "report:Financial Statements/<Standard> Cash Flow",
    "kind": "report",
    "missing": [
-    "screenshot",
     "defaults",
     "validation"
    ]
@@ -38396,8 +38395,8 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-420-fs-cash-flow.png"
     ],
     "tab_order": [
      "n/a",
@@ -55558,6 +55557,36 @@
     "screenshot": [
      "proven",
      "p-42-time-tickets.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-420-fs-cash-flow.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-420-fs-cash-flow.png"
     ],
     "tab_order": [
      "n/a",
