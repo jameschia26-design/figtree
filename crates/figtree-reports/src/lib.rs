@@ -2937,7 +2937,8 @@ const MONTH_NAMES: [&str; 12] = [
 ];
 
 /// The last day of one month, leap years included.
-fn last_day_of(year: i32, month: u8) -> u8 {
+/// The last day of one month, leap years included.
+pub fn last_day_of(year: i32, month: u8) -> u8 {
     let leap = (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
     match month {
         2 if leap => 29,

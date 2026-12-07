@@ -366,6 +366,11 @@ pub enum ReportKind {
     PayrollRegister,
     CurrentEarnings,
     YearlyEarnings,
+    PayrollCheckRegister,
+    QuarterlyEarnings,
+    EmployeeCompensation,
+    VacationSick,
+    ExceptionReport,
     StatementChanges,
     CashFlow,
     GlAccountSummary,
@@ -433,6 +438,11 @@ impl ReportKind {
             Self::PayrollRegister => "Payroll Register",
             Self::CurrentEarnings => "Current Earnings Report",
             Self::YearlyEarnings => "Yearly Earnings Report",
+            Self::PayrollCheckRegister => "Payroll Check Register",
+            Self::QuarterlyEarnings => "Quarterly Earnings Report",
+            Self::EmployeeCompensation => "Employee Compensation Report",
+            Self::VacationSick => "Vacation and Sick Time Report",
+            Self::ExceptionReport => "Exception Report",
             Self::StatementChanges => "Statement of Changes in Financial Position",
             Self::CashFlow => "Cash Flow",
             Self::GlAccountSummary => "GL Account Summary",
@@ -496,6 +506,11 @@ impl ReportKind {
             "payroll register" => return Some(Self::PayrollRegister),
             "current earnings report" => return Some(Self::CurrentEarnings),
             "yearly earnings report" => return Some(Self::YearlyEarnings),
+            "payroll check register" => return Some(Self::PayrollCheckRegister),
+            "quarterly earnings report" => return Some(Self::QuarterlyEarnings),
+            "employee compensation report" => return Some(Self::EmployeeCompensation),
+            "vacation and sick time report" => return Some(Self::VacationSick),
+            "exception report" => return Some(Self::ExceptionReport),
             "stmnt changes" => return Some(Self::StatementChanges),
             "cash flow" => return Some(Self::CashFlow),
             "gl account summary" => return Some(Self::GlAccountSummary),
@@ -8396,6 +8411,50 @@ impl Shell {
                     &monthly,
                 ))
             }
+            ReportKind::PayrollCheckRegister => {
+                Ok(figtree_reports::lists::payroll_check_register(
+                    &company,
+                    &for_period,
+                    &self.payroll_lines(false, year),
+                ))
+            }
+            ReportKind::QuarterlyEarnings => {
+                let start = ((month.saturating_sub(1)) / 3) * 3 + 1;
+                let end = start + 2;
+                let label = format!(
+                    "For the Period From {} 1, {year} to {} {}, {year}",
+                    [
+                        "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+                        "Nov", "Dec"
+                    ][start as usize - 1],
+                    [
+                        "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+                        "Nov", "Dec"
+                    ][end as usize - 1],
+                    figtree_reports::last_day_of(year, end)
+                );
+                Ok(figtree_reports::lists::payroll_earnings(
+                    &company,
+                    "Quarterly Earnings Report",
+                    &label,
+                    &self.payroll_lines(false, year),
+                ))
+            }
+            ReportKind::EmployeeCompensation => Ok(figtree_reports::lists::payroll_empty(
+                &company,
+                "Employee Compensation Report",
+                "Filter Criteria includes: Report order is by ID.",
+            )),
+            ReportKind::VacationSick => Ok(figtree_reports::lists::payroll_empty(
+                &company,
+                "Vacation and Sick Time Report",
+                "Filter Criteria includes: Report order is by Employee ID. Report is printed in Detail Format.",
+            )),
+            ReportKind::ExceptionReport => Ok(figtree_reports::lists::payroll_empty(
+                &company,
+                "Exception Report",
+                "Filter Criteria includes: Report order is by ID.",
+            )),
             ReportKind::PayrollRegister => Ok(figtree_reports::lists::payroll_register(
                 &company,
                 &for_period,

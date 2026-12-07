@@ -1137,3 +1137,74 @@ pub fn payroll_earnings(company: &str, title: &str, period: &str, rows: &[Payrol
     }
     report
 }
+
+/// `Payroll Check Register` (capture p-469): reference, date, employee and the
+/// net amount of each check.
+pub fn payroll_check_register(company: &str, period: &str, rows: &[PayrollLine]) -> Report {
+    let columns = vec![
+        Column {
+            title: "Reference".into(),
+            width: 16,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Date".into(),
+            width: 12,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Employee".into(),
+            width: 28,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Amount".into(),
+            width: 14,
+            align: Align::Right,
+            money: true,
+        },
+    ];
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Payroll Check Register".into(),
+            period.to_string(),
+        ],
+        columns,
+    );
+    report.titles.push(
+        "Filter Criteria includes: Report order is by Check Date. Report is printed in Detail Format."
+            .into(),
+    );
+    for line in rows {
+        report.row(vec![
+            Cell::text(line.reference.clone()),
+            Cell::text(line.date.clone()),
+            Cell::text(format!("{}  {}", line.employee_id, line.employee)),
+            Cell::amount(line.net),
+        ]);
+    }
+    if rows.is_empty() {
+        report.note = Some("This report contains no data.".into());
+    }
+    report
+}
+
+/// A payroll report the reference prints as empty until its own data exists
+/// (Employee Compensation, Vacation and Sick Time, Exception). The captures
+/// (p-466, p-468, p-476) show the heading and this message.
+pub fn payroll_empty(company: &str, title: &str, filter: &str) -> Report {
+    let columns = vec![Column {
+        title: String::new(),
+        width: 40,
+        align: Align::Left,
+        money: false,
+    }];
+    let mut report = Report::new(vec![company.to_string(), title.to_string()], columns);
+    report.titles.push(filter.to_string());
+    report.note = Some("This report contains no data.".into());
+    report
+}

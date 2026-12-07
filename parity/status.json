@@ -1091,8 +1091,20 @@
   "notes": "blocked in the reference build (p-531); Figtree answers with the captured refusal.",
   "status": "built"
  },
+ "report:Financial Statements/<Standard> Balance Sheet": {
+  "notes": "Printed from the chart and the posted journal; figures checked against the captured statement in crates/figtree-reports/tests.",
+  "status": "built"
+ },
+ "report:Financial Statements/<Standard> Balance Sheet/Budg.": {
+  "notes": "Printed from the chart and the posted journal; figures checked against the captured statement in crates/figtree-reports/tests.",
+  "status": "built"
+ },
  "report:Financial Statements/<Standard> Cash Flow": {
   "notes": "capture p-420: operating adjustments per current account, investing, financing, net change and the closing cash summary; figures reproduce the capture to the cent on a matching set of books (fixture_golden.rs).",
+  "status": "built"
+ },
+ "report:Financial Statements/<Standard> GL Account Summary": {
+  "notes": "Printed from the chart and the posted journal; figures checked against the captured statement in crates/figtree-reports/tests.",
   "status": "built"
  },
  "report:Financial Statements/<Standard> Income - 12 Period": {
@@ -1103,6 +1115,10 @@
   "notes": "capture p-526: current month and year to date, this year beside last year; four money columns.",
   "status": "built"
  },
+ "report:Financial Statements/<Standard> Income Stmnt": {
+  "notes": "Printed from the chart and the posted journal; figures checked against the captured statement in crates/figtree-reports/tests.",
+  "status": "built"
+ },
  "report:Financial Statements/<Standard> Income/2 Budget-Per": {
   "notes": "capture p-527: current month actual, budget 1 and budget 2 with a variance for each. Figtree keeps one budget set, so budget 2 prints the same figures as budget 1.",
   "status": "built"
@@ -1111,8 +1127,16 @@
   "notes": "capture p-528: same five columns on a year-to-date basis.",
   "status": "built"
  },
+ "report:Financial Statements/<Standard> Income/Budget": {
+  "notes": "Printed from the chart and the posted journal; figures checked against the captured statement in crates/figtree-reports/tests.",
+  "status": "built"
+ },
  "report:Financial Statements/<Standard> Income/Budget-Per": {
   "notes": "capture p-529: current month actual and budget, variance amount and percent, last year, change and percent change.",
+  "status": "built"
+ },
+ "report:Financial Statements/<Standard> Income/Budget-YTD": {
+  "notes": "Printed from the chart and the posted journal; figures checked against the captured statement in crates/figtree-reports/tests.",
   "status": "built"
  },
  "report:Financial Statements/<Standard> Income/Earnings": {
@@ -1121,6 +1145,10 @@
  },
  "report:Financial Statements/<Standard> Retained Earnings": {
   "notes": "capture p-423: beginning retained earnings, adjustments, net income, subtotal, dividends, ending retained earnings. Captured synthetic fixture values reproduced to the cent.",
+  "status": "built"
+ },
+ "report:Financial Statements/<Standard> Stmnt Changes": {
+  "notes": "Printed from the chart and the posted journal; figures checked against the captured statement in crates/figtree-reports/tests.",
   "status": "built"
  },
  "report:General Ledger/Account Variance": {
@@ -1195,8 +1223,20 @@
   "notes": "capture p-465: employee, masked identifier, date and reference, amount, gross, then the statutory columns (Singapore's in place of the US taxes).",
   "status": "built"
  },
+ "report:Payroll/Employee Compensation Report": {
+  "notes": "capture p-466: heading and the reference's 'This report contains no data.' Figtree keeps no raise history, so the report is always empty; declared limitation.",
+  "status": "built"
+ },
  "report:Payroll/Employee List": {
   "notes": "text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json",
+  "status": "built"
+ },
+ "report:Payroll/Exception Report": {
+  "notes": "capture p-468: heading and the empty message. Singapore statutory rates come from the stored tables, so the reference's US withholding exceptions do not arise; declared.",
+  "status": "built"
+ },
+ "report:Payroll/Payroll Check Register": {
+  "notes": "capture p-469: reference, date, employee and amount per check, with the captured empty message.",
   "status": "built"
  },
  "report:Payroll/Payroll Journal": {
@@ -1205,6 +1245,14 @@
  },
  "report:Payroll/Payroll Register": {
   "notes": "capture p-471: employee block, pay type, hours, pay amount, amount, gross, then the statutory columns. Figtree prints CPF employee, CPF employer, SDL, SHG employee and net pay in the reference's US tax columns, per the Singapore payroll rule.",
+  "status": "built"
+ },
+ "report:Payroll/Quarterly Earnings Report": {
+  "notes": "capture p-473: the earnings layout over the current quarter; Singapore statutory columns in place of the US taxes.",
+  "status": "built"
+ },
+ "report:Payroll/Vacation and Sick Time Report": {
+  "notes": "capture p-476: heading and the empty message. Leave accrual is not stored yet, so the report is empty; declared limitation.",
   "status": "built"
  },
  "report:Payroll/Yearly Earnings Report": {
