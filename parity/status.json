@@ -458,5 +458,9 @@
  "dlg:sppeachw.dll:574": {
   "status": "built",
   "notes": "crates/figtree-app/src/time_expense.rs, Expense Tickets from capture p-298"
+ },
+ "dlg:pawlegacy.dll:9000": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/year_end.rs from captures p-300 and p-301; the close calls CompanyDb::close_year"
  }
 }

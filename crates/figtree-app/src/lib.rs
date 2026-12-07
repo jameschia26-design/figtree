@@ -48,6 +48,7 @@ pub mod system_date;
 pub mod time_expense;
 pub mod users;
 pub mod write_checks;
+pub mod year_end;
 
 use figtree_reports::Column;
 use figtree_ui::Dialog;
@@ -226,6 +227,7 @@ enum Body {
     GlobalOptions(Box<global_options::GlobalOptions>),
     Ticket(Box<time_expense::Ticket>),
     Timesheet(Box<time_expense::Week>),
+    YearEnd(Box<year_end::YearEndWizard>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -822,6 +824,7 @@ impl Shell {
                     }
                     Body::Ticket(ticket) => time_expense::draw_ticket(ui, ticket),
                     Body::Timesheet(week) => time_expense::draw_timesheet(ui, week),
+                    Body::YearEnd(wizard) => year_end::draw_year_end(ui, wizard),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
                             select_for_payment::draw_filter(ui, &mut window.filter);
@@ -1634,6 +1637,13 @@ impl Shell {
             Body::GlDefaults(defaults) => defaults.save_requested,
             _ => false,
         });
+        let close_request = self.windows.iter().position(|window| match &window.body {
+            Body::YearEnd(wizard) => wizard.close_requested,
+            _ => false,
+        });
+        if let Some(index) = close_request {
+            self.run_year_end(index);
+        }
         let options_save = self.windows.iter().position(|window| match &window.body {
             Body::GlobalOptions(options) => options.save_requested,
             _ => false,
@@ -1990,6 +2000,67 @@ impl Shell {
             }
         }
         String::new()
+    }
+
+    /// Runs the year-end close the wizard is showing, reporting on the window.
+    pub fn run_year_end(&mut self, index: usize) {
+        let year = match &mut self.windows[index].body {
+            Body::YearEnd(wizard) => {
+                wizard.close_requested = false;
+                wizard.closing_year()
+            }
+            _ => None,
+        };
+        let Some(year) = year else {
+            return;
+        };
+        let result = self.db.close_year(year);
+        let message = match result {
+            Ok(_) => None,
+            Err(error) => Some(error.to_string()),
+        };
+        let mut closed = false;
+        if let Body::YearEnd(wizard) = &mut self.windows[index].body {
+            if message.is_none() {
+                closed = true;
+                wizard.fiscal_years.retain(|open| open.0 != year.0);
+                wizard.payroll_years.retain(|open| open.0 != year.0);
+                wizard.page = 0;
+                wizard.message = Some(format!("Closed fiscal year {}.", year.0));
+            } else {
+                wizard.message = message;
+            }
+        }
+        if closed {
+            self.status.message = format!("Closed fiscal year {}.", year.0);
+        }
+    }
+
+    /// The fiscal years the wizard lists, for tests.
+    pub fn year_end_years_for_test(&self) -> Vec<i32> {
+        self.windows
+            .iter()
+            .find_map(|window| match &window.body {
+                Body::YearEnd(wizard) => {
+                    Some(wizard.fiscal_years.iter().map(|year| year.0).collect())
+                }
+                _ => None,
+            })
+            .unwrap_or_default()
+    }
+
+    /// Presses the close button on the open wizard, for tests.
+    pub fn close_year_for_test(&mut self) {
+        let index = self
+            .windows
+            .iter()
+            .position(|window| matches!(&window.body, Body::YearEnd(_)));
+        if let Some(index) = index {
+            if let Body::YearEnd(wizard) = &mut self.windows[index].body {
+                wizard.close_requested = true;
+            }
+            self.run_year_end(index);
+        }
     }
 
     /// Saves Maintain Global Options into the company's settings.
@@ -3782,6 +3853,20 @@ impl Shell {
                 open: true,
             });
             self.status.message = "Time Ticket Weekly Timesheet".to_string();
+            return;
+        }
+        if plain == "Year-End Wizard" {
+            let year = self
+                .db
+                .info()
+                .map(|info| figtree_core::period::FiscalYear(info.current_year))
+                .unwrap_or(figtree_core::period::FiscalYear(2026));
+            self.windows.push(OpenWindow {
+                title: "Year-End Wizard - Welcome".to_string(),
+                body: Body::YearEnd(Box::new(year_end::YearEndWizard::new(year))),
+                open: true,
+            });
+            self.status.message = "Year-End Wizard".to_string();
             return;
         }
         if plain == "Global" || plain == "Maintain Global Options" {

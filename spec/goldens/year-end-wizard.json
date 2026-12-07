@@ -1,0 +1,40 @@
+{
+ "source": "Year-End Wizard captured from the offline reference",
+ "captures": [
+  "p-300-year-end-wizard-welcome.png",
+  "p-301-year-end-wizard-close-options.png"
+ ],
+ "submenu": {
+  "capture": "p-299-tasks-system-submenu.png",
+  "items": [
+   "Post... (greyed)",
+   "Unpost... (greyed)",
+   "Change Accounting Period",
+   "Year-End Wizard",
+   "Purge Wizard"
+  ]
+ },
+ "pages": [
+  "Welcome",
+  "Close Options"
+ ],
+ "welcome": {
+  "heading": "Welcome to the Figtree Year-End Wizard",
+  "current open years": [
+   "January 1, 2026 to December 31, 2026",
+   "January 1, 2027 to December 31, 2027"
+  ]
+ },
+ "close_options": {
+  "recommendation": "Figtree strongly recommends that you do not close either your fiscal or payroll tax years at this time. The company you are attempting to close is operating in the first of two open fiscal years. We recommend you wait until you have paid your income taxes for the first fiscal year before closing that year.",
+  "choices": [
+   "Fiscal and Payroll Tax Years",
+   "Fiscal Year",
+   "Payroll Tax Year"
+  ],
+  "note": "NOTE: Please refer to the year-end guide for help with closing.",
+  "captured state": "Fiscal and Payroll Tax Years chosen; the two single options are greyed because both years are still open"
+ },
+ "posting": "closing writes the year-end entry and moves the company into the first period of the next fiscal year, in one transaction",
+ "rebrand": "the wizard text names the product; it goes through spec/rebrand.json like every other label"
+}

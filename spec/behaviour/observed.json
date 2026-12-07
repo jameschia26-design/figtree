@@ -1307,15 +1307,15 @@
    "note": "the four managers are switched off in this company"
   },
   "Tasks/System": {
-   "capture": "p-268-tasks-system-submenu.png",
+   "capture": "p-299-tasks-system-submenu.png",
    "items": [
-    "Post...",
-    "Unpost... (greyed)",
+    "Post",
+    "Unpost",
     "Change Accounting Period",
     "Year-End Wizard",
     "Purge Wizard"
    ],
-   "note": "Post opens nothing while the company posts in real time, as this one does"
+   "note": "Post and Unpost are greyed out while the company posts in real time"
   },
   "Reports & Forms": {
    "capture": "p-271-reports-and-forms-menu.png",
@@ -1521,5 +1521,19 @@
    "unit price": "0.00"
   },
   "posting": "none"
+ },
+ "pawlegacy.dll:9000": {
+  "captures": [
+   "p-300-year-end-wizard-welcome.png",
+   "p-301-year-end-wizard-close-options.png"
+  ],
+  "pages": [
+   "Welcome",
+   "Close Options"
+  ],
+  "defaults": {
+   "years to close": "Fiscal and Payroll Tax Years"
+  },
+  "posting": "writes the closing entry and opens the next year"
  }
 }
