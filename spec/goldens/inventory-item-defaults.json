@@ -1,0 +1,120 @@
+{
+ "source": "Inventory Item Defaults captured from the offline reference, all six tabs",
+ "captures": [
+  "p-279-inventory-item-defaults.png",
+  "p-280-inventory-item-defaults-ordering.png",
+  "p-281-inventory-item-defaults-gl.png",
+  "p-282-inventory-item-defaults-taxes.png",
+  "p-283-inventory-item-defaults-custom-fields.png",
+  "p-284-inventory-item-defaults-price-levels.png"
+ ],
+ "tabs": [
+  "General",
+  "Ordering",
+  "GL Accts/Costing",
+  "Taxes/Shipping",
+  "Custom Fields",
+  "Price Levels"
+ ],
+ "buttons": [
+  "OK",
+  "Cancel",
+  "Help"
+ ],
+ "item_classes": [
+  [
+   "Stock item",
+   "4050",
+   "1200",
+   "5000",
+   "FIFO"
+  ],
+  [
+   "Master Stock item",
+   "4050",
+   "1200",
+   "5000",
+   "FIFO"
+  ],
+  [
+   "Serialized Stock item",
+   "4050",
+   "1200",
+   "5000",
+   "Specific"
+  ],
+  [
+   "Non-stock item",
+   "4000",
+   "6000",
+   "5000",
+   ""
+  ],
+  [
+   "Description only",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Service",
+   "4000",
+   "6000",
+   "5400",
+   ""
+  ],
+  [
+   "Labor",
+   "4000",
+   "6000",
+   "5400",
+   ""
+  ],
+  [
+   "Assembly",
+   "4050",
+   "1200",
+   "5000",
+   "FIFO"
+  ],
+  [
+   "Serialized Assembly",
+   "4050",
+   "1200",
+   "5000",
+   "Specific"
+  ]
+ ],
+ "freight": {
+  "account": "6800",
+  "description": "Freight Expense"
+ },
+ "tax_types": "Field 1 Regular with Tax ticked, Fields 2-10 Exempt unticked",
+ "ship_methods": [
+  "Airborne",
+  "Courier",
+  "Hand Deliver",
+  "Cust. Pickup",
+  "UPS Ground",
+  "UPS Red",
+  "UPS Blue",
+  "US Mail",
+  "FedEX",
+  "Best Way"
+ ],
+ "custom_fields": [
+  "Alternate Vendor",
+  "Substitution",
+  "Special Note",
+  "",
+  ""
+ ],
+ "price_levels": "ten levels, Price Level 1-10, all enabled, No Calculation",
+ "defaults": {
+  "duplicate UPC / SKU": false,
+  "duplicate part number": false,
+  "default item class": ""
+ },
+ "posting": "none; these are the starting values a new item copies"
+}

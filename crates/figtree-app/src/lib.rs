@@ -28,6 +28,7 @@ pub const PAYROLL_SETUP_REFUSAL: &str =
     "You cannot run payroll until you complete the Payroll Set Up Wizard. \
      Click OK to continue setting up payroll.";
 pub mod gl_defaults;
+pub mod inventory_defaults;
 pub mod memorized;
 pub mod payroll_setup;
 pub mod reconcile;
@@ -213,6 +214,7 @@ enum Body {
     ReportStyles(Box<report_styles::ReportStyle>),
     Memorized(Box<memorized::MemorizedWindow>),
     GlDefaults(Box<gl_defaults::GlDefaults>),
+    InventoryDefaults(Box<inventory_defaults::InventoryDefaults>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -796,6 +798,9 @@ impl Shell {
                     Body::ReportStyles(style) => report_styles::draw_report_styles(ui, style),
                     Body::Memorized(window) => memorized::draw_memorized(ui, window),
                     Body::GlDefaults(defaults) => gl_defaults::draw_gl_defaults(ui, defaults),
+                    Body::InventoryDefaults(defaults) => {
+                        inventory_defaults::draw_inventory_defaults(ui, defaults)
+                    }
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
                             select_for_payment::draw_filter(ui, &mut window.filter);
@@ -1607,6 +1612,13 @@ impl Shell {
             Body::GlDefaults(defaults) => defaults.save_requested,
             _ => false,
         });
+        let inventory_save = self.windows.iter().position(|window| match &window.body {
+            Body::InventoryDefaults(defaults) => defaults.save_requested,
+            _ => false,
+        });
+        if let Some(index) = inventory_save {
+            self.save_inventory_defaults(index);
+        }
         if let Some(index) = gl_save {
             self.save_gl_defaults(index);
         }
@@ -1928,6 +1940,41 @@ impl Shell {
             }
         }
         String::new()
+    }
+
+    /// Saves the Inventory Item Defaults window into the company's settings.
+    pub fn save_inventory_defaults(&mut self, index: usize) {
+        let message = match &mut self.windows[index].body {
+            Body::InventoryDefaults(defaults) => {
+                defaults.save_requested = false;
+                defaults.store(&self.db).err()
+            }
+            _ => None,
+        };
+        if let Body::InventoryDefaults(defaults) = &mut self.windows[index].body {
+            defaults.message = message;
+        }
+    }
+
+    /// The stored inventory defaults, for tests.
+    pub fn inventory_defaults_for_test(&self) -> inventory_defaults::InventoryDefaults {
+        inventory_defaults::InventoryDefaults::load(&self.db)
+    }
+
+    /// Chooses a default item class and presses OK, for tests.
+    pub fn set_inventory_default_class_for_test(&mut self, class: &str) {
+        let index = self
+            .windows
+            .iter()
+            .position(|window| matches!(&window.body, Body::InventoryDefaults(_)));
+        let Some(index) = index else {
+            return;
+        };
+        if let Body::InventoryDefaults(defaults) = &mut self.windows[index].body {
+            defaults.default_item_class = class.to_string();
+            defaults.save_requested = true;
+        }
+        self.save_inventory_defaults(index);
     }
 
     /// Saves the General Ledger Defaults window, reporting any refusal there.
@@ -3516,6 +3563,20 @@ impl Shell {
                 open: true,
             });
             self.status.message = "Restore: choose a backup file".to_string();
+            return;
+        }
+        if plain == "Default Information/Inventory Items" || plain == "Inventory Item Defaults" {
+            let title = "Inventory Item Defaults".to_string();
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                self.windows.push(OpenWindow {
+                    title,
+                    body: Body::InventoryDefaults(Box::new(
+                        inventory_defaults::InventoryDefaults::load(&self.db),
+                    )),
+                    open: true,
+                });
+            }
+            self.status.message = "Inventory Item Defaults".to_string();
             return;
         }
         if plain == "Default Information/General Ledger" || plain == "General Ledger Defaults" {
