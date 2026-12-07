@@ -505,6 +505,9 @@ pub fn trial_balance_report_with(
             company.to_string(),
             "General Ledger Trial Balance".into(),
             as_of.to_string(),
+            // Capture p-145 prints this line under the heading.
+            "Filter Criteria includes: Report order is by ID. Report is printed in Detail Format."
+                .into(),
         ],
         columns,
     );
@@ -546,11 +549,19 @@ pub fn trial_balance_report_with(
         };
         debit_total += debit;
         credit_total += credit;
+        // The unused side of a row prints blank, as capture p-145 shows.
+        let side = |value: Cents| {
+            if value.is_zero() {
+                Cell::text("")
+            } else {
+                Cell::amount(value)
+            }
+        };
         report.row(vec![
             Cell::text(number),
             Cell::text(description),
-            Cell::amount(debit),
-            Cell::amount(credit),
+            side(debit),
+            side(credit),
         ]);
     }
     report.total(vec![

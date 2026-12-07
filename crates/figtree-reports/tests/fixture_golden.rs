@@ -271,3 +271,34 @@ fn the_audit_trail_prints_the_captured_header_and_rows() {
     assert!(text.contains("Not Available"), "{text}");
     assert!(text.contains("9:10 AM"), "{text}");
 }
+
+#[test]
+fn the_trial_balance_prints_the_captured_page() {
+    use figtree_reports::trial_balance_report;
+    let page = trial_balance_report(
+        "SYNTHETIC PARITY FIXTURE",
+        "As of Dec 31, 2026",
+        &fixture_chart(),
+        &fixture_entries(),
+    )
+    .expect("trial balance")
+    .render_text();
+    let text = page.lines.join("\n");
+    assert!(text.contains("General Ledger Trial Balance"), "{text}");
+    assert!(text.contains("As of Dec 31, 2026"), "{text}");
+    assert!(
+        text.contains("Filter Criteria includes: Report order is by ID."),
+        "{text}"
+    );
+    assert!(text.contains("Account Description"), "{text}");
+    assert!(text.contains("Debit Amt"), "{text}");
+    assert!(text.contains("Credit Amt"), "{text}");
+    assert!(text.contains("Total:"), "{text}");
+    assert!(text.contains("5,000.00"), "{text}");
+    assert!(text.contains("6,250.00"), "{text}");
+    // An unused side prints blank, so no row ends with a bare zero amount.
+    assert!(
+        !text.lines().any(|line| line.trim_end().ends_with(" 0.00")),
+        "{text}"
+    );
+}
