@@ -7,20 +7,38 @@ pub const TOOLBAR: [&str; 7] = [
     "Close", "New", "Open", "Print", "Settings", "Refresh", "Send To",
 ];
 
-pub const TASKS: [&str; 4] = [
+/// The sidebar of the Sales Invoice List (p-573).
+pub const SALES_TASKS: [&str; 4] = [
     "View all sales orders",
     "View all customers",
     "View all payments received",
     "View item sales by customer",
 ];
 
-pub const REPORTS: [&str; 6] = [
+pub const SALES_REPORTS: [&str; 6] = [
     "Customer Transaction History",
     "Customer Ledgers",
     "Items Sold to Customers",
     "Job Ledger",
     "Serial Number History",
     "Unbilled Job Expense",
+];
+
+/// The sidebar of the Payment List (p-559).
+pub const PURCHASES_TASKS: [&str; 4] = [
+    "View all purchase orders",
+    "View all purchases",
+    "View all vendors",
+    "View all vendor credit memos",
+];
+
+pub const PURCHASES_REPORTS: [&str; 6] = [
+    "Aged Payables",
+    "Cash Requirements",
+    "Check Register",
+    "Job Ledger",
+    "Vendor Ledgers",
+    "Vendor Transaction History",
 ];
 
 /// What one list shows.
@@ -36,6 +54,8 @@ pub struct ListWindow {
     pub search_field: String,
     pub search: String,
     pub sidebar_centre: String,
+    pub tasks: Vec<String>,
+    pub reports: Vec<String>,
 }
 
 impl ListWindow {
@@ -71,13 +91,13 @@ impl ListWindow {
         ui.horizontal(|ui| {
             ui.vertical(|ui| {
                 ui.label("Tasks");
-                for task in TASKS {
-                    ui.label(task);
+                for task in &self.tasks {
+                    ui.label(task.clone());
                 }
                 ui.separator();
                 ui.label("Reports");
-                for report in REPORTS {
-                    ui.label(report);
+                for report in &self.reports {
+                    ui.label(report.clone());
                 }
                 ui.separator();
                 ui.label(self.sidebar_centre.clone());
@@ -126,6 +146,8 @@ pub fn invoice_list(rows: Vec<Vec<String>>, date_range: &str) -> ListWindow {
         search_field: "Customer ID".to_string(),
         search: String::new(),
         sidebar_centre: "Customers & Sales".to_string(),
+        tasks: SALES_TASKS.iter().map(|t| (*t).to_string()).collect(),
+        reports: SALES_REPORTS.iter().map(|t| (*t).to_string()).collect(),
     }
 }
 
@@ -149,6 +171,8 @@ pub fn payment_list(rows: Vec<Vec<String>>, date_range: &str) -> ListWindow {
         search_field: "Customer/Vendor ID".to_string(),
         search: String::new(),
         sidebar_centre: "Vendors & Purchases".to_string(),
+        tasks: PURCHASES_TASKS.iter().map(|t| (*t).to_string()).collect(),
+        reports: PURCHASES_REPORTS.iter().map(|t| (*t).to_string()).collect(),
     }
 }
 

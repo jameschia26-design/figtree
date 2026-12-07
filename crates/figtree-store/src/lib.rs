@@ -13,7 +13,7 @@ pub mod payroll;
 pub mod subledger;
 pub use subledger::{DocumentKind, DocumentRecord, ItemMove, MoveKind, PartyKind, PartyRecord};
 
-const SCHEMA_VERSION: i64 = 8;
+const SCHEMA_VERSION: i64 = 9;
 
 pub const MIGRATIONS: &[&str] = &[
     // v1
@@ -175,6 +175,12 @@ pub const MIGRATIONS: &[&str] = &[
     // v8: the item's own cost on each line, so the reports can print cost of
     // sales and gross profit instead of zero.
     "ALTER TABLE document_line ADD COLUMN cost_cents INTEGER NOT NULL DEFAULT 0",
+    // v9: the columns the Payment List and Check Register print (p-559).
+    "ALTER TABLE payment ADD COLUMN kind TEXT NOT NULL DEFAULT 'payment';
+     ALTER TABLE payment ADD COLUMN number TEXT NOT NULL DEFAULT '';
+     ALTER TABLE payment ADD COLUMN period INTEGER NOT NULL DEFAULT 0;
+     ALTER TABLE payment ADD COLUMN cash_account TEXT NOT NULL DEFAULT '';
+     ALTER TABLE payment ADD COLUMN memo TEXT NOT NULL DEFAULT ''",
 ];
 
 #[derive(Debug, thiserror::Error)]

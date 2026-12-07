@@ -9,6 +9,21 @@ use figtree_core::money::Cents;
 use rusqlite::{params, Connection, Row};
 use uuid::Uuid;
 
+/// One payment or receipt as the reference's Payment List and Check Register
+/// print it (capture p-559).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PaymentRecord {
+    pub id: Uuid,
+    pub kind: String,
+    pub party: Uuid,
+    pub number: String,
+    pub date: String,
+    pub period: i64,
+    pub amount: Cents,
+    pub cash_account: String,
+    pub memo: String,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PartyKind {
     Customer,
@@ -305,6 +320,61 @@ impl CompanyDb {
         crate::insert_journal(&tx, &entry)?;
         tx.commit()?;
         Ok(entry.id)
+    }
+
+    /// Fills in the columns the Payment List prints on the row the posting
+    /// already wrote (p-559).
+    #[allow(clippy::too_many_arguments)]
+    pub fn annotate_payment(
+        &self,
+        party: Uuid,
+        date: &str,
+        amount: Cents,
+        kind: &str,
+        number: &str,
+        period: i64,
+        cash_account: &str,
+        memo: &str,
+    ) -> Result<(), StoreError> {
+        self.conn.execute(
+            "UPDATE payment SET kind=?1, number=?2, period=?3, cash_account=?4, memo=?5
+             WHERE party_id=?6 AND amount=?7 AND (date=?8 OR date=?9)",
+            params![
+                kind,
+                number,
+                period,
+                cash_account,
+                memo,
+                party.to_string(),
+                amount.cents(),
+                date,
+                date.replace('-', "/")
+            ],
+        )?;
+        Ok(())
+    }
+
+    pub fn payments(&self) -> Result<Vec<PaymentRecord>, StoreError> {
+        let mut stmt = self.conn.prepare(
+            "SELECT id,kind,party_id,number,date,period,amount,cash_account,memo
+             FROM payment ORDER BY date, id",
+        )?;
+        let mut rows = stmt.query([])?;
+        let mut out = Vec::new();
+        while let Some(row) = rows.next()? {
+            out.push(PaymentRecord {
+                id: Uuid::parse_str(&text(row, 0)?).unwrap_or_else(|_| Uuid::new_v4()),
+                kind: text(row, 1)?,
+                party: Uuid::parse_str(&text(row, 2)?).unwrap_or_else(|_| Uuid::new_v4()),
+                number: text(row, 3)?,
+                date: text(row, 4)?,
+                period: row.get(5)?,
+                amount: Cents::from_cents(row.get(6)?),
+                cash_account: text(row, 7)?,
+                memo: text(row, 8)?,
+            });
+        }
+        Ok(out)
     }
 
     pub fn documents(&self) -> Result<Vec<DocumentRecord>, StoreError> {

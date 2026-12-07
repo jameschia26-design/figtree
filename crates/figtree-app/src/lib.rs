@@ -1430,6 +1430,13 @@ impl Shell {
         self.handle_modify_report_links();
         self.handle_columns_editor();
         self.raise_crystal_notice();
+        let settlement_close = self.windows.iter().position(|window| match &window.body {
+            Body::Settlement(form) => form.close_requested,
+            _ => false,
+        });
+        if let Some(index) = settlement_close {
+            self.windows[index].open = false;
+        }
         // The cash account prompt hands over to the entry window on OK.
         let prompted: Option<(settlement::Kind, String, String)> =
             self.windows.iter().find_map(|window| match &window.body {
@@ -1500,15 +1507,23 @@ impl Shell {
             self.windows[index].open = false;
         }
         let mut want_list: Option<usize> = None;
+        let mut want_payment_list: Option<usize> = None;
         let mut save_customer: Option<usize> = None;
         let mut save_invoice: Option<usize> = None;
         for (index, w) in self.windows.iter().enumerate() {
             match &w.body {
                 Body::Customer(form) if form.save_requested => save_customer = Some(index),
                 Body::Invoice(form) if form.list_requested => want_list = Some(index),
+                Body::Settlement(form) if form.list_requested => want_payment_list = Some(index),
                 Body::Invoice(form) if form.save_requested => save_invoice = Some(index),
                 _ => {}
             }
+        }
+        if let Some(index) = want_payment_list {
+            if let Body::Settlement(form) = &mut self.windows[index].body {
+                form.list_requested = false;
+            }
+            self.open_payment_list();
         }
         if let Some(index) = want_list {
             if let Body::Invoice(form) = &mut self.windows[index].body {
@@ -2045,6 +2060,30 @@ impl Shell {
     }
 
     /// Answers OK on the cash account prompt, choosing the account by number.
+    pub fn set_settlement_party_for_test(&mut self, code: &str) {
+        for window in &mut self.windows {
+            if let Body::Settlement(form) = &mut window.body {
+                form.party = code.to_string();
+            }
+        }
+    }
+
+    pub fn set_settlement_amount_for_test(&mut self, amount: &str) {
+        for window in &mut self.windows {
+            if let Body::Settlement(form) = &mut window.body {
+                form.amount = amount.to_string();
+            }
+        }
+    }
+
+    pub fn set_settlement_check_number_for_test(&mut self, number: &str) {
+        for window in &mut self.windows {
+            if let Body::Settlement(form) = &mut window.body {
+                form.check_number = number.to_string();
+            }
+        }
+    }
+
     pub fn choose_cash_account_for_test(&mut self, number: &str) {
         for window in &mut self.windows {
             if let Body::CashPrompt(prompt) = &mut window.body {
@@ -5193,6 +5232,65 @@ impl Shell {
         self.open_invoice_list();
     }
 
+    /// Opens the Payment List the Payments window's List button shows
+    /// (capture p-559).
+    pub fn open_payment_list(&mut self) {
+        let parties = self.db.parties().unwrap_or_default();
+        let mut rows: Vec<Vec<String>> = Vec::new();
+        for payment in self.db.payments().unwrap_or_default() {
+            let code = parties
+                .iter()
+                .find(|record| record.party.id == payment.party)
+                .map(|record| self.party_code(record, payment.kind == "payment"))
+                .unwrap_or_default();
+            let (year, month, day) = (
+                payment.date.get(0..4).unwrap_or("2026"),
+                payment.date.get(5..7).unwrap_or("01"),
+                payment.date.get(8..10).unwrap_or("01"),
+            );
+            rows.push(vec![
+                code,
+                payment.number.clone(),
+                payment.period.to_string(),
+                format!(
+                    "{}/{}/{}",
+                    month.trim_start_matches('0'),
+                    day.trim_start_matches('0'),
+                    &year[2..]
+                ),
+                payment.amount.display(),
+            ]);
+        }
+        let list = lists_window::payment_list(rows, &self.current_period_range());
+        let title = list.title.clone();
+        if !self.windows.iter().any(|w| w.title == title && w.open) {
+            self.windows.push(OpenWindow {
+                title: title.clone(),
+                body: Body::ListWindow(Box::new(list)),
+                open: true,
+            });
+        }
+        self.status.message = title;
+    }
+
+    /// Presses the Payments window's List button, for tests.
+    pub fn press_payment_list_for_test(&mut self) {
+        let mut index = None;
+        for (position, window) in self.windows.iter_mut().enumerate() {
+            if let Body::Settlement(form) = &mut window.body {
+                form.list_requested = true;
+                index = Some(position);
+            }
+        }
+        let Some(index) = index else {
+            return;
+        };
+        if let Body::Settlement(form) = &mut self.windows[index].body {
+            form.list_requested = false;
+        }
+        self.open_payment_list();
+    }
+
     /// The drawn text of a list window, for tests.
     pub fn list_window_text_for_test(&self, title: &str) -> String {
         self.windows
@@ -6335,6 +6433,8 @@ impl Shell {
         let reference = form.reference.trim().to_string();
         let date_text = form.date.trim().to_string();
         let cash = form.cash_account_number.clone();
+        let check_number = form.check_number.trim().to_string();
+        let memo = form.memo.trim().to_string();
         // Capture p-560: Payments asks for the vendor before it looks at the
         // amount, and says "Vendor Name" even though the label reads Vendor ID.
         if kind == settlement::Kind::Payment && party_code.is_empty() {
@@ -6387,7 +6487,7 @@ impl Shell {
             return;
         };
         if !cash.is_empty() {
-            accounts.bank = cash;
+            accounts.bank = cash.clone();
         }
         match self.db.post_settlement(
             kind.settlement(),
@@ -6398,6 +6498,16 @@ impl Shell {
             &accounts,
         ) {
             Ok(_) => {
+                let _ = self.db.annotate_payment(
+                    party_id,
+                    &format!("{:04}-{:02}-{:02}", date.year, date.month, date.day),
+                    amount,
+                    "payment",
+                    &check_number,
+                    i64::from(date.month),
+                    &cash,
+                    &memo,
+                );
                 self.status.message = "Posted".to_string();
                 if let Body::Settlement(form) = &mut self.windows[index].body {
                     form.save_requested = false;

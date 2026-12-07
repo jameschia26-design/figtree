@@ -61,6 +61,25 @@ pub struct OpenDocument {
     pub outstanding: Cents,
 }
 
+/// The toolbar the reference's Payments window carries (capture p-558).
+pub const TOOLBAR: [&str; 15] = [
+    "Close",
+    "New",
+    "List",
+    "Save",
+    "Print",
+    "Delete",
+    "Recur",
+    "Row",
+    "Serial No",
+    "Detail",
+    "Journal",
+    "Event",
+    "Reports",
+    "Attach",
+    "Help",
+];
+
 #[derive(Debug, Clone)]
 pub struct SettlementForm {
     pub kind: Kind,
@@ -87,6 +106,8 @@ pub struct SettlementForm {
     pub zip: String,
     pub country: String,
     pub prepayment: bool,
+    pub close_requested: bool,
+    pub list_requested: bool,
     /// The reference greys this tick; e-payments are a switched-off service.
     pub electronic_payment: bool,
     pub error: Option<String>,
@@ -117,6 +138,8 @@ impl SettlementForm {
             zip: String::new(),
             country: String::new(),
             prepayment: false,
+            close_requested: false,
+            list_requested: false,
             electronic_payment: false,
             error: None,
             save_requested: false,
@@ -222,6 +245,23 @@ pub fn amount_in_words(cents: Cents) -> String {
 }
 
 pub fn draw_settlement(ui: &mut egui::Ui, form: &mut SettlementForm) {
+    ui.horizontal(|ui| {
+        for caption in TOOLBAR {
+            let enabled = !matches!(caption, "Recur" | "Row" | "Serial No" | "Detail" | "Attach");
+            if ui
+                .add_enabled(enabled, egui::Button::new(caption))
+                .clicked()
+            {
+                match caption {
+                    "Close" => form.close_requested = true,
+                    "Save" => form.save_requested = true,
+                    "List" => form.list_requested = true,
+                    "New" => *form = SettlementForm::new(form.kind, form.cash_account.clone()),
+                    _ => {}
+                }
+            }
+        }
+    });
     egui::Grid::new("settlement-head")
         .num_columns(2)
         .show(ui, |ui| {
