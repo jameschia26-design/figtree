@@ -1,0 +1,21 @@
+{
+ "source": "File > Archive Company, captured from the offline reference",
+ "capture": "p-358-archive-company.png",
+ "title": "Archive Company",
+ "intro": "Archiving a company creates a separate copy of your company in a read-only state. You can view transactions and print reports while in an archived company, but you cannot edit or delete existing transactions or add new transactions.",
+ "note": "Note: It is recommended that you run data verification prior to archiving your company to ensure that there are no data errors.",
+ "name_label": "Archive Name:",
+ "default_name": "Archive-MMDDYY for the system date",
+ "buttons": [
+  "Archive",
+  "Cancel",
+  "Help"
+ ],
+ "built": "the window and the copy it writes",
+ "gaps": [
+  "opening an archive read-only",
+  "Open Archived Company",
+  "Restore Archive"
+ ],
+ "posting": "none"
+}

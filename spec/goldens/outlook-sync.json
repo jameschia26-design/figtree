@@ -1,0 +1,10 @@
+{
+ "source": "File > Sync with Outlook, captured from the offline reference",
+ "capture": "p-357-outlook-sync-missing.png",
+ "title": "Outlook Sync",
+ "text": "Outlook has not been installed or must be reinstalled before you can sync with it.",
+ "buttons": [
+  "OK"
+ ],
+ "posting": "none"
+}

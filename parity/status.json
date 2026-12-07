@@ -7,6 +7,10 @@
   "notes": "crates/figtree-app/src/about.rs from capture p-344; vendor name, web address and telephone removed",
   "status": "built"
  },
+ "dialog:archive-company": {
+  "notes": "crates/figtree-app/src/archive.rs from capture p-358; opening archives read-only is a gap",
+  "status": "built"
+ },
  "dialog:automatic-backup": {
   "notes": "crates/figtree-app/src/auto_backup.rs from capture p-356; the scheduler is not built",
   "status": "built"
@@ -33,6 +37,10 @@
  },
  "dialog:maintain-phases": {
   "notes": "crates/figtree-app/src/job_costs.rs from capture p-328",
+  "status": "built"
+ },
+ "dialog:outlook-sync": {
+  "notes": "crates/figtree-app/src/notice.rs from capture p-357",
   "status": "built"
  },
  "dialog:payroll-entry-needs-setup": {

@@ -5,6 +5,7 @@
 //! from `spec/dialogs.json`. Nothing here is hand-written where a spec exists.
 pub mod about;
 pub mod action_items;
+pub mod archive;
 pub mod assemblies;
 pub mod auto_backup;
 pub mod backup;
@@ -259,6 +260,7 @@ enum Body {
     ImportExport(Box<import_export::ImportExport>),
     AutoBackup(Box<auto_backup::AutoBackup>),
     JournalList(Box<journal_list::JournalList>),
+    Archive(Box<archive::ArchiveWindow>),
     CostCodes(Box<job_costs::CostCodesWindow>),
 }
 
@@ -880,6 +882,7 @@ impl Shell {
                     Body::ImportExport(window) => import_export::draw_import_export(ui, window),
                     Body::AutoBackup(window) => auto_backup::draw_auto_backup(ui, window),
                     Body::JournalList(list) => journal_list::draw_journal_list(ui, list),
+                    Body::Archive(window) => archive::draw_archive(ui, window),
                     Body::CostCodes(window) => job_costs::draw_cost_codes(ui, window),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
@@ -1713,6 +1716,23 @@ impl Shell {
             Body::GlDefaults(defaults) => defaults.save_requested,
             _ => false,
         });
+        let archive_requested = self.windows.iter().position(|window| match &window.body {
+            Body::Archive(window) => window.archive_requested,
+            _ => false,
+        });
+        if let Some(index) = archive_requested {
+            let mut message = String::new();
+            if let Body::Archive(window) = &mut self.windows[index].body {
+                window.archive_requested = false;
+                let dir = std::env::current_dir().unwrap_or_default();
+                message = match window.archive(&self.db, &dir) {
+                    Ok(path) => format!("Archived to {}", path.display()),
+                    Err(error) => error,
+                };
+                window.message = Some(message.clone());
+            }
+            self.status.message = message;
+        }
         let auto_save = self.windows.iter().position(|window| match &window.body {
             Body::AutoBackup(window) => window.save_requested,
             _ => false,
@@ -3108,6 +3128,17 @@ impl Shell {
             }
             _ => None,
         })
+    }
+
+    /// The archive name the open window is offering, for tests.
+    pub fn archive_name_for_test(&self) -> String {
+        self.windows
+            .iter()
+            .find_map(|window| match &window.body {
+                Body::Archive(window) => Some(window.name.clone()),
+                _ => None,
+            })
+            .unwrap_or_default()
     }
 
     /// One stored setting, for tests.
@@ -4945,6 +4976,34 @@ impl Shell {
                 self.windows.push(OpenWindow {
                     title: title.clone(),
                     body: Body::ImportExport(Box::default()),
+                    open: true,
+                });
+            }
+            self.status.message = title;
+            return;
+        }
+        if plain == "Sync with Outlook" || plain == "Sync with Outlook..." {
+            let title = "Outlook Sync".to_string();
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                self.windows.push(OpenWindow {
+                    title: title.clone(),
+                    body: Body::Notice(Box::new(notice::Notice::new(
+                        "Outlook Sync",
+                        "Outlook has not been installed or must be reinstalled before you can sync with it.",
+                        notice::FollowUp::None,
+                    ))),
+                    open: true,
+                });
+            }
+            self.status.message = title;
+            return;
+        }
+        if plain == "Archive Company" || plain == "Archive Company..." {
+            let title = archive::TITLE.to_string();
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                self.windows.push(OpenWindow {
+                    title: title.clone(),
+                    body: Body::Archive(Box::default()),
                     open: true,
                 });
             }

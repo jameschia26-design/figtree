@@ -1028,9 +1028,9 @@ menu:Tasks/System/Unpost...,menu,capture,Tasks/System/Unpost...,Unpost...,captur
 menu:Tasks/System/Change Accounting Period,menu,capture,Tasks/System/Change Accounting Period,Change Accounting Period,captured,item
 menu:Tasks/System/Year-End Wizard,menu,capture,Tasks/System/Year-End Wizard,Year-End Wizard,captured,item
 menu:Tasks/System/Purge Wizard,menu,capture,Tasks/System/Purge Wizard,Purge Wizard,captured,item
-menu:Tasks/Write Letters/Customer Letters...,menu,capture,Tasks/Write Letters/Customer Letters...,Customer Letters...,captured,item
-menu:Tasks/Write Letters/Employee Letters...,menu,capture,Tasks/Write Letters/Employee Letters...,Employee Letters...,captured,item
-menu:Tasks/Write Letters/Vendor Letters...,menu,capture,Tasks/Write Letters/Vendor Letters...,Vendor Letters...,captured,item
+menu:Tasks/Write Letters/Customer Letters...,menu,capture,Tasks/Write Letters/Customer Letters...,Customer Letters...,built,opens the Forms tab on its form type; capture p-355
+menu:Tasks/Write Letters/Employee Letters...,menu,capture,Tasks/Write Letters/Employee Letters...,Employee Letters...,built,opens the Forms tab on its form type; capture p-355
+menu:Tasks/Write Letters/Vendor Letters...,menu,capture,Tasks/Write Letters/Vendor Letters...,Vendor Letters...,built,opens the Forms tab on its form type; capture p-355
 menu:Tasks/Time/Expense/Time Tickets...,menu,capture,Tasks/Time/Expense/Time Tickets...,Time Tickets...,captured,item
 menu:Tasks/Time/Expense/Weekly Timesheet...,menu,capture,Tasks/Time/Expense/Weekly Timesheet...,Weekly Timesheet...,captured,item
 menu:Tasks/Time/Expense/Expense Tickets...,menu,capture,Tasks/Time/Expense/Expense Tickets...,Expense Tickets...,captured,item
@@ -1636,6 +1636,11 @@ cap:p-350-select-import-export.png,capture,vm,p-350-select-import-export.png,sel
 cap:p-351-tasks-bills-submenu.png,capture,vm,p-351-tasks-bills-submenu.png,tasks bills submenu,captured,
 cap:p-352-enter-bills-opens-purchases.png,capture,vm,p-352-enter-bills-opens-purchases.png,enter bills opens purchases,captured,
 cap:p-353-pay-bills-cash-account.png,capture,vm,p-353-pay-bills-cash-account.png,pay bills cash account,captured,
+cap:p-354-tasks-write-letters-submenu.png,capture,vm,p-354-tasks-write-letters-submenu.png,tasks write letters submenu,captured,
+cap:p-355-customer-letters-form-selector.png,capture,vm,p-355-customer-letters-form-selector.png,customer letters form selector,captured,
+cap:p-356-automatic-backup.png,capture,vm,p-356-automatic-backup.png,automatic backup,captured,
+cap:p-357-outlook-sync-missing.png,capture,vm,p-357-outlook-sync-missing.png,outlook sync missing,captured,
+cap:p-358-archive-company.png,capture,vm,p-358-archive-company.png,archive company,captured,
 cap:p-36-customer-defaults.png,capture,vm,p-36-customer-defaults.png,customer defaults,captured,
 cap:p-37-payroll-setup-required.png,capture,vm,p-37-payroll-setup-required.png,payroll setup required,captured,
 cap:p-38-account-register.png,capture,vm,p-38-account-register.png,account register,captured,
