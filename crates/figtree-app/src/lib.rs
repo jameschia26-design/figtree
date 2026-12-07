@@ -6,6 +6,7 @@
 pub mod about;
 pub mod action_items;
 pub mod assemblies;
+pub mod auto_backup;
 pub mod backup;
 pub mod budgets;
 pub mod change_id;
@@ -255,6 +256,7 @@ enum Body {
     DataVerification(Box<data_verification::Verification>),
     Backup(Box<backup::BackupWindow>),
     ImportExport(Box<import_export::ImportExport>),
+    AutoBackup(Box<auto_backup::AutoBackup>),
     CostCodes(Box<job_costs::CostCodesWindow>),
 }
 
@@ -874,6 +876,7 @@ impl Shell {
                     }
                     Body::Backup(window) => backup::draw_backup(ui, window),
                     Body::ImportExport(window) => import_export::draw_import_export(ui, window),
+                    Body::AutoBackup(window) => auto_backup::draw_auto_backup(ui, window),
                     Body::CostCodes(window) => job_costs::draw_cost_codes(ui, window),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
@@ -1707,6 +1710,23 @@ impl Shell {
             Body::GlDefaults(defaults) => defaults.save_requested,
             _ => false,
         });
+        let auto_save = self.windows.iter().position(|window| match &window.body {
+            Body::AutoBackup(window) => window.save_requested,
+            _ => false,
+        });
+        if let Some(index) = auto_save {
+            if let Body::AutoBackup(window) = &mut self.windows[index].body {
+                window.save_requested = false;
+                match window.store(&self.db) {
+                    Ok(()) => {
+                        window.settings_saved = true;
+                        window.message = Some("The backup settings file was saved.".to_string());
+                    }
+                    Err(error) => window.message = Some(error),
+                }
+            }
+            self.status.message = "Automatic Backup".to_string();
+        }
         let export_requested = self.windows.iter().position(|window| match &window.body {
             Body::ImportExport(window) => window.export_requested,
             _ => false,
@@ -4760,6 +4780,22 @@ impl Shell {
             self.open_screen(label);
             return;
         }
+        // Reports & Forms > Forms opens the same chooser on one Form Type.
+        if parent == "Forms" && top == "Reports & Forms" {
+            let wanted = match trim_label(leaf) {
+                "Invoices and Packing Slips" => Some("Invoices and Packing Slips"),
+                "Payroll Checks" => Some("Payroll Checks"),
+                "Customer Labels and Letters" => Some("Customer Labels and Letters"),
+                "Customer Statements" => Some("Customer Statements"),
+                "Employee Labels and Letters" => Some("Employee Labels and Letters"),
+                "Receipts and Deposits" => Some("Receipts and Deposits"),
+                "Tax Forms" => Some("Tax Forms"),
+                "Vendor Labels and Letters" => Some("Vendor Labels and Letters"),
+                _ => None,
+            };
+            self.open_form_selector(wanted);
+            return;
+        }
         if parent == "Job Costs" {
             self.open_screen(leaf);
             return;
@@ -4906,6 +4942,18 @@ impl Shell {
                 self.windows.push(OpenWindow {
                     title: title.clone(),
                     body: Body::ImportExport(Box::default()),
+                    open: true,
+                });
+            }
+            self.status.message = title;
+            return;
+        }
+        if plain == "Automatic Backup" || plain == "Automatic Backup..." {
+            let title = auto_backup::TITLE.to_string();
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                self.windows.push(OpenWindow {
+                    title: title.clone(),
+                    body: Body::AutoBackup(Box::new(auto_backup::AutoBackup::load(&self.db))),
                     open: true,
                 });
             }

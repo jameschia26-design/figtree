@@ -7,6 +7,10 @@
   "notes": "crates/figtree-app/src/about.rs from capture p-344; vendor name, web address and telephone removed",
   "status": "built"
  },
+ "dialog:automatic-backup": {
+  "notes": "crates/figtree-app/src/auto_backup.rs from capture p-356; the scheduler is not built",
+  "status": "built"
+ },
  "dialog:back-up-company": {
   "notes": "crates/figtree-app/src/backup.rs from capture p-349",
   "status": "built"

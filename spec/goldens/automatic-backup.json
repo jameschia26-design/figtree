@@ -1,0 +1,70 @@
+{
+ "source": "File > Automatic Backup, captured from the offline reference",
+ "capture": "p-356-automatic-backup.png",
+ "title": "Figtree Automatic Backup",
+ "menus": [
+  "File",
+  "Tasks",
+  "Help"
+ ],
+ "toolbar": [
+  "Close",
+  "New",
+  "Open",
+  "Save",
+  "Save As",
+  "Run Backup",
+  "Schedule",
+  "View Log"
+ ],
+ "disabled_toolbar": [
+  "Run Backup",
+  "Schedule",
+  "View Log"
+ ],
+ "groups": {
+  "File Locations": [
+   "Company directory:",
+   "Save backup to:"
+  ],
+  "User Details": [
+   "Figtree user name:",
+   "Password:",
+   "Confirm password:",
+   "Verify User Details",
+   "What security access is required for this user?"
+  ],
+  "Backup Settings": {
+   "include, if available:": [
+    "Company name in the backup file name",
+    "Archived companies",
+    "Attachments"
+   ],
+   "if a backup file already exists:": [
+    "Automatically create a new backup file",
+    "Overwrite the existing backup file",
+    "Stop the backup process"
+   ]
+  },
+  "Log Out Settings": [
+   "Log out users prior to running backup",
+   "What's This?"
+  ],
+  "Scheduler Options": [
+   "Scheduler options will appear when the backup settings file has been saved."
+  ]
+ },
+ "defaults": {
+  "include_name": true,
+  "include_archived": false,
+  "include_attachments": false,
+  "when_exists": "Automatically create a new backup file",
+  "log_out": false
+ },
+ "not_built": [
+  "the scheduler itself",
+  "logging out users",
+  "the user-detail check"
+ ],
+ "posting": "none"
+}
