@@ -226,6 +226,36 @@ pub fn subledger_checks(
     ]
 }
 
+/// Transactions that touch an inactive account, which the reference flags
+/// because inactive records are meant to be purged at year end.
+pub fn inactive_records_check(chart: &Chart, entries: &[JournalEntry]) -> Check {
+    let mut rows = Vec::new();
+    for entry in entries {
+        for row in &entry.rows {
+            let Some(account) = chart
+                .accounts()
+                .iter()
+                .find(|account| account.number == row.account && account.inactive)
+            else {
+                continue;
+            };
+            rows.push(vec![
+                entry.date.clone(),
+                entry.reference.clone(),
+                "General Journal".to_string(),
+                entry.id.to_string(),
+                format!("GL Account - {}", account.number),
+            ]);
+        }
+    }
+    Check {
+        title: "Transactions that contain inactive records".to_string(),
+        columns: vec!["Date", "Ref No.", "Type", "ID", "Inactive Record Type - ID"],
+        rows,
+        explanation: "This check warns that you have transactions that contain inactive records. The Internal Accounting Review searches for transactions that contain inactive customers, vendors, employees, items, jobs and general ledger accounts. Since inactive records are purged at year-end close, make sure you intended these records to be inactive.",
+    }
+}
+
 /// Cash accounts with no reconciliation in the period.
 pub fn unreconciled_check(chart: &Chart, reconciled: &[String], from: Date, to: Date) -> Check {
     let rows: Vec<Vec<String>> = chart
@@ -305,6 +335,7 @@ pub fn internal_review(
     to: Date,
 ) -> Vec<Check> {
     let mut checks = posting_checks(chart, entries, docs);
+    checks.push(inactive_records_check(chart, entries));
     checks.push(unreconciled_check(chart, reconciled, from, to));
     checks.push(out_of_sequence_check(chart, docs));
     checks.extend(subledger_checks(chart, entries, docs, to));
@@ -484,6 +515,24 @@ mod tests {
         ];
         let check = out_of_sequence_check(&chart, &payments);
         assert_eq!(check.rows[0][2], "1002, 1003");
+    }
+
+    #[test]
+    fn a_posting_to_an_inactive_account_is_flagged() {
+        let mut chart = chart();
+        let mut account = Chart::new_account("1500", "Old Equipment", AccountType::FixedAssets);
+        account.inactive = true;
+        chart.add(account).expect("account");
+        let entries = vec![entry(
+            "GJ2",
+            vec![
+                JournalRow::debit("1500", "equipment", Cents::from_cents(5_000)),
+                JournalRow::credit("1010", "cash", Cents::from_cents(5_000)),
+            ],
+        )];
+        let check = inactive_records_check(&chart, &entries);
+        assert!(check.flagged());
+        assert_eq!(check.rows[0][4], "GL Account - 1500");
     }
 
     #[test]

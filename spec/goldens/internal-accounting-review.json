@@ -124,10 +124,10 @@
   "un-reconciled cash accounts",
   "out of sequence checks",
   "receivables out of balance with the aged report",
-  "payables out of balance with the aged report"
+  "payables out of balance with the aged report",
+  "transactions that contain inactive records"
  ],
  "not_built": [
-  "inactive records in transactions",
   "inventory items with duplicate default accounts",
   "possible duplicate paychecks",
   "the remaining checks up to fifteen, whose titles were not captured"

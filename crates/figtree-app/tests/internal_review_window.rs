@@ -10,5 +10,5 @@ fn the_review_opens_and_counts_its_checks() {
         vec!["Internal Accounting Review".to_string()]
     );
     let (clean, flagged) = shell.review_summary_for_test();
-    assert!(clean + flagged >= 6, "{clean} clean, {flagged} flagged");
+    assert!(clean + flagged >= 7, "{clean} clean, {flagged} flagged");
 }
