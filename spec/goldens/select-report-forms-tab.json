@@ -1,0 +1,54 @@
+{
+ "source": "captures p-49 (Forms tab, Vendor Labels selected) and p-385 (Forms tab maximised, Invoices and Packing Slips selected)",
+ "form_types": [
+  "Invoices and Packing Slips",
+  "Checks",
+  "Payroll Checks",
+  "Credit Memos",
+  "Customer Labels and Letters",
+  "Customer Statements",
+  "Employee Labels and Letters",
+  "Receipts and Deposits",
+  "Tax Forms",
+  "Vendor Labels and Letters"
+ ],
+ "rule_after_index": 2,
+ "invoices_and_packing_slips_forms": [
+  "Inv w/Freight & BQ Preprinted",
+  "Invoice",
+  "Invoice Continuous",
+  "Invoice w/ Freight",
+  "Invoice w/ Freight & Backorder",
+  "Invoice w/ Ship To & Freight",
+  "Invoice w/ Ship To Preprinted",
+  "Invoice w/Freight Continuous",
+  "Negative Invoice",
+  "Negative Invoice Continuous",
+  "Packing Slip",
+  "Service Invoice",
+  "Service Invoice - Professional",
+  "Service Invoice Preprinted",
+  "Service Invoice w/ Item Detail"
+ ],
+ "vendor_labels_forms": [
+  "Disbursed Charge",
+  "Request Credit Increase",
+  "Vendor Labels 1 x 10",
+  "Vendor Labels 3 x 10",
+  "Vendor Labels Continuous"
+ ],
+ "inline_description_sample": "Use with preprinted invoice forms to show quantity and B/O info.",
+ "links": {
+  "new_letter_template": "New Letter Template",
+  "order_forms": "Order Figtree Checks and Forms"
+ },
+ "buttons": [
+  "Preview and Print",
+  "Customize"
+ ],
+ "rebrand": [
+  "Order Peachtree Checks and Forms becomes Order Figtree Checks and Forms; the vendor's form part numbers are kept as they are file names, not branding"
+ ],
+ "status": "built",
+ "notes": "The list names come from each FRM header's own form name; the grouped types are ours because the reference's grouping is not stored in the file."
+}

@@ -114,6 +114,8 @@ pub struct FormCatalogue {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct FormEntry {
+    /// The form's own name, which is what the Forms list shows (capture p-385).
+    pub name: String,
     pub file: String,
     pub description: String,
 }
@@ -137,10 +139,11 @@ impl FormCatalogue {
                 .and_then(|v| v.as_str())
                 .unwrap_or("")
                 .to_string();
-            types
-                .entry(form_type)
-                .or_default()
-                .push(FormEntry { file, description });
+            types.entry(form_type.clone()).or_default().push(FormEntry {
+                name: form_type,
+                file,
+                description,
+            });
         }
         for entries in types.values_mut() {
             entries.sort_by(|a, b| a.file.cmp(&b.file));
@@ -241,6 +244,9 @@ pub fn draw_forms(ui: &mut egui::Ui, forms: &FormCatalogue, state: &mut Selector
                         .show(ui, |ui| {
                             ui.vertical(|ui| {
                                 for (index, name) in types.iter().enumerate() {
+                                    if index == 3 {
+                                        ui.separator();
+                                    }
                                     if ui.selectable_label(chosen_type == index, *name).clicked() {
                                         chosen_type = index;
                                         chosen_form = 0;
@@ -254,7 +260,10 @@ pub fn draw_forms(ui: &mut egui::Ui, forms: &FormCatalogue, state: &mut Selector
                     ui.horizontal(|ui| {
                         ui.strong("Forms:");
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                            let _ = ui.link(NEW_LETTER_TEMPLATE);
+                            // Only the letter types offer a new template (p-49).
+                            if type_name.contains("Letters") {
+                                let _ = ui.link(NEW_LETTER_TEMPLATE);
+                            }
                         });
                     });
                     egui::ScrollArea::vertical()
@@ -264,7 +273,7 @@ pub fn draw_forms(ui: &mut egui::Ui, forms: &FormCatalogue, state: &mut Selector
                             ui.vertical(|ui| {
                                 for (index, entry) in forms.forms(type_name).iter().enumerate() {
                                     if ui
-                                        .selectable_label(chosen_form == index, entry.file.as_str())
+                                        .selectable_label(chosen_form == index, entry.name.as_str())
                                         .clicked()
                                     {
                                         chosen_form = index;
@@ -281,7 +290,13 @@ pub fn draw_forms(ui: &mut egui::Ui, forms: &FormCatalogue, state: &mut Selector
                         ui.add(egui::Label::new(entry.description.clone()).wrap());
                     }
                     ui.separator();
+                    let _ = ui.link(ORDER_FORMS);
                     ui.label(FORM_NOTE);
+                    ui.horizontal(|ui| {
+                        for label in PREVIEW_BUTTONS {
+                            let _ = ui.button(label);
+                        }
+                    });
                 });
             });
         });
@@ -294,6 +309,12 @@ pub const NEW_LETTER_TEMPLATE: &str = "New Letter Template";
 
 /// What the Description box says about a chosen form.
 pub const FORM_NOTE: &str = "The form is laid out when it is printed.";
+
+/// The link under the description (capture p-385), rebranded.
+pub const ORDER_FORMS: &str = "Order Figtree Checks and Forms";
+
+/// The two buttons under the form preview (capture p-385).
+pub const PREVIEW_BUTTONS: [&str; 2] = ["Preview and Print", "Customize"];
 
 /// The window's toolbar, in the reference's order (capture p-56).
 /// The Reports tab's toolbar (capture p-368).
