@@ -10,6 +10,26 @@ pub const STEPS: [&str; 6] = [
     "Setup Complete",
 ];
 
+/// The Home page's four bullets (capture p-35), Singapore wording.
+pub const HOME_BULLETS: [(&str, &str); 4] = [
+    (
+        "Choose Payroll Options",
+        "Choose between Full Service or In-House solutions",
+    ),
+    (
+        "Enter Company Information",
+        "UEN, CPF submission number, Pay Types, etc.",
+    ),
+    (
+        "Set Up Benefits",
+        "Vacation, Sick, Insurance Plans, Retirement, Flexible Spending Accounts, etc.",
+    ),
+    (
+        "Set Up Taxes",
+        "Select GL accounts for taxes you collected, Create local taxes",
+    ),
+];
+
 /// Which in-house payroll option the operator picked. Figtree has one engine,
 /// so both stay available and neither changes behaviour; the choice is recorded
 /// because the reference records it.
@@ -198,9 +218,40 @@ impl Wizard {
 /// and the reference's five buttons along the bottom.
 pub fn draw_wizard(ui: &mut egui::Ui, wizard: &mut Wizard) {
     ui.heading("Payroll Setup Wizard");
+    // The reference pins Help and the four navigation buttons to the bottom of
+    // the page (capture p-35).
+    egui::TopBottomPanel::bottom("payroll-wizard-buttons").show_inside(ui, |ui| {
+        ui.separator();
+        ui.horizontal(|ui| {
+            let _ = ui.link("Help");
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                if ui.button("Next >").clicked() {
+                    wizard.finish();
+                }
+                if ui
+                    .add_enabled(wizard.step > 0, egui::Button::new("< Back"))
+                    .clicked()
+                {
+                    wizard.back();
+                }
+                if ui.button("Save for Later").clicked() {
+                    wizard.save_requested = true;
+                }
+                if ui.button("Cancel").clicked() {
+                    wizard.cancel_requested = true;
+                }
+            });
+        });
+    });
     ui.separator();
+    // The panes get a fixed height so the button row stays at the bottom of
+    // the page, as the reference draws it (capture p-35).
+    let width = ui.available_width();
     ui.horizontal_top(|ui| {
-        ui.vertical(|ui| {
+        ui.allocate_ui_with_layout(
+            egui::vec2(130.0, 300.0),
+            egui::Layout::top_down(egui::Align::LEFT),
+            |ui| {
             for (index, step) in STEPS.iter().enumerate() {
                 if ui
                     .selectable_label(wizard.step == index, format!("> {step}"))
@@ -209,13 +260,26 @@ pub fn draw_wizard(ui: &mut egui::Ui, wizard: &mut Wizard) {
                     wizard.step = index;
                 }
             }
-        });
+            },
+        );
         ui.separator();
-        ui.vertical(|ui| {
+        ui.allocate_ui_with_layout(
+            egui::vec2((width - 150.0).max(240.0), 300.0),
+            egui::Layout::top_down(egui::Align::LEFT),
+            |ui| {
             match wizard.step {
                 0 => {
+                    // The reference's Home page (capture p-35), with Singapore
+                    // identifiers where it names Federal and State ones.
+                    ui.heading("Home");
                     ui.label("The Payroll Setup Wizard walks you through entering the payroll information for your company.");
-                    ui.label("Choose Payroll Options, Company Information, Benefits, Taxes, then Setup Complete.");
+                    ui.add_space(6.0);
+                    ui.label("From this wizard you can:");
+                    for (lead, detail) in HOME_BULLETS {
+                        ui.label(format!("\u{2022}  {lead} ({detail})"));
+                    }
+                    ui.add_space(6.0);
+                    ui.label("Click Next to begin setting up the payroll options for your company.");
                 }
                 1 => {
                     ui.label("Payroll Options");
@@ -274,26 +338,10 @@ pub fn draw_wizard(ui: &mut egui::Ui, wizard: &mut Wizard) {
             if let Some(error) = &wizard.error {
                 ui.colored_label(egui::Color32::from_rgb(0x9b, 0x1c, 0x1c), error);
             }
-        });
+            },
+        );
     });
     ui.separator();
-    ui.horizontal(|ui| {
-        if ui.button("Cancel").clicked() {
-            wizard.cancel_requested = true;
-        }
-        if ui.button("Save for Later").clicked() {
-            wizard.save_requested = true;
-        }
-        if ui
-            .add_enabled(wizard.step > 0, egui::Button::new("< Back"))
-            .clicked()
-        {
-            wizard.back();
-        }
-        if ui.button("Next >").clicked() {
-            wizard.finish();
-        }
-    });
 }
 
 #[cfg(test)]

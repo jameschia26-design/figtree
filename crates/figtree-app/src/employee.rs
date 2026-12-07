@@ -457,12 +457,13 @@ fn draw_general(ui: &mut egui::Ui, form: &mut EmployeeForm) {
                     for row in 0..3 {
                         for column in 0..2 {
                             let number = row * 2 + column + 1;
-                            ui.label(format!("{number}."));
                             match fields.next() {
                                 Some(field) => {
+                                    ui.label(format!("{number}."));
                                     ui.text_edit_singleline(field);
                                 }
                                 None => {
+                                    ui.label("");
                                     ui.label("");
                                 }
                             }
