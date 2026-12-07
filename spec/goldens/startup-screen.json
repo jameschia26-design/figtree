@@ -1,0 +1,46 @@
+{
+ "source": "The startup screen and Open an Existing Company, captured from the offline reference",
+ "captures": [
+  "p-361-startup-screen.png",
+  "p-362-open-existing-company.png"
+ ],
+ "startup": {
+  "buttons": [
+   "Open an existing company",
+   "Create a new company"
+  ],
+  "other_tasks": "Other Tasks:",
+  "other_entries": [
+   "Explore a sample company",
+   "Convert from another accounting program"
+  ]
+ },
+ "startup_menu_bar": [
+  "File",
+  "Options",
+  "Services",
+  "Help"
+ ],
+ "open_existing": {
+  "title": "Open an Existing Company",
+  "text": "Select a recently opened company from the list or browse to open another existing company.",
+  "buttons": [
+   "OK",
+   "Close",
+   "Browse"
+  ],
+  "columns": [
+   "Company Name",
+   "Last Used",
+   "Directory"
+  ]
+ },
+ "figtree_behaviour": "File > Close Company returns to the startup screen; opening an existing company or creating a new one leaves it; the last five opened companies are remembered so Open Previous Company can reopen the newest",
+ "redaction": "the captured lists hold a real company, so those rows are blanked in the stored captures",
+ "gaps": [
+  "Explore a sample company",
+  "Convert from another accounting program",
+  "the Browse button"
+ ],
+ "posting": "none"
+}

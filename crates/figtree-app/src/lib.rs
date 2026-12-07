@@ -463,6 +463,9 @@ impl ListState {
 pub struct Shell {
     /// Set when File > Exit is chosen; the window loop stops on it.
     pub exit_requested: bool,
+    /// False once a company is closed, which puts the shell back on its startup
+    /// screen (capture p-361).
+    pub company_open: bool,
     /// A defaults window's unsaved state, kept so a test can drive it.
     pending_defaults: Option<party_defaults::CustomerDefaults>,
     catalogue: selector::ReportCatalogue,
@@ -486,6 +489,7 @@ impl Default for Shell {
         let info = db.info().expect("company row");
         Self {
             exit_requested: false,
+            company_open: true,
             pending_defaults: None,
             catalogue: selector::ReportCatalogue::from_json(
                 &std::fs::read_to_string(spec_path("spec/reports.json")).unwrap_or_default(),
@@ -784,6 +788,30 @@ impl Shell {
             }
         });
 
+        if !self.company_open {
+            // The startup screen sits over everything until a company opens
+            // (capture p-361).
+            egui::Window::new("Figtree Accounting")
+                .collapsible(false)
+                .resizable(false)
+                .anchor(egui::Align2::CENTER_CENTER, egui::Vec2::ZERO)
+                .show(ctx, |ui| {
+                    let mut ask = None;
+                    if ui.button(STARTUP_OPEN).clicked() {
+                        ask = Some(STARTUP_OPEN);
+                    }
+                    if ui.button(STARTUP_NEW).clicked() {
+                        ask = Some(STARTUP_NEW);
+                    }
+                    ui.separator();
+                    ui.label(STARTUP_OTHER);
+                    ui.label(STARTUP_SAMPLE);
+                    ui.label(STARTUP_CONVERT);
+                    if let Some(label) = ask {
+                        self.open_screen(label);
+                    }
+                });
+        }
         let mut post: Option<usize> = None;
         let mut cancel: Option<usize> = None;
         let mut closed_dirty: Option<usize> = None;
@@ -2382,6 +2410,25 @@ impl Shell {
         }
     }
 
+    /// Keeps the last five opened companies, newest first, so Open Previous
+    /// Company has somewhere to go.
+    fn remember_company(&self, path: &std::path::Path) {
+        let mut list: Vec<String> = self
+            .db
+            .setting("recent.companies")
+            .ok()
+            .flatten()
+            .and_then(|text| serde_json::from_str(&text).ok())
+            .unwrap_or_default();
+        let text = path.display().to_string();
+        list.retain(|entry| entry != &text);
+        list.insert(0, text);
+        list.truncate(5);
+        if let Ok(json) = serde_json::to_string(&list) {
+            let _ = self.db.set_setting("recent.companies", &json);
+        }
+    }
+
     /// Opens the company the Open Company window has chosen.
     pub fn open_chosen_company(&mut self, index: usize) {
         let path = match &mut self.windows[index].body {
@@ -2405,6 +2452,8 @@ impl Shell {
                 );
                 self.status.message = format!("Opened {}", path.display());
                 self.db = db;
+                self.company_open = true;
+                self.remember_company(&path);
                 for window in self.windows.iter_mut() {
                     window.open = false;
                 }
@@ -5130,6 +5179,44 @@ impl Shell {
             self.status.message = title;
             return;
         }
+        if plain == STARTUP_OPEN {
+            self.open_screen("Open Company");
+            return;
+        }
+        if plain == "Open Previous Company" {
+            let path = self
+                .db
+                .setting("recent.companies")
+                .ok()
+                .flatten()
+                .and_then(|text| serde_json::from_str::<Vec<String>>(&text).ok())
+                .and_then(|list| list.into_iter().next());
+            let Some(path) = path else {
+                self.status.message = "There is no previous company to open.".to_string();
+                return;
+            };
+            match figtree_store::CompanyDb::open(&path) {
+                Ok(db) => {
+                    self.db = db;
+                    self.company_open = true;
+                    self.status.message = format!("Opened {path}");
+                }
+                Err(error) => self.status.message = error.to_string(),
+            }
+            return;
+        }
+        if plain == "Close Company" {
+            for window in self.windows.iter_mut() {
+                window.open = false;
+            }
+            self.company_open = false;
+            self.status.message = "Company closed".to_string();
+            return;
+        }
+        if plain == STARTUP_NEW || plain == "New Company" || plain == "New Company..." {
+            // Creating a company leaves the startup screen behind.
+            self.company_open = true;
+        }
         if plain == "Open Company" || plain == "Open Company..." {
             let title = open_company::TITLE.to_string();
             if !self.windows.iter().any(|w| w.title == title && w.open) {
@@ -7268,6 +7355,13 @@ fn draft_dirty(body: &Body) -> bool {
         _ => false,
     }
 }
+
+/// The startup screen's own words, captured from p-361.
+pub const STARTUP_OPEN: &str = "Open an existing company";
+pub const STARTUP_NEW: &str = "Create a new company";
+pub const STARTUP_OTHER: &str = "Other Tasks:";
+pub const STARTUP_SAMPLE: &str = "Explore a sample company";
+pub const STARTUP_CONVERT: &str = "Convert from another accounting program";
 
 /// Retired entries that answer without the "do not show again" tick.
 pub const RETIRED_WITHOUT_TICK: [&str; 4] = [

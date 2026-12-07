@@ -819,6 +819,10 @@
   "notes": "crates/figtree-app/src/selector.rs; category order from spec/reports.json category_order",
   "status": "built"
  },
+ "screen:startup": {
+  "notes": "crates/figtree-app/src/lib.rs from captures p-361 and p-362",
+  "status": "built"
+ },
  "screen:vendor-defaults": {
   "notes": "window built from the capture with the same tabs and starting values; see spec/behaviour/observed.json",
   "status": "built"
