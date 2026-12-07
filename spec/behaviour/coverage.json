@@ -1,34 +1,34 @@
 {
- "row_count": 1905,
+ "row_count": 1912,
  "counts": {
   "screenshot": {
-   "proven": 1042,
+   "proven": 1052,
    "n/a": 852,
-   "gap": 11
+   "gap": 8
   },
   "tab_order": {
    "proven": 733,
-   "n/a": 1172,
+   "n/a": 1179,
    "gap": 0
   },
   "defaults": {
    "proven": 218,
-   "n/a": 1684,
+   "n/a": 1691,
    "gap": 3
   },
   "validation": {
    "proven": 75,
-   "n/a": 1805,
+   "n/a": 1812,
    "gap": 25
   },
   "keyboard": {
    "proven": 935,
-   "n/a": 970,
+   "n/a": 977,
    "gap": 0
   },
   "posting": {
    "proven": 64,
-   "n/a": 1841,
+   "n/a": 1848,
    "gap": 0
   }
  },
@@ -151,22 +151,13 @@
    "id": "dlg:pawlegacy.dll:8001",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "validation"
-   ]
-  },
-  {
-   "id": "dlg:pawlegacy.dll:8002",
-   "kind": "dialog",
-   "missing": [
-    "screenshot"
    ]
   },
   {
    "id": "dlg:pawlegacy.dll:8003",
    "kind": "dialog",
    "missing": [
-    "screenshot",
     "validation"
    ]
   },
@@ -10573,8 +10564,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-562-restore-wizard-select-company.png"
     ],
     "tab_order": [
      "proven",
@@ -10582,7 +10573,7 @@
     ],
     "defaults": [
      "proven",
-     "Restore Wizard - Select Company"
+     "p-562-restore-wizard-select-company.png"
     ],
     "validation": [
      "gap",
@@ -10603,8 +10594,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-563-restore-wizard-restore-options.png"
     ],
     "tab_order": [
      "proven",
@@ -10612,7 +10603,7 @@
     ],
     "defaults": [
      "proven",
-     "Restore Wizard - Restore Options"
+     "p-563-restore-wizard-restore-options.png"
     ],
     "validation": [
      "n/a",
@@ -10633,8 +10624,8 @@
    "kind": "dialog",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-564-restore-wizard-confirmation.png"
     ],
     "tab_order": [
      "proven",
@@ -10642,7 +10633,7 @@
     ],
     "defaults": [
      "proven",
-     "Restore Wizard - Confirmation"
+     "p-564-restore-wizard-confirmation.png"
     ],
     "validation": [
      "gap",
@@ -56109,12 +56100,222 @@
    }
   },
   {
+   "id": "cap:p-558-payments-window.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-558-payments-window.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-559-payment-list.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-559-payment-list.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
    "id": "cap:p-56-report-groups-empty.png",
    "kind": "capture",
    "evidence": {
     "screenshot": [
      "proven",
      "p-56-report-groups-empty.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-560-payments-vendor-name-required.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-560-payments-vendor-name-required.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-561-restore-wizard-select-backup-file.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-561-restore-wizard-select-backup-file.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-562-restore-wizard-select-company.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-562-restore-wizard-select-company.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-563-restore-wizard-restore-options.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-563-restore-wizard-restore-options.png"
+    ],
+    "tab_order": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "defaults": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "validation": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "keyboard": [
+     "n/a",
+     "a capture is the screenshot"
+    ],
+    "posting": [
+     "n/a",
+     "a capture is the screenshot"
+    ]
+   }
+  },
+  {
+   "id": "cap:p-564-restore-wizard-confirmation.png",
+   "kind": "capture",
+   "evidence": {
+    "screenshot": [
+     "proven",
+     "p-564-restore-wizard-confirmation.png"
     ],
     "tab_order": [
      "n/a",

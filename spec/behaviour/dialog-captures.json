@@ -84,6 +84,18 @@
  "dlg:pawlegacy.dll:8000": {
   "capture": "p-366-restore-archive.png"
  },
+ "dlg:pawlegacy.dll:8001": {
+  "capture": "p-562-restore-wizard-select-company.png",
+  "defaults": true
+ },
+ "dlg:pawlegacy.dll:8002": {
+  "capture": "p-563-restore-wizard-restore-options.png",
+  "defaults": true
+ },
+ "dlg:pawlegacy.dll:8003": {
+  "capture": "p-564-restore-wizard-confirmation.png",
+  "defaults": true
+ },
  "dlg:pawlegacy.dll:859": {
   "capture": "p-206-account-register.png",
   "defaults": true,
