@@ -108,6 +108,12 @@
    "note": "Payments: Serial No pressed with no serialized item line selected",
    "source": "capture p-571-payments-serial-line-required.png",
    "text": "Please select a line that contains a Serialized Stock or Serialized Assembly item before selecting the Serial Number button."
+  },
+  {
+   "kind": "question",
+   "note": "Payments: Close on a typed transaction; Yes, No and Cancel, no tick",
+   "source": "captures p-570-payments-close-unsaved-prompt.png, p-574-payments-close-prompt-yes-no-cancel.png",
+   "text": "The transaction edited has been changed. Do you want to save it?"
   }
  ]
 }

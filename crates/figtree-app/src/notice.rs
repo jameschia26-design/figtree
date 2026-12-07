@@ -50,6 +50,9 @@ pub struct Notice {
     pub cancel: bool,
     /// Yes, No and Cancel, as the keep-company-open question shows (p-367).
     pub three_way: bool,
+    /// Yes, No and Cancel with no tick and no Help, as the Payments close
+    /// question shows (capture p-574).
+    pub yes_no_cancel: bool,
     /// The payroll tax service prompt with Register, OK, Cancel and Help
     /// (capture p-402).
     pub tax_service: bool,
@@ -57,6 +60,24 @@ pub struct Notice {
 }
 
 impl Notice {
+    /// The captions the notice draws, in order (p-574).
+    pub fn buttons(&self) -> Vec<String> {
+        let text = |labels: &[&str]| labels.iter().map(|l| (*l).to_string()).collect();
+        if self.tax_service {
+            return text(&["Register", "OK", "Cancel", "Help"]);
+        }
+        if self.yes_no_cancel {
+            return text(&["Yes", "No", "Cancel"]);
+        }
+        if self.ok_only {
+            return text(&["OK"]);
+        }
+        if self.three_way {
+            return text(&["Yes", "No", "Cancel", "Help"]);
+        }
+        text(&["Yes", "No"])
+    }
+
     pub fn new(title: &str, text: &str, follow_up: FollowUp) -> Self {
         Self {
             title: title.to_string(),
@@ -71,6 +92,7 @@ impl Notice {
             show_tick: true,
             cancel: false,
             three_way: false,
+            yes_no_cancel: false,
             tax_service: false,
             cancel_requested: false,
         }
@@ -103,13 +125,17 @@ impl Notice {
         }
     }
 
-    /// Closing a payment that was typed but not saved (capture p-570).
+    /// Closing a payment that was typed but not saved (captures p-570 and
+    /// p-574): Yes, No and Cancel, no tick.
     pub fn settlement_unsaved(window: usize) -> Self {
-        Self::new(
-            "Figtree Accounting",
-            "The transaction edited has been changed. Do you want to save it?",
-            FollowUp::SettlementUnsaved(window),
-        )
+        Self {
+            yes_no_cancel: true,
+            ..Self::new(
+                "Figtree Accounting",
+                "The transaction edited has been changed. Do you want to save it?",
+                FollowUp::SettlementUnsaved(window),
+            )
+        }
     }
 
     /// Closing a record that was typed but not saved (capture p-340).
@@ -223,6 +249,20 @@ pub fn draw_notice(ui: &mut egui::Ui, notice: &mut Notice) {
             let _ = ui.button("Help");
         });
         ui.checkbox(&mut notice.do_not_show, DO_NOT_SHOW);
+        return;
+    }
+    if notice.yes_no_cancel {
+        ui.horizontal(|ui| {
+            if ui.button("Yes").clicked() {
+                notice.yes_requested = true;
+            }
+            if ui.button("No").clicked() {
+                notice.no_requested = true;
+            }
+            if ui.button("Cancel").clicked() {
+                notice.cancel_requested = true;
+            }
+        });
         return;
     }
     if notice.ok_only {

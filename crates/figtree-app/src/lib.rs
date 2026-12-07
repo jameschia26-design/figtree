@@ -4670,6 +4670,30 @@ impl Shell {
     }
 
     /// Answers the open notice with Yes, for tests.
+    /// The buttons the open notice draws, for tests (capture p-574).
+    pub fn notice_buttons_for_test(&self) -> Vec<String> {
+        self.windows
+            .iter()
+            .find_map(|window| match &window.body {
+                Body::Notice(notice) => Some(notice.buttons()),
+                _ => None,
+            })
+            .unwrap_or_default()
+    }
+
+    pub fn answer_notice_cancel_for_test(&mut self) {
+        let index = self
+            .windows
+            .iter()
+            .position(|window| matches!(&window.body, Body::Notice(_)));
+        if let Some(index) = index {
+            if let Body::Notice(notice) = &mut self.windows[index].body {
+                notice.cancel_requested = true;
+            }
+            self.answer_notice(index);
+        }
+    }
+
     pub fn answer_notice_no_for_test(&mut self) {
         let index = self
             .windows

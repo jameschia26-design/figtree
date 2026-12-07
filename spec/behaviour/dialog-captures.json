@@ -19,6 +19,7 @@
  },
  "dlg:pawlegacy.dll:139": {
   "capture": "p-569-payments-applied-invoice.png",
+  "close_prompt_capture": "p-574-payments-close-prompt-yes-no-cancel.png",
   "defaults": true,
   "more_validation_captures": [
    "p-571-payments-serial-line-required.png"
@@ -166,6 +167,7 @@
  },
  "dlg:sppeachw.dll:139": {
   "capture": "p-569-payments-applied-invoice.png",
+  "close_prompt_capture": "p-574-payments-close-prompt-yes-no-cancel.png",
   "defaults": true,
   "more_validation_captures": [
    "p-571-payments-serial-line-required.png"
