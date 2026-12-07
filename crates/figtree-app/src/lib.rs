@@ -49,6 +49,7 @@ pub mod status;
 pub mod system_date;
 pub mod time_expense;
 pub mod users;
+pub mod void_checks;
 pub mod write_checks;
 pub mod year_end;
 
@@ -235,6 +236,7 @@ enum Body {
     Daily(Box<figtree_reports::daily::Register>),
     TicketList(Box<time_expense::TicketList>),
     FinanceCharge(Box<finance_charges::FinanceChargeForm>),
+    VoidChecks(Box<void_checks::VoidChecksForm>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -837,6 +839,7 @@ impl Shell {
                     Body::Daily(register) => draw_daily_register(ui, register),
                     Body::TicketList(list) => time_expense::draw_ticket_list(ui, list),
                     Body::FinanceCharge(form) => finance_charges::draw_finance_charges(ui, form),
+                    Body::VoidChecks(form) => void_checks::draw_void_checks(ui, form),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
                             select_for_payment::draw_filter(ui, &mut window.filter);
@@ -1649,6 +1652,13 @@ impl Shell {
             Body::GlDefaults(defaults) => defaults.save_requested,
             _ => false,
         });
+        let void_request = self.windows.iter().position(|window| match &window.body {
+            Body::VoidChecks(form) => form.void_requested,
+            _ => false,
+        });
+        if let Some(index) = void_request {
+            self.void_check(index);
+        }
         let charge_request = self.windows.iter().position(|window| match &window.body {
             Body::FinanceCharge(form) => form.run_requested,
             _ => false,
@@ -2043,6 +2053,59 @@ impl Shell {
             }
         }
         String::new()
+    }
+
+    /// Voids the picked check by writing its reversal.
+    pub fn void_check(&mut self, index: usize) {
+        let (reversal, message) = {
+            let Body::VoidChecks(form) = &mut self.windows[index].body else {
+                return;
+            };
+            form.void_requested = false;
+            let Some(row) = form.selected.and_then(|at| form.rows.get(at).cloned()) else {
+                form.message = Some("Choose a check to void first.".to_string());
+                return;
+            };
+            let entries = self.db.journals().unwrap_or_default();
+            let Some(original) = entries.iter().find(|entry| entry.id == row.journal) else {
+                form.message = Some("That check can no longer be found.".to_string());
+                return;
+            };
+            match form.reversal(original) {
+                Some(entry) => (Some(entry), format!("Check {} voided.", row.number)),
+                None => (None, "You must enter a valid date.".to_string()),
+            }
+        };
+        let mut message = message;
+        if let Some(entry) = reversal {
+            if let Err(error) = self.db.save_journal(&entry) {
+                message = error.to_string();
+            }
+        }
+        if let Body::VoidChecks(form) = &mut self.windows[index].body {
+            form.message = Some(message.clone());
+        }
+        self.status.message = message;
+    }
+
+    /// Voids the first check in the open window, for tests.
+    pub fn void_first_check_for_test(&mut self) -> String {
+        let index = self
+            .windows
+            .iter()
+            .position(|window| matches!(&window.body, Body::VoidChecks(_)));
+        let Some(index) = index else {
+            return "no window".to_string();
+        };
+        if let Body::VoidChecks(form) = &mut self.windows[index].body {
+            form.selected = Some(0);
+            form.void_requested = true;
+        }
+        self.void_check(index);
+        match &self.windows[index].body {
+            Body::VoidChecks(form) => form.message.clone().unwrap_or_default(),
+            _ => "no window".to_string(),
+        }
     }
 
     /// Charges interest on every overdue invoice in the chosen customer range.
@@ -4256,6 +4319,40 @@ impl Shell {
                 open: true,
             });
             self.status.message = "Time Ticket Weekly Timesheet".to_string();
+            return;
+        }
+        if plain == "Void Checks" {
+            let title = void_checks::TITLE.to_string();
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                let cash = self
+                    .db
+                    .chart()
+                    .ok()
+                    .and_then(|chart| {
+                        chart
+                            .accounts()
+                            .iter()
+                            .find(|account| {
+                                account.kind == figtree_core::account::AccountType::Cash
+                                    && account.description.to_ascii_lowercase().contains("check")
+                            })
+                            .or_else(|| {
+                                chart.accounts().iter().find(|account| {
+                                    account.kind == figtree_core::account::AccountType::Cash
+                                })
+                            })
+                            .map(|account| account.number.clone())
+                    })
+                    .unwrap_or_default();
+                let mut form = void_checks::VoidChecksForm::new();
+                form.fill(&cash, &self.db.journals().unwrap_or_default());
+                self.windows.push(OpenWindow {
+                    title: title.clone(),
+                    body: Body::VoidChecks(Box::new(form)),
+                    open: true,
+                });
+            }
+            self.status.message = title;
             return;
         }
         if plain == "Finance Charge" || plain == "Finance Charges" {

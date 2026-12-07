@@ -1,0 +1,26 @@
+{
+ "source": "Void Existing Checks captured from the offline reference",
+ "capture": "p-321-void-existing-checks.png",
+ "window": "Void Existing Checks",
+ "fields": [
+  "Account ID:",
+  "Void Date:"
+ ],
+ "columns": [
+  "Number",
+  "Date",
+  "Source",
+  "Amount",
+  "Payee"
+ ],
+ "buttons": {
+  "Void": "greyed until a check is picked",
+  "Close": true,
+  "Help": true
+ },
+ "defaults": {
+  "Account ID": "1020",
+  "Void Date": "Dec 6, 2026"
+ },
+ "posting": "a reversing journal dated with the void date; the original payment stays in the audit trail"
+}
