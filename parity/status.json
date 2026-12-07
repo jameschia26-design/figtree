@@ -1091,8 +1091,16 @@
   "notes": "spec/goldens/invoice-register.json; footer is Total not Report Total",
   "status": "built"
  },
+ "report:Accounts Receivable/Picklist Report": {
+  "notes": "capture p-443: ship via, item, quantity on order, unit of measure, quantity to ship, order number and location. Location prints blank until bins are stored; declared.",
+  "status": "built"
+ },
  "report:Accounts Receivable/Proposal Register": {
   "notes": "capture p-444: proposal number, date, complete-by date, status, accepted, customer and amount from the saved proposals.",
+  "status": "built"
+ },
+ "report:Accounts Receivable/Proposal Report": {
+  "notes": "capture p-445: proposal number, state, accepted, dates, customer, item line, proposal amount, previously billed amount and remaining. Previously billed stays zero until proposals are billed; declared.",
   "status": "built"
  },
  "report:Accounts Receivable/Prospect List": {

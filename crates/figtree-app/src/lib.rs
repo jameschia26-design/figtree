@@ -375,6 +375,8 @@ pub enum ReportKind {
     PurchaseOrderRegister,
     PurchaseOrderReport,
     SalesBackorder,
+    ProposalReport,
+    PicklistReport,
     EmployeeCompensation,
     VacationSick,
     ExceptionReport,
@@ -454,6 +456,8 @@ impl ReportKind {
             Self::PurchaseOrderRegister => "Purchase Order Register",
             Self::PurchaseOrderReport => "Purchase Order Report",
             Self::SalesBackorder => "Sales Backorder Report",
+            Self::ProposalReport => "Proposal Report",
+            Self::PicklistReport => "Picklist Report",
             Self::EmployeeCompensation => "Employee Compensation Report",
             Self::VacationSick => "Vacation and Sick Time Report",
             Self::ExceptionReport => "Exception Report",
@@ -529,6 +533,8 @@ impl ReportKind {
             "purchase order register" => return Some(Self::PurchaseOrderRegister),
             "purchase order report" => return Some(Self::PurchaseOrderReport),
             "sales backorder report" => return Some(Self::SalesBackorder),
+            "proposal report" => return Some(Self::ProposalReport),
+            "picklist report" => return Some(Self::PicklistReport),
             "employee compensation report" => return Some(Self::EmployeeCompensation),
             "vacation and sick time report" => return Some(Self::VacationSick),
             "exception report" => return Some(Self::ExceptionReport),
@@ -8430,6 +8436,106 @@ impl Shell {
                     &entries,
                     year,
                     &monthly,
+                ))
+            }
+            ReportKind::ProposalReport | ReportKind::PicklistReport => {
+                let window = orders::OrdersWindow::load(&self.db);
+                let wanted = if matches!(kind, ReportKind::ProposalReport) {
+                    orders::OrderKind::Proposal
+                } else {
+                    orders::OrderKind::SalesOrder
+                };
+                let mut rows: Vec<Vec<figtree_reports::Cell>> = Vec::new();
+                for order in window.orders.iter().filter(|order| order.kind == wanted) {
+                    for line in &order.lines {
+                        if line.item.trim().is_empty() && line.description.trim().is_empty() {
+                            continue;
+                        }
+                        let quantity: i64 = line.quantity.trim().parse().unwrap_or(0);
+                        let amount = figtree_core::money::Cents::from_str_amount(
+                            line.unit_price.trim(),
+                        )
+                        .map(|price| price.times(quantity))
+                        .unwrap_or(figtree_core::money::Cents::ZERO);
+                        let mut cells = Vec::new();
+                        if wanted == orders::OrderKind::Proposal {
+                            cells.push(figtree_reports::Cell::text(order.number.clone()));
+                            cells.push(figtree_reports::Cell::text(if order.ticked("Closed") {
+                                "Closed"
+                            } else {
+                                "Open"
+                            }));
+                            cells.push(figtree_reports::Cell::text(if order.ticked("Accepted") {
+                                "Yes"
+                            } else {
+                                "No"
+                            }));
+                            cells.push(figtree_reports::Cell::text(order.date.clone()));
+                            cells.push(figtree_reports::Cell::text(order.second_date.clone()));
+                            cells.push(figtree_reports::Cell::text(order.party.clone()));
+                            cells.push(figtree_reports::Cell::text(format!(
+                                "{}  {}",
+                                line.item, line.description
+                            )));
+                            cells.push(figtree_reports::Cell::amount(amount));
+                            cells.push(figtree_reports::Cell::amount(
+                                figtree_core::money::Cents::ZERO,
+                            ));
+                            cells.push(figtree_reports::Cell::amount(amount));
+                        } else {
+                            cells.push(figtree_reports::Cell::text(order.ship_via.clone()));
+                            cells.push(figtree_reports::Cell::text(format!(
+                                "{}  {}",
+                                line.item, line.description
+                            )));
+                            cells.push(figtree_reports::Cell::text(
+                                figtree_reports::lists::qty_text(quantity * 1000),
+                            ));
+                            cells.push(figtree_reports::Cell::text("Each"));
+                            cells.push(figtree_reports::Cell::text(
+                                figtree_reports::lists::qty_text(quantity * 1000),
+                            ));
+                            cells.push(figtree_reports::Cell::text(order.number.clone()));
+                            cells.push(figtree_reports::Cell::text(String::new()));
+                        }
+                        rows.push(cells);
+                    }
+                }
+                let (title, filter, headers): (&str, &str, Vec<(&str, usize, figtree_reports::Align)>) =
+                    if wanted == orders::OrderKind::Proposal {
+                        (
+                            "Proposal Report",
+                            "Filter Criteria includes: 1) Open Proposals only; 2) Accepted Proposals only. Report order is by Proposal Number. Report is printed with shortened descriptions.",
+                            vec![
+                                ("Proposal No", 11, figtree_reports::Align::Left),
+                                ("Proposal State", 10, figtree_reports::Align::Left),
+                                ("Accepted?", 9, figtree_reports::Align::Left),
+                                ("Proposal Date", 11, figtree_reports::Align::Left),
+                                ("Complete By", 11, figtree_reports::Align::Left),
+                                ("Customer ID", 14, figtree_reports::Align::Left),
+                                ("Item ID", 22, figtree_reports::Align::Left),
+                                ("Proposal Amt", 12, figtree_reports::Align::Right),
+                                ("Prev Billed Amt", 13, figtree_reports::Align::Right),
+                                ("Remaining Amt", 13, figtree_reports::Align::Right),
+                            ],
+                        )
+                    } else {
+                        (
+                            "Picklist Report",
+                            "Filter Criteria includes: 1) Excludes Drop Ships; 2) Net Quantity; 3) Accepted Proposals only. Report order is by SO/Proposal Number. Report is printed in Detail Format.",
+                            vec![
+                                ("Ship By", 9, figtree_reports::Align::Left),
+                                ("Item ID", 24, figtree_reports::Align::Left),
+                                ("Qty on Order", 12, figtree_reports::Align::Right),
+                                ("UM ID", 8, figtree_reports::Align::Left),
+                                ("Qty to Ship", 11, figtree_reports::Align::Right),
+                                ("SO/Proposal No.", 14, figtree_reports::Align::Left),
+                                ("Location", 10, figtree_reports::Align::Left),
+                            ],
+                        )
+                    };
+                Ok(figtree_reports::lists::order_register(
+                    &company, title, &for_period, filter, &headers, &rows,
                 ))
             }
             ReportKind::PurchaseOrderReport | ReportKind::SalesBackorder => {
