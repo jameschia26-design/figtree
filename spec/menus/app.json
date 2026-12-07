@@ -68,8 +68,7 @@
      "captured": true,
      "source": "capture p-110-file-menu-company.png",
      "disabled": true,
-     "items": [],
-     "greyed": true
+     "items": []
     },
     {
      "text": "Print...",
@@ -77,8 +76,7 @@
      "captured": true,
      "source": "capture p-110-file-menu-company.png",
      "disabled": true,
-     "items": [],
-     "greyed": true
+     "items": []
     },
     {
      "text": "Create PDF",
@@ -86,8 +84,7 @@
      "captured": true,
      "source": "capture p-110-file-menu-company.png",
      "disabled": true,
-     "items": [],
-     "greyed": true
+     "items": []
     },
     {
      "text": "",
@@ -102,8 +99,7 @@
      "captured": true,
      "source": "capture p-110-file-menu-company.png",
      "disabled": true,
-     "items": [],
-     "greyed": true
+     "items": []
     },
     {
      "text": "",
@@ -139,8 +135,7 @@
      "captured": true,
      "source": "capture p-110-file-menu-company.png",
      "disabled": true,
-     "items": [],
-     "greyed": true
+     "items": []
     },
     {
      "text": "Select Import/Export...",
@@ -844,29 +839,25 @@
      "text": "Cash Flow Manager...",
      "kind": "item",
      "captured": true,
-     "disabled": true,
-     "greyed": true
+     "disabled": true
     },
     {
      "text": "Collection Manager...",
      "kind": "item",
      "captured": true,
-     "disabled": true,
-     "greyed": true
+     "disabled": true
     },
     {
      "text": "Payment Manager...",
      "kind": "item",
      "captured": true,
-     "disabled": true,
-     "greyed": true
+     "disabled": true
     },
     {
      "text": "Financial Manager...",
      "kind": "item",
      "captured": true,
-     "disabled": true,
-     "greyed": true
+     "disabled": true
     },
     {
      "text": "",
