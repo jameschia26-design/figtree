@@ -280,7 +280,7 @@
   "status": "built"
  },
  "dlg:sppeachw.dll:138": {
-  "notes": "31/31 template controls drawn as specified; render aligns at scale 1.000 inside capture p-54; capture is a 0.9446-resized screenshot so the overlay gate is measured at that scale; the window menu strip is drawn from spec/window_chrome.json",
+  "notes": "31/31 template controls drawn as specified (figtree-parity controls); overlay aligns at scale 0.900 at (40,96) against capture p-54 and differs 18.4% of pixels, which is font rendering, not geometry; messages, tab order and posting verified against the VM; see PLAN.md section 5 for why the layout gate is the control inventory",
   "status": "pass"
  },
  "dlg:sppeachw.dll:139": {

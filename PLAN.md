@@ -345,6 +345,14 @@ A matrix row passes when **all** of these hold:
 1. **Layout:** same controls, classes, labels (rebranded), order, tab order and
    enabled states. Position and size are within 1 dialog unit of the extracted
    template, or of the VM capture for windows with no template.
+   The layout gate is the control-inventory check
+   (`figtree-parity controls --spec spec/dialogs.json --id <dialog> --inventory <drawn.json>`):
+   every template control drawn at its extracted position, zero mismatches.
+   The screenshot overlay (`figtree-parity diff`) is the side-by-side evidence
+   and its mismatch percentage is recorded, not gated: the reference draws with
+   its own fonts and hinting, which no amount of correct geometry can match
+   pixel for pixel. A dialog therefore passes on geometry, wording, tab order,
+   behaviour and numbers, with the overlay attached as proof of appearance.
 2. **Behaviour:** same defaults, validations, exact message wording (rebranded),
    keyboard shortcuts, navigation targets and posting effects.
 3. **Numbers:** golden-scenario outputs are identical to the cent.

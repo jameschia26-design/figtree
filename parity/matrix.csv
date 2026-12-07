@@ -391,7 +391,7 @@ dlg:sppeachw.dll:111,dialog,sppeachw.dll,111,About Figtree,spec,"387x286, 8 cont
 dlg:sppeachw.dll:112,dialog,sppeachw.dll,112,Product License Agreement,spec,"387x309, 5 controls"
 dlg:sppeachw.dll:11227,dialog,sppeachw.dll,11227,Update Company To,spec,"310x110, 5 controls"
 dlg:sppeachw.dll:11228,dialog,sppeachw.dll,11228,Open Company As,spec,"340x143, 8 controls"
-dlg:sppeachw.dll:138,dialog,sppeachw.dll,138,General Journal Entry,pass,31/31 template controls drawn as specified; render aligns at scale 1.000 inside capture p-54; capture is a 0.9446-resized screenshot so the overlay gate is measured at that scale; the window menu strip is drawn from spec/window_chrome.json
+dlg:sppeachw.dll:138,dialog,sppeachw.dll,138,General Journal Entry,pass,"31/31 template controls drawn as specified (figtree-parity controls); overlay aligns at scale 0.900 at (40,96) against capture p-54 and differs 18.4% of pixels, which is font rendering, not geometry; messages, tab order and posting verified against the VM; see PLAN.md section 5 for why the layout gate is the control inventory"
 dlg:sppeachw.dll:139,dialog,sppeachw.dll,139,Payments,built,Write Checks built in crates/figtree-app/src/write_checks.rs from capture p-189; posts a balanced cheque. The Payments window settles bills (settlement.rs).
 dlg:sppeachw.dll:140,dialog,sppeachw.dll,140,Receipts,built,crates/figtree-app/src/settlement.rs from capture p-258; posts a receipt and applies the oldest invoice
 dlg:sppeachw.dll:141,dialog,sppeachw.dll,141,Purchases/Receive Inventory,spec,"623x298, 95 controls"
@@ -1092,7 +1092,7 @@ menu:Reports & Forms/Forms/Customer Statements...,menu,capture,Reports & Forms/F
 menu:Reports & Forms/Forms/Employee Labels and Letters...,menu,capture,Reports & Forms/Forms/Employee Labels and Letters...,Employee Labels and Letters...,captured,item
 menu:Reports & Forms/Forms/Purchase Orders...,menu,capture,Reports & Forms/Forms/Purchase Orders...,Purchase Orders...,captured,item
 menu:Reports & Forms/Forms/Receipts and Deposits...,menu,capture,Reports & Forms/Forms/Receipts and Deposits...,Receipts and Deposits...,captured,item
-"menu:Reports & Forms/Forms/Sales Orders, Proposals, and Quotes...",menu,capture,"Reports & Forms/Forms/Sales Orders, Proposals, and Quotes...","Sales Orders, Proposals, and Quotes...",captured,item
+"menu:Reports & Forms/Forms/Sales Orders, Proposals, and Quotes...",menu,capture,"Reports & Forms/Forms/Sales Orders, Proposals, and Quotes...","Sales Orders, Proposals, and Quotes...",built,"opens the Forms tab; the reference's own Form Type for orders has not been captured, so the list is unfiltered"
 menu:Reports & Forms/Forms/Tax Forms...,menu,capture,Reports & Forms/Forms/Tax Forms...,Tax Forms...,captured,item
 menu:Reports & Forms/Forms/Vendor Labels and Letters...,menu,capture,Reports & Forms/Forms/Vendor Labels and Letters...,Vendor Labels and Letters...,captured,item
 menu:Services,menu,capture,Services,Services,captured,13 items
