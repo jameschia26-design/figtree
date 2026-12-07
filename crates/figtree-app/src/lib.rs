@@ -795,6 +795,8 @@ impl ReportKind {
             Some(Self::InvoiceRegister)
         } else if l.contains("chart of accounts") {
             Some(Self::ChartOfAccounts)
+        } else if l.contains("tickets used in invoicing") {
+            Some(Self::TicketsUsedInInvoicing)
         } else if l.contains("cash account register") {
             Some(Self::CashAccountRegister)
         } else if l.contains("cash receipts journal") && l.contains("journal") {
@@ -7171,6 +7173,15 @@ impl Shell {
         if category_name.as_str() == "Crystal Reports" {
             if let Body::Selector(state) = &mut self.windows[index].body {
                 state.message = Some(selector::CRYSTAL_SECURITY_REFUSAL.to_string());
+            }
+            return;
+        }
+        // The reconciliation category's Account Register is the register
+        // report, not the register window the Tasks menu opens.
+        if name == "Account Register" {
+            self.open_report(ReportKind::CashAccountRegister);
+            if let Body::Selector(state) = &mut self.windows[index].body {
+                state.message = Some(format!("Displaying {name}"));
             }
             return;
         }

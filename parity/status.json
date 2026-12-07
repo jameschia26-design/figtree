@@ -1,1710 +1,1710 @@
 {
-  "behaviour:Crystal Reports > Display": {
-    "notes": "capture p-531: the reference build refuses every v2008 report with 'Your security settings do not allow the action you are trying in this area. Click help for more information.'; Figtree shows the same words in the selector message line instead of printing.",
-    "status": "built"
-  },
-  "behaviour:Explore a sample company": {
-    "notes": "opens a synthetic sample company; lib.rs open_sample_company",
-    "status": "built"
-  },
-  "behaviour:File > Open Archived Company": {
-    "notes": "asks This will close the current company, then lists the archives; read-only opening is a gap",
-    "status": "built"
-  },
-  "behaviour:Report Viewer > Excel/PDF": {
-    "notes": "Excel writes a CSV and PDF writes a text PDF of the displayed report lines beside a file-backed company, or in the system temp directory for an in-memory company. No spreadsheet application automation; CSV is Excel-readable.",
-    "status": "built"
-  },
-  "behaviour:Reports & Forms > Columns": {
-    "notes": "opens Modify Report - <report> (capture p-409), whose Other Options group links to the Columns dialog (p-407) and the Fonts tab (p-410). Reports with no Modify Report window fall back to the Columns dialog. The date boxes print as text fields, not the reference's drop-down date pickers, and OK still prints the report's built-in columns.",
-    "status": "built"
-  },
-  "behaviour:Select Import/Export > Import": {
-    "notes": "opens the Import <template> window; import_csv reads Chart of Accounts and the customer/vendor lists, failing closed on an unknown account type",
-    "status": "built"
-  },
-  "behaviour:Tasks > System > Post": {
-    "notes": "greyed in the reference (capture 2026-12-07 Tasks > System submenu); the menu now greys it too, so nothing opens",
-    "status": "built"
-  },
-  "cap:p-220-1099-vendor-report-options.png": {
-    "notes": "built: Modify Report - 1099 Vendor Report, crates/figtree-app/src/modify_report.rs",
-    "status": "captured"
-  },
-  "cap:p-223-check-register-options.png": {
-    "notes": "built: Modify Report - Check Register, crates/figtree-app/src/modify_report.rs",
-    "status": "captured"
-  },
-  "cap:p-225-purchase-journal-options.png": {
-    "notes": "built: Modify Report - Purchase Journal, crates/figtree-app/src/modify_report.rs",
-    "status": "captured"
-  },
-  "cap:p-227-vendor-ledgers-options.png": {
-    "notes": "built: Modify Report - Vendor Ledgers, crates/figtree-app/src/modify_report.rs",
-    "status": "captured"
-  },
-  "cap:p-229-cash-disbursements-journal-options.png": {
-    "notes": "built: Modify Report - Cash Disbursements Journal, crates/figtree-app/src/modify_report.rs",
-    "status": "captured"
-  },
-  "cap:p-231-vendor-list-options.png": {
-    "notes": "built: Modify Report - Vendor List, crates/figtree-app/src/modify_report.rs",
-    "status": "captured"
-  },
-  "cap:p-233-cash-requirements-options.png": {
-    "notes": "built: Modify Report - Cash Requirements, crates/figtree-app/src/modify_report.rs",
-    "status": "captured"
-  },
-  "cap:p-238-customer-list-options.png": {
-    "notes": "built: Modify Report - Customer List, crates/figtree-app/src/modify_report.rs",
-    "status": "captured"
-  },
-  "cap:p-240-invoice-register-options.png": {
-    "notes": "built: Modify Report - Invoice Register, crates/figtree-app/src/modify_report.rs",
-    "status": "captured"
-  },
-  "cap:p-247-cash-receipts-journal-options.png": {
-    "notes": "built: Modify Report - Cash Receipts Journal, crates/figtree-app/src/modify_report.rs",
-    "status": "captured"
-  },
-  "cap:p-253-trial-balance-with-data.png": {
-    "notes": "General Ledger Trial Balance with the fixture postings",
-    "status": "captured"
-  },
-  "cap:p-365-open-archived-company.png": {
-    "notes": "built: Open Archived Company, crates/figtree-app/src/open_archive.rs",
-    "status": "captured"
-  },
-  "cap:p-366-restore-archive.png": {
-    "notes": "built: File > Restore Archive opens the backup picker, crates/figtree-app/src/lib.rs",
-    "status": "captured"
-  },
-  "cap:p-367-keep-company-open.png": {
-    "notes": "built: the keep-open question, crates/figtree-app/src/notice.rs + lib.rs",
-    "status": "captured"
-  },
-  "cap:p-368-report-groups.png": {
-    "notes": "built: the Report Groups category view and the selector toolbars, crates/figtree-app/src/selector.rs",
-    "status": "captured"
-  },
-  "cap:p-369-report-styles.png": {
-    "notes": "built: Report Styles toolbar, hidden print date and Filter Setting wording, crates/figtree-app/src/report_styles.rs",
-    "status": "captured"
-  },
-  "cap:p-370-report-style-defaults.png": {
-    "notes": "built: the Style Defaults tab, crates/figtree-app/src/report_styles.rs",
-    "status": "captured"
-  },
-  "cap:p-371-daily-register.png": {
-    "notes": "built: Daily Register window, crates/figtree-app/src/daily_register.rs",
-    "status": "captured"
-  },
-  "cap:p-372-internal-accounting-review.png": {
-    "notes": "built: Internal Accounting Review layout, draw_internal_review in crates/figtree-app/src/lib.rs",
-    "status": "captured"
-  },
-  "cap:p-373-select-report-time-expense.png": {
-    "notes": "built: the report list's description column, crates/figtree-app/src/selector.rs",
-    "status": "captured"
-  },
-  "dialog:about": {
-    "notes": "crates/figtree-app/src/about.rs from capture p-344; vendor name, web address and telephone removed",
-    "status": "built"
-  },
-  "dialog:archive-company": {
-    "notes": "crates/figtree-app/src/archive.rs from capture p-358; opening archives read-only is a gap",
-    "status": "built"
-  },
-  "dialog:automatic-backup": {
-    "notes": "crates/figtree-app/src/auto_backup.rs from capture p-356; the scheduler is not built",
-    "status": "built"
-  },
-  "dialog:back-up-company": {
-    "notes": "crates/figtree-app/src/backup.rs from capture p-349",
-    "status": "built"
-  },
-  "dialog:data-verification": {
-    "notes": "crates/figtree-app/src/data_verification.rs from captures p-346 to p-348",
-    "status": "built"
-  },
-  "dialog:help-menu": {
-    "notes": "capture p-343",
-    "status": "captured"
-  },
-  "dialog:internet-connection-setup": {
-    "notes": "crates/figtree-app/src/internet_setup.rs from capture p-342",
-    "status": "built"
-  },
-  "dialog:maintain-cost-codes": {
-    "notes": "crates/figtree-app/src/job_costs.rs from capture p-329",
-    "status": "built"
-  },
-  "dialog:maintain-phases": {
-    "notes": "crates/figtree-app/src/job_costs.rs from capture p-328",
-    "status": "built"
-  },
-  "dialog:modify-report-payroll-journal": {
-    "notes": "capture p-409: Dates (Date: This Period, From/To), Sorting and Summary (Sort by: Check Date, Summarize report), Other Options with Columns and Fonts links, Filters list (GL Cash Account ID, Check Number, Employee Type, Employee ID, Employee Name), Filters on report grid and Clear All Filters, OK/Cancel/Help. Only Check Date sorting is observed; the other two sort choices are help-derived.",
-    "status": "built"
-  },
-  "dialog:new-company-wizard": {
-    "notes": "crates/figtree-app/src/new_company.rs from captures p-96 to p-104",
-    "status": "built"
-  },
-  "dialog:open-company": {
-    "notes": "crates/figtree-app/src/open_company.rs from captures p-359 and p-360",
-    "status": "built"
-  },
-  "dialog:outlook-sync": {
-    "notes": "crates/figtree-app/src/notice.rs from capture p-357",
-    "status": "built"
-  },
-  "dialog:payroll-entry-needs-setup": {
-    "notes": "crates/figtree-app/src/notice.rs from capture p-326; OK hands over to crates/figtree-app/src/payroll_setup.rs",
-    "status": "built"
-  },
-  "dialog:report-columns": {
-    "notes": "capture p-407 (Payroll Journal): Columns|Fonts tabs, 'What is a column break?' link, Show: All/None, grid Show/Title/Column/Column Break/Col # over the report's own columns, Order Columns with Move Up/Down, OK/Cancel/Apply(greyed)/Filters/Help stacked. Fonts tab is a declared gap; the Column dropdown lists nothing because the reference showed it blank.",
-    "status": "built"
-  },
-  "dialog:report-fonts": {
-    "notes": "capture p-410: Style combo, Show/Section/Font Detail grid over the eight sections with their fonts, 'A' buttons, Title 1 and Title 2 report labels with Insert, OK/Cancel/Apply/Filters/Help. The style list has only the captured '<Standard> Professional' entry; the A buttons and the title labels are inert, so a saved font choice is not yet applied to a report.",
-    "status": "built"
-  },
-  "dialog:retired-service-notice": {
-    "notes": "crates/figtree-app/src/notice.rs from capture p-325, shown from spec list RETIRED_SERVICES in lib.rs",
-    "status": "built"
-  },
-  "dialog:select-import-export": {
-    "notes": "crates/figtree-app/src/import_export.rs from capture p-350; import and the other templates are gaps",
-    "status": "built"
-  },
-  "dialog:unsaved-record-prompt": {
-    "notes": "crates/figtree-app/src/notice.rs and lib.rs from capture p-340",
-    "status": "built"
-  },
-  "dialog:user-maintained-payroll-formulas": {
-    "notes": "crates/figtree-app/src/payroll_formulas.rs from captures p-336 to p-339",
-    "status": "built"
-  },
-  "dlg:Pchapp32.dll:1025": {
-    "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
-    "status": "built"
-  },
-  "dlg:Pchapp32.dll:25040": {
-    "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
-    "status": "built"
-  },
-  "dlg:Pchapp32.dll:284": {
-    "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
-    "status": "built"
-  },
-  "dlg:Pchapp32.dll:285": {
-    "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
-    "status": "built"
-  },
-  "dlg:Pchapp32.dll:435": {
-    "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
-    "status": "built"
-  },
-  "dlg:Pchapp32.dll:667": {
-    "notes": "capture p-557: the three test choices and Start; built in crates/figtree-app/src/data_verification.rs",
-    "status": "built"
-  },
-  "dlg:Pchapp32.dll:861": {
-    "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:1025": {
-    "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:110": {
-    "notes": "crates/figtree-app/src/system_date.rs from capture p-262; the date is kept as a company setting and every window starts on it",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:11228": {
-    "notes": "not built; File > Open Company asks the keep-open question and opens the picker instead",
-    "status": "gap"
-  },
-  "dlg:pawlegacy.dll:138": {
-    "notes": "crates/figtree-app/src/entry.rs from capture p-54",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:139": {
-    "notes": "captures p-558 (blank) and p-569 (bill applied): Vendor ID, check number, date, cash account with its Uncalculated balance, the amount spelled out beside the Dollars box, Apply to Invoices / Apply to Expenses tabs with their totals, the invoice grid (Invoice, Date Due, Amount Due, Description, Discount, Amount Paid, Pay), the expense grid (Quantity, Item, Description, GL Account, Unit Price, Amount, Job) and the discount account. Built in crates/figtree-app/src/settlement.rs.",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:140": {
-    "notes": "crates/figtree-app/src/settlement.rs from capture p-211",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:141": {
-    "notes": "crates/figtree-app/src/invoice.rs via Tasks > Purchases/Receive Inventory (capture p-161)",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:142": {
-    "notes": "crates/figtree-app/src/invoice.rs, from capture p-160",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:143": {
-    "notes": "crates/figtree-app/src/payroll_run.rs, refused until setup (capture p-326)",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:145": {
-    "notes": "crates/figtree-app/src/inventory_adjust.rs from captures p-215 and p-45; one balanced journal with the stock account",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:147": {
-    "notes": "crates/figtree-app/src/void_checks.rs from capture p-321",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:148": {
-    "notes": "crates/figtree-app/src/orders.rs from capture p-213",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:149": {
-    "notes": "crates/figtree-app/src/orders.rs from capture p-210",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:150": {
-    "notes": "crates/figtree-app/src/orders.rs (capture p-211)",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:153": {
-    "notes": "crates/figtree-app/src/gl_defaults.rs from captures p-277 and p-278",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:155": {
-    "notes": "crates/figtree-app/src/selector.rs shows the category and its own heading line, as capture p-56 does",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:160": {
-    "notes": "crates/figtree-app/src/credit_memo.rs from capture p-209",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:161": {
-    "notes": "crates/figtree-app/src/credit_memo.rs (capture p-214)",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:162": {
-    "notes": "crates/figtree-app/src/orders.rs (capture p-212)",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:176": {
-    "notes": "crates/figtree-app/src/inventory_item.rs from capture p-167",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:180": {
-    "notes": "crates/figtree-app/src/report_styles.rs from capture p-272; the eight sections and their fonts with the show ticks, kept as a company setting",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:191": {
-    "notes": "crates/figtree-app/src/settlement.rs",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:193": {
-    "notes": "crates/figtree-app/src/global_options.rs from captures p-291 to p-294",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:228": {
-    "notes": "crates/figtree-app/src/reconcile.rs from capture p-207",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:2437": {
-    "notes": "crates/figtree-app/src/archive.rs (capture p-358)",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:2439": {
-    "notes": "crates/figtree-app/src/open_archive.rs (capture p-365)",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:244": {
-    "notes": "greyed in the reference (Tasks > System submenu, 2026-12-07); the menu greys it too",
-    "status": "gap"
-  },
-  "dlg:pawlegacy.dll:25040": {
-    "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:265": {
-    "notes": "crates/figtree-app/src/employee defaults handled in lib.rs, refusal from capture p-285",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:278": {
-    "notes": "crates/figtree-app/src/finance_charges.rs from capture p-320",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:284": {
-    "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:285": {
-    "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:286": {
-    "notes": "greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens",
-    "status": "gap"
-  },
-  "dlg:pawlegacy.dll:292": {
-    "notes": "crates/figtree-app/src/change_period.rs from capture p-58; choosing a period moves the company into it, a closed year is refused",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:295": {
-    "notes": "greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens",
-    "status": "gap"
-  },
-  "dlg:pawlegacy.dll:307": {
-    "notes": "greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens",
-    "status": "gap"
-  },
-  "dlg:pawlegacy.dll:361": {
-    "notes": "crates/figtree-app/src/purge_wizard.rs from captures p-303 and p-304",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:381": {
-    "notes": "crates/figtree-app/src/settlement.rs",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:391": {
-    "notes": "crates/figtree-app/src/inventory_item.rs from capture p-167",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:410": {
-    "notes": "crates/figtree-app/src/select_for_payment.rs from captures p-269 and p-270; the filter narrows the open bills and the empty result prints the reference's own sentence",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:415": {
-    "notes": "capture p-567. A bad date typed into the Date box is silently reset to today when the box loses focus; no refusal is shown.",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:416": {
-    "notes": "crates/figtree-app/src/party_defaults.rs",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:417": {
-    "notes": "crates/figtree-app/src/party_defaults.rs",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:419": {
-    "notes": "crates/figtree-app/src/job_defaults.rs from capture p-287",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:420": {
-    "notes": "crates/figtree-app/src/statement_defaults.rs from captures p-288 and p-289",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:428": {
-    "notes": "crates/figtree-app/src/import_export.rs (capture p-350)",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:430": {
-    "notes": "crates/figtree-app/src/import_export.rs (capture p-350)",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:431": {
-    "notes": "crates/figtree-app/src/selector.rs: Reports tab lists the captured catalogue, Forms tab groups the install CD's 38 FRM files by form type",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:435": {
-    "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:667": {
-    "notes": "capture p-557: the three test choices and Start; built in crates/figtree-app/src/data_verification.rs",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:734": {
-    "notes": "crates/figtree-app/src/item_prices.rs from capture p-201",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:735": {
-    "notes": "crates/figtree-app/src/find_transactions.rs from capture p-261; searches the posted journal by date range, type, reference, party, account and amount",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:736": {
-    "notes": "capture p-545: Split Transaction grid (Account No., Description, Amount, Job), Add and Remove, Amount Distributed / Amount Remaining / Transaction Total, OK and Cancel. Built in crates/figtree-app/src/register.rs; a split posts one journal entry with a line per account and the register row then reads \"Split\".",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:80": {
-    "notes": "crates/figtree-app/src/company_info.rs",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:8000": {
-    "notes": "crates/figtree-app/src/restore.rs",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:8001": {
-    "notes": "capture p-561. Next accepts the shown backup file and moves on; no refusal appears at this step.",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:8002": {
-    "notes": "capture p-563: Restore Options; built in crates/figtree-app/src/restore.rs",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:8003": {
-    "notes": "captures p-564 and p-566: Confirmation and the cancel question; built in crates/figtree-app/src/restore.rs",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:801": {
-    "notes": "crates/figtree-app/src/memorized.rs from capture p-275",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:802": {
-    "notes": "crates/figtree-app/src/memorized.rs, help-derived kind",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:803": {
-    "notes": "crates/figtree-app/src/memorized.rs, help-derived kind",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:804": {
-    "notes": "crates/figtree-app/src/memorized.rs, help-derived kind",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:805": {
-    "notes": "crates/figtree-app/src/memorized.rs, help-derived kind",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:811": {
-    "notes": "crates/figtree-app/src/change_id.rs from capture p-263; renames the party's ID field and nothing else",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:836": {
-    "notes": "crates/figtree-app/src/deposit.rs from capture p-208",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:859": {
-    "notes": "crates/figtree-app/src/register.rs (capture p-206)",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:861": {
-    "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:863": {
-    "notes": "crates/figtree-app/src/assemblies.rs from capture p-322; posting derived",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:9000": {
-    "notes": "crates/figtree-app/src/year_end.rs from captures p-300 and p-301; the close calls CompanyDb::close_year",
-    "status": "built"
-  },
-  "dlg:pawlegacy.dll:9001": {
-    "notes": "crates/figtree-app/src/purge_wizard.rs from captures p-303 and p-304; the purge step itself was not captured and is marked help-derived in the golden",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:1025": {
-    "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:1075": {
-    "notes": "crates/figtree-app/src/memorized.rs from capture p-275 for the sales invoice form; the other four kinds share it and are marked help-derived in spec/goldens/memorized-transactions.json",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:1076": {
-    "notes": "crates/figtree-app/src/gl_defaults.rs from captures p-277 and p-278",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:1077": {
-    "notes": "refusal and Payroll Setup Wizard hand-off from capture p-285 in crates/figtree-app/src/notice.rs; the screen itself is unreachable in the reference until payroll setup is completed",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:1078": {
-    "notes": "crates/figtree-app/src/job_defaults.rs from capture p-287",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:1079": {
-    "notes": "crates/figtree-app/src/statement_defaults.rs from captures p-288 and p-289",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:110": {
-    "notes": "crates/figtree-app/src/system_date.rs from capture p-262; the date is kept as a company setting and every window starts on it",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:11228": {
-    "notes": "not built; File > Open Company asks the keep-open question and opens the picker instead",
-    "status": "gap"
-  },
-  "dlg:sppeachw.dll:119": {
-    "notes": "crates/figtree-app/src/inventory_defaults.rs from all six tab captures p-279 to p-284",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:138": {
-    "notes": "31/31 template controls drawn as specified (figtree-parity controls); overlay aligns at scale 0.900 at (40,96) against capture p-54 and differs 18.4% of pixels, which is font rendering, not geometry; messages, tab order and posting verified against the VM; see PLAN.md section 5 for why the layout gate is the control inventory",
-    "status": "pass"
-  },
-  "dlg:sppeachw.dll:139": {
-    "notes": "captures p-558 (blank) and p-569 (bill applied): Vendor ID, check number, date, cash account with its Uncalculated balance, the amount spelled out beside the Dollars box, Apply to Invoices / Apply to Expenses tabs with their totals, the invoice grid (Invoice, Date Due, Amount Due, Description, Discount, Amount Paid, Pay), the expense grid (Quantity, Item, Description, GL Account, Unit Price, Amount, Job) and the discount account. Built in crates/figtree-app/src/settlement.rs.",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:140": {
-    "notes": "crates/figtree-app/src/settlement.rs from capture p-258; posts a receipt and applies the oldest invoice",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:141": {
-    "notes": "crates/figtree-app/src/invoice.rs via Tasks > Purchases/Receive Inventory (capture p-161)",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:142": {
-    "notes": "crates/figtree-app/src/invoice.rs, from capture p-160",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:143": {
-    "notes": "crates/figtree-app/src/payroll_run.rs, refused until setup (capture p-326)",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:145": {
-    "notes": "crates/figtree-app/src/inventory_adjust.rs from captures p-215 and p-45; one balanced journal with the stock account",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:147": {
-    "notes": "crates/figtree-app/src/void_checks.rs from capture p-321",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:148": {
-    "notes": "crates/figtree-app/src/orders.rs from capture p-213",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:149": {
-    "notes": "crates/figtree-app/src/orders.rs from capture p-210",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:150": {
-    "notes": "crates/figtree-app/src/orders.rs (capture p-211)",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:153": {
-    "notes": "crates/figtree-app/src/gl_defaults.rs from captures p-277 and p-278",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:155": {
-    "notes": "crates/figtree-app/src/selector.rs shows the category and its own heading line, as capture p-56 does",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:160": {
-    "notes": "crates/figtree-app/src/credit_memo.rs from capture p-209",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:161": {
-    "notes": "crates/figtree-app/src/credit_memo.rs (capture p-214)",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:162": {
-    "notes": "crates/figtree-app/src/orders.rs (capture p-212)",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:171": {
-    "notes": "crates/figtree-app/src/global_options.rs from captures p-291 to p-294",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:176": {
-    "notes": "crates/figtree-app/src/inventory_item.rs from capture p-167",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:180": {
-    "notes": "crates/figtree-app/src/report_styles.rs from capture p-272; the eight sections and their fonts with the show ticks, kept as a company setting",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:186": {
-    "notes": "crates/figtree-app/src/finance_charges.rs from capture p-320",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:187": {
-    "notes": "crates/figtree-app/src/select_for_po.rs from capture p-323",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:188": {
-    "notes": "crates/figtree-app/src/select_for_po.rs; the filter from p-323 and the list from p-324",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:191": {
-    "notes": "crates/figtree-app/src/void_checks.rs from capture p-321",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:193": {
-    "notes": "crates/figtree-app/src/global_options.rs from captures p-291 to p-294",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:196": {
-    "notes": "crates/figtree-app/src/assemblies.rs from capture p-322",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:228": {
-    "notes": "crates/figtree-app/src/reconcile.rs from capture p-207; cleared counts, Range, difference and the reference refusal",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:2437": {
-    "notes": "crates/figtree-app/src/archive.rs (capture p-358)",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:2439": {
-    "notes": "crates/figtree-app/src/open_archive.rs (capture p-365)",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:244": {
-    "notes": "greyed in the reference (Tasks > System submenu, 2026-12-07); the menu greys it too",
-    "status": "gap"
-  },
-  "dlg:sppeachw.dll:25040": {
-    "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:255": {
-    "notes": "crates/figtree-app/src/users.rs from capture p-313, opened by Maintain > Users > Set Up Security",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:265": {
-    "notes": "crates/figtree-app/src/employee defaults handled in lib.rs, refusal from capture p-285",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:278": {
-    "notes": "crates/figtree-app/src/finance_charges.rs from capture p-320",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:284": {
-    "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:285": {
-    "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:286": {
-    "notes": "greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens",
-    "status": "gap"
-  },
-  "dlg:sppeachw.dll:292": {
-    "notes": "crates/figtree-app/src/change_period.rs from capture p-58; choosing a period moves the company into it, a closed year is refused",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:295": {
-    "notes": "greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens",
-    "status": "gap"
-  },
-  "dlg:sppeachw.dll:307": {
-    "notes": "greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens",
-    "status": "gap"
-  },
-  "dlg:sppeachw.dll:361": {
-    "notes": "crates/figtree-app/src/purge_wizard.rs from captures p-303 and p-304",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:381": {
-    "notes": "crates/figtree-app/src/settlement.rs",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:391": {
-    "notes": "crates/figtree-app/src/inventory_item.rs from capture p-167",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:410": {
-    "notes": "crates/figtree-app/src/select_for_payment.rs from captures p-269 and p-270; the filter narrows the open bills and the empty result prints the reference's own sentence",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:415": {
-    "notes": "capture p-567. Bad date silently reset on focus loss; no refusal.",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:416": {
-    "notes": "crates/figtree-app/src/party_defaults.rs",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:417": {
-    "notes": "crates/figtree-app/src/party_defaults.rs",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:419": {
-    "notes": "crates/figtree-app/src/job_defaults.rs from capture p-287",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:420": {
-    "notes": "crates/figtree-app/src/statement_defaults.rs from captures p-288 and p-289",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:428": {
-    "notes": "crates/figtree-app/src/import_export.rs (capture p-350)",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:430": {
-    "notes": "crates/figtree-app/src/import_export.rs (capture p-350)",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:431": {
-    "notes": "crates/figtree-app/src/selector.rs: Reports tab lists the captured catalogue, Forms tab groups the install CD's 38 FRM files by form type",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:435": {
-    "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:572": {
-    "notes": "crates/figtree-app/src/time_expense.rs, Time Tickets from capture p-296",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:573": {
-    "notes": "crates/figtree-app/src/time_expense.rs, Weekly Timesheet from capture p-297",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:574": {
-    "notes": "crates/figtree-app/src/time_expense.rs, Expense Tickets from capture p-298",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:667": {
-    "notes": "capture p-557: the three test choices and Start; built in crates/figtree-app/src/data_verification.rs",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:734": {
-    "notes": "crates/figtree-app/src/item_prices.rs from capture p-201",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:735": {
-    "notes": "crates/figtree-app/src/find_transactions.rs from capture p-261; searches the posted journal by date range, type, reference, party, account and amount",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:736": {
-    "notes": "capture p-545: Split Transaction grid (Account No., Description, Amount, Job), Add and Remove, Amount Distributed / Amount Remaining / Transaction Total, OK and Cancel. Built in crates/figtree-app/src/register.rs; a split posts one journal entry with a line per account and the register row then reads \"Split\".",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:80": {
-    "notes": "crates/figtree-app/src/company_info.rs",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:8000": {
-    "notes": "crates/figtree-app/src/restore.rs",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:8001": {
-    "notes": "crates/figtree-app/src/restore.rs",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:801": {
-    "notes": "crates/figtree-app/src/memorized.rs from capture p-275",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:802": {
-    "notes": "crates/figtree-app/src/memorized.rs, help-derived kind",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:803": {
-    "notes": "crates/figtree-app/src/memorized.rs, help-derived kind",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:804": {
-    "notes": "crates/figtree-app/src/memorized.rs, help-derived kind",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:805": {
-    "notes": "crates/figtree-app/src/memorized.rs, help-derived kind",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:811": {
-    "notes": "crates/figtree-app/src/change_id.rs from capture p-263; renames the party's ID field and nothing else",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:836": {
-    "notes": "crates/figtree-app/src/deposit.rs from capture p-208",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:850": {
-    "notes": "crates/figtree-app/src/sales_tax_wizard.rs; the choice page from p-204 and p-314, the rate page from p-315, the agencies page help-derived",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:859": {
-    "notes": "crates/figtree-app/src/register.rs from capture p-206; read-only, running balance and Total",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:861": {
-    "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
-    "status": "built"
-  },
-  "dlg:sppeachw.dll:863": {
-    "notes": "crates/figtree-app/src/assemblies.rs from capture p-322; posting derived",
-    "status": "built"
-  },
-  "form:APC01130.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:APC01132.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:APC01133.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:APC01134.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:APD01000.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:APD01001.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:CCM01031.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:CCM01032.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:CLB01001.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:CLB01002.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:CLB01030.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:CLB01031.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:COL01001.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:COL01002.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:COL01003.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:COL01004.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:COL01005.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:DEP01000.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:ELB01001.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:ELB01002.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:INV01031.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:INV01032.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:INV01033.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:INV01034.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:INV01037.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:INV01039.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:INV01042.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:INV01043.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:INV01044.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:INV01048.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:INV01049.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:RCP01002.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:STM01030.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:STM01031.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:STM01032.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:VLB01000.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:VLB01002.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "form:VLB01030.FRM": {
-    "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
-    "status": "built"
-  },
-  "list:general-journal-entries": {
-    "notes": "crates/figtree-app/src/journal_list.rs; layout help-derived until captured",
-    "status": "built"
-  },
-  "menu:File/New Company...": {
-    "notes": "opens the nine-page wizard",
-    "status": "built"
-  },
-  "menu:Maintain/Budgets...": {
-    "notes": "crates/figtree-app/src/budgets.rs; the Maintain Budgets window opens from this item",
-    "status": "built"
-  },
-  "menu:Maintain/Company Information...": {
-    "notes": "crates/figtree-app/src/company_info.rs from capture p-259; name, methods on the company row, address and employer IDs in settings",
-    "status": "built"
-  },
-  "menu:Maintain/Employees/Sales Reps...": {
-    "notes": "crates/figtree-app/src/employee.rs from capture p-40; General and Pay Info tabs built, other tabs say so plainly",
-    "status": "built"
-  },
-  "menu:Maintain/Inventory Items...": {
-    "notes": "crates/figtree-app/src/inventory_item.rs from capture p-14; General tab built, other five tabs say plainly they are not built",
-    "status": "built"
-  },
-  "menu:Maintain/Item Prices...": {
-    "notes": "crates/figtree-app/src/item_prices.rs; refuses with the captured words when the company holds no items, otherwise lists the five price levels from item settings",
-    "status": "built"
-  },
-  "menu:Maintain/Job Costs": {
-    "notes": "crates/figtree-app/src/jobs.rs from capture p-43; jobs kept in settings as a list, replaced by code",
-    "status": "built"
-  },
-  "menu:Maintain/Sales Taxes...": {
-    "notes": "crates/figtree-app/src/sales_tax_wizard.rs from capture p-204; five choices, Back dead on page one, tax saved with its rate",
-    "status": "built"
-  },
-  "menu:Maintain/Users": {
-    "notes": "crates/figtree-app/src/users.rs; users kept in settings with an audit row, duplicate names refused",
-    "status": "built"
-  },
-  "menu:Maintain/Users/Change My Password...": {
-    "notes": "greyed in the reference, so it stays greyed; capture p-364",
-    "status": "built"
-  },
-  "menu:Maintain/Users/Set Up Security...": {
-    "notes": "opens User Security; capture p-364",
-    "status": "built"
-  },
-  "menu:Maintain/Users/User Login Manager...": {
-    "notes": "greyed in the reference, so it stays greyed; capture p-364",
-    "status": "built"
-  },
-  "menu:Reports & Forms/Forms/Crystal Report Designer...": {
-    "notes": "the reference starts its report designer; Figtree has no designer and deliberately does not substitute the chooser",
-    "status": "gap"
-  },
-  "menu:Reports & Forms/Forms/Sales Orders, Proposals, and Quotes...": {
-    "notes": "opens the Forms tab; the reference's own Form Type for orders has not been captured, so the list is unfiltered",
-    "status": "built"
-  },
-  "menu:Reports & Forms/Report Groups...": {
-    "notes": "opens Select a Report or Form on the Report Groups category, as capture p-273 shows",
-    "status": "built"
-  },
-  "menu:Tasks/Bills/Enter Bills...": {
-    "notes": "opens the purchases window; capture p-352",
-    "status": "built"
-  },
-  "menu:Tasks/Bills/Pay Bills...": {
-    "notes": "asks for a cash account then opens Payments; capture p-353",
-    "status": "built"
-  },
-  "menu:Tasks/Credit Memos...": {
-    "notes": "crates/figtree-app/src/credit_memo.rs from capture p-209; posts the mirror of an invoice (posting::ar_credit_memo, store post_credit_memo) and keeps the credit as a negative invoice on the customer",
-    "status": "built"
-  },
-  "menu:Tasks/Payroll Entry...": {
-    "notes": "refuses until the payroll wizard is saved, wording from capture p-260, then posts the pay run",
-    "status": "built"
-  },
-  "menu:Tasks/Proposals...": {
-    "notes": "crates/figtree-app/src/orders.rs (proposal) from captures p-213, p-210, p-211, p-212; saved as a document, no posting",
-    "status": "built"
-  },
-  "menu:Tasks/Purchase Orders...": {
-    "notes": "crates/figtree-app/src/orders.rs (purchase) from captures p-213, p-210, p-211, p-212; saved as a document, no posting",
-    "status": "built"
-  },
-  "menu:Tasks/Quotes...": {
-    "notes": "crates/figtree-app/src/orders.rs (quote) from captures p-213, p-210, p-211, p-212; saved as a document, no posting",
-    "status": "built"
-  },
-  "menu:Tasks/Sales Orders...": {
-    "notes": "crates/figtree-app/src/orders.rs (sales) from captures p-213, p-210, p-211, p-212; saved as a document, no posting",
-    "status": "built"
-  },
-  "menu:Tasks/Select for Deposit...": {
-    "notes": "crates/figtree-app/src/deposit.rs from capture p-208; the menu entry is greyed in the reference until a receipt exists, Figtree opens the window and lists what is waiting",
-    "status": "built"
-  },
-  "menu:Tasks/Vendor Credit Memos...": {
-    "notes": "crates/figtree-app/src/credit_memo.rs with vendor = true, from capture p-214; posts posting::ap_credit_memo",
-    "status": "built"
-  },
-  "menu:Tasks/Write Letters/Customer Letters...": {
-    "notes": "opens the Forms tab on its form type; capture p-355",
-    "status": "built"
-  },
-  "menu:Tasks/Write Letters/Employee Letters...": {
-    "notes": "opens the Forms tab on its form type; capture p-355",
-    "status": "built"
-  },
-  "menu:Tasks/Write Letters/Vendor Letters...": {
-    "notes": "opens the Forms tab on its form type; capture p-355",
-    "status": "built"
-  },
-  "payroll:sg-statutory-crosscheck": {
-    "notes": "crates/figtree-payroll/tests/crosscheck.rs compares 8 CPF, 6 SDL and 7 SHG synthetic cases against spec/goldens/payroll-sg-crosscheck.json; generated by tools/payroll/crosscheck.go running the SG Payroll Go statutory package",
-    "status": "built"
-  },
-  "report-category:Account Reconciliation": {
-    "notes": "capture p-179-select-report-account-reconciliation.png: the selector lists this category's reports; every report in it opens through crates/figtree-app/src/selector.rs",
-    "status": "built"
-  },
-  "report-category:Accounts Payable": {
-    "notes": "capture p-177-select-report-accounts-payable.png: the selector lists this category's reports; every report in it opens through crates/figtree-app/src/selector.rs",
-    "status": "built"
-  },
-  "report-category:Accounts Receivable": {
-    "notes": "capture p-176-select-report-accounts-receivable.png: the selector lists this category's reports; every report in it opens through crates/figtree-app/src/selector.rs",
-    "status": "built"
-  },
-  "report-category:Company Reports": {
-    "notes": "capture p-181-select-report-company-reports.png: the selector lists this category's reports; every report in it opens through crates/figtree-app/src/selector.rs",
-    "status": "built"
-  },
-  "report-category:Crystal Reports": {
-    "notes": "capture p-184-select-report-crystal-reports.png: the selector lists this category's reports; every report in it opens through crates/figtree-app/src/selector.rs",
-    "status": "built"
-  },
-  "report-category:Financial Statements": {
-    "notes": "capture p-126-select-report-financial-statements.png: the selector lists this category's reports; every report in it opens through crates/figtree-app/src/selector.rs",
-    "status": "built"
-  },
-  "report-category:General Ledger": {
-    "notes": "capture p-125-select-report-general-ledger.png: the selector lists this category's reports; every report in it opens through crates/figtree-app/src/selector.rs",
-    "status": "built"
-  },
-  "report-category:Inventory": {
-    "notes": "capture p-137-select-report-inventory.png: the selector lists this category's reports; every report in it opens through crates/figtree-app/src/selector.rs",
-    "status": "built"
-  },
-  "report-category:Job Reports": {
-    "notes": "capture p-178-select-report-job-reports.png: the selector lists this category's reports; every report in it opens through crates/figtree-app/src/selector.rs",
-    "status": "built"
-  },
-  "report-category:Payroll": {
-    "notes": "capture p-175-select-report-payroll.png: the selector lists this category's reports; every report in it opens through crates/figtree-app/src/selector.rs",
-    "status": "built"
-  },
-  "report-category:Report Groups": {
-    "notes": "capture p-186-select-report-report-groups.png: the selector lists this category's reports; every report in it opens through crates/figtree-app/src/selector.rs",
-    "status": "built"
-  },
-  "report-category:Time/Expense Reports": {
-    "notes": "capture p-180-select-report-time-expense.png: the selector lists this category's reports; every report in it opens through crates/figtree-app/src/selector.rs",
-    "status": "built"
-  },
-  "report:Account Reconciliation/Account Reconciliation": {
-    "notes": "the window itself (p-519): statement date, ending balance, cleared lines and the unreconciled difference. OK keeps the reconciliation per account and refuses an unbalanced one with 'The reconciliation is not in balance.'",
-    "status": "built"
-  },
-  "report:Account Reconciliation/Account Register": {
-    "notes": "figtree_reports::lists::cash_account_register driven by lib.rs cash_register_rows (capture p-206 window)",
-    "status": "built"
-  },
-  "report:Account Reconciliation/Bank Deposit Report": {
-    "notes": "capture p-521: deposit ticket, ticket date, receipt date, reference, description and amount, with the total deposit, read from the saved deposit tickets.",
-    "status": "built"
-  },
-  "report:Account Reconciliation/Deposits in Transit": {
-    "notes": "capture p-522: uncleared deposits with both amount columns and the total.",
-    "status": "built"
-  },
-  "report:Account Reconciliation/Other Outstanding Items": {
-    "notes": "capture p-523: uncleared lines that are neither checks nor deposits, with the running balance.",
-    "status": "built"
-  },
-  "report:Account Reconciliation/Outstanding Checks": {
-    "notes": "capture p-524: uncleared checks with the total, on the account line the reference prints.",
-    "status": "built"
-  },
-  "report:Accounts Payable/1099 Vendor Report": {
-    "notes": "capture p-449: vendor, 1099 type, box and description, date, transaction and amount, with whether the reporting limit was met. A vendor with no 1099 type is left out, as the reference does; the box fields print blank until they are stored on the vendor; declared.",
-    "status": "built"
-  },
-  "report:Accounts Payable/Aged Payables": {
-    "notes": "window opens from the company's own documents; golden in spec/goldens",
-    "status": "built"
-  },
-  "report:Accounts Payable/Cash Disbursements Journal": {
-    "notes": "spec/goldens/cash-disbursements-journal.json; empty report prints the reference sentence",
-    "status": "built"
-  },
-  "report:Accounts Payable/Cash Requirements": {
-    "notes": "spec/goldens/cash-requirements.json; figtree_reports::lists::cash_requirements",
-    "status": "built"
-  },
-  "report:Accounts Payable/Check Register": {
-    "notes": "options window built in modify_report.rs from p-223: date range, sort Date, five filters, stored under report.filters.check-register",
-    "status": "built"
-  },
-  "report:Accounts Payable/Electronic Payment Register": {
-    "notes": "capture p-454: Check Number, Send By, Pay On, Payee, Cash Account, Amount and Check Status with the period line, the captured filter sentence and \"This report contains no data.\" Rows come from the setting ap.electronic_payments; electronic payment transmission is switched off as a service (p-187), so nothing fills it (declared).",
-    "status": "built"
-  },
-  "report:Accounts Payable/Items Purchased from Vendors": {
-    "notes": "capture p-455: vendor, item, quantity and amount per line, with the report totals. Invoice and bill lines are stored with the document (schema v7).",
-    "status": "built"
-  },
-  "report:Accounts Payable/Purchase Journal": {
-    "notes": "spec/goldens/purchase-journal.json; options window built in modify_report.rs from p-225 with the captured starting filters",
-    "status": "built"
-  },
-  "report:Accounts Payable/Purchase Order Journal": {
-    "notes": "capture p-457: each ordered line against its account, with the PO number, description and both amount columns, balanced by the payable and ordered by date.",
-    "status": "built"
-  },
-  "report:Accounts Payable/Purchase Order Register": {
-    "notes": "capture p-458: PO number, date, good-thru date, vendor and amount from the saved purchase orders.",
-    "status": "built"
-  },
-  "report:Accounts Payable/Purchase Order Report": {
-    "notes": "capture p-459: PO number, date, vendor, state, item line, quantity ordered, received and remaining. Received stays zero until receipts against a PO are recorded; declared.",
-    "status": "built"
-  },
-  "report:Accounts Payable/Vendor Ledgers": {
-    "notes": "window opens from the company's own documents; golden in spec/goldens",
-    "status": "built"
-  },
-  "report:Accounts Payable/Vendor List": {
-    "notes": "spec/goldens/vendor-list.json; figtree_reports::lists::vendor_list",
-    "status": "built"
-  },
-  "report:Accounts Payable/Vendor Management Detail": {
-    "notes": "capture p-494: vendor, current balance, invoice, terms, due date, net to pay and the days column, with the report total.",
-    "status": "built"
-  },
-  "report:Accounts Payable/Vendor Master File List": {
-    "notes": "party_list from lists.rs; layout help-derived, columns and filter line recorded in spec/goldens/master-file-lists.json",
-    "status": "built"
-  },
-  "report:Accounts Payable/Vendor Transaction History": {
-    "notes": "capture p-496: the same layout for vendor bills.",
-    "status": "built"
-  },
-  "report:Accounts Receivable/Aged Receivables": {
-    "notes": "spec/goldens/aged-receivables-with-invoice.json; aged_report_detail with stacked party headers",
-    "status": "built"
-  },
-  "report:Accounts Receivable/Cash Receipts Journal": {
-    "notes": "spec/goldens/cash-receipts-journal.json; Transaction Ref heading; needs receipt data to fill",
-    "status": "built"
-  },
-  "report:Accounts Receivable/Contact List": {
-    "notes": "party_list from lists.rs; layout help-derived, columns and filter line recorded in spec/goldens/master-file-lists.json",
-    "status": "built"
-  },
-  "report:Accounts Receivable/Customer Ledgers": {
-    "notes": "spec/goldens/customer-ledgers-with-invoice.json; type code SJ for sales invoices",
-    "status": "built"
-  },
-  "report:Accounts Receivable/Customer List": {
-    "notes": "spec/goldens/customer-list.json; party_list with the customers-only filter",
-    "status": "built"
-  },
-  "report:Accounts Receivable/Customer Management Detail": {
-    "notes": "capture p-437: customer, credit limit, current balance, invoice, due date, amount remaining and 'Unpaid' in the days column, with the report total.",
-    "status": "built"
-  },
-  "report:Accounts Receivable/Customer Master File List": {
-    "notes": "party_list from lists.rs; layout help-derived, columns and filter line recorded in spec/goldens/master-file-lists.json",
-    "status": "built"
-  },
-  "report:Accounts Receivable/Customer Sales History": {
-    "notes": "capture p-439: sales per customer with cost of sales, gross profit and gross margin, and the report totals. Cost of sales prints zero until item costing is carried on the invoice lines; declared.",
-    "status": "built"
-  },
-  "report:Accounts Receivable/Customer Transaction History": {
-    "notes": "capture p-440: party, invoice number, transaction, transaction number, date, amount, a sub total per party and the report total.",
-    "status": "built"
-  },
-  "report:Accounts Receivable/Invoice Register": {
-    "notes": "spec/goldens/invoice-register.json; footer is Total not Report Total",
-    "status": "built"
-  },
-  "report:Accounts Receivable/Items Sold to Customers": {
-    "notes": "capture p-442: customer, item, quantity, amount, cost of sales, gross profit and margin, with the report totals. Cost of sales now rides on each invoice line from the item's last unit cost.",
-    "status": "built"
-  },
-  "report:Accounts Receivable/Picklist Report": {
-    "notes": "capture p-443: ship via, item, quantity on order, unit of measure, quantity to ship, order number and location. Location prints blank until bins are stored; declared.",
-    "status": "built"
-  },
-  "report:Accounts Receivable/Proposal Register": {
-    "notes": "capture p-444: proposal number, date, complete-by date, status, accepted, customer and amount from the saved proposals.",
-    "status": "built"
-  },
-  "report:Accounts Receivable/Proposal Report": {
-    "notes": "capture p-445: proposal number, state, accepted, dates, customer, item line, proposal amount, previously billed amount and remaining. Previously billed stays zero until proposals are billed; declared.",
-    "status": "built"
-  },
-  "report:Accounts Receivable/Prospect List": {
-    "notes": "party_list from lists.rs; layout help-derived, columns and filter line recorded in spec/goldens/master-file-lists.json",
-    "status": "built"
-  },
-  "report:Accounts Receivable/Quote Register": {
-    "notes": "capture p-447: quote number, date, good-thru date, name and amount from the saved quotes; the captured empty message.",
-    "status": "built"
-  },
-  "report:Accounts Receivable/Sales Backorder Report": {
-    "notes": "capture p-448: ship via, item, order number, quantity on order, quantity on hand and quantity on purchase orders. The last stays zero until purchase orders are linked to sales orders; declared.",
-    "status": "built"
-  },
-  "report:Company Reports/Audit Trail Report": {
-    "notes": "figtree_reports::audit_trail from capture p-48, fed by the store's audit_rows; date and time come from the audit stamp",
-    "status": "built"
-  },
-  "report:Company Reports/Find Transactions Report": {
-    "notes": "capture p-525: Date, Type, Reference, ID, Name and Amount for every transaction in the period, with the filters the Find Transactions window sends. Built in crates/figtree-app/src/lib.rs.",
-    "status": "built"
-  },
-  "report:Company/Find Transactions Report": {
-    "notes": "capture p-525: the transactions a search found, by date, with type, reference and amount and the total. ID and Name print blank because journals carry neither on the header yet; declared.",
-    "status": "built"
-  },
-  "report:Crystal Reports/Aged Payables v2008": {
-    "notes": "blocked in the reference build (p-531); Figtree answers with the captured refusal.",
-    "status": "built"
-  },
-  "report:Crystal Reports/Aged Receivables v2008": {
-    "notes": "capture p-531: the reference answers a Crystal 2008 report with the captured security refusal, and ours prints the same words instead of running a Crystal engine (selectors.rs CRYSTAL_SECURITY_REFUSAL).",
-    "status": "built"
-  },
-  "report:Crystal Reports/Customer Balance Graph v2008": {
-    "notes": "capture p-531: the reference answers a Crystal 2008 report with the captured security refusal, and ours prints the same words instead of running a Crystal engine (selectors.rs CRYSTAL_SECURITY_REFUSAL).",
-    "status": "built"
-  },
-  "report:Crystal Reports/Customer Detail List v2008": {
-    "notes": "capture p-531: the reference answers a Crystal 2008 report with the captured security refusal, and ours prints the same words instead of running a Crystal engine (selectors.rs CRYSTAL_SECURITY_REFUSAL).",
-    "status": "built"
-  },
-  "report:Crystal Reports/Customer Sales by Item v2008": {
-    "notes": "capture p-531: the reference answers a Crystal 2008 report with the captured security refusal, and ours prints the same words instead of running a Crystal engine (selectors.rs CRYSTAL_SECURITY_REFUSAL).",
-    "status": "built"
-  },
-  "report:Crystal Reports/Customer Sales by Month v2008": {
-    "notes": "capture p-531: the reference answers a Crystal 2008 report with the captured security refusal, and ours prints the same words instead of running a Crystal engine (selectors.rs CRYSTAL_SECURITY_REFUSAL).",
-    "status": "built"
-  },
-  "report:Crystal Reports/Inventory Labels v2008": {
-    "notes": "capture p-531: the reference answers a Crystal 2008 report with the captured security refusal, and ours prints the same words instead of running a Crystal engine (selectors.rs CRYSTAL_SECURITY_REFUSAL).",
-    "status": "built"
-  },
-  "report:Crystal Reports/Items Sold by Month v2008": {
-    "notes": "capture p-531: the reference answers a Crystal 2008 report with the captured security refusal, and ours prints the same words instead of running a Crystal engine (selectors.rs CRYSTAL_SECURITY_REFUSAL).",
-    "status": "built"
-  },
-  "report:Crystal Reports/Purchases by Unit Price v2008": {
-    "notes": "capture p-531: the reference answers a Crystal 2008 report with the captured security refusal, and ours prints the same words instead of running a Crystal engine (selectors.rs CRYSTAL_SECURITY_REFUSAL).",
-    "status": "built"
-  },
-  "report:Crystal Reports/Vendor Balance Graph v2008": {
-    "notes": "capture p-531: the reference answers a Crystal 2008 report with the captured security refusal, and ours prints the same words instead of running a Crystal engine (selectors.rs CRYSTAL_SECURITY_REFUSAL).",
-    "status": "built"
-  },
-  "report:Crystal Reports/Vendor Detail List v2008": {
-    "notes": "capture p-531: the reference answers a Crystal 2008 report with the captured security refusal, and ours prints the same words instead of running a Crystal engine (selectors.rs CRYSTAL_SECURITY_REFUSAL).",
-    "status": "built"
-  },
-  "report:Crystal Reports/Void Check Register v2008": {
-    "notes": "capture p-531: the reference answers a Crystal 2008 report with the captured security refusal, and ours prints the same words instead of running a Crystal engine (selectors.rs CRYSTAL_SECURITY_REFUSAL).",
-    "status": "built"
-  },
-  "report:Financial Statements/<Standard> Balance Sheet": {
-    "notes": "Printed from the chart and the posted journal; figures checked against the captured statement in crates/figtree-reports/tests.",
-    "status": "built"
-  },
-  "report:Financial Statements/<Standard> Balance Sheet/Budg.": {
-    "notes": "Printed from the chart and the posted journal; figures checked against the captured statement in crates/figtree-reports/tests.",
-    "status": "built"
-  },
-  "report:Financial Statements/<Standard> Cash Flow": {
-    "notes": "capture p-420: operating adjustments per current account, investing, financing, net change and the closing cash summary; figures reproduce the capture to the cent on a matching set of books (fixture_golden.rs).",
-    "status": "built"
-  },
-  "report:Financial Statements/<Standard> GL Account Summary": {
-    "notes": "Printed from the chart and the posted journal; figures checked against the captured statement in crates/figtree-reports/tests.",
-    "status": "built"
-  },
-  "report:Financial Statements/<Standard> Income - 12 Period": {
-    "notes": "capture p-421: twelve period columns, revenues, cost of sales, expenses, totals; row-level heading/source captured. Values calculated from each period's posted journal.",
-    "status": "built"
-  },
-  "report:Financial Statements/<Standard> Income 2 yrs": {
-    "notes": "capture p-526: current month and year to date, this year beside last year; four money columns.",
-    "status": "built"
-  },
-  "report:Financial Statements/<Standard> Income Stmnt": {
-    "notes": "Printed from the chart and the posted journal; figures checked against the captured statement in crates/figtree-reports/tests.",
-    "status": "built"
-  },
-  "report:Financial Statements/<Standard> Income/2 Budget-Per": {
-    "notes": "capture p-527: current month actual, budget 1 and budget 2 with a variance for each. Figtree keeps one budget set, so budget 2 prints the same figures as budget 1.",
-    "status": "built"
-  },
-  "report:Financial Statements/<Standard> Income/2 Budget-YTD": {
-    "notes": "capture p-528: same five columns on a year-to-date basis.",
-    "status": "built"
-  },
-  "report:Financial Statements/<Standard> Income/Budget": {
-    "notes": "Printed from the chart and the posted journal; figures checked against the captured statement in crates/figtree-reports/tests.",
-    "status": "built"
-  },
-  "report:Financial Statements/<Standard> Income/Budget-Per": {
-    "notes": "capture p-529: current month actual and budget, variance amount and percent, last year, change and percent change.",
-    "status": "built"
-  },
-  "report:Financial Statements/<Standard> Income/Budget-YTD": {
-    "notes": "Printed from the chart and the posted journal; figures checked against the captured statement in crates/figtree-reports/tests.",
-    "status": "built"
-  },
-  "report:Financial Statements/<Standard> Income/Earnings": {
-    "notes": "captures p-424/p-425: income statement followed by beginning retained earnings, adjustments, dividends and ending retained earnings. Combined header is 'Statement of Income and Retained Earnings'.",
-    "status": "built"
-  },
-  "report:Financial Statements/<Standard> Retained Earnings": {
-    "notes": "capture p-423: beginning retained earnings, adjustments, net income, subtotal, dividends, ending retained earnings. Captured synthetic fixture values reproduced to the cent.",
-    "status": "built"
-  },
-  "report:Financial Statements/<Standard> Stmnt Changes": {
-    "notes": "Printed from the chart and the posted journal; figures checked against the captured statement in crates/figtree-reports/tests.",
-    "status": "built"
-  },
-  "report:General Ledger/Account Variance": {
-    "notes": "capture p-427: one line per period end with actual, budget, over amount and over percent, and a sub total for each account.",
-    "status": "built"
-  },
-  "report:General Ledger/Account Variance-Dual Budgets": {
-    "notes": "capture p-428: the same rows with a second budget and its own over amount and percent. Figtree keeps one budget set, so budget 2 repeats budget 1.",
-    "status": "built"
-  },
-  "report:General Ledger/Budget": {
-    "notes": "capture p-429: one column per period end, income statement accounts, 'Budget Name:' line and the reference's 'This report contains no data.' when nothing is budgeted.",
-    "status": "built"
-  },
-  "report:General Ledger/Cash Account Register": {
-    "notes": "spec/goldens/cash-account-register.json",
-    "status": "built"
-  },
-  "report:General Ledger/Chart of Accounts": {
-    "notes": "spec/goldens/chart-of-accounts.json; reference account-type wording in kind_label",
-    "status": "built"
-  },
-  "report:General Ledger/General Journal": {
-    "notes": "figtree_reports::journal_report with the general journal's own headings; rows from lib.rs general_journal_rows",
-    "status": "built"
-  },
-  "report:General Ledger/General Ledger": {
-    "notes": "spec/goldens/general-ledger-with-data.json; per-account beginning/ending balance structure still to fold into general_ledger",
-    "status": "built"
-  },
-  "report:General Ledger/General Ledger Trial Balance": {
-    "notes": "spec/goldens/trial-balance.json reproduced to the cent; test in tests/report_selector.rs",
-    "status": "built"
-  },
-  "report:General Ledger/Transaction Detail Report": {
-    "notes": "capture p-431: one line per posted transaction with date, type, reference, name and amount; the captured empty message when nothing is posted in the range.",
-    "status": "built"
-  },
-  "report:General Ledger/Working Trial Balance": {
-    "notes": "capture p-430: balance sheet accounts with last year, current balance, debit and credit adjustments, ending balance and reference; filter sentence above the table.",
-    "status": "built"
-  },
-  "report:Inventory/Assemblies Adjustment Journal": {
-    "notes": "capture p-478: Date, GL Acct ID, Reference, Line Description, Debit, Credit, Action and Assembly Qty per journal line, the Detail Format filter sentence and \"This report contains no data.\" when nothing is posted. A Build posts one journal: assembly inventory debited with the components' cost, each component's GL Inventory account credited; Unbuild swaps the sides. Stock moves as item moves in the same save.",
-    "status": "built"
-  },
-  "report:Inventory/Assembly List": {
-    "notes": "capture p-479: one row per component with Assembly ID, description, Component ID, description and Qty Needed; empty prints \"This report contains no data.\" Read from the bill of materials kept with each item (capture p-541).",
-    "status": "built"
-  },
-  "report:Inventory/Bill of Materials Report": {
-    "notes": "capture p-480: Qty Needed, Qty on Hand and Est Cost per component, \"As of\" line and the Detail Format filter sentence. Est Cost = component last unit cost x qty needed (declared).",
-    "status": "built"
-  },
-  "report:Inventory/Buyer Report": {
-    "notes": "capture p-481: item, description, buyer ID and the preferred vendor, with the no-data message.",
-    "status": "built"
-  },
-  "report:Inventory/Component Use List": {
-    "notes": "capture p-482: Component ID over its description, the Assembly ID over its description, and Qty Required; order by Component ID.",
-    "status": "built"
-  },
-  "report:Inventory/Cost of Goods Sold Journal": {
-    "notes": "capture p-483: the cost side of each sale by date, with the item's cost of sales account, invoice reference, quantity and the debit and credit columns, with the total. Cost comes from each invoice line's stored item cost.",
-    "status": "built"
-  },
-  "report:Inventory/Inventory Adjustment Journal": {
-    "notes": "capture p-484: each posted adjustment by date with its account, reference, quantity, line description and both amounts. Adjustments are now kept when the window posts, so the journal reads the real records.",
-    "status": "built"
-  },
-  "report:Inventory/Inventory Profitability Report": {
-    "notes": "capture p-485: per item units sold, sales, cost, gross profit and margin, and the item's share of total sales, with the report totals. Cost comes from each invoice line's stored item cost; a line whose item has no last unit cost carries zero; declared.",
-    "status": "built"
-  },
-  "report:Inventory/Inventory Reorder Worksheet": {
-    "notes": "capture p-486: every stock item below its minimum, with preferred vendor, quantities and the quantity to order. Quantity on order and sales backorders print zero until purchase order receipts and sales backorders are carried against items; declared.",
-    "status": "built"
-  },
-  "report:Inventory/Inventory Stock Status Report": {
-    "notes": "capture p-487: item, class, stocking UM, quantity on hand, minimum stock, reorder quantity and location, with the no-data message. Minimum and reorder quantity are now saved by Maintain Inventory Items.",
-    "status": "built"
-  },
-  "report:Inventory/Inventory Unit Activity Report": {
-    "notes": "capture p-488: beginning quantity, units sold, units purchased, adjustment and assembly quantities, and the quantity on hand. Adjustment and assembly movements stay zero until those windows store their own history.",
-    "status": "built"
-  },
-  "report:Inventory/Inventory Valuation Report": {
-    "notes": "capture p-489: item, description, stocking unit, cost method, quantity on hand, item value, average cost and share of the whole stock value; the captured empty message.",
-    "status": "built"
-  },
-  "report:Inventory/Item Costing Report": {
-    "notes": "capture p-490: receipts and issues per item with quantity, item cost, actual cost and remaining quantity. Assembly and adjustment columns are not printed yet because those movements are not stored.",
-    "status": "built"
-  },
-  "report:Inventory/Item List": {
-    "notes": "text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json",
-    "status": "built"
-  },
-  "report:Inventory/Item Master List": {
-    "notes": "text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json",
-    "status": "built"
-  },
-  "report:Inventory/Item Price List": {
-    "notes": "capture p-493: item, tax type and commission, stocking unit, the ten price levels stacked as printed, and quantity on hand. Only price level 1 can be typed in Maintain Inventory Items today; levels 2 to 10 print zero; declared.",
-    "status": "built"
-  },
-  "report:Inventory/Physical Inventory List": {
-    "notes": "capture p-494: Item ID, Item Description, Stocking UM, Location, Count and By with the captured filter sentence and \"This report contains no data.\" Counts come from the setting inventory.counts; no count window fills it yet (declared).",
-    "status": "built"
-  },
-  "report:Inventory/Serial Number History Report": {
-    "notes": "capture p-495: Item ID over its description, Serial Number, Serial Number Status, Item Cost, Transaction, Transaction Reference Number and Transaction Date; empty prints the captured notice. Rows come from the setting inventory.serial_history; no serial window fills it (the reference greys its tabs too).",
-    "status": "built"
-  },
-  "report:Inventory/Shipment Register": {
-    "notes": "capture p-496: Shipment No., Shipped Date, Shipment Status, Ship To Name, Total and Shipping Only Total; the reference prints no empty notice and neither does this. Rows come from the setting inventory.shipments; the reference's own Shipments menu answers \"no longer available\" (p-334).",
-    "status": "built"
-  },
-  "report:Job Reports/Cost Code List": {
-    "notes": "capture p-507: cost code, description, cost type and active flag.",
-    "status": "built"
-  },
-  "report:Job Reports/Estimated Job Expenses": {
-    "notes": "capture p-508: Est./Act./Diff. expense units and Est./Act./Diff. expense columns; empty prints the captured notice. Rows come from job.estimates (declared).",
-    "status": "built"
-  },
-  "report:Job Reports/Estimated Job Revenue": {
-    "notes": "capture p-509: Phase ID, Cost Code ID, Est./Act./Diff. Revenue; empty prints the captured notice. Rows come from job.estimates (declared).",
-    "status": "built"
-  },
-  "report:Job Reports/Job Costs by Type": {
-    "notes": "capture p-510: job, cost type, estimated and actual units and expenses with the difference. Estimated figures print zero because the job record does not hold estimates yet, and the actual lands on one line per job; declared.",
-    "status": "built"
-  },
-  "report:Job Reports/Job Estimates": {
-    "notes": "capture p-511: Job ID over description over customer, Phase ID, Cost Code ID, Est. Exp. Units and Est. Expenses, with the captured filter sentence and \"This report contains no data.\" Rows come from the setting job.estimates; no estimate window fills it yet (declared).",
-    "status": "built"
-  },
-  "report:Job Reports/Job Ledger": {
-    "notes": "capture p-512: one line per posted journal row tagged with a job, debit, credit and net, with the column totals. Phase and cost code print blank for the same reason; declared.",
-    "status": "built"
-  },
-  "report:Job Reports/Job List": {
-    "notes": "capture p-513: job, description, starting and ending dates, customer, PO number and percent complete, with the no-data message.",
-    "status": "built"
-  },
-  "report:Job Reports/Job Master File List": {
-    "notes": "capture p-514: every stored job field in the reference's stacked columns, with the no-data message.",
-    "status": "built"
-  },
-  "report:Job Reports/Job Profitability Report": {
-    "notes": "capture p-515: revenue and expense per job with profit and margin. Revenue is read from income accounts tagged with the job; phase and cost code print blank; declared.",
-    "status": "built"
-  },
-  "report:Job Reports/Job Register": {
-    "notes": "capture p-516: job, description and customer over phase, cost code, GL account, progress and the amount, with totals. Journal rows carry the job but not its phase or cost code yet, so those print blank; declared.",
-    "status": "built"
-  },
-  "report:Job Reports/Phase List": {
-    "notes": "capture p-517: phase, description, cost type, whether it uses cost codes, and active flag.",
-    "status": "built"
-  },
-  "report:Job Reports/Unbilled Job Expense": {
-    "notes": "capture p-518: cost rows tagged with a job that no invoice has billed, with the journal, reference, date and description. The activity column prints blank until time tickets carry the job; declared.",
-    "status": "built"
-  },
-  "report:Payroll/Current Earnings Report": {
-    "notes": "capture p-465: employee, masked identifier, date and reference, amount, gross, then the statutory columns (Singapore's in place of the US taxes).",
-    "status": "built"
-  },
-  "report:Payroll/Employee Compensation Report": {
-    "notes": "capture p-466: heading and the reference's 'This report contains no data.' Figtree keeps no raise history, so the report is always empty; declared limitation.",
-    "status": "built"
-  },
-  "report:Payroll/Employee List": {
-    "notes": "text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json",
-    "status": "built"
-  },
-  "report:Payroll/Exception Report": {
-    "notes": "capture p-468: heading and the empty message. Singapore statutory rates come from the stored tables, so the reference's US withholding exceptions do not arise; declared.",
-    "status": "built"
-  },
-  "report:Payroll/Payroll Check Register": {
-    "notes": "capture p-469: reference, date, employee and amount per check, with the captured empty message.",
-    "status": "built"
-  },
-  "report:Payroll/Payroll Journal": {
-    "notes": "capture p-408: four columns (Date with the employee under it, GL Acct ID, Reference, Amount as DR/CR), filter line 'Report order is by Check Date', 'This report contains no data.' when empty. Each employee's check posts its own journal (capture p-405/p-406 show one check's entry and its job distribution), so the journal prints one check's lines at a time. Declared difference: a pay run through our Payroll Entry posts per employee but still shares one reference.",
-    "status": "built"
-  },
-  "report:Payroll/Payroll Register": {
-    "notes": "capture p-471: employee block, pay type, hours, pay amount, amount, gross, then the statutory columns. Figtree prints CPF employee, CPF employer, SDL, SHG employee and net pay in the reference's US tax columns, per the Singapore payroll rule.",
-    "status": "built"
-  },
-  "report:Payroll/Payroll Tax Report": {
-    "notes": "capture p-472 and p-474: until a tax is chosen in the report's options, the window answers with 'No tax was selected for the report.' in the reference's own words. Printing a chosen tax is still open because Singapore has no US tax codes to carry; declared.",
-    "status": "built"
-  },
-  "report:Payroll/Quarterly Earnings Report": {
-    "notes": "capture p-473: the earnings layout over the current quarter; Singapore statutory columns in place of the US taxes.",
-    "status": "built"
-  },
-  "report:Payroll/Tax Liability Report": {
-    "notes": "capture p-475 keeps the frame: per employee, then the liability totals beneath. Payroll here is Singapore's, so the US 940/941, social security and Medicare slots carry CPF, SDL and SHG employee and employer figures with the totals. The masked identity column prints blank because the employee record holds no NRIC; declared.",
-    "status": "built"
-  },
-  "report:Payroll/Vacation and Sick Time Report": {
-    "notes": "capture p-476: heading and the empty message. Leave accrual is not stored yet, so the report is empty; declared limitation.",
-    "status": "built"
-  },
-  "report:Payroll/Yearly Earnings Report": {
-    "notes": "capture p-477: the same layout on a year-to-date basis.",
-    "status": "built"
-  },
-  "report:Time/Expense Reports/Aged Tickets": {
-    "notes": "capture p-497: tickets aged into 0-30, 31-60, 61-90 and over 90 days by billing amount, with the totals columns.",
-    "status": "built"
-  },
-  "report:Time/Expense Reports/Employee Time": {
-    "notes": "capture p-498: employee, billing status, unit duration and billing amount, summarised by billing status.",
-    "status": "built"
-  },
-  "report:Time/Expense Reports/Expense Ticket Register": {
-    "notes": "capture p-499: expense tickets only, by ticket number, with the no-data message.",
-    "status": "built"
-  },
-  "report:Time/Expense Reports/Payroll Time Sheet": {
-    "notes": "capture p-500: employee, pay method and frequency, ticket, PR-used flag, unit duration and total.",
-    "status": "built"
-  },
-  "report:Time/Expense Reports/Reimbursable Employee Expense": {
-    "notes": "capture p-501: reimbursable tickets by employee, with the AR-used flag, customer, item, billing amount and total.",
-    "status": "built"
-  },
-  "report:Time/Expense Reports/Ticket Listing by Customer": {
-    "notes": "capture p-502: customer, item and billing amount, summarised by item.",
-    "status": "built"
-  },
-  "report:Time/Expense Reports/Tickets Recorded By": {
-    "notes": "capture p-503: who recorded each ticket, with employee or vendor, ticket date, type, item and amount.",
-    "status": "built"
-  },
-  "report:Time/Expense Reports/Tickets Used in Invoicing": {
-    "notes": "capture p-504: only tickets applied to an invoice, with the invoice number; the invoice number is not carried on the ticket yet, so it prints blank until invoicing links back.",
-    "status": "built"
-  },
-  "report:Time/Expense Reports/Tickets by Item ID": {
-    "notes": "capture p-505: item, ticket number and date, recorder, unit duration, billing amount and total billing.",
-    "status": "built"
-  },
-  "report:Time/Expense Reports/Time Ticket Register": {
-    "notes": "capture p-506: time tickets only, by ticket number, with the no-data message.",
-    "status": "built"
-  },
-  "screen:customer-defaults": {
-    "notes": "window built from the capture with the same tabs and starting values; see spec/behaviour/observed.json",
-    "status": "built"
-  },
-  "screen:select-report-or-form-reports": {
-    "notes": "crates/figtree-app/src/selector.rs; category order from spec/reports.json category_order",
-    "status": "built"
-  },
-  "screen:startup": {
-    "notes": "crates/figtree-app/src/lib.rs from captures p-361 and p-362",
-    "status": "built"
-  },
-  "screen:vendor-defaults": {
-    "notes": "window built from the capture with the same tabs and starting values; see spec/behaviour/observed.json",
-    "status": "built"
-  },
-  "sppeachw.dll:139": {
-    "notes": "Payments window built in crates/figtree-app/src/settlement.rs; posts a payment and applies the oldest bill",
-    "status": "built"
-  },
-  "sppeachw.dll:140": {
-    "notes": "Receipts window built in crates/figtree-app/src/settlement.rs from capture p-258; posts a receipt and applies the oldest invoice",
-    "status": "built"
-  },
-  "view:daily-register": {
-    "notes": "crates/figtree-reports/src/daily.rs behind the window in crates/figtree-app/src/lib.rs, from capture p-308",
-    "status": "built"
-  },
-  "view:internal-accounting-review": {
-    "notes": "crates/figtree-reports/src/review.rs behind the window in crates/figtree-app/src/lib.rs, from captures p-305 to p-307; seven of the fifteen checks are built and the rest are listed in spec/goldens/internal-accounting-review.json",
-    "status": "built"
-  },
-  "view:time-tickets-list": {
-    "notes": "crates/figtree-app/src/time_expense.rs from capture p-319; the Expense Tickets List shares it",
-    "status": "built"
-  }
+ "behaviour:Crystal Reports > Display": {
+  "notes": "capture p-531: the reference build refuses every v2008 report with 'Your security settings do not allow the action you are trying in this area. Click help for more information.'; Figtree shows the same words in the selector message line instead of printing.",
+  "status": "built"
+ },
+ "behaviour:Explore a sample company": {
+  "notes": "opens a synthetic sample company; lib.rs open_sample_company",
+  "status": "built"
+ },
+ "behaviour:File > Open Archived Company": {
+  "notes": "asks This will close the current company, then lists the archives; read-only opening is a gap",
+  "status": "built"
+ },
+ "behaviour:Report Viewer > Excel/PDF": {
+  "notes": "Excel writes a CSV and PDF writes a text PDF of the displayed report lines beside a file-backed company, or in the system temp directory for an in-memory company. No spreadsheet application automation; CSV is Excel-readable.",
+  "status": "built"
+ },
+ "behaviour:Reports & Forms > Columns": {
+  "notes": "opens Modify Report - <report> (capture p-409), whose Other Options group links to the Columns dialog (p-407) and the Fonts tab (p-410). Reports with no Modify Report window fall back to the Columns dialog. The date boxes print as text fields, not the reference's drop-down date pickers, and OK still prints the report's built-in columns.",
+  "status": "built"
+ },
+ "behaviour:Select Import/Export > Import": {
+  "notes": "opens the Import <template> window; import_csv reads Chart of Accounts and the customer/vendor lists, failing closed on an unknown account type",
+  "status": "built"
+ },
+ "behaviour:Tasks > System > Post": {
+  "notes": "greyed in the reference (capture 2026-12-07 Tasks > System submenu); the menu now greys it too, so nothing opens",
+  "status": "built"
+ },
+ "cap:p-220-1099-vendor-report-options.png": {
+  "notes": "built: Modify Report - 1099 Vendor Report, crates/figtree-app/src/modify_report.rs",
+  "status": "captured"
+ },
+ "cap:p-223-check-register-options.png": {
+  "notes": "built: Modify Report - Check Register, crates/figtree-app/src/modify_report.rs",
+  "status": "captured"
+ },
+ "cap:p-225-purchase-journal-options.png": {
+  "notes": "built: Modify Report - Purchase Journal, crates/figtree-app/src/modify_report.rs",
+  "status": "captured"
+ },
+ "cap:p-227-vendor-ledgers-options.png": {
+  "notes": "built: Modify Report - Vendor Ledgers, crates/figtree-app/src/modify_report.rs",
+  "status": "captured"
+ },
+ "cap:p-229-cash-disbursements-journal-options.png": {
+  "notes": "built: Modify Report - Cash Disbursements Journal, crates/figtree-app/src/modify_report.rs",
+  "status": "captured"
+ },
+ "cap:p-231-vendor-list-options.png": {
+  "notes": "built: Modify Report - Vendor List, crates/figtree-app/src/modify_report.rs",
+  "status": "captured"
+ },
+ "cap:p-233-cash-requirements-options.png": {
+  "notes": "built: Modify Report - Cash Requirements, crates/figtree-app/src/modify_report.rs",
+  "status": "captured"
+ },
+ "cap:p-238-customer-list-options.png": {
+  "notes": "built: Modify Report - Customer List, crates/figtree-app/src/modify_report.rs",
+  "status": "captured"
+ },
+ "cap:p-240-invoice-register-options.png": {
+  "notes": "built: Modify Report - Invoice Register, crates/figtree-app/src/modify_report.rs",
+  "status": "captured"
+ },
+ "cap:p-247-cash-receipts-journal-options.png": {
+  "notes": "built: Modify Report - Cash Receipts Journal, crates/figtree-app/src/modify_report.rs",
+  "status": "captured"
+ },
+ "cap:p-253-trial-balance-with-data.png": {
+  "notes": "General Ledger Trial Balance with the fixture postings",
+  "status": "captured"
+ },
+ "cap:p-365-open-archived-company.png": {
+  "notes": "built: Open Archived Company, crates/figtree-app/src/open_archive.rs",
+  "status": "captured"
+ },
+ "cap:p-366-restore-archive.png": {
+  "notes": "built: File > Restore Archive opens the backup picker, crates/figtree-app/src/lib.rs",
+  "status": "captured"
+ },
+ "cap:p-367-keep-company-open.png": {
+  "notes": "built: the keep-open question, crates/figtree-app/src/notice.rs + lib.rs",
+  "status": "captured"
+ },
+ "cap:p-368-report-groups.png": {
+  "notes": "built: the Report Groups category view and the selector toolbars, crates/figtree-app/src/selector.rs",
+  "status": "captured"
+ },
+ "cap:p-369-report-styles.png": {
+  "notes": "built: Report Styles toolbar, hidden print date and Filter Setting wording, crates/figtree-app/src/report_styles.rs",
+  "status": "captured"
+ },
+ "cap:p-370-report-style-defaults.png": {
+  "notes": "built: the Style Defaults tab, crates/figtree-app/src/report_styles.rs",
+  "status": "captured"
+ },
+ "cap:p-371-daily-register.png": {
+  "notes": "built: Daily Register window, crates/figtree-app/src/daily_register.rs",
+  "status": "captured"
+ },
+ "cap:p-372-internal-accounting-review.png": {
+  "notes": "built: Internal Accounting Review layout, draw_internal_review in crates/figtree-app/src/lib.rs",
+  "status": "captured"
+ },
+ "cap:p-373-select-report-time-expense.png": {
+  "notes": "built: the report list's description column, crates/figtree-app/src/selector.rs",
+  "status": "captured"
+ },
+ "dialog:about": {
+  "notes": "crates/figtree-app/src/about.rs from capture p-344; vendor name, web address and telephone removed",
+  "status": "built"
+ },
+ "dialog:archive-company": {
+  "notes": "crates/figtree-app/src/archive.rs from capture p-358; opening archives read-only is a gap",
+  "status": "built"
+ },
+ "dialog:automatic-backup": {
+  "notes": "crates/figtree-app/src/auto_backup.rs from capture p-356; the scheduler is not built",
+  "status": "built"
+ },
+ "dialog:back-up-company": {
+  "notes": "crates/figtree-app/src/backup.rs from capture p-349",
+  "status": "built"
+ },
+ "dialog:data-verification": {
+  "notes": "crates/figtree-app/src/data_verification.rs from captures p-346 to p-348",
+  "status": "built"
+ },
+ "dialog:help-menu": {
+  "notes": "capture p-343",
+  "status": "captured"
+ },
+ "dialog:internet-connection-setup": {
+  "notes": "crates/figtree-app/src/internet_setup.rs from capture p-342",
+  "status": "built"
+ },
+ "dialog:maintain-cost-codes": {
+  "notes": "crates/figtree-app/src/job_costs.rs from capture p-329",
+  "status": "built"
+ },
+ "dialog:maintain-phases": {
+  "notes": "crates/figtree-app/src/job_costs.rs from capture p-328",
+  "status": "built"
+ },
+ "dialog:modify-report-payroll-journal": {
+  "notes": "capture p-409: Dates (Date: This Period, From/To), Sorting and Summary (Sort by: Check Date, Summarize report), Other Options with Columns and Fonts links, Filters list (GL Cash Account ID, Check Number, Employee Type, Employee ID, Employee Name), Filters on report grid and Clear All Filters, OK/Cancel/Help. Only Check Date sorting is observed; the other two sort choices are help-derived.",
+  "status": "built"
+ },
+ "dialog:new-company-wizard": {
+  "notes": "crates/figtree-app/src/new_company.rs from captures p-96 to p-104",
+  "status": "built"
+ },
+ "dialog:open-company": {
+  "notes": "crates/figtree-app/src/open_company.rs from captures p-359 and p-360",
+  "status": "built"
+ },
+ "dialog:outlook-sync": {
+  "notes": "crates/figtree-app/src/notice.rs from capture p-357",
+  "status": "built"
+ },
+ "dialog:payroll-entry-needs-setup": {
+  "notes": "crates/figtree-app/src/notice.rs from capture p-326; OK hands over to crates/figtree-app/src/payroll_setup.rs",
+  "status": "built"
+ },
+ "dialog:report-columns": {
+  "notes": "capture p-407 (Payroll Journal): Columns|Fonts tabs, 'What is a column break?' link, Show: All/None, grid Show/Title/Column/Column Break/Col # over the report's own columns, Order Columns with Move Up/Down, OK/Cancel/Apply(greyed)/Filters/Help stacked. Fonts tab is a declared gap; the Column dropdown lists nothing because the reference showed it blank.",
+  "status": "built"
+ },
+ "dialog:report-fonts": {
+  "notes": "capture p-410: Style combo, Show/Section/Font Detail grid over the eight sections with their fonts, 'A' buttons, Title 1 and Title 2 report labels with Insert, OK/Cancel/Apply/Filters/Help. The style list has only the captured '<Standard> Professional' entry; the A buttons and the title labels are inert, so a saved font choice is not yet applied to a report.",
+  "status": "built"
+ },
+ "dialog:retired-service-notice": {
+  "notes": "crates/figtree-app/src/notice.rs from capture p-325, shown from spec list RETIRED_SERVICES in lib.rs",
+  "status": "built"
+ },
+ "dialog:select-import-export": {
+  "notes": "crates/figtree-app/src/import_export.rs from capture p-350; import and the other templates are gaps",
+  "status": "built"
+ },
+ "dialog:unsaved-record-prompt": {
+  "notes": "crates/figtree-app/src/notice.rs and lib.rs from capture p-340",
+  "status": "built"
+ },
+ "dialog:user-maintained-payroll-formulas": {
+  "notes": "crates/figtree-app/src/payroll_formulas.rs from captures p-336 to p-339",
+  "status": "built"
+ },
+ "dlg:Pchapp32.dll:1025": {
+  "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
+  "status": "built"
+ },
+ "dlg:Pchapp32.dll:25040": {
+  "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
+  "status": "built"
+ },
+ "dlg:Pchapp32.dll:284": {
+  "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
+  "status": "built"
+ },
+ "dlg:Pchapp32.dll:285": {
+  "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
+  "status": "built"
+ },
+ "dlg:Pchapp32.dll:435": {
+  "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
+  "status": "built"
+ },
+ "dlg:Pchapp32.dll:667": {
+  "notes": "capture p-557: the three test choices and Start; built in crates/figtree-app/src/data_verification.rs",
+  "status": "built"
+ },
+ "dlg:Pchapp32.dll:861": {
+  "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:1025": {
+  "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:110": {
+  "notes": "crates/figtree-app/src/system_date.rs from capture p-262; the date is kept as a company setting and every window starts on it",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:11228": {
+  "notes": "not built; File > Open Company asks the keep-open question and opens the picker instead",
+  "status": "gap"
+ },
+ "dlg:pawlegacy.dll:138": {
+  "notes": "crates/figtree-app/src/entry.rs from capture p-54",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:139": {
+  "notes": "captures p-558 (blank) and p-569 (bill applied): Vendor ID, check number, date, cash account with its Uncalculated balance, the amount spelled out beside the Dollars box, Apply to Invoices / Apply to Expenses tabs with their totals, the invoice grid (Invoice, Date Due, Amount Due, Description, Discount, Amount Paid, Pay), the expense grid (Quantity, Item, Description, GL Account, Unit Price, Amount, Job) and the discount account. Built in crates/figtree-app/src/settlement.rs.",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:140": {
+  "notes": "crates/figtree-app/src/settlement.rs from capture p-211",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:141": {
+  "notes": "crates/figtree-app/src/invoice.rs via Tasks > Purchases/Receive Inventory (capture p-161)",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:142": {
+  "notes": "crates/figtree-app/src/invoice.rs, from capture p-160",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:143": {
+  "notes": "crates/figtree-app/src/payroll_run.rs, refused until setup (capture p-326)",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:145": {
+  "notes": "crates/figtree-app/src/inventory_adjust.rs from captures p-215 and p-45; one balanced journal with the stock account",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:147": {
+  "notes": "crates/figtree-app/src/void_checks.rs from capture p-321",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:148": {
+  "notes": "crates/figtree-app/src/orders.rs from capture p-213",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:149": {
+  "notes": "crates/figtree-app/src/orders.rs from capture p-210",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:150": {
+  "notes": "crates/figtree-app/src/orders.rs (capture p-211)",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:153": {
+  "notes": "crates/figtree-app/src/gl_defaults.rs from captures p-277 and p-278",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:155": {
+  "notes": "crates/figtree-app/src/selector.rs shows the category and its own heading line, as capture p-56 does",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:160": {
+  "notes": "crates/figtree-app/src/credit_memo.rs from capture p-209",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:161": {
+  "notes": "crates/figtree-app/src/credit_memo.rs (capture p-214)",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:162": {
+  "notes": "crates/figtree-app/src/orders.rs (capture p-212)",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:176": {
+  "notes": "crates/figtree-app/src/inventory_item.rs from capture p-167",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:180": {
+  "notes": "crates/figtree-app/src/report_styles.rs from capture p-272; the eight sections and their fonts with the show ticks, kept as a company setting",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:191": {
+  "notes": "crates/figtree-app/src/settlement.rs",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:193": {
+  "notes": "crates/figtree-app/src/global_options.rs from captures p-291 to p-294",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:228": {
+  "notes": "crates/figtree-app/src/reconcile.rs from capture p-207",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:2437": {
+  "notes": "crates/figtree-app/src/archive.rs (capture p-358)",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:2439": {
+  "notes": "crates/figtree-app/src/open_archive.rs (capture p-365)",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:244": {
+  "notes": "greyed in the reference (Tasks > System submenu, 2026-12-07); the menu greys it too",
+  "status": "gap"
+ },
+ "dlg:pawlegacy.dll:25040": {
+  "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:265": {
+  "notes": "crates/figtree-app/src/employee defaults handled in lib.rs, refusal from capture p-285",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:278": {
+  "notes": "crates/figtree-app/src/finance_charges.rs from capture p-320",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:284": {
+  "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:285": {
+  "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:286": {
+  "notes": "greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens",
+  "status": "gap"
+ },
+ "dlg:pawlegacy.dll:292": {
+  "notes": "crates/figtree-app/src/change_period.rs from capture p-58; choosing a period moves the company into it, a closed year is refused",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:295": {
+  "notes": "greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens",
+  "status": "gap"
+ },
+ "dlg:pawlegacy.dll:307": {
+  "notes": "greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens",
+  "status": "gap"
+ },
+ "dlg:pawlegacy.dll:361": {
+  "notes": "crates/figtree-app/src/purge_wizard.rs from captures p-303 and p-304",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:381": {
+  "notes": "crates/figtree-app/src/settlement.rs",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:391": {
+  "notes": "crates/figtree-app/src/inventory_item.rs from capture p-167",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:410": {
+  "notes": "crates/figtree-app/src/select_for_payment.rs from captures p-269 and p-270; the filter narrows the open bills and the empty result prints the reference's own sentence",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:415": {
+  "notes": "capture p-567. A bad date typed into the Date box is silently reset to today when the box loses focus; no refusal is shown.",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:416": {
+  "notes": "crates/figtree-app/src/party_defaults.rs",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:417": {
+  "notes": "crates/figtree-app/src/party_defaults.rs",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:419": {
+  "notes": "crates/figtree-app/src/job_defaults.rs from capture p-287",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:420": {
+  "notes": "crates/figtree-app/src/statement_defaults.rs from captures p-288 and p-289",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:428": {
+  "notes": "crates/figtree-app/src/import_export.rs (capture p-350)",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:430": {
+  "notes": "crates/figtree-app/src/import_export.rs (capture p-350)",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:431": {
+  "notes": "crates/figtree-app/src/selector.rs: Reports tab lists the captured catalogue, Forms tab groups the install CD's 38 FRM files by form type",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:435": {
+  "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:667": {
+  "notes": "capture p-557: the three test choices and Start; built in crates/figtree-app/src/data_verification.rs",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:734": {
+  "notes": "crates/figtree-app/src/item_prices.rs from capture p-201",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:735": {
+  "notes": "crates/figtree-app/src/find_transactions.rs from capture p-261; searches the posted journal by date range, type, reference, party, account and amount",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:736": {
+  "notes": "capture p-545: Split Transaction grid (Account No., Description, Amount, Job), Add and Remove, Amount Distributed / Amount Remaining / Transaction Total, OK and Cancel. Built in crates/figtree-app/src/register.rs; a split posts one journal entry with a line per account and the register row then reads \"Split\".",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:80": {
+  "notes": "crates/figtree-app/src/company_info.rs",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:8000": {
+  "notes": "crates/figtree-app/src/restore.rs",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:8001": {
+  "notes": "capture p-561. Next accepts the shown backup file and moves on; no refusal appears at this step.",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:8002": {
+  "notes": "capture p-563: Restore Options; built in crates/figtree-app/src/restore.rs",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:8003": {
+  "notes": "captures p-564 and p-566: Confirmation and the cancel question; built in crates/figtree-app/src/restore.rs",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:801": {
+  "notes": "crates/figtree-app/src/memorized.rs from capture p-275",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:802": {
+  "notes": "crates/figtree-app/src/memorized.rs, help-derived kind",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:803": {
+  "notes": "crates/figtree-app/src/memorized.rs, help-derived kind",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:804": {
+  "notes": "crates/figtree-app/src/memorized.rs, help-derived kind",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:805": {
+  "notes": "crates/figtree-app/src/memorized.rs, help-derived kind",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:811": {
+  "notes": "crates/figtree-app/src/change_id.rs from capture p-263; renames the party's ID field and nothing else",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:836": {
+  "notes": "crates/figtree-app/src/deposit.rs from capture p-208",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:859": {
+  "notes": "crates/figtree-app/src/register.rs (capture p-206)",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:861": {
+  "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:863": {
+  "notes": "crates/figtree-app/src/assemblies.rs from capture p-322; posting derived",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:9000": {
+  "notes": "crates/figtree-app/src/year_end.rs from captures p-300 and p-301; the close calls CompanyDb::close_year",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:9001": {
+  "notes": "crates/figtree-app/src/purge_wizard.rs from captures p-303 and p-304; the purge step itself was not captured and is marked help-derived in the golden",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:1025": {
+  "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:1075": {
+  "notes": "crates/figtree-app/src/memorized.rs from capture p-275 for the sales invoice form; the other four kinds share it and are marked help-derived in spec/goldens/memorized-transactions.json",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:1076": {
+  "notes": "crates/figtree-app/src/gl_defaults.rs from captures p-277 and p-278",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:1077": {
+  "notes": "refusal and Payroll Setup Wizard hand-off from capture p-285 in crates/figtree-app/src/notice.rs; the screen itself is unreachable in the reference until payroll setup is completed",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:1078": {
+  "notes": "crates/figtree-app/src/job_defaults.rs from capture p-287",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:1079": {
+  "notes": "crates/figtree-app/src/statement_defaults.rs from captures p-288 and p-289",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:110": {
+  "notes": "crates/figtree-app/src/system_date.rs from capture p-262; the date is kept as a company setting and every window starts on it",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:11228": {
+  "notes": "not built; File > Open Company asks the keep-open question and opens the picker instead",
+  "status": "gap"
+ },
+ "dlg:sppeachw.dll:119": {
+  "notes": "crates/figtree-app/src/inventory_defaults.rs from all six tab captures p-279 to p-284",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:138": {
+  "notes": "31/31 template controls drawn as specified (figtree-parity controls); overlay aligns at scale 0.900 at (40,96) against capture p-54 and differs 18.4% of pixels, which is font rendering, not geometry; messages, tab order and posting verified against the VM; see PLAN.md section 5 for why the layout gate is the control inventory",
+  "status": "pass"
+ },
+ "dlg:sppeachw.dll:139": {
+  "notes": "captures p-558 (blank) and p-569 (bill applied): Vendor ID, check number, date, cash account with its Uncalculated balance, the amount spelled out beside the Dollars box, Apply to Invoices / Apply to Expenses tabs with their totals, the invoice grid (Invoice, Date Due, Amount Due, Description, Discount, Amount Paid, Pay), the expense grid (Quantity, Item, Description, GL Account, Unit Price, Amount, Job) and the discount account. Built in crates/figtree-app/src/settlement.rs.",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:140": {
+  "notes": "crates/figtree-app/src/settlement.rs from capture p-258; posts a receipt and applies the oldest invoice",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:141": {
+  "notes": "crates/figtree-app/src/invoice.rs via Tasks > Purchases/Receive Inventory (capture p-161)",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:142": {
+  "notes": "crates/figtree-app/src/invoice.rs, from capture p-160",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:143": {
+  "notes": "crates/figtree-app/src/payroll_run.rs, refused until setup (capture p-326)",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:145": {
+  "notes": "crates/figtree-app/src/inventory_adjust.rs from captures p-215 and p-45; one balanced journal with the stock account",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:147": {
+  "notes": "crates/figtree-app/src/void_checks.rs from capture p-321",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:148": {
+  "notes": "crates/figtree-app/src/orders.rs from capture p-213",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:149": {
+  "notes": "crates/figtree-app/src/orders.rs from capture p-210",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:150": {
+  "notes": "crates/figtree-app/src/orders.rs (capture p-211)",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:153": {
+  "notes": "crates/figtree-app/src/gl_defaults.rs from captures p-277 and p-278",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:155": {
+  "notes": "crates/figtree-app/src/selector.rs shows the category and its own heading line, as capture p-56 does",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:160": {
+  "notes": "crates/figtree-app/src/credit_memo.rs from capture p-209",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:161": {
+  "notes": "crates/figtree-app/src/credit_memo.rs (capture p-214)",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:162": {
+  "notes": "crates/figtree-app/src/orders.rs (capture p-212)",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:171": {
+  "notes": "crates/figtree-app/src/global_options.rs from captures p-291 to p-294",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:176": {
+  "notes": "crates/figtree-app/src/inventory_item.rs from capture p-167",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:180": {
+  "notes": "crates/figtree-app/src/report_styles.rs from capture p-272; the eight sections and their fonts with the show ticks, kept as a company setting",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:186": {
+  "notes": "crates/figtree-app/src/finance_charges.rs from capture p-320",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:187": {
+  "notes": "crates/figtree-app/src/select_for_po.rs from capture p-323",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:188": {
+  "notes": "crates/figtree-app/src/select_for_po.rs; the filter from p-323 and the list from p-324",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:191": {
+  "notes": "crates/figtree-app/src/void_checks.rs from capture p-321",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:193": {
+  "notes": "crates/figtree-app/src/global_options.rs from captures p-291 to p-294",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:196": {
+  "notes": "crates/figtree-app/src/assemblies.rs from capture p-322",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:228": {
+  "notes": "crates/figtree-app/src/reconcile.rs from capture p-207; cleared counts, Range, difference and the reference refusal",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:2437": {
+  "notes": "crates/figtree-app/src/archive.rs (capture p-358)",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:2439": {
+  "notes": "crates/figtree-app/src/open_archive.rs (capture p-365)",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:244": {
+  "notes": "greyed in the reference (Tasks > System submenu, 2026-12-07); the menu greys it too",
+  "status": "gap"
+ },
+ "dlg:sppeachw.dll:25040": {
+  "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:255": {
+  "notes": "crates/figtree-app/src/users.rs from capture p-313, opened by Maintain > Users > Set Up Security",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:265": {
+  "notes": "crates/figtree-app/src/employee defaults handled in lib.rs, refusal from capture p-285",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:278": {
+  "notes": "crates/figtree-app/src/finance_charges.rs from capture p-320",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:284": {
+  "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:285": {
+  "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:286": {
+  "notes": "greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens",
+  "status": "gap"
+ },
+ "dlg:sppeachw.dll:292": {
+  "notes": "crates/figtree-app/src/change_period.rs from capture p-58; choosing a period moves the company into it, a closed year is refused",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:295": {
+  "notes": "greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens",
+  "status": "gap"
+ },
+ "dlg:sppeachw.dll:307": {
+  "notes": "greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens",
+  "status": "gap"
+ },
+ "dlg:sppeachw.dll:361": {
+  "notes": "crates/figtree-app/src/purge_wizard.rs from captures p-303 and p-304",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:381": {
+  "notes": "crates/figtree-app/src/settlement.rs",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:391": {
+  "notes": "crates/figtree-app/src/inventory_item.rs from capture p-167",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:410": {
+  "notes": "crates/figtree-app/src/select_for_payment.rs from captures p-269 and p-270; the filter narrows the open bills and the empty result prints the reference's own sentence",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:415": {
+  "notes": "capture p-567. Bad date silently reset on focus loss; no refusal.",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:416": {
+  "notes": "crates/figtree-app/src/party_defaults.rs",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:417": {
+  "notes": "crates/figtree-app/src/party_defaults.rs",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:419": {
+  "notes": "crates/figtree-app/src/job_defaults.rs from capture p-287",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:420": {
+  "notes": "crates/figtree-app/src/statement_defaults.rs from captures p-288 and p-289",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:428": {
+  "notes": "crates/figtree-app/src/import_export.rs (capture p-350)",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:430": {
+  "notes": "crates/figtree-app/src/import_export.rs (capture p-350)",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:431": {
+  "notes": "crates/figtree-app/src/selector.rs: Reports tab lists the captured catalogue, Forms tab groups the install CD's 38 FRM files by form type",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:435": {
+  "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:572": {
+  "notes": "crates/figtree-app/src/time_expense.rs, Time Tickets from capture p-296",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:573": {
+  "notes": "crates/figtree-app/src/time_expense.rs, Weekly Timesheet from capture p-297",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:574": {
+  "notes": "crates/figtree-app/src/time_expense.rs, Expense Tickets from capture p-298",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:667": {
+  "notes": "capture p-557: the three test choices and Start; built in crates/figtree-app/src/data_verification.rs",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:734": {
+  "notes": "crates/figtree-app/src/item_prices.rs from capture p-201",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:735": {
+  "notes": "crates/figtree-app/src/find_transactions.rs from capture p-261; searches the posted journal by date range, type, reference, party, account and amount",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:736": {
+  "notes": "capture p-545: Split Transaction grid (Account No., Description, Amount, Job), Add and Remove, Amount Distributed / Amount Remaining / Transaction Total, OK and Cancel. Built in crates/figtree-app/src/register.rs; a split posts one journal entry with a line per account and the register row then reads \"Split\".",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:80": {
+  "notes": "crates/figtree-app/src/company_info.rs",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:8000": {
+  "notes": "crates/figtree-app/src/restore.rs",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:8001": {
+  "notes": "crates/figtree-app/src/restore.rs",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:801": {
+  "notes": "crates/figtree-app/src/memorized.rs from capture p-275",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:802": {
+  "notes": "crates/figtree-app/src/memorized.rs, help-derived kind",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:803": {
+  "notes": "crates/figtree-app/src/memorized.rs, help-derived kind",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:804": {
+  "notes": "crates/figtree-app/src/memorized.rs, help-derived kind",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:805": {
+  "notes": "crates/figtree-app/src/memorized.rs, help-derived kind",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:811": {
+  "notes": "crates/figtree-app/src/change_id.rs from capture p-263; renames the party's ID field and nothing else",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:836": {
+  "notes": "crates/figtree-app/src/deposit.rs from capture p-208",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:850": {
+  "notes": "crates/figtree-app/src/sales_tax_wizard.rs; the choice page from p-204 and p-314, the rate page from p-315, the agencies page help-derived",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:859": {
+  "notes": "crates/figtree-app/src/register.rs from capture p-206; read-only, running balance and Total",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:861": {
+  "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:863": {
+  "notes": "crates/figtree-app/src/assemblies.rs from capture p-322; posting derived",
+  "status": "built"
+ },
+ "form:APC01130.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:APC01132.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:APC01133.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:APC01134.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:APD01000.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:APD01001.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:CCM01031.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:CCM01032.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:CLB01001.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:CLB01002.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:CLB01030.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:CLB01031.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:COL01001.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:COL01002.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:COL01003.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:COL01004.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:COL01005.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:DEP01000.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:ELB01001.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:ELB01002.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:INV01031.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:INV01032.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:INV01033.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:INV01034.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:INV01037.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:INV01039.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:INV01042.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:INV01043.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:INV01044.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:INV01048.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:INV01049.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:RCP01002.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:STM01030.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:STM01031.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:STM01032.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:VLB01000.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:VLB01002.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "form:VLB01030.FRM": {
+  "notes": "crates/figtree-forms lays the FRM out from spec/forms.json and renders text and SVG; every_extracted_form_lays_out_and_renders covers all 38 and checks the vendor name is gone",
+  "status": "built"
+ },
+ "list:general-journal-entries": {
+  "notes": "crates/figtree-app/src/journal_list.rs; layout help-derived until captured",
+  "status": "built"
+ },
+ "menu:File/New Company...": {
+  "notes": "opens the nine-page wizard",
+  "status": "built"
+ },
+ "menu:Maintain/Budgets...": {
+  "notes": "crates/figtree-app/src/budgets.rs; the Maintain Budgets window opens from this item",
+  "status": "built"
+ },
+ "menu:Maintain/Company Information...": {
+  "notes": "crates/figtree-app/src/company_info.rs from capture p-259; name, methods on the company row, address and employer IDs in settings",
+  "status": "built"
+ },
+ "menu:Maintain/Employees/Sales Reps...": {
+  "notes": "crates/figtree-app/src/employee.rs from capture p-40; General and Pay Info tabs built, other tabs say so plainly",
+  "status": "built"
+ },
+ "menu:Maintain/Inventory Items...": {
+  "notes": "crates/figtree-app/src/inventory_item.rs from capture p-14; General tab built, other five tabs say plainly they are not built",
+  "status": "built"
+ },
+ "menu:Maintain/Item Prices...": {
+  "notes": "crates/figtree-app/src/item_prices.rs; refuses with the captured words when the company holds no items, otherwise lists the five price levels from item settings",
+  "status": "built"
+ },
+ "menu:Maintain/Job Costs": {
+  "notes": "crates/figtree-app/src/jobs.rs from capture p-43; jobs kept in settings as a list, replaced by code",
+  "status": "built"
+ },
+ "menu:Maintain/Sales Taxes...": {
+  "notes": "crates/figtree-app/src/sales_tax_wizard.rs from capture p-204; five choices, Back dead on page one, tax saved with its rate",
+  "status": "built"
+ },
+ "menu:Maintain/Users": {
+  "notes": "crates/figtree-app/src/users.rs; users kept in settings with an audit row, duplicate names refused",
+  "status": "built"
+ },
+ "menu:Maintain/Users/Change My Password...": {
+  "notes": "greyed in the reference, so it stays greyed; capture p-364",
+  "status": "built"
+ },
+ "menu:Maintain/Users/Set Up Security...": {
+  "notes": "opens User Security; capture p-364",
+  "status": "built"
+ },
+ "menu:Maintain/Users/User Login Manager...": {
+  "notes": "greyed in the reference, so it stays greyed; capture p-364",
+  "status": "built"
+ },
+ "menu:Reports & Forms/Forms/Crystal Report Designer...": {
+  "notes": "the reference starts its report designer; Figtree has no designer and deliberately does not substitute the chooser",
+  "status": "gap"
+ },
+ "menu:Reports & Forms/Forms/Sales Orders, Proposals, and Quotes...": {
+  "notes": "opens the Forms tab; the reference's own Form Type for orders has not been captured, so the list is unfiltered",
+  "status": "built"
+ },
+ "menu:Reports & Forms/Report Groups...": {
+  "notes": "opens Select a Report or Form on the Report Groups category, as capture p-273 shows",
+  "status": "built"
+ },
+ "menu:Tasks/Bills/Enter Bills...": {
+  "notes": "opens the purchases window; capture p-352",
+  "status": "built"
+ },
+ "menu:Tasks/Bills/Pay Bills...": {
+  "notes": "asks for a cash account then opens Payments; capture p-353",
+  "status": "built"
+ },
+ "menu:Tasks/Credit Memos...": {
+  "notes": "crates/figtree-app/src/credit_memo.rs from capture p-209; posts the mirror of an invoice (posting::ar_credit_memo, store post_credit_memo) and keeps the credit as a negative invoice on the customer",
+  "status": "built"
+ },
+ "menu:Tasks/Payroll Entry...": {
+  "notes": "refuses until the payroll wizard is saved, wording from capture p-260, then posts the pay run",
+  "status": "built"
+ },
+ "menu:Tasks/Proposals...": {
+  "notes": "crates/figtree-app/src/orders.rs (proposal) from captures p-213, p-210, p-211, p-212; saved as a document, no posting",
+  "status": "built"
+ },
+ "menu:Tasks/Purchase Orders...": {
+  "notes": "crates/figtree-app/src/orders.rs (purchase) from captures p-213, p-210, p-211, p-212; saved as a document, no posting",
+  "status": "built"
+ },
+ "menu:Tasks/Quotes...": {
+  "notes": "crates/figtree-app/src/orders.rs (quote) from captures p-213, p-210, p-211, p-212; saved as a document, no posting",
+  "status": "built"
+ },
+ "menu:Tasks/Sales Orders...": {
+  "notes": "crates/figtree-app/src/orders.rs (sales) from captures p-213, p-210, p-211, p-212; saved as a document, no posting",
+  "status": "built"
+ },
+ "menu:Tasks/Select for Deposit...": {
+  "notes": "crates/figtree-app/src/deposit.rs from capture p-208; the menu entry is greyed in the reference until a receipt exists, Figtree opens the window and lists what is waiting",
+  "status": "built"
+ },
+ "menu:Tasks/Vendor Credit Memos...": {
+  "notes": "crates/figtree-app/src/credit_memo.rs with vendor = true, from capture p-214; posts posting::ap_credit_memo",
+  "status": "built"
+ },
+ "menu:Tasks/Write Letters/Customer Letters...": {
+  "notes": "opens the Forms tab on its form type; capture p-355",
+  "status": "built"
+ },
+ "menu:Tasks/Write Letters/Employee Letters...": {
+  "notes": "opens the Forms tab on its form type; capture p-355",
+  "status": "built"
+ },
+ "menu:Tasks/Write Letters/Vendor Letters...": {
+  "notes": "opens the Forms tab on its form type; capture p-355",
+  "status": "built"
+ },
+ "payroll:sg-statutory-crosscheck": {
+  "notes": "crates/figtree-payroll/tests/crosscheck.rs compares 8 CPF, 6 SDL and 7 SHG synthetic cases against spec/goldens/payroll-sg-crosscheck.json; generated by tools/payroll/crosscheck.go running the SG Payroll Go statutory package",
+  "status": "built"
+ },
+ "report-category:Account Reconciliation": {
+  "notes": "capture p-179-select-report-account-reconciliation.png: the selector lists this category's reports; every report in it opens through crates/figtree-app/src/selector.rs",
+  "status": "built"
+ },
+ "report-category:Accounts Payable": {
+  "notes": "capture p-177-select-report-accounts-payable.png: the selector lists this category's reports; every report in it opens through crates/figtree-app/src/selector.rs",
+  "status": "built"
+ },
+ "report-category:Accounts Receivable": {
+  "notes": "capture p-176-select-report-accounts-receivable.png: the selector lists this category's reports; every report in it opens through crates/figtree-app/src/selector.rs",
+  "status": "built"
+ },
+ "report-category:Company Reports": {
+  "notes": "capture p-181-select-report-company-reports.png: the selector lists this category's reports; every report in it opens through crates/figtree-app/src/selector.rs",
+  "status": "built"
+ },
+ "report-category:Crystal Reports": {
+  "notes": "capture p-184-select-report-crystal-reports.png: the selector lists this category's reports; every report in it opens through crates/figtree-app/src/selector.rs",
+  "status": "built"
+ },
+ "report-category:Financial Statements": {
+  "notes": "capture p-126-select-report-financial-statements.png: the selector lists this category's reports; every report in it opens through crates/figtree-app/src/selector.rs",
+  "status": "built"
+ },
+ "report-category:General Ledger": {
+  "notes": "capture p-125-select-report-general-ledger.png: the selector lists this category's reports; every report in it opens through crates/figtree-app/src/selector.rs",
+  "status": "built"
+ },
+ "report-category:Inventory": {
+  "notes": "capture p-137-select-report-inventory.png: the selector lists this category's reports; every report in it opens through crates/figtree-app/src/selector.rs",
+  "status": "built"
+ },
+ "report-category:Job Reports": {
+  "notes": "capture p-178-select-report-job-reports.png: the selector lists this category's reports; every report in it opens through crates/figtree-app/src/selector.rs",
+  "status": "built"
+ },
+ "report-category:Payroll": {
+  "notes": "capture p-175-select-report-payroll.png: the selector lists this category's reports; every report in it opens through crates/figtree-app/src/selector.rs",
+  "status": "built"
+ },
+ "report-category:Report Groups": {
+  "notes": "capture p-186-select-report-report-groups.png: the selector lists this category's reports; every report in it opens through crates/figtree-app/src/selector.rs",
+  "status": "built"
+ },
+ "report-category:Time/Expense Reports": {
+  "notes": "capture p-180-select-report-time-expense.png: the selector lists this category's reports; every report in it opens through crates/figtree-app/src/selector.rs",
+  "status": "built"
+ },
+ "report:Account Reconciliation/Account Reconciliation": {
+  "notes": "the window itself (p-519): statement date, ending balance, cleared lines and the unreconciled difference. OK keeps the reconciliation per account and refuses an unbalanced one with 'The reconciliation is not in balance.' Declared gap: the selector lists a report of that name with no capture, so Display answers that it is not built yet.",
+  "status": "built"
+ },
+ "report:Account Reconciliation/Account Register": {
+  "notes": "figtree_reports::lists::cash_account_register driven by lib.rs cash_register_rows (capture p-206 window)",
+  "status": "built"
+ },
+ "report:Account Reconciliation/Bank Deposit Report": {
+  "notes": "capture p-521: deposit ticket, ticket date, receipt date, reference, description and amount, with the total deposit, read from the saved deposit tickets.",
+  "status": "built"
+ },
+ "report:Account Reconciliation/Deposits in Transit": {
+  "notes": "capture p-522: uncleared deposits with both amount columns and the total.",
+  "status": "built"
+ },
+ "report:Account Reconciliation/Other Outstanding Items": {
+  "notes": "capture p-523: uncleared lines that are neither checks nor deposits, with the running balance.",
+  "status": "built"
+ },
+ "report:Account Reconciliation/Outstanding Checks": {
+  "notes": "capture p-524: uncleared checks with the total, on the account line the reference prints.",
+  "status": "built"
+ },
+ "report:Accounts Payable/1099 Vendor Report": {
+  "notes": "capture p-449: vendor, 1099 type, box and description, date, transaction and amount, with whether the reporting limit was met. A vendor with no 1099 type is left out, as the reference does; the box fields print blank until they are stored on the vendor; declared.",
+  "status": "built"
+ },
+ "report:Accounts Payable/Aged Payables": {
+  "notes": "window opens from the company's own documents; golden in spec/goldens",
+  "status": "built"
+ },
+ "report:Accounts Payable/Cash Disbursements Journal": {
+  "notes": "spec/goldens/cash-disbursements-journal.json; empty report prints the reference sentence",
+  "status": "built"
+ },
+ "report:Accounts Payable/Cash Requirements": {
+  "notes": "spec/goldens/cash-requirements.json; figtree_reports::lists::cash_requirements",
+  "status": "built"
+ },
+ "report:Accounts Payable/Check Register": {
+  "notes": "options window built in modify_report.rs from p-223: date range, sort Date, five filters, stored under report.filters.check-register",
+  "status": "built"
+ },
+ "report:Accounts Payable/Electronic Payment Register": {
+  "notes": "capture p-454: Check Number, Send By, Pay On, Payee, Cash Account, Amount and Check Status with the period line, the captured filter sentence and \"This report contains no data.\" Rows come from the setting ap.electronic_payments; electronic payment transmission is switched off as a service (p-187), so nothing fills it (declared).",
+  "status": "built"
+ },
+ "report:Accounts Payable/Items Purchased from Vendors": {
+  "notes": "capture p-455: vendor, item, quantity and amount per line, with the report totals. Invoice and bill lines are stored with the document (schema v7).",
+  "status": "built"
+ },
+ "report:Accounts Payable/Purchase Journal": {
+  "notes": "spec/goldens/purchase-journal.json; options window built in modify_report.rs from p-225 with the captured starting filters",
+  "status": "built"
+ },
+ "report:Accounts Payable/Purchase Order Journal": {
+  "notes": "capture p-457: each ordered line against its account, with the PO number, description and both amount columns, balanced by the payable and ordered by date.",
+  "status": "built"
+ },
+ "report:Accounts Payable/Purchase Order Register": {
+  "notes": "capture p-458: PO number, date, good-thru date, vendor and amount from the saved purchase orders.",
+  "status": "built"
+ },
+ "report:Accounts Payable/Purchase Order Report": {
+  "notes": "capture p-459: PO number, date, vendor, state, item line, quantity ordered, received and remaining. Received stays zero until receipts against a PO are recorded; declared.",
+  "status": "built"
+ },
+ "report:Accounts Payable/Vendor Ledgers": {
+  "notes": "window opens from the company's own documents; golden in spec/goldens",
+  "status": "built"
+ },
+ "report:Accounts Payable/Vendor List": {
+  "notes": "spec/goldens/vendor-list.json; figtree_reports::lists::vendor_list",
+  "status": "built"
+ },
+ "report:Accounts Payable/Vendor Management Detail": {
+  "notes": "capture p-494: vendor, current balance, invoice, terms, due date, net to pay and the days column, with the report total.",
+  "status": "built"
+ },
+ "report:Accounts Payable/Vendor Master File List": {
+  "notes": "party_list from lists.rs; layout help-derived, columns and filter line recorded in spec/goldens/master-file-lists.json",
+  "status": "built"
+ },
+ "report:Accounts Payable/Vendor Transaction History": {
+  "notes": "capture p-496: the same layout for vendor bills.",
+  "status": "built"
+ },
+ "report:Accounts Receivable/Aged Receivables": {
+  "notes": "spec/goldens/aged-receivables-with-invoice.json; aged_report_detail with stacked party headers",
+  "status": "built"
+ },
+ "report:Accounts Receivable/Cash Receipts Journal": {
+  "notes": "spec/goldens/cash-receipts-journal.json; Transaction Ref heading; needs receipt data to fill",
+  "status": "built"
+ },
+ "report:Accounts Receivable/Contact List": {
+  "notes": "party_list from lists.rs; layout help-derived, columns and filter line recorded in spec/goldens/master-file-lists.json",
+  "status": "built"
+ },
+ "report:Accounts Receivable/Customer Ledgers": {
+  "notes": "spec/goldens/customer-ledgers-with-invoice.json; type code SJ for sales invoices",
+  "status": "built"
+ },
+ "report:Accounts Receivable/Customer List": {
+  "notes": "spec/goldens/customer-list.json; party_list with the customers-only filter",
+  "status": "built"
+ },
+ "report:Accounts Receivable/Customer Management Detail": {
+  "notes": "capture p-437: customer, credit limit, current balance, invoice, due date, amount remaining and 'Unpaid' in the days column, with the report total.",
+  "status": "built"
+ },
+ "report:Accounts Receivable/Customer Master File List": {
+  "notes": "party_list from lists.rs; layout help-derived, columns and filter line recorded in spec/goldens/master-file-lists.json",
+  "status": "built"
+ },
+ "report:Accounts Receivable/Customer Sales History": {
+  "notes": "capture p-439: sales per customer with cost of sales, gross profit and gross margin, and the report totals. Cost of sales prints zero until item costing is carried on the invoice lines; declared.",
+  "status": "built"
+ },
+ "report:Accounts Receivable/Customer Transaction History": {
+  "notes": "capture p-440: party, invoice number, transaction, transaction number, date, amount, a sub total per party and the report total.",
+  "status": "built"
+ },
+ "report:Accounts Receivable/Invoice Register": {
+  "notes": "spec/goldens/invoice-register.json; footer is Total not Report Total",
+  "status": "built"
+ },
+ "report:Accounts Receivable/Items Sold to Customers": {
+  "notes": "capture p-442: customer, item, quantity, amount, cost of sales, gross profit and margin, with the report totals. Cost of sales now rides on each invoice line from the item's last unit cost.",
+  "status": "built"
+ },
+ "report:Accounts Receivable/Picklist Report": {
+  "notes": "capture p-443: ship via, item, quantity on order, unit of measure, quantity to ship, order number and location. Location prints blank until bins are stored; declared.",
+  "status": "built"
+ },
+ "report:Accounts Receivable/Proposal Register": {
+  "notes": "capture p-444: proposal number, date, complete-by date, status, accepted, customer and amount from the saved proposals.",
+  "status": "built"
+ },
+ "report:Accounts Receivable/Proposal Report": {
+  "notes": "capture p-445: proposal number, state, accepted, dates, customer, item line, proposal amount, previously billed amount and remaining. Previously billed stays zero until proposals are billed; declared.",
+  "status": "built"
+ },
+ "report:Accounts Receivable/Prospect List": {
+  "notes": "party_list from lists.rs; layout help-derived, columns and filter line recorded in spec/goldens/master-file-lists.json",
+  "status": "built"
+ },
+ "report:Accounts Receivable/Quote Register": {
+  "notes": "capture p-447: quote number, date, good-thru date, name and amount from the saved quotes; the captured empty message.",
+  "status": "built"
+ },
+ "report:Accounts Receivable/Sales Backorder Report": {
+  "notes": "capture p-448: ship via, item, order number, quantity on order, quantity on hand and quantity on purchase orders. The last stays zero until purchase orders are linked to sales orders; declared.",
+  "status": "built"
+ },
+ "report:Company Reports/Audit Trail Report": {
+  "notes": "figtree_reports::audit_trail from capture p-48, fed by the store's audit_rows; date and time come from the audit stamp",
+  "status": "built"
+ },
+ "report:Company Reports/Find Transactions Report": {
+  "notes": "capture p-525: Date, Type, Reference, ID, Name and Amount for every transaction in the period, with the filters the Find Transactions window sends. Built in crates/figtree-app/src/lib.rs.",
+  "status": "built"
+ },
+ "report:Company/Find Transactions Report": {
+  "notes": "capture p-525: the transactions a search found, by date, with type, reference and amount and the total. ID and Name print blank because journals carry neither on the header yet; declared.",
+  "status": "built"
+ },
+ "report:Crystal Reports/Aged Payables v2008": {
+  "notes": "blocked in the reference build (p-531); Figtree answers with the captured refusal.",
+  "status": "built"
+ },
+ "report:Crystal Reports/Aged Receivables v2008": {
+  "notes": "capture p-531: the reference answers a Crystal 2008 report with the captured security refusal, and ours prints the same words instead of running a Crystal engine (selectors.rs CRYSTAL_SECURITY_REFUSAL).",
+  "status": "built"
+ },
+ "report:Crystal Reports/Customer Balance Graph v2008": {
+  "notes": "capture p-531: the reference answers a Crystal 2008 report with the captured security refusal, and ours prints the same words instead of running a Crystal engine (selectors.rs CRYSTAL_SECURITY_REFUSAL).",
+  "status": "built"
+ },
+ "report:Crystal Reports/Customer Detail List v2008": {
+  "notes": "capture p-531: the reference answers a Crystal 2008 report with the captured security refusal, and ours prints the same words instead of running a Crystal engine (selectors.rs CRYSTAL_SECURITY_REFUSAL).",
+  "status": "built"
+ },
+ "report:Crystal Reports/Customer Sales by Item v2008": {
+  "notes": "capture p-531: the reference answers a Crystal 2008 report with the captured security refusal, and ours prints the same words instead of running a Crystal engine (selectors.rs CRYSTAL_SECURITY_REFUSAL).",
+  "status": "built"
+ },
+ "report:Crystal Reports/Customer Sales by Month v2008": {
+  "notes": "capture p-531: the reference answers a Crystal 2008 report with the captured security refusal, and ours prints the same words instead of running a Crystal engine (selectors.rs CRYSTAL_SECURITY_REFUSAL).",
+  "status": "built"
+ },
+ "report:Crystal Reports/Inventory Labels v2008": {
+  "notes": "capture p-531: the reference answers a Crystal 2008 report with the captured security refusal, and ours prints the same words instead of running a Crystal engine (selectors.rs CRYSTAL_SECURITY_REFUSAL).",
+  "status": "built"
+ },
+ "report:Crystal Reports/Items Sold by Month v2008": {
+  "notes": "capture p-531: the reference answers a Crystal 2008 report with the captured security refusal, and ours prints the same words instead of running a Crystal engine (selectors.rs CRYSTAL_SECURITY_REFUSAL).",
+  "status": "built"
+ },
+ "report:Crystal Reports/Purchases by Unit Price v2008": {
+  "notes": "capture p-531: the reference answers a Crystal 2008 report with the captured security refusal, and ours prints the same words instead of running a Crystal engine (selectors.rs CRYSTAL_SECURITY_REFUSAL).",
+  "status": "built"
+ },
+ "report:Crystal Reports/Vendor Balance Graph v2008": {
+  "notes": "capture p-531: the reference answers a Crystal 2008 report with the captured security refusal, and ours prints the same words instead of running a Crystal engine (selectors.rs CRYSTAL_SECURITY_REFUSAL).",
+  "status": "built"
+ },
+ "report:Crystal Reports/Vendor Detail List v2008": {
+  "notes": "capture p-531: the reference answers a Crystal 2008 report with the captured security refusal, and ours prints the same words instead of running a Crystal engine (selectors.rs CRYSTAL_SECURITY_REFUSAL).",
+  "status": "built"
+ },
+ "report:Crystal Reports/Void Check Register v2008": {
+  "notes": "capture p-531: the reference answers a Crystal 2008 report with the captured security refusal, and ours prints the same words instead of running a Crystal engine (selectors.rs CRYSTAL_SECURITY_REFUSAL).",
+  "status": "built"
+ },
+ "report:Financial Statements/<Standard> Balance Sheet": {
+  "notes": "Printed from the chart and the posted journal; figures checked against the captured statement in crates/figtree-reports/tests.",
+  "status": "built"
+ },
+ "report:Financial Statements/<Standard> Balance Sheet/Budg.": {
+  "notes": "Printed from the chart and the posted journal; figures checked against the captured statement in crates/figtree-reports/tests.",
+  "status": "built"
+ },
+ "report:Financial Statements/<Standard> Cash Flow": {
+  "notes": "capture p-420: operating adjustments per current account, investing, financing, net change and the closing cash summary; figures reproduce the capture to the cent on a matching set of books (fixture_golden.rs).",
+  "status": "built"
+ },
+ "report:Financial Statements/<Standard> GL Account Summary": {
+  "notes": "Printed from the chart and the posted journal; figures checked against the captured statement in crates/figtree-reports/tests.",
+  "status": "built"
+ },
+ "report:Financial Statements/<Standard> Income - 12 Period": {
+  "notes": "capture p-421: twelve period columns, revenues, cost of sales, expenses, totals; row-level heading/source captured. Values calculated from each period's posted journal.",
+  "status": "built"
+ },
+ "report:Financial Statements/<Standard> Income 2 yrs": {
+  "notes": "capture p-526: current month and year to date, this year beside last year; four money columns.",
+  "status": "built"
+ },
+ "report:Financial Statements/<Standard> Income Stmnt": {
+  "notes": "Printed from the chart and the posted journal; figures checked against the captured statement in crates/figtree-reports/tests.",
+  "status": "built"
+ },
+ "report:Financial Statements/<Standard> Income/2 Budget-Per": {
+  "notes": "capture p-527: current month actual, budget 1 and budget 2 with a variance for each. Figtree keeps one budget set, so budget 2 prints the same figures as budget 1.",
+  "status": "built"
+ },
+ "report:Financial Statements/<Standard> Income/2 Budget-YTD": {
+  "notes": "capture p-528: same five columns on a year-to-date basis.",
+  "status": "built"
+ },
+ "report:Financial Statements/<Standard> Income/Budget": {
+  "notes": "Printed from the chart and the posted journal; figures checked against the captured statement in crates/figtree-reports/tests.",
+  "status": "built"
+ },
+ "report:Financial Statements/<Standard> Income/Budget-Per": {
+  "notes": "capture p-529: current month actual and budget, variance amount and percent, last year, change and percent change.",
+  "status": "built"
+ },
+ "report:Financial Statements/<Standard> Income/Budget-YTD": {
+  "notes": "Printed from the chart and the posted journal; figures checked against the captured statement in crates/figtree-reports/tests.",
+  "status": "built"
+ },
+ "report:Financial Statements/<Standard> Income/Earnings": {
+  "notes": "captures p-424/p-425: income statement followed by beginning retained earnings, adjustments, dividends and ending retained earnings. Combined header is 'Statement of Income and Retained Earnings'.",
+  "status": "built"
+ },
+ "report:Financial Statements/<Standard> Retained Earnings": {
+  "notes": "capture p-423: beginning retained earnings, adjustments, net income, subtotal, dividends, ending retained earnings. Captured synthetic fixture values reproduced to the cent.",
+  "status": "built"
+ },
+ "report:Financial Statements/<Standard> Stmnt Changes": {
+  "notes": "Printed from the chart and the posted journal; figures checked against the captured statement in crates/figtree-reports/tests.",
+  "status": "built"
+ },
+ "report:General Ledger/Account Variance": {
+  "notes": "capture p-427: one line per period end with actual, budget, over amount and over percent, and a sub total for each account.",
+  "status": "built"
+ },
+ "report:General Ledger/Account Variance-Dual Budgets": {
+  "notes": "capture p-428: the same rows with a second budget and its own over amount and percent. Figtree keeps one budget set, so budget 2 repeats budget 1.",
+  "status": "built"
+ },
+ "report:General Ledger/Budget": {
+  "notes": "capture p-429: one column per period end, income statement accounts, 'Budget Name:' line and the reference's 'This report contains no data.' when nothing is budgeted.",
+  "status": "built"
+ },
+ "report:General Ledger/Cash Account Register": {
+  "notes": "spec/goldens/cash-account-register.json",
+  "status": "built"
+ },
+ "report:General Ledger/Chart of Accounts": {
+  "notes": "spec/goldens/chart-of-accounts.json; reference account-type wording in kind_label",
+  "status": "built"
+ },
+ "report:General Ledger/General Journal": {
+  "notes": "figtree_reports::journal_report with the general journal's own headings; rows from lib.rs general_journal_rows",
+  "status": "built"
+ },
+ "report:General Ledger/General Ledger": {
+  "notes": "spec/goldens/general-ledger-with-data.json; per-account beginning/ending balance structure still to fold into general_ledger",
+  "status": "built"
+ },
+ "report:General Ledger/General Ledger Trial Balance": {
+  "notes": "spec/goldens/trial-balance.json reproduced to the cent; test in tests/report_selector.rs",
+  "status": "built"
+ },
+ "report:General Ledger/Transaction Detail Report": {
+  "notes": "capture p-431: one line per posted transaction with date, type, reference, name and amount; the captured empty message when nothing is posted in the range.",
+  "status": "built"
+ },
+ "report:General Ledger/Working Trial Balance": {
+  "notes": "capture p-430: balance sheet accounts with last year, current balance, debit and credit adjustments, ending balance and reference; filter sentence above the table.",
+  "status": "built"
+ },
+ "report:Inventory/Assemblies Adjustment Journal": {
+  "notes": "capture p-478: Date, GL Acct ID, Reference, Line Description, Debit, Credit, Action and Assembly Qty per journal line, the Detail Format filter sentence and \"This report contains no data.\" when nothing is posted. A Build posts one journal: assembly inventory debited with the components' cost, each component's GL Inventory account credited; Unbuild swaps the sides. Stock moves as item moves in the same save.",
+  "status": "built"
+ },
+ "report:Inventory/Assembly List": {
+  "notes": "capture p-479: one row per component with Assembly ID, description, Component ID, description and Qty Needed; empty prints \"This report contains no data.\" Read from the bill of materials kept with each item (capture p-541).",
+  "status": "built"
+ },
+ "report:Inventory/Bill of Materials Report": {
+  "notes": "capture p-480: Qty Needed, Qty on Hand and Est Cost per component, \"As of\" line and the Detail Format filter sentence. Est Cost = component last unit cost x qty needed (declared).",
+  "status": "built"
+ },
+ "report:Inventory/Buyer Report": {
+  "notes": "capture p-481: item, description, buyer ID and the preferred vendor, with the no-data message.",
+  "status": "built"
+ },
+ "report:Inventory/Component Use List": {
+  "notes": "capture p-482: Component ID over its description, the Assembly ID over its description, and Qty Required; order by Component ID.",
+  "status": "built"
+ },
+ "report:Inventory/Cost of Goods Sold Journal": {
+  "notes": "capture p-483: the cost side of each sale by date, with the item's cost of sales account, invoice reference, quantity and the debit and credit columns, with the total. Cost comes from each invoice line's stored item cost.",
+  "status": "built"
+ },
+ "report:Inventory/Inventory Adjustment Journal": {
+  "notes": "capture p-484: each posted adjustment by date with its account, reference, quantity, line description and both amounts. Adjustments are now kept when the window posts, so the journal reads the real records.",
+  "status": "built"
+ },
+ "report:Inventory/Inventory Profitability Report": {
+  "notes": "capture p-485: per item units sold, sales, cost, gross profit and margin, and the item's share of total sales, with the report totals. Cost comes from each invoice line's stored item cost; a line whose item has no last unit cost carries zero; declared.",
+  "status": "built"
+ },
+ "report:Inventory/Inventory Reorder Worksheet": {
+  "notes": "capture p-486: every stock item below its minimum, with preferred vendor, quantities and the quantity to order. Quantity on order and sales backorders print zero until purchase order receipts and sales backorders are carried against items; declared.",
+  "status": "built"
+ },
+ "report:Inventory/Inventory Stock Status Report": {
+  "notes": "capture p-487: item, class, stocking UM, quantity on hand, minimum stock, reorder quantity and location, with the no-data message. Minimum and reorder quantity are now saved by Maintain Inventory Items.",
+  "status": "built"
+ },
+ "report:Inventory/Inventory Unit Activity Report": {
+  "notes": "capture p-488: beginning quantity, units sold, units purchased, adjustment and assembly quantities, and the quantity on hand. Adjustment and assembly movements stay zero until those windows store their own history.",
+  "status": "built"
+ },
+ "report:Inventory/Inventory Valuation Report": {
+  "notes": "capture p-489: item, description, stocking unit, cost method, quantity on hand, item value, average cost and share of the whole stock value; the captured empty message.",
+  "status": "built"
+ },
+ "report:Inventory/Item Costing Report": {
+  "notes": "capture p-490: receipts and issues per item with quantity, item cost, actual cost and remaining quantity. Assembly and adjustment columns are not printed yet because those movements are not stored.",
+  "status": "built"
+ },
+ "report:Inventory/Item List": {
+  "notes": "text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json",
+  "status": "built"
+ },
+ "report:Inventory/Item Master List": {
+  "notes": "text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json",
+  "status": "built"
+ },
+ "report:Inventory/Item Price List": {
+  "notes": "capture p-493: item, tax type and commission, stocking unit, the ten price levels stacked as printed, and quantity on hand. Only price level 1 can be typed in Maintain Inventory Items today; levels 2 to 10 print zero; declared.",
+  "status": "built"
+ },
+ "report:Inventory/Physical Inventory List": {
+  "notes": "capture p-494: Item ID, Item Description, Stocking UM, Location, Count and By with the captured filter sentence and \"This report contains no data.\" Counts come from the setting inventory.counts; no count window fills it yet (declared).",
+  "status": "built"
+ },
+ "report:Inventory/Serial Number History Report": {
+  "notes": "capture p-495: Item ID over its description, Serial Number, Serial Number Status, Item Cost, Transaction, Transaction Reference Number and Transaction Date; empty prints the captured notice. Rows come from the setting inventory.serial_history; no serial window fills it (the reference greys its tabs too).",
+  "status": "built"
+ },
+ "report:Inventory/Shipment Register": {
+  "notes": "capture p-496: Shipment No., Shipped Date, Shipment Status, Ship To Name, Total and Shipping Only Total; the reference prints no empty notice and neither does this. Rows come from the setting inventory.shipments; the reference's own Shipments menu answers \"no longer available\" (p-334).",
+  "status": "built"
+ },
+ "report:Job Reports/Cost Code List": {
+  "notes": "capture p-507: cost code, description, cost type and active flag.",
+  "status": "built"
+ },
+ "report:Job Reports/Estimated Job Expenses": {
+  "notes": "capture p-508: Est./Act./Diff. expense units and Est./Act./Diff. expense columns; empty prints the captured notice. Rows come from job.estimates (declared).",
+  "status": "built"
+ },
+ "report:Job Reports/Estimated Job Revenue": {
+  "notes": "capture p-509: Phase ID, Cost Code ID, Est./Act./Diff. Revenue; empty prints the captured notice. Rows come from job.estimates (declared).",
+  "status": "built"
+ },
+ "report:Job Reports/Job Costs by Type": {
+  "notes": "capture p-510: job, cost type, estimated and actual units and expenses with the difference. Estimated figures print zero because the job record does not hold estimates yet, and the actual lands on one line per job; declared.",
+  "status": "built"
+ },
+ "report:Job Reports/Job Estimates": {
+  "notes": "capture p-511: Job ID over description over customer, Phase ID, Cost Code ID, Est. Exp. Units and Est. Expenses, with the captured filter sentence and \"This report contains no data.\" Rows come from the setting job.estimates; no estimate window fills it yet (declared).",
+  "status": "built"
+ },
+ "report:Job Reports/Job Ledger": {
+  "notes": "capture p-512: one line per posted journal row tagged with a job, debit, credit and net, with the column totals. Phase and cost code print blank for the same reason; declared.",
+  "status": "built"
+ },
+ "report:Job Reports/Job List": {
+  "notes": "capture p-513: job, description, starting and ending dates, customer, PO number and percent complete, with the no-data message.",
+  "status": "built"
+ },
+ "report:Job Reports/Job Master File List": {
+  "notes": "capture p-514: every stored job field in the reference's stacked columns, with the no-data message.",
+  "status": "built"
+ },
+ "report:Job Reports/Job Profitability Report": {
+  "notes": "capture p-515: revenue and expense per job with profit and margin. Revenue is read from income accounts tagged with the job; phase and cost code print blank; declared.",
+  "status": "built"
+ },
+ "report:Job Reports/Job Register": {
+  "notes": "capture p-516: job, description and customer over phase, cost code, GL account, progress and the amount, with totals. Journal rows carry the job but not its phase or cost code yet, so those print blank; declared.",
+  "status": "built"
+ },
+ "report:Job Reports/Phase List": {
+  "notes": "capture p-517: phase, description, cost type, whether it uses cost codes, and active flag.",
+  "status": "built"
+ },
+ "report:Job Reports/Unbilled Job Expense": {
+  "notes": "capture p-518: cost rows tagged with a job that no invoice has billed, with the journal, reference, date and description. The activity column prints blank until time tickets carry the job; declared.",
+  "status": "built"
+ },
+ "report:Payroll/Current Earnings Report": {
+  "notes": "capture p-465: employee, masked identifier, date and reference, amount, gross, then the statutory columns (Singapore's in place of the US taxes).",
+  "status": "built"
+ },
+ "report:Payroll/Employee Compensation Report": {
+  "notes": "capture p-466: heading and the reference's 'This report contains no data.' Figtree keeps no raise history, so the report is always empty; declared limitation.",
+  "status": "built"
+ },
+ "report:Payroll/Employee List": {
+  "notes": "text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json",
+  "status": "built"
+ },
+ "report:Payroll/Exception Report": {
+  "notes": "capture p-468: heading and the empty message. Singapore statutory rates come from the stored tables, so the reference's US withholding exceptions do not arise; declared.",
+  "status": "built"
+ },
+ "report:Payroll/Payroll Check Register": {
+  "notes": "capture p-469: reference, date, employee and amount per check, with the captured empty message.",
+  "status": "built"
+ },
+ "report:Payroll/Payroll Journal": {
+  "notes": "capture p-408: four columns (Date with the employee under it, GL Acct ID, Reference, Amount as DR/CR), filter line 'Report order is by Check Date', 'This report contains no data.' when empty. Each employee's check posts its own journal (capture p-405/p-406 show one check's entry and its job distribution), so the journal prints one check's lines at a time. Declared difference: a pay run through our Payroll Entry posts per employee but still shares one reference.",
+  "status": "built"
+ },
+ "report:Payroll/Payroll Register": {
+  "notes": "capture p-471: employee block, pay type, hours, pay amount, amount, gross, then the statutory columns. Figtree prints CPF employee, CPF employer, SDL, SHG employee and net pay in the reference's US tax columns, per the Singapore payroll rule.",
+  "status": "built"
+ },
+ "report:Payroll/Payroll Tax Report": {
+  "notes": "capture p-472 and p-474: until a tax is chosen in the report's options, the window answers with 'No tax was selected for the report.' in the reference's own words. Printing a chosen tax is still open because Singapore has no US tax codes to carry; declared.",
+  "status": "built"
+ },
+ "report:Payroll/Quarterly Earnings Report": {
+  "notes": "capture p-473: the earnings layout over the current quarter; Singapore statutory columns in place of the US taxes.",
+  "status": "built"
+ },
+ "report:Payroll/Tax Liability Report": {
+  "notes": "capture p-475 keeps the frame: per employee, then the liability totals beneath. Payroll here is Singapore's, so the US 940/941, social security and Medicare slots carry CPF, SDL and SHG employee and employer figures with the totals. The masked identity column prints blank because the employee record holds no NRIC; declared.",
+  "status": "built"
+ },
+ "report:Payroll/Vacation and Sick Time Report": {
+  "notes": "capture p-476: heading and the empty message. Leave accrual is not stored yet, so the report is empty; declared limitation.",
+  "status": "built"
+ },
+ "report:Payroll/Yearly Earnings Report": {
+  "notes": "capture p-477: the same layout on a year-to-date basis.",
+  "status": "built"
+ },
+ "report:Time/Expense Reports/Aged Tickets": {
+  "notes": "capture p-497: tickets aged into 0-30, 31-60, 61-90 and over 90 days by billing amount, with the totals columns.",
+  "status": "built"
+ },
+ "report:Time/Expense Reports/Employee Time": {
+  "notes": "capture p-498: employee, billing status, unit duration and billing amount, summarised by billing status.",
+  "status": "built"
+ },
+ "report:Time/Expense Reports/Expense Ticket Register": {
+  "notes": "capture p-499: expense tickets only, by ticket number, with the no-data message.",
+  "status": "built"
+ },
+ "report:Time/Expense Reports/Payroll Time Sheet": {
+  "notes": "capture p-500: employee, pay method and frequency, ticket, PR-used flag, unit duration and total.",
+  "status": "built"
+ },
+ "report:Time/Expense Reports/Reimbursable Employee Expense": {
+  "notes": "capture p-501: reimbursable tickets by employee, with the AR-used flag, customer, item, billing amount and total.",
+  "status": "built"
+ },
+ "report:Time/Expense Reports/Ticket Listing by Customer": {
+  "notes": "capture p-502: customer, item and billing amount, summarised by item.",
+  "status": "built"
+ },
+ "report:Time/Expense Reports/Tickets Recorded By": {
+  "notes": "capture p-503: who recorded each ticket, with employee or vendor, ticket date, type, item and amount.",
+  "status": "built"
+ },
+ "report:Time/Expense Reports/Tickets Used in Invoicing": {
+  "notes": "capture p-504: only tickets applied to an invoice, with the invoice number; the invoice number is not carried on the ticket yet, so it prints blank until invoicing links back.",
+  "status": "built"
+ },
+ "report:Time/Expense Reports/Tickets by Item ID": {
+  "notes": "capture p-505: item, ticket number and date, recorder, unit duration, billing amount and total billing.",
+  "status": "built"
+ },
+ "report:Time/Expense Reports/Time Ticket Register": {
+  "notes": "capture p-506: time tickets only, by ticket number, with the no-data message.",
+  "status": "built"
+ },
+ "screen:customer-defaults": {
+  "notes": "window built from the capture with the same tabs and starting values; see spec/behaviour/observed.json",
+  "status": "built"
+ },
+ "screen:select-report-or-form-reports": {
+  "notes": "crates/figtree-app/src/selector.rs; category order from spec/reports.json category_order",
+  "status": "built"
+ },
+ "screen:startup": {
+  "notes": "crates/figtree-app/src/lib.rs from captures p-361 and p-362",
+  "status": "built"
+ },
+ "screen:vendor-defaults": {
+  "notes": "window built from the capture with the same tabs and starting values; see spec/behaviour/observed.json",
+  "status": "built"
+ },
+ "sppeachw.dll:139": {
+  "notes": "Payments window built in crates/figtree-app/src/settlement.rs; posts a payment and applies the oldest bill",
+  "status": "built"
+ },
+ "sppeachw.dll:140": {
+  "notes": "Receipts window built in crates/figtree-app/src/settlement.rs from capture p-258; posts a receipt and applies the oldest invoice",
+  "status": "built"
+ },
+ "view:daily-register": {
+  "notes": "crates/figtree-reports/src/daily.rs behind the window in crates/figtree-app/src/lib.rs, from capture p-308",
+  "status": "built"
+ },
+ "view:internal-accounting-review": {
+  "notes": "crates/figtree-reports/src/review.rs behind the window in crates/figtree-app/src/lib.rs, from captures p-305 to p-307; seven of the fifteen checks are built and the rest are listed in spec/goldens/internal-accounting-review.json",
+  "status": "built"
+ },
+ "view:time-tickets-list": {
+  "notes": "crates/figtree-app/src/time_expense.rs from capture p-319; the Expense Tickets List shares it",
+  "status": "built"
+ }
 }
