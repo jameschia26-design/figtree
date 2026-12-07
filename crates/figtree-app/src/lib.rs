@@ -5500,7 +5500,10 @@ impl Shell {
             self.open_screen("Payments");
             return;
         }
-        if plain.eq_ignore_ascii_case("Restore") {
+        if plain.eq_ignore_ascii_case("Restore") || plain == "Restore Archive" {
+            // The reference's Restore Archive is a file picker for a *.ptb
+            // backup (capture p-366), so it opens the same wizard as Restore.
+
             if self.windows.iter().any(|w| w.title == "Restore" && w.open) {
                 return;
             }

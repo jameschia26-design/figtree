@@ -1,0 +1,34 @@
+{
+ "id": "restore-archive",
+ "window": "Restore Archive",
+ "source": "capture p-366-restore-archive.png",
+ "status": "built",
+ "captured": {
+  "title": "Restore Archive",
+  "kind": "a Windows file-open dialog",
+  "fields": [
+   "Look in:",
+   "File name:",
+   "Files of type: Peachtree Backup (*.ptb)"
+  ],
+  "buttons": [
+   "Open",
+   "Cancel",
+   "Help"
+  ],
+  "folder_contents": [
+   "Archives",
+   "LETTERS"
+  ],
+  "backup_shown": "fixture.ptb (the synthetic fixture)"
+ },
+ "built_here": [
+  "File > Restore Archive opens the backup picker (the Restore window)"
+ ],
+ "gaps": [
+  "the reference uses the system file dialog; Figtree uses its own Restore window, which lists and reads *.ptb backups"
+ ],
+ "help_derived": [
+  "the Restore window's own layout was captured earlier; this menu entry only routes to it"
+ ]
+}
