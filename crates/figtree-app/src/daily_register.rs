@@ -32,7 +32,7 @@ impl DailyRegister {
         let (year, month) = db
             .info()
             .map(|info| (info.current_year, info.current_month))
-            .unwrap_or((day.year, day.month as u8));
+            .unwrap_or((day.year, day.month));
         let entries = db.journals().unwrap_or_default();
         let mut register = figtree_reports::daily::daily_register(day, (year, month), &entries);
         let rows = std::mem::take(&mut register.rows);
