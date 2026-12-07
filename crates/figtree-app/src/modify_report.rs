@@ -39,6 +39,7 @@ pub enum Kind {
     ChartOfAccounts,
     GeneralLedger,
     CheckRegister,
+    PurchaseJournal,
 }
 
 impl Kind {
@@ -49,6 +50,7 @@ impl Kind {
             Self::ChartOfAccounts => "Modify Report - Chart of Accounts",
             Self::GeneralLedger => "Modify Report - General Ledger",
             Self::CheckRegister => "Modify Report - Check Register",
+            Self::PurchaseJournal => "Modify Report - Purchase Journal",
         }
     }
 
@@ -64,6 +66,15 @@ impl Kind {
                 "Source",
                 "Printed",
                 "Cust., Vend., or Emp. ID",
+            ],
+            Self::PurchaseJournal => &[
+                "AP Account ID",
+                "Invoice/CM Number",
+                "Vendor ID",
+                "Vendor Type",
+                "Credit Memos",
+                "1099 Type",
+                "GL Account ID",
             ],
         }
     }
@@ -92,12 +103,43 @@ impl Kind {
                 "Printed",
                 "Cust., Vend., or Emp. ID",
             ],
+            Self::PurchaseJournal => &[
+                "AP Account ID",
+                "Invoice/CM Number",
+                "Vendor ID",
+                "Vendor Type",
+                "Credit Memos",
+                "1099 Type",
+                "GL Account ID",
+            ],
         }
     }
 
     /// The GL reports print "As of"; the journal registers print From and To.
     pub fn shows_range(self) -> bool {
-        self == Self::CheckRegister
+        matches!(self, Self::CheckRegister | Self::PurchaseJournal)
+    }
+
+    /// The settings key each window's filters live under.
+    pub fn filter_key(self) -> &'static str {
+        match self {
+            Self::TrialBalance | Self::ChartOfAccounts | Self::GeneralLedger => "report.filters.gl",
+            Self::CheckRegister => "report.filters.check-register",
+            Self::PurchaseJournal => "report.filters.purchase-journal",
+        }
+    }
+
+    /// The reference opens this window with these filters already set.
+    pub fn starting_filters(self) -> &'static [(&'static str, &'static str)] {
+        match self {
+            Self::PurchaseJournal => &[("Credit Memos", "Yes"), ("Include Drop Shipments", "Yes")],
+            _ => &[],
+        }
+    }
+
+    /// Only the purchase journal carries the shorten-description tick.
+    pub fn shows_shorten(self) -> bool {
+        self == Self::PurchaseJournal
     }
 
     pub fn shows_zero_amounts(self) -> bool {
@@ -114,6 +156,8 @@ impl Kind {
             Some(Self::TrialBalance)
         } else if name.contains("Chart of Accounts") {
             Some(Self::ChartOfAccounts)
+        } else if name.contains("Purchase Journal") {
+            Some(Self::PurchaseJournal)
         } else if name.contains("Check Register") {
             Some(Self::CheckRegister)
         } else if name.contains("General Ledger") && !name.contains("Summary") {
@@ -139,6 +183,7 @@ pub struct ModifyReport {
     pub to: String,
     pub chosen_filter: usize,
     pub filters: Vec<(String, String)>,
+    pub shorten_description: bool,
     #[serde(skip)]
     pub filter_value: String,
     #[serde(skip)]
@@ -160,7 +205,12 @@ impl ModifyReport {
             zero_amounts: false,
             summarise: false,
             chosen_filter: 0,
-            filters: Vec::new(),
+            shorten_description: false,
+            filters: kind
+                .starting_filters()
+                .iter()
+                .map(|(name, value)| (name.to_string(), value.to_string()))
+                .collect(),
             filter_value: String::new(),
             ok_requested: false,
         }

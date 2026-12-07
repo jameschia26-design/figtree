@@ -4818,6 +4818,9 @@ impl Shell {
             let _ = self.db.set_setting("report.gl.zero_amounts", value);
             let _ = self.db.set_setting("report.gl.as_of", &window.as_of_date);
         }
+        if let Ok(json) = serde_json::to_string(&window.filters) {
+            let _ = self.db.set_setting(window.kind.filter_key(), &json);
+        }
         if let Some(window) = self.windows.get_mut(index) {
             window.open = false;
         }
@@ -4862,6 +4865,17 @@ impl Shell {
             window.open = false;
         }
         self.status.message = format!("{} options saved", side.title());
+    }
+
+    /// The filters currently set in the open Modify Report, for tests.
+    pub fn modify_filters_for_test(&self) -> Vec<(String, String)> {
+        self.windows
+            .iter()
+            .find_map(|window| match &window.body {
+                Body::ModifyReport(options) => Some(options.filters.clone()),
+                _ => None,
+            })
+            .unwrap_or_default()
     }
 
     /// Adds a filter to the open Modify Report, for tests.
@@ -6958,7 +6972,7 @@ impl Shell {
                 };
                 let filters: Vec<(String, String)> = self
                     .db
-                    .setting("report.gl.filters")
+                    .setting("report.filters.gl")
                     .ok()
                     .flatten()
                     .and_then(|text| serde_json::from_str(&text).ok())

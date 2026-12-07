@@ -116,3 +116,20 @@ fn an_account_filter_leaves_the_other_accounts_out() {
         "another account slipped through: {text}"
     );
 }
+
+#[test]
+fn the_purchase_journal_window_opens_with_the_captured_defaults() {
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("Accounts Payable"));
+    shell.select_report_for_test("Accounts Payable", "Purchase Journal");
+    shell.press_selector_options_for_test();
+    let filters = shell.modify_filters_for_test();
+    assert!(filters.contains(&("Credit Memos".to_string(), "Yes".to_string())));
+    assert!(filters.contains(&("Include Drop Shipments".to_string(), "Yes".to_string())));
+    shell.add_modify_filter_for_test("Vendor ID", "VEND-01");
+    shell.press_modify_options_ok_for_test();
+    let stored = shell
+        .setting_for_test("report.filters.purchase-journal")
+        .unwrap_or_default();
+    assert!(stored.contains("VEND-01"), "{stored}");
+}

@@ -67,6 +67,10 @@
   "notes": "crates/figtree-app/src/notice.rs from capture p-326; OK hands over to crates/figtree-app/src/payroll_setup.rs",
   "status": "built"
  },
+ "dialog:purchase-journal-options": {
+  "notes": "crates/figtree-app/src/modify_report.rs Kind::PurchaseJournal from capture p-225",
+  "status": "built"
+ },
  "dialog:report-options": {
   "notes": "crates/figtree-app/src/report_options.rs from capture p-127; per-report option sets are gaps",
   "status": "built"

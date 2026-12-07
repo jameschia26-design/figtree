@@ -1,0 +1,54 @@
+{
+ "id": "modify-report-purchase-journal",
+ "window": "Modify Report - Purchase Journal",
+ "source": "capture p-225-purchase-journal-options.png",
+ "status": "built",
+ "captured": {
+  "title": "Modify Report - Purchase Journal",
+  "dates": [
+   "Date: This Period",
+   "From: Dec 1, 2026",
+   "To: Dec 31, 2026"
+  ],
+  "sort": "Date",
+  "sorting_and_summary": [
+   "Sort by: Date",
+   "Summarize report"
+  ],
+  "filters": [
+   "AP Account ID",
+   "Invoice/CM Number",
+   "Vendor ID",
+   "Vendor Type",
+   "Credit Memos",
+   "1099 Type",
+   "GL Account ID"
+  ],
+  "ticks": [
+   "Shorten description"
+  ],
+  "filters_on_report": [
+   "Credit Memos = Yes",
+   "Include Drop Shipments = Yes"
+  ],
+  "buttons": [
+   "OK",
+   "Cancel",
+   "Help",
+   "Clear All Filters"
+  ],
+  "other_options": [
+   "Columns",
+   "Fonts"
+  ]
+ },
+ "built_here": [
+  "the window with the captured range, filter names, starting filters and shorten-description tick",
+  "OK stores the filters under the purchase journal's own key"
+ ],
+ "gaps": [
+  "Include Drop Shipments is a starting filter the list does not offer",
+  "the journal output is the shared one",
+  "Columns and Fonts open nothing"
+ ]
+}
