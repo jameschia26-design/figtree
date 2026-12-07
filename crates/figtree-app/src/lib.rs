@@ -3,6 +3,7 @@
 //! Menu labels and structure come from `spec/menus/app.json`, screen tasks from
 //! `spec/screens/*.json`, list columns from `spec/views.json` and window layout
 //! from `spec/dialogs.json`. Nothing here is hand-written where a spec exists.
+pub mod about;
 pub mod action_items;
 pub mod assemblies;
 pub mod budgets;
@@ -247,6 +248,7 @@ enum Body {
     Phases(Box<job_costs::PhasesWindow>),
     PayrollFormulas(Box<payroll_formulas::FormulasWindow>),
     InternetSetup(Box<internet_setup::InternetSetup>),
+    About,
     CostCodes(Box<job_costs::CostCodesWindow>),
 }
 
@@ -443,6 +445,8 @@ impl ListState {
 }
 
 pub struct Shell {
+    /// Set when File > Exit is chosen; the window loop stops on it.
+    pub exit_requested: bool,
     /// A defaults window's unsaved state, kept so a test can drive it.
     pending_defaults: Option<party_defaults::CustomerDefaults>,
     catalogue: selector::ReportCatalogue,
@@ -465,6 +469,7 @@ impl Default for Shell {
         );
         let info = db.info().expect("company row");
         Self {
+            exit_requested: false,
             pending_defaults: None,
             catalogue: selector::ReportCatalogue::from_json(
                 &std::fs::read_to_string(spec_path("spec/reports.json")).unwrap_or_default(),
@@ -857,6 +862,7 @@ impl Shell {
                     Body::Phases(window) => job_costs::draw_phases(ui, window),
                     Body::PayrollFormulas(window) => payroll_formulas::draw_formulas(ui, window),
                     Body::InternetSetup(setup) => internet_setup::draw_setup(ui, setup),
+                    Body::About => about::draw_about(ui),
                     Body::CostCodes(window) => job_costs::draw_cost_codes(ui, window),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
@@ -2948,6 +2954,11 @@ impl Shell {
     }
 
     /// The notice text on the open window, if any, for tests.
+    /// One stored setting, for tests.
+    pub fn setting_for_test(&self, key: &str) -> Option<String> {
+        self.db.setting(key).ok().flatten()
+    }
+
     /// True when the open notice carries the "do not show again" tick.
     pub fn notice_has_tick_for_test(&self) -> bool {
         self.windows.iter().any(|window| match &window.body {
@@ -4726,6 +4737,49 @@ impl Shell {
                 });
             }
             self.status.message = format!("{plain}: not available");
+            return;
+        }
+        if plain == "Exit" {
+            self.exit_requested = true;
+            return;
+        }
+        if plain == "Close All" {
+            for window in self.windows.iter_mut() {
+                if !draft_dirty(&window.body) {
+                    window.open = false;
+                }
+            }
+            self.status.message = "Close All".to_string();
+            return;
+        }
+        if plain == "Start with Last Opened Company" {
+            let current = self
+                .db
+                .setting("start.last_company")
+                .ok()
+                .flatten()
+                .map(|value| value == "1")
+                .unwrap_or(true);
+            let _ = self
+                .db
+                .set_setting("start.last_company", if current { "0" } else { "1" });
+            self.status.message = if current {
+                "Figtree will no longer start with the last opened company".to_string()
+            } else {
+                "Figtree will start with the last opened company".to_string()
+            };
+            return;
+        }
+        if plain.contains("About ") && plain.contains("Accounting") {
+            let title = "About Figtree Accounting".to_string();
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                self.windows.push(OpenWindow {
+                    title: title.clone(),
+                    body: Body::About,
+                    open: true,
+                });
+            }
+            self.status.message = title;
             return;
         }
         if plain == "Define Internet Connection" || plain == "Define Internet Connection..." {

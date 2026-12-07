@@ -1,0 +1,29 @@
+{
+ "source": "Help > About Figtree Accounting, captured from the offline reference",
+ "capture": "p-344-about.png",
+ "title": "About Figtree Accounting",
+ "rebranded_from": "About Peachtree Accounting",
+ "lines": [
+  "Figtree Accounting 2010 - Accountants' Edition",
+  "Copyright 2009 Figtree Software. All rights reserved",
+  "For more information about Figtree and its various products and services, contact your Figtree dealer.",
+  "PORTIONS OF THIS PROGRAM, related products and services, and associated documentation were developed by third parties and are hereby acknowledged. For a complete list of copyright and trademark notices, Click here.",
+  "Release: Figtree Accounting 2010 - Accountants' Edition",
+  "Build: 17.0.00.0724",
+  "Serial Number: <NOT REGISTERED>",
+  "Installed Tax Service: 20090402",
+  "Registered Tax Service: <NOT REGISTERED>",
+  "View the End-User License Agreement",
+  "WARNING: This program is protected by copyright law and international treaties. Unauthorized reproduction or distribution of this program, or any portion of it, may result in severe civil and criminal penalties and will be prosecuted to the maximum extent possible under the law. To review the complete license agreement, Click here."
+ ],
+ "removed": [
+  "the vendor name",
+  "the vendor web address",
+  "the vendor telephone number",
+  "the vendor logo bitmap and the decorative swashes"
+ ],
+ "buttons": [
+  "OK"
+ ],
+ "posting": "none"
+}

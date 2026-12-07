@@ -3,6 +3,14 @@
   "notes": "General Ledger Trial Balance with the fixture postings",
   "status": "captured"
  },
+ "dialog:about": {
+  "notes": "crates/figtree-app/src/about.rs from capture p-344; vendor name, web address and telephone removed",
+  "status": "built"
+ },
+ "dialog:help-menu": {
+  "notes": "capture p-343",
+  "status": "captured"
+ },
  "dialog:internet-connection-setup": {
   "notes": "crates/figtree-app/src/internet_setup.rs from capture p-342",
   "status": "built"
