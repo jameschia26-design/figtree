@@ -11,6 +11,10 @@
   "notes": "built: Modify Report - Cash Disbursements Journal, crates/figtree-app/src/modify_report.rs",
   "status": "captured"
  },
+ "cap:p-247-cash-receipts-journal-options.png": {
+  "notes": "built: Modify Report - Cash Receipts Journal, crates/figtree-app/src/modify_report.rs",
+  "status": "captured"
+ },
  "cap:p-253-trial-balance-with-data.png": {
   "notes": "General Ledger Trial Balance with the fixture postings",
   "status": "captured"

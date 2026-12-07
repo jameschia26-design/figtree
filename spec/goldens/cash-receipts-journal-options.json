@@ -1,0 +1,50 @@
+{
+ "id": "modify-report-cash-receipts-journal",
+ "window": "Modify Report - Cash Receipts Journal",
+ "source": "capture p-247-cash-receipts-journal-options.png",
+ "status": "built",
+ "captured": {
+  "title": "Modify Report - Cash Receipts Journal",
+  "dates": [
+   "Date: This Period",
+   "From: Dec 1, 2026",
+   "To: Dec 31, 2026"
+  ],
+  "sorting_and_summary": [
+   "Sort by: Check Date",
+   "Summarize report"
+  ],
+  "filters": [
+   "Cash Account ID",
+   "Reference Number",
+   "Customer ID",
+   "Customer Type",
+   "Payment Method",
+   "Approval Status",
+   "Customer Name"
+  ],
+  "ticks": [
+   "Shorten description"
+  ],
+  "filters_on_report": [],
+  "buttons": [
+   "OK",
+   "Cancel",
+   "Help",
+   "Clear All Filters"
+  ],
+  "other_options": [
+   "Columns",
+   "Fonts"
+  ]
+ },
+ "built_here": [
+  "the window with the captured range, filter names, shorten-description tick and Check Date sort",
+  "OK stores the filters under report.filters.cash-receipts"
+ ],
+ "gaps": [
+  "the filter list scrolls in the reference; the later names are not captured, so the seven shown here are all we copy",
+  "the journal output is the shared one",
+  "Columns and Fonts open nothing"
+ ]
+}

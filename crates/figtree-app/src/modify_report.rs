@@ -41,6 +41,7 @@ pub enum Kind {
     CheckRegister,
     PurchaseJournal,
     CashDisbursementsJournal,
+    CashReceiptsJournal,
 }
 
 impl Kind {
@@ -53,6 +54,7 @@ impl Kind {
             Self::CheckRegister => "Modify Report - Check Register",
             Self::PurchaseJournal => "Modify Report - Purchase Journal",
             Self::CashDisbursementsJournal => "Modify Report - Cash Disbursements Journal",
+            Self::CashReceiptsJournal => "Modify Report - Cash Receipts Journal",
         }
     }
 
@@ -62,31 +64,15 @@ impl Kind {
                 &["GL Account ID", "GL Account Description", "Account Type"]
             }
             Self::GeneralLedger => &["GL Account ID", "GL Account Description"],
-            Self::CheckRegister => &[
+            Self::CashReceiptsJournal => &[
+                "Check Date",
+                "Customer ID",
                 "Cash Account ID",
-                "Check Number",
-                "Source",
-                "Printed",
-                "Cust., Vend., or Emp. ID",
+                "Reference Number",
             ],
-            Self::PurchaseJournal => &[
-                "AP Account ID",
-                "Invoice/CM Number",
-                "Vendor ID",
-                "Vendor Type",
-                "Credit Memos",
-                "1099 Type",
-                "GL Account ID",
-            ],
-            Self::CashDisbursementsJournal => &[
-                "Cash Account ID",
-                "Check Number",
-                "Vendor ID",
-                "Vendor Name",
-                "Vendor Type",
-                "1099 Type",
-                "GL Account ID",
-            ],
+            Self::CheckRegister | Self::PurchaseJournal | Self::CashDisbursementsJournal => {
+                &["Date", "Check Number", "Cash Account ID"]
+            }
         }
     }
 
@@ -132,6 +118,15 @@ impl Kind {
                 "1099 Type",
                 "GL Account ID",
             ],
+            Self::CashReceiptsJournal => &[
+                "Cash Account ID",
+                "Reference Number",
+                "Customer ID",
+                "Customer Type",
+                "Payment Method",
+                "Approval Status",
+                "Customer Name",
+            ],
         }
     }
 
@@ -139,7 +134,10 @@ impl Kind {
     pub fn shows_range(self) -> bool {
         matches!(
             self,
-            Self::CheckRegister | Self::PurchaseJournal | Self::CashDisbursementsJournal
+            Self::CheckRegister
+                | Self::PurchaseJournal
+                | Self::CashDisbursementsJournal
+                | Self::CashReceiptsJournal
         )
     }
 
@@ -150,6 +148,7 @@ impl Kind {
             Self::CheckRegister => "report.filters.check-register",
             Self::PurchaseJournal => "report.filters.purchase-journal",
             Self::CashDisbursementsJournal => "report.filters.cash-disbursements",
+            Self::CashReceiptsJournal => "report.filters.cash-receipts",
         }
     }
 
@@ -163,7 +162,10 @@ impl Kind {
 
     /// Only the purchase journal carries the shorten-description tick.
     pub fn shows_shorten(self) -> bool {
-        matches!(self, Self::PurchaseJournal | Self::CashDisbursementsJournal)
+        matches!(
+            self,
+            Self::PurchaseJournal | Self::CashDisbursementsJournal | Self::CashReceiptsJournal
+        )
     }
 
     pub fn shows_zero_amounts(self) -> bool {
@@ -180,6 +182,8 @@ impl Kind {
             Some(Self::TrialBalance)
         } else if name.contains("Chart of Accounts") {
             Some(Self::ChartOfAccounts)
+        } else if name.contains("Cash Receipts Journal") {
+            Some(Self::CashReceiptsJournal)
         } else if name.contains("Cash Disbursements Journal") {
             Some(Self::CashDisbursementsJournal)
         } else if name.contains("Purchase Journal") {

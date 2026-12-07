@@ -4867,6 +4867,20 @@ impl Shell {
         self.status.message = format!("{} options saved", side.title());
     }
 
+    /// The chosen sort column in the open Modify Report, for tests.
+    pub fn modify_sort_for_test(&self) -> String {
+        self.windows
+            .iter()
+            .find_map(|window| match &window.body {
+                Body::ModifyReport(options) => {
+                    let list = options.kind.sort_choices();
+                    Some(list[options.sort.min(list.len() - 1)].to_string())
+                }
+                _ => None,
+            })
+            .unwrap_or_default()
+    }
+
     /// The filters currently set in the open Modify Report, for tests.
     pub fn modify_filters_for_test(&self) -> Vec<(String, String)> {
         self.windows

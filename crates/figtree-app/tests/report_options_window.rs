@@ -153,3 +153,19 @@ fn the_cash_disbursements_journal_opens_with_its_captured_filters() {
         "{title:?}"
     );
 }
+
+#[test]
+fn the_cash_receipts_journal_sorts_by_check_date() {
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("Accounts Receivable"));
+    shell.select_report_for_test("Accounts Receivable", "Cash Receipts Journal");
+    shell.press_selector_options_for_test();
+    let title = shell.window_titles();
+    assert!(
+        title
+            .iter()
+            .any(|t| t == "Modify Report - Cash Receipts Journal"),
+        "{title:?}"
+    );
+    assert_eq!(shell.modify_sort_for_test(), "Check Date");
+}
