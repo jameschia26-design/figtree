@@ -23,27 +23,35 @@ pub fn release_block() -> [&'static str; 5] {
 }
 
 pub fn draw_about(ui: &mut egui::Ui) {
-    ui.horizontal(|ui| {
-        ui.label("Figtree");
-        ui.separator();
-        ui.label("QUANTUM");
-    });
+    // The reference leads with its banner artwork (p-344); that is vendor
+    // imagery we do not copy, so the heading block starts straight away.
+    // The reference window is about 580 by 430 pixels; keep the paragraphs
+    // wrapping inside that width instead of stretching the window.
+    ui.set_max_width(430.0);
     ui.separator();
-    ui.label(HEADING);
-    ui.label(COPYRIGHT);
-    ui.label(INFO);
-    ui.label(THIRD_PARTY);
+    ui.label(egui::RichText::new(HEADING).strong());
+    ui.label(egui::RichText::new(COPYRIGHT).strong());
+    ui.add(egui::Label::new(INFO).wrap());
+    ui.add(egui::Label::new(THIRD_PARTY).wrap());
     ui.separator();
     for line in release_block() {
         ui.label(line);
     }
     ui.separator();
-    ui.label(LICENSE_LINK);
+    let _ = ui.link(LICENSE_LINK);
     ui.separator();
-    ui.label(WARNING);
-    if ui.button("OK").clicked() {
-        ui.close();
-    }
+    ui.horizontal_top(|ui| {
+        ui.allocate_ui_with_layout(
+            egui::vec2(330.0, 0.0),
+            egui::Layout::top_down(egui::Align::LEFT),
+            |ui| {
+                ui.add(egui::Label::new(WARNING).wrap());
+            },
+        );
+        if ui.button("OK").clicked() {
+            ui.close();
+        }
+    });
 }
 
 #[cfg(test)]

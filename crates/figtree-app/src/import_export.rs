@@ -188,38 +188,56 @@ pub fn import_csv(
 }
 
 pub fn draw_import_export(ui: &mut egui::Ui, window: &mut ImportExport) {
-    for label in TOOLBAR {
-        let _ = ui.button(label);
-    }
+    // The reference lays this out as two list boxes side by side with the
+    // description underneath (capture p-350).
+    ui.horizontal(|ui| {
+        for label in TOOLBAR {
+            let _ = ui.button(label);
+        }
+    });
+    let list = |ui: &mut egui::Ui, width: f32, salt: &str, rows: &[String], chosen: &mut usize| {
+        egui::Frame::group(ui.style()).show(ui, |ui| {
+            ui.set_min_size(egui::vec2(width, 150.0));
+            egui::ScrollArea::vertical()
+                .id_salt(salt)
+                .max_height(150.0)
+                .show(ui, |ui| {
+                    // A scroll area inherits its parent's layout, so ask for a
+                    // column explicitly.
+                    ui.vertical(|ui| {
+                        for (index, name) in rows.iter().enumerate() {
+                            if ui
+                                .selectable_label(*chosen == index, name.as_str())
+                                .clicked()
+                            {
+                                *chosen = index;
+                            }
+                        }
+                    });
+                });
+        });
+    };
+    ui.set_max_width(600.0);
     ui.horizontal_top(|ui| {
-        ui.group(|ui| {
-            for (index, module) in MODULES.iter().enumerate() {
-                if ui
-                    .selectable_label(window.module == index, *module)
-                    .clicked()
-                {
-                    window.module = index;
-                    window.template = 0;
-                }
-            }
-        });
-        ui.vertical(|ui| {
-            ui.group(|ui| {
-                ui.set_min_width(260.0);
-                for (index, (name, _)) in templates(window.module_name()).iter().enumerate() {
-                    if ui
-                        .selectable_label(window.template == index, *name)
-                        .clicked()
-                    {
-                        window.template = index;
-                    }
-                }
-            });
-            ui.group(|ui| {
-                ui.label("Description of Import/Export Template");
-                ui.label(window.description());
-            });
-        });
+        let modules: Vec<String> = MODULES.iter().map(|name| name.to_string()).collect();
+        let mut chosen = window.module;
+        list(ui, 170.0, "import-modules", &modules, &mut chosen);
+        if chosen != window.module {
+            window.module = chosen;
+            window.template = 0;
+        }
+        let names: Vec<String> = templates(window.module_name())
+            .iter()
+            .map(|(name, _)| name.to_string())
+            .collect();
+        let mut chosen = window.template;
+        list(ui, 250.0, "import-templates", &names, &mut chosen);
+        window.template = chosen.min(names.len().saturating_sub(1));
+    });
+    ui.group(|ui| {
+        ui.set_min_width(430.0);
+        ui.label("Description of Import/Export Template");
+        ui.label(window.description());
     });
     if let Some(message) = &window.message {
         ui.label(message.clone());
