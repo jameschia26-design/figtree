@@ -7848,7 +7848,7 @@ impl Shell {
             .as_ref()
             .map(|info| (info.current_year, info.current_month))
             .unwrap_or((2026, 12));
-        let (as_of_label, from_label, period_label, day) = report_dates(year, month);
+        let (as_of_label, _from_label, period_label, day) = report_dates(year, month);
         let (_, for_period, _, _) = report_dates(year, month);
         let as_of = as_of_label.as_str();
         let period = figtree_core::period::Period::new(year, month);
