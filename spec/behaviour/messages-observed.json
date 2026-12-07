@@ -1,53 +1,59 @@
 {
  "messages": [
   {
-   "text": "Invalid date",
    "kind": "error",
+   "note": "raised when the Date field holds text that is not a date",
    "source": "capture p-256-receipts-invalid-date.png",
-   "note": "raised when the Date field holds text that is not a date"
+   "text": "Invalid date"
   },
   {
-   "text": "Please select a cash account to use for this transaction.",
    "kind": "instruction",
+   "note": "Select a Cash Account dialog, opened by Receipts and by Payments before the entry window",
    "source": "capture p-255-select-a-cash-account-receipts.png",
-   "note": "Select a Cash Account dialog, opened by Receipts and by Payments before the entry window"
+   "text": "Please select a cash account to use for this transaction."
   },
   {
-   "text": "You have modified the current record and have not saved it.  Do you want to save this record first?",
    "kind": "question",
+   "note": "raised on Close or List while a maintain form holds edits; buttons Yes/No/Cancel",
    "source": "capture p-257-maintain-customer-unsaved-prompt.png",
-   "note": "raised on Close or List while a maintain form holds edits; buttons Yes/No/Cancel"
+   "text": "You have modified the current record and have not saved it.  Do you want to save this record first?"
   },
   {
-   "text": "This report contains no data.",
    "kind": "information",
+   "note": "printed centred in the body of every empty report",
    "source": "capture p-228-cash-disbursements-journal.png",
-   "note": "printed centred in the body of every empty report"
+   "text": "This report contains no data."
   },
   {
-   "text": "You cannot run payroll until you complete the Payroll Set Up Wizard. Click OK to continue setting up payroll.",
    "kind": "warning",
+   "note": "Pay Employees refuses to open and sends the user to the wizard",
    "source": "capture p-260-payroll-setup-refusal.png",
-   "note": "Pay Employees refuses to open and sends the user to the wizard"
+   "text": "You cannot run payroll until you complete the Payroll Set Up Wizard. Click OK to continue setting up payroll."
   },
   {
-   "text": "No items exist for this company.",
-   "kind": "information",
    "captures": [
     "p-201-item-prices-no-items.png",
     "p-50-item-prices-no-items.png"
    ],
-   "note": "shown instead of the Item Prices window when the company holds no items"
+   "kind": "information",
+   "note": "shown instead of the Item Prices window when the company holds no items",
+   "text": "No items exist for this company."
   },
   {
-   "text": "No tax was selected for the report.",
+   "context": "Select a Report or Form > Payroll > Payroll Tax Report, Display, with no tax chosen",
    "source": "p-474-pr-payroll-tax-report-no-tax-selected.png",
-   "context": "Select a Report or Form > Payroll > Payroll Tax Report, Display, with no tax chosen"
+   "text": "No tax was selected for the report."
   },
   {
-   "text": "Your security settings do not allow the action you are trying in this area. Click help for more information.",
+   "context": "Select a Report or Form > Crystal Reports > any v2008 report > Display",
    "source": "p-531-crystal-report-security-refusal.png",
-   "context": "Select a Report or Form > Crystal Reports > any v2008 report > Display"
+   "text": "Your security settings do not allow the action you are trying in this area. Click help for more information."
+  },
+  {
+   "kind": "error",
+   "note": "raised by Save on Maintain Inventory Items when Item Class is blank; buttons OK and Help",
+   "source": "capture p-534-item-class-required.png",
+   "text": "A valid Item Class must be selected before continuing."
   }
  ]
 }

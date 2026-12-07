@@ -12,14 +12,14 @@
    "gap": 0
   },
   "defaults": {
-   "proven": 192,
+   "proven": 218,
    "n/a": 1658,
-   "gap": 29
+   "gap": 3
   },
   "validation": {
-   "proven": 61,
+   "proven": 63,
    "n/a": 1779,
-   "gap": 39
+   "gap": 37
   },
   "keyboard": {
    "proven": 935,
@@ -45,7 +45,6 @@
    "id": "dlg:pawlegacy.dll:1025",
    "kind": "dialog",
    "missing": [
-    "defaults",
     "validation"
    ]
   },
@@ -67,7 +66,6 @@
    "id": "dlg:pawlegacy.dll:2437",
    "kind": "dialog",
    "missing": [
-    "defaults",
     "validation"
    ]
   },
@@ -75,7 +73,6 @@
    "id": "dlg:pawlegacy.dll:2439",
    "kind": "dialog",
    "missing": [
-    "defaults",
     "validation"
    ]
   },
@@ -90,7 +87,6 @@
    "id": "dlg:pawlegacy.dll:284",
    "kind": "dialog",
    "missing": [
-    "defaults",
     "validation"
    ]
   },
@@ -124,18 +120,9 @@
    ]
   },
   {
-   "id": "dlg:pawlegacy.dll:391",
-   "kind": "dialog",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
    "id": "dlg:pawlegacy.dll:410",
    "kind": "dialog",
    "missing": [
-    "defaults",
     "validation"
    ]
   },
@@ -143,7 +130,6 @@
    "id": "dlg:pawlegacy.dll:415",
    "kind": "dialog",
    "missing": [
-    "defaults",
     "validation"
    ]
   },
@@ -165,7 +151,6 @@
    "id": "dlg:pawlegacy.dll:419",
    "kind": "dialog",
    "missing": [
-    "defaults",
     "validation"
    ]
   },
@@ -173,7 +158,6 @@
    "id": "dlg:pawlegacy.dll:428",
    "kind": "dialog",
    "missing": [
-    "defaults",
     "validation"
    ]
   },
@@ -181,7 +165,6 @@
    "id": "dlg:pawlegacy.dll:430",
    "kind": "dialog",
    "missing": [
-    "defaults",
     "validation"
    ]
   },
@@ -189,7 +172,6 @@
    "id": "dlg:pawlegacy.dll:435",
    "kind": "dialog",
    "missing": [
-    "defaults",
     "validation"
    ]
   },
@@ -197,7 +179,6 @@
    "id": "dlg:pawlegacy.dll:667",
    "kind": "dialog",
    "missing": [
-    "defaults",
     "validation"
    ]
   },
@@ -235,7 +216,6 @@
    "id": "dlg:pawlegacy.dll:861",
    "kind": "dialog",
    "missing": [
-    "defaults",
     "validation"
    ]
   },
@@ -243,7 +223,6 @@
    "id": "dlg:sppeachw.dll:1025",
    "kind": "dialog",
    "missing": [
-    "defaults",
     "validation"
    ]
   },
@@ -265,7 +244,6 @@
    "id": "dlg:sppeachw.dll:2437",
    "kind": "dialog",
    "missing": [
-    "defaults",
     "validation"
    ]
   },
@@ -273,7 +251,6 @@
    "id": "dlg:sppeachw.dll:2439",
    "kind": "dialog",
    "missing": [
-    "defaults",
     "validation"
    ]
   },
@@ -288,7 +265,6 @@
    "id": "dlg:sppeachw.dll:284",
    "kind": "dialog",
    "missing": [
-    "defaults",
     "validation"
    ]
   },
@@ -322,18 +298,9 @@
    ]
   },
   {
-   "id": "dlg:sppeachw.dll:391",
-   "kind": "dialog",
-   "missing": [
-    "defaults",
-    "validation"
-   ]
-  },
-  {
    "id": "dlg:sppeachw.dll:410",
    "kind": "dialog",
    "missing": [
-    "defaults",
     "validation"
    ]
   },
@@ -341,7 +308,6 @@
    "id": "dlg:sppeachw.dll:415",
    "kind": "dialog",
    "missing": [
-    "defaults",
     "validation"
    ]
   },
@@ -349,7 +315,6 @@
    "id": "dlg:sppeachw.dll:419",
    "kind": "dialog",
    "missing": [
-    "defaults",
     "validation"
    ]
   },
@@ -357,7 +322,6 @@
    "id": "dlg:sppeachw.dll:428",
    "kind": "dialog",
    "missing": [
-    "defaults",
     "validation"
    ]
   },
@@ -365,7 +329,6 @@
    "id": "dlg:sppeachw.dll:430",
    "kind": "dialog",
    "missing": [
-    "defaults",
     "validation"
    ]
   },
@@ -373,7 +336,6 @@
    "id": "dlg:sppeachw.dll:435",
    "kind": "dialog",
    "missing": [
-    "defaults",
     "validation"
    ]
   },
@@ -381,7 +343,6 @@
    "id": "dlg:sppeachw.dll:667",
    "kind": "dialog",
    "missing": [
-    "defaults",
     "validation"
    ]
   },
@@ -396,7 +357,6 @@
    "id": "dlg:sppeachw.dll:861",
    "kind": "dialog",
    "missing": [
-    "defaults",
     "validation"
    ]
   }
@@ -1278,15 +1238,15 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-202-inventory-items-window-open.png"
+     "p-360-open-company.png"
     ],
     "tab_order": [
      "proven",
      "8 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-360-open-company.png"
     ],
     "validation": [
      "gap",
@@ -2995,8 +2955,8 @@
      "2 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-358-archive-company.png"
     ],
     "validation": [
      "gap",
@@ -3055,8 +3015,8 @@
      "6 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-365-open-archived-company.png"
     ],
     "validation": [
      "gap",
@@ -3858,15 +3818,15 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-202-inventory-items-window-open.png"
+     "p-360-open-company.png"
     ],
     "tab_order": [
      "proven",
      "10 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-360-open-company.png"
     ],
     "validation": [
      "gap",
@@ -5118,19 +5078,19 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-202-inventory-items-window-open.png"
+     "p-532-maintain-item-defaults.png"
     ],
     "tab_order": [
      "proven",
      "79 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-532-maintain-item-defaults.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-532-maintain-item-defaults.png"
     ],
     "keyboard": [
      "proven",
@@ -5395,8 +5355,8 @@
      "13 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-270-select-for-payment.png"
     ],
     "validation": [
      "gap",
@@ -5515,8 +5475,8 @@
      "20 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-34-action-items.png"
     ],
     "validation": [
      "gap",
@@ -5538,7 +5498,7 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-197-vendor-defaults-terms.png"
+     "p-200-vendor-defaults-1099.png"
     ],
     "tab_order": [
      "proven",
@@ -5546,7 +5506,7 @@
     ],
     "defaults": [
      "proven",
-     "p-197..p-200 vendor defaults"
+     "p-200-vendor-defaults-1099.png"
     ],
     "validation": [
      "gap",
@@ -5568,7 +5528,7 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-192-customer-defaults-terms.png"
+     "p-535-customer-defaults-terms.png"
     ],
     "tab_order": [
      "proven",
@@ -5576,7 +5536,7 @@
     ],
     "defaults": [
      "proven",
-     "p-192..p-196 customer defaults"
+     "p-535-customer-defaults-terms.png"
     ],
     "validation": [
      "gap",
@@ -5598,15 +5558,15 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-192-customer-defaults-terms.png"
+     "p-287-job-defaults.png"
     ],
     "tab_order": [
      "proven",
      "26 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-287-job-defaults.png"
     ],
     "validation": [
      "gap",
@@ -5845,8 +5805,8 @@
      "9 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-350-select-import-export.png"
     ],
     "validation": [
      "gap",
@@ -5905,8 +5865,8 @@
      "9 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-350-select-import-export.png"
     ],
     "validation": [
      "gap",
@@ -6018,15 +5978,15 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-202-inventory-items-window-open.png"
+     "p-360-open-company.png"
     ],
     "tab_order": [
      "proven",
      "7 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-360-open-company.png"
     ],
     "validation": [
      "gap",
@@ -10195,8 +10155,8 @@
      "4 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-346-data-verification.png"
     ],
     "validation": [
      "gap",
@@ -11365,8 +11325,8 @@
      "5 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-261-find-transactions.png"
     ],
     "validation": [
      "gap",
@@ -11838,15 +11798,15 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-202-inventory-items-window-open.png"
+     "p-360-open-company.png"
     ],
     "tab_order": [
      "proven",
      "8 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-360-open-company.png"
     ],
     "validation": [
      "gap",
@@ -13555,8 +13515,8 @@
      "2 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-358-archive-company.png"
     ],
     "validation": [
      "gap",
@@ -13615,8 +13575,8 @@
      "6 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-365-open-archived-company.png"
     ],
     "validation": [
      "gap",
@@ -14418,15 +14378,15 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-202-inventory-items-window-open.png"
+     "p-360-open-company.png"
     ],
     "tab_order": [
      "proven",
      "10 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-360-open-company.png"
     ],
     "validation": [
      "gap",
@@ -15678,19 +15638,19 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-202-inventory-items-window-open.png"
+     "p-532-maintain-item-defaults.png"
     ],
     "tab_order": [
      "proven",
      "79 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-532-maintain-item-defaults.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "proven",
+     "p-532-maintain-item-defaults.png"
     ],
     "keyboard": [
      "proven",
@@ -15955,8 +15915,8 @@
      "13 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-270-select-for-payment.png"
     ],
     "validation": [
      "gap",
@@ -16075,8 +16035,8 @@
      "20 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-34-action-items.png"
     ],
     "validation": [
      "gap",
@@ -16158,15 +16118,15 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-192-customer-defaults-terms.png"
+     "p-287-job-defaults.png"
     ],
     "tab_order": [
      "proven",
      "26 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-287-job-defaults.png"
     ],
     "validation": [
      "gap",
@@ -16405,8 +16365,8 @@
      "9 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-350-select-import-export.png"
     ],
     "validation": [
      "gap",
@@ -16465,8 +16425,8 @@
      "9 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-350-select-import-export.png"
     ],
     "validation": [
      "gap",
@@ -16578,15 +16538,15 @@
    "evidence": {
     "screenshot": [
      "proven",
-     "p-202-inventory-items-window-open.png"
+     "p-360-open-company.png"
     ],
     "tab_order": [
      "proven",
      "7 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-360-open-company.png"
     ],
     "validation": [
      "gap",
@@ -20755,8 +20715,8 @@
      "4 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-346-data-verification.png"
     ],
     "validation": [
      "gap",
@@ -21925,8 +21885,8 @@
      "5 controls in ring"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-261-find-transactions.png"
     ],
     "validation": [
      "gap",
