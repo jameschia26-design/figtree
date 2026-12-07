@@ -1,0 +1,124 @@
+{
+ "source": "File > New Company, captured page by page from the offline reference",
+ "captures": [
+  "p-96-new-company-name.png",
+  "p-97-new-company-info.png",
+  "p-98-new-company-accounting.png",
+  "p-99-new-company-business-type.png",
+  "p-100-new-company-periods.png",
+  "p-101-new-company-fiscal.png",
+  "p-102-new-company-chart.png",
+  "p-103-new-company-year.png",
+  "p-104-new-company-finish.png"
+ ],
+ "pages": [
+  "Choice of Figtree Company",
+  "Company Information",
+  "Setup",
+  "Business Type",
+  "Accounting Method",
+  "Posting Method",
+  "Accounting Periods",
+  "Fiscal Year",
+  "Finish"
+ ],
+ "page1": {
+  "heading": "Choose a Figtree product",
+  "intro": "You can create a company that is compatible with any Figtree product.",
+  "label": "Choose a Figtree product:",
+  "default": "Figtree Quantum Accounting 2010"
+ },
+ "page2": {
+  "heading": "Enter your company information",
+  "required": "Company Name",
+  "fields": [
+   "Company Name",
+   "Address Line 1",
+   "Address Line 2",
+   "City, State, Zip",
+   "Country",
+   "Telephone",
+   "Fax",
+   "Business Type",
+   "Federal Employer ID",
+   "State Employer ID",
+   "St. Unemployment ID",
+   "Web Site",
+   "E-mail"
+  ],
+  "note": "Note: You can edit this information after your company is created."
+ },
+ "page3": {
+  "heading": "Select a method to create your company",
+  "methods": [
+   "Use a sample business type that closely matches your company (Most companies choose this)",
+   "Copy settings from an existing Figtree Accounting company",
+   "Convert a company from another accounting program",
+   "Build your own chart of accounts (Designed for accountants and advanced users only)",
+   "Consolidate existing Figtree Accounting companies"
+  ]
+ },
+ "page4": {
+  "heading": "Select a business type",
+  "simplified": [
+   "Construction Company",
+   "Distribution Company",
+   "Manufacturing Company",
+   "Retail Company",
+   "Service Company"
+  ],
+  "chart_numbers": [
+   "1010",
+   "1020",
+   "1100",
+   "1150",
+   "1200",
+   "1400",
+   "1500",
+   "1900"
+  ],
+  "note": "Note: You can edit accounts after your company is created."
+ },
+ "page5": {
+  "heading": "Choose an accounting method",
+  "default": "Accrual",
+  "note": "Note: This cannot be changed after your company is created."
+ },
+ "page6": {
+  "heading": "Choose a posting method",
+  "default": "Real Time",
+  "note": "Note: You can change the posting method at any time on the Maintain Company Information screen."
+ },
+ "page7": {
+  "heading": "Choose an accounting period structure",
+  "default": "12 monthly accounting periods per year"
+ },
+ "page8": {
+  "heading": "Choose the first period of your fiscal year",
+  "defaults": {
+   "month": "January",
+   "year": "2026"
+  },
+  "note": "Note: This cannot be changed after your company is created."
+ },
+ "page9": {
+  "heading": "You are ready to create your company",
+  "buttons": [
+   "< Back",
+   "Finish",
+   "Cancel",
+   "Help"
+  ]
+ },
+ "help_derived": [
+  "the refusal sentence when the company name is empty",
+  "the four Detailed types"
+ ],
+ "gaps": [
+  "the charts that belong to the other business types; every new company gets the eight accounts the captured page lists",
+  "copying settings from another company",
+  "converting from another program",
+  "consolidating companies"
+ ],
+ "posting": "the new company is created with the chosen fiscal year, month, accounting method and posting method"
+}

@@ -44,6 +44,7 @@ pub mod global_options;
 pub mod inventory_defaults;
 pub mod job_defaults;
 pub mod memorized;
+pub mod new_company;
 pub mod notice;
 pub mod payroll_setup;
 pub mod purge_wizard;
@@ -261,6 +262,7 @@ enum Body {
     AutoBackup(Box<auto_backup::AutoBackup>),
     JournalList(Box<journal_list::JournalList>),
     Archive(Box<archive::ArchiveWindow>),
+    NewCompany(Box<new_company::NewCompany>),
     CostCodes(Box<job_costs::CostCodesWindow>),
 }
 
@@ -883,6 +885,7 @@ impl Shell {
                     Body::AutoBackup(window) => auto_backup::draw_auto_backup(ui, window),
                     Body::JournalList(list) => journal_list::draw_journal_list(ui, list),
                     Body::Archive(window) => archive::draw_archive(ui, window),
+                    Body::NewCompany(wizard) => new_company::draw_new_company(ui, wizard),
                     Body::CostCodes(window) => job_costs::draw_cost_codes(ui, window),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
@@ -1716,6 +1719,13 @@ impl Shell {
             Body::GlDefaults(defaults) => defaults.save_requested,
             _ => false,
         });
+        let create_company = self.windows.iter().position(|window| match &window.body {
+            Body::NewCompany(wizard) => wizard.create_requested,
+            _ => false,
+        });
+        if let Some(index) = create_company {
+            self.create_company(index);
+        }
         let archive_requested = self.windows.iter().position(|window| match &window.body {
             Body::Archive(window) => window.archive_requested,
             _ => false,
@@ -2360,6 +2370,43 @@ impl Shell {
             Body::PayrollFormulas(window) => window.message.clone().unwrap_or_default(),
             _ => "no window".to_string(),
         }
+    }
+
+    /// Finishes the New Company wizard: a fresh company, its starter chart and
+    /// the wishes the wizard collected, in one step.
+    pub fn create_company(&mut self, index: usize) {
+        let Body::NewCompany(wizard) = &mut self.windows[index].body else {
+            return;
+        };
+        wizard.create_requested = false;
+        let name = wizard.name.trim().to_string();
+        let periods = wizard.period_settings();
+        let accrual = wizard.accounting == 0;
+        let realtime = wizard.posting == 0;
+        let mut db = match figtree_store::CompanyDb::open_memory() {
+            Ok(db) => db,
+            Err(error) => {
+                wizard.message = Some(error.to_string());
+                return;
+            }
+        };
+        if let Err(error) = db.create_company(&name, &periods, accrual, realtime) {
+            wizard.message = Some(error.to_string());
+            return;
+        }
+        for (number, description, kind) in new_company::starter_chart() {
+            let account = figtree_core::account::Chart::new_account(number, description, kind);
+            if let Err(error) = db.add_account(&account) {
+                self.windows[index].body = Body::NewCompany(Box::new(new_company::NewCompany {
+                    message: Some(error.to_string()),
+                    ..new_company::NewCompany::default()
+                }));
+                return;
+            }
+        }
+        self.db = db;
+        self.windows[index].open = false;
+        self.status.message = format!("{name} created");
     }
 
     /// Saves the payroll formula window, reporting any refusal on it.
@@ -3128,6 +3175,62 @@ impl Shell {
             }
             _ => None,
         })
+    }
+
+    /// Presses Next on the open New Company wizard, for tests.
+    pub fn new_company_next_for_test(&mut self) -> Result<(), String> {
+        if let Some(window) = self
+            .windows
+            .iter_mut()
+            .find(|window| matches!(&window.body, Body::NewCompany(_)))
+        {
+            if let Body::NewCompany(wizard) = &mut window.body {
+                let outcome = wizard.next();
+                window.title = wizard.title();
+                return outcome;
+            }
+        }
+        Err("no wizard".to_string())
+    }
+
+    /// Types the company name into the open wizard, for tests.
+    pub fn set_new_company_name_for_test(&mut self, name: &str) {
+        if let Some(window) = self
+            .windows
+            .iter_mut()
+            .find(|window| matches!(&window.body, Body::NewCompany(_)))
+        {
+            if let Body::NewCompany(wizard) = &mut window.body {
+                wizard.name = name.to_string();
+            }
+        }
+    }
+
+    /// Presses Finish on the open New Company wizard, for tests.
+    pub fn finish_new_company_for_test(&mut self) {
+        let index = self
+            .windows
+            .iter()
+            .position(|window| matches!(&window.body, Body::NewCompany(_)));
+        if let Some(index) = index {
+            if let Body::NewCompany(wizard) = &mut self.windows[index].body {
+                wizard.create_requested = true;
+            }
+            self.create_company(index);
+        }
+    }
+
+    /// The open company's name, for tests.
+    pub fn company_name_for_test(&self) -> String {
+        self.db.company_name().unwrap_or_default()
+    }
+
+    /// How many accounts the open company has, for tests.
+    pub fn chart_size_for_test(&self) -> usize {
+        self.db
+            .chart()
+            .map(|chart| chart.accounts().len())
+            .unwrap_or(0)
     }
 
     /// The archive name the open window is offering, for tests.
@@ -4976,6 +5079,18 @@ impl Shell {
                 self.windows.push(OpenWindow {
                     title: title.clone(),
                     body: Body::ImportExport(Box::default()),
+                    open: true,
+                });
+            }
+            self.status.message = title;
+            return;
+        }
+        if plain == "New Company" || plain == "New Company..." {
+            let title = "Create a New Company - Choice of Figtree Company".to_string();
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                self.windows.push(OpenWindow {
+                    title: title.clone(),
+                    body: Body::NewCompany(Box::default()),
                     open: true,
                 });
             }

@@ -39,6 +39,10 @@
   "notes": "crates/figtree-app/src/job_costs.rs from capture p-328",
   "status": "built"
  },
+ "dialog:new-company-wizard": {
+  "notes": "crates/figtree-app/src/new_company.rs from captures p-96 to p-104",
+  "status": "built"
+ },
  "dialog:outlook-sync": {
   "notes": "crates/figtree-app/src/notice.rs from capture p-357",
   "status": "built"
@@ -637,6 +641,10 @@
  },
  "list:general-journal-entries": {
   "notes": "crates/figtree-app/src/journal_list.rs; layout help-derived until captured",
+  "status": "built"
+ },
+ "menu:File/New Company...": {
+  "notes": "opens the nine-page wizard",
   "status": "built"
  },
  "menu:Maintain/Budgets...": {
