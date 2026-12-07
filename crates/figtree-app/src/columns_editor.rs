@@ -13,6 +13,28 @@ pub const ORDER: &str = "Order Columns";
 pub const MOVE_UP: &str = "Move Up";
 pub const MOVE_DOWN: &str = "Move Down";
 pub const BUTTONS: [&str; 5] = ["OK", "Cancel", "Apply", "Filters", "Help"];
+pub const STYLE_LABEL: &str = "Style:";
+pub const STYLE_OPTIONS: [&str; 1] = ["<Standard> Professional"];
+pub const FONT_HEADINGS: [&str; 3] = ["Show", "Section", "Font Detail"];
+/// The sections the Fonts tab lists, with the font each opens with (p-410).
+pub const FONT_SECTIONS: [(&str, &str, bool); 8] = [
+    (
+        "Report Print Date",
+        "Arial, 8pt, Bold, Black, Western",
+        false,
+    ),
+    ("Company Name", "Arial, 12pt, Bold, Black, Western", true),
+    ("Title 1", "Arial, 11pt, Bold, Black, Western", true),
+    ("Title 2", "Arial, 11pt, Bold, Black, Western", true),
+    ("Filter Settings", "Arial, 9pt, Bold, Black, Western", true),
+    ("Field Titles", "Arial, 9pt, Bold, Black, Western", true),
+    ("Report Data", "Arial, 9pt, Black, Western", true),
+    ("Report Totals", "Arial, 9pt, Bold, Black, Western", true),
+];
+pub const TITLE1_LABEL: &str = "Title 1 Report Label:";
+pub const TITLE2_LABEL: &str = "Title 2 Report Label:";
+pub const INSERT: &str = "Insert";
+pub const TITLE2_DEFAULT: &str = "$asofdate$";
 
 /// The columns the captured Payroll Journal dialog offers, in its order.
 pub const PAYROLL_JOURNAL_COLUMNS: [&str; 11] = [
@@ -46,6 +68,11 @@ pub struct ColumnsEditor {
     pub tab: usize,
     pub columns: Vec<ColumnRow>,
     pub chosen: usize,
+    /// The Fonts tab's tick per section, in `FONT_SECTIONS` order.
+    pub font_shown: Vec<bool>,
+    pub style: usize,
+    pub title1: String,
+    pub title2: String,
     #[serde(skip)]
     pub ok_requested: bool,
     #[serde(skip)]
@@ -88,6 +115,10 @@ impl ColumnsEditor {
             tab: 0,
             columns,
             chosen: 0,
+            font_shown: FONT_SECTIONS.iter().map(|(_, _, shown)| *shown).collect(),
+            style: 0,
+            title1: report.to_string(),
+            title2: TITLE2_DEFAULT.to_string(),
             ok_requested: false,
             cancel_requested: false,
             message: None,
@@ -131,7 +162,7 @@ pub fn draw_columns_editor(ui: &mut egui::Ui, editor: &mut ColumnsEditor) {
         }
     });
     if editor.tab == 1 {
-        ui.label("The Fonts tab is not built yet.");
+        draw_fonts(ui, editor);
         return;
     }
     ui.allocate_ui_with_layout(
@@ -252,6 +283,57 @@ pub fn draw_columns_editor(ui: &mut egui::Ui, editor: &mut ColumnsEditor) {
     }
 }
 
+/// The Fonts tab (capture p-410).
+fn draw_fonts(ui: &mut egui::Ui, editor: &mut ColumnsEditor) {
+    ui.horizontal(|ui| {
+        ui.label(STYLE_LABEL);
+        egui::ComboBox::from_id_salt("font-style")
+            .selected_text(STYLE_OPTIONS[editor.style.min(STYLE_OPTIONS.len() - 1)])
+            .show_ui(ui, |ui| {
+                for (index, option) in STYLE_OPTIONS.iter().enumerate() {
+                    ui.selectable_value(&mut editor.style, index, *option);
+                }
+            });
+    });
+    ui.horizontal_top(|ui| {
+        egui::Grid::new("font-sections")
+            .num_columns(4)
+            .striped(true)
+            .show(ui, |ui| {
+                for heading in FONT_HEADINGS {
+                    ui.strong(heading);
+                }
+                ui.label("");
+                ui.end_row();
+                if editor.font_shown.len() < FONT_SECTIONS.len() {
+                    editor.font_shown = FONT_SECTIONS.iter().map(|(_, _, s)| *s).collect();
+                }
+                for (index, (section, detail, _)) in FONT_SECTIONS.iter().enumerate() {
+                    ui.checkbox(&mut editor.font_shown[index], "");
+                    ui.label(*section);
+                    ui.label(*detail);
+                    let _ = ui.button("A");
+                    ui.end_row();
+                }
+            });
+        ui.vertical(|ui| {
+            for label in BUTTONS {
+                let _ = ui.add_sized([74.0, 20.0], egui::Button::new(label));
+            }
+        });
+    });
+    ui.horizontal(|ui| {
+        ui.label(TITLE1_LABEL);
+        ui.add(egui::TextEdit::singleline(&mut editor.title1).desired_width(300.0));
+        let _ = ui.button(INSERT);
+    });
+    ui.horizontal(|ui| {
+        ui.label(TITLE2_LABEL);
+        ui.add(egui::TextEdit::singleline(&mut editor.title2).desired_width(300.0));
+        let _ = ui.button(INSERT);
+    });
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -264,6 +346,9 @@ mod tests {
         assert!(editor.columns[4].show);
         assert!(!editor.columns[5].show);
         assert!(editor.columns[0].title_shown);
+        assert!(!editor.font_shown[0], "report print date starts unticked");
+        assert!(editor.font_shown[1]);
+        assert_eq!(editor.title2, "$asofdate$");
         assert_eq!(editor.columns[10].number, 11);
     }
 

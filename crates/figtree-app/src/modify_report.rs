@@ -50,6 +50,7 @@ pub enum Kind {
     CustomerLedgers,
     CashRequirements,
     Vendor1099,
+    PayrollJournal,
 }
 
 impl Kind {
@@ -70,6 +71,7 @@ impl Kind {
             Self::CustomerLedgers => "Modify Report - Customer Ledgers",
             Self::CashRequirements => "Modify Report - Cash Requirements",
             Self::Vendor1099 => "Modify Report - 1099 Vendor Report",
+            Self::PayrollJournal => "Modify Report - Payroll Journal",
         }
     }
 
@@ -100,6 +102,9 @@ impl Kind {
             Self::CheckRegister | Self::PurchaseJournal | Self::CashDisbursementsJournal => {
                 &["Date", "Check Number", "Cash Account ID"]
             }
+            // Only Check Date is observed (capture p-409); the rest is the
+            // reference's own ordering for a payroll journal.
+            Self::PayrollJournal => &["Check Date", "Employee ID", "Employee Name"],
         }
     }
 
@@ -193,6 +198,13 @@ impl Kind {
                 "Aging Category",
             ],
             Self::Vendor1099 => &["Vendor ID", "Vendor Name", "Vendor Type", "1099 Type"],
+            Self::PayrollJournal => &[
+                "GL Cash Account ID",
+                "Check Number",
+                "Employee Type",
+                "Employee ID",
+                "Employee Name",
+            ],
         }
     }
 
@@ -226,6 +238,7 @@ impl Kind {
                 | Self::InvoiceRegister
                 | Self::VendorLedgers
                 | Self::CustomerLedgers
+                | Self::PayrollJournal
         )
     }
 
@@ -244,6 +257,7 @@ impl Kind {
             Self::CustomerLedgers => "report.filters.customer-ledgers",
             Self::CashRequirements => "report.filters.cash-requirements",
             Self::Vendor1099 => "report.filters.vendor-1099",
+            Self::PayrollJournal => "report.filters.payroll-journal",
         }
     }
 
@@ -315,6 +329,8 @@ impl Kind {
             Some(Self::CashDisbursementsJournal)
         } else if name.contains("Purchase Journal") {
             Some(Self::PurchaseJournal)
+        } else if name.contains("Payroll Journal") {
+            Some(Self::PayrollJournal)
         } else if name.contains("Check Register") {
             Some(Self::CheckRegister)
         } else if name.contains("General Ledger") && !name.contains("Summary") {
@@ -348,6 +364,11 @@ pub struct ModifyReport {
     pub filter_value: String,
     #[serde(skip)]
     pub ok_requested: bool,
+    /// The Other Options group's two links (capture p-409).
+    #[serde(skip)]
+    pub columns_requested: bool,
+    #[serde(skip)]
+    pub fonts_requested: bool,
 }
 
 impl ModifyReport {
@@ -364,7 +385,8 @@ impl ModifyReport {
             as_of_date: as_of_date.to_string(),
             from: from.to_string(),
             to: to.to_string(),
-            date_choice: 0,
+            // The payroll journal opens on This Period (capture p-409).
+            date_choice: usize::from(kind == Kind::PayrollJournal),
             as_of_choice: 0,
             sort: 0,
             zero_amounts: false,
@@ -381,12 +403,13 @@ impl ModifyReport {
                 .collect(),
             filter_value: String::new(),
             ok_requested: false,
+            columns_requested: false,
+            fonts_requested: false,
         }
     }
 }
 
 pub fn draw_modify_report(ui: &mut egui::Ui, window: &mut ModifyReport) {
-    ui.heading(window.kind.title());
     ui.group(|ui| {
         ui.label("Dates");
         if window.kind.shows_year() {
@@ -452,8 +475,12 @@ pub fn draw_modify_report(ui: &mut egui::Ui, window: &mut ModifyReport) {
     });
     ui.group(|ui| {
         ui.label(OTHER_OPTIONS);
-        ui.label(COLUMNS);
-        ui.label(FONTS);
+        if ui.link(COLUMNS).clicked() {
+            window.columns_requested = true;
+        }
+        if ui.link(FONTS).clicked() {
+            window.fonts_requested = true;
+        }
     });
     ui.group(|ui| {
         ui.label(FILTERS);
@@ -523,6 +550,30 @@ pub fn draw_modify_report(ui: &mut egui::Ui, window: &mut ModifyReport) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_payroll_journal_window_opens_as_captured() {
+        let window = ModifyReport::new(
+            Kind::PayrollJournal,
+            "Dec 31, 2026",
+            "Dec 1, 2026",
+            "Dec 31, 2026",
+        );
+        assert_eq!(window.kind.title(), "Modify Report - Payroll Journal");
+        assert_eq!(DATE_CHOICES[window.date_choice], "This Period");
+        assert_eq!(window.kind.sort_choices()[0], "Check Date");
+        assert_eq!(
+            window.kind.filter_names(),
+            [
+                "GL Cash Account ID",
+                "Check Number",
+                "Employee Type",
+                "Employee ID",
+                "Employee Name"
+            ]
+        );
+        assert!(window.kind.shows_range());
+    }
 
     #[test]
     fn the_trial_balance_window_opens_as_captured() {

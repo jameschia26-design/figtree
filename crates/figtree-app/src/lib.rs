@@ -1053,6 +1053,7 @@ impl Shell {
         self.handle_selector_options();
         self.handle_selector_display();
         self.handle_selector_columns();
+        self.handle_modify_report_links();
         self.handle_columns_editor();
         self.raise_crystal_notice();
         // The cash account prompt hands over to the entry window on OK.
@@ -2596,6 +2597,16 @@ impl Shell {
         for window in &mut self.windows {
             if let Body::Selector(state) = &mut window.body {
                 state.columns_requested = true;
+            }
+        }
+    }
+
+    /// Presses Columns or Fonts on an open Modify Report window, for tests.
+    pub fn request_modify_report_link_for_test(&mut self, fonts: bool) {
+        for window in &mut self.windows {
+            if let Body::ModifyReport(form) = &mut window.body {
+                form.columns_requested = !fonts;
+                form.fonts_requested = fonts;
             }
         }
     }
@@ -5688,13 +5699,86 @@ impl Shell {
         {
             return;
         }
-        let editor = columns_editor::ColumnsEditor::for_report(&report, &[]);
+        // The selector's Columns button opens Modify Report (capture p-409);
+        // a report without a Modify Report window falls back to the Columns
+        // dialog itself.
+        if let Some(kind) = modify_report::Kind::from_report_name(&report) {
+            if !self
+                .windows
+                .iter()
+                .any(|window| window.title == kind.title() && window.open)
+            {
+                let (year, month) = self
+                    .db
+                    .info()
+                    .map(|info| (info.current_year, info.current_month))
+                    .unwrap_or((2026, 12));
+                let dates = report_dates(year, month);
+                let window = modify_report::ModifyReport::with_year(
+                    kind,
+                    &dates.3,
+                    &month_first(year, month),
+                    &dates.3,
+                    &year.to_string(),
+                );
+                self.windows.push(OpenWindow {
+                    title: kind.title().to_string(),
+                    body: Body::ModifyReport(Box::new(window)),
+                    open: true,
+                });
+            }
+        } else if !self
+            .windows
+            .iter()
+            .any(|window| matches!(&window.body, Body::ColumnsEditor(_)) && window.open)
+        {
+            let editor = columns_editor::ColumnsEditor::for_report(&report, &[]);
+            self.windows.push(OpenWindow {
+                title: report.clone(),
+                body: Body::ColumnsEditor(Box::new(editor)),
+                open: true,
+            });
+        }
+        self.status.message = report;
+    }
+
+    /// The Modify Report window's Columns and Fonts links (capture p-409).
+    fn handle_modify_report_links(&mut self) {
+        let wanted = self.windows.iter().find_map(|window| match &window.body {
+            Body::ModifyReport(form) if form.columns_requested || form.fonts_requested => {
+                Some((form.kind, form.fonts_requested))
+            }
+            _ => None,
+        });
+        let Some((kind, fonts)) = wanted else {
+            return;
+        };
+        for window in &mut self.windows {
+            if let Body::ModifyReport(form) = &mut window.body {
+                form.columns_requested = false;
+                form.fonts_requested = false;
+            }
+        }
+        let report = kind
+            .title()
+            .trim_start_matches("Modify Report - ")
+            .to_string();
+        if let Some(window) = self.windows.iter_mut().find(
+            |window| matches!(&window.body, Body::ColumnsEditor(editor) if editor.report == report),
+        ) {
+            if let Body::ColumnsEditor(editor) = &mut window.body {
+                editor.tab = usize::from(fonts);
+            }
+            window.open = true;
+            return;
+        }
+        let mut editor = columns_editor::ColumnsEditor::for_report(&report, &[]);
+        editor.tab = usize::from(fonts);
         self.windows.push(OpenWindow {
-            title: report.clone(),
+            title: report,
             body: Body::ColumnsEditor(Box::new(editor)),
             open: true,
         });
-        self.status.message = report;
     }
 
     /// Acts on a report viewer toolbar entry (capture p-408).
@@ -8810,6 +8894,12 @@ fn days_in_month(year: i32, month: u8) -> u8 {
 
 /// The four date phrases a stock report prints, worked out from the company's
 /// own period rather than fixed to one company's dates.
+/// The first day of the open period, as the Modify Report windows print it.
+fn month_first(year: i32, month: u8) -> String {
+    let name = MONTH_NAMES[(month.clamp(1, 12) - 1) as usize];
+    format!("{name} 1, {year}")
+}
+
 fn report_dates(year: i32, month: u8) -> (String, String, String, String) {
     let name = MONTH_NAMES[(month.clamp(1, 12) - 1) as usize];
     let last = days_in_month(year, month);

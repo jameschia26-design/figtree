@@ -387,6 +387,31 @@ fn the_columns_button_opens_the_report_s_columns_dialog() {
 }
 
 #[test]
+fn the_payroll_journal_columns_button_opens_modify_report_and_its_links_open_the_dialog() {
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("Payroll"));
+    // The payroll category opens on its first report; choose the journal.
+    shell.select_report_for_test("Payroll", "Payroll Journal");
+    shell.request_columns_for_test();
+    let ctx = egui::Context::default();
+    let _ = ctx.run(egui::RawInput::default(), |ctx| shell.ui(ctx));
+    let titles = shell.window_titles();
+    assert!(
+        titles
+            .iter()
+            .any(|title| title == "Modify Report - Payroll Journal"),
+        "{titles:?}"
+    );
+    shell.request_modify_report_link_for_test(true);
+    let _ = ctx.run(egui::RawInput::default(), |ctx| shell.ui(ctx));
+    let titles = shell.window_titles();
+    assert!(
+        titles.iter().any(|title| title == "Payroll Journal"),
+        "{titles:?}"
+    );
+}
+
+#[test]
 fn the_crystal_reports_list_warns_once_and_swaps_its_toolbar() {
     use figtree_app::selector;
     assert_eq!(
