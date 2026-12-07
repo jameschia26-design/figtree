@@ -8,7 +8,7 @@ Singapore rules (CPF, SDL, SHG, IR8A) inside Peachtree's payroll windows. Sync
 with Tidal Ledger comes after parity (Phase 10).
 
 Status (2026-12-08): phases 0, 1 and most of the shell and modules are built.
-The matrix carries 1916 rows: 805 captures, 328 built, 1 pass, 10 gaps, the
+The matrix carries 1916 rows: 805 captures, 332 built, 1 pass, 10 gaps, the
 rest still to be specified.
 one being worked through, one window at a time; phase 8 (polish and packages)
 still waits until parity, because polish must not move a verified control.
@@ -21,7 +21,7 @@ still waits until parity, because polish must not move a verified control.
 | 3 core engine | done (money, chart, periods, posting, close, audit, year end; trial balance, balance sheet, income statement, general ledger and general journal goldens all to the cent) |
 | 4 shell | done (startup, menus, 7 centres, lists, Business Status) |
 | 5 modules | in progress (GL, banking, AR, AP, inventory, SG payroll, jobs, analysis, admin) |
-| 6 reports and forms | in progress (financial statements, journals, ledgers, lists) |
+| 6 reports and forms | every report row is built; the remaining `spec` rows are 611 dialogs not yet built and 157 Crystal data views |
 | 7 `.ptb` read-only import | reader and inspect tool exist; record decode still open |
 | 8 polish and packages | Linux release binary builds; Windows build and installers open |
 | 9 final audit | waits on 2 and 7 |

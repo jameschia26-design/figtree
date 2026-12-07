@@ -64,7 +64,9 @@
    "checks": [
     "The payment reduces Accounts Payable and the cash account"
    ],
-   "status": "spec"
+   "status": "built",
+   "built_by": "crates/figtree-app/src/settlement.rs and select_for_payment.rs; tests select_for_payment_window.rs and payments_messages.rs",
+   "evidence": "capture p-119 Banking hub Pay Bills tile; window captures p-558 and p-560"
   },
   {
    "name": "Receive money from a customer",
@@ -79,7 +81,9 @@
    "checks": [
     "The customer balance and Accounts Receivable both fall"
    ],
-   "status": "spec"
+   "status": "built",
+   "built_by": "crates/figtree-app/src/settlement.rs (Receipts); tests deposit_window.rs",
+   "evidence": "capture p-117 Customers & Sales hub Receive Money tile"
   },
   {
    "name": "Run a payroll",
@@ -224,7 +228,9 @@
    "checks": [
     "The backup copy opens through the Restore Wizard"
    ],
-   "status": "spec"
+   "status": "built",
+   "built_by": "crates/figtree-app/src/backup.rs and auto_backup.rs; tests backup_window.rs and auto_backup_window.rs",
+   "evidence": "capture p-349 Back Up Company"
   },
   {
    "name": "Restore a backup",
@@ -270,7 +276,9 @@
    "checks": [
     "Cleared balance plus uncleared items equals the statement balance"
    ],
-   "status": "spec"
+   "status": "built",
+   "built_by": "crates/figtree-app/src/reconcile.rs; tests reconcile_window.rs, reconcile_reports.rs and capture p-549",
+   "evidence": "capture p-207 and p-549"
   },
   {
    "name": "Choose a report and change its options",
