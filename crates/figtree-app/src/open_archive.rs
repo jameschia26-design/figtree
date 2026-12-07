@@ -25,6 +25,7 @@ pub struct OpenArchive {
     pub rows: Vec<ArchivedRow>,
     pub chosen: usize,
     pub close_requested: bool,
+    pub ok_requested: bool,
 }
 
 impl OpenArchive {
@@ -58,6 +59,7 @@ impl OpenArchive {
             rows,
             chosen: 0,
             close_requested: false,
+            ok_requested: false,
         }
     }
 
@@ -102,7 +104,10 @@ pub fn draw_open_archive(ui: &mut egui::Ui, window: &mut OpenArchive) {
         ui.label(line);
     }
     ui.horizontal(|ui| {
-        if ui.button(BUTTONS[0]).clicked() || ui.button(BUTTONS[1]).clicked() {
+        if ui.button(BUTTONS[0]).clicked() {
+            window.ok_requested = true;
+        }
+        if ui.button(BUTTONS[1]).clicked() {
             window.close_requested = true;
         }
         let _ = ui.button(BUTTONS[2]);

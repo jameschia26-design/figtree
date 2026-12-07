@@ -224,6 +224,14 @@ impl CompanyDb {
         Ok(db)
     }
 
+    /// Opens an archived company read-only: SQLite itself refuses every write,
+    /// so an archived company can be read and printed but never changed.
+    pub fn open_read_only(path: impl AsRef<std::path::Path>) -> Result<Self, StoreError> {
+        let conn = Connection::open(path)?;
+        conn.pragma_update(None, "query_only", "ON")?;
+        Ok(Self { conn })
+    }
+
     pub fn open_memory() -> Result<Self, StoreError> {
         let conn = Connection::open_in_memory()?;
         conn.pragma_update(None, "foreign_keys", "ON")?;

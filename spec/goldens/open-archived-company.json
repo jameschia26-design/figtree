@@ -25,10 +25,12 @@
  "built_here": [
   "the window with its columns, empty line and buttons",
   "the close-company question first, as captured",
-  "the list is filled from the *.figtree copies beside the open company"
+  "the list is filled from the *.figtree copies beside the open company",
+  "OK opens the chosen archive read-only; SQLite refuses every write"
  ],
  "gaps": [
-  "opening an archive read-only is not built",
-  "the Open button and the do-not-show tick do nothing"
+  "the Open button in the window does nothing; OK does the opening",
+  "the do-not-show tick does nothing",
+  "the read-only marker in the status line is help-derived (no capture)"
  ]
 }

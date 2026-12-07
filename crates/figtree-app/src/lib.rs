@@ -485,6 +485,8 @@ pub struct Shell {
     db: figtree_store::CompanyDb,
     /// The open company's own file, so the archive picker can look beside it.
     company_file: Option<std::path::PathBuf>,
+    /// True while an archived company is open, which refuses every write.
+    read_only: bool,
 }
 
 impl Default for Shell {
@@ -502,6 +504,7 @@ impl Default for Shell {
             company_open: true,
             pending_defaults: None,
             company_file: None,
+            read_only: false,
             catalogue: selector::ReportCatalogue::from_json(
                 &std::fs::read_to_string(spec_path("spec/reports.json")).unwrap_or_default(),
             ),
@@ -1985,6 +1988,20 @@ impl Shell {
         if let Some(index) = statement_save {
             self.save_statement_defaults(index);
         }
+        let archive_open = self.windows.iter().position(|window| match &window.body {
+            Body::OpenArchive(window) => window.ok_requested,
+            _ => false,
+        });
+        if let Some(index) = archive_open {
+            self.open_chosen_archive(index);
+        }
+        let archive_close = self.windows.iter().position(|window| match &window.body {
+            Body::OpenArchive(window) => window.close_requested,
+            _ => false,
+        });
+        if let Some(index) = archive_close {
+            self.windows[index].open = false;
+        }
         let notice_follow = self.windows.iter().position(|window| match &window.body {
             Body::Notice(notice) => {
                 notice.yes_requested || notice.no_requested || notice.ok_requested
@@ -2485,6 +2502,7 @@ impl Shell {
                 self.status.message = format!("Opened {}", path.display());
                 self.db = db;
                 self.company_file = Some(path.clone());
+                self.read_only = false;
                 self.company_open = true;
                 self.remember_company(&path);
                 for window in self.windows.iter_mut() {
@@ -2532,6 +2550,7 @@ impl Shell {
             }
         }
         self.db = db;
+        self.read_only = false;
         self.windows[index].open = false;
         self.status.message = format!("{name} created");
     }
@@ -3212,6 +3231,66 @@ impl Shell {
         };
         if let Body::StatementDefaults(defaults) = &mut self.windows[index].body {
             defaults.message = message;
+        }
+    }
+
+    /// Opens one archive file from a folder, the way the picker does, for tests.
+    pub fn open_archive_file_for_test(&mut self, dir: &std::path::Path, name: &str) {
+        let mut window = open_archive::OpenArchive::load(dir, "");
+        window.chosen = window
+            .rows
+            .iter()
+            .position(|row| row.name == name)
+            .unwrap_or(0);
+        self.windows.push(OpenWindow {
+            title: open_archive::TITLE.to_string(),
+            body: Body::OpenArchive(Box::new(window)),
+            open: true,
+        });
+        let index = self.windows.len() - 1;
+        self.open_chosen_archive(index);
+    }
+
+    /// True while an archived company is open, for tests.
+    pub fn read_only_for_test(&self) -> bool {
+        self.read_only
+    }
+
+    /// Opens the archive picked in the Open Archived Company window, read-only.
+    pub fn open_chosen_archive(&mut self, index: usize) {
+        let path = match &mut self.windows[index].body {
+            Body::OpenArchive(window) => {
+                window.ok_requested = false;
+                window.chosen_row().map(|row| {
+                    std::path::Path::new(&row.directory).join(format!("{}.figtree", row.name))
+                })
+            }
+            _ => None,
+        };
+        let Some(path) = path else {
+            return;
+        };
+        match figtree_store::CompanyDb::open_read_only(&path) {
+            Ok(db) => {
+                let info = db.info().ok();
+                self.db = db;
+                self.read_only = true;
+                self.company_file = Some(path.clone());
+                self.company_open = true;
+                for window in self.windows.iter_mut() {
+                    window.open = false;
+                }
+                if let Some(info) = info {
+                    self.status.company = info.name;
+                    self.status.period = period_label(figtree_core::period::Period::new(
+                        info.current_year,
+                        info.current_month,
+                    ));
+                }
+                self.status.message =
+                    format!("Archived company {} opened read-only", path.display());
+            }
+            Err(error) => self.status.message = error.to_string(),
         }
     }
 
@@ -5547,6 +5626,7 @@ impl Shell {
             match figtree_store::CompanyDb::open(&path) {
                 Ok(db) => {
                     self.db = db;
+                    self.read_only = false;
                     self.company_open = true;
                     self.status.message = format!("Opened {path}");
                 }

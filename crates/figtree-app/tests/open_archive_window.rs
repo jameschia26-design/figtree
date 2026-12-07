@@ -36,3 +36,20 @@ fn an_empty_archive_list_says_so() {
     assert_eq!(window.empty_message(), Some(open_archive::EMPTY));
     assert_eq!(open_archive::COLUMNS.len(), 3);
 }
+
+#[test]
+fn opening_an_archive_puts_the_shell_in_read_only() {
+    let dir = std::env::temp_dir().join(format!("figtree-archive-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).expect("dir");
+    {
+        let db = figtree_store::CompanyDb::open(dir.join("live.figtree")).expect("live");
+        db.save_copy(dir.join("Archive-121026.figtree"))
+            .expect("copy");
+    }
+    let mut shell = Shell::default();
+    assert!(!shell.read_only_for_test());
+    shell.open_archive_file_for_test(&dir, "Archive-121026");
+    assert!(shell.read_only_for_test(), "an archive opens read-only");
+    assert!(shell.company_open);
+    let _ = std::fs::remove_dir_all(&dir);
+}
