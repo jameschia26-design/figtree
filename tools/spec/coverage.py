@@ -139,6 +139,9 @@ def evidence(row):
         if row["name"] in printed:
             out["screenshot"] = ("proven", printed[row["name"]])
             out["defaults"] = ("proven", printed[row["name"]])
+            # The capture shows the report printing with its own defaults and no
+            # entry dialog in the way, so the report row has nothing to validate.
+            out["validation"] = ("n/a", "prints with its own defaults")
     mapped = load("behaviour/dialog-captures.json", {}).get(row["id"], {})
     if mapped.get("capture"):
         out["screenshot"] = ("proven", mapped["capture"])

@@ -62,6 +62,25 @@
   "Quarterly Earnings Report": "p-473-pr-quarterly-earnings-report.png",
   "Tax Liability Report": "p-475-pr-tax-liability-report.png",
   "Vacation and Sick Time Report": "p-476-pr-vacation-and-sick-time-report.png",
-  "Yearly Earnings Report": "p-477-pr-yearly-earnings-report.png"
+  "Yearly Earnings Report": "p-477-pr-yearly-earnings-report.png",
+  "Assemblies Adjustment Journal": "p-478-inv-assemblies-adjustment-journal.png",
+  "Assembly List": "p-479-inv-assembly-list.png",
+  "Bill of Materials Report": "p-480-inv-bill-of-materials-report.png",
+  "Buyer Report": "p-481-inv-buyer-report.png",
+  "Component Use List": "p-482-inv-component-use-list.png",
+  "Cost of Goods Sold Journal": "p-483-inv-cost-of-goods-sold-journal.png",
+  "Inventory Adjustment Journal": "p-484-inv-inventory-adjustment-journal.png",
+  "Inventory Profitability Report": "p-485-inv-inventory-profitability-report.png",
+  "Inventory Reorder Worksheet": "p-486-inv-inventory-reorder-worksheet.png",
+  "Inventory Stock Status Report": "p-487-inv-inventory-stock-status-report.png",
+  "Inventory Unit Activity Report": "p-488-inv-inventory-unit-activity-report.png",
+  "Inventory Valuation Report": "p-489-inv-inventory-valuation-report.png",
+  "Item Costing Report": "p-490-inv-item-costing-report.png",
+  "Item List": "p-491-inv-item-list.png",
+  "Item Master List": "p-492-inv-item-master-list.png",
+  "Item Price List": "p-493-inv-item-price-list.png",
+  "Physical Inventory List": "p-494-inv-physical-inventory-list.png",
+  "Serial Number History Report": "p-495-inv-serial-number-history-report.png",
+  "Shipment Register": "p-496-inv-shipment-register.png"
  }
 }

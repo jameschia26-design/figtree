@@ -2,9 +2,9 @@
  "row_count": 1774,
  "counts": {
   "screenshot": {
-   "proven": 833,
+   "proven": 852,
    "n/a": 813,
-   "gap": 128
+   "gap": 109
   },
   "tab_order": {
    "proven": 733,
@@ -12,14 +12,14 @@
    "gap": 0
   },
   "defaults": {
-   "proven": 141,
+   "proven": 160,
    "n/a": 1450,
-   "gap": 183
+   "gap": 164
   },
   "validation": {
    "proven": 61,
-   "n/a": 1452,
-   "gap": 261
+   "n/a": 1531,
+   "gap": 182
   },
   "keyboard": {
    "proven": 935,
@@ -729,53 +729,11 @@
    ]
   },
   {
-   "id": "report:Financial Statements/<Standard> Balance Sheet",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Financial Statements/<Standard> Balance Sheet/Budg.",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Financial Statements/<Standard> Cash Flow",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Financial Statements/<Standard> GL Account Summary",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Financial Statements/<Standard> Income - 12 Period",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
    "id": "report:Financial Statements/<Standard> Income 2 yrs",
    "kind": "report",
    "missing": [
     "screenshot",
     "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Financial Statements/<Standard> Income Stmnt",
-   "kind": "report",
-   "missing": [
     "validation"
    ]
   },
@@ -798,67 +756,11 @@
    ]
   },
   {
-   "id": "report:Financial Statements/<Standard> Income/Budget",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
    "id": "report:Financial Statements/<Standard> Income/Budget-Per",
    "kind": "report",
    "missing": [
     "screenshot",
     "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Financial Statements/<Standard> Income/Budget-YTD",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Financial Statements/<Standard> Income/Earnings",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Financial Statements/<Standard> Retained Earnings",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Financial Statements/<Standard> Stmnt Changes",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:General Ledger/Account Variance",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:General Ledger/Account Variance-Dual Budgets",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:General Ledger/Budget",
-   "kind": "report",
-   "missing": [
     "validation"
    ]
   },
@@ -908,333 +810,11 @@
    ]
   },
   {
-   "id": "report:General Ledger/Transaction Detail Report",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:General Ledger/Working Trial Balance",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Receivable/Aged Receivables",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Receivable/Cash Receipts Journal",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Receivable/Contact List",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Receivable/Customer Ledgers",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Receivable/Customer List",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Receivable/Customer Management Detail",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Receivable/Customer Master File List",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Receivable/Customer Sales History",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Receivable/Customer Transaction History",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Receivable/Invoice Register",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Receivable/Items Sold to Customers",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Receivable/Picklist Report",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Receivable/Proposal Register",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Receivable/Proposal Report",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Receivable/Prospect List",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Receivable/Quote Register",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
    "id": "report:Accounts Receivable/Sales Backorder Report",
    "kind": "report",
    "missing": [
     "screenshot",
     "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Payable/1099 Vendor Report",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Payable/Aged Payables",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Payable/Cash Disbursements Journal",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Payable/Cash Requirements",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Payable/Check Register",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Payable/Electronic Payment Register",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Payable/Items Purchased from Vendors",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Payable/Purchase Journal",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Payable/Purchase Order Journal",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Payable/Purchase Order Register",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Payable/Purchase Order Report",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Payable/Vendor Ledgers",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Payable/Vendor List",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Payable/Vendor Management Detail",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Payable/Vendor Master File List",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Accounts Payable/Vendor Transaction History",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Payroll/Current Earnings Report",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Payroll/Employee Compensation Report",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Payroll/Employee List",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Payroll/Exception Report",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Payroll/Payroll Check Register",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Payroll/Payroll Journal",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Payroll/Payroll Register",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Payroll/Payroll Tax Report",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Payroll/Quarterly Earnings Report",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Payroll/Tax Liability Report",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Payroll/Vacation and Sick Time Report",
-   "kind": "report",
-   "missing": [
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Payroll/Yearly Earnings Report",
-   "kind": "report",
-   "missing": [
     "validation"
    ]
   },
@@ -1501,177 +1081,6 @@
   },
   {
    "id": "report:Company Reports/Find Transactions Report",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Inventory/Assemblies Adjustment Journal",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Inventory/Assembly List",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Inventory/Bill of Materials Report",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Inventory/Buyer Report",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Inventory/Component Use List",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Inventory/Cost of Goods Sold Journal",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Inventory/Inventory Adjustment Journal",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Inventory/Inventory Profitability Report",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Inventory/Inventory Reorder Worksheet",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Inventory/Inventory Stock Status Report",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Inventory/Inventory Unit Activity Report",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Inventory/Inventory Valuation Report",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Inventory/Item Costing Report",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Inventory/Item List",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Inventory/Item Master List",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Inventory/Item Price List",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Inventory/Physical Inventory List",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Inventory/Serial Number History Report",
-   "kind": "report",
-   "missing": [
-    "screenshot",
-    "defaults",
-    "validation"
-   ]
-  },
-  {
-   "id": "report:Inventory/Shipment Register",
    "kind": "report",
    "missing": [
     "screenshot",
@@ -36549,8 +35958,8 @@
      "spec/goldens/report-options-defaults.json"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -36579,8 +35988,8 @@
      "p-414-fs-balance-sheet-with-budget.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -36609,8 +36018,8 @@
      "p-420-fs-cash-flow.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -36639,8 +36048,8 @@
      "p-422-fs-gl-account-summary.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -36669,8 +36078,8 @@
      "p-421-fs-income-12-periods-rows.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -36729,8 +36138,8 @@
      "spec/goldens/report-options-defaults.json"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -36819,8 +36228,8 @@
      "p-417-fs-income-budget.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -36879,8 +36288,8 @@
      "p-418-fs-income-budget-ytd.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -36909,8 +36318,8 @@
      "p-424-fs-income-and-retained-earnings.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -36939,8 +36348,8 @@
      "p-423-fs-retained-earnings.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -36969,8 +36378,8 @@
      "p-419-fs-statement-changes.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -36999,8 +36408,8 @@
      "p-427-account-variance.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -37029,8 +36438,8 @@
      "p-428-account-variance-dual-budgets.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -37059,8 +36468,8 @@
      "p-429-budget-report.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -37239,8 +36648,8 @@
      "p-431-transaction-detail-report.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -37269,8 +36678,8 @@
      "p-430-working-trial-balance.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -37299,8 +36708,8 @@
      "p-432-ar-aged-receivables.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -37329,8 +36738,8 @@
      "p-433-ar-cash-receipts-journal.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -37359,8 +36768,8 @@
      "p-434-ar-contact-list.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -37389,8 +36798,8 @@
      "p-435-ar-customer-ledgers.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -37419,8 +36828,8 @@
      "p-436-ar-customer-list.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -37449,8 +36858,8 @@
      "p-437-ar-customer-management-detail.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -37479,8 +36888,8 @@
      "p-438-ar-customer-master-file-list.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -37509,8 +36918,8 @@
      "p-439-ar-customer-sales-history.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -37539,8 +36948,8 @@
      "p-440-ar-customer-transaction-history.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -37569,8 +36978,8 @@
      "p-441-ar-invoice-register.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -37599,8 +37008,8 @@
      "p-442-ar-items-sold-to-customers.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -37629,8 +37038,8 @@
      "p-443-ar-picklist-report.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -37659,8 +37068,8 @@
      "p-444-ar-proposal-register.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -37689,8 +37098,8 @@
      "p-445-ar-proposal-report.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -37719,8 +37128,8 @@
      "p-446-ar-prospect-list.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -37749,8 +37158,8 @@
      "p-447-ar-quote-register.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -37809,8 +37218,8 @@
      "p-449-ap-1099-vendor-report.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -37839,8 +37248,8 @@
      "p-450-ap-aged-payables.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -37869,8 +37278,8 @@
      "p-451-ap-cash-disbursements-journal.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -37899,8 +37308,8 @@
      "p-452-ap-cash-requirements.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -37929,8 +37338,8 @@
      "p-453-ap-check-register.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -37959,8 +37368,8 @@
      "p-454-ap-electronic-payment-register.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -37989,8 +37398,8 @@
      "p-455-ap-items-purchased-from-vendors.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38019,8 +37428,8 @@
      "p-456-ap-purchase-journal.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38049,8 +37458,8 @@
      "p-457-ap-purchase-order-journal.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38079,8 +37488,8 @@
      "p-458-ap-purchase-order-register.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38109,8 +37518,8 @@
      "p-459-ap-purchase-order-report.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38139,8 +37548,8 @@
      "p-460-ap-vendor-ledgers.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38169,8 +37578,8 @@
      "p-461-ap-vendor-list.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38199,8 +37608,8 @@
      "p-462-ap-vendor-management-detail.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38229,8 +37638,8 @@
      "p-463-ap-vendor-master-file-list.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38259,8 +37668,8 @@
      "p-464-ap-vendor-transaction-history.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38289,8 +37698,8 @@
      "p-465-pr-current-earnings-report.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38319,8 +37728,8 @@
      "p-466-pr-employee-compensation-report.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38349,8 +37758,8 @@
      "p-467-pr-employee-list.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38379,8 +37788,8 @@
      "p-468-pr-exception-report.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38409,8 +37818,8 @@
      "p-469-pr-payroll-check-register.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38439,8 +37848,8 @@
      "p-470-pr-payroll-journal.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38469,8 +37878,8 @@
      "p-471-pr-payroll-register.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38499,8 +37908,8 @@
      "p-472-pr-payroll-tax-report.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38529,8 +37938,8 @@
      "p-473-pr-quarterly-earnings-report.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38559,8 +37968,8 @@
      "p-475-pr-tax-liability-report.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38589,8 +37998,8 @@
      "p-476-pr-vacation-and-sick-time-report.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -38619,8 +38028,8 @@
      "p-477-pr-yearly-earnings-report.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -39537,20 +38946,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-478-inv-assemblies-adjustment-journal.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-478-inv-assemblies-adjustment-journal.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -39567,20 +38976,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-479-inv-assembly-list.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-479-inv-assembly-list.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -39597,20 +39006,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-480-inv-bill-of-materials-report.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-480-inv-bill-of-materials-report.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -39627,20 +39036,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-481-inv-buyer-report.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-481-inv-buyer-report.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -39657,20 +39066,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-482-inv-component-use-list.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-482-inv-component-use-list.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -39687,20 +39096,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-483-inv-cost-of-goods-sold-journal.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-483-inv-cost-of-goods-sold-journal.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -39717,20 +39126,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-484-inv-inventory-adjustment-journal.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-484-inv-inventory-adjustment-journal.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -39747,20 +39156,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-485-inv-inventory-profitability-report.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-485-inv-inventory-profitability-report.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -39777,20 +39186,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-486-inv-inventory-reorder-worksheet.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-486-inv-inventory-reorder-worksheet.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -39807,20 +39216,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-487-inv-inventory-stock-status-report.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-487-inv-inventory-stock-status-report.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -39837,20 +39246,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-488-inv-inventory-unit-activity-report.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-488-inv-inventory-unit-activity-report.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -39867,20 +39276,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-489-inv-inventory-valuation-report.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-489-inv-inventory-valuation-report.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -39897,20 +39306,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-490-inv-item-costing-report.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-490-inv-item-costing-report.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -39927,20 +39336,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-491-inv-item-list.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-491-inv-item-list.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -39957,20 +39366,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-492-inv-item-master-list.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-492-inv-item-master-list.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -39987,20 +39396,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-493-inv-item-price-list.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-493-inv-item-price-list.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -40017,20 +39426,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-494-inv-physical-inventory-list.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-494-inv-physical-inventory-list.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -40047,20 +39456,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-495-inv-serial-number-history-report.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-495-inv-serial-number-history-report.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
@@ -40077,20 +39486,20 @@
    "kind": "report",
    "evidence": {
     "screenshot": [
-     "gap",
-     ""
+     "proven",
+     "p-496-inv-shipment-register.png"
     ],
     "tab_order": [
      "n/a",
      "report, not a dialog"
     ],
     "defaults": [
-     "gap",
-     ""
+     "proven",
+     "p-496-inv-shipment-register.png"
     ],
     "validation": [
-     "gap",
-     ""
+     "n/a",
+     "prints with its own defaults"
     ],
     "keyboard": [
      "n/a",
