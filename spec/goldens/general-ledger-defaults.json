@@ -1,0 +1,46 @@
+{
+ "source": "General Ledger Defaults captured from the offline reference",
+ "captures": [
+  "p-277-general-ledger-defaults.png",
+  "p-278-general-ledger-defaults-segments.png"
+ ],
+ "tabs": [
+  "Rounding Account",
+  "Account Segments"
+ ],
+ "buttons": [
+  "OK",
+  "Cancel",
+  "Help"
+ ],
+ "rounding": {
+  "columns": [
+   "Number",
+   "Description"
+  ],
+  "defaults": {
+   "number": "",
+   "description": ""
+  },
+  "captured_company": {
+   "number": "3910",
+   "description": "Retained Earnings"
+  }
+ },
+ "segments": {
+  "rows": 5,
+  "columns": [
+   "Segment Description",
+   "Length",
+   "Separator"
+  ],
+  "separator_default": "/"
+ },
+ "structure_note": "[Total includes the sum of the lengths plus the segment separators. Maximum account length is 15.]",
+ "validation": [
+  "The total account length cannot be more than 15.",
+  "A segment length must be a whole number."
+ ],
+ "note": "the validation wording is help-derived; the capture shows no refusal",
+ "posting": "none; the rounding account is where the year-end close puts its pennies"
+}

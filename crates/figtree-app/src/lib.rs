@@ -27,6 +27,7 @@ pub mod payroll_run;
 pub const PAYROLL_SETUP_REFUSAL: &str =
     "You cannot run payroll until you complete the Payroll Set Up Wizard. \
      Click OK to continue setting up payroll.";
+pub mod gl_defaults;
 pub mod memorized;
 pub mod payroll_setup;
 pub mod reconcile;
@@ -211,6 +212,7 @@ enum Body {
     SelectForPayment(Box<select_for_payment::SelectForPaymentWindow>),
     ReportStyles(Box<report_styles::ReportStyle>),
     Memorized(Box<memorized::MemorizedWindow>),
+    GlDefaults(Box<gl_defaults::GlDefaults>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -793,6 +795,7 @@ impl Shell {
                     Body::SystemDate(window) => system_date::draw_system_date(ui, window),
                     Body::ReportStyles(style) => report_styles::draw_report_styles(ui, style),
                     Body::Memorized(window) => memorized::draw_memorized(ui, window),
+                    Body::GlDefaults(defaults) => gl_defaults::draw_gl_defaults(ui, defaults),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
                             select_for_payment::draw_filter(ui, &mut window.filter);
@@ -1600,6 +1603,13 @@ impl Shell {
             Body::Memorized(window) => window.save_requested,
             _ => false,
         });
+        let gl_save = self.windows.iter().position(|window| match &window.body {
+            Body::GlDefaults(defaults) => defaults.save_requested,
+            _ => false,
+        });
+        if let Some(index) = gl_save {
+            self.save_gl_defaults(index);
+        }
         if let Some(index) = memorized_save {
             self.save_memorized(index);
         }
@@ -1918,6 +1928,56 @@ impl Shell {
             }
         }
         String::new()
+    }
+
+    /// Saves the General Ledger Defaults window, reporting any refusal there.
+    pub fn save_gl_defaults(&mut self, index: usize) {
+        let message = match &mut self.windows[index].body {
+            Body::GlDefaults(defaults) => {
+                defaults.save_requested = false;
+                match defaults.check() {
+                    Ok(()) => defaults.store(&self.db).err(),
+                    Err(message) => Some(message),
+                }
+            }
+            _ => None,
+        };
+        if let Body::GlDefaults(defaults) = &mut self.windows[index].body {
+            defaults.message = message;
+        }
+    }
+
+    /// The rounding account the company stores, for tests.
+    pub fn rounding_account_for_test(&self) -> String {
+        gl_defaults::GlDefaults::load(&self.db).rounding_number
+    }
+
+    /// Types a rounding account and a two-part structure into the open window and
+    /// presses OK, returning any refusal, for tests.
+    pub fn save_gl_defaults_for_test(&mut self, number: &str) -> String {
+        let index = self
+            .windows
+            .iter()
+            .position(|window| matches!(&window.body, Body::GlDefaults(_)));
+        let Some(index) = index else {
+            return "no window".to_string();
+        };
+        if let Body::GlDefaults(defaults) = &mut self.windows[index].body {
+            defaults.rounding_number = number.to_string();
+            defaults.segments[0].description = "Company".into();
+            defaults.segments[0].length = "4".into();
+            defaults.segments[1].description = "Account".into();
+            defaults.segments[1].length = "4".into();
+            defaults.save_requested = true;
+        }
+        self.save_gl_defaults(index);
+        match &self.windows[index].body {
+            Body::GlDefaults(defaults) => defaults
+                .message
+                .clone()
+                .unwrap_or_else(|| format!("saved {}", defaults.total_length())),
+            _ => "no window".to_string(),
+        }
     }
 
     /// Saves a memorized transaction, reporting any refusal on the window.
@@ -3456,6 +3516,18 @@ impl Shell {
                 open: true,
             });
             self.status.message = "Restore: choose a backup file".to_string();
+            return;
+        }
+        if plain == "Default Information/General Ledger" || plain == "General Ledger Defaults" {
+            let title = "General Ledger Defaults".to_string();
+            if !self.windows.iter().any(|w| w.title == title && w.open) {
+                self.windows.push(OpenWindow {
+                    title,
+                    body: Body::GlDefaults(Box::new(gl_defaults::GlDefaults::load(&self.db))),
+                    open: true,
+                });
+            }
+            self.status.message = "General Ledger Defaults".to_string();
             return;
         }
         if let Some(kind) = ReportKind::from_label(plain) {

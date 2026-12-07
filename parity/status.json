@@ -422,5 +422,9 @@
  "dlg:sppeachw.dll:1075": {
   "status": "built",
   "notes": "crates/figtree-app/src/memorized.rs from capture p-275 for the sales invoice form; the other four kinds share it and are marked help-derived in spec/goldens/memorized-transactions.json"
+ },
+ "dlg:sppeachw.dll:1076": {
+  "status": "built",
+  "notes": "crates/figtree-app/src/gl_defaults.rs from captures p-277 and p-278"
  }
 }

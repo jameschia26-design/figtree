@@ -1358,6 +1358,20 @@
     "General Journal Entries..."
    ],
    "note": "each opens a Maintain Memorized window for that kind"
+  },
+  "Maintain/Default Information": {
+   "capture": "p-276-maintain-default-information-submenu.png",
+   "items": [
+    "Customers...",
+    "Vendors...",
+    "Employees...",
+    "Payroll Setup Wizard",
+    "Inventory Items...",
+    "Jobs...",
+    "Statements/Invoices...",
+    "General Ledger..."
+   ],
+   "note": "each opens a defaults window of its own; Payroll Setup Wizard opens the wizard"
   }
  },
  "sppeachw.dll:1075": {
@@ -1371,6 +1385,22 @@
   "validation": [
    "You must enter a transaction ID.",
    "You must enter at least one line."
+  ],
+  "posting": "none"
+ },
+ "sppeachw.dll:1076": {
+  "capture": "p-277-general-ledger-defaults.png",
+  "title": "General Ledger Defaults",
+  "tabs": [
+   "Rounding Account",
+   "Account Segments"
+  ],
+  "defaults": {
+   "segment separator": "/",
+   "segments shown": "5"
+  },
+  "validation": [
+   "The total account length cannot be more than 15."
   ],
   "posting": "none"
  }
