@@ -379,6 +379,10 @@ pub enum ReportKind {
     PicklistReport,
     ItemsSold,
     ItemsPurchased,
+    InventoryStockStatus,
+    InventoryReorder,
+    BuyerReport,
+    ItemPriceList,
     EmployeeCompensation,
     VacationSick,
     ExceptionReport,
@@ -462,6 +466,10 @@ impl ReportKind {
             Self::PicklistReport => "Picklist Report",
             Self::ItemsSold => "Items Sold to Customers",
             Self::ItemsPurchased => "Items Purchased from Vendors",
+            Self::InventoryStockStatus => "Inventory Stock Status Report",
+            Self::InventoryReorder => "Inventory Reorder Worksheet",
+            Self::BuyerReport => "Buyer Report",
+            Self::ItemPriceList => "Item Price List",
             Self::EmployeeCompensation => "Employee Compensation Report",
             Self::VacationSick => "Vacation and Sick Time Report",
             Self::ExceptionReport => "Exception Report",
@@ -541,6 +549,10 @@ impl ReportKind {
             "picklist report" => return Some(Self::PicklistReport),
             "items sold to customers" => return Some(Self::ItemsSold),
             "items purchased from vendors" => return Some(Self::ItemsPurchased),
+            "inventory stock status report" => return Some(Self::InventoryStockStatus),
+            "inventory reorder worksheet" => return Some(Self::InventoryReorder),
+            "buyer report" => return Some(Self::BuyerReport),
+            "item price list" => return Some(Self::ItemPriceList),
             "employee compensation report" => return Some(Self::EmployeeCompensation),
             "vacation and sick time report" => return Some(Self::VacationSick),
             "exception report" => return Some(Self::ExceptionReport),
@@ -8467,6 +8479,129 @@ impl Shell {
                     year,
                     &monthly,
                 ))
+            }
+            ReportKind::BuyerReport | ReportKind::ItemPriceList => {
+                let items = self.db.items().unwrap_or_default();
+                let parties = self.db.parties().unwrap_or_default();
+                let setting = |id: &str, field: &str| {
+                    self.db
+                        .setting(&format!("item.{id}.{field}"))
+                        .ok()
+                        .flatten()
+                        .unwrap_or_default()
+                };
+                let vendor_name = |id: &str| {
+                    parties
+                        .iter()
+                        .find(|party| {
+                            party.party.id.to_string() == id || party.party.name == id
+                        })
+                        .map(|party| party.party.name.clone())
+                        .unwrap_or_default()
+                };
+                if matches!(kind, ReportKind::BuyerReport) {
+                    let rows: Vec<figtree_reports::lists::BuyerRow> = items
+                        .iter()
+                        .map(|item| {
+                            let vendor_id = setting(&item.id, "preferred_vendor");
+                            figtree_reports::lists::BuyerRow {
+                                id: item.id.clone(),
+                                description: item.description.clone(),
+                                buyer: setting(&item.id, "buyer_id"),
+                                vendor_name: vendor_name(&vendor_id),
+                                vendor_id,
+                            }
+                        })
+                        .collect();
+                    Ok(figtree_reports::lists::buyer_report(&company, &rows))
+                } else {
+                    let rows: Vec<figtree_reports::lists::PriceRow> = items
+                        .iter()
+                        .map(|item| {
+                            let mut prices = [figtree_core::money::Cents::ZERO; 10];
+                            for (index, price) in prices.iter_mut().enumerate() {
+                                let level = index + 1;
+                                *price = figtree_core::money::Cents::from_str_amount(
+                                    &setting(&item.id, &format!("price_level_{level}")),
+                                )
+                                .unwrap_or(figtree_core::money::Cents::ZERO);
+                            }
+                            figtree_reports::lists::PriceRow {
+                                id: item.id.clone(),
+                                description: item.description.clone(),
+                                tax_type: setting(&item.id, "item_tax_type"),
+                                commission: if setting(&item.id, "subject_to_commission")
+                                    == "true"
+                                {
+                                    "Yes".to_string()
+                                } else {
+                                    "No".to_string()
+                                },
+                                stocking: setting(&item.id, "stocking_unit"),
+                                prices,
+                                on_hand: item.on_hand.thousandths(),
+                            }
+                        })
+                        .collect();
+                    Ok(figtree_reports::lists::item_price_list(&company, &rows))
+                }
+            }
+            ReportKind::InventoryStockStatus | ReportKind::InventoryReorder => {
+                let items = self.db.items().unwrap_or_default();
+                let setting = |id: &str, field: &str| {
+                    self.db
+                        .setting(&format!("item.{id}.{field}"))
+                        .ok()
+                        .flatten()
+                        .unwrap_or_default()
+                };
+                let number = |id: &str, field: &str| quantity_thousandths(&setting(id, field));
+                if matches!(kind, ReportKind::InventoryStockStatus) {
+                    let rows: Vec<figtree_reports::lists::StockStatusRow> = items
+                        .iter()
+                        .map(|item| figtree_reports::lists::StockStatusRow {
+                            id: item.id.clone(),
+                            description: item.description.clone(),
+                            class: setting(&item.id, "item_class"),
+                            stocking_unit: setting(&item.id, "stocking_unit"),
+                            on_hand: item.on_hand.thousandths(),
+                            minimum: number(&item.id, "minimum"),
+                            reorder: number(&item.id, "reorder_quantity"),
+                            location: setting(&item.id, "location"),
+                        })
+                        .collect();
+                    Ok(figtree_reports::lists::inventory_stock_status(
+                        &company, as_of, &rows,
+                    ))
+                } else {
+                    let rows: Vec<figtree_reports::lists::ReorderRow> = items
+                        .iter()
+                        .filter_map(|item| {
+                            let minimum = number(&item.id, "minimum");
+                            let on_hand = item.on_hand.thousandths();
+                            if minimum <= 0 || on_hand >= minimum {
+                                return None;
+                            }
+                            let reorder = number(&item.id, "reorder_quantity");
+                            Some(figtree_reports::lists::ReorderRow {
+                                id: item.id.clone(),
+                                description: item.description.clone(),
+                                purchase_description: setting(&item.id, "purchase_description"),
+                                vendor_id: setting(&item.id, "preferred_vendor"),
+                                vendor_name: String::new(),
+                                on_hand,
+                                on_order: 0,
+                                sales_backorders: 0,
+                                minimum,
+                                reorder,
+                                to_order: reorder.max(minimum - on_hand),
+                            })
+                        })
+                        .collect();
+                    Ok(figtree_reports::lists::inventory_reorder(
+                        &company, as_of, &rows,
+                    ))
+                }
             }
             ReportKind::ItemsSold | ReportKind::ItemsPurchased => {
                 let sold = matches!(kind, ReportKind::ItemsSold);

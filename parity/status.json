@@ -1231,6 +1231,18 @@
   "notes": "capture p-430: balance sheet accounts with last year, current balance, debit and credit adjustments, ending balance and reference; filter sentence above the table.",
   "status": "built"
  },
+ "report:Inventory/Buyer Report": {
+  "notes": "capture p-481: item, description, buyer ID and the preferred vendor, with the no-data message.",
+  "status": "built"
+ },
+ "report:Inventory/Inventory Reorder Worksheet": {
+  "notes": "capture p-486: every stock item below its minimum, with preferred vendor, quantities and the quantity to order. Quantity on order and sales backorders print zero until purchase order receipts and sales backorders are carried against items; declared.",
+  "status": "built"
+ },
+ "report:Inventory/Inventory Stock Status Report": {
+  "notes": "capture p-487: item, class, stocking UM, quantity on hand, minimum stock, reorder quantity and location, with the no-data message. Minimum and reorder quantity are now saved by Maintain Inventory Items.",
+  "status": "built"
+ },
  "report:Inventory/Inventory Unit Activity Report": {
   "notes": "capture p-488: beginning quantity, units sold, units purchased, adjustment and assembly quantities, and the quantity on hand. Adjustment and assembly movements stay zero until those windows store their own history.",
   "status": "built"
@@ -1249,6 +1261,10 @@
  },
  "report:Inventory/Item Master List": {
   "notes": "text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json",
+  "status": "built"
+ },
+ "report:Inventory/Item Price List": {
+  "notes": "capture p-493: item, tax type and commission, stocking unit, the ten price levels stacked as printed, and quantity on hand. Only price level 1 can be typed in Maintain Inventory Items today; levels 2 to 10 print zero; declared.",
   "status": "built"
  },
  "report:Job Reports/Cost Code List": {

@@ -1237,19 +1237,19 @@ report:Company Reports/Find Transactions Report,report,vm,Company Reports,Find T
 report:Inventory/Assemblies Adjustment Journal,report,vm,Inventory,Assemblies Adjustment Journal,spec,General ledger transactions generated when assemblies were built or unbuilt.
 report:Inventory/Assembly List,report,vm,Inventory,Assembly List,spec,Assembly items and the number of components used in each assembly.
 report:Inventory/Bill of Materials Report,report,vm,Inventory,Bill of Materials Report,spec,Assemblies and information on components including the number and cost of each c
-report:Inventory/Buyer Report,report,vm,Inventory,Buyer Report,spec,Items by Buyer ID showing preferred vendor.
+report:Inventory/Buyer Report,report,vm,Inventory,Buyer Report,built,"capture p-481: item, description, buyer ID and the preferred vendor, with the no-data message."
 report:Inventory/Component Use List,report,vm,Inventory,Component Use List,spec,Components and their respective assemblies.
 report:Inventory/Cost of Goods Sold Journal,report,vm,Inventory,Cost of Goods Sold Journal,spec,Cost of sales for each item at the time that they are sold.
 report:Inventory/Inventory Adjustment Journal,report,vm,Inventory,Inventory Adjustment Journal,spec,Inventory adjustments displayed in journal format (showing debits and credits).
 report:Inventory/Inventory Profitability Report,report,vm,Inventory,Inventory Profitability Report,spec,"Units sold, cost, gross profit margin, adjustments, and percent of total profit."
-report:Inventory/Inventory Reorder Worksheet,report,vm,Inventory,Inventory Reorder Worksheet,spec,Worksheet to determine reorder amounts for stock and assembly inventory items th
-report:Inventory/Inventory Stock Status Report,report,vm,Inventory,Inventory Stock Status Report,spec,"Quantity on hand, minimum stocking level, and reorder quantity for all inventory"
+report:Inventory/Inventory Reorder Worksheet,report,vm,Inventory,Inventory Reorder Worksheet,built,"capture p-486: every stock item below its minimum, with preferred vendor, quantities and the quantity to order. Quantity on order and sales backorders print zero until purchase order receipts and sales backorders are carried against items; declared."
+report:Inventory/Inventory Stock Status Report,report,vm,Inventory,Inventory Stock Status Report,built,"capture p-487: item, class, stocking UM, quantity on hand, minimum stock, reorder quantity and location, with the no-data message. Minimum and reorder quantity are now saved by Maintain Inventory Items."
 report:Inventory/Inventory Unit Activity Report,report,vm,Inventory,Inventory Unit Activity Report,built,"capture p-488: beginning quantity, units sold, units purchased, adjustment and assembly quantities, and the quantity on hand. Adjustment and assembly movements stay zero until those windows store their own history."
 report:Inventory/Inventory Valuation Report,report,vm,Inventory,Inventory Valuation Report,built,"capture p-489: item, description, stocking unit, cost method, quantity on hand, item value, average cost and share of the whole stock value; the captured empty message."
 report:Inventory/Item Costing Report,report,vm,Inventory,Item Costing Report,built,"capture p-490: receipts and issues per item with quantity, item cost, actual cost and remaining quantity. Assembly and adjustment columns are not printed yet because those movements are not stored."
 report:Inventory/Item List,report,vm,Inventory,Item List,built,text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json
 report:Inventory/Item Master List,report,vm,Inventory,Item Master List,built,text_list from lists.rs; layout help-derived and recorded in spec/goldens/item-job-employee-lists.json
-report:Inventory/Item Price List,report,vm,Inventory,Item Price List,spec,Items with quantity on hand and each available sales price.
+report:Inventory/Item Price List,report,vm,Inventory,Item Price List,built,"capture p-493: item, tax type and commission, stocking unit, the ten price levels stacked as printed, and quantity on hand. Only price level 1 can be typed in Maintain Inventory Items today; levels 2 to 10 print zero; declared."
 report:Inventory/Physical Inventory List,report,vm,Inventory,Physical Inventory List,spec,Worksheet to check the actual number of items in a physical inventory vs. what F
 report:Inventory/Serial Number History Report,report,vm,Inventory,Serial Number History Report,spec,Status of serial numbers and their transaction history.
 report:Inventory/Shipment Register,report,vm,Inventory,Shipment Register,spec,Shipments and their respective status.

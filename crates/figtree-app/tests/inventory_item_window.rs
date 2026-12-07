@@ -36,3 +36,21 @@ fn a_saved_item_keeps_its_description_and_sales_account() {
         ("Synthetic Widget".to_string(), "4000".to_string())
     );
 }
+
+#[test]
+fn minimum_stock_and_reorder_quantity_survive_a_save_and_reload() {
+    use figtree_app::inventory_item::ItemForm;
+    use figtree_store::CompanyDb;
+
+    let mut db = CompanyDb::open_memory().expect("db");
+    let mut form = ItemForm::new();
+    form.id = "SYN-9".into();
+    form.description = "Synthetic part".into();
+    form.minimum_stock = "5.00".into();
+    form.reorder_quantity = "8.00".into();
+    form.store(&mut db).expect("save");
+
+    let reloaded = ItemForm::load(&db, "SYN-9");
+    assert_eq!(reloaded.minimum_stock, "5.00");
+    assert_eq!(reloaded.reorder_quantity, "8.00");
+}

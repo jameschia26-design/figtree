@@ -1573,3 +1573,334 @@ pub fn items_purchased(company: &str, period: &str, rows: &[ItemLineRow]) -> Rep
     ]);
     report
 }
+
+/// One item on the Inventory Stock Status Report (capture p-487).
+pub struct StockStatusRow {
+    pub id: String,
+    pub description: String,
+    pub class: String,
+    pub stocking_unit: String,
+    pub on_hand: i64,
+    pub minimum: i64,
+    pub reorder: i64,
+    pub location: String,
+}
+
+/// `Inventory Stock Status Report`: what is on hand beside the minimum and the
+/// reorder quantity.
+pub fn inventory_stock_status(company: &str, as_of: &str, rows: &[StockStatusRow]) -> Report {
+    let columns = vec![
+        Column {
+            title: String::new(),
+            width: 24,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Item Class".into(),
+            width: 14,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Stocking UM".into(),
+            width: 13,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Qty on Hand".into(),
+            width: 12,
+            align: Align::Right,
+            money: false,
+        },
+        Column {
+            title: "Min Stock".into(),
+            width: 11,
+            align: Align::Right,
+            money: false,
+        },
+        Column {
+            title: "Reorder Qty".into(),
+            width: 12,
+            align: Align::Right,
+            money: false,
+        },
+        Column {
+            title: "Location".into(),
+            width: 12,
+            align: Align::Left,
+            money: false,
+        },
+    ];
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Inventory Stock Status Report".into(),
+            format!("As of {as_of}"),
+        ],
+        columns,
+    );
+    report.titles.push(
+        "Filter Criteria includes: 1) Stock/Assembly/Serialized. Report order is by ID. Report is printed with shortened descriptions."
+            .into(),
+    );
+    for row in rows {
+        report.row(vec![
+            Cell::text(format!("{}\n{}", row.id, row.description)),
+            Cell::text(row.class.clone()),
+            Cell::text(row.stocking_unit.clone()),
+            Cell::text(qty_text(row.on_hand)),
+            Cell::text(qty_text(row.minimum)),
+            Cell::text(qty_text(row.reorder)),
+            Cell::text(row.location.clone()),
+        ]);
+    }
+    if rows.is_empty() {
+        report.note = Some("This report contains no data.".into());
+    }
+    report
+}
+
+/// One item on the Inventory Reorder Worksheet (capture p-486).
+pub struct ReorderRow {
+    pub id: String,
+    pub description: String,
+    pub purchase_description: String,
+    pub vendor_id: String,
+    pub vendor_name: String,
+    pub on_hand: i64,
+    pub on_order: i64,
+    pub sales_backorders: i64,
+    pub minimum: i64,
+    pub reorder: i64,
+    pub to_order: i64,
+}
+
+/// `Inventory Reorder Worksheet`: what to buy, and how much.
+pub fn inventory_reorder(company: &str, as_of: &str, rows: &[ReorderRow]) -> Report {
+    let columns = vec![
+        Column {
+            title: String::new(),
+            width: 22,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Pref Vendor ID".into(),
+            width: 14,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Qty on Hand".into(),
+            width: 12,
+            align: Align::Right,
+            money: false,
+        },
+        Column {
+            title: "Qty on Order".into(),
+            width: 13,
+            align: Align::Right,
+            money: false,
+        },
+        Column {
+            title: "Sales BOs".into(),
+            width: 10,
+            align: Align::Right,
+            money: false,
+        },
+        Column {
+            title: "Min Stock".into(),
+            width: 10,
+            align: Align::Right,
+            money: false,
+        },
+        Column {
+            title: "Reorder Qty".into(),
+            width: 12,
+            align: Align::Right,
+            money: false,
+        },
+        Column {
+            title: "Qty to Order".into(),
+            width: 13,
+            align: Align::Right,
+            money: false,
+        },
+    ];
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Inventory Reorder Worksheet".into(),
+            format!("As of {as_of}"),
+        ],
+        columns,
+    );
+    report.titles.push(
+        "Filter Criteria includes: 1) Stock/Assembly/Serialized; 2) Below Minimum. Report order is by Item ID. Report is printed with shortened descriptions."
+            .into(),
+    );
+    for row in rows {
+        report.row(vec![
+            Cell::text(format!(
+                "{}\n{}\n{}",
+                row.id, row.description, row.purchase_description
+            )),
+            Cell::text(format!("{}\n{}", row.vendor_id, row.vendor_name)),
+            Cell::text(qty_text(row.on_hand)),
+            Cell::text(qty_text(row.on_order)),
+            Cell::text(qty_text(row.sales_backorders)),
+            Cell::text(qty_text(row.minimum)),
+            Cell::text(qty_text(row.reorder)),
+            Cell::text(qty_text(row.to_order)),
+        ]);
+    }
+    if rows.is_empty() {
+        report.note = Some("This report contains no data.".into());
+    }
+    report
+}
+
+/// One item on the Buyer Report (capture p-481).
+pub struct BuyerRow {
+    pub id: String,
+    pub description: String,
+    pub buyer: String,
+    pub vendor_id: String,
+    pub vendor_name: String,
+}
+
+/// `Buyer Report`: which buyer and preferred vendor each stock item belongs to.
+pub fn buyer_report(company: &str, rows: &[BuyerRow]) -> Report {
+    let columns = vec![
+        Column {
+            title: "Item ID".into(),
+            width: 12,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Item Description".into(),
+            width: 16,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Buyer ID".into(),
+            width: 8,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Preferred Vendor ID".into(),
+            width: 20,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Preferred Vendor Name".into(),
+            width: 22,
+            align: Align::Left,
+            money: false,
+        },
+    ];
+    let mut report = Report::new(vec![company.to_string(), "Buyer Report".into()], columns);
+    report.titles.push(
+        "Filter Criteria includes: 1) Active items; 2) Stock Item. Report order is by ID.".into(),
+    );
+    for row in rows {
+        report.row(vec![
+            Cell::text(row.id.clone()),
+            Cell::text(row.description.clone()),
+            Cell::text(row.buyer.clone()),
+            Cell::text(row.vendor_id.clone()),
+            Cell::text(row.vendor_name.clone()),
+        ]);
+    }
+    if rows.is_empty() {
+        report.note = Some("This report contains no data.".into());
+    }
+    report
+}
+
+/// One item on the Item Price List (capture p-493).
+pub struct PriceRow {
+    pub id: String,
+    pub description: String,
+    pub tax_type: String,
+    pub commission: String,
+    pub stocking: String,
+    pub prices: [Cents; 10],
+    pub on_hand: i64,
+}
+
+/// `Item Price List`: the ten price levels and what is on hand.
+pub fn item_price_list(company: &str, rows: &[PriceRow]) -> Report {
+    let columns = vec![
+        Column {
+            title: "Item ID".into(),
+            width: 12,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Item Description".into(),
+            width: 18,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Tax Type\nCommission".into(),
+            width: 11,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Stocking".into(),
+            width: 10,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: (1..=10)
+                .map(|level| format!("Price Level {level}"))
+                .collect::<Vec<_>>()
+                .join("\n"),
+            width: 15,
+            align: Align::Right,
+            money: true,
+        },
+        Column {
+            title: "Qty on Hand".into(),
+            width: 12,
+            align: Align::Right,
+            money: false,
+        },
+    ];
+    let mut report = Report::new(vec![company.to_string(), "Item Price List".into()], columns);
+    report.titles.push(
+        "Filter Criteria includes: Report order is by ID. Report is printed with shortened descriptions."
+            .into(),
+    );
+    for row in rows {
+        report.row(vec![
+            Cell::text(row.id.clone()),
+            Cell::text(row.description.clone()),
+            Cell::text(format!("{}\n{}", row.tax_type, row.commission)),
+            Cell::text(row.stocking.clone()),
+            Cell::text(
+                row.prices
+                    .iter()
+                    .map(|price| price.display())
+                    .collect::<Vec<_>>()
+                    .join("\n"),
+            ),
+            Cell::text(qty_text(row.on_hand)),
+        ]);
+    }
+    if rows.is_empty() {
+        report.note = Some("This report contains no data.".into());
+    }
+    report
+}

@@ -188,9 +188,9 @@ impl Report {
             .iter()
             .map(|c| Cell::text(c.title.clone()))
             .collect();
-        lines.push(join_row(&self.columns, &header));
+        lines.extend(join_rows(&self.columns, &header));
         for extra in &self.extra_header {
-            lines.push(join_row(&self.columns, extra));
+            lines.extend(join_rows(&self.columns, extra));
         }
         lines.push("-".repeat(width));
         if let Some(note) = &self.note {
@@ -207,7 +207,7 @@ impl Report {
             if rule {
                 lines.push("-".repeat(width));
             }
-            lines.push(join_row(&self.columns, cells));
+            lines.extend(join_rows(&self.columns, cells));
         }
         ReportPage { lines }
     }
@@ -232,38 +232,54 @@ pub fn render_text(
     report.render_text()
 }
 
-fn join_row(columns: &[Column], cells: &[Cell]) -> String {
-    let mut out = String::new();
-    for (i, col) in columns.iter().enumerate() {
-        let raw = match cells.get(i) {
-            None => String::new(),
-            Some(Cell::Amount(c)) => c.display(),
-            Some(Cell::Text(t)) => t.clone(),
-        };
-        let text = if col.money && matches!(cells.get(i), Some(Cell::Text(_))) {
-            Cents::from_str_amount(&raw)
-                .map(|c| c.display())
-                .unwrap_or(raw)
-        } else {
-            raw
-        };
-        let fit: String = text.chars().take(col.width).collect();
-        let pad = col.width.saturating_sub(fit.chars().count());
-        if i > 0 {
-            out.push(' ');
-        }
-        match col.align {
-            Align::Left => {
-                out.push_str(&fit);
-                out.push_str(&" ".repeat(pad));
+/// One printed row may be several physical lines: the reference stacks an ID
+/// over its name, and the item price list stacks ten price levels. Amounts and
+/// money columns print on the first line only, as they do in the captures.
+fn join_rows(columns: &[Column], cells: &[Cell]) -> Vec<String> {
+    let texts: Vec<Vec<String>> = columns
+        .iter()
+        .enumerate()
+        .map(|(i, col)| {
+            let raw = match cells.get(i) {
+                None => String::new(),
+                Some(Cell::Amount(c)) => c.display(),
+                Some(Cell::Text(t)) => t.clone(),
+            };
+            let text = if col.money && matches!(cells.get(i), Some(Cell::Text(_))) {
+                Cents::from_str_amount(&raw)
+                    .map(|c| c.display())
+                    .unwrap_or(raw)
+            } else {
+                raw
+            };
+            text.split('\n').map(|part| part.to_string()).collect()
+        })
+        .collect();
+    let height = texts.iter().map(Vec::len).max().unwrap_or(1);
+    let mut lines = Vec::new();
+    for line in 0..height {
+        let mut out = String::new();
+        for (i, (col, parts)) in columns.iter().zip(&texts).enumerate() {
+            let raw = parts.get(line).cloned().unwrap_or_default();
+            let fit: String = raw.chars().take(col.width).collect();
+            let pad = col.width.saturating_sub(fit.chars().count());
+            if i > 0 {
+                out.push(' ');
             }
-            Align::Right => {
-                out.push_str(&" ".repeat(pad));
-                out.push_str(&fit);
+            match col.align {
+                Align::Left => {
+                    out.push_str(&fit);
+                    out.push_str(&" ".repeat(pad));
+                }
+                Align::Right => {
+                    out.push_str(&" ".repeat(pad));
+                    out.push_str(&fit);
+                }
             }
         }
+        lines.push(out.trim_end().to_string());
     }
-    out.trim_end().to_string()
+    lines
 }
 
 /// General Ledger Trial Balance rows shaped for the VIEW's column order.

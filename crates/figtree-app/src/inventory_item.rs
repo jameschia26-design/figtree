@@ -122,6 +122,8 @@ impl ItemForm {
             (&mut form.gl_cost_of_sales_account, "gl_cost_of_sales"),
             (&mut form.preferred_vendor, "preferred_vendor"),
             (&mut form.buyer_id, "buyer_id"),
+            (&mut form.minimum_stock, "minimum"),
+            (&mut form.reorder_quantity, "reorder_quantity"),
         ] {
             if let Ok(Some(value)) = db.setting(&format!("item.{}.{name}", form.id)) {
                 *field = value;
@@ -167,6 +169,8 @@ impl ItemForm {
             (&self.buyer_id, "buyer_id"),
             (&self.price_level_1, "price_level_1"),
             (&self.last_unit_cost, "last_unit_cost"),
+            (&self.minimum_stock, "minimum"),
+            (&self.reorder_quantity, "reorder_quantity"),
         ] {
             db.set_setting(&format!("item.{}.{name}", self.id.trim()), value)
                 .map_err(|error| error.to_string())?;
