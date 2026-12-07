@@ -45,6 +45,47 @@ impl ReportCatalogue {
     }
 }
 
+/// The Form Types the Forms tab shows, in the reference's own order (capture
+/// p-355). Each FRM from the install CD falls under exactly one of these.
+pub const FORM_TYPES: [&str; 10] = [
+    "Invoices and Packing Slips",
+    "Checks",
+    "Payroll Checks",
+    "Credit Memos",
+    "Customer Labels and Letters",
+    "Customer Statements",
+    "Employee Labels and Letters",
+    "Receipts and Deposits",
+    "Tax Forms",
+    "Vendor Labels and Letters",
+];
+
+/// The Form Types entry one extracted form belongs to.
+pub fn form_type_of(form_type: &str) -> &'static str {
+    let name = form_type.to_ascii_lowercase();
+    if name.contains("employee labels") {
+        "Employee Labels and Letters"
+    } else if name.contains("vendor labels") {
+        "Vendor Labels and Letters"
+    } else if name.contains("customer labels") || name.starts_with("overdue") {
+        "Customer Labels and Letters"
+    } else if name.contains("statement") {
+        "Customer Statements"
+    } else if name.contains("deposit") {
+        "Receipts and Deposits"
+    } else if name.contains("credit memo") {
+        "Credit Memos"
+    } else if name.contains("payroll") {
+        "Payroll Checks"
+    } else if name.starts_with("ocr") || name.contains("check") {
+        "Checks"
+    } else if name.contains("tax") {
+        "Tax Forms"
+    } else {
+        "Invoices and Packing Slips"
+    }
+}
+
 /// The Forms tab's list, read from `spec/forms.json` (the FRM files on the
 /// install CD). The reference groups these by form type; so does this list.
 #[derive(Debug, Clone, Default)]
@@ -88,12 +129,22 @@ impl FormCatalogue {
         Self { types }
     }
 
-    pub fn type_names(&self) -> Vec<&String> {
-        self.types.keys().collect()
+    /// The form types in the order the window shows them: alphabetical, so the
+    /// chosen index means the same thing between frames.
+    pub fn type_names(&self) -> Vec<&'static str> {
+        FORM_TYPES.to_vec()
     }
 
+    /// Every form whose extracted type falls under `form_type`.
     pub fn forms(&self, form_type: &str) -> Vec<FormEntry> {
-        self.types.get(form_type).cloned().unwrap_or_default()
+        let mut entries: Vec<FormEntry> = self
+            .types
+            .iter()
+            .filter(|(kind, _)| form_type_of(kind) == form_type)
+            .flat_map(|(_, entries)| entries.clone())
+            .collect();
+        entries.sort_by(|a, b| a.file.cmp(&b.file));
+        entries
     }
 }
 
@@ -140,13 +191,13 @@ pub fn draw_forms(ui: &mut egui::Ui, forms: &FormCatalogue, state: &mut Selector
         });
         return;
     }
-    let type_name = types[state.form_type.min(types.len() - 1)].clone();
+    let type_name = types[state.form_type.min(types.len() - 1)].to_string();
     ui.horizontal_top(|ui| {
         ui.vertical(|ui| {
             ui.label("Form Types:");
             for (index, name) in types.iter().enumerate() {
                 if ui
-                    .selectable_label(state.form_type == index, name.as_str())
+                    .selectable_label(state.form_type == index, *name)
                     .clicked()
                 {
                     state.form_type = index;
@@ -307,21 +358,41 @@ mod form_tests {
     }"#;
 
     #[test]
-    fn the_forms_tab_groups_by_the_form_type_the_cd_records() {
+    fn the_forms_tab_groups_by_the_reference_form_types() {
         let forms = FormCatalogue::from_json(FORMS);
-        assert_eq!(
-            forms.type_names(),
-            vec!["Tax Forms", "Vendor Labels and Letters"]
-        );
+        // The window always shows the reference's ten Form Types, in its order.
+        assert_eq!(forms.type_names(), FORM_TYPES.to_vec());
         let letters = forms.forms("Vendor Labels and Letters");
         assert_eq!(letters.len(), 2);
         assert_eq!(letters[0].file, "AAA.FRM");
         assert_eq!(letters[1].description, "Vendor letter");
+        assert_eq!(forms.forms("Tax Forms").len(), 1);
     }
 
     #[test]
-    fn an_unreadable_forms_list_leaves_no_forms_rather_than_inventing_one() {
+    fn an_unreadable_forms_list_leaves_every_type_empty() {
         let forms = FormCatalogue::from_json("not json");
-        assert!(forms.type_names().is_empty());
+        for name in FORM_TYPES {
+            assert!(forms.forms(name).is_empty(), "{name} invented a form");
+        }
+    }
+
+    #[test]
+    fn every_extracted_form_lands_under_one_of_the_reference_types() {
+        for kind in [
+            "Invoice",
+            "Checks OCR",
+            "Payroll Checks",
+            "Credit Memo",
+            "Customer Labels 1 x 10",
+            "Statement",
+            "Employee Labels 3 x 10",
+            "Deposit Ticket",
+            "Tax Forms",
+            "Vendor Labels Continuous",
+            "Overdue 31-60 Days - Medium",
+        ] {
+            assert!(FORM_TYPES.contains(&form_type_of(kind)), "{kind}");
+        }
     }
 }

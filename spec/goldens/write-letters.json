@@ -1,0 +1,55 @@
+{
+ "source": "Tasks > Write Letters, captured from the offline reference",
+ "captures": [
+  "p-354-tasks-write-letters-submenu.png",
+  "p-355-customer-letters-form-selector.png"
+ ],
+ "submenu": [
+  "Customer Letters...",
+  "Employee Letters...",
+  "Vendor Letters..."
+ ],
+ "opens": "Select a Report or Form on the Forms tab",
+ "form_types_seen": [
+  "Invoices and Packing Slips",
+  "Checks",
+  "Payroll Checks",
+  "Credit Memos",
+  "Customer Labels and Letters",
+  "Customer Statements",
+  "Employee Labels and Letters"
+ ],
+ "customer_form_type": "Customer Labels and Letters",
+ "forms_seen_for_customer_letters": [
+  "Account Info Verification",
+  "Collection Letter 1",
+  "Collection Letter 2",
+  "Collection Letter 3",
+  "Customer Labels 1 x 10",
+  "Customer Labels 3 x 10",
+  "Customer Labels Continuous",
+  "Customer Shipping Add Labels",
+  "Detail Collection Letter",
+  "New Customer Welcome",
+  "Overdue 31-60 Days - Medium",
+  "Overdue 61-90 Days - Firm",
+  "Overdue < 30 Days - Soft",
+  "Overdue >90 Days",
+  "Overdue >90 Days - Coll Agency",
+  "Proposal Transmittal Letter",
+  "Prospect Discount Offer",
+  "Sales Reminder"
+ ],
+ "description_seen": "Letter requesting a customer's verification of outstanding payables.",
+ "toolbar": [
+  "Close",
+  "Delete",
+  "Copy",
+  "Help"
+ ],
+ "help_derived": [
+  "the remaining window Form Types below Employee Labels and Letters",
+  "the mapping from each extracted FRM type onto a window Form Type"
+ ],
+ "posting": "none"
+}

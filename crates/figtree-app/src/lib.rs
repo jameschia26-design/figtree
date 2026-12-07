@@ -2177,6 +2177,38 @@ impl Shell {
     }
 
     /// Opens Select a Report or Form, optionally on a named category.
+    /// Opens the Forms tab on one form type, the way Tasks > Write Letters
+    /// arrives at it (capture p-355).
+    pub fn open_form_selector(&mut self, form_type: Option<&str>) {
+        let mut state = selector::SelectorState {
+            forms_tab: true,
+            ..selector::SelectorState::new()
+        };
+        if let Some(name) = form_type {
+            if let Some(index) = self
+                .forms
+                .type_names()
+                .iter()
+                .position(|candidate| *candidate == name)
+            {
+                state.form_type = index;
+            }
+        }
+        if self
+            .windows
+            .iter()
+            .any(|window| window.title == "Select a Report or Form" && window.open)
+        {
+            return;
+        }
+        self.windows.push(OpenWindow {
+            title: "Select a Report or Form".to_string(),
+            body: Body::Selector(Box::new(state)),
+            open: true,
+        });
+        self.status.message = "Select a Report or Form".to_string();
+    }
+
     pub fn open_report_selector(&mut self, category: Option<&str>) {
         let mut state = selector::SelectorState::new();
         if let Some(name) = category {
@@ -2184,7 +2216,7 @@ impl Shell {
                 .catalogue
                 .categories()
                 .iter()
-                .position(|candidate| candidate.as_str() == name)
+                .position(|candidate| *candidate == name)
             {
                 state.category = index;
             }
@@ -3042,6 +3074,17 @@ impl Shell {
             result = window.run(&self.db);
         }
         result
+    }
+
+    /// The form type the open selector is showing, for tests.
+    pub fn selector_form_type_for_test(&self) -> Option<String> {
+        self.windows.iter().find_map(|window| match &window.body {
+            Body::Selector(state) => {
+                let types = self.forms.type_names();
+                types.get(state.form_type).map(|name| (*name).to_string())
+            }
+            _ => None,
+        })
     }
 
     /// One stored setting, for tests.
@@ -4843,6 +4886,18 @@ impl Shell {
                 });
             }
             self.status.message = format!("{plain}: not available");
+            return;
+        }
+        if plain == "Customer Letters" || plain == "Customer Letters..." {
+            self.open_form_selector(Some("Customer Labels and Letters"));
+            return;
+        }
+        if plain == "Vendor Letters" || plain == "Vendor Letters..." {
+            self.open_form_selector(Some("Vendor Labels and Letters"));
+            return;
+        }
+        if plain == "Employee Letters" || plain == "Employee Letters..." {
+            self.open_form_selector(Some("Employee Labels and Letters"));
             return;
         }
         if plain == "Select Import/Export" || plain == "Select Import/Export..." {

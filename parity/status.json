@@ -699,6 +699,18 @@
   "notes": "crates/figtree-app/src/credit_memo.rs with vendor = true, from capture p-214; posts posting::ap_credit_memo",
   "status": "built"
  },
+ "menu:Tasks/Write Letters/Customer Letters...": {
+  "notes": "opens the Forms tab on its form type; capture p-355",
+  "status": "built"
+ },
+ "menu:Tasks/Write Letters/Employee Letters...": {
+  "notes": "opens the Forms tab on its form type; capture p-355",
+  "status": "built"
+ },
+ "menu:Tasks/Write Letters/Vendor Letters...": {
+  "notes": "opens the Forms tab on its form type; capture p-355",
+  "status": "built"
+ },
  "report:Accounts Payable/Aged Payables": {
   "notes": "window opens from the company's own documents; golden in spec/goldens",
   "status": "built"
