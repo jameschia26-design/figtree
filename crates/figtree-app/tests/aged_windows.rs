@@ -35,3 +35,19 @@ fn the_vendor_ledger_shows_the_bill_as_a_purchase_journal_credit() {
     assert!(text.contains("PJ"), "{text}");
     assert!(text.contains("500.00"), "{text}");
 }
+
+#[test]
+fn the_audit_trail_report_prints_the_reference_columns() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Audit Trail Report")));
+    let text = shell.report_text_for_test("Audit Trail Report");
+    assert!(text.contains("Audit Trail Report"), "{text}");
+    assert!(text.contains("For the Period From"), "{text}");
+    assert!(
+        text.contains("Filter Criteria includes: 1) All Actions."),
+        "{text}"
+    );
+    assert!(text.contains("User Name"), "{text}");
+    assert!(text.contains("Transaction Reference"), "{text}");
+    assert!(text.contains("Not Available"), "{text}");
+}

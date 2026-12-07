@@ -1232,7 +1232,7 @@ report:Time/Expense Reports/Tickets Recorded By,report,vm,Time/Expense Reports,T
 report:Time/Expense Reports/Tickets Used in Invoicing,report,vm,Time/Expense Reports,Tickets Used in Invoicing,spec,Tickets billed to customers (applied to a sales invoice).
 report:Time/Expense Reports/Tickets by Item ID,report,vm,Time/Expense Reports,Tickets by Item ID,spec,"Tickets summarized by Item ID, or all tickets that reference each item."
 report:Time/Expense Reports/Time Ticket Register,report,vm,Time/Expense Reports,Time Ticket Register,spec,"Time ticket information including ticket number, date, who recorded the ticket, "
-report:Company Reports/Audit Trail Report,report,vm,Company Reports,Audit Trail Report,spec,Changes made to maintenance items and transactions showing the ID of the user th
+report:Company Reports/Audit Trail Report,report,vm,Company Reports,Audit Trail Report,built,"figtree_reports::audit_trail from capture p-48, fed by the store's audit_rows; date and time come from the audit stamp"
 report:Company Reports/Find Transactions Report,report,vm,Company Reports,Find Transactions Report,spec,Find transactions based on search criteria that you provide.
 report:Inventory/Assemblies Adjustment Journal,report,vm,Inventory,Assemblies Adjustment Journal,spec,General ledger transactions generated when assemblies were built or unbuilt.
 report:Inventory/Assembly List,report,vm,Inventory,Assembly List,spec,Assembly items and the number of components used in each assembly.

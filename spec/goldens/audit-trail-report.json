@@ -1,0 +1,43 @@
+{
+ "source": "Audit Trail Report output in the offline reference",
+ "capture": "p-48-audit-trail-report-output.png",
+ "header": [
+  "SYNTHETIC PARITY FIXTURE",
+  "Audit Trail Report",
+  "For the Period From Dec 5, 2026 to Dec 5, 2026"
+ ],
+ "filter_line": "Filter Criteria includes: 1) All Actions.",
+ "columns": [
+  "Date",
+  "Time",
+  "User Name",
+  "Action",
+  "Window Name",
+  "Transaction ID",
+  "Transaction Reference",
+  "Amount"
+ ],
+ "rows_sample": [
+  [
+   "12/5/26",
+   "9:10 AM",
+   "Not Available",
+   "Add",
+   "Maintain Chart of A...",
+   "1000",
+   "",
+   ""
+  ],
+  [
+   "12/5/26",
+   "9:16 AM",
+   "Not Available",
+   "Add",
+   "General Journal E...",
+   "",
+   "",
+   "1,250.00"
+  ]
+ ],
+ "notes": "the user column prints Not Available when nobody is signed on; the amount appears only on transactions that carry one"
+}

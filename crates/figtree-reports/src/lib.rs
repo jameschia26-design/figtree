@@ -43,6 +43,16 @@ pub struct Column {
 }
 
 impl Column {
+    /// A plain column, for reports whose VIEW is not the source of the widths.
+    pub fn new(title: &str, width: usize) -> Self {
+        Self {
+            title: title.to_string(),
+            width,
+            align: Align::Left,
+            money: false,
+        }
+    }
+
     /// Column widths come from the VIEW; money columns are right aligned and
     /// two-decimal, matching the reference report output.
     pub fn from_view(field: &ViewField) -> Self {
@@ -1285,4 +1295,113 @@ mod tests {
         assert_eq!(rows[0][2], "1,250.00");
         assert_eq!(rows[1][3], "1,250.00");
     }
+}
+
+/// One line of the Audit Trail Report (capture p-48): date, time, the user
+/// (the reference prints "Not Available" when no user is signed on), the action,
+/// the window the action came from, and the transaction it touched.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct AuditLine {
+    /// `YYYY-MM-DD HH:MM:SS`, as SQLite writes it.
+    pub at: String,
+    pub action: String,
+    pub subject: String,
+    pub detail: String,
+}
+
+/// The Audit Trail Report: eight columns and the "For the Period From … to …"
+/// heading the reference prints.
+pub fn audit_trail(company: &str, from: &str, to: &str, lines: &[AuditLine]) -> Report {
+    let mut columns = vec![
+        Column::new("Date", 10),
+        Column::new("Time", 10),
+        Column::new("User Name", 14),
+        Column::new("Action", 9),
+        Column::new("Window Name", 22),
+        Column::new("Transaction ID", 15),
+        Column::new("Transaction Reference", 22),
+        Column::new("Amount", 13),
+    ];
+    columns[7].align = Align::Right;
+    let mut out = Report::new(
+        vec![
+            company.to_string(),
+            "Audit Trail Report".to_string(),
+            format!("For the Period From {from} to {to}"),
+            "Filter Criteria includes: 1) All Actions.".to_string(),
+        ],
+        columns,
+    );
+    for line in lines {
+        let (date, time) = line
+            .at
+            .split_once(' ')
+            .map(|(d, t)| (d.to_string(), t.to_string()))
+            .unwrap_or_else(|| (line.at.clone(), String::new()));
+        out.row(vec![
+            Cell::text(short_date(&date)),
+            Cell::text(short_time(&time)),
+            Cell::text("Not Available"),
+            Cell::text(title_case(&line.action)),
+            Cell::text(window_name(&line.subject)),
+            Cell::text(line.detail.clone()),
+            Cell::text(""),
+            Cell::text(""),
+        ]);
+    }
+    out
+}
+
+/// `2026-12-05` as `12/5/26`.
+fn short_date(date: &str) -> String {
+    let parts: Vec<&str> = date.split('-').collect();
+    if parts.len() != 3 {
+        return date.to_string();
+    }
+    format!(
+        "{}/{}/{}",
+        parts[1].trim_start_matches('0'),
+        parts[2].trim_start_matches('0'),
+        &parts[0][2.min(parts[0].len())..]
+    )
+}
+
+/// `09:10:00` as `9:10 AM`.
+fn short_time(time: &str) -> String {
+    let parts: Vec<&str> = time.split(':').collect();
+    if parts.len() < 2 {
+        return time.to_string();
+    }
+    let hour: u32 = parts[0].parse().unwrap_or(0);
+    let minute = parts[1];
+    let suffix = if hour < 12 { "AM" } else { "PM" };
+    let hour = match hour % 12 {
+        0 => 12,
+        other => other,
+    };
+    format!("{hour}:{minute} {suffix}")
+}
+
+fn title_case(word: &str) -> String {
+    let mut chars = word.chars();
+    match chars.next() {
+        Some(first) => first.to_uppercase().collect::<String>() + chars.as_str(),
+        None => String::new(),
+    }
+}
+
+/// The audit subject names the table that changed; the report names the window
+/// the operator was in.
+fn window_name(subject: &str) -> String {
+    match subject {
+        "account" => "Maintain Chart of Accounts",
+        "item" => "Maintain Inventory Items",
+        "item_move" => "Inventory Adjustments",
+        "setting" => "Default Information",
+        "journal" => "General Journal Entry",
+        "party" => "Maintain Customers & Vendors",
+        "party_document" => "Sales/Invoicing",
+        other => other,
+    }
+    .to_string()
 }

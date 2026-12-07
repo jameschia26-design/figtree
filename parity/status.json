@@ -366,5 +366,9 @@
  "dlg:sppeachw.dll:155": {
   "status": "built",
   "notes": "crates/figtree-app/src/selector.rs shows the category and its own heading line, as capture p-56 does"
+ },
+ "report:Company Reports/Audit Trail Report": {
+  "status": "built",
+  "notes": "figtree_reports::audit_trail from capture p-48, fed by the store's audit_rows; date and time come from the audit stamp"
  }
 }

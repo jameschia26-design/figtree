@@ -277,6 +277,7 @@ pub enum ReportKind {
     CashAccountRegister,
     CashRequirements,
     CashReceiptsJournal,
+    AuditTrail,
 }
 
 impl ReportKind {
@@ -300,6 +301,7 @@ impl ReportKind {
             Self::CashAccountRegister => "Cash Account Register",
             Self::CashReceiptsJournal => "Cash Receipts Journal",
             Self::CashRequirements => "Cash Requirements",
+            Self::AuditTrail => "Audit Trail Report",
         }
     }
 
@@ -339,6 +341,8 @@ impl ReportKind {
             Some(Self::CashReceiptsJournal)
         } else if l.contains("cash requirements") {
             Some(Self::CashRequirements)
+        } else if l.contains("audit trail") {
+            Some(Self::AuditTrail)
         } else if l.contains("general ledger") {
             Some(Self::GeneralLedger)
         } else {
@@ -3921,6 +3925,24 @@ impl Shell {
                 false,
                 &[],
             )),
+            ReportKind::AuditTrail => {
+                let today = figtree_core::arap::Date::today().us_long();
+                let lines: Vec<figtree_reports::AuditLine> = self
+                    .db
+                    .audit_rows()
+                    .unwrap_or_default()
+                    .into_iter()
+                    .map(|row| figtree_reports::AuditLine {
+                        at: row.at,
+                        action: row.action,
+                        subject: row.subject,
+                        detail: row.detail,
+                    })
+                    .collect();
+                Ok(figtree_reports::audit_trail(
+                    &company, &today, &today, &lines,
+                ))
+            }
             ReportKind::CashRequirements => Ok(figtree_reports::lists::cash_requirements(
                 &company,
                 &format!("As of {}", figtree_core::arap::Date::today().us_long()),

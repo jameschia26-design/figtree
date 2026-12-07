@@ -182,6 +182,15 @@ pub enum StoreError {
     NoItem(String),
 }
 
+/// One row of the audit log, as the Audit Trail Report prints it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct AuditRow {
+    pub at: String,
+    pub action: String,
+    pub subject: String,
+    pub detail: String,
+}
+
 /// Identity and settings of the company stored in the file.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CompanyInfo {
@@ -541,6 +550,24 @@ impl CompanyDb {
                 reversing,
                 rows,
                 posted,
+            });
+        }
+        Ok(out)
+    }
+
+    /// Every audit row, oldest first. `at` is SQLite's `datetime('now')` text.
+    pub fn audit_rows(&self) -> Result<Vec<AuditRow>, StoreError> {
+        let mut stmt = self
+            .conn
+            .prepare("SELECT at, action, subject, detail FROM audit ORDER BY id")?;
+        let mut rows = stmt.query([])?;
+        let mut out = Vec::new();
+        while let Some(row) = rows.next()? {
+            out.push(AuditRow {
+                at: row.get(0)?,
+                action: row.get(1)?,
+                subject: row.get(2)?,
+                detail: row.get::<_, Option<String>>(3)?.unwrap_or_default(),
             });
         }
         Ok(out)
