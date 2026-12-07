@@ -348,6 +348,7 @@ pub enum ReportKind {
     IncomeBudget,
     IncomeYtdBudgetLastYear,
     StatementChanges,
+    CashFlow,
     GeneralLedger,
     AgedPayables,
     AgedReceivables,
@@ -390,6 +391,7 @@ impl ReportKind {
                 "Year to Date Income Statement Compared with Budget and Last Year"
             }
             Self::StatementChanges => "Statement of Changes in Financial Position",
+            Self::CashFlow => "Cash Flow",
             Self::GeneralLedger => "General Ledger",
             Self::AgedPayables => "Aged Payables",
             Self::AgedReceivables => "Aged Receivables",
@@ -431,6 +433,7 @@ impl ReportKind {
             "income/budget" => return Some(Self::IncomeBudget),
             "income/budget-ytd" => return Some(Self::IncomeYtdBudgetLastYear),
             "stmnt changes" => return Some(Self::StatementChanges),
+            "cash flow" => return Some(Self::CashFlow),
             "income stmnt" => return Some(Self::IncomeStatement),
             "balance sheet" => return Some(Self::BalanceSheet),
             _ => {}
@@ -8087,6 +8090,16 @@ impl Shell {
                     &entries,
                     figtree_core::period::Period::new(year, month),
                     &yearly,
+                ))
+            }
+            ReportKind::CashFlow => {
+                let label = format!("For the Twelve Months Ended {day}");
+                Ok(figtree_reports::statement_of_cash_flow(
+                    &company,
+                    &label,
+                    &chart,
+                    &entries,
+                    figtree_core::period::Period::new(year, month),
                 ))
             }
             ReportKind::StatementChanges => {

@@ -5,8 +5,8 @@ use figtree_core::journal::{JournalEntry, JournalRow};
 use figtree_core::money::Cents;
 use figtree_core::period::Period;
 use figtree_reports::{
-    balance_sheet, general_ledger, income_statement, journal_report, statement_of_changes, Cell,
-    JournalLineRow, LedgerHeading, Line,
+    balance_sheet, general_ledger, income_statement, journal_report, statement_of_cash_flow,
+    statement_of_changes, Cell, JournalLineRow, LedgerHeading, Line,
 };
 use uuid::Uuid;
 
@@ -594,4 +594,71 @@ fn the_statement_of_changes_follows_the_captured_sources_and_uses() {
     assert_eq!(figure("Total sources"), "6,250.00", "{text}");
     assert_eq!(figure("Total uses"), "(2,000.00)", "{text}");
     assert_eq!(figure("Net change"), "4,250.00", "{text}");
+}
+
+#[test]
+fn the_cash_flow_statement_reproduces_the_captured_figures() {
+    // capture p-420: net income 1,750.00, adjustments (1,750.00), investing
+    // (2,000.00), financing 5,000.00 and a net increase in cash of 3,000.00.
+    let mut chart = Chart::default();
+    for (number, description, kind) in [
+        ("1010", "Cash on Hand", AccountType::Cash),
+        (
+            "1100",
+            "Accounts Receivable",
+            AccountType::AccountsReceivable,
+        ),
+        ("1500", "Property and Equipment", AccountType::FixedAssets),
+        ("2000", "Accounts Payable", AccountType::AccountsPayable),
+        ("3920", "Paid-in Capital", AccountType::EquityDoesntClose),
+        ("4000", "Professional Fees", AccountType::Income),
+    ] {
+        chart
+            .add(Chart::new_account(number, description, kind))
+            .expect("account");
+    }
+    let entry = posted(
+        "12/31/26",
+        "GJ1",
+        vec![
+            JournalRow::debit("1010", "", amount("3,000.00")),
+            JournalRow::debit("1100", "", amount("2,250.00")),
+            JournalRow::debit("1500", "", amount("2,000.00")),
+            JournalRow::credit("2000", "", amount("500.00")),
+            JournalRow::credit("3920", "", amount("5,000.00")),
+            JournalRow::credit("4000", "", amount("1,750.00")),
+        ],
+    );
+    let report = statement_of_cash_flow(
+        "SYNTHETIC PARITY FIXTURE",
+        "For the Twelve Months Ended December 31, 2026",
+        &chart,
+        &[entry],
+        Period::new(2026, 12),
+    );
+    let page = report.render_text();
+    let text = page.lines.join("\n");
+    let figure = |label: &str| {
+        page.lines
+            .iter()
+            .find(|line| line.trim_start().starts_with(label))
+            .and_then(|line| line.split_whitespace().last())
+            .unwrap_or("")
+            .to_string()
+    };
+    assert_eq!(figure("Net Income"), "1,750.00", "{text}");
+    assert_eq!(figure("Total Adjustments"), "(1,750.00)", "{text}");
+    assert_eq!(figure("Net Cash provided by Operations"), "0.00", "{text}");
+    assert_eq!(figure("Net cash used in investing"), "(2,000.00)", "{text}");
+    assert_eq!(figure("Net cash used in financing"), "5,000.00", "{text}");
+    assert_eq!(
+        figure("Net Increase <decrease> in cash"),
+        "3,000.00",
+        "{text}"
+    );
+    assert_eq!(
+        figure("Cash Balance at End of Period"),
+        "3,000.00",
+        "{text}"
+    );
 }

@@ -1,12 +1,13 @@
 {
-  "source": "screen captures of each report displayed in the offline reference",
-  "captures": {
-    "<Standard> Balance Sheet": "p-413-fs-balance-sheet.png",
-    "<Standard> Balance Sheet/Budg.": "p-414-fs-balance-sheet-with-budget.png",
-    "<Standard> Income - 12 Period": "p-415-fs-income-12-periods.png",
-    "<Standard> Income Stmnt": "p-416-fs-income-statement.png",
-    "<Standard> Income/Budget": "p-417-fs-income-budget.png",
-    "<Standard> Income/Budget-YTD": "p-418-fs-income-budget-ytd.png",
-    "<Standard> Stmnt Changes": "p-419-fs-statement-changes.png"
-  }
+ "source": "screen captures of each report displayed in the offline reference",
+ "captures": {
+  "<Standard> Balance Sheet": "p-413-fs-balance-sheet.png",
+  "<Standard> Balance Sheet/Budg.": "p-414-fs-balance-sheet-with-budget.png",
+  "<Standard> Income - 12 Period": "p-415-fs-income-12-periods.png",
+  "<Standard> Income Stmnt": "p-416-fs-income-statement.png",
+  "<Standard> Income/Budget": "p-417-fs-income-budget.png",
+  "<Standard> Income/Budget-YTD": "p-418-fs-income-budget-ytd.png",
+  "<Standard> Stmnt Changes": "p-419-fs-statement-changes.png",
+  "<Standard> Cash Flow": "p-420-fs-cash-flow.png"
+ }
 }

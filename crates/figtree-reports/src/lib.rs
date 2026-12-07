@@ -1162,6 +1162,224 @@ pub fn income_statement_budget(
     report
 }
 
+/// `<Standard> Cash Flow`: the Statement of Cash Flow, operating, investing and
+/// financing, with the Summary block the capture ends on (p-420).
+pub fn statement_of_cash_flow(
+    company: &str,
+    label: &str,
+    chart: &Chart,
+    entries: &[JournalEntry],
+    period: Period,
+) -> Report {
+    let month_nets = chart_nets(chart, &in_period(entries, period));
+    let year_nets = chart_nets(chart, &in_year(entries, period.year.0));
+    let columns = vec![
+        Column {
+            title: String::new(),
+            width: 44,
+            align: Align::Left,
+            money: false,
+        },
+        Column {
+            title: "Current Month".into(),
+            width: 14,
+            align: Align::Right,
+            money: true,
+        },
+        Column {
+            title: "Year to Date".into(),
+            width: 14,
+            align: Align::Right,
+            money: true,
+        },
+    ];
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Statement of Cash Flow".into(),
+            label.into(),
+        ],
+        columns,
+    );
+    let income = |nets: &[(String, String, AccountType, Cents)]| {
+        -(net_section(nets, Section::Income)
+            + net_section(nets, Section::CostOfSales)
+            + net_section(nets, Section::Expenses))
+    };
+    report.row(vec![Cell::text("Cash Flows from operating activities")]);
+    report.row(vec![
+        Cell::text("Net Income"),
+        Cell::text(paren(income(&month_nets))),
+        Cell::text(paren(income(&year_nets))),
+    ]);
+    report.row(vec![Cell::text("Adjustments to reconcile net")]);
+    report.row(vec![Cell::text("income to net cash provided")]);
+    report.row(vec![Cell::text("by operating activities")]);
+    // Every current account the chart carries, in the capture's order.
+    let mut adjustments_month = Cents::ZERO;
+    let mut adjustments_year = Cents::ZERO;
+    for account in chart.accounts() {
+        let is_current_asset = matches!(
+            account.kind,
+            AccountType::Cash
+                | AccountType::AccountsReceivable
+                | AccountType::Inventory
+                | AccountType::OtherCurrentAssets
+        );
+        let is_current_liability = matches!(
+            account.kind,
+            AccountType::AccountsPayable | AccountType::OtherCurrentLiabilities
+        );
+        if account.kind == AccountType::Cash {
+            continue;
+        }
+        if !is_current_asset && !is_current_liability {
+            continue;
+        }
+        let delta = |nets: &[(String, String, AccountType, Cents)]| {
+            nets.iter()
+                .find(|(number, _, _, _)| number == &account.number)
+                .map(|(_, _, _, balance)| *balance)
+                .unwrap_or(Cents::ZERO)
+        };
+        // An increase in a current asset uses cash and an increase in a current
+        // liability provides it, so both take the negative of the balance move.
+        let _ = is_current_liability;
+        let month = Cents::ZERO - delta(&month_nets);
+        let year = Cents::ZERO - delta(&year_nets);
+        adjustments_month += month;
+        adjustments_year += year;
+        report.row(vec![
+            Cell::text(account.description.clone()),
+            Cell::text(paren(month)),
+            Cell::text(paren(year)),
+        ]);
+    }
+    report.subtotal(vec![
+        Cell::text("Total Adjustments"),
+        Cell::text(paren(adjustments_month)),
+        Cell::text(paren(adjustments_year)),
+    ]);
+    let operating_month = income(&month_nets) + adjustments_month;
+    let operating_year = income(&year_nets) + adjustments_year;
+    report.subtotal(vec![
+        Cell::text("Net Cash provided by Operations"),
+        Cell::text(paren(operating_month)),
+        Cell::text(paren(operating_year)),
+    ]);
+    report.row(Vec::new());
+    report.row(vec![Cell::text("Cash Flows from investing activities")]);
+    report.row(vec![Cell::text("Used For")]);
+    let fixed_delta = |nets: &[(String, String, AccountType, Cents)]| {
+        nets.iter()
+            .filter(|(_, _, kind, _)| *kind == AccountType::FixedAssets)
+            .fold(Cents::ZERO, |total, (_, _, _, balance)| total + *balance)
+    };
+    let investing_month = Cents::ZERO - fixed_delta(&month_nets);
+    let investing_year = Cents::ZERO - fixed_delta(&year_nets);
+    report.row(vec![
+        Cell::text("Property and Equipment"),
+        Cell::text(paren(investing_month)),
+        Cell::text(paren(investing_year)),
+    ]);
+    report.subtotal(vec![
+        Cell::text("Net cash used in investing"),
+        Cell::text(paren(investing_month)),
+        Cell::text(paren(investing_year)),
+    ]);
+    report.row(Vec::new());
+    report.row(vec![Cell::text("Cash Flows from financing activities")]);
+    report.row(vec![Cell::text("Proceeds From")]);
+    let financing_names = [
+        (
+            "Long Term Debt-Noncurrent",
+            AccountType::LongTermLiabilities,
+        ),
+        ("Paid-in Capital", AccountType::EquityDoesntClose),
+        ("Common Stock", AccountType::EquityRetainedEarnings),
+    ];
+    let mut financing_month = Cents::ZERO;
+    let mut financing_year = Cents::ZERO;
+    for (text, kind) in financing_names {
+        let sum = |nets: &[(String, String, AccountType, Cents)]| {
+            nets.iter()
+                .filter(|(_, _, account_kind, _)| *account_kind == kind)
+                .fold(Cents::ZERO, |total, (_, _, _, balance)| total - *balance)
+        };
+        let month = sum(&month_nets);
+        let year = sum(&year_nets);
+        financing_month += month;
+        financing_year += year;
+        report.row(vec![
+            Cell::text(text),
+            Cell::text(paren(month)),
+            Cell::text(paren(year)),
+        ]);
+    }
+    report.row(vec![
+        Cell::text("Dividends Paid"),
+        Cell::text(paren(Cents::ZERO)),
+        Cell::text(paren(Cents::ZERO)),
+    ]);
+    report.row(vec![Cell::text("Used For")]);
+    for text in [
+        "Long Term Debt-Noncurrent",
+        "Paid-in Capital",
+        "Common Stock",
+        "Dividends Paid",
+    ] {
+        report.row(vec![
+            Cell::text(text),
+            Cell::text(paren(Cents::ZERO)),
+            Cell::text(paren(Cents::ZERO)),
+        ]);
+    }
+    report.subtotal(vec![
+        Cell::text("Net cash used in financing"),
+        Cell::text(paren(financing_month)),
+        Cell::text(paren(financing_year)),
+    ]);
+    let net_month = operating_month + investing_month + financing_month;
+    let net_year = operating_year + investing_year + financing_year;
+    report.total(vec![
+        Cell::text("Net Increase <decrease> in cash"),
+        Cell::text(paren(net_month)),
+        Cell::text(paren(net_year)),
+    ]);
+    report.row(Vec::new());
+    report.row(Vec::new());
+    report.row(vec![Cell::text("Summary")]);
+    let cash_balance = |nets: &[(String, String, AccountType, Cents)]| {
+        nets.iter()
+            .filter(|(_, _, kind, _)| *kind == AccountType::Cash)
+            .fold(Cents::ZERO, |total, (_, _, _, balance)| total + *balance)
+    };
+    let end_month = cash_balance(&month_nets);
+    let end_year = cash_balance(&year_nets);
+    let opening: Vec<JournalEntry> = entries
+        .iter()
+        .filter(|entry| entry.period.year.0 < period.year.0)
+        .cloned()
+        .collect();
+    let opening_nets = chart_nets(chart, &opening);
+    report.row(vec![
+        Cell::text("Cash Balance at End of Period"),
+        Cell::text(paren(end_month)),
+        Cell::text(paren(end_year)),
+    ]);
+    report.row(vec![
+        Cell::text("Cash Balance at Beg of Period"),
+        Cell::text(paren(cash_balance(&opening_nets))),
+        Cell::text(paren(cash_balance(&opening_nets))),
+    ]);
+    report.total(vec![
+        Cell::text("Net Increase <Decrease> in Cash"),
+        Cell::text(paren(net_month)),
+        Cell::text(paren(net_year)),
+    ]);
+    report
+}
+
 /// `Year to Date Income Statement Compared with Budget and Last Year`
 /// (capture p-418): seven money columns under four group headings.
 pub fn income_statement_ytd_budget_last_year(
