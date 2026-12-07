@@ -51,6 +51,7 @@ pub mod payroll_setup;
 pub mod purge_wizard;
 pub mod reconcile;
 pub mod register;
+pub mod report_options;
 pub mod report_styles;
 pub mod restore;
 pub mod sales_tax_wizard;
@@ -265,6 +266,7 @@ enum Body {
     Archive(Box<archive::ArchiveWindow>),
     NewCompany(Box<new_company::NewCompany>),
     OpenCompany(Box<open_company::OpenCompany>),
+    ReportOptions(Box<report_options::ReportOptions>),
     CostCodes(Box<job_costs::CostCodesWindow>),
 }
 
@@ -917,6 +919,7 @@ impl Shell {
                     Body::Archive(window) => archive::draw_archive(ui, window),
                     Body::NewCompany(wizard) => new_company::draw_new_company(ui, wizard),
                     Body::OpenCompany(window) => open_company::draw_open_company(ui, window),
+                    Body::ReportOptions(window) => report_options::draw_options(ui, window),
                     Body::CostCodes(window) => job_costs::draw_cost_codes(ui, window),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
@@ -948,6 +951,10 @@ impl Shell {
                 });
             }
         }
+        // A frame that ended with Display or Options pressed acts on it, so the
+        // running program does what the headless tests drive directly.
+        self.handle_selector_options();
+        self.handle_selector_display();
         // The cash account prompt hands over to the entry window on OK.
         let prompted: Option<(settlement::Kind, String, String)> =
             self.windows.iter().find_map(|window| match &window.body {
@@ -1576,6 +1583,17 @@ impl Shell {
         }
     }
 
+    /// Activates Options in the selector, for tests.
+    pub fn press_selector_options_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::Selector(state) = &mut window.body {
+                state.options_requested = true;
+            }
+        }
+        let ctx = egui::Context::default();
+        let _ = ctx.run(egui::RawInput::default(), |ctx| self.ui(ctx));
+    }
+
     /// Activates Display in the selector and returns the answer it shows.
     pub fn display_selected_report_for_test(&mut self) -> String {
         for window in &mut self.windows {
@@ -1583,6 +1601,7 @@ impl Shell {
                 state.display_requested = true;
             }
         }
+        self.handle_selector_options();
         self.handle_selector_display();
         self.windows
             .iter()
@@ -1737,6 +1756,7 @@ impl Shell {
         if let Some(index) = save_customer {
             self.save_customer(index);
         }
+        self.handle_selector_options();
         self.handle_selector_display();
         let style_save = self.windows.iter().position(|window| match &window.body {
             Body::ReportStyles(style) => style.save_requested,
@@ -4782,6 +4802,41 @@ impl Shell {
 
     /// Answers the selector's Display button: a report we can build opens, the
     /// rest say plainly that they are not built yet.
+    /// Opens the chosen report's Options window, as the selector's Options
+    /// button does (capture p-127).
+    fn handle_selector_options(&mut self) {
+        let options_requested = self.windows.iter().position(|window| match &window.body {
+            Body::Selector(state) => state.options_requested,
+            _ => false,
+        });
+        if let Some(index) = options_requested {
+            let chosen = match &mut self.windows[index].body {
+                Body::Selector(state) => {
+                    state.options_requested = false;
+                    let categories = self.catalogue.categories();
+                    let category = categories
+                        .get(state.category.min(categories.len().saturating_sub(1)))
+                        .map(|name| name.to_string())
+                        .unwrap_or_default();
+                    self.catalogue.reports(&category).get(state.report).cloned()
+                }
+                _ => None,
+            };
+            if let Some(report) = chosen {
+                let from = self.status.period.clone();
+                let window = report_options::ReportOptions::for_report(&report, &from, &from);
+                if !self.windows.iter().any(|w| w.title == report && w.open) {
+                    self.windows.push(OpenWindow {
+                        title: report.clone(),
+                        body: Body::ReportOptions(Box::new(window)),
+                        open: true,
+                    });
+                }
+                self.status.message = format!("{report} options");
+            }
+        }
+    }
+
     fn handle_selector_display(&mut self) {
         let picked = self.windows.iter().enumerate().find_map(|(index, w)| {
             if let Body::Selector(state) = &w.body {

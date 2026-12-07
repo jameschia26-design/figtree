@@ -158,6 +158,7 @@ pub struct SelectorState {
     pub form: usize,
     pub message: Option<String>,
     pub display_requested: bool,
+    pub options_requested: bool,
     pub forms_tab: bool,
 }
 
@@ -295,6 +296,9 @@ pub fn draw(
     ui.horizontal(|ui| {
         if ui.button("Display").clicked() {
             state.display_requested = true;
+        }
+        if ui.button("Options").clicked() {
+            state.options_requested = true;
         }
         if ui.button("Close").clicked() {
             state.message = None;

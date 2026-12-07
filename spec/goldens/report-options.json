@@ -1,0 +1,37 @@
+{
+ "source": "The report Options window, captured from the offline reference on the Balance Sheet",
+ "capture": "p-127-balance-sheet-options.png",
+ "title": "<the report's own name>",
+ "tab": "Options",
+ "fields": [
+  "Time Frame:",
+  "From:",
+  "To:",
+  "Right Margin:",
+  "Left Margin:",
+  "Number Of Copies:"
+ ],
+ "units": "Inches",
+ "time_frame_default": "Current Period",
+ "ticks": [
+  "Print Page Numbers",
+  "Show Zero Amounts",
+  "Print All Words Capitalized",
+  "Center on Page"
+ ],
+ "margins_default": "0.250",
+ "copies_default": "1",
+ "buttons": [
+  "OK",
+  "Cancel",
+  "Help"
+ ],
+ "help_derived": [
+  "the other four Time Frame choices",
+  "the from and to dates being filled from the open period"
+ ],
+ "gaps": [
+  "the per-report option sets (aged reports add their own aging and filter rows) are not built; every report so far opens this common window"
+ ],
+ "posting": "none"
+}
