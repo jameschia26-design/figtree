@@ -68,3 +68,26 @@ fn the_trial_balance_zero_amount_tick_reaches_the_report() {
         Some("Yes")
     );
 }
+
+#[test]
+fn the_chosen_as_of_date_heads_the_trial_balance() {
+    let mut shell = Shell::default();
+    shell.open_report_selector(Some("General Ledger"));
+    shell.select_report_for_test("General Ledger", "General Ledger Trial Balance");
+    shell.press_selector_options_for_test();
+    shell.set_modify_as_of_for_test("Dec 1, 2026");
+    shell.press_modify_options_ok_for_test();
+    shell.open_report_selector(Some("General Ledger"));
+    shell.select_report_for_test("General Ledger", "General Ledger Trial Balance");
+    shell.display_selected_report_for_test();
+    let text = shell.report_text_for_test(
+        shell
+            .window_titles()
+            .iter()
+            .find(|title| title.contains("Trial Balance"))
+            .cloned()
+            .unwrap_or_default()
+            .as_str(),
+    );
+    assert!(text.contains("As of Dec 1, 2026"), "{text}");
+}

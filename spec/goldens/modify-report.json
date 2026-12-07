@@ -59,6 +59,7 @@
  "posting": "none",
  "built_here": [
   "the window",
-  "the trial balance's zero-amount tick now decides whether quiet accounts print"
+  "the zero-amount tick decides whether quiet accounts print",
+  "the as-of date heads the trial balance and cuts entries posted after it"
  ]
 }

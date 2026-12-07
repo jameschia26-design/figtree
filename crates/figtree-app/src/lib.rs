@@ -4816,6 +4816,7 @@ impl Shell {
         if window.kind == modify_report::Kind::TrialBalance {
             let value = if window.zero_amounts { "Yes" } else { "No" };
             let _ = self.db.set_setting("report.gl.zero_amounts", value);
+            let _ = self.db.set_setting("report.gl.as_of", &window.as_of_date);
         }
         if let Some(window) = self.windows.get_mut(index) {
             window.open = false;
@@ -4861,6 +4862,16 @@ impl Shell {
             window.open = false;
         }
         self.status.message = format!("{} options saved", side.title());
+    }
+
+    /// Types an as-of date into the open Modify Report, for tests.
+    pub fn set_modify_as_of_for_test(&mut self, text: &str) {
+        for window in &mut self.windows {
+            if let Body::ModifyReport(options) = &mut window.body {
+                options.as_of_choice = 2;
+                options.as_of_date = text.to_string();
+            }
+        }
     }
 
     /// Ticks or clears the zero-amount tick in the open Modify Report, for tests.
@@ -4957,10 +4968,20 @@ impl Shell {
                             Body::AgedOptions(Box::new(window)),
                         )
                     }
-                    (None, Some(kind)) => (
-                        kind.title().to_string(),
-                        Body::ModifyReport(Box::new(modify_report::ModifyReport::new(kind))),
-                    ),
+                    (None, Some(kind)) => {
+                        let (year, month) = self
+                            .db
+                            .info()
+                            .map(|info| (info.current_year, info.current_month))
+                            .unwrap_or((2026, 12));
+                        let day = report_dates(year, month).3;
+                        (
+                            kind.title().to_string(),
+                            Body::ModifyReport(Box::new(modify_report::ModifyReport::new(
+                                kind, &day,
+                            ))),
+                        )
+                    }
                     _ => (
                         report.clone(),
                         Body::ReportOptions(Box::new(report_options::ReportOptions::for_report(
@@ -6905,11 +6926,36 @@ impl Shell {
                     .flatten()
                     .map(|value| value == "Yes")
                     .unwrap_or(true);
+                let chosen = self
+                    .db
+                    .setting("report.gl.as_of")
+                    .ok()
+                    .flatten()
+                    .and_then(|text| {
+                        figtree_core::arap::Date::parse(&text)
+                            .ok()
+                            .map(|date| (format!("As of {text}"), date))
+                    });
+                let (label, upto) = match chosen {
+                    Some((label, date)) => (label, Some(date)),
+                    None => (as_of.to_string(), None),
+                };
+                let kept: Vec<figtree_core::journal::JournalEntry> = entries
+                    .iter()
+                    .filter(|entry| match upto {
+                        Some(date) => match figtree_core::arap::Date::parse(&entry.date) {
+                            Ok(entry_date) => entry_date <= date,
+                            Err(_) => false,
+                        },
+                        None => true,
+                    })
+                    .cloned()
+                    .collect();
                 figtree_reports::trial_balance_report_with(
                     &company,
-                    as_of,
+                    &label,
                     &chart,
-                    &entries,
+                    &kept,
                     include_zero,
                 )
             }

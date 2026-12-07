@@ -109,6 +109,9 @@ pub struct ModifyReport {
     pub sort: usize,
     pub zero_amounts: bool,
     pub summarise: bool,
+    /// The as-of date the report will print; the reference fills it from the
+    /// open period and lets it be changed.
+    pub as_of_date: String,
     pub chosen_filter: usize,
     pub filters: Vec<(String, String)>,
     #[serde(skip)]
@@ -118,9 +121,10 @@ pub struct ModifyReport {
 impl ModifyReport {
     /// The window as the reference opens it: Specific Period, Current Period,
     /// the first sort column, no ticks and no filters on the report.
-    pub fn new(kind: Kind) -> Self {
+    pub fn new(kind: Kind, as_of_date: &str) -> Self {
         Self {
             kind,
+            as_of_date: as_of_date.to_string(),
             date_choice: 0,
             as_of_choice: 0,
             sort: 0,
@@ -156,6 +160,9 @@ pub fn draw_modify_report(ui: &mut egui::Ui, window: &mut ModifyReport) {
                         ui.selectable_value(&mut window.as_of_choice, index, *choice);
                     }
                 });
+            if window.as_of_choice == 2 {
+                ui.text_edit_singleline(&mut window.as_of_date);
+            }
         });
     });
     ui.group(|ui| {
@@ -234,7 +241,7 @@ mod tests {
 
     #[test]
     fn the_trial_balance_window_opens_as_captured() {
-        let window = ModifyReport::new(Kind::TrialBalance);
+        let window = ModifyReport::new(Kind::TrialBalance, "Dec 31, 2026");
         assert_eq!(
             window.kind.title(),
             "Modify Report - General Ledger Trial Balance"
