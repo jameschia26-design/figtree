@@ -10,6 +10,7 @@ use figtree_core::period::Period;
 use serde::Deserialize;
 
 pub mod lists;
+pub mod review;
 
 #[derive(Debug, Clone, Deserialize)]
 pub struct ViewField {

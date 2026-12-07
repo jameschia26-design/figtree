@@ -230,6 +230,7 @@ enum Body {
     Timesheet(Box<time_expense::Week>),
     YearEnd(Box<year_end::YearEndWizard>),
     Purge(Box<purge_wizard::PurgeWizard>),
+    Review(Box<InternalReview>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -828,6 +829,7 @@ impl Shell {
                     Body::Timesheet(week) => time_expense::draw_timesheet(ui, week),
                     Body::YearEnd(wizard) => year_end::draw_year_end(ui, wizard),
                     Body::Purge(wizard) => purge_wizard::draw_purge_wizard(ui, wizard),
+                    Body::Review(review) => draw_internal_review(ui, review),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
                             select_for_payment::draw_filter(ui, &mut window.filter);
@@ -2010,6 +2012,92 @@ impl Shell {
             }
         }
         String::new()
+    }
+
+    /// Opens the Internal Accounting Review over the company's own data.
+    pub fn open_internal_review(&mut self) {
+        let title = "Internal Accounting Review".to_string();
+        if self.windows.iter().any(|w| w.title == title && w.open) {
+            return;
+        }
+        let chart = self.db.chart().unwrap_or_default();
+        let entries = self.db.journals().unwrap_or_default();
+        let docs: Vec<figtree_reports::review::DocFact> = self
+            .db
+            .documents()
+            .unwrap_or_default()
+            .into_iter()
+            .map(|record| figtree_reports::review::DocFact {
+                kind: match record.kind {
+                    figtree_store::subledger::DocumentKind::Invoice => {
+                        figtree_reports::review::DocKind::Invoice
+                    }
+                    figtree_store::subledger::DocumentKind::Bill => {
+                        figtree_reports::review::DocKind::Bill
+                    }
+                },
+                number: record.number.clone(),
+                date: record.document.date,
+                outstanding: record.document.outstanding(),
+                account: String::new(),
+            })
+            .collect();
+        let reconciled: Vec<String> = self
+            .db
+            .setting("reconciled.accounts")
+            .ok()
+            .flatten()
+            .map(|text| text.split(',').map(|s| s.trim().to_string()).collect())
+            .unwrap_or_default();
+        let info = self.db.info().ok();
+        let (from, to) = info
+            .map(|info| {
+                (
+                    figtree_core::arap::Date {
+                        year: info.current_year,
+                        month: info.current_month,
+                        day: 1,
+                    },
+                    figtree_core::arap::Date {
+                        year: info.current_year,
+                        month: info.current_month,
+                        day: 28,
+                    },
+                )
+            })
+            .unwrap_or_else(|| {
+                let today = figtree_core::arap::Date::today();
+                (today, today)
+            });
+        let checks = figtree_reports::review::internal_review(
+            &chart,
+            &entries,
+            &docs,
+            &reconciled,
+            from,
+            to,
+        );
+        self.windows.push(OpenWindow {
+            title,
+            body: Body::Review(Box::new(InternalReview {
+                from: from.us_long(),
+                to: to.us_long(),
+                checks,
+            })),
+            open: true,
+        });
+        self.status.message = "Internal Accounting Review".to_string();
+    }
+
+    /// The review's summary counts, for tests.
+    pub fn review_summary_for_test(&self) -> (usize, usize) {
+        self.windows
+            .iter()
+            .find_map(|window| match &window.body {
+                Body::Review(review) => Some(figtree_reports::review::summary(&review.checks)),
+                _ => None,
+            })
+            .unwrap_or((0, 0))
     }
 
     /// Runs the purge the wizard is showing: journals older than the last closed
@@ -3911,6 +3999,10 @@ impl Shell {
             self.status.message = "Time Ticket Weekly Timesheet".to_string();
             return;
         }
+        if plain == "Internal Accounting Review" {
+            self.open_internal_review();
+            return;
+        }
         if plain == "Purge Wizard" {
             let year = self
                 .db
@@ -5622,6 +5714,67 @@ fn demo_company() -> figtree_store::CompanyDb {
 }
 
 /// Returns the label the user clicked, if any.
+/// The Internal Accounting Review window: the summary lines, then every check
+/// with its rows or its "nothing found" line, and the disclaimer at the foot.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct InternalReview {
+    pub from: String,
+    pub to: String,
+    pub checks: Vec<figtree_reports::review::Check>,
+}
+
+fn draw_internal_review(ui: &mut egui::Ui, review: &mut InternalReview) {
+    ui.heading("Internal Accounting Review");
+    ui.horizontal(|ui| {
+        ui.label("For:");
+        ui.label("This Period");
+        ui.label(format!("From: {}", review.from));
+        ui.label(format!("To: {}", review.to));
+        ui.label("Display 20 transactions per check");
+    });
+    let (clean, flagged) = figtree_reports::review::summary(&review.checks);
+    ui.horizontal(|ui| {
+        ui.label(format!("{clean} of the checks have found no transactions"));
+        ui.label(format!("{flagged} of the checks need to be reviewed"));
+    });
+    ui.label(figtree_reports::review::INTRO);
+    egui::ScrollArea::vertical()
+        .id_salt("internal-review")
+        .max_height(420.0)
+        .show(ui, |ui| {
+            for check in &review.checks {
+                ui.separator();
+                ui.horizontal(|ui| {
+                    ui.strong(check.title.clone());
+                    if check.flagged() {
+                        ui.label("needs review");
+                    }
+                });
+                if check.rows.is_empty() {
+                    ui.label(figtree_reports::review::NOTHING);
+                } else {
+                    egui::Grid::new(format!("check-{}", check.title))
+                        .num_columns(check.columns.len())
+                        .striped(true)
+                        .show(ui, |ui| {
+                            for column in &check.columns {
+                                ui.strong(*column);
+                            }
+                            ui.end_row();
+                            for row in &check.rows {
+                                for cell in row {
+                                    ui.label(cell.clone());
+                                }
+                                ui.end_row();
+                            }
+                        });
+                }
+                ui.label(check.explanation);
+            }
+        });
+    ui.label(figtree_reports::review::DISCLAIMER);
+}
+
 /// The category each Reports & Forms entry opens the chooser on.
 fn reports_category(label: &str) -> Option<&'static str> {
     Some(match label {
