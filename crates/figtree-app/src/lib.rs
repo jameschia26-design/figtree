@@ -435,6 +435,7 @@ pub enum ReportKind {
     JobEstimates,
     EstimatedJobExpenses,
     EstimatedJobRevenue,
+    ElectronicPaymentRegister,
     FindTransactionsReport,
     JobMasterFileList,
     JobRegister,
@@ -596,6 +597,7 @@ impl ReportKind {
             Self::JobEstimates => "Job Estimates",
             Self::EstimatedJobExpenses => "Estimated Job Expenses",
             Self::EstimatedJobRevenue => "Estimated Job Revenue",
+            Self::ElectronicPaymentRegister => "Electronic Payment Register",
             Self::FindTransactionsReport => "Find Transactions Report",
             Self::JobMasterFileList => "Job Master File List",
             Self::JobRegister => "Job Register",
@@ -729,6 +731,8 @@ impl ReportKind {
             Some(Self::EstimatedJobExpenses)
         } else if l == "estimated job revenue" {
             Some(Self::EstimatedJobRevenue)
+        } else if l == "electronic payment register" {
+            Some(Self::ElectronicPaymentRegister)
         } else if l == "find transactions report" {
             Some(Self::FindTransactionsReport)
         } else if l == "job master file list" {
@@ -10295,6 +10299,22 @@ impl Shell {
                     .and_then(|text| serde_json::from_str(&text).ok())
                     .unwrap_or_default();
                 Ok(figtree_reports::lists::shipment_register(
+                    &company,
+                    &for_period,
+                    &rows,
+                ))
+            }
+
+            ReportKind::ElectronicPaymentRegister => {
+                let company = self.db.company_name().unwrap_or_default();
+                let rows: Vec<figtree_reports::ap::ElectronicPaymentRow> = self
+                    .db
+                    .setting("ap.electronic_payments")
+                    .ok()
+                    .flatten()
+                    .and_then(|text| serde_json::from_str(&text).ok())
+                    .unwrap_or_default();
+                Ok(figtree_reports::ap::electronic_payment_register(
                     &company,
                     &for_period,
                     &rows,

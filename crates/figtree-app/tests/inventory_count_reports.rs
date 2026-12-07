@@ -59,3 +59,12 @@ fn the_job_estimate_reports_print_the_captured_columns_and_their_empty_notice() 
     let revenue = shell.report_text_for_test("Estimated Job Revenue");
     assert!(revenue.contains("Diff. Revenue"), "{revenue}");
 }
+
+#[test]
+fn the_electronic_payment_register_prints_its_captured_columns() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("<Standard> Electronic Payment Register")));
+    let text = shell.report_text_for_test("Electronic Payment Register");
+    assert!(text.contains("Check Status"), "{text}");
+    assert!(text.contains("This report contains no data."), "{text}");
+}

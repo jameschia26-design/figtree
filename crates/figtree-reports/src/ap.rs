@@ -135,3 +135,63 @@ pub fn vendor_1099(company: &str, year: i64, rows: &[VendorPayment]) -> Report {
     }
     report
 }
+
+/// One transmitted electronic payment (capture p-454).
+#[derive(Debug, Clone, serde::Deserialize)]
+pub struct ElectronicPaymentRow {
+    pub check: String,
+    #[serde(default)]
+    pub send_by: String,
+    #[serde(default)]
+    pub pay_on: String,
+    #[serde(default)]
+    pub payee: String,
+    #[serde(default)]
+    pub cash_account: String,
+    #[serde(default)]
+    pub amount: Cents,
+    #[serde(default)]
+    pub status: String,
+}
+
+/// `Electronic Payment Register` (capture p-454).
+pub fn electronic_payment_register(
+    company: &str,
+    period: &str,
+    rows: &[ElectronicPaymentRow],
+) -> Report {
+    let mut report = Report::new(
+        vec![
+            company.to_string(),
+            "Electronic Payment Register".into(),
+            period.to_string(),
+        ],
+        vec![
+            text("Check Number", 15),
+            text("Send By", 10),
+            text("Pay On", 10),
+            text("Payee", 30),
+            text("Cash Account", 14),
+            money("Amount", 11),
+            text("Check Status", 13),
+        ],
+    );
+    report
+        .titles
+        .push("Filter Criteria includes: Report order is by Pay On Date.".into());
+    for row in rows {
+        report.row(vec![
+            Cell::text(row.check.clone()),
+            Cell::text(row.send_by.clone()),
+            Cell::text(row.pay_on.clone()),
+            Cell::text(row.payee.clone()),
+            Cell::text(row.cash_account.clone()),
+            Cell::amount(row.amount),
+            Cell::text(row.status.clone()),
+        ]);
+    }
+    if rows.is_empty() {
+        report.note = Some("This report contains no data.".into());
+    }
+    report
+}

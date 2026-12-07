@@ -1126,6 +1126,10 @@
     "notes": "options window built in modify_report.rs from p-223: date range, sort Date, five filters, stored under report.filters.check-register",
     "status": "built"
   },
+  "report:Accounts Payable/Electronic Payment Register": {
+    "notes": "capture p-454: Check Number, Send By, Pay On, Payee, Cash Account, Amount and Check Status with the period line, the captured filter sentence and \"This report contains no data.\" Rows come from the setting ap.electronic_payments; electronic payment transmission is switched off as a service (p-187), so nothing fills it (declared).",
+    "status": "built"
+  },
   "report:Accounts Payable/Items Purchased from Vendors": {
     "notes": "capture p-455: vendor, item, quantity and amount per line, with the report totals. Invoice and bill lines are stored with the document (schema v7).",
     "status": "built"
