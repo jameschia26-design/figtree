@@ -18,7 +18,7 @@
   "validation_capture": "p-555-open-company-keep-open-prompt.png"
  },
  "dlg:pawlegacy.dll:139": {
-  "capture": "p-558-payments-window.png",
+  "capture": "p-569-payments-applied-invoice.png",
   "defaults": true,
   "validation": true,
   "validation_capture": "p-560-payments-vendor-name-required.png"
@@ -162,7 +162,7 @@
   "validation_capture": "p-555-open-company-keep-open-prompt.png"
  },
  "dlg:sppeachw.dll:139": {
-  "capture": "p-558-payments-window.png",
+  "capture": "p-569-payments-applied-invoice.png",
   "defaults": true,
   "validation": true,
   "validation_capture": "p-560-payments-vendor-name-required.png"

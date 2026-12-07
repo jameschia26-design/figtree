@@ -9,6 +9,13 @@ use figtree_core::money::Cents;
 use figtree_store::subledger::{DocumentKind, Settlement};
 use serde::Deserialize;
 
+/// Which of the two tabs the window is showing (capture p-558).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ApplyTab {
+    Invoices,
+    Expenses,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
 pub enum Kind {
     Receipt,
@@ -65,6 +72,9 @@ pub struct SettlementForm {
     pub cash_account: String,
     pub cash_account_number: String,
     pub open: Vec<OpenDocument>,
+    /// The reference's two tabs, and the discount account under the grid.
+    pub apply_tab: ApplyTab,
+    pub discount_account: String,
     pub error: Option<String>,
     pub save_requested: bool,
     pub cancel_requested: bool,
@@ -81,6 +91,8 @@ impl SettlementForm {
             cash_account_number: String::new(),
             cash_account,
             open: Vec::new(),
+            apply_tab: ApplyTab::Invoices,
+            discount_account: "6900".to_string(),
             error: None,
             save_requested: false,
             cancel_requested: false,
@@ -116,6 +128,74 @@ impl SettlementForm {
     }
 }
 
+/// The amount spelled out to the left of the Dollars box, as the reference
+/// prints it (capture p-569: "Five Hundred and 00/100").
+pub fn amount_in_words(cents: Cents) -> String {
+    const UNITS: [&str; 20] = [
+        "Zero",
+        "One",
+        "Two",
+        "Three",
+        "Four",
+        "Five",
+        "Six",
+        "Seven",
+        "Eight",
+        "Nine",
+        "Ten",
+        "Eleven",
+        "Twelve",
+        "Thirteen",
+        "Fourteen",
+        "Fifteen",
+        "Sixteen",
+        "Seventeen",
+        "Eighteen",
+        "Nineteen",
+    ];
+    const TENS: [&str; 10] = [
+        "", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety",
+    ];
+    fn under_thousand(value: i64) -> String {
+        if value == 0 {
+            return "Zero".to_string();
+        }
+        let mut parts: Vec<String> = Vec::new();
+        if value >= 100 {
+            parts.push(format!("{} Hundred", UNITS[(value / 100) as usize]));
+        }
+        let rest = value % 100;
+        if rest >= 20 {
+            let tens = TENS[(rest / 10) as usize].to_string();
+            let unit = rest % 10;
+            if unit == 0 {
+                parts.push(tens);
+            } else {
+                parts.push(format!("{tens} {}", UNITS[unit as usize]));
+            }
+        } else if rest > 0 {
+            parts.push(UNITS[rest as usize].to_string());
+        }
+        parts.join(" ")
+    }
+    let whole = cents.cents() / 100;
+    let fraction = cents.cents() % 100;
+    let mut words = Vec::new();
+    let millions = whole / 1_000_000;
+    let thousands = (whole / 1_000) % 1_000;
+    let units = whole % 1_000;
+    if millions > 0 {
+        words.push(format!("{} Million", under_thousand(millions)));
+    }
+    if thousands > 0 {
+        words.push(format!("{} Thousand", under_thousand(thousands)));
+    }
+    if units > 0 || words.is_empty() {
+        words.push(under_thousand(units));
+    }
+    format!("{} and {:02}/100", words.join(" "), fraction)
+}
+
 pub fn draw_settlement(ui: &mut egui::Ui, form: &mut SettlementForm) {
     egui::Grid::new("settlement-head")
         .num_columns(2)
@@ -136,23 +216,78 @@ pub fn draw_settlement(ui: &mut egui::Ui, form: &mut SettlementForm) {
             ui.label(form.cash_account.clone());
             ui.end_row();
         });
+    // The amount written out and the Dollars box, as capture p-569 shows them.
+    ui.horizontal(|ui| {
+        let typed = Cents::from_str_amount(form.amount.trim()).unwrap_or(Cents::ZERO);
+        ui.label(amount_in_words(typed));
+        ui.label("Dollars");
+        ui.text_edit_singleline(&mut form.amount);
+    });
     ui.separator();
-    ui.label("Apply to Invoices");
-    egui::Grid::new("settlement-open")
-        .num_columns(4)
-        .show(ui, |ui| {
-            for heading in ["Invoice", "Date", "Date Due", "Amount Due"] {
-                ui.strong(heading);
-            }
-            ui.end_row();
-            for document in &form.open {
-                ui.label(document.number.clone());
-                ui.label(document.date.clone());
-                ui.label(document.due.clone());
-                ui.label(document.outstanding.display());
+    let applied = Cents::from_str_amount(form.amount.trim()).unwrap_or(Cents::ZERO);
+    ui.horizontal(|ui| {
+        ui.selectable_value(
+            &mut form.apply_tab,
+            ApplyTab::Invoices,
+            format!("Apply to Invoices: {}", applied.display()),
+        );
+        ui.selectable_value(
+            &mut form.apply_tab,
+            ApplyTab::Expenses,
+            "Apply to Expenses: 0.00".to_string(),
+        );
+    });
+    if form.apply_tab == ApplyTab::Invoices {
+        egui::Grid::new("settlement-open")
+            .num_columns(7)
+            .striped(true)
+            .show(ui, |ui| {
+                for heading in [
+                    "Invoice",
+                    "Date Due",
+                    "Amount Due",
+                    "Description",
+                    "Discount",
+                    "Amount Paid",
+                    "Pay",
+                ] {
+                    ui.strong(heading);
+                }
                 ui.end_row();
-            }
-        });
+                for document in &form.open {
+                    ui.label(document.number.clone());
+                    ui.label(document.due.clone());
+                    ui.label(document.outstanding.display());
+                    ui.label(String::new());
+                    ui.label(String::new());
+                    ui.label(document.outstanding.display());
+                    ui.label("");
+                    ui.end_row();
+                }
+            });
+    } else {
+        egui::Grid::new("settlement-expenses")
+            .num_columns(7)
+            .striped(true)
+            .show(ui, |ui| {
+                for heading in [
+                    "Quantity",
+                    "Item",
+                    "Description",
+                    "GL Account",
+                    "Unit Price",
+                    "Amount",
+                    "Job",
+                ] {
+                    ui.strong(heading);
+                }
+                ui.end_row();
+            });
+    }
+    ui.horizontal(|ui| {
+        ui.label("Discount account");
+        ui.text_edit_singleline(&mut form.discount_account);
+    });
     if let Some(error) = &form.error {
         ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), error);
     }
@@ -304,6 +439,20 @@ mod tests {
             "Please select a cash account to use for this transaction."
         );
         assert_eq!(prompt.selected().map(|(n, _)| n.as_str()), Some("1010"));
+    }
+
+    #[test]
+    fn the_dollar_amount_is_written_out_as_the_reference_writes_it() {
+        use figtree_core::money::Cents;
+        assert_eq!(
+            super::amount_in_words(Cents::from_cents(50_000)),
+            "Five Hundred and 00/100"
+        );
+        assert_eq!(
+            super::amount_in_words(Cents::from_cents(123_456)),
+            "One Thousand Two Hundred Thirty Four and 56/100"
+        );
+        assert_eq!(super::amount_in_words(Cents::ZERO), "Zero and 00/100");
     }
 
     #[test]

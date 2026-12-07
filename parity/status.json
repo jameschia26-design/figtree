@@ -232,7 +232,7 @@
     "status": "built"
   },
   "dlg:pawlegacy.dll:139": {
-    "notes": "crates/figtree-app/src/settlement.rs",
+    "notes": "captures p-558 (blank) and p-569 (bill applied): Vendor ID, check number, date, cash account with its Uncalculated balance, the amount spelled out beside the Dollars box, Apply to Invoices / Apply to Expenses tabs with their totals, the invoice grid (Invoice, Date Due, Amount Due, Description, Discount, Amount Paid, Pay), the expense grid (Quantity, Item, Description, GL Account, Unit Price, Amount, Job) and the discount account. Built in crates/figtree-app/src/settlement.rs.",
     "status": "built"
   },
   "dlg:pawlegacy.dll:140": {
@@ -536,7 +536,7 @@
     "status": "pass"
   },
   "dlg:sppeachw.dll:139": {
-    "notes": "Write Checks built in crates/figtree-app/src/write_checks.rs from capture p-189; posts a balanced cheque. The Payments window settles bills (settlement.rs).",
+    "notes": "captures p-558 (blank) and p-569 (bill applied): Vendor ID, check number, date, cash account with its Uncalculated balance, the amount spelled out beside the Dollars box, Apply to Invoices / Apply to Expenses tabs with their totals, the invoice grid (Invoice, Date Due, Amount Due, Description, Discount, Amount Paid, Pay), the expense grid (Quantity, Item, Description, GL Account, Unit Price, Amount, Job) and the discount account. Built in crates/figtree-app/src/settlement.rs.",
     "status": "built"
   },
   "dlg:sppeachw.dll:140": {

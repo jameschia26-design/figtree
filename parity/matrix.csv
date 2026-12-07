@@ -40,7 +40,7 @@ dlg:pawlegacy.dll:112,dialog,pawlegacy.dll,112,Product License Agreement,spec,"3
 dlg:pawlegacy.dll:11227,dialog,pawlegacy.dll,11227,Update Company To,spec,"310x110, 5 controls"
 dlg:pawlegacy.dll:11228,dialog,pawlegacy.dll,11228,Open Company As,gap,not built; File > Open Company asks the keep-open question and opens the picker instead
 dlg:pawlegacy.dll:138,dialog,pawlegacy.dll,138,General Journal Entry,built,crates/figtree-app/src/entry.rs from capture p-54
-dlg:pawlegacy.dll:139,dialog,pawlegacy.dll,139,Payments,built,crates/figtree-app/src/settlement.rs
+dlg:pawlegacy.dll:139,dialog,pawlegacy.dll,139,Payments,built,"captures p-558 (blank) and p-569 (bill applied): Vendor ID, check number, date, cash account with its Uncalculated balance, the amount spelled out beside the Dollars box, Apply to Invoices / Apply to Expenses tabs with their totals, the invoice grid (Invoice, Date Due, Amount Due, Description, Discount, Amount Paid, Pay), the expense grid (Quantity, Item, Description, GL Account, Unit Price, Amount, Job) and the discount account. Built in crates/figtree-app/src/settlement.rs."
 dlg:pawlegacy.dll:140,dialog,pawlegacy.dll,140,Receipts,built,crates/figtree-app/src/settlement.rs from capture p-211
 dlg:pawlegacy.dll:141,dialog,pawlegacy.dll,141,Purchases/Receive Inventory,built,crates/figtree-app/src/invoice.rs via Tasks > Purchases/Receive Inventory (capture p-161)
 dlg:pawlegacy.dll:142,dialog,pawlegacy.dll,142,Sales/Invoicing,built,"crates/figtree-app/src/invoice.rs, from capture p-160"
@@ -392,7 +392,7 @@ dlg:sppeachw.dll:112,dialog,sppeachw.dll,112,Product License Agreement,spec,"387
 dlg:sppeachw.dll:11227,dialog,sppeachw.dll,11227,Update Company To,spec,"310x110, 5 controls"
 dlg:sppeachw.dll:11228,dialog,sppeachw.dll,11228,Open Company As,gap,not built; File > Open Company asks the keep-open question and opens the picker instead
 dlg:sppeachw.dll:138,dialog,sppeachw.dll,138,General Journal Entry,pass,"31/31 template controls drawn as specified (figtree-parity controls); overlay aligns at scale 0.900 at (40,96) against capture p-54 and differs 18.4% of pixels, which is font rendering, not geometry; messages, tab order and posting verified against the VM; see PLAN.md section 5 for why the layout gate is the control inventory"
-dlg:sppeachw.dll:139,dialog,sppeachw.dll,139,Payments,built,Write Checks built in crates/figtree-app/src/write_checks.rs from capture p-189; posts a balanced cheque. The Payments window settles bills (settlement.rs).
+dlg:sppeachw.dll:139,dialog,sppeachw.dll,139,Payments,built,"captures p-558 (blank) and p-569 (bill applied): Vendor ID, check number, date, cash account with its Uncalculated balance, the amount spelled out beside the Dollars box, Apply to Invoices / Apply to Expenses tabs with their totals, the invoice grid (Invoice, Date Due, Amount Due, Description, Discount, Amount Paid, Pay), the expense grid (Quantity, Item, Description, GL Account, Unit Price, Amount, Job) and the discount account. Built in crates/figtree-app/src/settlement.rs."
 dlg:sppeachw.dll:140,dialog,sppeachw.dll,140,Receipts,built,crates/figtree-app/src/settlement.rs from capture p-258; posts a receipt and applies the oldest invoice
 dlg:sppeachw.dll:141,dialog,sppeachw.dll,141,Purchases/Receive Inventory,built,crates/figtree-app/src/invoice.rs via Tasks > Purchases/Receive Inventory (capture p-161)
 dlg:sppeachw.dll:142,dialog,sppeachw.dll,142,Sales/Invoicing,built,"crates/figtree-app/src/invoice.rs, from capture p-160"
@@ -1872,7 +1872,9 @@ cap:p-565-find-transactions-results.png,capture,vm,p-565-find-transactions-resul
 cap:p-566-restore-wizard-cancel-confirm.png,capture,vm,p-566-restore-wizard-cancel-confirm.png,restore wizard cancel confirm,captured,
 cap:p-567-action-items-alerts.png,capture,vm,p-567-action-items-alerts.png,action items alerts,captured,
 cap:p-568-find-transactions-filters.png,capture,vm,p-568-find-transactions-filters.png,find transactions filters,captured,
+cap:p-569-payments-applied-invoice.png,capture,vm,p-569-payments-applied-invoice.png,payments applied invoice,captured,
 cap:p-57-tasks-quotes-submenu.png,capture,vm,p-57-tasks-quotes-submenu.png,tasks quotes submenu,captured,
+cap:p-570-payments-close-unsaved-prompt.png,capture,vm,p-570-payments-close-unsaved-prompt.png,payments close unsaved prompt,captured,
 cap:p-58-change-accounting-period.png,capture,vm,p-58-change-accounting-period.png,change accounting period,captured,
 cap:p-59-analysis-menu.png,capture,vm,p-59-analysis-menu.png,analysis menu,captured,
 cap:p-60-year-end-wizard-welcome.png,capture,vm,p-60-year-end-wizard-welcome.png,year end wizard welcome,captured,

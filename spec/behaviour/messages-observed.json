@@ -96,6 +96,12 @@
    "note": "Payments: Save with no vendor chosen",
    "source": "capture p-560-payments-vendor-name-required.png",
    "text": "You must enter a Vendor Name."
+  },
+  {
+   "kind": "question",
+   "note": "Payments: Close after editing the transaction",
+   "source": "capture p-570-payments-close-unsaved-prompt.png",
+   "text": "The transaction edited has been changed. Do you want to save it?"
   }
  ]
 }
