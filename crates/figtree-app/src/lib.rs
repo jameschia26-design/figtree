@@ -1210,8 +1210,21 @@ impl Shell {
         }
 
         egui::CentralPanel::default().show(ctx, |ui| {
-            ui.heading(NAV[self.centre]);
+            // The page tabs the reference keeps above the centre's page
+            // (capture p-113).
+            ui.horizontal(|ui| {
+                for (i, name) in NAV.iter().enumerate() {
+                    let tab = if i == 0 { "Business Status" } else { name };
+                    if ui.selectable_label(self.centre == i, tab).clicked() {
+                        self.centre = i;
+                        self.status.mode = if i == 4 { "Payroll" } else { "Accounting" }.into();
+                    }
+                }
+            });
             ui.separator();
+            if self.centre != 0 {
+                ui.strong(format!("{} Tasks", NAV[self.centre]));
+            }
             if self.centre == 0 {
                 draw_business_status(ui, &self.status_page());
             }
