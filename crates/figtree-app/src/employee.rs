@@ -403,27 +403,35 @@ pub fn draw_employee(ui: &mut egui::Ui, form: &mut EmployeeForm) {
         let _ = ui.button("<");
         let _ = ui.button(">");
     });
-    ui.horizontal(|ui| {
-        ui.label("Name:");
-        for (hint, field) in [
-            ("First", &mut form.first),
-            ("MI", &mut form.middle),
-            ("Last", &mut form.last),
-            ("Suffix", &mut form.suffix),
-            ("Nickname", &mut form.nickname),
-        ] {
-            ui.add(
-                egui::TextEdit::singleline(field)
-                    .hint_text(hint)
-                    .desired_width(90.0),
-            );
-        }
-        for kind in ["Employee", "Sales Rep", "Both"] {
-            if ui.radio(form.kind == kind, kind).clicked() {
-                form.kind = kind.to_string();
+    ui.horizontal_top(|ui| {
+        ui.vertical(|ui| {
+            ui.horizontal(|ui| {
+                ui.label("Name:");
+                for (hint, field) in [
+                    ("First", &mut form.first),
+                    ("MI", &mut form.middle),
+                    ("Last", &mut form.last),
+                    ("Suffix", &mut form.suffix),
+                    ("Nickname", &mut form.nickname),
+                ] {
+                    ui.add(
+                        egui::TextEdit::singleline(field)
+                            .hint_text(hint)
+                            .desired_width(90.0),
+                    );
+                }
+            });
+        });
+        // The three kinds stack beside the name row, with Inactive above them
+        // (capture p-387).
+        ui.vertical(|ui| {
+            ui.checkbox(&mut form.inactive, "Inactive");
+            for kind in ["Employee", "Sales Rep", "Both"] {
+                if ui.radio(form.kind == kind, kind).clicked() {
+                    form.kind = kind.to_string();
+                }
             }
-        }
-        ui.checkbox(&mut form.inactive, "Inactive");
+        });
     });
     ui.separator();
     ui.horizontal(|ui| {
@@ -525,18 +533,27 @@ fn draw_general(ui: &mut egui::Ui, form: &mut EmployeeForm) {
                 .num_columns(4)
                 .min_col_width(70.0)
                 .show(ui, |ui| {
+                    // The reference numbers down each column: 1-3 on the left,
+                    // 4-5 on the right (capture p-387).
                     let mut fields = form.custom.iter_mut();
                     for row in 0..3 {
                         for column in 0..2 {
-                            let number = row * 2 + column + 1;
+                            let number = if column == 0 { row + 1 } else { row + 4 };
+                            // The capture's right-hand column greyed the last
+                            // two boxes (p-387).
+                            let greyed = column == 1 && row > 0;
                             match fields.next() {
-                                Some(field) => {
+                                Some(field) if !greyed => {
                                     ui.label(format!("{number}."));
                                     ui.text_edit_singleline(field);
                                 }
-                                None => {
-                                    ui.label("");
-                                    ui.label("");
+                                _ => {
+                                    ui.label(format!("{number}."));
+                                    ui.add_enabled(
+                                        false,
+                                        egui::TextEdit::singleline(&mut String::new())
+                                            .desired_width(120.0),
+                                    );
                                 }
                             }
                         }
