@@ -261,6 +261,43 @@ pub fn vendor_list(rows: Vec<Vec<String>>) -> ListWindow {
     }
 }
 
+/// The sidebar of the Account List (capture p-133).
+pub const ACCOUNT_TASKS: [&str; 5] = [
+    "View all general journal entries",
+    "General Journal",
+    "Reconcile account",
+    "Open Account Register",
+    "Open Internal Accounting Review",
+];
+
+pub const ACCOUNT_REPORTS: [&str; 6] = [
+    "Account Reconciliation",
+    "Account Register",
+    "Account Variance",
+    "Chart of Accounts",
+    "General Journal",
+    "General Ledger",
+];
+
+/// The Account List the Lists menu opens (capture p-133).
+pub fn account_list(rows: Vec<Vec<String>>) -> ListWindow {
+    ListWindow {
+        title: "Account List".to_string(),
+        counted: "Accounts".to_string(),
+        columns: ["Account ID", "Description", "Type", "Running Balance"]
+            .iter()
+            .map(|c| (*c).to_string())
+            .collect(),
+        rows,
+        date_range: None,
+        search_field: "Account ID".to_string(),
+        search: String::new(),
+        sidebar_centre: "Banking".to_string(),
+        tasks: ACCOUNT_TASKS.iter().map(|t| (*t).to_string()).collect(),
+        reports: ACCOUNT_REPORTS.iter().map(|t| (*t).to_string()).collect(),
+    }
+}
+
 /// The Payment List the Payments List button opens (p-559).
 pub fn payment_list(rows: Vec<Vec<String>>, date_range: &str) -> ListWindow {
     ListWindow {

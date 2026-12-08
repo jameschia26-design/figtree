@@ -9154,6 +9154,12 @@ impl Shell {
             self.open_screen(&format!("Default Information/{leaf}"));
             return;
         }
+        // Lists > Chart of Accounts opens the Account List (capture p-133);
+        // Reports & Forms > Chart of Accounts prints the report of that name.
+        if top == "Lists" && leaf == "Chart of Accounts" {
+            self.open_account_list();
+            return;
+        }
         // Lists > Vendors opens the Vendor List (capture p-09); Maintain >
         // Vendors is the separate data-entry form.
         if top == "Lists" && leaf == "Vendors" {
@@ -10678,6 +10684,52 @@ impl Shell {
 
     /// The code the reference prints in the ID column: the ID field the operator
     /// typed, or the party's name when no ID was kept.
+    /// Opens the Account List (capture p-133): every account with its type and
+    /// running balance.
+    pub fn open_account_list(&mut self) {
+        if self
+            .windows
+            .iter()
+            .any(|w| w.title == "Account List" && w.open)
+        {
+            return;
+        }
+        let chart = self.db.chart().unwrap_or_default();
+        let entries = self.db.journals().unwrap_or_default();
+        let rows: Vec<Vec<String>> = chart
+            .accounts()
+            .iter()
+            .map(|account| {
+                let mut net = figtree_core::money::Cents::ZERO;
+                for entry in entries.iter().filter(|entry| entry.posted) {
+                    for row in &entry.rows {
+                        if row.account == account.number {
+                            net += row.debit - row.credit;
+                        }
+                    }
+                }
+                let balance = if account.kind.is_credit_balance() {
+                    figtree_core::money::Cents::ZERO - net
+                } else {
+                    net
+                };
+                vec![
+                    account.number.clone(),
+                    account.description.clone(),
+                    account.kind.label().to_string(),
+                    hub_money(balance),
+                ]
+            })
+            .collect();
+        let count = rows.len();
+        self.windows.push(OpenWindow {
+            title: "Account List".to_string(),
+            body: Body::ListWindow(Box::new(lists_window::account_list(rows))),
+            open: true,
+        });
+        self.status.message = format!("Account List: {count} accounts");
+    }
+
     /// Opens the Vendor List (capture p-09).
     pub fn open_vendor_list(&mut self) {
         if self
