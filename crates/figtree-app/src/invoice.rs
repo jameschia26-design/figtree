@@ -449,6 +449,13 @@ pub fn draw_invoice(ui: &mut egui::Ui, form: &mut InvoiceForm) {
     }
     ui.separator();
     ui.horizontal(|ui| {
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            let _ = ui.small_button(">");
+            let _ = ui.small_button("<");
+            ui.label(egui::RichText::new(form.kind.caption()).size(15.0));
+        });
+    });
+    ui.horizontal(|ui| {
         let party = if form.kind == Kind::Sales {
             "Customer ID:"
         } else {
@@ -521,6 +528,13 @@ pub fn draw_invoice(ui: &mut egui::Ui, form: &mut InvoiceForm) {
             });
         });
     });
+    if form.kind == Kind::Sales {
+        // The banner already prints "Apply to Sales: 0.00"; the reference puts
+        // the sales-order box under it (capture p-160).
+        egui::Frame::group(ui.style()).show(ui, |ui| {
+            ui.label("Apply to Sales Order: 0.00");
+        });
+    }
     ui.separator();
     ui.label(form.kind.banner());
     let columns = form.kind.columns();
@@ -542,6 +556,9 @@ pub fn draw_invoice(ui: &mut egui::Ui, form: &mut InvoiceForm) {
                 ui.end_row();
             }
         });
+    if form.kind == Kind::Sales {
+        ui.checkbox(&mut false, "Apply tickets/expenses");
+    }
     ui.separator();
     // The reference prints the totals in two columns (capture p-160).
     egui::Grid::new(("invoice-totals", form.kind.caption())).show(ui, |ui| {
