@@ -11,7 +11,8 @@ use serde::{Deserialize, Serialize};
 pub const TABS: [&str; 4] = ["Accounting", "General", "Partners", "Spelling"];
 
 pub const STANDARD_FIELDS_HELP: &str = "What fields are standard fields?";
-pub const SPELL_NOTE: &str = "Figtree spell check is available on certain windows throughout the product. For a complete list of windows where spell check is available please click Help.";
+/// The template splits this note over two statics; the window prints one line.
+pub const SPELL_NOTE: &str = "Figtree spell check is available on certain windows throughout the product.  For a complete list of windows where spell check is available please click Help.";
 
 pub const COLOUR_SCHEMES: [&str; 5] = ["Classic", "Professional", "Sand", "Splash", "Vibrant"];
 pub const DICTIONARIES: [&str; 6] = [
@@ -198,7 +199,7 @@ pub fn draw_global_options(ui: &mut egui::Ui, options: &mut GlobalOptions) {
             ui.label("Hide General Ledger Accounts");
             ui.checkbox(
                 &mut options.hide_receivable,
-                "Accounts Receivable (Quotes, Sales Orders, Proposals, Invoicing, Credit Memos, Receipts)",
+                "Accounts Receivable (Quotes, Sales Orders, Invoicing, Credit Memos, Receipts)",
             );
             ui.checkbox(
                 &mut options.hide_payable,
@@ -213,11 +214,11 @@ pub fn draw_global_options(ui: &mut egui::Ui, options: &mut GlobalOptions) {
             ui.checkbox(&mut options.hide_inactive, "Hide inactive records");
             ui.checkbox(
                 &mut options.recalc_cash,
-                "Recalculate cash balance automatically in Receipts, Payments, and Payroll Entry",
+                "Recalculate cash balance automatically in Receipts and Payments",
             );
             ui.checkbox(
                 &mut options.timeslips_link,
-                "Use Timeslips by Sage Accounting Link",
+                "Use Timeslips by Figtree Accounting Link",
             );
             ui.label(
                 "When sorting transactions by date in most lists and reports, secondary sort should be by:",
@@ -288,7 +289,10 @@ pub fn draw_global_options(ui: &mut egui::Ui, options: &mut GlobalOptions) {
             ui.label("Figtree Spell Check");
             ui.label(SPELL_NOTE);
             ui.label("Spell Check Options");
-            ui.checkbox(&mut options.spell_as_you_type, "Check spelling as you type");
+            ui.checkbox(
+                &mut options.spell_as_you_type,
+                "Check spelling as you type.",
+            );
             ui.checkbox(
                 &mut options.spell_on_save,
                 "Check spelling on save or close.",
@@ -310,7 +314,7 @@ pub fn draw_global_options(ui: &mut egui::Ui, options: &mut GlobalOptions) {
                 ),
                 (&mut options.ignore_uppercase, "Ignore all UPPERCASE words"),
                 (&mut options.ignore_internet, "Ignore internet addresses"),
-                (&mut options.report_doubled, "Report doubled words."),
+                (&mut options.report_doubled, "Report doubled words"),
                 (&mut options.case_sensitive, "Case sensitive suggestions"),
                 (&mut options.suggest_split, "Suggest split words"),
                 (&mut options.auto_correct, "Auto correct misspelled words."),

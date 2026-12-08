@@ -11296,6 +11296,15 @@ impl Shell {
         }
     }
 
+    /// Shows one tab of Maintain Global Options, for tests.
+    pub fn set_global_options_tab_for_test(&mut self, tab: usize) {
+        for window in &mut self.windows {
+            if let Body::GlobalOptions(options) = &mut window.body {
+                options.tab = tab;
+            }
+        }
+    }
+
     /// Switches the payment filter's days line to its invoice-date wording,
     /// for tests: the reference prints one of the two statics
     /// (pawlegacy.dll:409).

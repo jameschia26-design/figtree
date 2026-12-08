@@ -234,6 +234,12 @@ fn ignored(id: &str, caption: &str) -> Option<&'static str> {
             "the template's own sample entry in the preview list"
         }
         ("pawlegacy.dll:400", "invoice due") => "the preview list's own heading",
+        ("pawlegacy.dll:193", _)
+            if key(caption).starts_with("recalculate cash balance automatically in receipts") =>
+        {
+            "the template carries both wordings of this line on one coordinate; the window \
+             prints the shorter one"
+        }
         ("pawlegacy.dll:2437", _) if caption.starts_with("Now archiving") => {
             "a progress line the window prints while it works"
         }
@@ -333,7 +339,7 @@ fn report(id: &str, placed: &Placed) -> Result<(), String> {
 
 /// Windows whose template captions are all drawn today, so the check can fail
 /// the build if one goes missing.
-const VERIFIED: [(&str, &str); 40] = [
+const VERIFIED: [(&str, &str); 41] = [
     ("Company Information", "pawlegacy.dll:80"),
     ("Void Checks", "pawlegacy.dll:147"),
     ("General Ledger Defaults", "pawlegacy.dll:153"),
@@ -374,15 +380,17 @@ const VERIFIED: [(&str, &str); 40] = [
     ("Select Import/Export", "pawlegacy.dll:428"),
     ("Change System Date", "pawlegacy.dll:110"),
     ("Select for Payment - Filter Selection", "pawlegacy.dll:409"),
+    ("Maintain Global Options", "pawlegacy.dll:193"),
 ];
 
 /// How many tabs a window has; every tab is opened in turn, because a caption
 /// on a tab nobody opens is not drawn either.
-const TABS: [(&str, usize); 4] = [
+const TABS: [(&str, usize); 5] = [
     ("Customer Defaults", 5),
     ("Vendor Defaults", 4),
     ("Inventory Items", 6),
     ("Report Styles", 2),
+    ("Maintain Global Options", 4),
 ];
 
 fn captions_of(screen: &str) -> Placed {
@@ -449,6 +457,8 @@ fn captions_of(screen: &str) -> Placed {
             shell.set_item_tab_for_test(tab);
         } else if screen == "Report Styles" {
             shell.set_report_style_tab_for_test(tab);
+        } else if screen == "Maintain Global Options" {
+            shell.set_global_options_tab_for_test(tab);
         } else {
             shell.set_defaults_tab_for_test(tab);
         }
@@ -512,6 +522,24 @@ fn dump_which_screens_are_wired() {
             .iter()
             .any(|(label, _)| label.contains("is not wired to a window yet"));
         eprintln!("WIRED {screen}: {wired}");
+    }
+}
+
+#[test]
+#[ignore]
+fn dump_global_options_labels() {
+    let mut shell = Shell::default();
+    shell.open_screen_for_test("Maintain Global Options");
+    let count = TABS
+        .iter()
+        .find(|(name, _)| *name == "Maintain Global Options")
+        .map(|(_, n)| *n)
+        .unwrap_or(1);
+    for tab in 0..count {
+        shell.set_global_options_tab_for_test(tab);
+        for (label, _) in drawn(&mut shell) {
+            eprintln!("GO {label}");
+        }
     }
 }
 
