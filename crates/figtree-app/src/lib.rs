@@ -1312,6 +1312,7 @@ impl Shell {
                 ui.separator();
                 let banking = self.centre == 5;
                 let vendors = self.centre == 2;
+                let inventory = self.centre == 3;
                 let mut open: Option<String> = None;
                 if banking {
                     // The banking page keeps its tasks on the left and its
@@ -1432,6 +1433,75 @@ impl Shell {
                                 });
                                 status_panel(ui, "Figtree Solutions", |ui| {
                                     let _ = ui.link("Checks & Forms");
+                                });
+                            },
+                        );
+                    });
+                } else if inventory {
+                    // The inventory page lists its items with their stock and
+                    // its reports beside the tasks (capture p-122).
+                    ui.horizontal_top(|ui| {
+                        ui.allocate_ui_with_layout(
+                            egui::vec2(440.0, 460.0),
+                            egui::Layout::top_down(egui::Align::LEFT),
+                            |ui| {
+                                status_panel(ui, &format!("{centre_name} Tasks"), |ui| {
+                                    open = draw_hub_tiles(ui, self.centre);
+                                });
+                            },
+                        );
+                        ui.allocate_ui_with_layout(
+                            egui::vec2(370.0, 460.0),
+                            egui::Layout::top_down(egui::Align::LEFT),
+                            |ui| {
+                                status_panel(ui, "Inventory", |ui| {
+                                    draw_inventory_list(ui, &self.inventory_rows());
+                                    let _ = ui.link("View Detailed List");
+                                });
+                            },
+                        );
+                    });
+                    ui.horizontal_top(|ui| {
+                        ui.allocate_ui_with_layout(
+                            egui::vec2(440.0, 200.0),
+                            egui::Layout::top_down(egui::Align::LEFT),
+                            |ui| {
+                                status_panel(ui, "Recently Used Inventory Reports", |ui| {
+                                    for report in RECENT_INVENTORY_REPORTS {
+                                        ui.horizontal(|ui| {
+                                            ui.label(report);
+                                            ui.with_layout(
+                                                egui::Layout::right_to_left(egui::Align::Center),
+                                                |ui| {
+                                                    let _ = ui.small_button("Print");
+                                                    let _ = ui.small_button("View");
+                                                },
+                                            );
+                                        });
+                                    }
+                                    let _ = ui.link("View All Inventory & Services Reports");
+                                });
+                            },
+                        );
+                        ui.allocate_ui_with_layout(
+                            egui::vec2(370.0, 200.0),
+                            egui::Layout::top_down(egui::Align::LEFT),
+                            |ui| {
+                                status_panel(ui, "Cost of Sales Trend", |ui| {
+                                    // The chart's lines and axis labels are
+                                    // artwork we redraw; its legend is words.
+                                    ui.horizontal(|ui| {
+                                        for line in ["Revenue", "Cost of Sales", "Gross Profit"] {
+                                            ui.label(format!("- {line}"));
+                                        }
+                                    });
+                                    let _ = ui.link("View Inventory Profitability Report");
+                                });
+                                status_panel(ui, "Figtree Solutions", |ui| {
+                                    ui.horizontal(|ui| {
+                                        let _ = ui.link("3rd Party Add-on Solutions");
+                                        let _ = ui.link("Training");
+                                    });
                                 });
                             },
                         );
@@ -10899,6 +10969,24 @@ impl Shell {
         self.status.message = format!("Account List: {count} accounts");
     }
 
+    /// The item rows of the inventory page (capture p-122).
+    fn inventory_rows(&self) -> Vec<Vec<String>> {
+        self.db
+            .items()
+            .unwrap_or_default()
+            .into_iter()
+            .map(|item| {
+                vec![
+                    item.id.clone(),
+                    item.description.clone(),
+                    // Units sold is not recorded yet; the cell stays blank.
+                    String::new(),
+                    (item.on_hand.thousandths() / 1000).to_string(),
+                ]
+            })
+            .collect()
+    }
+
     /// The vendor list rows of the vendors page (capture p-116).
     fn vendor_list_rows(&self) -> Vec<Vec<String>> {
         let mut rows = Vec::new();
@@ -14340,6 +14428,34 @@ fn status_panel_linked(
         body(ui);
     });
     ui.add_space(4.0);
+}
+
+/// The inventory page's report list, read off capture p-122.
+pub const RECENT_INVENTORY_REPORTS: [&str; 5] = [
+    "Inventory Profitability Rep",
+    "Item Costing Report",
+    "Inventory Adjustment Jour",
+    "Inventory Stock Status Rep",
+    "Physical Inventory List",
+];
+
+/// The inventory page's item list (capture p-122).
+fn draw_inventory_list(ui: &mut egui::Ui, rows: &[Vec<String>]) {
+    egui::Grid::new("hub-inventory")
+        .num_columns(4)
+        .striped(true)
+        .show(ui, |ui| {
+            for heading in ["Item ID", "Description", "No. Units Sold", "Qty on Hand"] {
+                ui.strong(heading);
+            }
+            ui.end_row();
+            for row in rows {
+                for cell in row {
+                    ui.label(cell.clone());
+                }
+                ui.end_row();
+            }
+        });
 }
 
 /// The vendors page's report list, read off capture p-116.
