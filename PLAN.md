@@ -358,10 +358,14 @@ Every measured window — all sixteen — is within 10 px on width and 2 px on h
 `pawlegacy.dll:11228`. Rendering it exposed two things worth keeping: a template
 dialog is *painted*, not laid out, so it now claims its own rectangle (otherwise
 the window sized to nothing and clipped it) and the window opens at the dialog's
-dialog-unit size. One fault remains and is declared: in that template the 71-unit
-combo sits over the OK/Cancel row, and our painter draws it on top of them, so the
-buttons are partly hidden — a paint-order question, not a layout one, and that
-window is `built` from a template, never `pass`.
+dialog-unit size. Building it found and fixed three faults in the template painter, all visible in
+one window: a combo's template height is its dropped-open extent, so it was drawn
+71 units tall and buried the OK/Cancel row (now drawn closed, 14 units); every
+dialog button was matched by an all-caps toolbar test and drawn as a toolbar
+button with its caption underneath, which turned all radios into raised boxes
+(the toolbar test now excludes Win32's "Button"); and radios and checkboxes were
+drawn already selected, which a template does not record — both are drawn empty
+rather than guessed. That window is `built` from a template, never `pass`.
 
 The menu bar is checked twice: every leaf opens a window (`menu_wiring.rs`), and
 every accelerator the captures show is on its item (`every_captured_shortcut_is_shown`,

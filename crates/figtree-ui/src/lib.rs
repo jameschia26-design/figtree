@@ -249,9 +249,17 @@ fn render_dialog_at(
 
     for c in order {
         drawn.push((c.id, c.x as f32, c.y as f32, c.w as f32, c.h as f32));
+        // A combo's template height is its dropped-open extent, not its face:
+        // pawlegacy.dll:11228 stores 71 units for a combo whose closed edit box
+        // is 14, and drawing it open buried the OK and Cancel row under it.
+        let height = if c.class == "ComboBox" {
+            c.h.min(14)
+        } else {
+            c.h
+        };
         let r = egui::Rect::from_min_size(
             rect.min + egui::vec2(dlu_x(c.x, scale), dlu_y(c.y, scale)),
-            egui::vec2(dlu_x(c.w, scale), dlu_y(c.h, scale)),
+            egui::vec2(dlu_x(c.w, scale), dlu_y(height, scale)),
         );
         draw_control(painter, &p, c, r, scale);
     }
@@ -316,7 +324,11 @@ fn draw_control(painter: &egui::Painter, p: &Palette, c: &Control, r: egui::Rect
         || class == "Edit";
     let is_checkbox = class == "CPTCheckbox" || class == "ABD_Check";
 
-    if class.to_ascii_uppercase().contains("BUTTON") {
+    // Toolbar buttons are all-caps resource classes ("BUTTON"); a dialog's own
+    // button is Win32's "Button", which has its own arm further down and can be
+    // a radio or a checkbox. Matching the lot here drew every dialog radio as a
+    // toolbar button with its caption underneath.
+    if class != "Button" && class.to_ascii_uppercase().contains("BUTTON") {
         let is_check = c.style & 0x0000_000F == 0x0000_0002 || c.style & 0x0000_000F == 0x0000_0003;
         if is_check {
             let g = egui::Rect::from_min_size(r.min, egui::vec2(r.height(), r.height()));
@@ -398,18 +410,12 @@ fn draw_control(painter: &egui::Painter, p: &Palette, c: &Control, r: egui::Rect
             if is_check || is_radio {
                 // Glyph box then caption, caption is the control text.
                 let g = egui::Rect::from_min_size(r.min, egui::vec2(r.height(), r.height()));
+                // A template records neither which radio starts nor whether a
+                // box is ticked, so both are drawn empty rather than guessed.
                 if is_radio {
                     painter.circle_stroke(g.center(), g.height() * 0.4, (1.0, p.shadow));
-                    painter.circle_filled(g.center(), g.height() * 0.18, p.text);
                 } else {
                     sunken(g);
-                    painter.line_segment(
-                        [
-                            g.left_top() + g.size() * 0.2,
-                            g.left_bottom() + g.size() * 0.2,
-                        ],
-                        (1.5, p.text),
-                    );
                 }
                 painter.text(
                     egui::pos2(g.right() + 3.0 * scale, r.center().y),
