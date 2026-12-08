@@ -44,6 +44,22 @@ pub struct ItemForm {
     pub bom: Vec<crate::assemblies::BomComponent>,
     #[serde(default)]
     pub print_components: bool,
+    /// Item Attributes tab (pawlegacy.dll:176).
+    #[serde(default)]
+    pub primary_attributes: Vec<String>,
+    #[serde(default)]
+    pub secondary_attributes: Vec<String>,
+    #[serde(default)]
+    pub revision: String,
+    /// Serial Numbers tab: the find box and the warranty block.
+    #[serde(default)]
+    pub serial_find: String,
+    #[serde(default)]
+    pub warranty_period: String,
+    #[serde(default)]
+    pub custom_labels: [String; 5],
+    #[serde(default)]
+    pub custom_enabled: [bool; 5],
     #[serde(skip)]
     pub message: Option<String>,
 }
@@ -94,6 +110,13 @@ impl ItemForm {
             save_requested: false,
             bom: Vec::new(),
             print_components: false,
+            primary_attributes: Vec::new(),
+            secondary_attributes: Vec::new(),
+            revision: "5".into(),
+            serial_find: String::new(),
+            warranty_period: String::new(),
+            custom_labels: Default::default(),
+            custom_enabled: Default::default(),
             message: None,
         }
     }
@@ -207,101 +230,325 @@ impl ItemForm {
 }
 
 pub fn draw_item(ui: &mut egui::Ui, form: &mut ItemForm) {
-    egui::Grid::new("item-head").num_columns(2).show(ui, |ui| {
-        ui.label("Item ID");
-        ui.text_edit_singleline(&mut form.id);
-        ui.end_row();
-        ui.label("Description");
-        ui.text_edit_singleline(&mut form.description);
-        ui.end_row();
-        ui.label("Item Class");
-        ui.text_edit_singleline(&mut form.item_class);
-        ui.end_row();
+    // Header from capture p-14: the three identity fields on the left and the
+    // two ticks on the right, with the reference's "Set defaults" link.
+    ui.horizontal_top(|ui| {
+        ui.vertical(|ui| {
+            ui.horizontal(|ui| {
+                ui.label("Item ID:");
+                ui.add(egui::TextEdit::singleline(&mut form.id).desired_width(110.0));
+                let _ = ui.small_button("..");
+            });
+            ui.horizontal(|ui| {
+                ui.label("Description:");
+                ui.add(egui::TextEdit::singleline(&mut form.description).desired_width(110.0));
+            });
+            ui.horizontal(|ui| {
+                ui.label("Item Class:");
+                ui.add(egui::TextEdit::singleline(&mut form.item_class).desired_width(90.0));
+                if ui.link("Set defaults").clicked() {
+                    form.item_class = "Stock Item".to_string();
+                }
+            });
+        });
+        ui.add_space(24.0);
+        ui.vertical(|ui| {
+            ui.checkbox(&mut form.inactive, "Inactive");
+            ui.checkbox(&mut form.subject_to_commission, "Subject to Commission");
+            ui.horizontal(|ui| {
+                ui.label("Attributes:");
+                ui.label(format!("Revision:   {}", form.revision));
+            });
+        });
     });
-    ui.checkbox(&mut form.inactive, "Inactive");
-    ui.checkbox(&mut form.subject_to_commission, "Subject to Commission");
-    ui.separator();
     ui.horizontal(|ui| {
         for (index, tab) in TABS.iter().enumerate() {
             ui.selectable_value(&mut form.tab, index, *tab);
         }
     });
-    if form.tab == 3 {
-        // Capture p-541: the component grid, Add and Remove, and the tick that
-        // prints components on the invoice.
-        egui::Grid::new("item-bom")
-            .num_columns(3)
-            .striped(true)
-            .show(ui, |ui| {
-                ui.strong("Item ID");
-                ui.strong("Description");
-                ui.strong("Quantity Needed");
-                ui.end_row();
-                let mut remove: Option<usize> = None;
-                for (index, component) in form.bom.iter_mut().enumerate() {
-                    ui.text_edit_singleline(&mut component.item);
-                    ui.text_edit_singleline(&mut component.description);
-                    ui.text_edit_singleline(&mut component.quantity);
-                    ui.end_row();
-                    if ui.small_button("Remove").clicked() {
-                        remove = Some(index);
-                    }
-                    ui.end_row();
-                }
-                if let Some(index) = remove {
-                    form.bom.remove(index);
-                }
-            });
-        if ui.button("Add").clicked() {
-            form.bom.push(crate::assemblies::BomComponent {
-                item: String::new(),
-                description: String::new(),
-                quantity: "0.00".to_string(),
-            });
-        }
-        ui.checkbox(&mut form.print_components, "Print Components on Invoice");
-    } else if form.tab != 0 {
-        ui.label(format!("The {} tab is not built yet.", TABS[form.tab]));
-    } else {
-        egui::Grid::new("item-general")
-            .num_columns(2)
-            .show(ui, |ui| {
-                for (label, field) in [
-                    ("For Sales / For Purchases", &mut form.for_which),
-                    ("Price Level 1", &mut form.price_level_1),
-                    ("Last Unit Cost", &mut form.last_unit_cost),
-                    ("Cost Method", &mut form.method),
-                    ("UPC / SKU", &mut form.upc_sku),
-                    ("Part Number", &mut form.part_number),
-                    ("Item Type", &mut form.item_type),
-                    ("Location", &mut form.location),
-                    ("Stocking U/M", &mut form.stocking_unit),
-                    ("Weight", &mut form.weight),
-                    ("GL Sales Acct", &mut form.gl_sales_account),
-                    ("GL Inventory Acct", &mut form.gl_inventory_account),
-                    ("GL Cost of Sales Acct", &mut form.gl_cost_of_sales_account),
-                    ("Item Tax Type", &mut form.item_tax_type),
-                    ("Minimum Stock", &mut form.minimum_stock),
-                    ("Reorder Quantity", &mut form.reorder_quantity),
-                    ("Preferred Vendor ID", &mut form.preferred_vendor),
-                    ("Buyer ID", &mut form.buyer_id),
-                ] {
-                    ui.label(label);
-                    ui.text_edit_singleline(field);
-                    ui.end_row();
-                }
-            });
-        ui.label(format!(
-            "GL Sales Acct: {}",
-            form.account_label(&form.gl_sales_account)
-        ));
+    ui.separator();
+    match form.tab {
+        1 => item_custom_fields(ui, form),
+        2 => item_history(ui, form),
+        3 => item_bom(ui, form),
+        4 => item_attributes(ui, form),
+        5 => item_serials(ui, form),
+        _ => item_general(ui, form),
     }
     if let Some(message) = &form.message {
         ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), message.clone());
     }
-    if ui.button("Save").clicked() {
-        form.save_requested = true;
+}
+
+/// The reference prints a different caption on the price line and the two
+/// account lines depending on whether the item is bought or sold
+/// (pawlegacy.dll:176 carries both statics on the same coordinates).
+fn for_sales(form: &ItemForm) -> bool {
+    form.for_which == "For Sales"
+}
+
+fn price_label(form: &ItemForm) -> &'static str {
+    if for_sales(form) {
+        "Sales Price #1:"
+    } else {
+        "Billing Rate #1:"
     }
+}
+
+fn sales_account_label(form: &ItemForm) -> &'static str {
+    if for_sales(form) {
+        "GL Sales Acct:"
+    } else {
+        "GL Income Acct:"
+    }
+}
+
+fn inventory_account_label(form: &ItemForm) -> &'static str {
+    if for_sales(form) {
+        "GL Inventory Acct:"
+    } else {
+        "GL Salary / Wages Acct:"
+    }
+}
+
+/// The General tab (capture p-14): seven fields on the left, the three ledger
+/// accounts and the tax type on the right, then the quantity block.
+fn item_general(ui: &mut egui::Ui, form: &mut ItemForm) {
+    ui.horizontal_top(|ui| {
+        ui.vertical(|ui| {
+            ui.label("Description:");
+            ui.add(
+                egui::TextEdit::multiline(&mut form.item_class)
+                    .desired_width(260.0)
+                    .desired_rows(2),
+            );
+            ui.horizontal(|ui| {
+                ui.label("For Sales");
+                egui::ComboBox::from_id_salt("item-for")
+                    .width(110.0)
+                    .selected_text(form.for_which.clone())
+                    .show_ui(ui, |ui| {
+                        for name in ["For Sales", "For Purchases"] {
+                            ui.selectable_value(&mut form.for_which, name.to_string(), name);
+                        }
+                    });
+            });
+            for (label, field, width) in [
+                (price_label(form), &mut form.price_level_1, 80.0_f32),
+                ("Last Unit Cost:", &mut form.last_unit_cost, 80.0),
+                ("Cost Method:", &mut form.method, 90.0),
+                ("UPC / SKU:", &mut form.upc_sku, 110.0),
+                ("Part Number:", &mut form.part_number, 110.0),
+                ("Item Type:", &mut form.item_type, 110.0),
+                ("Location:", &mut form.location, 110.0),
+                ("Stocking U/M:", &mut form.stocking_unit, 110.0),
+                ("Weight:", &mut form.weight, 80.0),
+            ] {
+                ui.horizontal(|ui| {
+                    ui.label(label);
+                    ui.add(egui::TextEdit::singleline(field).desired_width(width));
+                });
+            }
+        });
+        ui.add_space(16.0);
+        ui.vertical(|ui| {
+            let sales_label = sales_account_label(form);
+            let inventory_label = inventory_account_label(form);
+            for (label, field) in [
+                (sales_label, &mut form.gl_sales_account),
+                (inventory_label, &mut form.gl_inventory_account),
+                ("GL Cost of Sales Acct:", &mut form.gl_cost_of_sales_account),
+            ] {
+                ui.horizontal(|ui| {
+                    ui.label(label);
+                    ui.add(egui::TextEdit::singleline(field).desired_width(80.0));
+                    let _ = ui.small_button("..");
+                    ui.label(if field.trim().is_empty() {
+                        "<Undefined Account>"
+                    } else {
+                        ""
+                    });
+                });
+            }
+            ui.horizontal(|ui| {
+                ui.label("Item Ta&x Type:".replace('&', ""));
+                ui.add(egui::TextEdit::singleline(&mut form.item_tax_type).desired_width(40.0));
+                let _ = ui.small_button("..");
+            });
+            ui.horizontal_top(|ui| {
+                ui.vertical(|ui| {
+                    for (label, field) in [
+                        ("Qty on Hand:", &mut form.minimum_stock),
+                        ("Qty Available:", &mut form.reorder_quantity),
+                        ("Qty on SOs/Proposals:", &mut form.buyer_id),
+                        ("Qty on POs:", &mut form.preferred_vendor),
+                    ] {
+                        ui.horizontal(|ui| {
+                            ui.label(label);
+                            ui.monospace(field.clone());
+                        });
+                    }
+                });
+                ui.add_space(12.0);
+                ui.vertical(|ui| {
+                    ui.horizontal(|ui| {
+                        ui.label("Minimum Stock:");
+                        ui.add(
+                            egui::TextEdit::singleline(&mut form.minimum_stock).desired_width(60.0),
+                        );
+                    });
+                    ui.horizontal(|ui| {
+                        ui.label("Reorder Quantity:");
+                        ui.add(
+                            egui::TextEdit::singleline(&mut form.reorder_quantity)
+                                .desired_width(60.0),
+                        );
+                    });
+                });
+            });
+            ui.horizontal(|ui| {
+                ui.label("Preferred Vendor ID:");
+                ui.add(egui::TextEdit::singleline(&mut form.preferred_vendor).desired_width(100.0));
+            });
+            ui.horizontal(|ui| {
+                ui.label("Buyer ID:");
+                ui.add(egui::TextEdit::singleline(&mut form.buyer_id).desired_width(100.0));
+                let _ = ui.small_button("..");
+            });
+            let _ = ui.link("Beginning Balances");
+        });
+    });
+}
+
+/// Custom Fields tab: five labels with their enabled boxes, as the item
+/// defaults window sets them up (capture p-283).
+fn item_custom_fields(ui: &mut egui::Ui, form: &mut ItemForm) {
+    ui.horizontal(|ui| {
+        ui.label("Field Labels");
+        ui.add_space(80.0);
+        ui.label("Enabled");
+    });
+    for index in 0..5 {
+        ui.horizontal(|ui| {
+            ui.label(format!("{}.", index + 1));
+            ui.add(egui::TextEdit::singleline(&mut form.custom_labels[index]).desired_width(120.0));
+            ui.add_space(20.0);
+            ui.checkbox(&mut form.custom_enabled[index], "");
+        });
+    }
+    ui.label("(Field labels can be changed and/or enabled on the item default window.)");
+}
+
+/// History tab: the quantity and cost figures the reference keeps per item.
+fn item_history(ui: &mut egui::Ui, form: &mut ItemForm) {
+    egui::Grid::new("item-history")
+        .num_columns(2)
+        .show(ui, |ui| {
+            for (label, value) in [
+                ("Qty on Hand:", form.minimum_stock.clone()),
+                ("Qty Available:", form.reorder_quantity.clone()),
+                ("Qty on SOs:", form.buyer_id.clone()),
+                ("Qty on POs:", form.preferred_vendor.clone()),
+            ] {
+                ui.label(label);
+                ui.monospace(value);
+                ui.end_row();
+            }
+        });
+    let _ = ui.link("Beginning Balances:");
+}
+
+/// Bill of Materials tab (capture p-541).
+fn item_bom(ui: &mut egui::Ui, form: &mut ItemForm) {
+    egui::Grid::new("item-bom")
+        .num_columns(3)
+        .striped(true)
+        .show(ui, |ui| {
+            ui.strong("Item ID");
+            ui.strong("Description");
+            ui.strong("Quantity Needed");
+            ui.end_row();
+            let mut remove: Option<usize> = None;
+            for (index, component) in form.bom.iter_mut().enumerate() {
+                ui.text_edit_singleline(&mut component.item);
+                ui.text_edit_singleline(&mut component.description);
+                ui.text_edit_singleline(&mut component.quantity);
+                ui.end_row();
+                if ui.small_button("Remove").clicked() {
+                    remove = Some(index);
+                }
+                ui.end_row();
+            }
+            if let Some(index) = remove {
+                form.bom.remove(index);
+            }
+        });
+    if ui.button("Add").clicked() {
+        form.bom.push(crate::assemblies::BomComponent {
+            item: String::new(),
+            description: String::new(),
+            quantity: "0.00".to_string(),
+        });
+    }
+    ui.checkbox(&mut form.print_components, "Print Components on Invoice");
+}
+
+/// Item Attributes tab: the two attribute lists and the revision block.
+fn item_attributes(ui: &mut egui::Ui, form: &mut ItemForm) {
+    ui.horizontal(|ui| {
+        ui.label("Revisions:");
+        ui.add(egui::TextEdit::singleline(&mut form.revision).desired_width(60.0));
+    });
+    ui.horizontal_top(|ui| {
+        for (caption, list) in [
+            ("Primary Attributes", &mut form.primary_attributes),
+            ("Secondary Attributes", &mut form.secondary_attributes),
+        ] {
+            ui.vertical(|ui| {
+                ui.label(caption);
+                egui::Frame::group(ui.style()).show(ui, |ui| {
+                    ui.set_min_width(180.0);
+                    ui.vertical(|ui| {
+                        let mut remove = None;
+                        for (index, value) in list.iter_mut().enumerate() {
+                            ui.horizontal(|ui| {
+                                ui.add(egui::TextEdit::singleline(value).desired_width(120.0));
+                                if ui.small_button("Remove").clicked() {
+                                    remove = Some(index);
+                                }
+                            });
+                        }
+                        if let Some(index) = remove {
+                            list.remove(index);
+                        }
+                        if ui.button("Add").clicked() {
+                            list.push(String::new());
+                        }
+                    });
+                });
+            });
+        }
+    });
+    ui.label("Created Substock Items:");
+    ui.label("Related Master and Substock Items:");
+}
+
+/// Serial Numbers tab: the find box and the warranty block.
+fn item_serials(ui: &mut egui::Ui, form: &mut ItemForm) {
+    ui.horizontal(|ui| {
+        ui.label("Enter the serial number to find:");
+        ui.add(egui::TextEdit::singleline(&mut form.serial_find).desired_width(140.0));
+        let _ = ui.button("Find");
+    });
+    ui.horizontal(|ui| {
+        ui.label("Warranty Period:");
+        ui.add(egui::TextEdit::singleline(&mut form.warranty_period).desired_width(60.0));
+    });
+    ui.label("This item is covered under a warranty.");
+    ui.horizontal(|ui| {
+        ui.label("Warranty expires");
+        ui.label("from sale.");
+    });
 }
 
 #[cfg(test)]

@@ -11111,6 +11111,15 @@ impl Shell {
         }
     }
 
+    /// Shows one tab of Maintain Inventory Items.
+    pub fn set_item_tab_for_test(&mut self, tab: usize) {
+        for window in &mut self.windows {
+            if let Body::Item(form) = &mut window.body {
+                form.tab = tab;
+            }
+        }
+    }
+
     /// Puts the Build/Unbuild window on Unbuild, the state its own template is
     /// read in for the components grid (pawlegacy.dll:863).
     pub fn set_assembly_unbuild_for_test(&mut self) {

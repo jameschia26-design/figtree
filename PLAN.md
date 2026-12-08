@@ -287,7 +287,7 @@ caption drawn: Maintain Company Information, Void Checks, General Ledger
 Defaults, Find Transactions, Statement/Invoices Defaults, Receipts and
 Sales/Invoicing, General Journal Entry, Inventory Adjustments, Account Register
 Account Reconciliation, Customer Defaults, Vendor Defaults, Build/Unbuild
-Assemblies and Payroll Entry. One still reports captions they do not draw — Job Defaults
+Assemblies, Payroll Entry and Maintain Inventory Items. Three still report captions they do not draw — Job Defaults
 (the template carries Billing Method, Retainage and Labor Burden tabs that the
 captured window does not show, so the capture wins) and Payments and Change
 Accounting Period (runtime fillers and older wording). Each omission that is
@@ -296,8 +296,13 @@ rectangles are not a geometry gate: they are design-time sizes (Change Accountin
 Period is 237x92 dialog units in the resource and 500x520 px on screen), so
 geometry parity is measured against the capture.
 
-One window is still measured and short: Maintain Inventory Items misses 28
-captions, all of them its serial, revision, warranty and quantity blocks. The
+Maintain Inventory Items now draws every caption too: the General tab's price,
+cost, UPC, part, type, location, unit and weight lines, the three ledger
+accounts with their `<Undefined Account>` note, the quantity block, and real
+Custom Fields, History, Bill of Materials, Item Attributes and Serial Numbers
+tabs in place of the "not built yet" placeholder. Captions the template stores
+twice on one coordinate (`Sales Price #1:` / `Billing Rate #1:`, `GL Sales
+Acct:` / `GL Income Acct:`) print by mode, as the reference does. The
 sales and purchase family passes once the state-dependent captions are
 accounted for: `Quote No.:`, `Credit limit:`, `Credit status:`, `A/R account`,
 `View related transactions`, `Reference:` and `Cash Account:` are printed only
