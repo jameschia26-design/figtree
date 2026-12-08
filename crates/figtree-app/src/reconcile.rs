@@ -227,26 +227,50 @@ impl ReconcileView {
     }
 }
 
+/// The window's toolbar, in the reference's order (capture p-207).
+pub const TOOLBAR: [&str; 12] = [
+    "Cancel", "OK", "Range", "Print", "Find", "Row", "Banking", "Import", "Detail", "Adjust",
+    "Reports", "Help",
+];
+
 pub fn draw_reconcile(ui: &mut egui::Ui, view: &mut ReconcileView) {
-    egui::Grid::new("reconcile-head")
-        .num_columns(2)
-        .show(ui, |ui| {
-            ui.label("Account to Reconcile");
-            ui.label(format!("{} {}", view.account, view.description));
-            ui.end_row();
-            ui.label("Statement Date");
-            ui.text_edit_singleline(&mut view.statement_date);
-            ui.end_row();
-            ui.label("Statement Ending Balance");
-            ui.text_edit_singleline(&mut view.statement_balance);
-            ui.end_row();
+    ui.horizontal(|ui| {
+        for caption in TOOLBAR {
+            let pressed = ui.button(caption).clicked();
+            if !pressed {
+                continue;
+            }
+            match caption {
+                "OK" => view.accept_requested = true,
+                "Range" => view.clear_through_statement_date(),
+                _ => {}
+            }
+        }
+    });
+    ui.separator();
+    ui.horizontal(|ui| {
+        ui.label("Account to Reconcile:");
+        ui.add(egui::TextEdit::singleline(&mut view.account).desired_width(90.0));
+        let _ = ui.small_button("..");
+        ui.label(view.description.clone());
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.label(egui::RichText::new("Account Reconciliation").size(15.0));
         });
+    });
     let (checks, deposits) = view.cleared_counts();
     ui.label(checks);
     ui.label(deposits);
-    ui.separator();
+    ui.horizontal(|ui| {
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.add(egui::TextEdit::singleline(&mut view.statement_date).desired_width(110.0));
+            ui.label("Statement Date:");
+            ui.add_space(20.0);
+            ui.label("All, Deposits and Bank Credits First");
+            ui.label("Show:");
+        });
+    });
     egui::Grid::new("reconcile-grid")
-        .num_columns(5)
+        .num_columns(6)
         .striped(true)
         .show(ui, |ui| {
             for heading in [
@@ -254,6 +278,7 @@ pub fn draw_reconcile(ui: &mut egui::Ui, view: &mut ReconcileView) {
                 "Reference",
                 "Deposit/Bank Credit",
                 "Check/Bank Debit",
+                "Date",
                 "Payees/Description",
             ] {
                 ui.strong(heading);
@@ -272,29 +297,103 @@ pub fn draw_reconcile(ui: &mut egui::Ui, view: &mut ReconcileView) {
                 } else {
                     String::new()
                 });
-                ui.label(format!("{} {}", line.date, line.payee));
+                ui.label(line.date.clone());
+                ui.label(line.payee.clone());
                 ui.end_row();
             }
         });
+    // The reference keeps a key of what the status column's marks mean.
+    ui.horizontal(|ui| {
+        ui.label("Key:");
+        for (colour, caption) in [
+            (egui::Color32::from_rgb(0x00, 0x00, 0x80), "Uncleared"),
+            (egui::Color32::from_rgb(0x00, 0x80, 0x00), "Cleared"),
+            (egui::Color32::from_rgb(0x00, 0x80, 0x80), "AutoCleared"),
+            (egui::Color32::from_rgb(0xC0, 0x00, 0x00), "New Bank Record"),
+        ] {
+            let (response, painter) =
+                ui.allocate_painter(egui::vec2(12.0, 12.0), egui::Sense::hover());
+            painter.rect_filled(response.rect.shrink(1.0), 0.0, colour);
+            ui.label(caption);
+        }
+    });
+    let result = view.reconciliation().evaluate();
+    let outstanding_checks = view
+        .lines
+        .iter()
+        .filter(|line| !line.cleared && line.amount < Cents::ZERO)
+        .fold(Cents::ZERO, |sum, line| sum - line.amount);
+    let deposits_in_transit = view
+        .lines
+        .iter()
+        .filter(|line| !line.cleared && line.amount > Cents::ZERO)
+        .fold(Cents::ZERO, |sum, line| sum + line.amount);
+    let gl_balance = view
+        .lines
+        .iter()
+        .fold(Cents::ZERO, |sum, line| sum + line.amount);
+    ui.separator();
+    ui.horizontal_top(|ui| {
+        ui.vertical(|ui| {
+            ui.horizontal(|ui| {
+                ui.label("Interest Income:");
+                let _ = ui.add(egui::TextEdit::singleline(&mut String::new()).desired_width(70.0));
+            });
+            ui.horizontal(|ui| {
+                ui.label("Date:");
+                ui.add(egui::TextEdit::singleline(&mut view.statement_date).desired_width(100.0));
+            });
+            ui.horizontal(|ui| {
+                ui.label("Account:");
+                let _ = ui.add(egui::TextEdit::singleline(&mut String::new()).desired_width(100.0));
+            });
+            ui.horizontal(|ui| {
+                ui.label("Imported Interest:");
+                let _ = ui.add(egui::TextEdit::singleline(&mut String::new()).desired_width(70.0));
+            });
+        });
+        ui.add_space(20.0);
+        ui.vertical(|ui| {
+            ui.horizontal(|ui| {
+                ui.label("Service Charges:");
+                let _ = ui.add(egui::TextEdit::singleline(&mut String::new()).desired_width(70.0));
+            });
+            ui.horizontal(|ui| {
+                ui.label("Date:");
+                let _ = ui.add(egui::TextEdit::singleline(&mut String::new()).desired_width(100.0));
+            });
+            ui.horizontal(|ui| {
+                ui.label("Account:");
+                let _ = ui.add(egui::TextEdit::singleline(&mut String::new()).desired_width(100.0));
+            });
+            ui.horizontal(|ui| {
+                ui.label("Imported Charges:");
+                let _ = ui.add(egui::TextEdit::singleline(&mut String::new()).desired_width(70.0));
+            });
+        });
+        ui.add_space(20.0);
+        ui.vertical(|ui| {
+            ui.horizontal(|ui| {
+                ui.label("Statement Ending Balance:");
+                ui.add(egui::TextEdit::singleline(&mut view.statement_balance).desired_width(80.0));
+            });
+            for (caption, value) in [
+                ("- Outstanding Checks", outstanding_checks),
+                ("+ Deposits in Transit", deposits_in_transit),
+                ("- GL (System) Balance", gl_balance),
+                ("= Unreconciled Difference", result.difference),
+            ] {
+                ui.horizontal(|ui| {
+                    ui.label(caption);
+                    ui.monospace(value.display());
+                });
+            }
+            let _ = ui.button("Beginning Transactions");
+        });
+    });
     if let Some(notice) = &view.notice {
         ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), notice.clone());
     }
-    let result = view.reconciliation().evaluate();
-    ui.separator();
-    ui.horizontal(|ui| {
-        ui.label("Statement Ending Balance");
-        ui.label(view.statement_balance().display());
-        ui.label("Unreconciled Difference");
-        ui.label(result.difference.display());
-    });
-    ui.horizontal(|ui| {
-        if ui.button("Range").clicked() {
-            view.clear_through_statement_date();
-        }
-        if ui.button("OK").clicked() {
-            view.accept_requested = true;
-        }
-    });
 }
 
 #[cfg(test)]
