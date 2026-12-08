@@ -252,7 +252,8 @@
  },
  "dlg:sppeachw.dll:414": {
   "capture": "p-591-create-event.png",
-  "note": "purchase window's Event button; a sales window shows the same window with Type Customer"
+  "note": "purchase window's Event button; a sales window shows the same window with Type Customer",
+  "observed": "p-593: Save on an empty event is silent. p-594: ticking Display in Action Items lights the 1 days box and Before choice. p-595/596: Type accepts type-ahead, reading Customer/Prospect; ticking Completed on fills today and lights its date box. p-597: the Type list is Customer/Prospect, Employee/Sales Rep, Event, Vendor."
  },
  "dlg:sppeachw.dll:415": {
   "capture": "p-567-action-items-alerts.png",
@@ -327,7 +328,7 @@
  },
  "window:event": {
   "capture": "p-591-create-event.png",
-  "note": "transaction windows' Event button: type, ID, event type radios, note, Action Items tick and completed-on date"
+  "note": "purchase window's Event button; type list p-597; ticks p-594/p-596; empty save p-593"
  },
  "window:note": {
   "capture": "p-588-note-window.png",

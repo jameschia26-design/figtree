@@ -4,8 +4,8 @@
 
 pub const TITLE: &str = "Create Event";
 
-/// The Type box's choices, in the capture's order.
-pub const TYPES: [&str; 3] = ["Vendor", "Customer", "Employee"];
+/// The Type box's choices, in the opened list's order (capture p-597).
+pub const TYPES: [&str; 4] = ["Customer/Prospect", "Employee/Sales Rep", "Event", "Vendor"];
 
 /// The event types, in the capture's two columns, read left to right.
 pub const EVENT_TYPES: [&str; 7] = [
@@ -42,7 +42,12 @@ impl EventWindow {
     /// window it reads Customer (the capture shows Vendor, p-591).
     pub fn new(date: &str, vendor: bool) -> Self {
         Self {
-            kind: if vendor { "Vendor" } else { "Customer" }.to_string(),
+            kind: if vendor {
+                "Vendor"
+            } else {
+                "Customer/Prospect"
+            }
+            .to_string(),
             date: date.to_string(),
             days: "1".to_string(),
             when: 0,
@@ -122,15 +127,22 @@ impl EventWindow {
         );
         ui.checkbox(&mut self.display_in_action_items, "Display in Action Items");
         ui.horizontal(|ui| {
-            ui.text_edit_singleline(&mut self.days);
+            // The days box and its choice grey out until the event is shown in
+            // Action Items (captures p-594 and p-596).
+            ui.add_enabled(
+                self.display_in_action_items,
+                egui::TextEdit::singleline(&mut self.days).desired_width(28.0),
+            );
             ui.label("days");
-            egui::ComboBox::from_id_salt("event-when")
-                .selected_text(WHEN[self.when])
-                .show_ui(ui, |ui| {
-                    for (index, when) in WHEN.iter().enumerate() {
-                        ui.selectable_value(&mut self.when, index, *when);
-                    }
-                });
+            ui.add_enabled_ui(self.display_in_action_items, |ui| {
+                egui::ComboBox::from_id_salt("event-when")
+                    .selected_text(WHEN[self.when])
+                    .show_ui(ui, |ui| {
+                        for (index, when) in WHEN.iter().enumerate() {
+                            ui.selectable_value(&mut self.when, index, *when);
+                        }
+                    });
+            });
             ui.label("the event date.");
         });
         ui.horizontal(|ui| {
@@ -158,14 +170,27 @@ mod tests {
     }
 
     #[test]
-    fn a_sales_event_starts_on_customer() {
+    fn a_sales_event_starts_on_customer_prospect() {
         let window = EventWindow::new("Dec 7, 2026", false);
-        assert_eq!(window.kind, "Customer");
+        assert_eq!(window.kind, "Customer/Prospect");
+    }
+
+    #[test]
+    fn saving_an_empty_event_is_silent() {
+        // Capture p-593: Save on an empty event puts up no refusal and leaves
+        // the window open.
+        let window = EventWindow::new("Dec 7, 2026", true);
+        assert_eq!(window.note, "");
+        assert_eq!(window.id, "");
+        assert_eq!(window.event_type, None);
     }
 
     #[test]
     fn the_type_and_event_lists_are_the_captured_ones() {
-        assert_eq!(TYPES, ["Vendor", "Customer", "Employee"]);
+        assert_eq!(
+            TYPES,
+            ["Customer/Prospect", "Employee/Sales Rep", "Event", "Vendor"]
+        );
         assert_eq!(
             EVENT_TYPES,
             [

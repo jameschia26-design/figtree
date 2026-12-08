@@ -388,7 +388,7 @@
   "status": "built"
  },
  "dlg:pawlegacy.dll:414": {
-  "notes": "capture p-591: Create Event, which a transaction window's Event button opens, with the Type box (Vendor/Customer/Employee), ID, Date, the seven event-type choices, the note, the Action Items tick with its days and Before/After, and Completed on; crates/figtree-app/src/event_window.rs. Which fields must be filled before saving was not captured and is not guessed.",
+  "notes": "captures p-591/593-597: Create Event. Type list is Customer/Prospect, Employee/Sales Rep, Event, Vendor (a purchase window starts on Vendor, a sales window on Customer/Prospect); the days box and Before/After grey out until Display in Action Items is ticked, Completed on fills today when ticked; Save with an empty window is silent. crates/figtree-app/src/event_window.rs.",
   "status": "built"
  },
  "dlg:pawlegacy.dll:415": {
@@ -724,7 +724,7 @@
   "status": "built"
  },
  "dlg:sppeachw.dll:414": {
-  "notes": "capture p-591: Create Event, which a transaction window's Event button opens, with the Type box (Vendor/Customer/Employee), ID, Date, the seven event-type choices, the note, the Action Items tick with its days and Before/After, and Completed on; crates/figtree-app/src/event_window.rs. Which fields must be filled before saving was not captured and is not guessed.",
+  "notes": "captures p-591/593-597: Create Event. Type list is Customer/Prospect, Employee/Sales Rep, Event, Vendor (a purchase window starts on Vendor, a sales window on Customer/Prospect); the days box and Before/After grey out until Display in Action Items is ticked, Completed on fills today when ticked; Save with an empty window is silent. crates/figtree-app/src/event_window.rs.",
   "status": "built"
  },
  "dlg:sppeachw.dll:415": {
