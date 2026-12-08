@@ -354,6 +354,15 @@ given rather than adding up its own, and now lands at 265 against 265.
 
 Every measured window — all sixteen — is within 10 px on width and 2 px on height.
 
+`File > Open Company As` now opens the compatibility choice from
+`pawlegacy.dll:11228`. Rendering it exposed two things worth keeping: a template
+dialog is *painted*, not laid out, so it now claims its own rectangle (otherwise
+the window sized to nothing and clipped it) and the window opens at the dialog's
+dialog-unit size. One fault remains and is declared: in that template the 71-unit
+combo sits over the OK/Cancel row, and our painter draws it on top of them, so the
+buttons are partly hidden — a paint-order question, not a layout one, and that
+window is `built` from a template, never `pass`.
+
 The menu bar is checked twice: every leaf opens a window (`menu_wiring.rs`), and
 every accelerator the captures show is on its item (`every_captured_shortcut_is_shown`,
 against `spec/menus/shortcuts.json` — seven keys, the only ones the reference

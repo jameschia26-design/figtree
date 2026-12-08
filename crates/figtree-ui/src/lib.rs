@@ -216,7 +216,11 @@ pub fn render_window_traced(
 /// Draw one dialog and record every control's unit rectangle as it is painted.
 pub fn render_dialog_traced(ui: &mut egui::Ui, dlg: &Dialog, scale: f32, drawn: &mut Drawn) {
     let w = dlu_x(dlg.cx, scale);
+    let h = dlu_y(dlg.cy, scale);
     render_dialog_at(ui.painter(), dlg, scale, drawn, ui.cursor().min, w);
+    // The controls are painted, not laid out, so the dialog has to claim its
+    // own rectangle or the window around it sizes to nothing and clips it.
+    ui.allocate_space(egui::vec2(w, h));
 }
 
 fn render_dialog_at(

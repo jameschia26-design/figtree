@@ -1392,6 +1392,14 @@ impl Shell {
                 // a window to a height it has no content for, so the height is
                 // recorded and not yet applied (see PLAN).
                 .min_width(measured_size.map(|(width, _)| width).unwrap_or(560.0));
+            if let Body::Dialog(d) = &w.body {
+                // A template dialog is painted at its dialog-unit size (1.5 x
+                // 1.625 px per unit at 96 dpi), so the window opens around it.
+                window = window.fixed_size(egui::vec2(
+                    figtree_ui::dlu_x(d.cx, 1.0) + 16.0,
+                    figtree_ui::dlu_y(d.cy, 1.0) + 30.0,
+                ));
+            }
             if matches!(&w.body, Body::Report(_)) {
                 window = window.min_width(900.0).min_height(520.0);
             }
@@ -9806,6 +9814,15 @@ impl Shell {
         if plain == STARTUP_NEW || plain == "New Company" || plain == "New Company..." {
             // Creating a company leaves the startup screen behind.
             self.company_open = true;
+        }
+        // The compatibility choice for a company made by another version. Its
+        // three sentences are filled at run time from the two version names, so
+        // it is drawn from the template and its text left as the template has it
+        // (pawlegacy.dll:11228).
+        if plain == "Open Company As" || plain == "Open Company As..." {
+            self.open_template("pawlegacy.dll:11228");
+            self.status.message = "Open Company As".to_string();
+            return;
         }
         if plain == "Open Company" || plain == "Open Company..." {
             if self.company_open && !self.read_only {
