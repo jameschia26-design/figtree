@@ -185,7 +185,7 @@ dlg:pawlegacy.dll:429,dialog,pawlegacy.dll,429,Figtree Complete Import AR/AP Lin
 dlg:pawlegacy.dll:430,dialog,pawlegacy.dll,430,Select Import/Export,built,crates/figtree-app/src/import_export.rs (capture p-350)
 dlg:pawlegacy.dll:431,dialog,pawlegacy.dll,431,Select a Report or Form,built,"crates/figtree-app/src/selector.rs: Reports tab lists the captured catalogue, Forms tab groups the install CD's 38 FRM files by form type"
 dlg:pawlegacy.dll:432,dialog,pawlegacy.dll,432,Select a Report,spec,"404x222, 26 controls"
-dlg:pawlegacy.dll:433,dialog,pawlegacy.dll,433,"Copy Reports, Financial Statements & Letter Templates",spec,"331x226, 17 controls"
+dlg:pawlegacy.dll:433,dialog,pawlegacy.dll,433,"Copy Reports, Financial Statements & Letter Templates",built,"capture p-654 plus the dialog template: Select a Company to Copy from with Browse, the report box listing All Reports, Statements and Templates, the report list, New Name and New Description, the Include Standard Financial Statements tick, Close/Copy/Help and the footer line. Copy stays greyed until a name is typed, as the capture opens it. Built in crates/figtree-app/src/copy_reports.rs and opened from Select a Report's Copy button"
 dlg:pawlegacy.dll:435,dialog,pawlegacy.dll,435,Open,built,capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT
 dlg:pawlegacy.dll:440,dialog,pawlegacy.dll,440,Text,spec,"310x116, 13 controls"
 dlg:pawlegacy.dll:441,dialog,pawlegacy.dll,441,Insert Special Code,spec,"280x120, 5 controls"
@@ -537,7 +537,7 @@ dlg:sppeachw.dll:429,dialog,sppeachw.dll,429,Figtree Complete Import AR/AP Link 
 dlg:sppeachw.dll:430,dialog,sppeachw.dll,430,Select Import/Export,built,crates/figtree-app/src/import_export.rs (capture p-350)
 dlg:sppeachw.dll:431,dialog,sppeachw.dll,431,Select a Report or Form,built,"crates/figtree-app/src/selector.rs: Reports tab lists the captured catalogue, Forms tab groups the install CD's 38 FRM files by form type"
 dlg:sppeachw.dll:432,dialog,sppeachw.dll,432,Select a Report,spec,"404x222, 26 controls"
-dlg:sppeachw.dll:433,dialog,sppeachw.dll,433,"Copy Reports, Financial Statements & Letter Templates",spec,"331x226, 17 controls"
+dlg:sppeachw.dll:433,dialog,sppeachw.dll,433,"Copy Reports, Financial Statements & Letter Templates",built,"capture p-654 plus the dialog template: Select a Company to Copy from with Browse, the report box listing All Reports, Statements and Templates, the report list, New Name and New Description, the Include Standard Financial Statements tick, Close/Copy/Help and the footer line. Copy stays greyed until a name is typed, as the capture opens it. Built in crates/figtree-app/src/copy_reports.rs and opened from Select a Report's Copy button"
 dlg:sppeachw.dll:435,dialog,sppeachw.dll,435,Open,built,capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT
 dlg:sppeachw.dll:440,dialog,sppeachw.dll,440,Text,spec,"310x116, 13 controls"
 dlg:sppeachw.dll:441,dialog,sppeachw.dll,441,Insert Special Code,spec,"280x120, 5 controls"
@@ -1966,6 +1966,7 @@ cap:p-650-general-ledger-columns-dialog.png,capture,vm,p-650-general-ledger-colu
 cap:p-651-general-ledger-fonts-tab.png,capture,vm,p-651-general-ledger-fonts-tab.png,general ledger fonts tab,captured,
 cap:p-652-page-setup-general-ledger.png,capture,vm,p-652-page-setup-general-ledger.png,page setup general ledger,built,"the General Ledger report's Page Setup: preview, Paper group with Letter and Default bin, Orientation's Portrait selected, Margins in inches with left 0.733 and right 0.483 editable and top/bottom 0.25 greyed, and OK/Cancel/Printer. Built in crates/figtree-app/src/page_setup.rs, opened from Modify Report's third Other Options link; margins are kept in thousandths of an inch, never a float"
 cap:p-653-print-dialog-general-ledger.png,capture,vm,p-653-print-dialog-general-ledger.png,print dialog general ledger,gap,"the Print button on a displayed report opens the Windows common Print dialog (printer name, status, type, port, print range, copies). It is the operating system's dialog, not a Figtree window, so it is declared out of scope like the other Windows common dialogs rather than redrawn"
+cap:p-654-copy-reports-financial-statements-letter-templates.png,capture,vm,p-654-copy-reports-financial-statements-letter-templates.png,copy reports financial statements letter templates,captured,
 cap:p-66-payroll-wizard-options.png,capture,vm,p-66-payroll-wizard-options.png,payroll wizard options,captured,
 cap:p-67-payroll-wizard-inhouse-options.png,capture,vm,p-67-payroll-wizard-inhouse-options.png,payroll wizard inhouse options,captured,
 cap:p-68-payroll-wizard-other-options.png,capture,vm,p-68-payroll-wizard-other-options.png,payroll wizard other options,captured,

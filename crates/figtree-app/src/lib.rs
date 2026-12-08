@@ -50,6 +50,7 @@ pub const PAYROLL_SETUP_REFUSAL: &str =
     "You cannot run payroll until you complete the Payroll Set Up Wizard. \
      Click OK to continue setting up payroll.";
 pub mod beginning_balances;
+pub mod copy_reports;
 pub mod customize_toolbars;
 pub mod finance_charges;
 pub mod gl_defaults;
@@ -253,6 +254,7 @@ enum Body {
     CompanyInfo(Box<company_info::CompanyInfoForm>),
     ColumnsEditor(Box<columns_editor::ColumnsEditor>),
     PageSetup(Box<page_setup::PageSetup>),
+    CopyReports(Box<copy_reports::CopyReports>),
     Item(Box<inventory_item::ItemForm>),
     SalesTax(Box<sales_tax_wizard::TaxWizard>),
     Users(Box<users::UsersWindow>),
@@ -1390,6 +1392,7 @@ impl Shell {
                 Body::CompanyInfo(form) => company_info::draw_company_info(ui, form),
                 Body::ColumnsEditor(editor) => columns_editor::draw_columns_editor(ui, editor),
                 Body::PageSetup(setup) => page_setup::draw_page_setup(ui, setup),
+                Body::CopyReports(form) => copy_reports::draw_copy_reports(ui, form),
                 Body::Item(form) => inventory_item::draw_item(ui, form),
                 Body::SalesTax(wizard) => sales_tax_wizard::draw_tax_wizard(ui, wizard),
                 Body::Users(window) => users::draw_users(ui, window),
@@ -6994,6 +6997,32 @@ impl Shell {
         });
         if let Some(index) = aged_ok {
             self.apply_aged_options(index);
+        }
+        let copy_requested = self.windows.iter().any(|window| match &window.body {
+            Body::Selector(state) => state.copy_requested,
+            _ => false,
+        });
+        if copy_requested {
+            for window in &mut self.windows {
+                if let Body::Selector(state) = &mut window.body {
+                    state.copy_requested = false;
+                }
+            }
+            let company = self.db.company_name().unwrap_or_default();
+            if !self
+                .windows
+                .iter()
+                .any(|window| matches!(&window.body, Body::CopyReports(_)) && window.open)
+            {
+                let mut form = copy_reports::CopyReports::new();
+                form.company = company;
+                self.windows.push(OpenWindow {
+                    title: copy_reports::TITLE.to_string(),
+                    body: Body::CopyReports(Box::new(form)),
+                    open: true,
+                });
+            }
+            self.status.message = copy_reports::TITLE.to_string();
         }
         let options_requested = self.windows.iter().position(|window| match &window.body {
             Body::Selector(state) => state.options_requested,

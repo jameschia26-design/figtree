@@ -599,6 +599,10 @@
   "notes": "crates/figtree-app/src/selector.rs: Reports tab lists the captured catalogue, Forms tab groups the install CD's 38 FRM files by form type",
   "status": "built"
  },
+ "dlg:pawlegacy.dll:433": {
+  "notes": "capture p-654 plus the dialog template: Select a Company to Copy from with Browse, the report box listing All Reports, Statements and Templates, the report list, New Name and New Description, the Include Standard Financial Statements tick, Close/Copy/Help and the footer line. Copy stays greyed until a name is typed, as the capture opens it. Built in crates/figtree-app/src/copy_reports.rs and opened from Select a Report's Copy button",
+  "status": "built"
+ },
  "dlg:pawlegacy.dll:435": {
   "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
   "status": "built"
@@ -1029,6 +1033,10 @@
  },
  "dlg:sppeachw.dll:431": {
   "notes": "crates/figtree-app/src/selector.rs: Reports tab lists the captured catalogue, Forms tab groups the install CD's 38 FRM files by form type",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:433": {
+  "notes": "capture p-654 plus the dialog template: Select a Company to Copy from with Browse, the report box listing All Reports, Statements and Templates, the report list, New Name and New Description, the Include Standard Financial Statements tick, Close/Copy/Help and the footer line. Copy stays greyed until a name is typed, as the capture opens it. Built in crates/figtree-app/src/copy_reports.rs and opened from Select a Report's Copy button",
   "status": "built"
  },
  "dlg:sppeachw.dll:435": {

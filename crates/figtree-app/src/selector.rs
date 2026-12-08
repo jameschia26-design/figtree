@@ -186,6 +186,8 @@ pub struct SelectorState {
     pub columns_requested: bool,
     /// Set once the Crystal Reports warning has been shown for this window.
     pub crystal_notice_shown: bool,
+    /// The Copy button asks for the copy window (capture p-654).
+    pub copy_requested: bool,
 }
 
 impl SelectorState {
@@ -398,6 +400,9 @@ pub fn draw(
                 ui.add_enabled(!entry_greyed(label, group_list), egui::Button::new(label));
             if response.clicked() && label == "Columns" && !state.forms_tab {
                 state.columns_requested = true;
+            }
+            if response.clicked() && label == "Copy" {
+                state.copy_requested = true;
             }
         }
     });
