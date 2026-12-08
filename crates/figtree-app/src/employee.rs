@@ -344,6 +344,46 @@ pub const BEGINNING_BALANCES: &str = "Employee Beginning Balances";
 pub const CUSTOMIZE_FIELDS: &str = "Customize these fields for your business";
 pub const CUSTOMIZE_STATUSES: &str = "Customize statuses";
 
+/// The Vacation/Sick Time tab's two panels carry one sentence each while the
+/// company has no policies (capture p-643).
+pub const NO_VACATION_POLICY: &str = "There are no vacation policies set up for this company. To set up a vacation policy, open Payroll Settings.";
+pub const NO_SICK_POLICY: &str = "There are no sick time policies set up for this company. To set up a sick time policy, open Payroll Settings.";
+/// The pay field map headings (captures p-644 and p-645).
+pub const GROSS_PAYROLL: &str = "Gross Payroll Account:";
+pub const EMPLOYEE_FIELD_COLUMNS: [&str; 7] = [
+    "Field Name",
+    "Use Defaults",
+    "Account",
+    "Calculated",
+    "Formula",
+    "Adjust",
+    "Amount",
+];
+pub const COMPANY_FIELD_COLUMNS: [&str; 7] = [
+    "Field Name",
+    "Use Defaults",
+    "Liability",
+    "Expense",
+    "Calculated",
+    "Formula",
+    "Adjust",
+];
+
+/// The payroll fields Figtree maps, which are Singapore's rather than the
+/// reference's US taxes: (field, formula). The reference's own rows are
+/// Fed_Income/FIT, Soc_Sec/FICA EE and MEDICARE/MEDICARE on the employee tab
+/// and Soc_Sec_C, Medicare_C and Fed_Unemp_C on the company tab.
+pub const EMPLOYEE_FIELDS_SG: [(&str, &str); 3] = [
+    ("Cpf_Employee", "CPF EE"),
+    ("Shg_Employee", "SHG"),
+    ("Sdl_Employee", "SDL EE"),
+];
+pub const COMPANY_FIELDS_SG: [(&str, &str); 3] = [
+    ("Cpf_Employer_C", "CPF ER"),
+    ("Sdl_Employer_C", "SDL ER"),
+    ("Shg_Employer_C", "SHG ER"),
+];
+
 pub fn draw_employee(ui: &mut egui::Ui, form: &mut EmployeeForm) {
     ui.set_max_width(780.0);
     ui.horizontal(|ui| {
@@ -390,9 +430,25 @@ pub fn draw_employee(ui: &mut egui::Ui, form: &mut EmployeeForm) {
         0 => draw_general(ui, form),
         1 => draw_additional(ui, form),
         2 => draw_pay(ui, form),
-        _ => {
-            ui.label(format!("The {} tab is not built yet.", TABS[form.tab]));
+        // Withholding Info holds the reference's W-4 detail; Singapore payroll
+        // takes its deductions from the pay fields instead, so the tab says so
+        // rather than showing another country's tax form.
+        3 => {
+            ui.label("Singapore payroll takes its deductions from the Pay Info and Vacation/Sick Time tabs.");
         }
+        4 => draw_vacation(ui),
+        5 => draw_field_map(
+            ui,
+            GROSS_PAYROLL,
+            &EMPLOYEE_FIELD_COLUMNS,
+            &EMPLOYEE_FIELDS_SG,
+        ),
+        _ => draw_field_map(
+            ui,
+            GROSS_PAYROLL,
+            &COMPANY_FIELD_COLUMNS,
+            &COMPANY_FIELDS_SG,
+        ),
     }
     if let Some(message) = &form.message {
         ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), message.clone());
@@ -474,6 +530,55 @@ fn draw_general(ui: &mut egui::Ui, form: &mut EmployeeForm) {
             let _ = ui.link(CUSTOMIZE_FIELDS);
         });
     });
+}
+
+fn draw_vacation(ui: &mut egui::Ui) {
+    ui.horizontal_top(|ui| {
+        for (heading, sentence) in [
+            ("Vacation Settings", NO_VACATION_POLICY),
+            ("Sick Time Settings", NO_SICK_POLICY),
+        ] {
+            egui::Frame::group(ui.style()).show(ui, |ui| {
+                ui.vertical(|ui| {
+                    ui.set_min_size(egui::vec2(360.0, 260.0));
+                    ui.strong(heading);
+                    ui.label(sentence);
+                });
+            });
+        }
+    });
+}
+
+/// The Employee Fields and Company Fields maps, which name the payroll fields
+/// and the accounts they post to.
+fn draw_field_map(ui: &mut egui::Ui, gross: &str, columns: &[&str; 7], fields: &[(&str, &str)]) {
+    ui.label(format!("{gross} 6000 Wages Expense"));
+    egui::ScrollArea::both()
+        .id_salt("employee-field-map")
+        .max_height(240.0)
+        .show(ui, |ui| {
+            egui::Grid::new("field-map").show(ui, |ui| {
+                for column in columns {
+                    ui.strong(*column);
+                }
+                ui.end_row();
+                for (field, formula) in fields {
+                    ui.label(*field);
+                    let mut ticked = true;
+                    let _ = ui.checkbox(&mut ticked, "");
+                    ui.label("2330");
+                    if columns[2] == "Liability" {
+                        ui.label("6100");
+                    }
+                    let mut calculated = true;
+                    let _ = ui.checkbox(&mut calculated, "");
+                    ui.label(*formula);
+                    let _ = ui.button(">");
+                    ui.label(if columns[6] == "Amount" { "0.00" } else { "" });
+                    ui.end_row();
+                }
+            });
+        });
 }
 
 fn draw_additional(ui: &mut egui::Ui, form: &mut EmployeeForm) {
@@ -719,5 +824,24 @@ mod tests {
             nameless.employee().map(|_| ()),
             Err("You must enter a value in the Name field before continuing.".to_string())
         );
+    }
+}
+
+#[cfg(test)]
+mod tab_tests {
+    use super::*;
+
+    #[test]
+    fn the_vacation_and_sick_panels_carry_their_sentences() {
+        assert!(NO_VACATION_POLICY.contains("There are no vacation policies"));
+        assert!(NO_SICK_POLICY.contains("There are no sick time policies"));
+    }
+
+    #[test]
+    fn the_pay_field_maps_use_singapore_deductions() {
+        assert_eq!(EMPLOYEE_FIELDS_SG[0], ("Cpf_Employee", "CPF EE"));
+        assert_eq!(COMPANY_FIELDS_SG[0], ("Cpf_Employer_C", "CPF ER"));
+        assert_eq!(EMPLOYEE_FIELD_COLUMNS.len(), 7);
+        assert_eq!(COMPANY_FIELD_COLUMNS[2], "Liability");
     }
 }
