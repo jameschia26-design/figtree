@@ -9,12 +9,14 @@ use serde::{Deserialize, Serialize};
 
 pub const TABS: [&str; 2] = ["General", "Style Defaults"];
 
+/// The eight sections and the fonts they print, as capture p-655 shows them in
+/// Maintain your report styles (the same list as the report's own Fonts tab).
 pub const SECTIONS: [(&str, &str); 8] = [
     ("Report Print Date", "Arial, 8pt, Bold, Black, Western"),
     ("Company Name", "Arial, 12pt, Bold, Black, Western"),
     ("Title 1", "Arial, 11pt, Bold, Black, Western"),
     ("Title 2", "Arial, 11pt, Bold, Black, Western"),
-    ("Filter Setting", "Arial, 8pt, Black, Western"),
+    ("Filter Settings", "Arial, 8pt, Black, Western"),
     ("Field Titles", "Arial, 9pt, Bold, Black, Western"),
     ("Report Data", "Arial, 9pt, Black, Western"),
     ("Report Totals", "Arial, 9pt, Bold, Black, Western"),
