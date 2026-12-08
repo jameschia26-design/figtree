@@ -216,73 +216,117 @@ impl AssemblyForm {
 }
 
 pub fn draw_assemblies(ui: &mut egui::Ui, form: &mut AssemblyForm) {
-    for label in TOOLBAR {
-        let _ = ui.button(label);
-    }
+    ui.horizontal(|ui| {
+        for label in TOOLBAR {
+            if ui.button(label).clicked() && label == "Save" {
+                form.save_requested = true;
+            }
+        }
+    });
+    ui.separator();
     ui.horizontal(|ui| {
         ui.label("Item ID:");
-        ui.text_edit_singleline(&mut form.item_id);
-        ui.label("Description:");
-        ui.text_edit_singleline(&mut form.description);
-    });
-    ui.horizontal(|ui| {
-        ui.label("Action:");
-        ui.radio_value(&mut form.action, Action::Build, "Build");
-        ui.radio_value(&mut form.action, Action::Unbuild, "Unbuild");
-        ui.label("Date");
-        ui.text_edit_singleline(&mut form.date);
-    });
-    ui.horizontal(|ui| {
-        ui.label("Reference");
-        ui.text_edit_singleline(&mut form.reference);
-        ui.label("Qty:");
-        ui.text_edit_singleline(&mut form.qty);
-    });
-    egui::Grid::new("assembly-qty")
-        .num_columns(2)
-        .show(ui, |ui| {
-            for (label, value) in [
-                ("Qty Available:", form.qty_available.thousandths() / 1000),
-                ("Qty on Hand:", form.qty_on_hand.thousandths() / 1000),
-                ("Qty to Build:", form.qty_to_build().thousandths() / 1000),
-                (
-                    "New Qty on Hand:",
-                    form.new_qty_on_hand().thousandths() / 1000,
-                ),
-            ] {
-                ui.label(label);
-                ui.monospace(value.to_string());
-                ui.end_row();
-            }
+        ui.add(egui::TextEdit::singleline(&mut form.item_id).desired_width(150.0));
+        let _ = ui.small_button("..");
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            let _ = ui.small_button(">");
+            let _ = ui.small_button("<");
         });
+    });
+    // The reference boxes the description, action and quantities together
+    // (capture p-322).
+    egui::Frame::group(ui.style()).show(ui, |ui| {
+        ui.set_min_width(520.0);
+        ui.horizontal_top(|ui| {
+            ui.vertical(|ui| {
+                ui.horizontal(|ui| {
+                    ui.label("Description:");
+                    ui.add(egui::TextEdit::singleline(&mut form.description).desired_width(150.0));
+                });
+                ui.horizontal(|ui| {
+                    ui.label("Action:");
+                    ui.radio_value(&mut form.action, Action::Build, "Build");
+                    ui.radio_value(&mut form.action, Action::Unbuild, "Unbuild");
+                    ui.label("Date:");
+                    ui.add(egui::TextEdit::singleline(&mut form.date).desired_width(100.0));
+                });
+                ui.horizontal(|ui| {
+                    ui.label("Reference");
+                    ui.add(egui::TextEdit::singleline(&mut form.reference).desired_width(110.0));
+                });
+                ui.horizontal(|ui| {
+                    ui.label("Qty:");
+                    ui.add(egui::TextEdit::singleline(&mut form.qty).desired_width(70.0));
+                });
+            });
+            ui.vertical(|ui| {
+                egui::Grid::new("assembly-qty")
+                    .num_columns(3)
+                    .show(ui, |ui| {
+                        for (caption, joiner, value) in [
+                            (
+                                "Qty Available:",
+                                "",
+                                form.qty_available.thousandths() / 1000,
+                            ),
+                            ("Qty on Hand:", "", form.qty_on_hand.thousandths() / 1000),
+                            (
+                                "Qty to Build:",
+                                "+",
+                                form.qty_to_build().thousandths() / 1000,
+                            ),
+                            (
+                                "New Qty on Hand:",
+                                "",
+                                form.new_qty_on_hand().thousandths() / 1000,
+                            ),
+                        ] {
+                            ui.label(caption);
+                            ui.label(joiner);
+                            ui.monospace(value.to_string());
+                            ui.end_row();
+                        }
+                    });
+            });
+        });
+    });
     ui.label("Components Used in Build");
-    egui::Grid::new("assembly-components")
-        .num_columns(COLUMNS.len())
-        .striped(true)
-        .show(ui, |ui| {
-            for column in COLUMNS {
-                ui.strong(column);
-            }
-            ui.end_row();
-            for component in &form.components {
-                ui.label(component.item.clone());
-                ui.label(component.description.clone());
-                ui.monospace((component.per_build.thousandths() / 1000).to_string());
-                ui.monospace((component.on_hand.thousandths() / 1000).to_string());
+    egui::Frame::group(ui.style()).show(ui, |ui| {
+        ui.set_min_width(520.0);
+        egui::Grid::new("assembly-components")
+            .num_columns(COLUMNS.len())
+            .striped(true)
+            .show(ui, |ui| {
+                for column in COLUMNS {
+                    ui.strong(column);
+                }
                 ui.end_row();
-            }
-        });
+                for component in &form.components {
+                    ui.label(component.item.clone());
+                    ui.label(component.description.clone());
+                    ui.monospace((component.per_build.thousandths() / 1000).to_string());
+                    ui.monospace((component.on_hand.thousandths() / 1000).to_string());
+                    ui.end_row();
+                }
+                // The reference keeps a few blank rows open under the parts.
+                for _ in 0..3 {
+                    for _ in 0..COLUMNS.len() {
+                        ui.label("");
+                    }
+                    ui.end_row();
+                }
+            });
+    });
     ui.horizontal(|ui| {
         ui.label("Supervisor:");
-        ui.text_edit_singleline(&mut form.supervisor);
+        ui.add(egui::TextEdit::singleline(&mut form.supervisor).desired_width(110.0));
+        let _ = ui.small_button("..");
+        ui.add_space(70.0);
         ui.label("Reason:");
-        ui.text_edit_singleline(&mut form.reason);
+        ui.add(egui::TextEdit::singleline(&mut form.reason).desired_width(160.0));
     });
     if let Some(message) = &form.message {
         ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), message.clone());
-    }
-    if ui.button("Save").clicked() {
-        form.save_requested = true;
     }
 }
 
