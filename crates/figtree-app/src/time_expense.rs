@@ -714,13 +714,14 @@ pub fn draw_timesheet(ui: &mut egui::Ui, week: &mut Week) {
             .num_columns(16)
             .striped(true)
             .show(ui, |ui| {
+                // The capture wraps each heading over two or three lines.
                 for heading in [
-                    "Customer / Job / Administrative?",
-                    "Customer / Job ID",
-                    "Activity Item ID",
-                    "Billing Status",
-                    "Billing type",
-                    "Billing rate / amount",
+                    "Customer /\nJob /\nAdministrative?",
+                    "Customer\n/ Job ID",
+                    "Activity\nItem ID",
+                    "Billing\nStatus",
+                    "Billing\ntype",
+                    "Billing\nrate /\namount",
                     "Pay level",
                 ] {
                     ui.strong(heading);
@@ -739,17 +740,26 @@ pub fn draw_timesheet(ui: &mut egui::Ui, week: &mut Week) {
                 }
                 ui.end_row();
                 for row in &mut week.rows {
-                    ui.text_edit_singleline(&mut row.customer);
-                    ui.text_edit_singleline(&mut row.customer_id);
-                    ui.text_edit_singleline(&mut row.item);
+                    for field in [&mut row.customer, &mut row.customer_id, &mut row.item] {
+                        ui.add(egui::TextEdit::singleline(field).desired_width(70.0));
+                    }
                     ui.label(BILLING_STATUSES[row.billing_status.min(2)]);
                     ui.label(BILLING_TYPES[row.billing_type.min(2)]);
-                    ui.text_edit_singleline(&mut row.rate);
-                    ui.text_edit_singleline(&mut row.pay_level);
+                    ui.add(egui::TextEdit::singleline(&mut row.rate).desired_width(50.0));
+                    ui.add(egui::TextEdit::singleline(&mut row.pay_level).desired_width(50.0));
                     for day in &mut row.days {
                         ui.add(egui::TextEdit::singleline(day).desired_width(38.0));
                     }
                     ui.monospace(format!("{:.2}", row.total()));
+                    ui.end_row();
+                }
+                // The reference opens on an empty grid, so the spare rows are
+                // drawn even when no ticket is listed (capture p-297).
+                for _ in week.rows.len()..4 {
+                    for _ in 0..12 {
+                        ui.add(egui::TextEdit::singleline(&mut String::new()).desired_width(60.0));
+                    }
+                    ui.monospace("0.00");
                     ui.end_row();
                 }
                 ui.label("");
