@@ -9490,6 +9490,12 @@ impl Shell {
             .collect()
     }
 
+    /// The menu bar as drawn, with each accelerator appended after a tab: the
+    /// shortcut map is checked against this rather than against the source.
+    pub fn menus_for_test(&self) -> &[MenuItem] {
+        &self.menus
+    }
+
     pub fn status_message(&self) -> &str {
         &self.status.message
     }

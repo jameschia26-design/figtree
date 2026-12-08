@@ -354,6 +354,12 @@ given rather than adding up its own, and now lands at 265 against 265.
 
 Every measured window — all sixteen — is within 10 px on width and 2 px on height.
 
+The menu bar is checked twice: every leaf opens a window (`menu_wiring.rs`), and
+every accelerator the captures show is on its item (`every_captured_shortcut_is_shown`,
+against `spec/menus/shortcuts.json` — seven keys, the only ones the reference
+prints outside Lists/Tasks/Maintain/Options/Reports & Forms/Services/Analysis,
+which carry none).
+
 A per-dialog size hint is a real constraint, not decoration: it is the client area
 the window starts at, content may overflow it, and the measured height fills any
 remainder. Void Checks' hint said 284 where the capture's client area is 250, so
