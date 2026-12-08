@@ -65,6 +65,9 @@ pub struct BudgetWindow {
     pub description: String,
     pub filter: BudgetFilter,
     pub show_inactive: bool,
+    /// The fiscal year the month headings name (capture p-217 prints 1/31/26).
+    #[serde(default)]
+    pub year: i32,
     pub rows: Vec<BudgetRow>,
     #[serde(skip)]
     pub save_requested: bool,
@@ -85,6 +88,7 @@ impl BudgetWindow {
             description: String::new(),
             filter: BudgetFilter::IncomeStatement,
             show_inactive: false,
+            year: 2026,
             rows: Vec::new(),
             save_requested: false,
             message: None,
@@ -100,6 +104,9 @@ impl BudgetWindow {
             .and_then(|text| serde_json::from_str::<Self>(&text).ok())
             .unwrap_or_default();
         window.name = name.to_string();
+        if window.year == 0 {
+            window.year = db.info().map(|info| info.current_year).unwrap_or(2026);
+        }
         window.save_requested = false;
         window.message = None;
         window
@@ -147,42 +154,104 @@ impl BudgetWindow {
     }
 }
 
+/// The window's toolbar, in the reference's order (capture p-217).
+pub const TOOLBAR: [&str; 15] = [
+    "Close",
+    "New",
+    "Save",
+    "Save As",
+    "Print",
+    "Delete",
+    "Rename",
+    "Import",
+    "AutoFill",
+    "Excel",
+    "Note",
+    "Calc",
+    "Reports",
+    "Attachments",
+    "Help",
+];
+
+/// The last day of a month, so the headings read 1/31/26 as the reference's do.
+fn days_in_month(year: i32, month: u32) -> u32 {
+    match month {
+        1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
+        4 | 6 | 9 | 11 => 30,
+        2 if (year % 4 == 0 && year % 100 != 0) || year % 400 == 0 => 29,
+        2 => 28,
+        _ => 30,
+    }
+}
+
 pub fn draw_budget(ui: &mut egui::Ui, window: &mut BudgetWindow) {
-    egui::Grid::new("budget-head")
-        .num_columns(2)
-        .show(ui, |ui| {
-            ui.label("Budget Name");
-            ui.text_edit_singleline(&mut window.name);
-            ui.end_row();
-            ui.label("Description");
-            ui.text_edit_singleline(&mut window.description);
-            ui.end_row();
-        });
     ui.horizontal(|ui| {
-        ui.label("Type");
-        egui::ComboBox::from_id_salt("budget-filter")
-            .selected_text(window.filter.label())
-            .show_ui(ui, |ui| {
-                for filter in [
-                    BudgetFilter::IncomeStatement,
-                    BudgetFilter::BalanceSheet,
-                    BudgetFilter::All,
-                ] {
-                    ui.selectable_value(&mut window.filter, filter, filter.label());
-                }
-            });
-        ui.checkbox(&mut window.show_inactive, "Show Inactive");
+        for caption in TOOLBAR {
+            if ui.button(caption).clicked() && (caption == "Save" || caption == "Save As") {
+                window.save_requested = true;
+            }
+        }
     });
     ui.separator();
-    egui::ScrollArea::both().max_height(300.0).show(ui, |ui| {
+    ui.horizontal(|ui| {
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            let _ = ui.small_button("?");
+            ui.label(egui::RichText::new("Maintain Budgets").size(15.0));
+        });
+    });
+    ui.horizontal(|ui| {
+        ui.label("Budget Name:");
+        ui.add(egui::TextEdit::singleline(&mut window.name).desired_width(190.0));
+        let _ = ui.small_button("..");
+        let _ = ui.small_button("<");
+        let _ = ui.small_button(">");
+    });
+    ui.horizontal(|ui| {
+        ui.label("Description:");
+        ui.add(egui::TextEdit::singleline(&mut window.description).desired_width(250.0));
+    });
+    egui::Frame::group(ui.style()).show(ui, |ui| {
+        ui.label("Account Filters");
+        ui.horizontal(|ui| {
+            ui.label("Type");
+            egui::ComboBox::from_id_salt("budget-filter")
+                .selected_text(window.filter.label())
+                .show_ui(ui, |ui| {
+                    for filter in [
+                        BudgetFilter::IncomeStatement,
+                        BudgetFilter::BalanceSheet,
+                        BudgetFilter::All,
+                    ] {
+                        ui.selectable_value(&mut window.filter, filter, filter.label());
+                    }
+                });
+            ui.add_space(20.0);
+            ui.label("Department Mask:");
+            // The reference filters by department; a budget here keeps no
+            // department mask, so the box is drawn and left empty.
+            let _ = ui.add(egui::TextEdit::singleline(&mut String::new()).desired_width(90.0));
+            ui.add_space(20.0);
+            ui.checkbox(&mut window.show_inactive, "Show Inactive");
+        });
+    });
+    ui.horizontal(|ui| {
+        ui.label("View");
+        ui.label("2026");
+    });
+    egui::ScrollArea::both().max_height(280.0).show(ui, |ui| {
         egui::Grid::new("budget-grid")
             .num_columns(14)
             .striped(true)
             .show(ui, |ui| {
-                ui.strong("Account");
+                ui.strong("Accounts");
                 ui.strong("Total");
                 for month in 1..=12 {
-                    ui.strong(format!("{month}"));
+                    ui.strong(format!(
+                        "{}/{}/{:02}",
+                        month,
+                        days_in_month(window.year, month),
+                        window.year % 100
+                    ));
                 }
                 ui.end_row();
                 for row in &mut window.rows {
@@ -201,9 +270,6 @@ pub fn draw_budget(ui: &mut egui::Ui, window: &mut BudgetWindow) {
     ui.horizontal(|ui| {
         ui.label("Total");
         ui.label(window.total().display());
-        if ui.button("Save").clicked() {
-            window.save_requested = true;
-        }
     });
 }
 

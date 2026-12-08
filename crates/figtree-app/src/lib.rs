@@ -10420,6 +10420,17 @@ impl Shell {
             self.status.message = title.to_string();
             return;
         }
+        if plain == "Budgets" || plain == "Maintain Budgets" {
+            let mut window = budgets::BudgetWindow::load(&self.db, "Budget");
+            window.fill_from_chart(&self.db.chart().unwrap_or_default());
+            self.windows.push(OpenWindow {
+                title: "Maintain Budgets".to_string(),
+                body: Body::Budget(Box::new(window)),
+                open: true,
+            });
+            self.status.message = "Maintain Budgets".to_string();
+            return;
+        }
         if plain == "General Journal" {
             self.open_general_journal_list();
             return;
