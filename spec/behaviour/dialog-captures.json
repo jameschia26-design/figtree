@@ -346,6 +346,15 @@
   "capture": "p-588-note-window.png",
   "note": "transaction window's Note button; three tabs and the print placement"
  },
+ "window:purchase-layout": {
+  "capture": "p-612-purchase-layout-menu.png",
+  "customize_capture": "p-613-maintain-purchase-templates.png",
+  "note": "Layout menu carries a ticked Predefined Standard and Customize Purchase Layout, which opens Maintain Purchase Templates: template name, description, Add/Remove Fields & Columns, fourteen individual fields and nine columns with ticks, and the * = required note"
+ },
+ "window:purchase-reports": {
+  "capture": "p-611-purchase-reports-menu.png",
+  "note": "the purchase window's Reports menu: Buyer Report, Inventory Stock Status Report, Items Purchased from Vendors, Job Ledger, Vendor Ledgers, Vendor Transaction History"
+ },
  "window:recurring": {
   "capture": "p-583-create-recurring-payments.png",
   "frequency_list_capture": "p-602-create-recurring-purchases-frequencies.png",

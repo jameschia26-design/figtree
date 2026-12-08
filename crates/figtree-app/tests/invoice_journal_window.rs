@@ -125,3 +125,33 @@ fn the_row_menu_adds_and_removes_lines() {
     shell.press_invoice_row_remove_for_test();
     assert_eq!(shell.invoice_row_count_for_test(), before);
 }
+
+#[test]
+fn customize_purchase_layout_opens_the_templates_and_saves_its_columns() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Purchases/Receive Inventory...")));
+    shell.press_invoice_customize_layout_for_test();
+    shell.press_purchase_template_save_for_test();
+    let saved = shell.purchase_layout_for_test();
+    assert!(saved.contains("GL Account*"), "{saved}");
+    assert!(saved.contains("Unit Price"), "{saved}");
+}
+
+#[test]
+fn the_purchase_reports_menu_names_the_captured_reports() {
+    assert_eq!(
+        figtree_app::invoice::PURCHASE_REPORTS,
+        [
+            "Buyer Report",
+            "Inventory Stock Status Report",
+            "Items Purchased from Vendors",
+            "Job Ledger",
+            "Vendor Ledgers",
+            "Vendor Transaction History"
+        ]
+    );
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Purchases/Receive Inventory...")));
+    shell.press_invoice_report_for_test("Vendor Ledgers");
+    assert!(!shell.report_text_for_test("Vendor Ledgers").is_empty());
+}

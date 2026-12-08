@@ -41,6 +41,7 @@ pub mod party_defaults;
 pub mod payroll_formulas;
 pub mod payroll_run;
 pub mod print_form;
+pub mod purchase_templates;
 pub mod recurring_dialog;
 
 /// The reference's own sentence when payroll is not set up yet.
@@ -235,6 +236,7 @@ enum Body {
     Recurring(Box<recurring_dialog::RecurringDialog>),
     Note(Box<note_window::NoteWindow>),
     Event(Box<event_window::EventWindow>),
+    PurchaseTemplates(Box<purchase_templates::PurchaseTemplates>),
     Reconcile(Box<reconcile::ReconcileView>),
     Budget(Box<budgets::BudgetWindow>),
     CompanyInfo(Box<company_info::CompanyInfoForm>),
@@ -1368,6 +1370,7 @@ impl Shell {
                 Body::Recurring(window) => window.draw(ui),
                 Body::Note(window) => window.draw(ui),
                 Body::Event(window) => window.draw(ui),
+                Body::PurchaseTemplates(window) => window.draw(ui),
                 Body::Reconcile(view) => reconcile::draw_reconcile(ui, view),
                 Body::Budget(window) => budgets::draw_budget(ui, window),
                 Body::CompanyInfo(form) => company_info::draw_company_info(ui, form),
@@ -1484,6 +1487,8 @@ impl Shell {
         self.handle_invoice_event();
         self.handle_invoice_recur();
         self.handle_invoice_serial();
+        self.handle_invoice_layout();
+        self.handle_invoice_reports();
         self.handle_print_job();
         // The cash account prompt hands over to the entry window on OK.
         let prompted: Option<(settlement::Kind, String, String)> =
@@ -8362,6 +8367,117 @@ impl Shell {
                 form.remove_row();
             }
         }
+    }
+
+    /// Layout > Customize Purchase Layout opens Maintain Purchase Templates
+    /// (captures p-612 and p-613); Save keeps the ticked columns as this
+    /// company's purchase layout.
+    pub fn handle_invoice_layout(&mut self) {
+        let wanted = self.windows.iter().position(|window| match &window.body {
+            Body::Invoice(form) => form.customize_layout_requested,
+            _ => false,
+        });
+        if let Some(index) = wanted {
+            if let Body::Invoice(form) = &mut self.windows[index].body {
+                form.customize_layout_requested = false;
+            }
+            if !self
+                .windows
+                .iter()
+                .any(|window| window.title == purchase_templates::TITLE && window.open)
+            {
+                self.windows.push(OpenWindow {
+                    title: purchase_templates::TITLE.to_string(),
+                    body: Body::PurchaseTemplates(Box::default()),
+                    open: true,
+                });
+            }
+            self.status.message = purchase_templates::TITLE.to_string();
+            return;
+        }
+        let saving = self.windows.iter().position(|window| match &window.body {
+            Body::PurchaseTemplates(templates) => templates.save_requested,
+            _ => false,
+        });
+        if let Some(index) = saving {
+            let columns = match &mut self.windows[index].body {
+                Body::PurchaseTemplates(templates) => {
+                    templates.save_requested = false;
+                    templates.chosen_columns()
+                }
+                _ => return,
+            };
+            let json = serde_json::to_string(&columns).unwrap_or_else(|_| "[]".to_string());
+            if !self.read_only {
+                let _ = self.db.set_setting("layout.purchase.columns", &json);
+            }
+            self.status.message = "Purchase layout saved.".to_string();
+            return;
+        }
+        let closing = self.windows.iter().position(|window| match &window.body {
+            Body::PurchaseTemplates(templates) => templates.close_requested,
+            _ => false,
+        });
+        if let Some(index) = closing {
+            self.windows[index].open = false;
+        }
+    }
+
+    /// Presses the open invoice window's Layout > Customize, for tests.
+    pub fn press_invoice_customize_layout_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::Invoice(form) = &mut window.body {
+                form.customize_layout_requested = true;
+            }
+        }
+        self.handle_invoice_layout();
+    }
+
+    /// Saves the open purchase template window, for tests.
+    pub fn press_purchase_template_save_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::PurchaseTemplates(templates) = &mut window.body {
+                templates.save_requested = true;
+            }
+        }
+        self.handle_invoice_layout();
+    }
+
+    /// The purchase layout the table holds, for tests.
+    pub fn purchase_layout_for_test(&self) -> String {
+        self.db
+            .setting("layout.purchase.columns")
+            .ok()
+            .flatten()
+            .unwrap_or_default()
+    }
+
+    /// A purchase window's Reports menu opens the report it names
+    /// (capture p-611).
+    pub fn handle_invoice_reports(&mut self) {
+        let chosen = self.windows.iter().position(|window| match &window.body {
+            Body::Invoice(form) => form.report_chosen.is_some(),
+            _ => false,
+        });
+        let Some(index) = chosen else { return };
+        let name = match &mut self.windows[index].body {
+            Body::Invoice(form) => form.report_chosen.take().unwrap_or_default(),
+            _ => return,
+        };
+        match ReportKind::from_label(&name) {
+            Some(kind) => self.open_report(kind),
+            None => self.status.message = name,
+        }
+    }
+
+    /// Chooses an entry from the open invoice window's Reports menu, for tests.
+    pub fn press_invoice_report_for_test(&mut self, name: &str) {
+        for window in &mut self.windows {
+            if let Body::Invoice(form) = &mut window.body {
+                form.report_chosen = Some(name.to_string());
+            }
+        }
+        self.handle_invoice_reports();
     }
 
     fn menu_bar(&mut self, ui: &mut egui::Ui) {

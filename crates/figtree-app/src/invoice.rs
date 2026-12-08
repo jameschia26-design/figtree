@@ -199,6 +199,13 @@ pub struct InvoiceForm {
     pub serial_requested: bool,
     /// The Row button's little menu: Add and Remove (capture p-609).
     pub row_menu_open: bool,
+    /// The Layout button's menu: a ticked Predefined Standard and Customize
+    /// Purchase Layout (capture p-612).
+    pub layout_menu_open: bool,
+    pub customize_layout_requested: bool,
+    /// The Reports menu (capture p-611) and the entry chosen from it.
+    pub reports_menu_open: bool,
+    pub report_chosen: Option<String>,
     pub close_requested: bool,
 }
 
@@ -239,6 +246,10 @@ impl InvoiceForm {
             recur_requested: false,
             serial_requested: false,
             row_menu_open: false,
+            layout_menu_open: false,
+            customize_layout_requested: false,
+            reports_menu_open: false,
+            report_chosen: None,
             close_requested: false,
         }
     }
@@ -301,6 +312,16 @@ impl InvoiceForm {
     }
 }
 
+/// The Reports menu a purchase window carries (capture p-611).
+pub const PURCHASE_REPORTS: [&str; 6] = [
+    "Buyer Report",
+    "Inventory Stock Status Report",
+    "Items Purchased from Vendors",
+    "Job Ledger",
+    "Vendor Ledgers",
+    "Vendor Transaction History",
+];
+
 pub fn draw_invoice(ui: &mut egui::Ui, form: &mut InvoiceForm) {
     ui.horizontal(|ui| {
         for caption in form.kind.toolbar() {
@@ -322,11 +343,37 @@ pub fn draw_invoice(ui: &mut egui::Ui, form: &mut InvoiceForm) {
                     "Recur" => form.recur_requested = true,
                     "Serial No" => form.serial_requested = true,
                     "Row" => form.row_menu_open = !form.row_menu_open,
+                    "Layout" => form.layout_menu_open = !form.layout_menu_open,
+                    "Reports" => form.reports_menu_open = !form.reports_menu_open,
                     _ => {}
                 }
             }
         }
     });
+    if form.reports_menu_open && form.kind == Kind::Purchase {
+        ui.horizontal_wrapped(|ui| {
+            for name in PURCHASE_REPORTS {
+                if ui.button(name).clicked() {
+                    form.report_chosen = Some(name.to_string());
+                    form.reports_menu_open = false;
+                }
+            }
+        });
+    }
+    if form.layout_menu_open {
+        ui.horizontal(|ui| {
+            ui.label("Predefined Standard");
+            let customize = if form.kind == Kind::Purchase {
+                "Customize Purchase Layout"
+            } else {
+                "Customize Invoice Layout"
+            };
+            if ui.button(customize).clicked() {
+                form.customize_layout_requested = true;
+                form.layout_menu_open = false;
+            }
+        });
+    }
     if form.row_menu_open {
         ui.horizontal(|ui| {
             if ui.button("Add").clicked() {
