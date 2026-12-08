@@ -1938,6 +1938,7 @@ cap:p-625-sales-invoicing-window-front.png,capture,vm,p-625-sales-invoicing-wind
 cap:p-626-sales-reports-menu.png,capture,vm,p-626-sales-reports-menu.png,sales reports menu,captured,
 cap:p-627-sales-print-invalid-customer-id.png,capture,vm,p-627-sales-print-invalid-customer-id.png,sales print invalid customer id,captured,
 cap:p-628-sales-email-invalid-customer-id.png,capture,vm,p-628-sales-email-invalid-customer-id.png,sales email invalid customer id,captured,
+cap:p-629-sales-broadcast-needs-lines.png,capture,vm,p-629-sales-broadcast-needs-lines.png,sales broadcast needs lines,captured,
 cap:p-63-purchase-order-entry.png,capture,vm,p-63-purchase-order-entry.png,purchase order entry,captured,
 cap:p-64-payments-cash-account-prompt.png,capture,vm,p-64-payments-cash-account-prompt.png,payments cash account prompt,captured,
 cap:p-65-payroll-entry-service-obsolete.png,capture,vm,p-65-payroll-entry-service-obsolete.png,payroll entry service obsolete,captured,

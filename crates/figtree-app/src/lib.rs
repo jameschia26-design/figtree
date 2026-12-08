@@ -1493,6 +1493,7 @@ impl Shell {
         self.handle_invoice_layout();
         self.handle_invoice_reports();
         self.handle_invoice_print();
+        self.handle_invoice_broadcast();
         self.handle_settlement_journal();
         self.handle_settlement_buttons();
         self.handle_print_job();
@@ -8777,6 +8778,42 @@ impl Shell {
             }
         }
         self.handle_invoice_print();
+    }
+
+    /// Broadcast refuses an invoice with no line items in the reference's words
+    /// (capture p-629). With lines, broadcasting is not built yet and says so.
+    pub fn handle_invoice_broadcast(&mut self) {
+        let wanted = self.windows.iter().position(|window| match &window.body {
+            Body::Invoice(form) => form.broadcast_requested,
+            _ => false,
+        });
+        let Some(index) = wanted else { return };
+        let empty = match &mut self.windows[index].body {
+            Body::Invoice(form) => {
+                form.broadcast_requested = false;
+                form.lines.iter().all(|line| line.item.trim().is_empty())
+            }
+            _ => return,
+        };
+        if empty {
+            self.windows.push(OpenWindow {
+                title: "Figtree Accounting".to_string(),
+                body: Body::Notice(Box::new(notice::Notice::broadcast_needs_lines())),
+                open: true,
+            });
+            return;
+        }
+        self.status.message = "Broadcasting invoices is not built yet.".to_string();
+    }
+
+    /// Presses the open invoice window's Broadcast button, for tests.
+    pub fn press_invoice_broadcast_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::Invoice(form) = &mut window.body {
+                form.broadcast_requested = true;
+            }
+        }
+        self.handle_invoice_broadcast();
     }
 
     fn menu_bar(&mut self, ui: &mut egui::Ui) {

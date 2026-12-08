@@ -334,6 +334,10 @@
   "validation": true,
   "validation_capture": "p-565-find-transactions-results.png"
  },
+ "window:broadcast": {
+  "capture": "p-629-sales-broadcast-needs-lines.png",
+  "note": "the sales window's Broadcast answers an invoice with no lines: You must first enter line item information in order to broadcast an invoice. (OK only)"
+ },
  "window:event": {
   "audit": "p-591 shows six event types plus Other with its own box and a greyed System radio; Completed on is a tick with its date box hidden until ticked. The window carries a calendar button on Date.",
   "capture": "p-591-create-event.png",

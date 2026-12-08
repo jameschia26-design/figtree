@@ -201,6 +201,8 @@ pub struct InvoiceForm {
     /// p-628).
     pub print_requested: bool,
     pub email_requested: bool,
+    /// Broadcast wants line items first (capture p-629).
+    pub broadcast_requested: bool,
     /// The Row button's little menu: Add and Remove (capture p-609).
     pub row_menu_open: bool,
     /// The Layout button's menu: a ticked Predefined Standard and Customize
@@ -251,6 +253,7 @@ impl InvoiceForm {
             serial_requested: false,
             print_requested: false,
             email_requested: false,
+            broadcast_requested: false,
             row_menu_open: false,
             layout_menu_open: false,
             customize_layout_requested: false,
@@ -360,6 +363,7 @@ pub fn draw_invoice(ui: &mut egui::Ui, form: &mut InvoiceForm) {
                     "Serial No" => form.serial_requested = true,
                     "Print" => form.print_requested = true,
                     "E-mail" => form.email_requested = true,
+                    "Broadcast" => form.broadcast_requested = true,
                     "Row" => form.row_menu_open = !form.row_menu_open,
                     "Layout" => form.layout_menu_open = !form.layout_menu_open,
                     "Reports" => form.reports_menu_open = !form.reports_menu_open,

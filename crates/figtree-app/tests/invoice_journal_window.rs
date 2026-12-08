@@ -203,3 +203,15 @@ fn print_and_email_refuse_an_unknown_customer_in_the_captured_words() {
         );
     }
 }
+
+#[test]
+fn broadcast_refuses_an_invoice_with_no_lines() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Sales/Invoicing...")));
+    shell.press_invoice_broadcast_for_test();
+    assert_eq!(
+        shell.notice_text_for_test("Figtree Accounting"),
+        "You must first enter line item information in order to broadcast an invoice."
+    );
+    assert_eq!(shell.notice_buttons_for_test(), ["OK"]);
+}

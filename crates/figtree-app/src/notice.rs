@@ -34,6 +34,9 @@ pub const TAX_SERVICE: &str = "Before processing payroll using the most current 
 pub const SERIAL_REFUSAL: &str = "Please select a line that contains a Serialized Stock or Serialized Assembly item before selecting the Serial Number button.";
 
 pub const INVALID_ID_TITLE: &str = "Invalid ID";
+/// Broadcast refuses an invoice with no lines (capture p-629).
+pub const BROADCAST_NEEDS_LINES: &str =
+    "You must first enter line item information in order to broadcast an invoice.";
 pub const INVALID_CUSTOMER_ID: &str =
     "The Customer ID [%s] does not exist.\n\nSelect Set Up to create this customer record.";
 pub const INVALID_VENDOR_ID: &str =
@@ -185,6 +188,15 @@ impl Notice {
 
     /// The payroll tax service prompt shown before Payroll Entry opens
     /// (capture p-402).
+    /// Broadcast with no line items (capture p-629).
+    pub fn broadcast_needs_lines() -> Self {
+        Self {
+            ok_only: true,
+            show_tick: false,
+            ..Self::new("Figtree Accounting", BROADCAST_NEEDS_LINES, FollowUp::None)
+        }
+    }
+
     /// A transaction window's Serial No with no serialized line selected
     /// (captures p-571 and p-610).
     pub fn serial_number_refusal() -> Self {
