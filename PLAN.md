@@ -346,7 +346,13 @@ rules are whole sentences drawn on one line; the capture wraps them inside a
 implies, it now lands at 664 against 664. The last two height gaps closed the same way: Void Checks and GL Defaults both
 sized their list to "whatever the window has left", which makes the window grow to
 whatever it then reports, and were replaced by the capture's own band heights.
-Every measured window is now within 10 px on width and 2 px on height.
+Receipts and Terms Information have no saturated title bar in their captures, so
+their frames were read off p-205 and p-636 by eye and recorded in `frames.py` as
+`HAND`. Receipts lands at 806 against 796; Terms Information was 85 px too wide
+because its rows used a right-to-left layout, which fills whatever width it is
+given rather than adding up its own, and now lands at 265 against 265.
+
+Every measured window — all sixteen — is within 10 px on width and 2 px on height.
 
 A per-dialog size hint is a real constraint, not decoration: it is the client area
 the window starts at, content may overflow it, and the measured height fills any

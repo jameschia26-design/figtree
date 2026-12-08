@@ -48,18 +48,22 @@ impl TermsInfo {
                 }
             });
             ui.vertical(|ui| {
+                // A right-to-left row fills whatever width it is given, which
+                // lets the window size itself instead of the fields. The
+                // capture's labels start at the left and are the same width
+                // apart, so the row flows left to right.
                 let row = |ui: &mut egui::Ui, label: &str, field: &mut String, width: f32| {
                     ui.horizontal(|ui| {
-                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                            ui.add(egui::TextEdit::singleline(field).desired_width(width));
-                            ui.label(label);
-                        });
+                        ui.label(label);
+                        ui.add(egui::TextEdit::singleline(field).desired_width(width));
                     });
                 };
-                row(ui, "Date Due", &mut self.date_due, 140.0);
-                row(ui, "Discount Amount", &mut self.discount_amount, 60.0);
-                row(ui, "Discount Date", &mut self.discount_date, 140.0);
-                row(ui, "Displayed Terms", &mut self.displayed_terms, 140.0);
+                // Every box is the same narrow width in the capture: the widest
+                // label sets the row, not the field (p-636, 265 px wide).
+                row(ui, "Date Due", &mut self.date_due, 90.0);
+                row(ui, "Discount Amount", &mut self.discount_amount, 90.0);
+                row(ui, "Discount Date", &mut self.discount_date, 90.0);
+                row(ui, "Displayed Terms", &mut self.displayed_terms, 90.0);
             });
         });
     }

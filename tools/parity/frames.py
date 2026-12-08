@@ -23,6 +23,8 @@ CAPTURES = Path.home() / "projects/peachtree-vm/captures"
 RENDERS = Path(__file__).resolve().parents[2] / "out/screens"
 DARK = (0x71, 0x6F, 0x64)
 
+HAND = {"receipts": (44, 74, 839, 549), "terms-information": (76, 210, 340, 345)}
+
 PAIRS = [
     ("company-information", "p-259-maintain-company-information"),
     ("void-checks", "p-321-void-existing-checks"),
@@ -144,7 +146,10 @@ def main():
         if not capture.exists() or not render.exists():
             print(f"{name:26} {'missing':>10}")
             continue
-        theirs = capture_frame(capture)
+        # Two captures carry no saturated title bar (Receipts and Terms are
+        # drawn with a low-contrast gradient), so their frames were read by eye
+        # off p-205 and p-636.
+        theirs = HAND.get(name) or capture_frame(capture)
         ours = render_frame(render)
         if ours is None or theirs is None:
             print(f"{name:26} {'no frame':>10}")
