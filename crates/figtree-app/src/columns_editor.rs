@@ -17,16 +17,18 @@ pub const STYLE_LABEL: &str = "Style:";
 pub const STYLE_OPTIONS: [&str; 1] = ["<Standard> Professional"];
 pub const FONT_HEADINGS: [&str; 3] = ["Show", "Section", "Font Detail"];
 /// The sections the Fonts tab lists, with the font each opens with (p-410).
+/// The Fonts tab as capture p-651 shows it: section, its font line, and whether
+/// the Show box carries a tick.
 pub const FONT_SECTIONS: [(&str, &str, bool); 8] = [
     (
         "Report Print Date",
         "Arial, 8pt, Bold, Black, Western",
         false,
     ),
-    ("Company Name", "Arial, 12pt, Bold, Black, Western", true),
+    ("Company Name", "Arial, 12pt, Bold, Black, Western", false),
     ("Title 1", "Arial, 11pt, Bold, Black, Western", true),
     ("Title 2", "Arial, 11pt, Bold, Black, Western", true),
-    ("Filter Settings", "Arial, 9pt, Bold, Black, Western", true),
+    ("Filter Settings", "Arial, 8pt, Black, Western", true),
     ("Field Titles", "Arial, 9pt, Bold, Black, Western", true),
     ("Report Data", "Arial, 9pt, Black, Western", true),
     ("Report Totals", "Arial, 9pt, Bold, Black, Western", true),
@@ -412,7 +414,15 @@ mod tests {
         assert!(!editor.columns[5].show);
         assert!(editor.columns[0].title_shown);
         assert!(!editor.font_shown[0], "report print date starts unticked");
-        assert!(editor.font_shown[1]);
+        assert!(
+            !editor.font_shown[1],
+            "company name starts unticked (p-651)"
+        );
+        assert!(editor.font_shown[4], "filter settings starts ticked");
+        assert_eq!(
+            FONT_SECTIONS[4].1, "Arial, 8pt, Black, Western",
+            "p-651 prints the filter settings line at 8pt, not bold",
+        );
         assert_eq!(editor.title2, "$asofdate$");
         assert_eq!(editor.columns[10].number, 11);
     }
