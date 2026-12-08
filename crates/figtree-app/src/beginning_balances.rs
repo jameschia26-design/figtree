@@ -63,6 +63,63 @@ pub struct ChartBeginningBalances {
 }
 
 impl ChartBeginningBalances {
+    /// Draws the window as its template lays it out (pawlegacy.dll:282). The
+    /// toolbar carries the template's own button names, including its two
+    /// abbreviated ones.
+    pub fn draw(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal(|ui| {
+            for label in BUTTONS {
+                let shown = label.trim_start_matches('&');
+                if ui.button(shown).clicked() && shown == "OK" {
+                    self.ok_requested = true;
+                }
+            }
+        });
+        ui.separator();
+        ui.label(AS_OF.replace("$$$", &self.as_of));
+        ui.group(|ui| {
+            ui.set_min_width(430.0);
+            egui::Grid::new("beginning-balances")
+                .num_columns(3)
+                .striped(true)
+                .show(ui, |ui| {
+                    for heading in ["Account", "Description", "Amount"] {
+                        ui.strong(heading);
+                    }
+                    ui.end_row();
+                    for row in &self.rows {
+                        ui.label(row.number.clone());
+                        ui.label(row.description.clone());
+                        ui.monospace(row.amount.display());
+                        ui.end_row();
+                    }
+                });
+        });
+        ui.label(TRIAL_NOTE);
+        let totals = self.totals();
+        for (caption, debit, credit) in [
+            (TOTAL_LABEL, totals.debits, totals.credits),
+            (TRIAL_LABEL, totals.difference, Cents::ZERO),
+        ] {
+            ui.horizontal(|ui| {
+                ui.label(caption);
+                ui.monospace(debit.display());
+                ui.monospace(credit.display());
+            });
+        }
+        ui.label(EQUITY_NOTE);
+        ui.label(NET_NOTE);
+        ui.horizontal(|ui| {
+            ui.label(INCOME_LABEL);
+            ui.monospace(totals.expenses.display());
+            ui.monospace(totals.income.display());
+        });
+        ui.horizontal(|ui| {
+            ui.label(NET_LABEL);
+            ui.monospace(totals.net_income.display());
+        });
+    }
+
     /// Sum the rows the way the paragraph describes them.
     pub fn totals(&self) -> Totals {
         let mut debits = Cents::ZERO;

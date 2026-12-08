@@ -240,6 +240,9 @@ fn ignored(id: &str, caption: &str) -> Option<&'static str> {
             "the template carries both wordings of this line on one coordinate; the window \
              prints the shorter one"
         }
+        ("pawlegacy.dll:282", _) if caption.contains("$$$") => {
+            "the template's dollar placeholders; the window prints the real date there"
+        }
         ("pawlegacy.dll:2437", _) if caption.starts_with("Now archiving") => {
             "a progress line the window prints while it works"
         }
@@ -339,7 +342,7 @@ fn report(id: &str, placed: &Placed) -> Result<(), String> {
 
 /// Windows whose template captions are all drawn today, so the check can fail
 /// the build if one goes missing.
-const VERIFIED: [(&str, &str); 44] = [
+const VERIFIED: [(&str, &str); 45] = [
     ("Company Information", "pawlegacy.dll:80"),
     ("Void Checks", "pawlegacy.dll:147"),
     ("General Ledger Defaults", "pawlegacy.dll:153"),
@@ -384,6 +387,7 @@ const VERIFIED: [(&str, &str); 44] = [
     ("Void Invoice", "pawlegacy.dll:821"),
     ("Customize Toolbar", "pawlegacy.dll:820"),
     ("Set Up Accounting Periods", "pawlegacy.dll:152"),
+    ("Chart of Accounts Beginning Balances", "pawlegacy.dll:282"),
 ];
 
 /// How many tabs a window has; every tab is opened in turn, because a caption
@@ -421,6 +425,7 @@ fn captions_of(screen: &str) -> Placed {
         }
         "Report Groups" => shell.open_report_groups_for_test(),
         "Set Up Accounting Periods" => shell.open_period_setup_for_test(),
+        "Chart of Accounts Beginning Balances" => shell.open_beginning_balances_for_test(),
         "Labor Distribution to Jobs" => {
             shell.save_payroll_defaults_for_test();
             shell.open_payroll_entry_past_prompt_for_test();

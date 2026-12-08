@@ -312,6 +312,7 @@ enum Body {
     VoidInvoice(Box<void_invoice::VoidInvoice>),
     CustomizeToolbars(Box<customize_toolbars::CustomizeToolbars>),
     PeriodSetup(Box<period_setup::PeriodSetup>),
+    BeginningBalances(Box<beginning_balances::ChartBeginningBalances>),
     SelectForPo(Box<select_for_po::PoFilter>),
     Phases(Box<job_costs::PhasesWindow>),
     PayrollFormulas(Box<payroll_formulas::FormulasWindow>),
@@ -1501,6 +1502,7 @@ impl Shell {
                 Body::VoidInvoice(form) => form.draw(ui),
                 Body::CustomizeToolbars(form) => form.draw(ui),
                 Body::PeriodSetup(form) => form.draw(ui),
+                Body::BeginningBalances(form) => form.draw(ui),
                 Body::PayrollSetup(wizard) => payroll_setup::draw_wizard(ui, wizard),
                 Body::PayRun(form) => payroll_run::draw_pay_run(ui, form),
                 Body::CustomerDefaults(defaults, tab) => {
@@ -11384,6 +11386,39 @@ impl Shell {
         if close {
             self.windows.retain(|w| w.title != report_groups::TITLE);
         }
+    }
+
+    /// Opens Chart of Accounts Beginning Balances, which the reference reaches
+    /// from its chart window rather than a menu leaf.
+    pub fn open_beginning_balances_for_test(&mut self) {
+        if self
+            .windows
+            .iter()
+            .any(|w| w.title == beginning_balances::TITLE)
+        {
+            return;
+        }
+        let mut form = beginning_balances::ChartBeginningBalances {
+            as_of: figtree_core::arap::Date::today().us_long(),
+            ..Default::default()
+        };
+        if let Ok(chart) = self.db.chart() {
+            form.rows = chart
+                .accounts()
+                .iter()
+                .map(|account| beginning_balances::BalanceRow {
+                    number: account.number.clone(),
+                    description: account.description.clone(),
+                    kind: account.kind,
+                    amount: figtree_core::money::Cents::ZERO,
+                })
+                .collect();
+        }
+        self.windows.push(OpenWindow {
+            title: beginning_balances::TITLE.to_string(),
+            body: Body::BeginningBalances(Box::new(form)),
+            open: true,
+        });
     }
 
     /// Opens Set Up Accounting Periods, which no captured path reaches.
