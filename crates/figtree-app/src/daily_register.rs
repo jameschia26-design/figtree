@@ -8,8 +8,11 @@ pub const TITLE: &str = "Daily Register";
 pub const MENUS: [&str; 5] = ["File", "Edit", "Go To", "Window", "Help"];
 pub const TOOLBAR: [&str; 3] = ["Back", "Forward", "Print"];
 pub const HOW_DO_I: &str = "How Do I...";
+/// The capture prints a "Daily Register" title above the grid and calls the
+/// first heading plainly "Type" (p-371).
+pub const GRID_TITLE: &str = "Daily Register";
 pub const COLUMNS: [&str; 5] = [
-    "Daily Register Type",
+    "Type",
     "Total Transactions",
     "Amount",
     "Total Transactions",
@@ -129,6 +132,7 @@ pub fn draw_daily_register(ui: &mut egui::Ui, window: &mut DailyRegister) {
             ui.label(text);
         });
     };
+    ui.label(GRID_TITLE);
     egui::Grid::new("daily-register")
         .num_columns(5)
         .striped(true)
