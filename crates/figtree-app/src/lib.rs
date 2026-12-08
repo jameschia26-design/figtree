@@ -30,6 +30,7 @@ pub mod internet_setup;
 pub mod inventory_adjust;
 pub mod inventory_item;
 pub mod invoice;
+pub mod invoice_templates;
 pub mod item_prices;
 pub mod job_costs;
 pub mod jobs;
@@ -237,6 +238,7 @@ enum Body {
     Note(Box<note_window::NoteWindow>),
     Event(Box<event_window::EventWindow>),
     PurchaseTemplates(Box<purchase_templates::PurchaseTemplates>),
+    InvoiceTemplates(Box<invoice_templates::InvoiceTemplates>),
     Reconcile(Box<reconcile::ReconcileView>),
     Budget(Box<budgets::BudgetWindow>),
     CompanyInfo(Box<company_info::CompanyInfoForm>),
@@ -1371,6 +1373,7 @@ impl Shell {
                 Body::Note(window) => window.draw(ui),
                 Body::Event(window) => window.draw(ui),
                 Body::PurchaseTemplates(window) => window.draw(ui),
+                Body::InvoiceTemplates(window) => window.draw(ui),
                 Body::Reconcile(view) => reconcile::draw_reconcile(ui, view),
                 Body::Budget(window) => budgets::draw_budget(ui, window),
                 Body::CompanyInfo(form) => company_info::draw_company_info(ui, form),
@@ -8378,44 +8381,71 @@ impl Shell {
             _ => false,
         });
         if let Some(index) = wanted {
-            if let Body::Invoice(form) = &mut self.windows[index].body {
-                form.customize_layout_requested = false;
-            }
+            let vendor = match &mut self.windows[index].body {
+                Body::Invoice(form) => {
+                    form.customize_layout_requested = false;
+                    form.kind == invoice::Kind::Purchase
+                }
+                _ => return,
+            };
+            let title = if vendor {
+                purchase_templates::TITLE
+            } else {
+                invoice_templates::TITLE
+            };
             if !self
                 .windows
                 .iter()
-                .any(|window| window.title == purchase_templates::TITLE && window.open)
+                .any(|window| window.title == title && window.open)
             {
                 self.windows.push(OpenWindow {
-                    title: purchase_templates::TITLE.to_string(),
-                    body: Body::PurchaseTemplates(Box::default()),
+                    title: title.to_string(),
+                    body: if vendor {
+                        Body::PurchaseTemplates(Box::default())
+                    } else {
+                        Body::InvoiceTemplates(Box::default())
+                    },
                     open: true,
                 });
             }
-            self.status.message = purchase_templates::TITLE.to_string();
+            self.status.message = title.to_string();
             return;
         }
         let saving = self.windows.iter().position(|window| match &window.body {
             Body::PurchaseTemplates(templates) => templates.save_requested,
+            Body::InvoiceTemplates(templates) => templates.save_requested,
             _ => false,
         });
         if let Some(index) = saving {
-            let columns = match &mut self.windows[index].body {
+            let (key, columns, message) = match &mut self.windows[index].body {
                 Body::PurchaseTemplates(templates) => {
                     templates.save_requested = false;
-                    templates.chosen_columns()
+                    (
+                        "layout.purchase.columns",
+                        templates.chosen_columns(),
+                        "Purchase layout saved.",
+                    )
+                }
+                Body::InvoiceTemplates(templates) => {
+                    templates.save_requested = false;
+                    (
+                        "layout.invoice.columns",
+                        templates.chosen_columns(),
+                        "Invoice layout saved.",
+                    )
                 }
                 _ => return,
             };
             let json = serde_json::to_string(&columns).unwrap_or_else(|_| "[]".to_string());
             if !self.read_only {
-                let _ = self.db.set_setting("layout.purchase.columns", &json);
+                let _ = self.db.set_setting(key, &json);
             }
-            self.status.message = "Purchase layout saved.".to_string();
+            self.status.message = message.to_string();
             return;
         }
         let closing = self.windows.iter().position(|window| match &window.body {
             Body::PurchaseTemplates(templates) => templates.close_requested,
+            Body::InvoiceTemplates(templates) => templates.close_requested,
             _ => false,
         });
         if let Some(index) = closing {
@@ -8436,11 +8466,22 @@ impl Shell {
     /// Saves the open purchase template window, for tests.
     pub fn press_purchase_template_save_for_test(&mut self) {
         for window in &mut self.windows {
-            if let Body::PurchaseTemplates(templates) = &mut window.body {
-                templates.save_requested = true;
+            match &mut window.body {
+                Body::PurchaseTemplates(templates) => templates.save_requested = true,
+                Body::InvoiceTemplates(templates) => templates.save_requested = true,
+                _ => {}
             }
         }
         self.handle_invoice_layout();
+    }
+
+    /// The invoice layout the table holds, for tests.
+    pub fn invoice_layout_for_test(&self) -> String {
+        self.db
+            .setting("layout.invoice.columns")
+            .ok()
+            .flatten()
+            .unwrap_or_default()
     }
 
     /// The purchase layout the table holds, for tests.

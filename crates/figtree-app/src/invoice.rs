@@ -362,7 +362,14 @@ pub fn draw_invoice(ui: &mut egui::Ui, form: &mut InvoiceForm) {
     }
     if form.layout_menu_open {
         ui.horizontal(|ui| {
-            ui.label("Predefined Standard");
+            if form.kind == Kind::Purchase {
+                ui.label("Predefined Standard");
+            } else {
+                // A sales window offers three ready layouts (capture p-615).
+                for layout in ["Predefined>Product", "Predefined>Service", "Professional"] {
+                    let _ = ui.button(layout);
+                }
+            }
             let customize = if form.kind == Kind::Purchase {
                 "Customize Purchase Layout"
             } else {

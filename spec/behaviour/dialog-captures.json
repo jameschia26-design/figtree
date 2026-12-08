@@ -365,5 +365,10 @@
  "window:row-menu": {
   "capture": "p-609-purchase-row-menu.png",
   "note": "the transaction windows' Row button opens a small menu carrying Add and Remove; Add appends a line and Remove takes the last one away"
+ },
+ "window:sales-layout": {
+  "capture": "p-615-sales-layout-menu.png",
+  "customize_capture": "p-616-maintain-sales-invoicing-templates.png",
+  "note": "a sales window's Layout menu offers Predefined>Product (ticked), Predefined>Service and Professional, then Customize Invoice Layout, which opens Maintain Sales/Invoicing Templates with its Entry Screen and Printed Form tick columns, the More Options for Printed Form panel (Invoice form, three links) and the * = required for entry screen note. Its Reports menu was not captured and stays unwired."
  }
 }

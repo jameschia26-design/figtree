@@ -155,3 +155,14 @@ fn the_purchase_reports_menu_names_the_captured_reports() {
     shell.press_invoice_report_for_test("Vendor Ledgers");
     assert!(!shell.report_text_for_test("Vendor Ledgers").is_empty());
 }
+
+#[test]
+fn customize_invoice_layout_saves_the_entry_screen_columns() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Sales/Invoicing...")));
+    shell.press_invoice_customize_layout_for_test();
+    shell.press_purchase_template_save_for_test();
+    let saved = shell.invoice_layout_for_test();
+    assert!(saved.contains("Description*"), "{saved}");
+    assert!(saved.contains("Unit Price"), "{saved}");
+}
