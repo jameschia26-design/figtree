@@ -155,7 +155,9 @@ pub fn draw_apply_charges(ui: &mut egui::Ui, choice: &mut ApplyChoice) {
 
 pub fn draw_finance_charges(ui: &mut egui::Ui, form: &mut FinanceChargeForm) {
     // The reference stacks OK, Cancel and Help down the left and keeps the
-    // Starting Customer Only shortcut under the fields (capture p-320).
+    // Starting Customer Only shortcut under the fields (capture p-320). Its
+    // window is 412 px wide, which the fields here do not reach on their own.
+    ui.set_min_width(396.0);
     ui.horizontal_top(|ui| {
         ui.vertical(|ui| {
             if ui

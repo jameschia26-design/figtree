@@ -129,7 +129,7 @@ pub fn draw_statement_defaults(ui: &mut egui::Ui, defaults: &mut StatementDefaul
     // at the right (capture p-288).
     ui.horizontal_top(|ui| {
         ui.vertical(|ui| {
-            ui.set_min_width(430.0);
+            ui.set_min_width(360.0);
             ui.horizontal(|ui| {
                 for (index, tab) in TABS.iter().enumerate() {
                     ui.selectable_value(&mut defaults.tab, index, *tab);
@@ -139,7 +139,7 @@ pub fn draw_statement_defaults(ui: &mut egui::Ui, defaults: &mut StatementDefaul
             // its own column or its rows run sideways.
             egui::Frame::group(ui.style()).show(ui, |ui| {
                 ui.vertical(|ui| {
-                    ui.set_min_width(410.0);
+                    ui.set_min_width(340.0);
                     if defaults.tab == 0 {
                         ui.group(|ui| {
                             ui.vertical(|ui| {

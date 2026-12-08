@@ -337,6 +337,14 @@ more room, which is a layout question and not a window one:
 The register and reconciliation take their account after a dash in the title, so
 the table matches on a prefix as well as on the whole name.
 
+Two windows were then brought to the capture by giving their *content* the width
+the capture has, not the window: Finance Charges was 343 px wide and is now 406
+against 412, Statement/Invoices Defaults was 514 and is now 444 against 442.
+Select for Purchase Orders stays 77 px too wide, and the render shows why — its
+longest quantity rule is a whole sentence drawn on one line, where the capture
+wraps it inside the box. Constraining the column did not make it wrap, so that
+row needs a deliberate two-line layout rather than a wider window.
+
 Two things were tried and rejected on evidence. Making every measured window
 ignore the older per-dialog size hints regressed Void Checks (286 -> 456 tall) and
 GL Defaults (382 -> 440), because those hints were clipping content that then
