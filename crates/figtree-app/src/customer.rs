@@ -151,6 +151,18 @@ pub fn tab_fields(tab: usize) -> &'static [&'static str] {
     }
 }
 
+/// The Addresses tab's grid (capture p-639).
+pub const ADDRESS_COLUMNS: [&str; 8] = [
+    "Ship To",
+    "Address Line 1",
+    "Address Line 2",
+    "City",
+    "ST",
+    "Zip Code",
+    "Country",
+    "Sales Tax",
+];
+
 /// The History tab's period grid, newest first (capture p-151).
 pub const HISTORY_COLUMNS: [&str; 3] = ["Period", "Sales", "Receipts"];
 
@@ -158,6 +170,16 @@ pub const HISTORY_COLUMNS: [&str; 3] = ["Period", "Sales", "Receipts"];
 /// figure is still being entered.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct CustomerForm {
+    /// The Addresses tab offers eleven numbered rows (capture p-639).
+    pub address_rows: usize,
+    /// Form Options on Sales Info: paper form first (capture p-641).
+    pub batch_paper_form: bool,
+    pub e_mail_sales_rep: bool,
+    pub replace_item_id: bool,
+    /// 0 = UPC/SKU, 1 = part number.
+    pub replace_kind: usize,
+    /// Receipt Settings on Payment & Credit (capture p-635).
+    pub receipt_from_last: bool,
     pub id: String,
     pub name: String,
     pub prospect: bool,
@@ -175,7 +197,12 @@ pub struct CustomerForm {
 
 impl CustomerForm {
     pub fn empty() -> Self {
-        Self::default()
+        Self {
+            address_rows: 11,
+            batch_paper_form: true,
+            receipt_from_last: true,
+            ..Self::default()
+        }
     }
 
     /// The customer ID is the only required field, marked with an asterisk in
@@ -282,6 +309,37 @@ pub fn draw_customer(ui: &mut egui::Ui, form: &mut CustomerForm) {
         }
     });
     ui.separator();
+    if form.tab == 2 {
+        // The copy row sits above the grid (capture p-639).
+        ui.horizontal(|ui| {
+            ui.label("Copy billing address to:");
+            egui::ComboBox::from_id_salt("copy-billing-to")
+                .selected_text("Ship to Address 1")
+                .show_ui(ui, |ui| {
+                    let _ = ui.selectable_value(&mut 0, 0, "Ship to Address 1");
+                });
+            let _ = ui.button("Copy");
+        });
+        egui::ScrollArea::both()
+            .id_salt("addresses")
+            .max_height(220.0)
+            .show(ui, |ui| {
+                egui::Grid::new("address-grid").show(ui, |ui| {
+                    for column in ADDRESS_COLUMNS {
+                        ui.strong(column);
+                    }
+                    ui.end_row();
+                    for row in 1..=form.address_rows {
+                        ui.label(row.to_string());
+                        for _ in 1..ADDRESS_COLUMNS.len() {
+                            let mut blank = String::new();
+                            ui.add(egui::TextEdit::singleline(&mut blank).desired_width(70.0));
+                        }
+                        ui.end_row();
+                    }
+                });
+            });
+    }
     if form.tab == 3 {
         egui::Grid::new("history").show(ui, |ui| {
             for column in HISTORY_COLUMNS {
@@ -303,6 +361,33 @@ pub fn draw_customer(ui: &mut egui::Ui, form: &mut CustomerForm) {
                 }
             });
         }
+        if !form.vendor && form.tab == 2 {
+            let _ = ui.button("Copy");
+        }
+        if !form.vendor && form.tab == 3 {
+            // The history grid's own button (capture p-640).
+            let _ = ui.button("Customer Beginning Balances");
+        }
+        if !form.vendor && form.tab == 4 {
+            ui.separator();
+            ui.label("Form Options");
+            ui.horizontal(|ui| {
+                ui.label("Batch delivery method:");
+                ui.radio_value(&mut form.batch_paper_form, true, "Paper form");
+                ui.radio_value(&mut form.batch_paper_form, false, "E-mail");
+            });
+            ui.checkbox(
+                &mut form.e_mail_sales_rep,
+                "E-mail sales rep when using batch processing to send forms",
+            );
+            ui.horizontal(|ui| {
+                ui.checkbox(&mut form.replace_item_id, "Replace item ID with:");
+                ui.radio_value(&mut form.replace_kind, 0, "UPC/SKU");
+                ui.radio_value(&mut form.replace_kind, 1, "Part number");
+            });
+            let _ = ui.link("Customize the ship methods");
+            let _ = ui.link("Customize the price levels");
+        }
         if !form.vendor && form.tab == 5 {
             ui.separator();
             for line in [
@@ -314,6 +399,30 @@ pub fn draw_customer(ui: &mut egui::Ui, form: &mut CustomerForm) {
             ] {
                 ui.label(line);
             }
+            ui.separator();
+            ui.label("Receipt Settings");
+            ui.checkbox(
+                &mut form.receipt_from_last,
+                "Use payment method and cash account from last saved receipt.",
+            );
+            ui.add_enabled_ui(false, |ui| {
+                ui.horizontal(|ui| {
+                    ui.label("Payment method:");
+                    egui::ComboBox::from_id_salt("receipt-method")
+                        .selected_text("1000.00")
+                        .show_ui(ui, |ui| {
+                            let _ = ui.selectable_label(true, "1000.00");
+                        });
+                });
+                ui.horizontal(|ui| {
+                    ui.label("Cash account:");
+                    egui::ComboBox::from_id_salt("receipt-cash")
+                        .selected_text("1020")
+                        .show_ui(ui, |ui| {
+                            let _ = ui.selectable_label(true, "1020");
+                        });
+                });
+            });
         }
         if let Some(error) = &form.error {
             ui.colored_label(egui::Color32::from_rgb(0x9b, 0x1c, 0x1c), error);
@@ -324,6 +433,22 @@ pub fn draw_customer(ui: &mut egui::Ui, form: &mut CustomerForm) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_addresses_tab_matches_the_capture() {
+        assert_eq!(ADDRESS_COLUMNS.len(), 8);
+        let form = CustomerForm::empty();
+        assert_eq!(form.address_rows, 11);
+    }
+
+    #[test]
+    fn the_sales_info_defaults_are_the_captured_ones() {
+        let form = CustomerForm::empty();
+        assert!(form.batch_paper_form);
+        assert!(!form.e_mail_sales_rep);
+        assert!(!form.replace_item_id);
+        assert_eq!(form.replace_kind, 0);
+    }
 
     #[test]
     fn every_tab_keeps_the_reference_order() {
