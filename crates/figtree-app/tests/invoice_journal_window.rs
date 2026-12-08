@@ -59,3 +59,18 @@ fn the_event_button_opens_create_event_on_the_right_type() {
     let (kind, _date) = purchase.event_window_for_test().expect("event window");
     assert_eq!(kind, "Vendor");
 }
+
+#[test]
+fn the_note_button_carries_the_window_s_own_tabs() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Sales/Invoicing...")));
+    shell.press_invoice_note_for_test();
+    assert!(shell.note_window_text_for_test().contains("Customer Note"));
+
+    let mut purchase = Shell::default();
+    assert!(purchase.open_menu_item(&item("Purchases/Receive Inventory...")));
+    purchase.press_invoice_note_for_test();
+    let text = purchase.note_window_text_for_test();
+    assert!(text.contains("Vendor Note"));
+    assert!(!text.contains("Statement Note"));
+}

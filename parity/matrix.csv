@@ -334,7 +334,7 @@ dlg:pawlegacy.dll:729,dialog,pawlegacy.dll,729,Markup of Invoice Items,spec,"250
 dlg:pawlegacy.dll:730,dialog,pawlegacy.dll,730,Figtree,spec,"350x160, 50 controls"
 dlg:pawlegacy.dll:731,dialog,pawlegacy.dll,731,Accounting Behind the Screens,spec,"389x214, 21 controls"
 dlg:pawlegacy.dll:732,dialog,pawlegacy.dll,732,Warning,spec,"200x90, 6 controls"
-dlg:pawlegacy.dll:733,dialog,pawlegacy.dll,733,Maintain Item Prices - Filter Selection,spec,"360x150, 5 controls"
+dlg:pawlegacy.dll:733,dialog,pawlegacy.dll,733,Maintain Item Prices - Filter Selection,built,"capture p-599: the purchase window's Note holds two tabs, Vendor Note and Internal Note, with no statement note, the same hint, note box and Before/After Line Items choice; crates/figtree-app/src/note_window.rs. A sales window keeps its three tabs (p-588)."
 dlg:pawlegacy.dll:734,dialog,pawlegacy.dll,734,Maintain Item Prices,built,crates/figtree-app/src/item_prices.rs from capture p-201
 dlg:pawlegacy.dll:735,dialog,pawlegacy.dll,735,Find Transactions,built,"crates/figtree-app/src/find_transactions.rs from capture p-261; searches the posted journal by date range, type, reference, party, account and amount"
 dlg:pawlegacy.dll:736,dialog,pawlegacy.dll,736,Split Transaction,built,"capture p-545: Split Transaction grid (Account No., Description, Amount, Job), Add and Remove, Amount Distributed / Amount Remaining / Transaction Total, OK and Cancel. Built in crates/figtree-app/src/register.rs; a split posts one journal entry with a line per account and the register row then reads ""Split""."
@@ -686,7 +686,7 @@ dlg:sppeachw.dll:729,dialog,sppeachw.dll,729,Markup of Invoice Items,spec,"250x1
 dlg:sppeachw.dll:730,dialog,sppeachw.dll,730,Figtree,spec,"350x160, 50 controls"
 dlg:sppeachw.dll:731,dialog,sppeachw.dll,731,Accounting Behind the Screens,built,"capture p-584: Accounting Behind the Screens, the window Write Checks' Journal opens, with its Date and Check Number, the Cash Disbursements Journal tab, Account No./Description/Debit/Credit and the totals; crates/figtree-app/src/journal_behind.rs. The Description column names the account. Purchase windows carry the Purchases Journal and Cash Disbursements Journal tabs and the same Invoice # label (p-592); the second tab does not open in the reference and is drawn disabled."
 dlg:sppeachw.dll:732,dialog,sppeachw.dll,732,Warning,spec,"200x90, 6 controls"
-dlg:sppeachw.dll:733,dialog,sppeachw.dll,733,Maintain Item Prices - Filter Selection,spec,"360x150, 5 controls"
+dlg:sppeachw.dll:733,dialog,sppeachw.dll,733,Maintain Item Prices - Filter Selection,built,"capture p-599: the purchase window's Note holds two tabs, Vendor Note and Internal Note, with no statement note, the same hint, note box and Before/After Line Items choice; crates/figtree-app/src/note_window.rs. A sales window keeps its three tabs (p-588)."
 dlg:sppeachw.dll:734,dialog,sppeachw.dll,734,Maintain Item Prices,built,crates/figtree-app/src/item_prices.rs from capture p-201
 dlg:sppeachw.dll:735,dialog,sppeachw.dll,735,Find Transactions,built,"crates/figtree-app/src/find_transactions.rs from capture p-261; searches the posted journal by date range, type, reference, party, account and amount"
 dlg:sppeachw.dll:736,dialog,sppeachw.dll,736,Split Transaction,built,"capture p-545: Split Transaction grid (Account No., Description, Amount, Job), Add and Remove, Amount Distributed / Amount Remaining / Transaction Total, OK and Cancel. Built in crates/figtree-app/src/register.rs; a split posts one journal entry with a line per account and the register row then reads ""Split""."
@@ -1905,6 +1905,8 @@ cap:p-594-create-event-action-items-tick.png,capture,vm,p-594-create-event-actio
 cap:p-595-create-event-type-typeahead.png,capture,vm,p-595-create-event-type-typeahead.png,create event type typeahead,captured,
 cap:p-596-create-event-completed-on.png,capture,vm,p-596-create-event-completed-on.png,create event completed on,captured,
 cap:p-597-create-event-type-list.png,capture,vm,p-597-create-event-type-list.png,create event type list,captured,
+cap:p-598-purchases-receive-inventory-full.png,capture,vm,p-598-purchases-receive-inventory-full.png,purchases receive inventory full,captured,
+cap:p-599-purchase-note.png,capture,vm,p-599-purchase-note.png,purchase note,captured,
 cap:p-60-year-end-wizard-welcome.png,capture,vm,p-60-year-end-wizard-welcome.png,year end wizard welcome,captured,
 cap:p-61-year-end-cancel-prompt.png,capture,vm,p-61-year-end-cancel-prompt.png,year end cancel prompt,captured,
 cap:p-62-services-menu.png,capture,vm,p-62-services-menu.png,services menu,captured,

@@ -8129,9 +8129,13 @@ impl Shell {
             _ => false,
         });
         if let Some(index) = wanted {
-            if let Body::Invoice(form) = &mut self.windows[index].body {
-                form.note_requested = false;
-            }
+            let vendor = match &mut self.windows[index].body {
+                Body::Invoice(form) => {
+                    form.note_requested = false;
+                    form.kind == invoice::Kind::Purchase
+                }
+                _ => return,
+            };
             if !self
                 .windows
                 .iter()
@@ -8139,7 +8143,7 @@ impl Shell {
             {
                 self.windows.push(OpenWindow {
                     title: note_window::TITLE.to_string(),
-                    body: Body::Note(Box::new(note_window::NoteWindow::new())),
+                    body: Body::Note(Box::new(note_window::NoteWindow::new_for(vendor))),
                     open: true,
                 });
             }
@@ -8174,7 +8178,7 @@ impl Shell {
                     "{}\n{}\n{}\n{}",
                     note_window::TITLE,
                     note_window::HINT,
-                    note_window::TABS[note.active_tab],
+                    note.tabs()[note.active_tab],
                     note_window::PLACEMENTS[note.placement]
                 )),
                 _ => None,

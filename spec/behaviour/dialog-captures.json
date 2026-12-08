@@ -145,6 +145,10 @@
   "validation": true,
   "validation_capture": "p-557-data-verification-last-checked.png"
  },
+ "dlg:pawlegacy.dll:733": {
+  "capture": "p-599-purchase-note.png",
+  "note": "two tabs: Vendor Note, Internal Note"
+ },
  "dlg:pawlegacy.dll:736": {
   "capture": "p-545-split-transaction.png"
  },
@@ -307,6 +311,10 @@
   "note": "Write Checks > Journal",
   "purchase_capture": "p-592-accounting-behind-screens-purchase-journal.png",
   "second_tab_note": "p-589 shows the Cash Receipts Journal tab on an unpaid invoice; clicking it does not open it, so the window draws it disabled rather than empty."
+ },
+ "dlg:sppeachw.dll:733": {
+  "capture": "p-599-purchase-note.png",
+  "note": "two tabs: Vendor Note, Internal Note"
  },
  "dlg:sppeachw.dll:736": {
   "capture": "p-545-split-transaction.png"
