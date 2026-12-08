@@ -14549,16 +14549,16 @@ fn draw_centre_page(shell: &mut Shell, ui: &mut egui::Ui) {
         // its aged payables beside the tasks (capture p-116).
         ui.horizontal_top(|ui| {
             ui.allocate_ui_with_layout(
-                egui::vec2(440.0, 460.0),
+                egui::vec2(380.0, 460.0),
                 egui::Layout::top_down(egui::Align::LEFT),
                 |ui| {
                     status_panel(ui, &format!("{centre_name} Tasks"), |ui| {
-                        open = draw_hub_tiles(ui, shell.centre);
+                        open = draw_flow(ui, &VENDOR_FLOW, &VENDOR_FLOW_LINKS, 78.0, 360.0);
                     });
                 },
             );
             ui.allocate_ui_with_layout(
-                egui::vec2(370.0, 460.0),
+                egui::vec2(380.0, 460.0),
                 egui::Layout::top_down(egui::Align::LEFT),
                 |ui| {
                     status_panel(ui, "Vendors", |ui| {
@@ -14569,7 +14569,7 @@ fn draw_centre_page(shell: &mut Shell, ui: &mut egui::Ui) {
         });
         ui.horizontal_top(|ui| {
             ui.allocate_ui_with_layout(
-                egui::vec2(440.0, 200.0),
+                egui::vec2(380.0, 200.0),
                 egui::Layout::top_down(egui::Align::LEFT),
                 |ui| {
                     status_panel(ui, "Recently Used Vendor Reports", |ui| {
@@ -14590,12 +14590,24 @@ fn draw_centre_page(shell: &mut Shell, ui: &mut egui::Ui) {
                 },
             );
             ui.allocate_ui_with_layout(
-                egui::vec2(370.0, 200.0),
+                egui::vec2(380.0, 200.0),
                 egui::Layout::top_down(egui::Align::LEFT),
                 |ui| {
                     status_panel(ui, "Aged Payables", |ui| {
+                        // The panel's own header carries the Graph and Table
+                        // tabs (capture p-116).
+                        ui.horizontal(|ui| {
+                            ui.with_layout(
+                                egui::Layout::right_to_left(egui::Align::Center),
+                                |ui| {
+                                    let _ = ui.selectable_label(false, "Table");
+                                    let _ = ui.selectable_label(true, "Graph");
+                                },
+                            );
+                        });
                         let page = shell.status_page();
                         draw_aging(ui, &page.aged_payables, "hub-aged-payables");
+                        let _ = ui.link("View Aged Payables Report");
                     });
                     status_panel(ui, "Figtree Solutions", |ui| {
                         let _ = ui.link("Checks & Forms");
@@ -14849,6 +14861,13 @@ fn draw_centre_page(shell: &mut Shell, ui: &mut egui::Ui) {
                 },
             );
         });
+    } else if shell.centre == 1 {
+        // The customers and sales centre draws its tasks as a flow of boxes
+        // joined by lines, not as a grid (capture p-117). The icons are
+        // redrawn and the boxes are drawn here rather than laid out by egui.
+        status_panel(ui, &format!("{centre_name} Tasks"), |ui| {
+            open = draw_flow(ui, &SALES_FLOW, &SALES_FLOW_LINKS, 96.0, 700.0);
+        });
     } else {
         status_panel(ui, &format!("{centre_name} Tasks"), |ui| {
             open = draw_hub_tiles(ui, shell.centre);
@@ -14857,6 +14876,99 @@ fn draw_centre_page(shell: &mut Shell, ui: &mut egui::Ui) {
     if let Some(label) = open {
         shell.pending_tile = Some(label);
     }
+}
+
+/// The customers and sales tasks, placed where capture p-117 puts them. Each
+/// entry is the tile's centre, and the links are the lines the capture draws
+/// between them.
+const SALES_FLOW: [(&str, f32, f32); 13] = [
+    ("Customers", 210.0, 55.0),
+    ("Jobs", 324.0, 55.0),
+    ("Sales Taxes", 429.0, 55.0),
+    ("Quotes and\nProposals", 210.0, 150.0),
+    ("Time\nand Expense\nTickets", 324.0, 150.0),
+    ("Sales\nOrders", 210.0, 254.0),
+    ("Sales\nInvoices", 210.0, 350.0),
+    ("Finance\nCharges", 324.0, 350.0),
+    ("Receive\nMoney", 429.0, 350.0),
+    ("Bank\nDeposits", 429.0, 434.0),
+    ("Customer\nStatements", 210.0, 538.0),
+    ("Credits and\nReturns", 324.0, 538.0),
+    ("Reports", 429.0, 538.0),
+];
+
+/// The vendors and purchases tasks, placed where capture p-116 puts them.
+const VENDOR_FLOW: [(&str, f32, f32); 11] = [
+    ("Vendors", 72.0, 35.0),
+    ("Write\nChecks", 158.0, 35.0),
+    ("1099s", 279.0, 35.0),
+    ("Purchase\nOrders", 72.0, 129.0),
+    ("Time\nand Expense\nTickets", 158.0, 129.0),
+    ("Enter\nBills", 72.0, 224.0),
+    ("Pay\nBills", 158.0, 224.0),
+    ("Electronic\nBill Pay", 279.0, 224.0),
+    ("Void\nChecks", 72.0, 319.0),
+    ("Credits and\nReturns", 158.0, 319.0),
+    ("Reports", 279.0, 319.0),
+];
+
+/// The lines capture p-116 draws between the purchases boxes.
+const VENDOR_FLOW_LINKS: [(usize, usize); 4] = [(0, 3), (3, 5), (5, 6), (6, 7)];
+
+/// The lines capture p-117 draws between the sales boxes.
+const SALES_FLOW_LINKS: [(usize, usize); 6] = [(3, 5), (5, 6), (6, 7), (7, 8), (8, 9), (0, 3)];
+
+/// Draws the customers and sales flow and returns the tile pressed.
+fn draw_flow(
+    ui: &mut egui::Ui,
+    tiles: &[(&str, f32, f32)],
+    links: &[(usize, usize)],
+    width: f32,
+    area_width: f32,
+) -> Option<String> {
+    let mut open = None;
+    let (response, painter) =
+        ui.allocate_painter(egui::vec2(area_width, 470.0), egui::Sense::hover());
+    let origin = response.rect.min;
+    let centre_of = |index: usize| {
+        let (_, x, y) = tiles[index];
+        origin + egui::vec2(x, y)
+    };
+    for (from, to) in links {
+        painter.line_segment(
+            [centre_of(*from), centre_of(*to)],
+            egui::Stroke::new(1.0_f32, figtree_ui::theme::SHADOW),
+        );
+    }
+    for (index, (label, x, y)) in tiles.iter().enumerate() {
+        let rect =
+            egui::Rect::from_center_size(origin + egui::vec2(*x, *y), egui::vec2(width, 44.0));
+        painter.rect_filled(rect, 2.0, egui::Color32::from_rgb(0xEF, 0xED, 0xE1));
+        painter.rect_stroke(
+            rect,
+            2.0,
+            egui::Stroke::new(1.0_f32, figtree_ui::theme::SHADOW),
+            egui::StrokeKind::Inside,
+        );
+        painter.text(
+            rect.center(),
+            egui::Align2::CENTER_CENTER,
+            *label,
+            egui::FontId::proportional(10.0),
+            figtree_ui::theme::TEXT,
+        );
+        if ui
+            .interact(
+                rect,
+                egui::Id::new(("sales-flow", index)),
+                egui::Sense::click(),
+            )
+            .clicked()
+        {
+            open = Some(label.replace('\n', " "));
+        }
+    }
+    open
 }
 
 /// The task tiles of one navigation centre, and the tile that was pressed.

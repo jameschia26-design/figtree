@@ -28,6 +28,10 @@ pub const FIELD: Color32 = Color32::from_rgb(0xFF, 0xFF, 0xFF);
 /// Window text (`COLOR_WINDOWTEXT`).
 pub const TEXT: Color32 = Color32::from_rgb(0x00, 0x00, 0x00);
 /// Greyed text (`COLOR_GRAYTEXT`). theme gap: no capture of a disabled dialog yet.
+/// The grey a disabled control's text uses; egui greys a disabled widget by
+/// mixing this into its own colours, so it is kept for the callers that need
+/// an explicit disabled colour.
+#[allow(dead_code)]
 pub const TEXT_DISABLED: Color32 = Color32::from_rgb(0x80, 0x80, 0x80);
 /// Selected entry background (`COLOR_HIGHLIGHT`).
 pub const SELECT_BG: Color32 = Color32::from_rgb(0x0A, 0x24, 0x6A);
@@ -102,7 +106,9 @@ pub fn apply_scaled(ctx: &egui::Context, scale: f32) {
     ctx.all_styles_mut(move |style| {
         let visuals = &mut style.visuals;
         visuals.dark_mode = false;
-        visuals.override_text_color = Some(TEXT);
+        // No override: a selected row paints its text in SELECT_TEXT, and an
+        // override would force black on the navy highlight (capture p-116).
+        visuals.override_text_color = None;
         visuals.panel_fill = FACE;
         visuals.window_fill = FACE;
         visuals.extreme_bg_color = FIELD;
@@ -134,7 +140,9 @@ pub fn apply_scaled(ctx: &egui::Context, scale: f32) {
             w.fg_stroke = Stroke::new(m.border_width, TEXT);
             w.expansion = 0.0;
         }
-        visuals.widgets.noninteractive.fg_stroke = Stroke::new(m.border_width, TEXT_DISABLED);
+        // Labels read black; a disabled control greys itself through egui's own
+        // disabled styling rather than through the label colour.
+        visuals.widgets.noninteractive.fg_stroke = Stroke::new(m.border_width, TEXT);
         // Focus: classic dotted rectangle is not drawable through egui's
         // visuals; a 1 px black frame is the closest. theme gap.
         visuals.widgets.active.bg_stroke = Stroke::new(m.focus_width, DARK);

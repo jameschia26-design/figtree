@@ -92,14 +92,12 @@ fn apply_sets_the_classic_visuals() {
     assert_eq!(v.window_fill, theme::FACE);
     assert_eq!(v.panel_fill, theme::FACE);
     assert_eq!(v.extreme_bg_color, theme::FIELD);
-    assert_eq!(v.override_text_color, Some(theme::TEXT));
+    // No override: a selected row's text must be white on the navy highlight.
+    assert_eq!(v.override_text_color, None);
     assert_eq!(v.selection.bg_fill, theme::SELECT_BG);
     assert_eq!(v.selection.stroke.color, theme::SELECT_TEXT);
     assert_eq!(v.widgets.inactive.weak_bg_fill, theme::FACE);
-    assert_eq!(
-        v.widgets.noninteractive.fg_stroke.color,
-        theme::TEXT_DISABLED
-    );
+    assert_eq!(v.widgets.noninteractive.fg_stroke.color, theme::TEXT);
     assert_eq!(
         harness.ctx.style().text_styles[&egui::TextStyle::Body].size,
         11.0
