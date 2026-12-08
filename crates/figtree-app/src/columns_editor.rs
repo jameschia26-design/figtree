@@ -59,6 +59,45 @@ pub struct ColumnRow {
     pub title: String,
     pub break_: bool,
     pub number: usize,
+    /// The row is drawn greyed because the report fixes it (capture p-650).
+    #[serde(default)]
+    pub greyed: bool,
+}
+
+/// The General Ledger report's column list as capture p-650 shows it: name,
+/// Show tick, Title tick, Column Break tick, Col # and whether the row is greyed.
+pub const GENERAL_LEDGER_COLUMNS: [(&str, bool, bool, bool, usize, bool); 11] = [
+    ("General Ledger Account ID", true, true, false, 1, false),
+    ("GL Account Description", true, true, true, 1, true),
+    ("Transaction Date", true, true, true, 2, false),
+    ("Transaction Reference", false, true, true, 3, true),
+    ("Journal Name", true, true, true, 4, false),
+    ("Transaction Description", true, true, true, 5, false),
+    ("Transaction Amount as DR/CR", true, true, true, 6, false),
+    ("Balance", true, true, true, 7, true),
+    ("Job ID", false, true, true, 0, true),
+    ("Transaction Amount", false, true, true, 0, true),
+    ("Customer ID", false, true, true, 0, true),
+];
+
+impl ColumnsEditor {
+    /// The General Ledger report's dialog, as the capture opens it.
+    pub fn general_ledger() -> Self {
+        let mut editor = Self::for_report("General Ledger", &[]);
+        editor.columns = GENERAL_LEDGER_COLUMNS
+            .iter()
+            .map(|(name, show, title, break_, number, greyed)| ColumnRow {
+                show: *show,
+                title_shown: *title,
+                title: (*name).to_string(),
+                break_: *break_,
+                number: *number,
+                greyed: *greyed,
+            })
+            .collect();
+        editor.chosen = 0;
+        editor
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -108,6 +147,7 @@ impl ColumnsEditor {
                 title,
                 break_: false,
                 number: index + 1,
+                greyed: false,
             })
             .collect();
         Self {
@@ -332,6 +372,31 @@ fn draw_fonts(ui: &mut egui::Ui, editor: &mut ColumnsEditor) {
         ui.add(egui::TextEdit::singleline(&mut editor.title2).desired_width(300.0));
         let _ = ui.button(INSERT);
     });
+}
+
+#[test]
+fn the_general_ledger_column_list_is_the_captured_one() {
+    let editor = ColumnsEditor::general_ledger();
+    assert_eq!(editor.columns.len(), 11);
+    assert_eq!(editor.columns[0].title, "General Ledger Account ID");
+    assert!(editor.columns[0].show);
+    assert!(
+        !editor.columns[0].break_,
+        "the first column carries no break"
+    );
+    assert_eq!(editor.columns[0].number, 1);
+    assert_eq!(
+        editor.columns[1].number, 1,
+        "both halves of account ID print as 1"
+    );
+    assert!(editor.columns[1].greyed);
+    assert!(
+        !editor.columns[3].show,
+        "Transaction Reference starts hidden"
+    );
+    assert_eq!(editor.columns[7].title, "Balance");
+    assert_eq!(editor.columns[7].number, 7);
+    assert_eq!(editor.columns[10].title, "Customer ID");
 }
 
 #[cfg(test)]
