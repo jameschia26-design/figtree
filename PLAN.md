@@ -222,6 +222,17 @@ Covers:
 - system date and period bar
 - the Figtree About box and splash screen
 
+**State (2026-12-08):** the main window draws the reference's furniture. The bar
+carries the seven captured shortcuts (Sales Invoice .. General Journal Entry), the
+resource centre button and Search Help with GO. Each of the seven navigation
+centres is rendered to `out/screens/hub-<centre>.png` and paired with its capture
+(p-115 .. p-122) in `spec/behaviour/screen-alignments.json`; Business Status shows
+money with a dollar sign, colour swatches and the reference's link rows.
+Declared divergence: the task tiles are plain buttons in a grid, where the
+reference draws an arrowed flow diagram with icons and pale artwork we do not
+copy; icons in the bar likewise stay redrawn. Both are recorded as artwork, not
+layout, and neither screen is claimed as `pass` on pixels.
+
 ### Phase 5: modules, in dependency order
 1. General Ledger: chart, beginning balances, General Journal, memorized
    entries, budgets, Account Register

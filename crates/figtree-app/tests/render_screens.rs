@@ -166,3 +166,32 @@ fn render_business_status() {
         .save(root.join("business-status.png"))
         .expect("save png");
 }
+
+/// The seven navigation centres, one image each (captures p-115 .. p-122).
+#[test]
+#[ignore]
+fn render_every_navigation_centre() {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../out/screens");
+    std::fs::create_dir_all(&root).unwrap();
+    let centres = [
+        (0, "business-status"),
+        (1, "customers-sales"),
+        (2, "vendors-purchases"),
+        (3, "inventory-services"),
+        (4, "employees-payroll"),
+        (5, "banking"),
+        (6, "company"),
+    ];
+    for (centre, name) in centres {
+        let mut shell = Shell::default();
+        shell.centre_for_test(centre);
+        let mut harness = egui_kittest::Harness::builder()
+            .with_size(egui::vec2(1024.0, 768.0))
+            .build_ui(|ui| shell.ui(ui.ctx()));
+        harness.run();
+        let image = harness.render().expect("render");
+        image
+            .save(root.join(format!("hub-{name}.png")))
+            .expect("save png");
+    }
+}

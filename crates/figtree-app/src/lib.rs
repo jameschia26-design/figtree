@@ -912,6 +912,8 @@ pub struct Shell {
     company_file: Option<std::path::PathBuf>,
     /// True while an archived company is open, which refuses every write.
     read_only: bool,
+    /// A task tile pressed on a centre page, opened after the frame is drawn.
+    pending_tile: Option<String>,
 }
 
 impl Default for Shell {
@@ -928,6 +930,7 @@ impl Default for Shell {
             exit_requested: false,
             company_open: true,
             pending_defaults: None,
+            pending_tile: None,
             company_file: None,
             read_only: false,
             catalogue: selector::ReportCatalogue::from_json(
@@ -1200,6 +1203,7 @@ impl Shell {
     pub fn ui(&mut self, ctx: &egui::Context) {
         // Headless renders and the running app draw with the same theme.
         figtree_ui::theme::apply(ctx);
+
         if !self.company_open {
             self.ui_startup(ctx);
             // A picker still sits over the startup card: capture p-360 shows the
@@ -1273,48 +1277,66 @@ impl Shell {
         }
 
         egui::CentralPanel::default().show(ctx, |ui| {
-            // The page tabs the reference keeps above the centre's page
-            // (capture p-113).
-            ui.horizontal(|ui| {
-                for (i, name) in NAV.iter().enumerate() {
-                    let tab = if i == 0 { "Business Status" } else { name };
-                    if ui.selectable_label(self.centre == i, tab).clicked() {
-                        self.centre = i;
-                        self.status.mode = if i == 4 { "Payroll" } else { "Accounting" }.into();
-                    }
-                }
-            });
-            ui.separator();
-            if self.centre != 0 {
-                ui.strong(format!("{} Tasks", NAV[self.centre]));
-            }
             if self.centre == 0 {
                 draw_business_status(ui, &self.status_page());
-            }
-            let tiles = hub_tiles(self.centre);
-            let mut open = None;
-            if !tiles.is_empty() {
-                ui.horizontal_wrapped(|ui| {
-                    for tile in &tiles {
-                        if ui
-                            .add(
-                                egui::Button::new(tile)
-                                    .min_size(egui::vec2(112.0, 44.0))
-                                    .fill(egui::Color32::from_rgb(0xEF, 0xED, 0xE1)),
-                            )
-                            .clicked()
-                        {
-                            open = Some(tile.clone());
-                        }
+            } else {
+                // A navigation centre's page: its own header, toolbar and
+                // sub-tabs, then a framed task panel (capture p-117).
+                let centre_name = NAV[self.centre];
+                ui.horizontal(|ui| {
+                    ui.strong(centre_name);
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        let _ = ui.button("GO");
+                        ui.label("Search Help");
+                    });
+                });
+                ui.horizontal(|ui| {
+                    for caption in ["Hide", "Refresh"] {
+                        let _ = ui.button(caption);
+                    }
+                    ui.label("System Date:");
+                    ui.label(figtree_core::arap::Date::today().us_short());
+                    ui.separator();
+                    ui.label("Period");
+                    let _ = ui.button("Make this the default page");
+                });
+                ui.horizontal(|ui| {
+                    // Only the customers and sales centre's second tab is
+                    // captured (p-117, p-123); the others show their own page
+                    // alone rather than an invented tab.
+                    let _ = ui.selectable_label(true, centre_name);
+                    if self.centre == 1 {
+                        let _ = ui.selectable_label(false, "Customer Management");
                     }
                 });
                 ui.separator();
-                ui.label(format!("{} Tasks", NAV[self.centre]));
-            }
-            if let Some(label) = open {
-                self.open_screen(&label);
+                status_panel(ui, &format!("{centre_name} Tasks"), |ui| {
+                    let tiles = hub_tiles(self.centre);
+                    let mut open = None;
+                    ui.horizontal_wrapped(|ui| {
+                        for tile in &tiles {
+                            if ui
+                                .add(
+                                    egui::Button::new(tile)
+                                        .min_size(egui::vec2(112.0, 44.0))
+                                        .fill(egui::Color32::from_rgb(0xEF, 0xED, 0xE1)),
+                                )
+                                .clicked()
+                            {
+                                open = Some(tile.clone());
+                            }
+                        }
+                    });
+                    if let Some(label) = open {
+                        self.pending_tile = Some(label);
+                    }
+                });
             }
         });
+
+        if let Some(label) = self.pending_tile.take() {
+            self.open_screen(&label);
+        }
 
         if !self.company_open {
             // The startup screen sits over everything until a company opens

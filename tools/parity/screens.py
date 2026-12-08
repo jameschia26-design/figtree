@@ -27,6 +27,13 @@ OUT = ROOT / "spec" / "behaviour" / "screen-alignments.json"
 PAIRS = {
     "startup": "p-361-startup-screen.png",
     "business-status": "p-115-hub-business-status.png",
+    "hub-business-status": "p-115-hub-business-status.png",
+    "hub-customers-sales": "p-117-hub-customers-sales.png",
+    "hub-vendors-purchases": "p-116-hub-vendors-purchases.png",
+    "hub-inventory-services": "p-122-hub-inventory-services.png",
+    "hub-employees-payroll": "p-118-hub-employees-payroll.png",
+    "hub-banking": "p-119-hub-banking.png",
+    "hub-company": "p-121-hub-company.png",
     "action-items": "p-34-action-items.png",
     "daily-register": "p-371-daily-register.png",
     "maintain-employees": "p-387-maintain-employees-general.png",
