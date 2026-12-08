@@ -1391,6 +1391,11 @@ impl Shell {
                 // grid and the totals beside it (capture p-211).
                 window = window.fixed_size(egui::vec2(800.0, 520.0));
             }
+            if matches!(&w.body, Body::CompanyInfo(_)) {
+                // The company-info dialog's two field columns need the capture's
+                // width and height (p-259).
+                window = window.fixed_size(egui::vec2(560.0, 390.0));
+            }
             if matches!(&w.body, Body::Customer(_)) {
                 // The customer and vendor forms are wide and tall: two field
                 // columns plus the Customizable Fields box (capture p-148).
@@ -8652,6 +8657,31 @@ impl Shell {
     /// Layout > Customize Purchase Layout opens Maintain Purchase Templates
     /// (captures p-612 and p-613); Save keeps the ticked columns as this
     /// company's purchase layout.
+    /// Opens the invoice or purchase layout templates once, from the window's
+    /// Layout button (captures p-613, p-579).
+    pub fn open_templates(&mut self, vendor: bool) {
+        let title = if vendor {
+            purchase_templates::TITLE
+        } else {
+            invoice_templates::TITLE
+        };
+        if !self
+            .windows
+            .iter()
+            .any(|window| window.title == title && window.open)
+        {
+            self.windows.push(OpenWindow {
+                title: title.to_string(),
+                body: if vendor {
+                    Body::PurchaseTemplates(Box::default())
+                } else {
+                    Body::InvoiceTemplates(Box::default())
+                },
+                open: true,
+            });
+        }
+    }
+
     pub fn handle_invoice_layout(&mut self) {
         let wanted = self.windows.iter().position(|window| match &window.body {
             Body::Invoice(form) => form.customize_layout_requested,
@@ -8665,27 +8695,13 @@ impl Shell {
                 }
                 _ => return,
             };
-            let title = if vendor {
+            self.open_templates(vendor);
+            self.status.message = if vendor {
                 purchase_templates::TITLE
             } else {
                 invoice_templates::TITLE
-            };
-            if !self
-                .windows
-                .iter()
-                .any(|window| window.title == title && window.open)
-            {
-                self.windows.push(OpenWindow {
-                    title: title.to_string(),
-                    body: if vendor {
-                        Body::PurchaseTemplates(Box::default())
-                    } else {
-                        Body::InvoiceTemplates(Box::default())
-                    },
-                    open: true,
-                });
             }
-            self.status.message = title.to_string();
+            .to_string();
             return;
         }
         let saving = self.windows.iter().position(|window| match &window.body {
@@ -9100,6 +9116,21 @@ impl Shell {
         self.handle_invoice_broadcast();
     }
 
+    /// Opens Terms Information once, from its lookup (capture p-636).
+    pub fn open_terms_info(&mut self) {
+        if !self
+            .windows
+            .iter()
+            .any(|window| window.title == terms_info::TITLE && window.open)
+        {
+            self.windows.push(OpenWindow {
+                title: terms_info::TITLE.to_string(),
+                body: Body::TermsInfo(Box::new(terms_info::TermsInfo::new())),
+                open: true,
+            });
+        }
+    }
+
     /// A transaction window's Terms lookup opens Terms Information
     /// (capture p-636).
     pub fn handle_terms_lookup(&mut self) {
@@ -9111,17 +9142,7 @@ impl Shell {
             if let Body::Invoice(form) = &mut self.windows[index].body {
                 form.terms_lookup_requested = false;
             }
-            if !self
-                .windows
-                .iter()
-                .any(|window| window.title == terms_info::TITLE && window.open)
-            {
-                self.windows.push(OpenWindow {
-                    title: terms_info::TITLE.to_string(),
-                    body: Body::TermsInfo(Box::new(terms_info::TermsInfo::new())),
-                    open: true,
-                });
-            }
+            self.open_terms_info();
             self.status.message = terms_info::TITLE.to_string();
             return;
         }

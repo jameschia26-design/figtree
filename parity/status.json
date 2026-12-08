@@ -372,7 +372,7 @@
   "status": "built"
  },
  "dlg:pawlegacy.dll:144": {
-  "notes": "capture p-636: Terms Information with its four rows and OK/Cancel; crates/figtree-app/src/terms_info.rs. Which terms fill the rows was not observed and is left blank rather than guessed.",
+  "notes": "capture p-636: OK and Cancel stacked left of four right-aligned rows (Date Due, Discount Amount, Discount Date, Displayed Terms); crates/figtree-app/src/terms_info.rs. Which terms fill the rows was not observed and is left blank rather than guessed.",
   "status": "built"
  },
  "dlg:pawlegacy.dll:145": {
@@ -380,7 +380,7 @@
   "status": "built"
  },
  "dlg:pawlegacy.dll:147": {
-  "notes": "crates/figtree-app/src/void_checks.rs from capture p-321",
+  "notes": "crates/figtree-app/src/void_checks.rs; account and void date on one row, the check list filling the body, Void/Close/Help right-aligned at the foot with Void greyed until a check is picked (capture p-321)",
   "status": "built"
  },
  "dlg:pawlegacy.dll:148": {
@@ -664,7 +664,7 @@
   "status": "built"
  },
  "dlg:pawlegacy.dll:80": {
-  "notes": "crates/figtree-app/src/company_info.rs",
+  "notes": "crates/figtree-app/src/company_info.rs; two field columns with Cancel/OK/Help down the left, City/ST/Zip on one row, posting and accounting methods on one line (capture p-259)",
   "status": "built"
  },
  "dlg:pawlegacy.dll:8000": {
@@ -808,7 +808,7 @@
   "status": "built"
  },
  "dlg:sppeachw.dll:144": {
-  "notes": "capture p-636: Terms Information with its four rows and OK/Cancel; crates/figtree-app/src/terms_info.rs. Which terms fill the rows was not observed and is left blank rather than guessed.",
+  "notes": "capture p-636: OK and Cancel stacked left of four right-aligned rows (Date Due, Discount Amount, Discount Date, Displayed Terms); crates/figtree-app/src/terms_info.rs. Which terms fill the rows was not observed and is left blank rather than guessed.",
   "status": "built"
  },
  "dlg:sppeachw.dll:145": {
@@ -816,7 +816,7 @@
   "status": "built"
  },
  "dlg:sppeachw.dll:147": {
-  "notes": "crates/figtree-app/src/void_checks.rs from capture p-321",
+  "notes": "crates/figtree-app/src/void_checks.rs; account and void date on one row, the check list filling the body, Void/Close/Help right-aligned at the foot with Void greyed until a check is picked (capture p-321)",
   "status": "built"
  },
  "dlg:sppeachw.dll:148": {
@@ -1128,7 +1128,7 @@
   "status": "built"
  },
  "dlg:sppeachw.dll:80": {
-  "notes": "crates/figtree-app/src/company_info.rs",
+  "notes": "crates/figtree-app/src/company_info.rs; two field columns with Cancel/OK/Help down the left, City/ST/Zip on one row, posting and accounting methods on one line (capture p-259)",
   "status": "built"
  },
  "dlg:sppeachw.dll:8000": {

@@ -117,44 +117,61 @@ impl VoidChecksForm {
 }
 
 pub fn draw_void_checks(ui: &mut egui::Ui, form: &mut VoidChecksForm) {
+    // Account ID on the left, Void Date on the right of the same row (p-321).
     ui.horizontal(|ui| {
         ui.label("Account ID:");
-        ui.text_edit_singleline(&mut form.account_id);
-        ui.label("Void Date:");
-        ui.text_edit_singleline(&mut form.void_date);
-    });
-    egui::Grid::new("void-checks")
-        .num_columns(COLUMNS.len())
-        .striped(true)
-        .show(ui, |ui| {
-            for column in COLUMNS {
-                ui.strong(column);
-            }
-            ui.end_row();
-            for (index, row) in form.rows.iter().enumerate() {
-                let picked = form.selected == Some(index);
-                if ui.selectable_label(picked, row.number.clone()).clicked() {
-                    form.selected = Some(index);
-                }
-                ui.label(row.date.clone());
-                ui.label(row.source.clone());
-                ui.label(row.amount.display());
-                ui.label(row.payee.clone());
-                ui.end_row();
-            }
+        ui.add(egui::TextEdit::singleline(&mut form.account_id).desired_width(70.0));
+        let _ = ui.button("..");
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.add(egui::TextEdit::singleline(&mut form.void_date).desired_width(90.0));
+            ui.label("Void Date:");
         });
+    });
+    // The list takes the body's height, as the capture's empty white grid does.
+    let height = (ui.available_height() - 40.0).max(120.0);
+    let mut new_selection = None;
+    egui::ScrollArea::vertical()
+        .id_salt("void-check-list")
+        .max_height(height)
+        .show(ui, |ui| {
+            egui::Grid::new("void-checks")
+                .num_columns(COLUMNS.len())
+                .striped(true)
+                .min_col_width(80.0)
+                .show(ui, |ui| {
+                    for column in COLUMNS {
+                        ui.strong(column);
+                    }
+                    ui.end_row();
+                    for (index, row) in form.rows.iter().enumerate() {
+                        let picked = form.selected == Some(index);
+                        if ui.selectable_label(picked, row.number.clone()).clicked() {
+                            new_selection = Some(index);
+                        }
+                        ui.label(row.date.clone());
+                        ui.label(row.source.clone());
+                        ui.label(row.amount.display());
+                        ui.label(row.payee.clone());
+                        ui.end_row();
+                    }
+                });
+        });
+    if new_selection.is_some() {
+        form.selected = new_selection;
+    }
     if let Some(message) = &form.message {
         ui.label(message.clone());
     }
-    ui.horizontal(|ui| {
+    // Void, Close and Help sit along the foot, right-aligned.
+    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+        let _ = ui.button("Help");
+        let _ = ui.button("Close");
         if ui
             .add_enabled(form.can_void(), egui::Button::new("Void"))
             .clicked()
         {
             form.void_requested = true;
         }
-        let _ = ui.button("Close");
-        let _ = ui.button("Help");
     });
 }
 

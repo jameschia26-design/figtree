@@ -30,33 +30,38 @@ impl TermsInfo {
         }
     }
 
+    /// OK and Cancel run down the left of the four rows (capture p-636).
     pub fn draw(&mut self, ui: &mut egui::Ui) {
-        ui.horizontal(|ui| {
-            if ui.button("OK").clicked() {
-                self.ok_requested = true;
-            }
-            if ui.button("Cancel").clicked() {
-                self.close_requested = true;
-            }
-        });
-        ui.separator();
-        egui::Grid::new("terms-information")
-            .num_columns(2)
-            .spacing([8.0, 6.0])
-            .show(ui, |ui| {
-                ui.label("Date Due");
-                ui.text_edit_singleline(&mut self.date_due);
-                ui.end_row();
-                ui.label("Discount Amount");
-                ui.add(egui::TextEdit::singleline(&mut self.discount_amount).desired_width(90.0));
-                ui.end_row();
-                ui.label("Discount Date");
-                ui.text_edit_singleline(&mut self.discount_date);
-                ui.end_row();
-                ui.label("Displayed Terms");
-                ui.text_edit_singleline(&mut self.displayed_terms);
-                ui.end_row();
+        ui.horizontal_top(|ui| {
+            ui.vertical(|ui| {
+                if ui
+                    .add_sized(egui::vec2(66.0, 22.0), egui::Button::new("OK"))
+                    .clicked()
+                {
+                    self.ok_requested = true;
+                }
+                if ui
+                    .add_sized(egui::vec2(66.0, 22.0), egui::Button::new("Cancel"))
+                    .clicked()
+                {
+                    self.close_requested = true;
+                }
             });
+            ui.vertical(|ui| {
+                let row = |ui: &mut egui::Ui, label: &str, field: &mut String, width: f32| {
+                    ui.horizontal(|ui| {
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                            ui.add(egui::TextEdit::singleline(field).desired_width(width));
+                            ui.label(label);
+                        });
+                    });
+                };
+                row(ui, "Date Due", &mut self.date_due, 140.0);
+                row(ui, "Discount Amount", &mut self.discount_amount, 60.0);
+                row(ui, "Discount Date", &mut self.discount_date, 140.0);
+                row(ui, "Displayed Terms", &mut self.displayed_terms, 140.0);
+            });
+        });
     }
 }
 

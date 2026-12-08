@@ -45,9 +45,9 @@ dlg:pawlegacy.dll:140,dialog,pawlegacy.dll,140,Receipts,built,crates/figtree-app
 dlg:pawlegacy.dll:141,dialog,pawlegacy.dll,141,Purchases/Receive Inventory,built,crates/figtree-app/src/invoice.rs via Tasks > Purchases/Receive Inventory (capture p-161)
 dlg:pawlegacy.dll:142,dialog,pawlegacy.dll,142,Sales/Invoicing,built,"crates/figtree-app/src/invoice.rs, from capture p-160"
 dlg:pawlegacy.dll:143,dialog,pawlegacy.dll,143,Payroll Entry,built,"crates/figtree-app/src/payroll_run.rs, refused until setup (capture p-326)"
-dlg:pawlegacy.dll:144,dialog,pawlegacy.dll,144,Terms Information,built,capture p-636: Terms Information with its four rows and OK/Cancel; crates/figtree-app/src/terms_info.rs. Which terms fill the rows was not observed and is left blank rather than guessed.
+dlg:pawlegacy.dll:144,dialog,pawlegacy.dll,144,Terms Information,built,"capture p-636: OK and Cancel stacked left of four right-aligned rows (Date Due, Discount Amount, Discount Date, Displayed Terms); crates/figtree-app/src/terms_info.rs. Which terms fill the rows was not observed and is left blank rather than guessed."
 dlg:pawlegacy.dll:145,dialog,pawlegacy.dll,145,Inventory Adjustments,built,crates/figtree-app/src/inventory_adjust.rs from captures p-215 and p-45; one balanced journal with the stock account
-dlg:pawlegacy.dll:147,dialog,pawlegacy.dll,147,Void Existing Checks,built,crates/figtree-app/src/void_checks.rs from capture p-321
+dlg:pawlegacy.dll:147,dialog,pawlegacy.dll,147,Void Existing Checks,built,"crates/figtree-app/src/void_checks.rs; account and void date on one row, the check list filling the body, Void/Close/Help right-aligned at the foot with Void greyed until a check is picked (capture p-321)"
 dlg:pawlegacy.dll:148,dialog,pawlegacy.dll,148,Purchase Orders,built,crates/figtree-app/src/orders.rs from capture p-213
 dlg:pawlegacy.dll:149,dialog,pawlegacy.dll,149,Sales Orders,built,crates/figtree-app/src/orders.rs from capture p-210
 dlg:pawlegacy.dll:150,dialog,pawlegacy.dll,150,Quotes,built,crates/figtree-app/src/orders.rs (capture p-211)
@@ -339,7 +339,7 @@ dlg:pawlegacy.dll:734,dialog,pawlegacy.dll,734,Maintain Item Prices,built,crates
 dlg:pawlegacy.dll:735,dialog,pawlegacy.dll,735,Find Transactions,built,"captures p-565, p-568 and p-649 (opened from a report with Ctrl+F): This Period, the seven filter rows with their Filter/Type/From/To headings, the three numbered steps and the six result columns; built in crates/figtree-app/src/find_transactions.rs. Job ID and Item ID filter rows are drawn but pass everything, because a journal line does not yet carry a job or an item"
 dlg:pawlegacy.dll:736,dialog,pawlegacy.dll,736,Split Transaction,built,"capture p-545: Split Transaction grid (Account No., Description, Amount, Job), Add and Remove, Amount Distributed / Amount Remaining / Transaction Total, OK and Cancel. Built in crates/figtree-app/src/register.rs; a split posts one journal entry with a line per account and the register row then reads ""Split""."
 dlg:pawlegacy.dll:740,dialog,pawlegacy.dll,740,FRMprop,spec,"505x337, 85 controls"
-dlg:pawlegacy.dll:80,dialog,pawlegacy.dll,80,Maintain Company Information,built,crates/figtree-app/src/company_info.rs
+dlg:pawlegacy.dll:80,dialog,pawlegacy.dll,80,Maintain Company Information,built,"crates/figtree-app/src/company_info.rs; two field columns with Cancel/OK/Help down the left, City/ST/Zip on one row, posting and accounting methods on one line (capture p-259)"
 dlg:pawlegacy.dll:800,dialog,pawlegacy.dll,800,Select Employees - Filter Selection ,spec,"243x241, 28 controls"
 dlg:pawlegacy.dll:8000,dialog,pawlegacy.dll,8000,Restore Wizard - Select Backup File,built,crates/figtree-app/src/restore.rs
 dlg:pawlegacy.dll:8001,dialog,pawlegacy.dll,8001,Restore Wizard - Select Company,built,capture p-561. Next accepts the shown backup file and moves on; no refusal appears at this step.
@@ -397,9 +397,9 @@ dlg:sppeachw.dll:140,dialog,sppeachw.dll,140,Receipts,built,crates/figtree-app/s
 dlg:sppeachw.dll:141,dialog,sppeachw.dll,141,Purchases/Receive Inventory,built,crates/figtree-app/src/invoice.rs via Tasks > Purchases/Receive Inventory (capture p-161)
 dlg:sppeachw.dll:142,dialog,sppeachw.dll,142,Sales/Invoicing,built,"crates/figtree-app/src/invoice.rs, from capture p-160"
 dlg:sppeachw.dll:143,dialog,sppeachw.dll,143,Payroll Entry,built,"crates/figtree-app/src/payroll_run.rs, refused until setup (capture p-326)"
-dlg:sppeachw.dll:144,dialog,sppeachw.dll,144,Terms Information,built,capture p-636: Terms Information with its four rows and OK/Cancel; crates/figtree-app/src/terms_info.rs. Which terms fill the rows was not observed and is left blank rather than guessed.
+dlg:sppeachw.dll:144,dialog,sppeachw.dll,144,Terms Information,built,"capture p-636: OK and Cancel stacked left of four right-aligned rows (Date Due, Discount Amount, Discount Date, Displayed Terms); crates/figtree-app/src/terms_info.rs. Which terms fill the rows was not observed and is left blank rather than guessed."
 dlg:sppeachw.dll:145,dialog,sppeachw.dll,145,Inventory Adjustments,built,crates/figtree-app/src/inventory_adjust.rs from captures p-215 and p-45; one balanced journal with the stock account
-dlg:sppeachw.dll:147,dialog,sppeachw.dll,147,Void Existing Checks,built,crates/figtree-app/src/void_checks.rs from capture p-321
+dlg:sppeachw.dll:147,dialog,sppeachw.dll,147,Void Existing Checks,built,"crates/figtree-app/src/void_checks.rs; account and void date on one row, the check list filling the body, Void/Close/Help right-aligned at the foot with Void greyed until a check is picked (capture p-321)"
 dlg:sppeachw.dll:148,dialog,sppeachw.dll,148,Purchase Orders,built,crates/figtree-app/src/orders.rs from capture p-213
 dlg:sppeachw.dll:149,dialog,sppeachw.dll,149,Sales Orders,built,crates/figtree-app/src/orders.rs from capture p-210
 dlg:sppeachw.dll:150,dialog,sppeachw.dll,150,Quotes,built,crates/figtree-app/src/orders.rs (capture p-211)
@@ -691,7 +691,7 @@ dlg:sppeachw.dll:734,dialog,sppeachw.dll,734,Maintain Item Prices,built,crates/f
 dlg:sppeachw.dll:735,dialog,sppeachw.dll,735,Find Transactions,built,"crates/figtree-app/src/find_transactions.rs from capture p-261; searches the posted journal by date range, type, reference, party, account and amount"
 dlg:sppeachw.dll:736,dialog,sppeachw.dll,736,Split Transaction,built,"capture p-545: Split Transaction grid (Account No., Description, Amount, Job), Add and Remove, Amount Distributed / Amount Remaining / Transaction Total, OK and Cancel. Built in crates/figtree-app/src/register.rs; a split posts one journal entry with a line per account and the register row then reads ""Split""."
 dlg:sppeachw.dll:740,dialog,sppeachw.dll,740,FRMprop,spec,"505x337, 85 controls"
-dlg:sppeachw.dll:80,dialog,sppeachw.dll,80,Maintain Company Information,built,crates/figtree-app/src/company_info.rs
+dlg:sppeachw.dll:80,dialog,sppeachw.dll,80,Maintain Company Information,built,"crates/figtree-app/src/company_info.rs; two field columns with Cancel/OK/Help down the left, City/ST/Zip on one row, posting and accounting methods on one line (capture p-259)"
 dlg:sppeachw.dll:800,dialog,sppeachw.dll,800,Select Employees - Filter Selection ,spec,"243x241, 28 controls"
 dlg:sppeachw.dll:8000,dialog,sppeachw.dll,8000,Restore Wizard - Select Backup File,built,crates/figtree-app/src/restore.rs
 dlg:sppeachw.dll:8001,dialog,sppeachw.dll,8001,Restore Wizard - Select Company,built,crates/figtree-app/src/restore.rs

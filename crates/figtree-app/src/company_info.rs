@@ -112,50 +112,125 @@ impl CompanyInfoForm {
     }
 }
 
-pub fn draw_company_info(ui: &mut egui::Ui, form: &mut CompanyInfoForm) {
-    egui::Grid::new("company-info")
-        .num_columns(2)
-        .show(ui, |ui| {
-            for (label, field) in [
-                ("Company Name", &mut form.name),
-                ("Address", &mut form.address1),
-                ("", &mut form.address2),
-                ("City", &mut form.city),
-                ("State", &mut form.state),
-                ("Zip", &mut form.zip),
-                ("Country", &mut form.country),
-                ("Telephone", &mut form.telephone),
-                ("Fax", &mut form.fax),
-                ("Web Site", &mut form.web_site),
-                ("E-mail", &mut form.email),
-                ("State Employer ID", &mut form.state_employer_id),
-                ("State Unemployment ID", &mut form.state_unemployment_id),
-                ("Fed Employer ID", &mut form.fed_employer_id),
-                ("Form of Business", &mut form.form_of_business),
-                ("Directory", &mut form.directory),
-            ] {
-                ui.label(label);
-                ui.text_edit_singleline(field);
-                ui.end_row();
-            }
-            ui.label("Accounting Method");
-            ui.label(if form.accrual { "Accrual" } else { "Cash" });
-            ui.end_row();
-            ui.label("Posting Method");
-            ui.label(if form.realtime { "Real-time" } else { "Batch" });
-            ui.end_row();
+/// One label and its field, right-aligned as the capture lines its columns up.
+fn info_row(ui: &mut egui::Ui, label: &str, field: &mut String, width: f32) {
+    ui.horizontal(|ui| {
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.add(egui::TextEdit::singleline(field).desired_width(width));
+            ui.label(label);
         });
+    });
+}
+
+pub fn draw_company_info(ui: &mut egui::Ui, form: &mut CompanyInfoForm) {
+    // Cancel, OK and Help run down the left; the fields sit in two columns
+    // beside them (capture p-259).
+    ui.horizontal_top(|ui| {
+        ui.vertical(|ui| {
+            if ui
+                .add_sized(egui::vec2(70.0, 22.0), egui::Button::new("Cancel"))
+                .clicked()
+            {
+                form.cancel_requested = true;
+            }
+            if ui
+                .add_sized(egui::vec2(70.0, 22.0), egui::Button::new("OK"))
+                .clicked()
+            {
+                form.ok_requested = true;
+            }
+            let _ = ui.add_sized(egui::vec2(70.0, 22.0), egui::Button::new("Help"));
+        });
+        ui.allocate_ui_with_layout(
+            egui::vec2(250.0, 300.0),
+            egui::Layout::top_down(egui::Align::LEFT),
+            |ui| {
+                info_row(ui, "Company Name:", &mut form.name, 140.0);
+                info_row(ui, "Address:", &mut form.address1, 160.0);
+                info_row(ui, "", &mut form.address2, 160.0);
+                // City, ST and Zip share one row of three boxes.
+                ui.horizontal(|ui| {
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        for (width, field) in [
+                            (50.0, &mut form.zip),
+                            (28.0, &mut form.state),
+                            (70.0, &mut form.city),
+                        ] {
+                            ui.add(egui::TextEdit::singleline(field).desired_width(width));
+                        }
+                        ui.label("City, ST, Zip:");
+                    });
+                });
+                info_row(ui, "Country:", &mut form.country, 140.0);
+                info_row(ui, "Telephone:", &mut form.telephone, 140.0);
+                info_row(ui, "Fax:", &mut form.fax, 140.0);
+                info_row(ui, "State Employer ID:", &mut form.state_employer_id, 80.0);
+                info_row(
+                    ui,
+                    "State Unemployment ID:",
+                    &mut form.state_unemployment_id,
+                    80.0,
+                );
+                info_row(ui, "Directory:", &mut form.directory, 260.0);
+            },
+        );
+        ui.allocate_ui_with_layout(
+            egui::vec2(250.0, 300.0),
+            egui::Layout::top_down(egui::Align::LEFT),
+            |ui| {
+                info_row(ui, "Web Site:", &mut form.web_site, 150.0);
+                info_row(ui, "E-mail:", &mut form.email, 150.0);
+                info_row(ui, "Fed Employer ID:", &mut form.fed_employer_id, 80.0);
+                ui.horizontal(|ui| {
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        egui::ComboBox::from_id_salt("company-form-of-business")
+                            .width(150.0)
+                            .selected_text(form.form_of_business.clone())
+                            .show_ui(ui, |ui| {
+                                for name in ["Corporation", "Partnership", "Sole Proprietorship"] {
+                                    if ui.selectable_label(false, name).clicked() {
+                                        form.form_of_business = name.to_string();
+                                    }
+                                }
+                            });
+                        ui.label("Form of Business:");
+                    });
+                });
+                ui.horizontal(|ui| {
+                    ui.checkbox(&mut form.realtime, "Posting Method:");
+                    ui.label(if form.realtime { "Real-time" } else { "Batch" });
+                    ui.add_space(12.0);
+                    ui.label("Accounting Method");
+                    // The reference bolds the method rather than offering a choice.
+                    ui.label(
+                        egui::RichText::new(if form.accrual { "Accrual" } else { "Cash" }).strong(),
+                    );
+                });
+                for (label, ticked) in [
+                    ("Direct Deposit:", &mut form.direct_deposit),
+                    ("Figtree Managed Payroll:", &mut form.managed_payroll),
+                ] {
+                    ui.horizontal(|ui| {
+                        ui.label(label);
+                        egui::ComboBox::from_id_salt(("company-toggle", label))
+                            .width(120.0)
+                            .selected_text(if *ticked { "Active" } else { "Inactive" })
+                            .show_ui(ui, |ui| {
+                                if ui.selectable_label(false, "Active").clicked() {
+                                    *ticked = true;
+                                }
+                                if ui.selectable_label(false, "Inactive").clicked() {
+                                    *ticked = false;
+                                }
+                            });
+                    });
+                }
+            },
+        );
+    });
     if let Some(message) = &form.message {
         ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), message.clone());
     }
-    ui.horizontal(|ui| {
-        if ui.button("OK").clicked() {
-            form.ok_requested = true;
-        }
-        if ui.button("Cancel").clicked() {
-            form.cancel_requested = true;
-        }
-    });
 }
 
 #[cfg(test)]
