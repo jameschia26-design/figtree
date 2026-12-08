@@ -13867,16 +13867,53 @@ fn mnemonic_key(label: &str) -> Option<egui::Key> {
 /// The Business Status panels, laid out as the reference page groups them.
 /// One framed panel of the page, with the reference's caption row.
 fn status_panel(ui: &mut egui::Ui, title: &str, body: impl FnOnce(&mut egui::Ui)) {
+    status_panel_linked(ui, title, None, body);
+}
+
+/// A panel whose header carries the reference's "Customize" link on the right
+/// (capture p-115: Account Balances is the one that has it).
+fn status_panel_linked(
+    ui: &mut egui::Ui,
+    title: &str,
+    link: Option<&str>,
+    body: impl FnOnce(&mut egui::Ui),
+) {
     egui::Frame::group(ui.style()).show(ui, |ui| {
         ui.set_width(ui.available_width());
         ui.horizontal(|ui| {
             ui.strong(title);
+            if let Some(text) = link {
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    status_link(ui, text);
+                });
+            }
         });
         ui.separator();
         body(ui);
     });
     ui.add_space(4.0);
 }
+
+/// Money as the page prints it: the reference's hub columns carry a dollar sign
+/// ("$0.00" in capture p-115) and put a negative in parentheses.
+fn hub_money(amount: figtree_core::money::Cents) -> String {
+    if amount.cents() < 0 {
+        format!(
+            "(${})",
+            (figtree_core::money::Cents::ZERO - amount).display()
+        )
+    } else {
+        format!("${}", amount.display())
+    }
+}
+
+/// The aged panels' swatch colours, read off capture p-115.
+const AGING_COLOURS: [egui::Color32; 4] = [
+    egui::Color32::from_rgb(34, 178, 76),
+    egui::Color32::from_rgb(0, 114, 188),
+    egui::Color32::from_rgb(255, 242, 0),
+    egui::Color32::from_rgb(248, 106, 70),
+];
 
 /// A link the reference prints under a panel.
 fn status_link(ui: &mut egui::Ui, text: &str) {
@@ -13908,7 +13945,7 @@ fn draw_business_status(ui: &mut egui::Ui, status: &status::BusinessStatus) {
 
             ui.columns(2, |columns| {
                 let left = &mut columns[0];
-                status_panel(left, "Account Balances", |ui| {
+                status_panel_linked(left, "Account Balances", Some("Customize"), |ui| {
                     egui::Grid::new("account-balances")
                         .num_columns(3)
                         .striped(true)
@@ -13920,11 +13957,19 @@ fn draw_business_status(ui: &mut egui::Ui, status: &status::BusinessStatus) {
                             for row in &status.balances {
                                 ui.label(&row.description);
                                 ui.label(&row.account);
-                                ui.monospace(row.balance.display());
+                                ui.monospace(hub_money(row.balance));
                                 ui.end_row();
                             }
                         });
-                    ui.horizontal(|ui| status_link(ui, "Customize"));
+                    ui.horizontal(|ui| {
+                        status_link(ui, "View Account List");
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                            status_link(ui, "View Balance Sheet");
+                        });
+                    });
+                    ui.horizontal(|ui| {
+                        status_link(ui, "Reconcile Accounts and Import Bank Statements")
+                    });
                 });
                 status_panel(left, "Customers Who Owe Money", |ui| {
                     egui::Grid::new("customers-who-owe")
@@ -13940,7 +13985,7 @@ fn draw_business_status(ui: &mut egui::Ui, status: &status::BusinessStatus) {
                             for row in &status.customers_who_owe {
                                 ui.label(&row.code);
                                 ui.label(&row.name);
-                                ui.monospace(row.amount.display());
+                                ui.monospace(hub_money(row.amount));
                                 ui.label(&row.due);
                                 ui.end_row();
                             }
@@ -13970,7 +14015,7 @@ fn draw_business_status(ui: &mut egui::Ui, status: &status::BusinessStatus) {
                         .show(ui, |ui| {
                             for (label, value) in lines {
                                 ui.label(label);
-                                ui.monospace(value.display());
+                                ui.monospace(hub_money(value));
                                 ui.end_row();
                             }
                         });
@@ -13988,7 +14033,7 @@ fn draw_business_status(ui: &mut egui::Ui, status: &status::BusinessStatus) {
                             for row in &status.vendors_to_pay {
                                 ui.label(&row.code);
                                 ui.label(&row.name);
-                                ui.monospace(row.amount.display());
+                                ui.monospace(hub_money(row.amount));
                                 ui.label(&row.due);
                                 ui.end_row();
                             }
@@ -14013,18 +14058,10 @@ fn aging_rows(
     let over_90 = buckets.days_91_120 + buckets.over_120;
     let total = buckets.current + buckets.days_31_60 + buckets.days_61_90 + over_90;
     let rows = [
-        ("0-30".to_string(), "0 - 30".to_string(), buckets.current),
-        (
-            "31-60".to_string(),
-            "31 - 60".to_string(),
-            buckets.days_31_60,
-        ),
-        (
-            "61-90".to_string(),
-            "61 - 90".to_string(),
-            buckets.days_61_90,
-        ),
-        ("Over 90".to_string(), "Over 90".to_string(), over_90),
+        ("0-30".to_string(), "0-30".to_string(), buckets.current),
+        ("31-60".to_string(), "31-60".to_string(), buckets.days_31_60),
+        ("61-90".to_string(), "61-90".to_string(), buckets.days_61_90),
+        ("Over 90".to_string(), "Over 90 days".to_string(), over_90),
     ];
     rows.iter()
         .map(|(key, label, amount)| {
@@ -14052,17 +14089,26 @@ fn draw_aging(ui: &mut egui::Ui, buckets: &figtree_core::arap::AgingBuckets, sal
                 ui.strong(heading);
             }
             ui.end_row();
-            for (key, label, amount, share) in &rows {
-                ui.label(key);
+            for (index, (_, label, amount, share)) in rows.iter().enumerate() {
+                let (response, painter) =
+                    ui.allocate_painter(egui::vec2(12.0, 12.0), egui::Sense::hover());
+                let swatch = response.rect.shrink(1.0);
+                painter.rect_filled(swatch, 0.0, AGING_COLOURS[index % AGING_COLOURS.len()]);
+                painter.rect_stroke(
+                    swatch,
+                    0.0,
+                    egui::Stroke::new(1.0_f32, egui::Color32::BLACK),
+                    egui::StrokeKind::Inside,
+                );
                 ui.label(label);
-                ui.monospace(amount.display());
+                ui.monospace(hub_money(*amount));
                 ui.label(share.clone());
                 ui.end_row();
             }
-            ui.strong("Total");
             ui.label("");
-            ui.monospace(total.display());
-            ui.label("100.0 %");
+            ui.strong("Total");
+            ui.strong(hub_money(total));
+            ui.label("");
             ui.end_row();
         });
 }
@@ -14087,12 +14133,7 @@ fn draw_pie(
         );
         return;
     }
-    let colours = [
-        egui::Color32::from_rgb(0x00, 0x80, 0x00),
-        egui::Color32::from_rgb(0xE0, 0xC0, 0x00),
-        egui::Color32::from_rgb(0xE0, 0x60, 0x00),
-        egui::Color32::from_rgb(0xC0, 0x00, 0x00),
-    ];
+    let colours = AGING_COLOURS;
     let mut start = 0.0_f32;
     for (index, row) in rows.iter().enumerate() {
         if row.2.cents() == 0 {
@@ -14173,5 +14214,34 @@ mod report_date_tests {
         assert_eq!(days_in_month(2000, 2), 29);
         assert_eq!(days_in_month(1900, 2), 28);
         assert_eq!(days_in_month(2026, 12), 31);
+    }
+}
+
+#[cfg(test)]
+mod hub_tests {
+    use super::*;
+
+    #[test]
+    fn aged_rows_read_as_the_page_prints_them() {
+        let buckets = figtree_core::arap::AgingBuckets {
+            current: figtree_core::money::Cents::from_cents(100_000),
+            days_31_60: figtree_core::money::Cents::ZERO,
+            days_61_90: figtree_core::money::Cents::ZERO,
+            days_91_120: figtree_core::money::Cents::ZERO,
+            over_120: figtree_core::money::Cents::ZERO,
+        };
+        let rows = aging_rows(&buckets);
+        let labels: Vec<&str> = rows.iter().map(|row| row.1.as_str()).collect();
+        assert_eq!(labels, ["0-30", "31-60", "61-90", "Over 90 days"]);
+        assert_eq!(rows[0].3, "100.0 %");
+        assert_eq!(rows[1].3, "0.0 %");
+    }
+
+    #[test]
+    fn hub_money_carries_the_dollar_sign() {
+        let money = figtree_core::money::Cents::from_cents;
+        assert_eq!(hub_money(money(0)), "$0.00");
+        assert_eq!(hub_money(money(300_000)), "$3,000.00");
+        assert_eq!(hub_money(money(-50_000)), "($500.00)");
     }
 }
