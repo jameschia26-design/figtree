@@ -255,7 +255,8 @@ impl InvoiceForm {
             ship_country: String::new(),
             drop_ship: false,
             waiting_on_bill: false,
-            lines: vec![Line::default(); 8],
+            // The reference opens on one line (capture p-160).
+            lines: vec![Line::default()],
             tax: String::new(),
             freight: String::new(),
             other_credits: String::new(),
@@ -480,33 +481,44 @@ pub fn draw_invoice(ui: &mut egui::Ui, form: &mut InvoiceForm) {
         }
         ui.checkbox(&mut form.drop_ship, "Drop ship");
     });
-    ui.group(|ui| {
-        ui.horizontal(|ui| {
-            ui.label("Ship To:");
-            ui.text_edit_singleline(&mut form.ship_to);
+    // Bill to sits at the left with Copy beneath it; Ship to is its own boxed
+    // block on the right (capture p-160).
+    ui.horizontal_top(|ui| {
+        ui.vertical(|ui| {
+            ui.label("Bill to:");
+            egui::Frame::group(ui.style()).show(ui, |ui| {
+                ui.add_sized(egui::vec2(270.0, 86.0), egui::Label::new(""));
+            });
             if ui.button("Copy").clicked() {
                 form.copy_ship_to();
             }
         });
-        ui.horizontal(|ui| {
-            ui.label("Address Line 1");
-            ui.text_edit_singleline(&mut form.ship_address1);
-        });
-        ui.horizontal(|ui| {
-            ui.label("Address Line 2");
-            ui.text_edit_singleline(&mut form.ship_address2);
-        });
-        ui.horizontal(|ui| {
-            ui.label("City");
-            ui.add(egui::TextEdit::singleline(&mut form.ship_city).desired_width(120.0));
-            ui.label("St");
-            ui.add(egui::TextEdit::singleline(&mut form.ship_state).desired_width(40.0));
-            ui.label("Zip");
-            ui.add(egui::TextEdit::singleline(&mut form.ship_zip).desired_width(70.0));
-        });
-        ui.horizontal(|ui| {
-            ui.label("Country");
-            ui.text_edit_singleline(&mut form.ship_country);
+        ui.add_space(8.0);
+        ui.vertical(|ui| {
+            ui.label("Ship To:");
+            egui::Frame::group(ui.style()).show(ui, |ui| {
+                ui.horizontal(|ui| {
+                    ui.add(egui::TextEdit::singleline(&mut form.ship_to).desired_width(150.0));
+                });
+                ui.horizontal(|ui| {
+                    ui.add(
+                        egui::TextEdit::singleline(&mut form.ship_address1).desired_width(150.0),
+                    );
+                });
+                ui.horizontal(|ui| {
+                    ui.add(
+                        egui::TextEdit::singleline(&mut form.ship_address2).desired_width(150.0),
+                    );
+                });
+                ui.horizontal(|ui| {
+                    ui.add(egui::TextEdit::singleline(&mut form.ship_city).desired_width(90.0));
+                    ui.add(egui::TextEdit::singleline(&mut form.ship_state).desired_width(30.0));
+                    ui.add(egui::TextEdit::singleline(&mut form.ship_zip).desired_width(60.0));
+                });
+                ui.horizontal(|ui| {
+                    ui.add(egui::TextEdit::singleline(&mut form.ship_country).desired_width(150.0));
+                });
+            });
         });
     });
     ui.separator();
@@ -531,22 +543,29 @@ pub fn draw_invoice(ui: &mut egui::Ui, form: &mut InvoiceForm) {
             }
         });
     ui.separator();
+    // The reference prints the totals in two columns (capture p-160).
     egui::Grid::new(("invoice-totals", form.kind.caption())).show(ui, |ui| {
-        ui.label("Sales tax");
+        ui.label("Sales tax:");
         ui.add(egui::TextEdit::singleline(&mut form.tax).desired_width(70.0));
+        ui.label("");
+        ui.label("");
+        ui.label("");
         ui.end_row();
-        ui.label("Freight");
+        ui.label("Freight:");
         ui.add(egui::TextEdit::singleline(&mut form.freight).desired_width(70.0));
-        ui.end_row();
-        ui.label("Other applied credits");
-        ui.add(egui::TextEdit::singleline(&mut form.other_credits).desired_width(70.0));
-        ui.end_row();
+        ui.label("");
         ui.label("Invoice total");
         ui.label(form.invoice_total().display());
         ui.end_row();
+        ui.label("Other applied credits");
+        ui.add(egui::TextEdit::singleline(&mut form.other_credits).desired_width(70.0));
+        ui.label("");
         ui.label("Amount paid at sale");
         ui.add(egui::TextEdit::singleline(&mut form.paid).desired_width(70.0));
         ui.end_row();
+        ui.label("");
+        ui.label("");
+        ui.label("");
         ui.label("Net due");
         ui.label(form.net_due().display());
         ui.end_row();
