@@ -337,6 +337,14 @@ more room, which is a layout question and not a window one:
 The register and reconciliation take their account after a dash in the title, so
 the table matches on a prefix as well as on the whole name.
 
+Two things were tried and rejected on evidence. Making every measured window
+ignore the older per-dialog size hints regressed Void Checks (286 -> 456 tall) and
+GL Defaults (382 -> 440), because those hints were clipping content that then
+overflowed; the hints stay, and the table wins only where no hint exists. And
+Calculate Finance Charges still renders 343 px wide against its capture's 412 even
+though 412 is a stated minimum — the window is narrower than a constraint it is
+given, which the next pass has to explain before any number there is trusted.
+
 An earlier attempt at the same idea was abandoned (it read the drop shadow) and: the captures
 hold the main window, its livery and the dialog, so a colour-run detector picks
 the wrong band on most shots and reports widths of 800 or 1024 that are clearly
