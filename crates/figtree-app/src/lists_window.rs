@@ -215,6 +215,52 @@ pub fn customer_list(rows: Vec<Vec<String>>) -> ListWindow {
     }
 }
 
+/// The sidebar of the Vendor List (capture p-09).
+pub const VENDOR_TASKS: [&str; 9] = [
+    "View purchases",
+    "View purchase orders",
+    "View payments",
+    "View vendor credit memos",
+    "E-mail vendor",
+    "Create payment",
+    "Create purchase",
+    "Create purchase order",
+    "Create vendor credit memo",
+];
+
+pub const VENDOR_REPORTS: [&str; 3] = [
+    "Aged Payables",
+    "Check Register",
+    "Items Purchased from Vendors",
+];
+
+/// The Vendor List the Lists menu opens (capture p-09): the customer list's
+/// chrome with the vendor sidebar and the vendor's own search field.
+pub fn vendor_list(rows: Vec<Vec<String>>) -> ListWindow {
+    ListWindow {
+        title: "Vendor List".to_string(),
+        counted: "Vendors".to_string(),
+        columns: [
+            "Vendor ID",
+            "Vendor Name",
+            "Contact",
+            "Telephone 1",
+            "Type",
+            "Balance",
+        ]
+        .iter()
+        .map(|c| (*c).to_string())
+        .collect(),
+        rows,
+        date_range: None,
+        search_field: "Vendor ID".to_string(),
+        search: String::new(),
+        sidebar_centre: "Vendors & Purchases".to_string(),
+        tasks: VENDOR_TASKS.iter().map(|t| (*t).to_string()).collect(),
+        reports: VENDOR_REPORTS.iter().map(|t| (*t).to_string()).collect(),
+    }
+}
+
 /// The Payment List the Payments List button opens (p-559).
 pub fn payment_list(rows: Vec<Vec<String>>, date_range: &str) -> ListWindow {
     ListWindow {
@@ -291,6 +337,19 @@ mod tests {
         assert_eq!(list.counted_line(), "Customers Listed: 1");
         assert_eq!(list.search_field, "Customer ID");
         assert_eq!(list.sidebar_centre, "Customers & Sales");
+    }
+
+    #[test]
+    fn the_vendor_list_matches_capture_p_09() {
+        let list = vendor_list(Vec::new());
+        assert_eq!(list.title, "Vendor List");
+        assert_eq!(list.search_field, "Vendor ID");
+        assert_eq!(list.sidebar_centre, "Vendors & Purchases");
+        assert_eq!(list.columns[0], "Vendor ID");
+        assert_eq!(list.columns.len(), 6);
+        assert!(list.date_range.is_none());
+        assert_eq!(list.counted_line(), "Vendors Listed: 0");
+        assert_eq!(list.reports[1], "Check Register");
     }
 
     #[test]

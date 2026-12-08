@@ -9154,6 +9154,12 @@ impl Shell {
             self.open_screen(&format!("Default Information/{leaf}"));
             return;
         }
+        // Lists > Vendors opens the Vendor List (capture p-09); Maintain >
+        // Vendors is the separate data-entry form.
+        if top == "Lists" && leaf == "Vendors" {
+            self.open_vendor_list();
+            return;
+        }
         // Lists > Time/Expense: the leaves are the two list windows.
         if parent == "Expense" && top == "Lists" {
             let label = match leaf {
@@ -10672,6 +10678,43 @@ impl Shell {
 
     /// The code the reference prints in the ID column: the ID field the operator
     /// typed, or the party's name when no ID was kept.
+    /// Opens the Vendor List (capture p-09).
+    pub fn open_vendor_list(&mut self) {
+        if self
+            .windows
+            .iter()
+            .any(|w| w.title == "Vendor List" && w.open)
+        {
+            return;
+        }
+        let rows: Vec<Vec<String>> = self
+            .db
+            .parties()
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|party| party.kind == figtree_store::subledger::PartyKind::Vendor)
+            .map(|party| {
+                vec![
+                    self.party_code(&party, true),
+                    party.party.name.clone(),
+                    // Contact, telephone and type are not stored yet; they stay
+                    // blank rather than invented.
+                    String::new(),
+                    String::new(),
+                    String::new(),
+                    party.party.open_balance.display(),
+                ]
+            })
+            .collect();
+        let count = rows.len();
+        self.windows.push(OpenWindow {
+            title: "Vendor List".to_string(),
+            body: Body::ListWindow(Box::new(lists_window::vendor_list(rows))),
+            open: true,
+        });
+        self.status.message = format!("Vendor List: {count} vendors");
+    }
+
     fn party_code(&self, party: &figtree_store::subledger::PartyRecord, vendor: bool) -> String {
         let label = if vendor { "Vendor ID" } else { "Customer ID" };
         self.db
