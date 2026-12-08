@@ -105,7 +105,7 @@ dlg:pawlegacy.dll:256,dialog,pawlegacy.dll,256,Convert Company,spec,"263x134, 6 
 dlg:pawlegacy.dll:2596,dialog,pawlegacy.dll,2596,Figtree,spec,"300x115, 13 controls"
 dlg:pawlegacy.dll:264,dialog,pawlegacy.dll,264,Initial Payroll Field Setup,spec,"300x140, 30 controls"
 dlg:pawlegacy.dll:265,dialog,pawlegacy.dll,265,Employee Defaults,built,"crates/figtree-app/src/employee defaults handled in lib.rs, refusal from capture p-285"
-dlg:pawlegacy.dll:27440,dialog,pawlegacy.dll,27440,Serial Number Entry,spec,"264x290, 15 controls"
+dlg:pawlegacy.dll:27440,dialog,pawlegacy.dll,27440,Serial Number Entry,built,"window 264x290, prompt, Add/Remove, the consecutive-serial spin row, the list and four buttons from the dialog template. Add and Remove built and tested, including a run of consecutive numbers that keeps leading text and zero padding. The reference's own wording for the message line was not captured, so a failure is kept as a variant and no sentence is shown"
 dlg:pawlegacy.dll:27441,dialog,pawlegacy.dll,27441,Serial Number Selection,spec,"264x290, 10 controls"
 dlg:pawlegacy.dll:276,dialog,pawlegacy.dll,276,Warning,spec,"192x98, 5 controls"
 dlg:pawlegacy.dll:277,dialog,pawlegacy.dll,277,Select Period,spec,"165x115, 4 controls"
@@ -113,7 +113,7 @@ dlg:pawlegacy.dll:278,dialog,pawlegacy.dll,278,Calculate Finance Charges,built,c
 dlg:pawlegacy.dll:279,dialog,pawlegacy.dll,279,Apply Finance Charges,built,"window, paragraph, groups and mnemonics from the dialog template; the template does not say which radio starts selected, so ApplyChoice starts unchosen and OK waits for a pick (defaults declared unobserved)"
 dlg:pawlegacy.dll:280,dialog,pawlegacy.dll,280,Finance Charge Report Selection,spec,"268x101, 13 controls"
 dlg:pawlegacy.dll:281,dialog,pawlegacy.dll,281,Enter New Account,spec,"278x85, 9 controls"
-dlg:pawlegacy.dll:282,dialog,pawlegacy.dll,282,Chart of Accounts Beginning Balances,spec,"405x215, 23 controls"
+dlg:pawlegacy.dll:282,dialog,pawlegacy.dll,282,Chart of Accounts Beginning Balances,built,"window 405x215, both explanatory paragraphs, the four summary rows and six buttons from the dialog template. Trial-balance arithmetic built and tested: debit and credit totals, the difference that posts to beginning-balance equity, income less expenses, net income. Which figure sits in which column was not observed (the template shows 0.00 throughout), so no column pairing is claimed"
 dlg:pawlegacy.dll:284,dialog,pawlegacy.dll,284,Open,built,capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT
 dlg:pawlegacy.dll:285,dialog,pawlegacy.dll,285,Find,built,"captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs"
 dlg:pawlegacy.dll:286,dialog,pawlegacy.dll,286,Payment Manager,gap,"greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens"

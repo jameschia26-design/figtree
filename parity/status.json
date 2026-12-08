@@ -483,12 +483,20 @@
   "notes": "crates/figtree-app/src/employee defaults handled in lib.rs, refusal from capture p-285",
   "status": "built"
  },
+ "dlg:pawlegacy.dll:27440": {
+  "notes": "window 264x290, prompt, Add/Remove, the consecutive-serial spin row, the list and four buttons from the dialog template. Add and Remove built and tested, including a run of consecutive numbers that keeps leading text and zero padding. The reference's own wording for the message line was not captured, so a failure is kept as a variant and no sentence is shown",
+  "status": "built"
+ },
  "dlg:pawlegacy.dll:278": {
   "notes": "crates/figtree-app/src/finance_charges.rs from capture p-320",
   "status": "built"
  },
  "dlg:pawlegacy.dll:279": {
   "notes": "window, paragraph, groups and mnemonics from the dialog template; the template does not say which radio starts selected, so ApplyChoice starts unchosen and OK waits for a pick (defaults declared unobserved)",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:282": {
+  "notes": "window 405x215, both explanatory paragraphs, the four summary rows and six buttons from the dialog template. Trial-balance arithmetic built and tested: debit and credit totals, the difference that posts to beginning-balance equity, income less expenses, net income. Which figure sits in which column was not observed (the template shows 0.00 throughout), so no column pairing is claimed",
   "status": "built"
  },
  "dlg:pawlegacy.dll:284": {

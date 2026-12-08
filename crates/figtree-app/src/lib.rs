@@ -49,6 +49,7 @@ pub mod recurring_dialog;
 pub const PAYROLL_SETUP_REFUSAL: &str =
     "You cannot run payroll until you complete the Payroll Set Up Wizard. \
      Click OK to continue setting up payroll.";
+pub mod beginning_balances;
 pub mod finance_charges;
 pub mod gl_defaults;
 pub mod global_options;
@@ -74,6 +75,7 @@ pub mod sales_tax_wizard;
 pub mod select_for_payment;
 pub mod select_for_po;
 pub mod selector;
+pub mod serial_entry;
 pub mod settlement;
 pub mod statement_defaults;
 pub mod status;
