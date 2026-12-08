@@ -47,6 +47,7 @@ pub mod purchase_templates;
 pub mod recurring_dialog;
 pub mod report_groups;
 pub mod ship_to;
+pub mod window_size;
 
 /// The reference's own sentence when payroll is not set up yet.
 pub const PAYROLL_SETUP_REFUSAL: &str =
@@ -1375,12 +1376,18 @@ impl Shell {
                 }
                 _ => w.title.clone(),
             };
+            let measured_size = window_size::measured(&title);
             let mut window = egui::Window::new(&title)
                 .open(&mut open)
                 .resizable(false)
                 // A window narrower than its longest field clips the label, so
-                // every window keeps a floor (capture p-167's item form).
-                .min_width(560.0);
+                // every window keeps a floor (capture p-167's item form); the
+                // measured windows open at their capture's size instead, because
+                // sizing to content leaves them shorter than the reference.
+                // A measured window keeps its capture's width; egui will not grow
+                // a window to a height it has no content for, so the height is
+                // recorded and not yet applied (see PLAN).
+                .min_width(measured_size.map(|(width, _)| width).unwrap_or(560.0));
             if matches!(&w.body, Body::Report(_)) {
                 window = window.min_width(900.0).min_height(520.0);
             }

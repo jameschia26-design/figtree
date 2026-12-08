@@ -309,6 +309,14 @@ windows open at the same 570 px floor because they size to their content, and
 most are much shorter than the reference, which keeps empty space. That is the
 next layout task, and the tool re-runs in a second so each fix is measurable.
 
+Widths are now applied from `crates/figtree-app/src/window_size.rs`: a measured
+window opens at its capture's width instead of the old 560 px floor, which fixed
+Find Transactions, Write Checks and Inventory Adjustments to within 10 px. Height
+is recorded there but not yet applied — a fixed size does not make egui grow a
+window its content does not fill, so the reference's empty space has to be added
+inside the window (the spare-space trick Receipts already uses) rather than by a
+window constraint. That is the next step, one window at a time.
+
 An earlier attempt at the same idea was abandoned (it read the drop shadow) and: the captures
 hold the main window, its livery and the dialog, so a colour-run detector picks
 the wrong band on most shots and reports widths of 800 or 1024 that are clearly
