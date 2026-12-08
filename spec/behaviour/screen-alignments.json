@@ -1,0 +1,131 @@
+{
+ "note": "evidence only: the reference's fonts and its hub artwork cannot be copied, so a screen's pixel mismatch is never the layout gate",
+ "screens": {
+  "about": {
+   "capture": "p-344-about.png",
+   "mean_abs_diff": 32.4,
+   "offset": [
+    350,
+    200
+   ],
+   "scale": 0.65
+  },
+  "action-items": {
+   "capture": "p-34-action-items.png",
+   "mean_abs_diff": 38.1,
+   "offset": [
+    398,
+    264
+   ],
+   "scale": 0.6
+  },
+  "auto-backup": {
+   "capture": "p-647-peachtree-automatic-backup.png",
+   "mean_abs_diff": 17.3,
+   "offset": [
+    85,
+    262
+   ],
+   "scale": 0.6
+  },
+  "backup": {
+   "capture": "p-349-back-up-company.png",
+   "mean_abs_diff": 27.4,
+   "offset": [
+    77,
+    260
+   ],
+   "scale": 0.6
+  },
+  "business-status": {
+   "capture": "p-115-hub-business-status.png",
+   "mean_abs_diff": 31.7,
+   "offset": [
+    350,
+    72
+   ],
+   "scale": 0.65
+  },
+  "daily-register": {
+   "capture": "p-371-daily-register.png",
+   "mean_abs_diff": 32.1,
+   "offset": [
+    381,
+    175
+   ],
+   "scale": 0.62
+  },
+  "data-verification": {
+   "capture": "p-346-data-verification.png",
+   "mean_abs_diff": 27.1,
+   "offset": [
+    243,
+    275
+   ],
+   "scale": 0.58
+  },
+  "import-export": {
+   "capture": "p-554-select-import-export.png",
+   "mean_abs_diff": 34.0,
+   "offset": [
+    382,
+    104
+   ],
+   "scale": 0.6
+  },
+  "internet-setup": {
+   "capture": "p-342-internet-connection-setup.png",
+   "mean_abs_diff": 25.9,
+   "offset": [
+    205,
+    138
+   ],
+   "scale": 0.58
+  },
+  "maintain-employees": {
+   "capture": "p-387-maintain-employees-general.png",
+   "mean_abs_diff": 24.3,
+   "offset": [
+    77,
+    270
+   ],
+   "scale": 0.6
+  },
+  "open-company": {
+   "capture": "p-360-open-company.png",
+   "mean_abs_diff": 15.6,
+   "offset": [
+    384,
+    259
+   ],
+   "scale": 0.62
+  },
+  "payroll-entry": {
+   "capture": "p-404-payroll-entry.png",
+   "mean_abs_diff": 29.7,
+   "offset": [
+    46,
+    110
+   ],
+   "scale": 0.62
+  },
+  "restore": {
+   "capture": "p-561-restore-wizard-select-backup-file.png",
+   "mean_abs_diff": 22.6,
+   "offset": [
+    301,
+    223
+   ],
+   "scale": 0.58
+  },
+  "startup": {
+   "capture": "p-361-startup-screen.png",
+   "mean_abs_diff": 17.6,
+   "offset": [
+    77,
+    40
+   ],
+   "scale": 0.9
+  }
+ }
+}
