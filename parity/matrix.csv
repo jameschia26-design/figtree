@@ -1295,13 +1295,13 @@ workflow:reconcile-a-bank-account,workflow,spec/behaviour/reconcile-a-bank-accou
 workflow:choose-a-report-and-change-its-options,workflow,spec/behaviour/choose-a-report-and-change-its-options.json,p-175..p-186 Select a Report or Form and report option windows,choose-a-report-and-change-its-options,built,"The report chooser, options, columns and modify windows are drawn and tested (captures p-49, p-56, p-127, p-146)."
 workflow:open-a-window-from-a-navigation-centre,workflow,spec/behaviour/open-a-window-from-a-navigation-centre.json,p-115..p-122 hub captures,open-a-window-from-a-navigation-centre,built,A centre tile opens its window; covered by the shell tests and menu_wiring.rs.
 workflow:use-an-online-service,workflow,spec/behaviour/use-an-online-service.json,p-148-service-unavailable.png,use-an-online-service,built,Online services stay in the menus and answer with their own switched-off sentence; covered by menu_wiring.rs and not_available_reason.
-shortcut:File/Open Company...,shortcut,capture,File/Open Company...,Ctrl+O,captured,accelerator read off the menu capture
-shortcut:File/New Company...,shortcut,capture,File/New Company...,Ctrl+N,captured,accelerator read off the menu capture
-shortcut:File/Print...,shortcut,capture,File/Print...,Ctrl+P,captured,accelerator read off the menu capture
-shortcut:File/Back Up...,shortcut,capture,File/Back Up...,Ctrl+B,captured,accelerator read off the menu capture
-shortcut:File/Restore...,shortcut,capture,File/Restore...,Ctrl+R,captured,accelerator read off the menu capture
-shortcut:Edit/Find Transactions...,shortcut,capture,Edit/Find Transactions...,Ctrl+F,captured,accelerator read off the menu capture
-shortcut:Help/Figtree Help,shortcut,capture,Help/Figtree Help,F1,captured,accelerator read off the menu capture
+shortcut:File/Open Company...,shortcut,capture,File/Open Company...,Ctrl+O,built,accelerator read off the menu capture; drawn on the item and held by menu_wiring.rs every_captured_shortcut_is_shown
+shortcut:File/New Company...,shortcut,capture,File/New Company...,Ctrl+N,built,accelerator read off the menu capture; drawn on the item and held by menu_wiring.rs every_captured_shortcut_is_shown
+shortcut:File/Print...,shortcut,capture,File/Print...,Ctrl+P,built,accelerator read off the menu capture; drawn on the item and held by menu_wiring.rs every_captured_shortcut_is_shown
+shortcut:File/Back Up...,shortcut,capture,File/Back Up...,Ctrl+B,built,accelerator read off the menu capture; drawn on the item and held by menu_wiring.rs every_captured_shortcut_is_shown
+shortcut:File/Restore...,shortcut,capture,File/Restore...,Ctrl+R,built,accelerator read off the menu capture; drawn on the item and held by menu_wiring.rs every_captured_shortcut_is_shown
+shortcut:Edit/Find Transactions...,shortcut,capture,Edit/Find Transactions...,Ctrl+F,built,accelerator read off the menu capture; drawn on the item and held by menu_wiring.rs every_captured_shortcut_is_shown
+shortcut:Help/Figtree Help,shortcut,capture,Help/Figtree Help,F1,built,accelerator read off the menu capture; drawn on the item and held by menu_wiring.rs every_captured_shortcut_is_shown
 screen:account-reconciliation,screen,capture,p-24-account-reconciliation.png,Account Reconciliation,built,"the shell draws this screen under its captured name (""Account Reconciliation"") and its tests hold the layout"
 screen:account-register,screen,capture,p-38-account-register.png,Account Register,built,"the shell draws this screen under its captured name (""Account Register"") and its tests hold the layout"
 screen:accounts-list,screen,capture,p-17-chart-of-accounts.png,Account List,built,The Account List window is drawn in lists_window.rs and rendered to out/screens/account-list.png (capture p-133).

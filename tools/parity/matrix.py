@@ -143,8 +143,12 @@ def rows():
     if os.path.exists(shortcut_path):
         doc = json.load(open(shortcut_path))
         for path, keys in doc.get("shortcuts", {}).items():
-            yield [f"shortcut:{path}", "shortcut", "capture", path, keys, "captured",
-                   "accelerator read off the menu capture"]
+            # Read off the menu capture and held by a test that fails if the
+            # menu stops advertising it, so the row is built rather than a
+            # picture waiting for work.
+            yield [f"shortcut:{path}", "shortcut", "capture", path, keys, "built",
+                   "accelerator read off the menu capture; drawn on the item and "
+                   "held by menu_wiring.rs every_captured_shortcut_is_shown"]
     screen_dir = os.path.join(SPEC, "screens")
     if os.path.isdir(screen_dir):
         for name in sorted(os.listdir(screen_dir)):
