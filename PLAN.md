@@ -277,6 +277,14 @@ draws them. `Tasks > System > Post` and `Unpost` open the extracted posting
 template (pawlegacy.dll:244) and are `built`, not `gap`. Matrix: 2006 rows, 629
 built, 505 spec, 210 gap, 2 pass, and the VM screenshots below.
 
+**Measured window sizes (2026-12-08, late):** five dialog windows now take the
+size their capture measures — Void Existing Checks 552x290 (p-321), Maintain
+Company Information 555x395 (p-259), Job Defaults 578x368 (p-287), General
+Ledger Defaults 470x380 (p-277), Change Accounting Period 500x520 (p-58) — so
+the frame the reference draws and the frame Figtree draws are the same. The
+whole-screen `align` search is not a usable gate: it reports a 0.62-0.68 scale
+for every pair, which is the picture's text density, not the window's geometry.
+
 **Extracted-only dialogs say why (2026-12-08, late):** all 505 remaining `spec`
 rows are dialog templates nothing in the reference build opens from a captured
 menu, hub tile or window — Quicken and Figtree Complete imports, subsidiary

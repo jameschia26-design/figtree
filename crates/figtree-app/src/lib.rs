@@ -1396,8 +1396,9 @@ impl Shell {
                 window = window.fixed_size(egui::vec2(720.0, 560.0));
             }
             if matches!(&w.body, Body::ChangePeriod(_)) {
-                // The period list and its three boxes (capture p-58).
-                window = window.fixed_size(egui::vec2(620.0, 520.0));
+                // The period list and its three boxes (capture p-58 measures
+                // 500 x 520).
+                window = window.fixed_size(egui::vec2(500.0, 520.0));
             }
             if matches!(&w.body, Body::SelectForPo(_)) {
                 // Three filter boxes and their button column (p-323).
@@ -1409,16 +1410,24 @@ impl Shell {
             }
             if matches!(&w.body, Body::GlDefaults(_)) {
                 // The rounding-account box and its button column (p-277).
-                window = window.fixed_size(egui::vec2(620.0, 380.0));
+                // Capture p-277 measures 470 x 380.
+                window = window.fixed_size(egui::vec2(470.0, 380.0));
+            }
+            if matches!(&w.body, Body::VoidChecks(_)) {
+                // Account row, list and foot buttons (capture p-321 measures
+                // 552 x 290).
+                window = window.fixed_size(egui::vec2(552.0, 290.0));
             }
             if matches!(&w.body, Body::JobDefaults(_)) {
-                // The Custom Fields box and its button column (capture p-287).
-                window = window.fixed_size(egui::vec2(580.0, 300.0));
+                // The Custom Fields box and its button column (capture p-287:
+                // the window spans 578 x 368).
+                window = window.fixed_size(egui::vec2(578.0, 368.0));
             }
             if matches!(&w.body, Body::CompanyInfo(_)) {
                 // The company-info dialog's two field columns need the capture's
                 // width and height (p-259).
-                window = window.fixed_size(egui::vec2(560.0, 390.0));
+                // Capture p-259 measures 555 x 395.
+                window = window.fixed_size(egui::vec2(555.0, 395.0));
             }
             if matches!(&w.body, Body::Customer(_)) {
                 // The customer and vendor forms are wide and tall: two field
