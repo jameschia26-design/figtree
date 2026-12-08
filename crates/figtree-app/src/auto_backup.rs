@@ -8,6 +8,9 @@
 use serde::{Deserialize, Serialize};
 
 pub const TITLE: &str = "Figtree Automatic Backup";
+/// The reference window is still titled Peachtree Automatic Backup; the
+/// Figtree rendering uses its rebranded title (capture p-647).
+pub const REFERENCE_TITLE: &str = "Peachtree Automatic Backup";
 pub const MENUS: [&str; 3] = ["File", "Tasks", "Help"];
 pub const TOOLBAR: [&str; 8] = [
     "Close",

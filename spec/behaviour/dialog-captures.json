@@ -354,6 +354,11 @@
   "capture": "p-641-maintain-customers-sales-info.png",
   "note": "Sales Info: sales rep, GL sales account, open PO, ship via and pricing level with their customs links, then Form Options with the batch delivery method, the e-mail tick and the Replace item ID choice"
  },
+ "window:automatic-backup": {
+  "capture": "p-647-peachtree-automatic-backup.png",
+  "note": "the whole window: File Locations with its two paths and Browse buttons, User Details with Verify User Details, the two security links, Backup Settings with its include ticks and three exists choices, Log Out Settings and the scheduler note",
+  "reference_title": "Peachtree Automatic Backup (rebranded to Figtree)"
+ },
  "window:broadcast": {
   "capture": "p-629-sales-broadcast-needs-lines.png",
   "note": "the sales window's Broadcast answers an invoice with no lines: You must first enter line item information in order to broadcast an invoice. (OK only)"
