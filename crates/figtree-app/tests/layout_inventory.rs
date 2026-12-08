@@ -230,6 +230,10 @@ fn ignored(id: &str, caption: &str) -> Option<&'static str> {
              and the window prints the sales-mode wording (capture p-14)"
         }
         ("pawlegacy.dll:176", "remove") => "a row button the list draws only once it has a row",
+        ("pawlegacy.dll:400", _) if caption.contains("10/31/93") => {
+            "the template's own sample entry in the preview list"
+        }
+        ("pawlegacy.dll:400", "invoice due") => "the preview list's own heading",
         ("pawlegacy.dll:417", "notify over limit") => {
             "a combo box's selected text is not a label node in the accessibility tree"
         }
@@ -314,7 +318,7 @@ fn report(id: &str, placed: &Placed) -> Result<(), String> {
 
 /// Windows whose template captions are all drawn today, so the check can fail
 /// the build if one goes missing.
-const VERIFIED: [(&str, &str); 19] = [
+const VERIFIED: [(&str, &str); 26] = [
     ("Company Information", "pawlegacy.dll:80"),
     ("Void Checks", "pawlegacy.dll:147"),
     ("General Ledger Defaults", "pawlegacy.dll:153"),
@@ -334,14 +338,22 @@ const VERIFIED: [(&str, &str); 19] = [
     ("Job Defaults", "pawlegacy.dll:419"),
     ("Payments", "pawlegacy.dll:139"),
     ("Change Accounting Period", "pawlegacy.dll:292"),
+    ("Report Styles", "pawlegacy.dll:180"),
+    ("Create Event", "pawlegacy.dll:400"),
+    ("Terms Information", "pawlegacy.dll:144"),
+    ("Select for Deposit", "pawlegacy.dll:836"),
+    ("Action Items", "pawlegacy.dll:415"),
+    ("Select for Payment", "pawlegacy.dll:410"),
+    ("Finance Charge", "pawlegacy.dll:278"),
 ];
 
 /// How many tabs a window has; every tab is opened in turn, because a caption
 /// on a tab nobody opens is not drawn either.
-const TABS: [(&str, usize); 3] = [
+const TABS: [(&str, usize); 4] = [
     ("Customer Defaults", 5),
     ("Vendor Defaults", 4),
     ("Inventory Items", 6),
+    ("Report Styles", 2),
 ];
 
 fn captions_of(screen: &str) -> Placed {
@@ -355,7 +367,16 @@ fn captions_of(screen: &str) -> Placed {
         let placed = drawn(&mut shell);
         return placed;
     }
-    shell.open_screen_for_test(screen);
+    match screen {
+        "Terms Information" => shell.open_terms_info(),
+        "Create Event" => shell.open_event("12/8/26", false),
+        "Select for Payment" => {
+            shell.open_screen_for_test(screen);
+            // The bill list opens once the filter is accepted.
+            let _ = shell.select_for_payment_for_test();
+        }
+        _ => shell.open_screen_for_test(screen),
+    }
     // Receipts and Payments ask for a cash account first.
     if matches!(screen, "Receipts" | "Payments") {
         shell.choose_cash_account_for_test("1010");
@@ -369,6 +390,8 @@ fn captions_of(screen: &str) -> Placed {
     for tab in 1..tabs {
         if screen == "Inventory Items" {
             shell.set_item_tab_for_test(tab);
+        } else if screen == "Report Styles" {
+            shell.set_report_style_tab_for_test(tab);
         } else {
             shell.set_defaults_tab_for_test(tab);
         }
@@ -392,6 +415,41 @@ fn every_template_caption_is_drawn_in_its_window() {
         }
     }
     assert!(failures.is_empty(), "{failures:#?}");
+}
+
+#[test]
+#[ignore]
+fn dump_create_event_labels() {
+    for (label, _) in captions_of("Create Event") {
+        if label.len() > 2 {
+            eprintln!("CE {label:?}");
+        }
+    }
+}
+
+#[test]
+#[ignore]
+fn dump_select_payment_labels() {
+    let placed = captions_of("Select for Payment");
+    for (label, _) in &placed {
+        if true {
+            eprintln!("SP {label:?}");
+        }
+    }
+}
+
+#[test]
+#[ignore]
+fn dump_terms_labels() {
+    let placed = captions_of("Terms Information");
+    for (label, _) in &placed {
+        if label.to_lowercase().contains("date")
+            || label.to_lowercase().contains("disc")
+            || label.to_lowercase().contains("term")
+        {
+            eprintln!("TPL {label:?}");
+        }
+    }
 }
 
 #[test]

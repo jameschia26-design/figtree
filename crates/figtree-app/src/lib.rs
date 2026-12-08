@@ -11111,6 +11111,15 @@ impl Shell {
         }
     }
 
+    /// Shows one tab of the report styles window.
+    pub fn set_report_style_tab_for_test(&mut self, tab: usize) {
+        for window in &mut self.windows {
+            if let Body::ReportStyles(style) = &mut window.body {
+                style.tab = tab;
+            }
+        }
+    }
+
     /// Shows one tab of Maintain Inventory Items.
     pub fn set_item_tab_for_test(&mut self, tab: usize) {
         for window in &mut self.windows {

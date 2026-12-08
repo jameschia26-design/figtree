@@ -136,6 +136,10 @@ pub fn draw_action_items(ui: &mut egui::Ui, window: &mut ActionItemsWindow) {
             });
     });
     ui.label(FILTER_LINE);
+    // The template's own "nothing filtered out" line (pawlegacy.dll:415).
+    if window.filter == 0 {
+        ui.label("All event types displayed.");
+    }
     ui.horizontal(|ui| {
         for (index, tab) in TABS.iter().enumerate() {
             ui.selectable_value(&mut window.tab, index, *tab);

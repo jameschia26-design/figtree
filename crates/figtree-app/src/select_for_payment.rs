@@ -108,6 +108,9 @@ pub struct SelectForPaymentWindow {
     pub cash_account: String,
     pub discount_account: String,
     pub sort_by: String,
+    /// The bank account's balance, so the footer can show what is left after
+    /// the ticked checks (capture p-270).
+    pub cash_balance: Cents,
 }
 
 impl Default for SelectForPaymentWindow {
@@ -121,6 +124,7 @@ impl Default for SelectForPaymentWindow {
             cash_account: String::new(),
             discount_account: String::new(),
             sort_by: "Inv. Date".to_string(),
+            cash_balance: Cents::ZERO,
         }
     }
 }
@@ -281,6 +285,19 @@ pub fn draw_payments(ui: &mut egui::Ui, window: &mut SelectForPaymentWindow) {
         ui.label(pay.display());
         ui.label("Discount:");
         ui.label(discount.display());
+    });
+    // The footer figures the template prints (pawlegacy.dll:410, capture p-270).
+    let ticked = window.lines.iter().filter(|line| line.ticked).count();
+    ui.label("(Includes Unposted Transactions)");
+    ui.horizontal(|ui| {
+        ui.label("as of: ");
+        ui.label(window.filter.check_date.clone());
+        ui.label("Total Checks:");
+        ui.monospace(ticked.to_string());
+    });
+    ui.horizontal(|ui| {
+        ui.label("Balance After Checks:");
+        ui.monospace((window.cash_balance - pay).display());
     });
 }
 
