@@ -1,7 +1,7 @@
 //! The Reports window's Group button opens the Report Groups editor.
 
-use figtree_app::Shell;
 use egui_kittest::kittest::Queryable;
+use figtree_app::Shell;
 
 #[test]
 fn the_group_button_opens_the_editor() {

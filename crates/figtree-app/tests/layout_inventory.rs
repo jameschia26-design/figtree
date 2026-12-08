@@ -234,6 +234,11 @@ fn ignored(id: &str, caption: &str) -> Option<&'static str> {
             "the template's own sample entry in the preview list"
         }
         ("pawlegacy.dll:400", "invoice due") => "the preview list's own heading",
+        ("pawlegacy.dll:202", "hours assigned to jobs")
+        | ("pawlegacy.dll:202", "hours not assigned to jobs") => {
+            "older statics the captured window replaces with Total Assigned and Salary Not \
+             Assigned to Jobs (capture p-406)"
+        }
         ("pawlegacy.dll:431", "new letter template") => {
             "the link only the letter form types show (capture p-49)"
         }
@@ -321,7 +326,7 @@ fn report(id: &str, placed: &Placed) -> Result<(), String> {
 
 /// Windows whose template captions are all drawn today, so the check can fail
 /// the build if one goes missing.
-const VERIFIED: [(&str, &str); 31] = [
+const VERIFIED: [(&str, &str); 33] = [
     ("Company Information", "pawlegacy.dll:80"),
     ("Void Checks", "pawlegacy.dll:147"),
     ("General Ledger Defaults", "pawlegacy.dll:153"),
@@ -353,6 +358,8 @@ const VERIFIED: [(&str, &str); 31] = [
     ("Select a Report or Form", "pawlegacy.dll:431"),
     ("Ship To Address", "pawlegacy.dll:IDDLG_SOSHIPTO"),
     ("Report Groups", "pawlegacy.dll:155"),
+    ("Labor Distribution to Jobs", "pawlegacy.dll:202"),
+    ("Select a Cash Account", "pawlegacy.dll:191"),
 ];
 
 /// How many tabs a window has; every tab is opened in turn, because a caption
@@ -379,7 +386,13 @@ fn captions_of(screen: &str) -> Placed {
         "Terms Information" => shell.open_terms_info(),
         "Create Event" => shell.open_event("12/8/26", false),
         "Ship To Address" => shell.open_ship_to_for_test(),
+        "Select a Cash Account" => shell.open_screen_for_test("Receipts"),
         "Report Groups" => shell.open_report_groups_for_test(),
+        "Labor Distribution to Jobs" => {
+            shell.save_payroll_defaults_for_test();
+            shell.open_payroll_entry_past_prompt_for_test();
+            shell.press_pay_run_jobs_for_test();
+        }
         "Select a Report or Form" => {
             // The Forms half carries its own captions (capture p-49).
             shell.open_screen_for_test(screen);
