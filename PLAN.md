@@ -277,6 +277,15 @@ draws them. `Tasks > System > Post` and `Unpost` open the extracted posting
 template (pawlegacy.dll:244) and are `built`, not `gap`. Matrix: 2006 rows, 629
 built, 660 captured, 505 spec, 210 gap, 2 pass.
 
+**Form tabs (2026-12-08, later):** every customer and vendor tab now has its own
+render (General, Contacts, Addresses, History, Sales Info, Payment & Credit;
+vendor General, Addresses, History, Purchase Info), 76 screens in all. The
+customer Addresses tab puts the billing address and its tax above the copy row
+above the grid, as capture p-150 does, instead of repeating them under the grid;
+the vendor Addresses tab puts the mailing address beside the Address Defaults
+box (capture p-157), which needed `ui.vertical` inside the frame because a frame
+keeps its parent's horizontal layout.
+
 **Labor Distribution to Jobs (2026-12-08, later):** Payroll Entry's Jobs button
 opens the distribution window (capture p-406): five job rows over three salary
 field rows, both with their own totals, and the check's total across both boxes.

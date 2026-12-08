@@ -2828,7 +2828,7 @@
   "status": "built"
  },
  "screen:maintain-customers-payment-credit": {
-  "notes": "The Payment & Credit tab is drawn from its captured field list (capture p-152).",
+  "notes": "Payment & Credit tab (capture p-153).",
   "status": "built"
  },
  "screen:maintain-employees-general": {

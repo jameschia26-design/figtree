@@ -5,7 +5,7 @@
 //! Every screen named here has a capture; the images land in out/screens/.
 use figtree_app::Shell;
 
-const SCREENS: [(&str, &str); 53] = [
+const SCREENS: [(&str, &str); 61] = [
     ("Select a Report or Form", "reports"),
     ("Select Import/Export", "import-export"),
     ("Automatic Backup", "auto-backup"),
@@ -42,6 +42,14 @@ const SCREENS: [(&str, &str); 53] = [
     ("Purchases/Receive Inventory", "purchase-invoice"),
     ("Inventory Items", "inventory-item"),
     ("Customers/Prospects", "maintain-customers"),
+    ("Customers/Prospects", "maintain-customers-contacts"),
+    ("Customers/Prospects", "maintain-customers-addresses"),
+    ("Customers/Prospects", "maintain-customers-history"),
+    ("Customers/Prospects", "maintain-customers-sales-info"),
+    ("Customers/Prospects", "maintain-customers-payment-credit"),
+    ("Vendors", "maintain-vendors-addresses"),
+    ("Vendors", "maintain-vendors-history"),
+    ("Vendors", "maintain-vendors-purchase-info"),
     ("Quotes", "quotes"),
     ("Proposals", "proposals"),
     ("Purchase Orders", "purchase-orders"),
@@ -87,6 +95,28 @@ fn render_every_screen() {
             shell.open_vendor_list();
         } else {
             shell.open_screen_for_test(label);
+        }
+        if let Some(tab) = name.strip_prefix("maintain-customers-").and_then(|rest| {
+            [
+                "contacts",
+                "addresses",
+                "history",
+                "sales-info",
+                "payment-credit",
+            ]
+            .iter()
+            .position(|label| *label == rest)
+            .map(|index| index + 1)
+        }) {
+            shell.set_customer_tab_for_test(tab);
+        }
+        if let Some(tab) = name.strip_prefix("maintain-vendors-").and_then(|rest| {
+            ["addresses", "history", "purchase-info"]
+                .iter()
+                .position(|label| *label == rest)
+                .map(|index| index + 1)
+        }) {
+            shell.set_customer_tab_for_test(tab);
         }
         if name == "receipts" || name == "payments" {
             // Both ask which cash account first; the capture is the window that

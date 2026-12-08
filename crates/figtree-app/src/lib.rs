@@ -11042,6 +11042,15 @@ impl Shell {
             .unwrap_or_default()
     }
 
+    /// Shows one tab of the open customer or vendor form.
+    pub fn set_customer_tab_for_test(&mut self, tab: usize) {
+        for window in &mut self.windows {
+            if let Body::Customer(form) = &mut window.body {
+                form.tab = tab;
+            }
+        }
+    }
+
     /// Presses Payroll Entry's Jobs button.
     pub fn press_pay_run_jobs_for_test(&mut self) {
         for window in &mut self.windows {

@@ -288,6 +288,30 @@ fn labeled_field(ui: &mut egui::Ui, form: &mut CustomerForm, label: &str, width:
     });
 }
 
+/// The vendor form's Address Defaults box (capture p-157).
+fn draw_vendor_address_defaults(ui: &mut egui::Ui) {
+    egui::Frame::group(ui.style()).show(ui, |ui| {
+        // The frame keeps its parent's horizontal layout, so the box stacks its
+        // own rows (capture p-157).
+        ui.vertical(|ui| {
+            ui.set_min_width(330.0);
+            ui.label("Address Defaults");
+            ui.label("Select default addresses for the following transactions:");
+            for label in ["Payments:", "Purchase Orders:", "Shipments:"] {
+                ui.horizontal(|ui| {
+                    ui.add_sized(egui::vec2(110.0, 20.0), egui::Label::new(label));
+                    egui::ComboBox::from_id_salt(("vendor-address-default", label))
+                        .width(140.0)
+                        .selected_text("Mailing Address")
+                        .show_ui(ui, |ui| {
+                            let _ = ui.selectable_label(true, "Mailing Address");
+                        });
+                });
+            }
+        });
+    });
+}
+
 /// The General tab's own layout: labels and fields in two columns, then the
 /// Customizable Fields box (capture p-148).
 fn draw_general(ui: &mut egui::Ui, form: &mut CustomerForm) {
@@ -594,21 +618,20 @@ pub fn draw_customer(ui: &mut egui::Ui, form: &mut CustomerForm) {
     });
     ui.separator();
     if form.vendor && form.tab == 1 {
-        // Address Defaults and the copy row above the remit-to grid
-        // (capture p-157).
-        egui::Frame::group(ui.style()).show(ui, |ui| {
-            ui.label("Address Defaults");
-            ui.label("Select default addresses for the following transactions:");
-            for label in ["Payments:", "Purchase Orders:", "Shipments:"] {
-                ui.horizontal(|ui| {
-                    ui.label(label);
-                    egui::ComboBox::from_id_salt(label)
-                        .selected_text("Mailing Address")
-                        .show_ui(ui, |ui| {
-                            let _ = ui.selectable_label(true, "Mailing Address");
-                        });
-                });
-            }
+        // The mailing address sits on the left with the Address Defaults box
+        // beside it, then the copy row, then the remit-to grid (p-157).
+        ui.horizontal_top(|ui| {
+            ui.vertical(|ui| {
+                ui.label("Mailing Address:");
+                let mut mailing = form.field("Mailing Address:").to_string();
+                if ui
+                    .add(egui::TextEdit::singleline(&mut mailing).desired_width(220.0))
+                    .changed()
+                {
+                    form.set_field("Mailing Address:", mailing);
+                }
+            });
+            draw_vendor_address_defaults(ui);
         });
         ui.horizontal(|ui| {
             ui.label("Copy Mailing Address to:");
@@ -679,7 +702,26 @@ pub fn draw_customer(ui: &mut egui::Ui, form: &mut CustomerForm) {
         });
     }
     if form.tab == 2 {
-        // The copy row sits above the grid (capture p-639).
+        // The billing address and its tax sit above the copy row, which sits
+        // above the grid (capture p-150).
+        ui.horizontal(|ui| {
+            ui.label("Billing address:");
+            let mut billing = form.field("Billing address:").to_string();
+            if ui
+                .add(egui::TextEdit::singleline(&mut billing).desired_width(240.0))
+                .changed()
+            {
+                form.set_field("Billing address:", billing);
+            }
+            ui.label("Billing sales tax:");
+            let mut tax = form.field("Billing sales tax:").to_string();
+            if ui
+                .add(egui::TextEdit::singleline(&mut tax).desired_width(120.0))
+                .changed()
+            {
+                form.set_field("Billing sales tax:", tax);
+            }
+        });
         ui.horizontal(|ui| {
             ui.label("Copy billing address to:");
             egui::ComboBox::from_id_salt("copy-billing-to")
@@ -723,7 +765,9 @@ pub fn draw_customer(ui: &mut egui::Ui, form: &mut CustomerForm) {
         } else if form.vendor && form.tab == 0 {
             draw_vendor_general(ui, form);
         } else {
-            for label in form.fields() {
+            // These tabs draw their own fields above.
+            let drawn_here = (!form.vendor && form.tab == 2) || (form.vendor && form.tab == 1);
+            for label in form.fields().iter().filter(|_| !drawn_here) {
                 ui.horizontal(|ui| {
                     ui.label(*label);
                     let mut value = form.fields.get(*label).cloned().unwrap_or_default();
@@ -735,9 +779,6 @@ pub fn draw_customer(ui: &mut egui::Ui, form: &mut CustomerForm) {
                     }
                 });
             }
-        }
-        if !form.vendor && form.tab == 2 {
-            let _ = ui.button("Copy");
         }
         if !form.vendor && form.tab == 3 {
             // The history grid's own button (capture p-640).
