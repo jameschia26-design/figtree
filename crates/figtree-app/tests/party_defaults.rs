@@ -35,7 +35,8 @@ fn the_default_information_submenu_opens_the_two_windows() {
 fn the_plain_lists_menu_still_opens_the_list_windows() {
     let mut shell = Shell::default();
     assert!(shell.open_menu_item(&item("Customers...")));
-    assert_eq!(shell.window_titles(), vec!["Customers".to_string()]);
+    // The reference titles this window "Customer List" (capture p-01).
+    assert_eq!(shell.window_titles(), vec!["Customer List".to_string()]);
 }
 
 #[test]

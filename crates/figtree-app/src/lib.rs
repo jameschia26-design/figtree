@@ -1389,6 +1389,11 @@ impl Shell {
             if matches!(&w.body, Body::ColumnsEditor(_)) {
                 window = window.fixed_size(egui::vec2(620.0, 520.0));
             }
+            if matches!(&w.body, Body::ListWindow(_)) {
+                // The reference's list windows are large MDI children that fill
+                // most of the application area (capture p-01).
+                window = window.fixed_size(egui::vec2(920.0, 560.0));
+            }
             window.show(ctx, |ui| match &mut w.body {
                 Body::Dialog(d) => figtree_ui::render_dialog(ui, d, 1.0),
                 Body::Entry(entry) => {
@@ -10393,6 +10398,44 @@ impl Shell {
                 open: true,
             });
             self.status.message = title.to_string();
+            return;
+        }
+        if plain == "Customers" {
+            // The record list the Lists menu opens (capture p-01): the
+            // reference's six columns, no date range, its own sidebar.
+            if self
+                .windows
+                .iter()
+                .any(|w| w.title == "Customer List" && w.open)
+            {
+                return;
+            }
+            let rows: Vec<Vec<String>> = self
+                .db
+                .parties()
+                .unwrap_or_default()
+                .into_iter()
+                .filter(|party| party.kind == figtree_store::subledger::PartyKind::Customer)
+                .map(|party| {
+                    vec![
+                        self.party_code(&party, false),
+                        party.party.name.clone(),
+                        // Contact, telephone and type are not read off the
+                        // reference yet; they stay blank rather than invented.
+                        String::new(),
+                        String::new(),
+                        String::new(),
+                        party.party.open_balance.display(),
+                    ]
+                })
+                .collect();
+            let count = rows.len();
+            self.windows.push(OpenWindow {
+                title: "Customer List".to_string(),
+                body: Body::ListWindow(Box::new(lists_window::customer_list(rows))),
+                open: true,
+            });
+            self.status.message = format!("Customer List: {count} customers");
             return;
         }
         if let Some((_, view)) = LISTS.iter().find(|(l, _)| plain == trim_label(l)) {

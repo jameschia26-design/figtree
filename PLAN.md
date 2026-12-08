@@ -233,6 +233,14 @@ reference draws an arrowed flow diagram with icons and pale artwork we do not
 copy; icons in the bar likewise stay redrawn. Both are recorded as artwork, not
 layout, and neither screen is claimed as `pass` on pixels.
 
+**Lists (2026-12-08):** the Customer List now uses the reference's list window
+(capture p-01): its toolbar, the Search For row with the field combo, the Tasks
+and Reports sidebar, the six columns Customer ID, Customer Name, Contact,
+Telephone 1, Type and Balance, and no date range, because a record list has none.
+Contact, telephone and type are blank: those fields are not stored yet, and a
+value not read off the reference is not invented. The window is a fixed frame so
+a wide grid scrolls inside it instead of spilling over the page behind.
+
 ### Phase 5: modules, in dependency order
 1. General Ledger: chart, beginning balances, General Journal, memorized
    entries, budgets, Account Register
