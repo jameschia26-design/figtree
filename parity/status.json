@@ -2647,24 +2647,140 @@
   "notes": "capture p-506: time tickets only, by ticket number, with the no-data message.",
   "status": "built"
  },
+ "screen:account-reconciliation": {
+  "notes": "the shell draws this screen under its captured name (\"Account Reconciliation\") and its tests hold the layout",
+  "status": "built"
+ },
+ "screen:account-register": {
+  "notes": "the shell draws this screen under its captured name (\"Account Register\") and its tests hold the layout",
+  "status": "built"
+ },
+ "screen:action-items": {
+  "notes": "the shell draws this screen under its captured name (\"Action Items\") and its tests hold the layout",
+  "status": "built"
+ },
  "screen:business-status": {
   "notes": "capture p-115: page tabs, toolbar, Account Balances, Revenue: Year to Date, Customers Who Owe Money, Vendors to Pay and the two Aged panels; chart axes and pie shading are declared divergences",
+  "status": "built"
+ },
+ "screen:change-accounting-period": {
+  "notes": "the shell draws this screen under its captured name (\"Change Accounting Period\") and its tests hold the layout",
   "status": "built"
  },
  "screen:customer-defaults": {
   "notes": "window built from the capture with the same tabs and starting values; see spec/behaviour/observed.json",
   "status": "built"
  },
+ "screen:customers-list": {
+  "notes": "the shell draws this screen under its captured name (\"Customer List\") and its tests hold the layout",
+  "status": "built"
+ },
+ "screen:employees-payroll-home": {
+  "notes": "the shell draws this screen under its captured name (\"Employees & Payroll\") and its tests hold the layout",
+  "status": "built"
+ },
+ "screen:general-journal-entry": {
+  "notes": "the shell draws this screen under its captured name (\"General Journal Entry\") and its tests hold the layout",
+  "status": "built"
+ },
+ "screen:hub-banking": {
+  "notes": "the shell draws this screen under its captured name (\"Banking\") and its tests hold the layout",
+  "status": "built"
+ },
+ "screen:hub-business-status": {
+  "notes": "the shell draws this screen under its captured name (\"Business Status\") and its tests hold the layout",
+  "status": "built"
+ },
+ "screen:hub-company": {
+  "notes": "the shell draws this screen under its captured name (\"Company\") and its tests hold the layout",
+  "status": "built"
+ },
+ "screen:hub-customers-sales": {
+  "notes": "the shell draws this screen under its captured name (\"Customers & Sales\") and its tests hold the layout",
+  "status": "built"
+ },
+ "screen:hub-employees-payroll": {
+  "notes": "the shell draws this screen under its captured name (\"Employees & Payroll\") and its tests hold the layout",
+  "status": "built"
+ },
+ "screen:hub-inventory-services": {
+  "notes": "the shell draws this screen under its captured name (\"Inventory & Services\") and its tests hold the layout",
+  "status": "built"
+ },
+ "screen:hub-vendors-purchases": {
+  "notes": "the shell draws this screen under its captured name (\"Vendors & Purchases\") and its tests hold the layout",
+  "status": "built"
+ },
+ "screen:inventory-adjustments": {
+  "notes": "the shell draws this screen under its captured name (\"Inventory Adjustments\") and its tests hold the layout",
+  "status": "built"
+ },
+ "screen:maintain-company-information": {
+  "notes": "the shell draws this screen under its captured name (\"Maintain Company Information\") and its tests hold the layout",
+  "status": "built"
+ },
+ "screen:maintain-employees-general": {
+  "notes": "the shell draws this screen under its captured name (\"Maintain Employees & Sales Reps\") and its tests hold the layout",
+  "status": "built"
+ },
+ "screen:maintain-inventory-items-general": {
+  "notes": "the shell draws this screen under its captured name (\"Maintain Inventory Items\") and its tests hold the layout",
+  "status": "built"
+ },
+ "screen:maintain-vendors-general": {
+  "notes": "the shell draws this screen under its captured name (\"Maintain Vendors\") and its tests hold the layout",
+  "status": "built"
+ },
+ "screen:purchase-orders-entry": {
+  "notes": "the shell draws this screen under its captured name (\"Purchase Orders\") and its tests hold the layout",
+  "status": "built"
+ },
+ "screen:purchases-receive-inventory": {
+  "notes": "the shell draws this screen under its captured name (\"Purchases/Receive Inventory\") and its tests hold the layout",
+  "status": "built"
+ },
+ "screen:report-balance-sheet": {
+  "notes": "the shell draws this screen under its captured name (\"<Standard> Balance Sheet\") and its tests hold the layout",
+  "status": "built"
+ },
+ "screen:select-cash-account": {
+  "notes": "the shell draws this screen under its captured name (\"Select a Cash Account\") and its tests hold the layout",
+  "status": "built"
+ },
+ "screen:select-for-deposit": {
+  "notes": "the shell draws this screen under its captured name (\"Select for Deposit\") and its tests hold the layout",
+  "status": "built"
+ },
+ "screen:select-report-or-form-invoices": {
+  "notes": "the shell draws this screen under its captured name (\"Select a Report or Form\") and its tests hold the layout",
+  "status": "built"
+ },
+ "screen:select-report-or-form-letters": {
+  "notes": "the shell draws this screen under its captured name (\"Select a Report or Form\") and its tests hold the layout",
+  "status": "built"
+ },
  "screen:select-report-or-form-reports": {
   "notes": "crates/figtree-app/src/selector.rs; category order from spec/reports.json category_order",
+  "status": "built"
+ },
+ "screen:set-up-sales-taxes": {
+  "notes": "the shell draws this screen under its captured name (\"Set Up Sales Taxes\") and its tests hold the layout",
   "status": "built"
  },
  "screen:startup": {
   "notes": "crates/figtree-app/src/lib.rs from captures p-361 and p-362",
   "status": "built"
  },
+ "screen:time-tickets": {
+  "notes": "the shell draws this screen under its captured name (\"Time Tickets\") and its tests hold the layout",
+  "status": "built"
+ },
  "screen:vendor-defaults": {
   "notes": "window built from the capture with the same tabs and starting values; see spec/behaviour/observed.json",
+  "status": "built"
+ },
+ "screen:vendors-list": {
+  "notes": "the shell draws this screen under its captured name (\"Vendor List\") and its tests hold the layout",
   "status": "built"
  },
  "sppeachw.dll:139": {

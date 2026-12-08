@@ -405,3 +405,12 @@ views, the stock reports and forms, plus the .NET centres.
 - 16 dialogs the extraction holds no title for and the reference never showed: drawn blank rather than guessed.
 - 2 Windows common dialogs: Figtree leans on the platform's own.
 - The four unreachable DLL dialogs on both copies, plus the reconciliation report that has its own entry.
+
+### Phase 7 next step (recorded 2026-12-08)
+
+The `.ptb` reader pages CHART.DAT and reads account number and description tags.
+Import is blocked on one unknown: the account-type field tag, which needs a
+synthetic backup whose account types are known. The synthetic `.ptb` cannot leave
+the VM, so the learning must happen inside the clone (or against a local `/tmp`
+copy of a real backup, structure only, never printed). Importing accounts without
+that tag would guess each account's type, so it is not built yet.
