@@ -291,6 +291,8 @@ pub fn run_period(
 /// figures the run will produce before anything is posted.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct PayRunForm {
+    /// The company name printed across the top of the window (capture p-404).
+    pub company: String,
     pub date: String,
     pub reference: String,
     pub employees: Vec<(Uuid, String, String, i32, Cents, bool)>,
@@ -313,6 +315,7 @@ impl PayRunForm {
     /// Fills the window from the company's employee list.
     pub fn load(db: &CompanyDb) -> Self {
         let mut form = Self::new();
+        form.company = db.company_name().unwrap_or_default();
         for employee in db.employees().unwrap_or_default() {
             form.employees.push((
                 employee.id,
@@ -398,6 +401,11 @@ pub fn draw_pay_run(ui: &mut egui::Ui, form: &mut PayRunForm) {
             ui.heading(TITLE);
         });
     });
+    ui.horizontal(|ui| {
+        ui.with_layout(egui::Layout::top_down(egui::Align::Center), |ui| {
+            ui.label(form.company.clone());
+        });
+    });
     ui.horizontal_top(|ui| {
         ui.vertical(|ui| {
             ui.set_min_width(430.0);
@@ -447,10 +455,16 @@ pub fn draw_pay_run(ui: &mut egui::Ui, form: &mut PayRunForm) {
                         ui.add(egui::TextEdit::singleline(&mut form.date).desired_width(90.0));
                         ui.end_row();
                         ui.label("$");
-                        ui.label(form.preview().gross.display());
+                        let mut gross = form.preview().gross.display();
+                        ui.add_enabled(false, egui::TextEdit::singleline(&mut gross));
                         ui.end_row();
                         ui.label("Cash Account");
-                        ui.label("Cash on Hand");
+                        let cash = "Cash on Hand".to_string();
+                        egui::ComboBox::from_id_salt("pay-cash")
+                            .selected_text(cash.clone())
+                            .show_ui(ui, |ui| {
+                                ui.selectable_value(&mut cash.clone(), cash.clone(), cash.clone());
+                            });
                         ui.end_row();
                         ui.label("Cash Account Balance");
                         ui.label(UNCALCULATED);
@@ -461,7 +475,8 @@ pub fn draw_pay_run(ui: &mut egui::Ui, form: &mut PayRunForm) {
                         );
                         ui.end_row();
                         ui.label("Weeks in Pay Period");
-                        ui.label("");
+                        let mut weeks = String::new();
+                        ui.add_enabled(false, egui::TextEdit::singleline(&mut weeks));
                         ui.end_row();
                     });
             });
