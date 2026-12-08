@@ -7,7 +7,13 @@
 
 use serde::{Deserialize, Serialize};
 
-pub const TOOLBAR: [&str; 5] = ["Close", "New", "Import", "Export", "Help"];
+/// The window's toolbar (captures p-350 and p-554): the second entry is Delete,
+/// which the reference greys out because a template cannot be deleted here.
+pub const TOOLBAR: [&str; 5] = ["Close", "Delete", "Import", "Export", "Help"];
+/// True when the toolbar entry is drawn greyed.
+pub fn toolbar_greyed(label: &str) -> bool {
+    label == "Delete"
+}
 pub const MODULES: [&str; 8] = [
     "Accounts Receivable",
     "Accounts Payable",
@@ -192,7 +198,7 @@ pub fn draw_import_export(ui: &mut egui::Ui, window: &mut ImportExport) {
     // description underneath (capture p-350).
     ui.horizontal(|ui| {
         for label in TOOLBAR {
-            let _ = ui.button(label);
+            let _ = ui.add_enabled(!toolbar_greyed(label), egui::Button::new(label));
         }
     });
     let list = |ui: &mut egui::Ui, width: f32, salt: &str, rows: &[String], chosen: &mut usize| {
@@ -250,6 +256,14 @@ pub fn draw_import_export(ui: &mut egui::Ui, window: &mut ImportExport) {
             window.import_requested = true;
         }
     });
+}
+
+#[test]
+fn the_toolbar_is_the_captured_one_with_delete_greyed() {
+    assert_eq!(TOOLBAR, ["Close", "Delete", "Import", "Export", "Help"]);
+    assert!(toolbar_greyed("Delete"));
+    assert!(!toolbar_greyed("Import"));
+    assert!(!toolbar_greyed("Close"));
 }
 
 #[cfg(test)]
