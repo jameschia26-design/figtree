@@ -127,12 +127,16 @@ pub fn draw_void_checks(ui: &mut egui::Ui, form: &mut VoidChecksForm) {
             ui.label("Void Date:");
         });
     });
-    // The list takes the body's height, as the capture's empty white grid does.
-    let height = (ui.available_height() - 40.0).max(120.0);
+    // The list is as tall as the capture's white grid, not as tall as whatever
+    // the window has left: filling the remainder made the window grow by 34 px.
+    let height = 190.0_f32;
     let mut new_selection = None;
     egui::ScrollArea::vertical()
         .id_salt("void-check-list")
         .max_height(height)
+        // Without this the area keeps filling the height it is offered, which
+        // made the window taller than the capture.
+        .auto_shrink([false, true])
         .show(ui, |ui| {
             egui::Grid::new("void-checks")
                 .num_columns(COLUMNS.len())

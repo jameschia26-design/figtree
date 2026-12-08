@@ -125,7 +125,9 @@ pub fn draw_gl_defaults(ui: &mut egui::Ui, defaults: &mut GlDefaults) {
                     ui.selectable_value(&mut defaults.tab, index, *tab);
                 }
             });
-            let height = (ui.available_height() - 30.0).max(120.0);
+            // The capture's account list is a fixed band, not the window's
+            // remainder (p-277); filling it made the window 12 px too tall.
+            let height = 170.0_f32;
             egui::Frame::group(ui.style()).show(ui, |ui| {
                 ui.vertical(|ui| {
                     ui.set_min_height(height);

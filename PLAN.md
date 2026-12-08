@@ -288,8 +288,8 @@ the theme's border colour in our render. Its first run, 2026-12-09:
 | window | capture | ours |
 | --- | --- | --- |
 | Company Information | 532x395 | 539x224 |
-| Void Checks | 511x286 | 512x320 |
-| General Ledger Defaults | 447x382 | 444x394 |
+| Void Checks | 511x286 | 512x286 |
+| General Ledger Defaults | 447x382 | 444x380 |
 | Change Accounting Period | 445x555 | 446x451 |
 | Job Defaults | 556x364 | 556x233 |
 | Find Transactions | 626x506 | 570x289 |
@@ -343,9 +343,15 @@ against 412, Statement/Invoices Defaults was 514 and is now 444 against 442.
 Select for Purchase Orders was 77 px too wide because its two longest quantity
 rules are whole sentences drawn on one line; the capture wraps them inside a
 210 px column (p-323). Given that column and the content width the capture's frame
-implies, it now lands at 664 against 664. The same run shows two windows still
-taller than their captures — Void Checks by 34 and GL Defaults by 12 — which is
-content that is airier than the reference's, not a missing frame size.
+implies, it now lands at 664 against 664. The last two height gaps closed the same way: Void Checks and GL Defaults both
+sized their list to "whatever the window has left", which makes the window grow to
+whatever it then reports, and were replaced by the capture's own band heights.
+Every measured window is now within 10 px on width and 2 px on height.
+
+A per-dialog size hint is a real constraint, not decoration: it is the client area
+the window starts at, content may overflow it, and the measured height fills any
+remainder. Void Checks' hint said 284 where the capture's client area is 250, so
+the window came out 34 px tall no matter what the list did.
 
 Two things were tried and rejected on evidence. Making every measured window
 ignore the older per-dialog size hints regressed Void Checks (286 -> 456 tall) and

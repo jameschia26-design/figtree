@@ -1436,9 +1436,10 @@ impl Shell {
                 window = window.fixed_size(egui::vec2(438.0, 374.0));
             }
             if matches!(&w.body, Body::VoidChecks(_)) {
-                // Account row, list and foot buttons (capture p-321 measures
-                // 552 x 290).
-                window = window.fixed_size(egui::vec2(502.0, 284.0));
+                // Account row, list and foot buttons. The size is the client
+                // area of the capture's frame (511 x 286, p-321) less the
+                // window's own chrome; the measured height fills the rest.
+                window = window.fixed_size(egui::vec2(502.0, 250.0));
             }
             if matches!(&w.body, Body::JobDefaults(_)) {
                 // The Custom Fields box and its button column (capture p-287:
