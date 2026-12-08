@@ -282,8 +282,10 @@ the captions its install-CD template names, so
 `crates/figtree-app/tests/layout_inventory.rs` opens a window, reads every label
 the accessibility tree carries (egui exposes a label's text as the node's
 *value*, not its label) and matches each template caption after stripping
-mnemonics, punctuation and the rebrand table. Seven windows pass with every
-caption drawn: Maintain Company Information, Void Checks, General Ledger
+mnemonics, punctuation and the rebrand table. The list now stands at 49
+windows: every dialog whose template this check can reach, either through a real
+path or through a documented test hook. It began with seven, and those were:
+Maintain Company Information, Void Checks, General Ledger
 Defaults, Find Transactions, Statement/Invoices Defaults, Receipts and
 Sales/Invoicing, General Journal Entry, Inventory Adjustments, Account Register
 Account Reconciliation, Customer Defaults, Vendor Defaults, Build/Unbuild
