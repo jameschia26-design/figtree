@@ -1,6 +1,6 @@
 //! Action Items.
 //!
-//! Wording, tabs, the filter line and the four columns come from capture p-34.
+//! Wording, tabs, the filter line and the three columns come from capture p-34.
 //! The reference fills the grid from its alert and to-do records; Figtree keeps
 //! none yet, so the grid stays empty and the window says so rather than
 //! inventing rows.
@@ -9,20 +9,14 @@ use figtree_core::arap::Date;
 
 /// The window's own toolbar, left to right (capture p-34).
 pub const TOOLBAR: [&str; 9] = [
-    "Close",
-    "Print",
-    "Delete",
-    "Recalculate",
-    "Options",
-    "E-mail",
-    "Event",
-    "Alert",
-    "Help",
+    "Close", "Print", "Delete", "Recur", "Options", "E-mail", "Event", "Alert", "Help",
 ];
 
 pub const TABS: [&str; 3] = ["Alerts", "To Do", "Events"];
 
-pub const COLUMNS: [&str; 4] = ["Date", "Entries", "Alert For", "Alert Condition"];
+/// The grid's three headings: the captured header reads "Date Emailed",
+/// "Alert For", "Alert Condition". There is no Entries column.
+pub const COLUMNS: [&str; 3] = ["Date Emailed", "Alert For", "Alert Condition"];
 
 pub const FILTER_LINE: &str = "Filtered to display event types of no activities, selected A/R transactions, selected A/P transactions, and paychecks.";
 
@@ -117,7 +111,7 @@ impl ActionItemsWindow {
 
     /// Rows for the chosen tab. Nothing records alerts yet, so every tab is
     /// empty and the window prints no rows.
-    pub fn rows(&self) -> Vec<[String; 4]> {
+    pub fn rows(&self) -> Vec<[String; 3]> {
         Vec::new()
     }
 }
@@ -189,6 +183,18 @@ pub fn draw_action_items(ui: &mut egui::Ui, window: &mut ActionItemsWindow) {
                 }
             }
         });
+}
+
+#[test]
+fn the_toolbar_and_headings_are_the_captured_ones() {
+    // Capture p-34, read row by row: Recur (not Recalculate), and Alert
+    // before Help with Event ahead of it.
+    assert_eq!(
+        TOOLBAR,
+        ["Close", "Print", "Delete", "Recur", "Options", "E-mail", "Event", "Alert", "Help"]
+    );
+    assert_eq!(COLUMNS, ["Date Emailed", "Alert For", "Alert Condition"]);
+    assert_eq!(TABS, ["Alerts", "To Do", "Events"]);
 }
 
 #[cfg(test)]

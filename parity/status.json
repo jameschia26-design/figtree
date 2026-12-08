@@ -2708,7 +2708,7 @@
   "status": "built"
  },
  "screen:action-items": {
-  "notes": "the shell draws this screen under its captured name (\"Action Items\") and its tests hold the layout",
+  "notes": "crates/figtree-app/src/action_items.rs from capture p-34. Read against the capture this cycle: its toolbar is Close, Print, Delete, Recur, Options, E-mail, Event, Alert, Help \u2014 the window had carried Recalculate and had Event and Alert the wrong way round \u2014 and its grid has three headings, Date Emailed / Alert For / Alert Condition, where the window had drawn four with an invented Entries column. Both corrected and held by a test; the grid stays empty because no alerts are recorded yet",
   "status": "built"
  },
  "screen:business-status": {
