@@ -115,6 +115,14 @@ pub struct SettlementForm {
     pub zip: String,
     pub country: String,
     pub prepayment: bool,
+    /// The receipt window's own head: the deposit ticket's number, the receipt
+    /// number, how the money came in, and the sales rep and tax under the grid
+    /// (capture p-205).
+    pub deposit_ticket_id: String,
+    pub receipt_number: String,
+    pub payment_method: String,
+    pub sales_rep: String,
+    pub sales_tax: String,
     pub close_requested: bool,
     pub list_requested: bool,
     /// The toolbar's Print opens Print Forms (capture p-575).
@@ -153,6 +161,11 @@ impl SettlementForm {
             zip: String::new(),
             country: String::new(),
             prepayment: false,
+            deposit_ticket_id: String::new(),
+            receipt_number: String::new(),
+            payment_method: "Check".to_string(),
+            sales_rep: String::new(),
+            sales_tax: "0.00".to_string(),
             close_requested: false,
             list_requested: false,
             print_requested: false,
@@ -260,6 +273,233 @@ pub fn amount_in_words(cents: Cents) -> String {
     format!("{} and {:02}/100", words.join(" "), fraction)
 }
 
+/// The Receipts window's own layout (capture p-205): the customer's ticket block
+/// on the left, the reference and payment method in the middle, the cash account
+/// on the right, then the two apply tabs, the revenue grid and its foot.
+fn draw_receipt_body(ui: &mut egui::Ui, form: &mut SettlementForm) {
+    ui.horizontal_top(|ui| {
+        ui.vertical(|ui| {
+            ui.horizontal(|ui| {
+                ui.label("Deposit ticket ID:");
+                ui.add(
+                    egui::TextEdit::singleline(&mut form.deposit_ticket_id).desired_width(110.0),
+                );
+            });
+            ui.horizontal(|ui| {
+                ui.label("Customer ID");
+                egui::ComboBox::from_id_salt("receipt-party")
+                    .width(150.0)
+                    .selected_text(form.party.clone())
+                    .show_ui(ui, |ui| {
+                        let name = form.party.clone();
+                        let _ = ui.selectable_label(true, name);
+                    });
+                let _ = ui.small_button("..");
+            });
+            egui::Frame::group(ui.style()).show(ui, |ui| {
+                ui.add(
+                    egui::TextEdit::singleline(&mut form.payee_name)
+                        .hint_text("Name")
+                        .desired_width(230.0),
+                );
+                for (hint, field) in [
+                    ("Address Line 1", &mut form.address_1),
+                    ("Address Line 2", &mut form.address_2),
+                ] {
+                    ui.add(
+                        egui::TextEdit::singleline(field)
+                            .hint_text(hint)
+                            .desired_width(230.0),
+                    );
+                }
+                ui.horizontal(|ui| {
+                    ui.add(
+                        egui::TextEdit::singleline(&mut form.city)
+                            .hint_text("City")
+                            .desired_width(90.0),
+                    );
+                    ui.add(
+                        egui::TextEdit::singleline(&mut form.state)
+                            .hint_text("St")
+                            .desired_width(30.0),
+                    );
+                    ui.add(
+                        egui::TextEdit::singleline(&mut form.zip)
+                            .hint_text("Zip")
+                            .desired_width(60.0),
+                    );
+                });
+                ui.add(
+                    egui::TextEdit::singleline(&mut form.country)
+                        .hint_text("Country")
+                        .desired_width(230.0),
+                );
+            });
+        });
+        ui.vertical(|ui| {
+            for (label, field, width) in [
+                ("Reference:", &mut form.reference, 130.0),
+                ("Receipt number:", &mut form.receipt_number, 130.0),
+                ("Date:", &mut form.date, 110.0),
+            ] {
+                ui.horizontal(|ui| {
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        ui.add(egui::TextEdit::singleline(field).desired_width(width));
+                        ui.label(label);
+                    });
+                });
+            }
+            ui.horizontal(|ui| {
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    ui.label(
+                        egui::RichText::new(
+                            Cents::from_str_amount(form.amount.trim())
+                                .unwrap_or(Cents::ZERO)
+                                .display(),
+                        )
+                        .strong(),
+                    );
+                    ui.label("Receipt amount:");
+                });
+            });
+            ui.horizontal(|ui| {
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    egui::ComboBox::from_id_salt("receipt-method")
+                        .width(120.0)
+                        .selected_text(form.payment_method.clone())
+                        .show_ui(ui, |ui| {
+                            for name in ["Check", "Cash", "Credit card"] {
+                                if ui.selectable_label(false, name).clicked() {
+                                    form.payment_method = name.to_string();
+                                }
+                            }
+                        });
+                    ui.label("Payment method:");
+                });
+            });
+            ui.horizontal(|ui| {
+                ui.add_enabled_ui(false, |ui| {
+                    let mut ticked = false;
+                    let _ = ui.checkbox(&mut ticked, "Use credit card swipe");
+                    let _ = ui.button("Process Credit Card");
+                });
+            });
+        });
+        ui.vertical(|ui| {
+            egui::Frame::group(ui.style()).show(ui, |ui| {
+                ui.set_min_width(160.0);
+                ui.horizontal(|ui| {
+                    ui.label("Cash account");
+                    egui::ComboBox::from_id_salt("receipt-cash-account")
+                        .width(120.0)
+                        .selected_text(form.cash_account.clone())
+                        .show_ui(ui, |ui| {
+                            let name = form.cash_account.clone();
+                            let _ = ui.selectable_label(true, name);
+                        });
+                });
+                ui.add_space(40.0);
+                ui.label("Cash account balance");
+                ui.label("Uncalculated");
+            });
+        });
+    });
+    ui.separator();
+    let applied = Cents::from_str_amount(form.amount.trim()).unwrap_or(Cents::ZERO);
+    ui.horizontal(|ui| {
+        ui.selectable_value(
+            &mut form.apply_tab,
+            ApplyTab::Invoices,
+            format!("Apply to Invoices: {}", applied.display()),
+        );
+        ui.selectable_value(
+            &mut form.apply_tab,
+            ApplyTab::Expenses,
+            "Apply to Revenues: 0.00".to_string(),
+        );
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.checkbox(&mut form.prepayment, "Prepayment");
+        });
+    });
+    if form.apply_tab == ApplyTab::Invoices {
+        egui::Grid::new("receipt-open")
+            .num_columns(7)
+            .striped(true)
+            .show(ui, |ui| {
+                for heading in [
+                    "Invoice",
+                    "Date Due",
+                    "Amount Due",
+                    "Description",
+                    "Discount",
+                    "Amount Paid",
+                    "Pay",
+                ] {
+                    ui.strong(heading);
+                }
+                ui.end_row();
+                for document in &form.open {
+                    ui.label(document.number.clone());
+                    ui.label(document.due.clone());
+                    ui.label(document.outstanding.display());
+                    ui.label(String::new());
+                    ui.label(String::new());
+                    ui.label(document.outstanding.display());
+                    ui.label("");
+                    ui.end_row();
+                }
+            });
+    } else {
+        // The revenues grid carries the item and its price (capture p-205).
+        egui::Grid::new("receipt-revenues")
+            .num_columns(7)
+            .striped(true)
+            .show(ui, |ui| {
+                for heading in [
+                    "Quantity",
+                    "Item",
+                    "Description",
+                    "Unit Price",
+                    "Tax",
+                    "Amount",
+                    "Job",
+                ] {
+                    ui.strong(heading);
+                }
+                ui.end_row();
+                for _ in 1..=3 {
+                    for _ in 0..7 {
+                        let mut blank = String::new();
+                        ui.add(egui::TextEdit::singleline(&mut blank).desired_width(60.0));
+                    }
+                    ui.end_row();
+                }
+            });
+    }
+    ui.horizontal(|ui| {
+        ui.label("Sales rep:");
+        ui.add(egui::TextEdit::singleline(&mut form.sales_rep).desired_width(110.0));
+        let _ = ui.small_button("Q");
+        // The foot's right side carries the tax rate and its amount
+        // (capture p-205).
+        // Two labels share the words "Sales tax": the tax code's box and the
+        // amount it works out to (capture p-205).
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.label(form.sales_tax.clone());
+            ui.label("Sales tax:");
+            ui.add(
+                egui::TextEdit::singleline(&mut form.sales_tax)
+                    .desired_width(90.0)
+                    .id(egui::Id::new("receipt-sales-tax-code")),
+            );
+            ui.label("Sales tax:");
+        });
+    });
+    if let Some(error) = &form.error {
+        ui.colored_label(egui::Color32::from_rgb(0x9b, 0x1c, 0x1c), error.clone());
+    }
+}
+
 pub fn draw_settlement(ui: &mut egui::Ui, form: &mut SettlementForm) {
     ui.horizontal(|ui| {
         for caption in TOOLBAR {
@@ -284,6 +524,10 @@ pub fn draw_settlement(ui: &mut egui::Ui, form: &mut SettlementForm) {
             }
         }
     });
+    if form.kind == Kind::Receipt {
+        draw_receipt_body(ui, form);
+        return;
+    }
     egui::Grid::new("settlement-head")
         .num_columns(2)
         .show(ui, |ui| {

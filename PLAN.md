@@ -270,6 +270,14 @@ toolbar drawn as a column and now draw one row; a time ticket's body scrolls.
 Every window keeps a minimum width, so a long field label no longer clips its
 text. The render set is 43 screens.
 
+**Receipts (2026-12-08, later):** the Receipts window now has its own layout
+from capture p-205 rather than the Payments form: the deposit ticket ID and
+customer block on the left, Reference, Receipt number, Date, Receipt amount and
+Payment method in the middle, the cash account and its uncalculated balance in a
+frame on the right, the two apply tabs with Prepayment beside them, the revenue
+grid's own seven headings, and the sales rep and sales tax foot. Payments keeps
+its check layout.
+
 **Menu wiring (2026-12-08, later):** a new test walks every leaf of the
 extracted menu tree (127 leaves), opens it and fails if the status bar answers
 "not wired to a window yet". It found two real holes and one class of them:

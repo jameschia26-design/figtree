@@ -1369,6 +1369,11 @@ impl Shell {
             if matches!(&w.body, Body::ColumnsEditor(_)) {
                 window = window.fixed_size(egui::vec2(620.0, 520.0));
             }
+            if matches!(&w.body, Body::Settlement(_)) {
+                // Receipts and Payments stack three column blocks across the
+                // window (capture p-205).
+                window = window.fixed_size(egui::vec2(760.0, 540.0));
+            }
             if matches!(&w.body, Body::Orders(_)) {
                 // The quote, order and proposal windows are wide enough for the
                 // grid and the totals beside it (capture p-211).

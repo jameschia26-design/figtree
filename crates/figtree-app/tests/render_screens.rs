@@ -88,6 +88,15 @@ fn render_every_screen() {
         } else {
             shell.open_screen_for_test(label);
         }
+        if name == "receipts" || name == "payments" {
+            // Both ask which cash account first; the capture is the window that
+            // opens after the answer (capture p-205).
+            shell.choose_cash_account_for_test("1010");
+            let mut harness = egui_kittest::Harness::builder()
+                .with_size(egui::vec2(1024.0, 768.0))
+                .build_ui(|ui| shell.ui(ui.ctx()));
+            harness.run();
+        }
         if name == "reports" {
             let mut columns = Shell::default();
             columns.open_report_selector(Some("Payroll"));
