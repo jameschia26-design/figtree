@@ -469,30 +469,50 @@ pub fn draw_invoice(ui: &mut egui::Ui, form: &mut InvoiceForm) {
         ui.label("Invoice No.");
         ui.add(egui::TextEdit::singleline(&mut form.number).desired_width(90.0));
     });
+    // The reference keeps Drop ship (and, on a purchase, Waiting on bill) in
+    // the right-hand column (captures p-160 and p-161).
     ui.horizontal(|ui| {
-        ui.label("Terms");
-        ui.add(egui::TextEdit::singleline(&mut form.terms).desired_width(70.0));
-        ui.label("Ship via");
-        ui.add(egui::TextEdit::singleline(&mut form.ship_via).desired_width(90.0));
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.checkbox(&mut form.drop_ship, "Drop ship");
+            if form.kind == Kind::Purchase {
+                ui.checkbox(&mut form.waiting_on_bill, "Waiting on bill");
+            }
+        });
+    });
+    // A purchase prints its own header order: the two customer references,
+    // then Terms, Ship via and the A/P account (capture p-161).
+    ui.horizontal(|ui| {
         if form.kind == Kind::Sales {
+            ui.label("Customer PO");
+            ui.add(egui::TextEdit::singleline(&mut form.customer_po).desired_width(80.0));
+            ui.label("Ship via");
+            ui.add(egui::TextEdit::singleline(&mut form.ship_via).desired_width(90.0));
+            ui.label("Terms");
+            ui.add(egui::TextEdit::singleline(&mut form.terms).desired_width(70.0));
             ui.label("Sales rep");
             ui.add(egui::TextEdit::singleline(&mut form.sales_rep).desired_width(90.0));
         } else {
             ui.label("Customer SO No.");
             ui.add(egui::TextEdit::singleline(&mut form.customer_so).desired_width(80.0));
-            ui.label("Cust. Invoice No.");
+            ui.label("Customer Invoice No.");
             ui.add(egui::TextEdit::singleline(&mut form.customer_invoice).desired_width(80.0));
+            ui.label("Terms");
+            ui.add(egui::TextEdit::singleline(&mut form.terms).desired_width(60.0));
+            ui.label("Ship via");
+            ui.add(egui::TextEdit::singleline(&mut form.ship_via).desired_width(80.0));
             ui.label("A/P account");
             ui.add(egui::TextEdit::singleline(&mut form.ap_account).desired_width(60.0));
-            ui.checkbox(&mut form.waiting_on_bill, "Waiting on bill");
         }
-        ui.checkbox(&mut form.drop_ship, "Drop ship");
     });
     // Bill to sits at the left with Copy beneath it; Ship to is its own boxed
     // block on the right (capture p-160).
     ui.horizontal_top(|ui| {
         ui.vertical(|ui| {
-            ui.label("Bill to:");
+            ui.label(if form.kind == Kind::Sales {
+                "Bill to:"
+            } else {
+                "Remit to:"
+            });
             egui::Frame::group(ui.style()).show(ui, |ui| {
                 ui.add_sized(egui::vec2(270.0, 86.0), egui::Label::new(""));
             });
@@ -528,13 +548,15 @@ pub fn draw_invoice(ui: &mut egui::Ui, form: &mut InvoiceForm) {
             });
         });
     });
-    if form.kind == Kind::Sales {
-        // The banner already prints "Apply to Sales: 0.00"; the reference puts
-        // the sales-order box under it (capture p-160).
-        egui::Frame::group(ui.style()).show(ui, |ui| {
-            ui.label("Apply to Sales Order: 0.00");
+    // The banner already prints "Apply to Sales: 0.00" / "Apply to Purchases:
+    // 0.00"; the reference puts the order box under it (p-160, p-161).
+    egui::Frame::group(ui.style()).show(ui, |ui| {
+        ui.label(if form.kind == Kind::Sales {
+            "Apply to Sales Order: 0.00"
+        } else {
+            "Apply to Purchase Order: 0.00"
         });
-    }
+    });
     ui.separator();
     ui.label(form.kind.banner());
     let columns = form.kind.columns();
@@ -562,22 +584,39 @@ pub fn draw_invoice(ui: &mut egui::Ui, form: &mut InvoiceForm) {
     ui.separator();
     // The reference prints the totals in two columns (capture p-160).
     egui::Grid::new(("invoice-totals", form.kind.caption())).show(ui, |ui| {
-        ui.label("Sales tax:");
-        ui.add(egui::TextEdit::singleline(&mut form.tax).desired_width(70.0));
-        ui.label("");
-        ui.label("");
-        ui.label("");
-        ui.end_row();
-        ui.label("Freight:");
-        ui.add(egui::TextEdit::singleline(&mut form.freight).desired_width(70.0));
-        ui.label("");
-        ui.label("Invoice total");
-        ui.label(form.invoice_total().display());
-        ui.end_row();
-        ui.label("Other applied credits");
+        if form.kind == Kind::Sales {
+            ui.label("Sales tax:");
+            ui.add(egui::TextEdit::singleline(&mut form.tax).desired_width(70.0));
+            ui.label("");
+            ui.label("");
+            ui.label("");
+            ui.end_row();
+            ui.label("Freight:");
+            ui.add(egui::TextEdit::singleline(&mut form.freight).desired_width(70.0));
+            ui.label("");
+            ui.label("Invoice total");
+            ui.label(form.invoice_total().display());
+            ui.end_row();
+        } else {
+            ui.label("");
+            ui.label("");
+            ui.label("");
+            ui.label("Invoice total");
+            ui.label(form.invoice_total().display());
+            ui.end_row();
+        }
+        ui.label(if form.kind == Kind::Sales {
+            "Other applied credits"
+        } else {
+            "Other payments and credits"
+        });
         ui.add(egui::TextEdit::singleline(&mut form.other_credits).desired_width(70.0));
         ui.label("");
-        ui.label("Amount paid at sale");
+        ui.label(if form.kind == Kind::Sales {
+            "Amount paid at sale"
+        } else {
+            "Amount paid at purchase"
+        });
         ui.add(egui::TextEdit::singleline(&mut form.paid).desired_width(70.0));
         ui.end_row();
         ui.label("");
