@@ -174,6 +174,14 @@ pub struct InvoiceForm {
     pub terms: String,
     pub sales_rep: String,
     pub ap_account: String,
+    /// The Ship To box beside the bill-to name (capture p-657).
+    pub ship_to: String,
+    pub ship_address1: String,
+    pub ship_address2: String,
+    pub ship_city: String,
+    pub ship_state: String,
+    pub ship_zip: String,
+    pub ship_country: String,
     pub drop_ship: bool,
     pub waiting_on_bill: bool,
     pub lines: Vec<Line>,
@@ -238,6 +246,13 @@ impl InvoiceForm {
             terms: String::new(),
             sales_rep: String::new(),
             ap_account: "2000".into(),
+            ship_to: String::new(),
+            ship_address1: String::new(),
+            ship_address2: String::new(),
+            ship_city: String::new(),
+            ship_state: String::new(),
+            ship_zip: String::new(),
+            ship_country: String::new(),
             drop_ship: false,
             waiting_on_bill: false,
             lines: vec![Line::default(); 8],
@@ -313,6 +328,14 @@ impl InvoiceForm {
 /// Draws the window in the reference's arrangement: toolbar, party block, the
 /// two header rows, the line grid and the footer totals.
 impl InvoiceForm {
+    /// The Ship To box's Copy button: the bill-to name goes into the ship-to box
+    /// when it is empty (capture p-657 shows the two side by side).
+    pub fn copy_ship_to(&mut self) {
+        if self.ship_to.trim().is_empty() {
+            self.ship_to = self.party.clone();
+        }
+    }
+
     /// The Row menu's Add: one more blank line (capture p-609).
     pub fn add_row(&mut self) {
         self.lines.push(Line::default());
@@ -456,6 +479,35 @@ pub fn draw_invoice(ui: &mut egui::Ui, form: &mut InvoiceForm) {
             ui.checkbox(&mut form.waiting_on_bill, "Waiting on bill");
         }
         ui.checkbox(&mut form.drop_ship, "Drop ship");
+    });
+    ui.group(|ui| {
+        ui.horizontal(|ui| {
+            ui.label("Ship To:");
+            ui.text_edit_singleline(&mut form.ship_to);
+            if ui.button("Copy").clicked() {
+                form.copy_ship_to();
+            }
+        });
+        ui.horizontal(|ui| {
+            ui.label("Address Line 1");
+            ui.text_edit_singleline(&mut form.ship_address1);
+        });
+        ui.horizontal(|ui| {
+            ui.label("Address Line 2");
+            ui.text_edit_singleline(&mut form.ship_address2);
+        });
+        ui.horizontal(|ui| {
+            ui.label("City");
+            ui.add(egui::TextEdit::singleline(&mut form.ship_city).desired_width(120.0));
+            ui.label("St");
+            ui.add(egui::TextEdit::singleline(&mut form.ship_state).desired_width(40.0));
+            ui.label("Zip");
+            ui.add(egui::TextEdit::singleline(&mut form.ship_zip).desired_width(70.0));
+        });
+        ui.horizontal(|ui| {
+            ui.label("Country");
+            ui.text_edit_singleline(&mut form.ship_country);
+        });
     });
     ui.separator();
     ui.label(form.kind.banner());
@@ -699,6 +751,22 @@ mod tests {
         assert_eq!(form.line_total(), Cents::from_cents(100_000));
         assert_eq!(form.invoice_total(), Cents::from_cents(107_000));
         assert_eq!(form.net_due(), Cents::from_cents(97_000));
+    }
+
+    #[test]
+    fn the_ship_to_box_starts_blank_and_copies_the_bill_to_name() {
+        let mut form = InvoiceForm::new(Kind::Sales);
+        assert!(form.ship_to.is_empty());
+        assert!(form.ship_address1.is_empty());
+        form.party = "SYN-C1".into();
+        form.copy_ship_to();
+        assert_eq!(form.ship_to, "SYN-C1");
+        form.ship_to = "Warehouse".into();
+        form.copy_ship_to();
+        assert_eq!(
+            form.ship_to, "Warehouse",
+            "a typed ship-to is never overwritten"
+        );
     }
 
     #[test]
