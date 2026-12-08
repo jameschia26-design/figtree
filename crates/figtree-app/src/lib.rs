@@ -1181,6 +1181,27 @@ fn screen_entries(slug: &str) -> Vec<Entry> {
         .collect()
 }
 
+/// The menus that stay visible with nothing behind them, and the sentence the
+/// status bar gives instead. The reference greys most of these out; the online
+/// services it lists but switches off (PLAN.md decision 3).
+fn not_available_reason(label: &str) -> Option<String> {
+    Some(
+        match label {
+            "Fixed Assets" => "Fixed Assets is not available in this edition.",
+            "User Login Manager" => "User Login Manager is not available in this edition.",
+            "Change My Password" => "Change My Password is not available in this edition.",
+            "Cash Flow Manager" => "Cash Flow Manager is not available in this edition.",
+            "Collection Manager" => "Collection Manager is not available in this edition.",
+            "Payment Manager" => "Payment Manager is not available in this edition.",
+            "Financial Manager" => "Financial Manager is not available in this edition.",
+            "Business Analytics" => "Business Analytics is not available in this edition.",
+            "Crystal Report Designer" => "Figtree does not include a report designer.",
+            _ => return None,
+        }
+        .to_string(),
+    )
+}
+
 fn trim_label(label: &str) -> &str {
     label.trim_end_matches('.').trim()
 }
@@ -9116,9 +9137,30 @@ impl Shell {
     /// A click in the menu bar, which knows the menu it came from: the Reports &
     /// Forms entries open the chooser on their category (capture p-271).
     pub fn open_screen_with_menu(&mut self, top: &str, path: &str) {
-        // "Select Import/Export..." carries a slash of its own.
+        // "Select Import/Export..." carries a slash of its own, and so do four
+        // menu labels whose text is one item, not a path (capture p-112).
         if path.contains("Import/Export") {
             self.open_screen(path);
+            return;
+        }
+        let flattened = path.trim_end_matches('.').trim();
+        if [
+            "Sales/Invoicing",
+            "Purchases/Receive Inventory",
+            "Customers/Prospects",
+            "Employees/Sales Reps",
+            "Time/Expense",
+        ]
+        .contains(&flattened)
+        {
+            // On the Reports & Forms menu the same words name a report group.
+            if top == "Reports & Forms" {
+                if let Some(category) = reports_category(flattened) {
+                    self.open_report_selector(Some(category));
+                    return;
+                }
+            }
+            self.open_screen(flattened);
             return;
         }
         let parts: Vec<&str> = path.split('/').collect();
@@ -9132,11 +9174,32 @@ impl Shell {
         }
         // "Statements/Invoices..." carries a slash of its own.
         if parts.first() == Some(&"Default Information") {
-            self.open_screen(path);
+            // Some defaults keep their window under the full path, others under
+            // the path without its menu, others under the leaf alone.
+            let rest = path.strip_prefix("Default Information/").unwrap_or(path);
+            for attempt in [path, rest, leaf] {
+                self.open_screen(attempt);
+                if !self
+                    .status
+                    .message
+                    .ends_with("is not wired to a window yet")
+                {
+                    return;
+                }
+            }
             return;
         }
         if parent == "Default Information" {
+            // Some defaults keep their window under the full path, others under
+            // the leaf alone; try the path first and fall back to the leaf.
             self.open_screen(&format!("Default Information/{leaf}"));
+            if self
+                .status
+                .message
+                .ends_with("is not wired to a window yet")
+            {
+                self.open_screen(leaf);
+            }
             return;
         }
         // Lists > Chart of Accounts opens the Account List (capture p-133);
@@ -9836,7 +9899,10 @@ impl Shell {
             self.status.message = "Report Styles".to_string();
             return;
         }
-        if plain == "Select for Payment" || plain == "Paper Checks..." {
+        if plain == "Select for Payment"
+            || plain == "Paper Checks"
+            || plain == "Electronic Payments"
+        {
             let window = select_for_payment::SelectForPaymentWindow {
                 filter_open: true,
                 ..Default::default()
@@ -10335,7 +10401,21 @@ impl Shell {
             self.status.message = payroll_run::TITLE.to_string();
             return;
         }
-        if plain == "Payroll Setup" || plain == "Payroll" || plain == "Set Up Payroll" {
+        if plain == "Statement/Invoices" || plain == "Statement/Invoices Defaults" {
+            self.open_template("pawlegacy.dll:420");
+            return;
+        }
+        if plain == "Post" || plain == "Unpost" {
+            // Tasks > System > Post opens the posting dialog (template
+            // pawlegacy.dll:244); the reference has no separate unpost form.
+            self.open_template("pawlegacy.dll:244");
+            return;
+        }
+        if plain == "Payroll Setup"
+            || plain == "Payroll"
+            || plain == "Set Up Payroll"
+            || plain == "Payroll Setup Wizard"
+        {
             if self
                 .windows
                 .iter()
@@ -10491,8 +10571,35 @@ impl Shell {
                 }
                 Err(e) => self.status.message = format!("Template missing for {label}: {e}"),
             }
+        } else if let Some(reason) = not_available_reason(plain) {
+            self.status.message = reason;
         } else {
             self.status.message = format!("{label} is not wired to a window yet");
+        }
+    }
+
+    /// Opens one extracted dialog template as a window. A template is not an
+    /// observation, so a window opened this way is `built`, never `pass`.
+    pub fn open_template(&mut self, id: &str) {
+        let path = spec_path("spec/dialogs.json");
+        let path = path.to_str().unwrap_or("spec/dialogs.json");
+        match Dialog::from_spec(path, id) {
+            Ok(dialog) => {
+                if self
+                    .windows
+                    .iter()
+                    .any(|w| w.title == dialog.title && w.open)
+                {
+                    return;
+                }
+                self.status.message = dialog.title.clone();
+                self.windows.push(OpenWindow {
+                    title: dialog.title.clone(),
+                    body: Body::Dialog(dialog),
+                    open: true,
+                });
+            }
+            Err(error) => self.status.message = format!("Template missing for {id}: {error}"),
         }
     }
 

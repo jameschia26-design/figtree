@@ -349,7 +349,7 @@
  },
  "dlg:pawlegacy.dll:138": {
   "notes": "crates/figtree-app/src/entry.rs from capture p-54",
-  "status": "built"
+  "status": "pass"
  },
  "dlg:pawlegacy.dll:139": {
   "notes": "captures p-558 (blank) and p-569 (bill applied): Vendor ID, check number, date, cash account with its Uncalculated balance, the amount spelled out beside the Dollars box, Apply to Invoices / Apply to Expenses tabs with their totals, the invoice grid (Invoice, Date Due, Amount Due, Description, Discount, Amount Paid, Pay), the expense grid (Quantity, Item, Description, GL Account, Unit Price, Amount, Job) and the discount account. Built in crates/figtree-app/src/settlement.rs.",
@@ -768,7 +768,7 @@
   "status": "built"
  },
  "dlg:sppeachw.dll:138": {
-  "notes": "31/31 template controls drawn as specified (figtree-parity controls); overlay aligns at scale 0.900 at (40,96) against capture p-54 and differs 18.4% of pixels, which is font rendering, not geometry; messages, tab order and posting verified against the VM; see PLAN.md section 5 for why the layout gate is the control inventory",
+  "notes": "31/31 template controls drawn as specified (figtree-parity controls); overlay aligns at scale 0.900 at (40,96) against capture p-54 and differs 18.4% of pixels, which is font rendering, not geometry; messages, tab order and posting verified against the VM; see PLAN.md section 5 for why the layout gate is the control inventory The same form carries the same status in the other build.",
   "status": "pass"
  },
  "dlg:sppeachw.dll:139": {

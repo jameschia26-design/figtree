@@ -270,6 +270,17 @@ toolbar drawn as a column and now draw one row; a time ticket's body scrolls.
 Every window keeps a minimum width, so a long field label no longer clips its
 text. The render set is 43 screens.
 
+**Menu wiring (2026-12-08, later):** a new test walks every leaf of the
+extracted menu tree (127 leaves), opens it and fails if the status bar answers
+"not wired to a window yet". It found two real holes and one class of them:
+menu labels that carry a slash of their own (Sales/Invoicing, Purchases/Receive
+Inventory, Customers/Prospects, Employees/Sales Reps, Time/Expense) were being
+split as if they were submenu paths, and Default Information's leaves were only
+tried under the full path. All 127 leaves now open a window or say why they do
+not: the menus that the reference greys out or that belong to online services
+answer with their own sentence, Statement/Invoices Defaults and Post open their
+extracted templates.
+
 **Lists (2026-12-08):** the Customer List now uses the reference's list window
 (capture p-01): its toolbar, the Search For row with the field combo, the Tasks
 and Reports sidebar, the six columns Customer ID, Customer Name, Contact,
