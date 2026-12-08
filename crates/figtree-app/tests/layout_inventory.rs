@@ -314,7 +314,7 @@ fn report(id: &str, placed: &Placed) -> Result<(), String> {
 
 /// Windows whose template captions are all drawn today, so the check can fail
 /// the build if one goes missing.
-const VERIFIED: [(&str, &str); 16] = [
+const VERIFIED: [(&str, &str); 19] = [
     ("Company Information", "pawlegacy.dll:80"),
     ("Void Checks", "pawlegacy.dll:147"),
     ("General Ledger Defaults", "pawlegacy.dll:153"),
@@ -331,12 +331,6 @@ const VERIFIED: [(&str, &str); 16] = [
     ("Assemblies", "pawlegacy.dll:863"),
     ("Payroll Entry", "pawlegacy.dll:143"),
     ("Inventory Items", "pawlegacy.dll:176"),
-];
-
-/// Windows where the template names captions Figtree does not draw yet. The
-/// check still runs and prints them, so the list cannot rot silently, but it
-/// does not fail the build while those windows are being rebuilt.
-const PENDING: [(&str, &str); 3] = [
     ("Job Defaults", "pawlegacy.dll:419"),
     ("Payments", "pawlegacy.dll:139"),
     ("Change Accounting Period", "pawlegacy.dll:292"),
@@ -417,19 +411,5 @@ fn dump_sales_invoice_labels() {
     let placed = captions_of("Sales Invoice");
     for (label, _) in &placed {
         eprintln!("LBL {label}");
-    }
-}
-
-#[test]
-fn the_windows_still_being_rebuilt_report_their_missing_captions() {
-    for (screen, id) in PENDING {
-        let placed = captions_of(screen);
-        if placed.is_empty() {
-            eprintln!("{screen} ({id}): nothing drawn");
-            continue;
-        }
-        if let Err(missing) = report(id, &placed) {
-            eprintln!("{screen} ({id}): {missing}");
-        }
     }
 }
