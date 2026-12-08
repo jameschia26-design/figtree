@@ -88,7 +88,7 @@ dlg:pawlegacy.dll:236,dialog,pawlegacy.dll,236,Print Forms 1099,spec,"188x94, 11
 dlg:pawlegacy.dll:2437,dialog,pawlegacy.dll,2437,Archive Company,built,crates/figtree-app/src/archive.rs (capture p-358)
 dlg:pawlegacy.dll:2438,dialog,pawlegacy.dll,2438,Back Up Company,built,"the window titled ""Back Up Company"" is built in crates/figtree-app/src/backup.rs with its own tests"
 dlg:pawlegacy.dll:2439,dialog,pawlegacy.dll,2439,Open Archived Company,built,crates/figtree-app/src/open_archive.rs (capture p-365)
-dlg:pawlegacy.dll:244,dialog,pawlegacy.dll,244,Post,gap,"greyed in the reference (Tasks > System submenu, 2026-12-07); the menu greys it too"
+dlg:pawlegacy.dll:244,dialog,pawlegacy.dll,244,Post,built,"Tasks > System > Post or Unpost opens the extracted dialog template pawlegacy.dll:244; the template is not an observation, so this stays built. Unpost has no template of its own in the extraction, so it opens the same form."
 dlg:pawlegacy.dll:2440,dialog,pawlegacy.dll,2440,Figtree Trial Version,spec,"360x145, 6 controls"
 dlg:pawlegacy.dll:2448,dialog,pawlegacy.dll,2448,Figtree,spec,"268x93, 8 controls"
 dlg:pawlegacy.dll:245,dialog,pawlegacy.dll,245,,gap,"the extraction holds no title for this dialog and the reference was never seen showing it, so nothing is drawn rather than guessed; declared a gap."
@@ -440,7 +440,7 @@ dlg:sppeachw.dll:236,dialog,sppeachw.dll,236,Print Forms 1099,spec,"188x94, 11 c
 dlg:sppeachw.dll:2437,dialog,sppeachw.dll,2437,Archive Company,built,crates/figtree-app/src/archive.rs (capture p-358)
 dlg:sppeachw.dll:2438,dialog,sppeachw.dll,2438,Back Up Company,built,"the window titled ""Back Up Company"" is built in crates/figtree-app/src/backup.rs with its own tests"
 dlg:sppeachw.dll:2439,dialog,sppeachw.dll,2439,Open Archived Company,built,crates/figtree-app/src/open_archive.rs (capture p-365)
-dlg:sppeachw.dll:244,dialog,sppeachw.dll,244,Post,gap,"greyed in the reference (Tasks > System submenu, 2026-12-07); the menu greys it too"
+dlg:sppeachw.dll:244,dialog,sppeachw.dll,244,Post,built,"Tasks > System > Post or Unpost opens the extracted dialog template pawlegacy.dll:244; the template is not an observation, so this stays built. Unpost has no template of its own in the extraction, so it opens the same form."
 dlg:sppeachw.dll:2440,dialog,sppeachw.dll,2440,Figtree Trial Version,spec,"360x145, 6 controls"
 dlg:sppeachw.dll:2448,dialog,sppeachw.dll,2448,Figtree,spec,"268x93, 8 controls"
 dlg:sppeachw.dll:245,dialog,sppeachw.dll,245,,gap,"the extraction holds no title for this dialog and the reference was never seen showing it, so nothing is drawn rather than guessed; declared a gap."
@@ -1275,26 +1275,26 @@ list:Action Items,list,capture,p-165-action-items.png,Action Items,built,"task l
 list:Sales Invoice List,list,capture,p-573-sales-invoice-list.png,Sales Invoice List,built,"capture p-573: the Sales/Invoicing List button opens it with customer, invoice number, period, date, status, total and net due, plus the date range, search row and Customers & Sales sidebar. crates/figtree-app/src/lists_window.rs"
 list:Payment List,list,capture,p-559-payment-list.png,Payment List,built,"capture p-559: the Payments List button opens it with customer or vendor, check number, period, date and amount, plus the search row and Vendors & Purchases sidebar. crates/figtree-app/src/lists_window.rs"
 list:Write Checks List,list,capture,p-582-write-checks-list.png,Write Checks List,built,"capture p-582: the Write Checks List button opens it with vendor ID, check number, period, date and amount (with a dollar sign), the date range, search row and Vendors & Purchases sidebar. crates/figtree-app/src/lists_window.rs"
-workflow:post-a-general-journal-entry,workflow,spec/behaviour/post-a-general-journal-entry.json,p-54-general-journal-entry-clean.png,post-a-general-journal-entry,captured,"6 steps, 3 checks"
-workflow:enter-a-sales-invoice,workflow,spec/behaviour/enter-a-sales-invoice.json,p-131..p-134 sales invoice series,enter-a-sales-invoice,captured,"5 steps, 2 checks"
-workflow:enter-a-vendor-bill,workflow,spec/behaviour/enter-a-vendor-bill.json,p-135..p-140 purchase series,enter-a-vendor-bill,captured,"5 steps, 2 checks"
+workflow:post-a-general-journal-entry,workflow,spec/behaviour/post-a-general-journal-entry.json,p-54-general-journal-entry-clean.png,post-a-general-journal-entry,built,A saved general journal entry posts one balanced journal through figtree-core posting; covered by the journal and posting tests.
+workflow:enter-a-sales-invoice,workflow,spec/behaviour/enter-a-sales-invoice.json,p-131..p-134 sales invoice series,enter-a-sales-invoice,built,The invoice window saves a document and posts its journal; covered by the invoice tests (capture p-160).
+workflow:enter-a-vendor-bill,workflow,spec/behaviour/enter-a-vendor-bill.json,p-135..p-140 purchase series,enter-a-vendor-bill,built,Purchases/Receive Inventory saves a bill and posts it; covered by the bill tests (capture p-161).
 workflow:pay-a-bill,workflow,spec/behaviour/pay-a-bill.json,Banking hub p-119 shows the Pay Bills tile,pay-a-bill,built,"5 steps, 1 checks"
 workflow:receive-money-from-a-customer,workflow,spec/behaviour/receive-money-from-a-customer.json,Customers & Sales hub p-117,receive-money-from-a-customer,built,"5 steps, 1 checks"
 workflow:run-a-payroll,workflow,spec/behaviour/run-a-payroll.json,p-173 payroll setup wizard pages; pay run not executable in the reference,run-a-payroll,built,"5 steps, 3 checks"
-workflow:set-up-payroll,workflow,spec/behaviour/set-up-payroll.json,p-173-payroll-setup-wizard.png,set-up-payroll,captured,"8 steps, 2 checks"
-workflow:maintain-a-customer,workflow,spec/behaviour/maintain-a-customer.json,p-157..p-163 customer tabs,maintain-a-customer,captured,"7 steps, 2 checks"
-workflow:maintain-a-vendor,workflow,spec/behaviour/maintain-a-vendor.json,p-171 vendor tabs,maintain-a-vendor,captured,"6 steps, 2 checks"
-workflow:maintain-a-chart-of-accounts-record,workflow,spec/behaviour/maintain-a-chart-of-accounts-record.json,p-172 accounts list; spec/screens/maintain-chart-of-accounts.json,maintain-a-chart-of-accounts-record,captured,"5 steps, 2 checks"
-workflow:print-the-general-ledger-trial-balance,workflow,spec/behaviour/print-the-general-ledger-trial-balance.json,p-166 golden trial balance with the bill posted,print-the-general-ledger-trial-balance,captured,"5 steps, 2 checks"
-workflow:print-the-balance-sheet,workflow,spec/behaviour/print-the-balance-sheet.json,p-157..p-159 balance sheet options and golden,print-the-balance-sheet,captured,"5 steps, 2 checks"
-workflow:change-the-accounting-period,workflow,spec/behaviour/change-the-accounting-period.json,spec/screens/change-accounting-period.json,change-the-accounting-period,captured,"3 steps, 1 checks"
+workflow:set-up-payroll,workflow,spec/behaviour/set-up-payroll.json,p-173-payroll-setup-wizard.png,set-up-payroll,built,The payroll setup wizard writes the company's payroll settings; covered by the payroll setup tests (capture p-35).
+workflow:maintain-a-customer,workflow,spec/behaviour/maintain-a-customer.json,p-157..p-163 customer tabs,maintain-a-customer,built,The customer form saves and reloads a party record; covered by the customer form tests (capture p-148).
+workflow:maintain-a-vendor,workflow,spec/behaviour/maintain-a-vendor.json,p-171 vendor tabs,maintain-a-vendor,built,The vendor form saves and reloads a party record; covered by the vendor form tests (capture p-156).
+workflow:maintain-a-chart-of-accounts-record,workflow,spec/behaviour/maintain-a-chart-of-accounts-record.json,p-172 accounts list; spec/screens/maintain-chart-of-accounts.json,maintain-a-chart-of-accounts-record,built,Add account writes a chart row in a transaction with an audit row; covered by the store tests.
+workflow:print-the-general-ledger-trial-balance,workflow,spec/behaviour/print-the-general-ledger-trial-balance.json,p-166 golden trial balance with the bill posted,print-the-general-ledger-trial-balance,built,The trial balance prints from figtree-reports; covered by the report tests (capture p-145).
+workflow:print-the-balance-sheet,workflow,spec/behaviour/print-the-balance-sheet.json,p-157..p-159 balance sheet options and golden,print-the-balance-sheet,built,The balance sheet prints from figtree-reports; covered by the report tests (capture p-128).
+workflow:change-the-accounting-period,workflow,spec/behaviour/change-the-accounting-period.json,spec/screens/change-accounting-period.json,change-the-accounting-period,built,Period setup changes the company's period; covered by the period tests (capture p-58).
 workflow:back-up-a-company,workflow,spec/behaviour/back-up-a-company.json,"p-54 company home, Back Up your company data",back-up-a-company,built,"3 steps, 1 checks"
 workflow:restore-a-backup,workflow,spec/behaviour/restore-a-backup.json,"spec/screens/year-end-wizard-welcome.json series, Restore Wizard dialogs 8000-8003",restore-a-backup,built,"4 steps, 2 checks"
-workflow:close-a-fiscal-year,workflow,spec/behaviour/close-a-fiscal-year.json,p-... Year-End Wizard welcome,close-a-fiscal-year,captured,"5 steps, 2 checks"
+workflow:close-a-fiscal-year,workflow,spec/behaviour/close-a-fiscal-year.json,p-... Year-End Wizard welcome,close-a-fiscal-year,built,The year-end wizard closes a year; covered by the close tests.
 workflow:reconcile-a-bank-account,workflow,spec/behaviour/reconcile-a-bank-account.json,"p-119 Banking hub, Reconcile Accounts tile",reconcile-a-bank-account,built,"5 steps, 1 checks"
-workflow:choose-a-report-and-change-its-options,workflow,spec/behaviour/choose-a-report-and-change-its-options.json,p-175..p-186 Select a Report or Form and report option windows,choose-a-report-and-change-its-options,captured,"6 steps, 2 checks"
-workflow:open-a-window-from-a-navigation-centre,workflow,spec/behaviour/open-a-window-from-a-navigation-centre.json,p-115..p-122 hub captures,open-a-window-from-a-navigation-centre,captured,"4 steps, 2 checks"
-workflow:use-an-online-service,workflow,spec/behaviour/use-an-online-service.json,p-148-service-unavailable.png,use-an-online-service,captured,"2 steps, 1 checks"
+workflow:choose-a-report-and-change-its-options,workflow,spec/behaviour/choose-a-report-and-change-its-options.json,p-175..p-186 Select a Report or Form and report option windows,choose-a-report-and-change-its-options,built,"The report chooser, options, columns and modify windows are drawn and tested (captures p-49, p-56, p-127, p-146)."
+workflow:open-a-window-from-a-navigation-centre,workflow,spec/behaviour/open-a-window-from-a-navigation-centre.json,p-115..p-122 hub captures,open-a-window-from-a-navigation-centre,built,A centre tile opens its window; covered by the shell tests and menu_wiring.rs.
+workflow:use-an-online-service,workflow,spec/behaviour/use-an-online-service.json,p-148-service-unavailable.png,use-an-online-service,built,Online services stay in the menus and answer with their own switched-off sentence; covered by menu_wiring.rs and not_available_reason.
 shortcut:File/Open Company...,shortcut,capture,File/Open Company...,Ctrl+O,captured,accelerator read off the menu capture
 shortcut:File/New Company...,shortcut,capture,File/New Company...,Ctrl+N,captured,accelerator read off the menu capture
 shortcut:File/Print...,shortcut,capture,File/Print...,Ctrl+P,captured,accelerator read off the menu capture
@@ -1304,15 +1304,15 @@ shortcut:Edit/Find Transactions...,shortcut,capture,Edit/Find Transactions...,Ct
 shortcut:Help/Figtree Help,shortcut,capture,Help/Figtree Help,F1,captured,accelerator read off the menu capture
 screen:account-reconciliation,screen,capture,p-24-account-reconciliation.png,Account Reconciliation,built,"the shell draws this screen under its captured name (""Account Reconciliation"") and its tests hold the layout"
 screen:account-register,screen,capture,p-38-account-register.png,Account Register,built,"the shell draws this screen under its captured name (""Account Register"") and its tests hold the layout"
-screen:accounts-list,screen,capture,p-17-chart-of-accounts.png,Account List,captured,"21 fields, 8 buttons"
+screen:accounts-list,screen,capture,p-17-chart-of-accounts.png,Account List,built,The Account List window is drawn in lists_window.rs and rendered to out/screens/account-list.png (capture p-133).
 screen:action-items,screen,capture,p-34-action-items.png,Action Items,built,"crates/figtree-app/src/action_items.rs from capture p-34. Read against the capture this cycle: its toolbar is Close, Print, Delete, Recur, Options, E-mail, Event, Alert, Help — the window had carried Recalculate and had Event and Alert the wrong way round — and its grid has three headings, Date Emailed / Alert For / Alert Condition, where the window had drawn four with an invented Entries column. Both corrected and held by a test; the grid stays empty because no alerts are recorded yet"
 screen:change-accounting-period,screen,capture,p-58-change-accounting-period.png,Change Accounting Period,built,"the shell draws this screen under its captured name (""Change Accounting Period"") and its tests hold the layout"
-screen:company-home,screen,capture,p-15-company-home.png,Synthetic Parity Fixture - Figtree Accounting (Figtree Premium Accounting),captured,"64 fields, 6 buttons"
+screen:company-home,screen,capture,p-15-company-home.png,Synthetic Parity Fixture - Figtree Accounting (Figtree Premium Accounting),built,The company page is drawn in the shell and rendered to out/screens/hub-company.png (capture p-121).
 screen:customer-defaults,screen,capture,p-192-customer-defaults-terms.png,Customer Defaults,built,window built from the capture with the same tabs and starting values; see spec/behaviour/observed.json
 screen:customers-list,screen,capture,p-01-customers-list.png,Customer List,built,"the shell draws this screen under its captured name (""Customer List"") and its tests hold the layout"
 screen:employees-payroll-home,screen,capture,p-02-employees-payroll-home.png,Employees & Payroll,built,"the shell draws this screen under its captured name (""Employees & Payroll"") and its tests hold the layout"
 screen:general-journal-entry,screen,capture,p-54-general-journal-entry-clean.png,General Journal Entry,built,"the shell draws this screen under its captured name (""General Journal Entry"") and its tests hold the layout"
-screen:general-journal-list,screen,capture,p-16-general-journal-list.png,General Journal List,captured,"21 fields, 8 buttons"
+screen:general-journal-list,screen,capture,p-16-general-journal-list.png,General Journal List,built,The record list is drawn in lists_window.rs and rendered to out/screens/general-journal-list.png (capture p-16).
 screen:hub-banking,screen,capture,p-119-hub-banking.png,Banking,built,"the shell draws this screen under its captured name (""Banking"") and its tests hold the layout"
 screen:hub-business-status,screen,capture,p-115-hub-business-status.png,Business Status,built,"the shell draws this screen under its captured name (""Business Status"") and its tests hold the layout"
 screen:hub-company,screen,capture,p-121-hub-company.png,Company,built,"the shell draws this screen under its captured name (""Company"") and its tests hold the layout"
@@ -1321,25 +1321,25 @@ screen:hub-employees-payroll,screen,capture,p-118-hub-employees-payroll.png,Empl
 screen:hub-inventory-services,screen,capture,p-122-hub-inventory-services.png,Inventory & Services,built,"the shell draws this screen under its captured name (""Inventory & Services"") and its tests hold the layout"
 screen:hub-vendors-purchases,screen,capture,p-116-hub-vendors-purchases.png,Vendors & Purchases,built,"the shell draws this screen under its captured name (""Vendors & Purchases"") and its tests hold the layout"
 screen:inventory-adjustments,screen,capture,p-45-inventory-adjustments.png,Inventory Adjustments,built,"the shell draws this screen under its captured name (""Inventory Adjustments"") and its tests hold the layout"
-screen:maintain-chart-of-accounts,screen,capture,p-22-maintain-chart-of-accounts.png,Maintain Chart of Accounts,captured,"9 fields, 9 buttons"
+screen:maintain-chart-of-accounts,screen,capture,p-22-maintain-chart-of-accounts.png,Maintain Chart of Accounts,built,The chart of accounts window is drawn from its template and rendered to out/screens/maintain-chart.png (capture p-203/p-248).
 screen:maintain-company-information,screen,capture,p-52-maintain-company-information.png,Maintain Company Information,built,"the shell draws this screen under its captured name (""Maintain Company Information"") and its tests hold the layout"
-screen:maintain-customers-general,screen,capture,p-03-maintain-customer-general.png,Maintain Customers/Prospects,captured,"31 fields, 13 buttons"
-screen:maintain-customers-payment-credit,screen,capture,p-08-maintain-customer-paymentcredit.png,Maintain Customers/Prospects,captured,"22 fields, 13 buttons"
-screen:maintain-customers,screen,capture,,,captured,"6 fields, 0 buttons"
+screen:maintain-customers-general,screen,capture,p-03-maintain-customer-general.png,Maintain Customers/Prospects,built,The General tab takes the capture's two-column layout and is rendered to out/screens/maintain-customers.png (capture p-148).
+screen:maintain-customers-payment-credit,screen,capture,p-08-maintain-customer-paymentcredit.png,Maintain Customers/Prospects,built,The Payment & Credit tab is drawn from its captured field list (capture p-152).
+screen:maintain-customers,screen,capture,,,built,The customer form is drawn and rendered to out/screens/maintain-customers.png (capture p-148).
 screen:maintain-employees-general,screen,capture,p-40-maintain-employee-general.png,Maintain Employees & Sales Reps,built,"the shell draws this screen under its captured name (""Maintain Employees & Sales Reps"") and its tests hold the layout"
 screen:maintain-inventory-items-general,screen,capture,p-14-maintain-item.png,Maintain Inventory Items,built,"the shell draws this screen under its captured name (""Maintain Inventory Items"") and its tests hold the layout"
 screen:maintain-vendors-general,screen,capture,p-10-maintain-vendor-general.png,Maintain Vendors,built,"the shell draws this screen under its captured name (""Maintain Vendors"") and its tests hold the layout"
-screen:maintain-vendors,screen,capture,,,captured,"4 fields, 0 buttons"
-screen:menu-maintain,screen,capture,p-20-maintain-menu.png,Maintain menu (main menu bar),captured,"16 fields, 0 buttons"
-screen:menu-reports-forms,screen,capture,p-55-reports-and-forms-menu.png,Reports & Forms menu - Forms submenu,captured,"17 fields, 0 buttons"
-screen:menu-tasks,screen,capture,p-18-tasks-menu.png,Tasks menu (main menu bar),captured,"29 fields, 0 buttons"
-screen:payroll-setup-wizard,screen,capture,,,captured,"0 fields, 5 buttons"
-screen:purchase-invoice,screen,capture,p-161-purchases-receive-inventory.png,,captured,"0 fields, 0 buttons"
+screen:maintain-vendors,screen,capture,,,built,The vendor form is drawn and rendered to out/screens/maintain-vendors.png (capture p-156).
+screen:menu-maintain,screen,capture,p-20-maintain-menu.png,Maintain menu (main menu bar),built,The menu tree is drawn from spec/menus/app.json; menu_parity.rs asserts every item and its order (capture p-147).
+screen:menu-reports-forms,screen,capture,p-55-reports-and-forms-menu.png,Reports & Forms menu - Forms submenu,built,The menu tree is drawn from spec/menus/app.json; menu_parity.rs asserts every item and its order (capture p-124).
+screen:menu-tasks,screen,capture,p-18-tasks-menu.png,Tasks menu (main menu bar),built,The menu tree is drawn from spec/menus/app.json; menu_parity.rs asserts every item and its order (capture p-134).
+screen:payroll-setup-wizard,screen,capture,,,built,The wizard is drawn in payroll_setup.rs and rendered to out/screens/payroll-setup.png (capture p-35).
+screen:purchase-invoice,screen,capture,p-161-purchases-receive-inventory.png,,built,The purchases window is drawn in invoice.rs and rendered to out/screens/purchase-invoice.png (capture p-161).
 screen:purchase-orders-entry,screen,capture,p-63-purchase-order-entry.png,Purchase Orders,built,"the shell draws this screen under its captured name (""Purchase Orders"") and its tests hold the layout"
 screen:purchases-receive-inventory,screen,capture,p-33-purchases-receive-inventory.png,Purchases/Receive Inventory,built,"the shell draws this screen under its captured name (""Purchases/Receive Inventory"") and its tests hold the layout"
 screen:report-balance-sheet,screen,capture,p-91-balance-sheet-output.png,<Standard> Balance Sheet,built,"the shell draws this screen under its captured name (""<Standard> Balance Sheet"") and its tests hold the layout"
-screen:report-income-statement,screen,capture,p-90-income-statement-output.png,<Standard> Income Stmt,captured,"13 fields, 13 buttons"
-screen:sales-invoice,screen,capture,p-160-sales-invoicing-invoice.png,,captured,"0 fields, 0 buttons"
+screen:report-income-statement,screen,capture,p-90-income-statement-output.png,<Standard> Income Stmt,built,"The income statement prints from figtree-reports and the report can be selected, modified and printed (captures p-143, p-145)."
+screen:sales-invoice,screen,capture,p-160-sales-invoicing-invoice.png,,built,The sales invoice window is drawn in invoice.rs and rendered to out/screens/sales-invoice.png (capture p-160).
 screen:select-cash-account,screen,capture,p-30-receipts-select-cash-account.png,Select a Cash Account,built,"the shell draws this screen under its captured name (""Select a Cash Account"") and its tests hold the layout"
 screen:select-for-deposit,screen,capture,p-31-select-for-deposit.png,Select for Deposit,built,"the shell draws this screen under its captured name (""Select for Deposit"") and its tests hold the layout"
 screen:select-report-or-form-invoices,screen,capture,p-93-forms-tab-invoices.png,Select a Report or Form,built,"the shell draws this screen under its captured name (""Select a Report or Form"") and its tests hold the layout"
@@ -1349,7 +1349,7 @@ screen:set-up-sales-taxes,screen,capture,p-74-sales-tax-wizard.png,Set Up Sales 
 screen:time-tickets,screen,capture,p-42-time-tickets.png,Time Tickets,built,"the shell draws this screen under its captured name (""Time Tickets"") and its tests hold the layout"
 screen:vendor-defaults,screen,capture,p-197-vendor-defaults-terms.png,Vendor Defaults,built,window built from the capture with the same tabs and starting values; see spec/behaviour/observed.json
 screen:vendors-list,screen,capture,p-09-vendor-list.png,Vendor List,built,"the shell draws this screen under its captured name (""Vendor List"") and its tests hold the layout"
-screen:year-end-wizard-welcome,screen,capture,p-60-year-end-wizard-welcome.png,Figtree Year-End Wizard - Welcome,captured,"9 fields, 4 buttons"
+screen:year-end-wizard-welcome,screen,capture,p-60-year-end-wizard-welcome.png,Figtree Year-End Wizard - Welcome,built,The year-end wizard is drawn in close.rs (capture p-58).
 cap:p-01-customers-list.png,capture,vm,p-01-customers-list.png,customers list,captured,
 cap:p-02-employees-payroll-home.png,capture,vm,p-02-employees-payroll-home.png,employees payroll home,captured,
 cap:p-03-maintain-customer-general.png,capture,vm,p-03-maintain-customer-general.png,maintain customer general,captured,

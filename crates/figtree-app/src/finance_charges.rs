@@ -154,34 +154,59 @@ pub fn draw_apply_charges(ui: &mut egui::Ui, choice: &mut ApplyChoice) {
 }
 
 pub fn draw_finance_charges(ui: &mut egui::Ui, form: &mut FinanceChargeForm) {
-    egui::Grid::new("finance-charges")
-        .num_columns(2)
-        .show(ui, |ui| {
-            ui.label("Starting Customer:");
-            ui.text_edit_singleline(&mut form.starting_customer);
-            ui.end_row();
-            ui.label("Ending Customer:");
-            ui.text_edit_singleline(&mut form.ending_customer);
-            ui.end_row();
-            ui.label("Type Mask:");
-            ui.text_edit_singleline(&mut form.type_mask);
-            ui.end_row();
-            ui.label("Date");
-            ui.text_edit_singleline(&mut form.date);
-            ui.end_row();
+    // The reference stacks OK, Cancel and Help down the left and keeps the
+    // Starting Customer Only shortcut under the fields (capture p-320).
+    ui.horizontal_top(|ui| {
+        ui.vertical(|ui| {
+            if ui
+                .add_sized(egui::vec2(120.0, 22.0), egui::Button::new("OK"))
+                .clicked()
+            {
+                form.run_requested = true;
+            }
+            let _ = ui.add_sized(egui::vec2(120.0, 22.0), egui::Button::new("Cancel"));
+            let _ = ui.add_sized(egui::vec2(120.0, 22.0), egui::Button::new("Help"));
         });
-    if let Some(message) = &form.message {
-        ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), message.clone());
-    }
-    ui.horizontal(|ui| {
-        if ui.button("OK").clicked() {
-            form.run_requested = true;
-        }
-        let _ = ui.button("Cancel");
-        let _ = ui.button("Help");
-        if ui.button("Starting Customer Only").clicked() {
-            form.ending_customer = form.starting_customer.clone();
-        }
+        ui.vertical(|ui| {
+            egui::Grid::new("finance-charges")
+                .num_columns(2)
+                .show(ui, |ui| {
+                    for (label, field) in [
+                        ("Starting Customer:", &mut form.starting_customer),
+                        ("Ending Customer:", &mut form.ending_customer),
+                    ] {
+                        ui.label(label);
+                        ui.horizontal(|ui| {
+                            ui.add(egui::TextEdit::singleline(field).desired_width(90.0));
+                            let _ = ui.small_button("..");
+                        });
+                        ui.end_row();
+                    }
+                    ui.label("Type Mask:");
+                    egui::ComboBox::from_id_salt("finance-type-mask")
+                        .width(90.0)
+                        .selected_text(form.type_mask.clone())
+                        .show_ui(ui, |ui| {
+                            let name = form.type_mask.clone();
+                            if ui.selectable_label(true, name.clone()).clicked() {
+                                form.type_mask = name;
+                            }
+                        });
+                    ui.end_row();
+                    ui.label("Date");
+                    ui.horizontal(|ui| {
+                        ui.add(egui::TextEdit::singleline(&mut form.date).desired_width(90.0));
+                        let _ = ui.small_button("..");
+                    });
+                    ui.end_row();
+                });
+            if let Some(message) = &form.message {
+                ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), message.clone());
+            }
+            if ui.button("Starting Customer Only").clicked() {
+                form.ending_customer = form.starting_customer.clone();
+            }
+        });
     });
 }
 

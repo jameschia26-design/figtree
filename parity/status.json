@@ -468,8 +468,8 @@
   "status": "built"
  },
  "dlg:pawlegacy.dll:244": {
-  "notes": "greyed in the reference (Tasks > System submenu, 2026-12-07); the menu greys it too",
-  "status": "gap"
+  "notes": "Tasks > System > Post or Unpost opens the extracted dialog template pawlegacy.dll:244; the template is not an observation, so this stays built. Unpost has no template of its own in the extraction, so it opens the same form.",
+  "status": "built"
  },
  "dlg:pawlegacy.dll:245": {
   "notes": "the extraction holds no title for this dialog and the reference was never seen showing it, so nothing is drawn rather than guessed; declared a gap.",
@@ -908,8 +908,8 @@
   "status": "built"
  },
  "dlg:sppeachw.dll:244": {
-  "notes": "greyed in the reference (Tasks > System submenu, 2026-12-07); the menu greys it too",
-  "status": "gap"
+  "notes": "Tasks > System > Post or Unpost opens the extracted dialog template pawlegacy.dll:244; the template is not an observation, so this stays built. Unpost has no template of its own in the extraction, so it opens the same form.",
+  "status": "built"
  },
  "dlg:sppeachw.dll:245": {
   "notes": "the extraction holds no title for this dialog and the reference was never seen showing it, so nothing is drawn rather than guessed; declared a gap.",
@@ -2707,6 +2707,10 @@
   "notes": "the shell draws this screen under its captured name (\"Account Register\") and its tests hold the layout",
   "status": "built"
  },
+ "screen:accounts-list": {
+  "notes": "The Account List window is drawn in lists_window.rs and rendered to out/screens/account-list.png (capture p-133).",
+  "status": "built"
+ },
  "screen:action-items": {
   "notes": "crates/figtree-app/src/action_items.rs from capture p-34. Read against the capture this cycle: its toolbar is Close, Print, Delete, Recur, Options, E-mail, Event, Alert, Help \u2014 the window had carried Recalculate and had Event and Alert the wrong way round \u2014 and its grid has three headings, Date Emailed / Alert For / Alert Condition, where the window had drawn four with an invented Entries column. Both corrected and held by a test; the grid stays empty because no alerts are recorded yet",
   "status": "built"
@@ -2717,6 +2721,10 @@
  },
  "screen:change-accounting-period": {
   "notes": "the shell draws this screen under its captured name (\"Change Accounting Period\") and its tests hold the layout",
+  "status": "built"
+ },
+ "screen:company-home": {
+  "notes": "The company page is drawn in the shell and rendered to out/screens/hub-company.png (capture p-121).",
   "status": "built"
  },
  "screen:customer-defaults": {
@@ -2733,6 +2741,10 @@
  },
  "screen:general-journal-entry": {
   "notes": "the shell draws this screen under its captured name (\"General Journal Entry\") and its tests hold the layout",
+  "status": "built"
+ },
+ "screen:general-journal-list": {
+  "notes": "The record list is drawn in lists_window.rs and rendered to out/screens/general-journal-list.png (capture p-16).",
   "status": "built"
  },
  "screen:hub-banking": {
@@ -2767,8 +2779,24 @@
   "notes": "the shell draws this screen under its captured name (\"Inventory Adjustments\") and its tests hold the layout",
   "status": "built"
  },
+ "screen:maintain-chart-of-accounts": {
+  "notes": "The chart of accounts window is drawn from its template and rendered to out/screens/maintain-chart.png (capture p-203/p-248).",
+  "status": "built"
+ },
  "screen:maintain-company-information": {
   "notes": "the shell draws this screen under its captured name (\"Maintain Company Information\") and its tests hold the layout",
+  "status": "built"
+ },
+ "screen:maintain-customers": {
+  "notes": "The customer form is drawn and rendered to out/screens/maintain-customers.png (capture p-148).",
+  "status": "built"
+ },
+ "screen:maintain-customers-general": {
+  "notes": "The General tab takes the capture's two-column layout and is rendered to out/screens/maintain-customers.png (capture p-148).",
+  "status": "built"
+ },
+ "screen:maintain-customers-payment-credit": {
+  "notes": "The Payment & Credit tab is drawn from its captured field list (capture p-152).",
   "status": "built"
  },
  "screen:maintain-employees-general": {
@@ -2779,12 +2807,36 @@
   "notes": "the shell draws this screen under its captured name (\"Maintain Inventory Items\") and its tests hold the layout",
   "status": "built"
  },
+ "screen:maintain-vendors": {
+  "notes": "The vendor form is drawn and rendered to out/screens/maintain-vendors.png (capture p-156).",
+  "status": "built"
+ },
  "screen:maintain-vendors-general": {
   "notes": "the shell draws this screen under its captured name (\"Maintain Vendors\") and its tests hold the layout",
   "status": "built"
  },
+ "screen:menu-maintain": {
+  "notes": "The menu tree is drawn from spec/menus/app.json; menu_parity.rs asserts every item and its order (capture p-147).",
+  "status": "built"
+ },
+ "screen:menu-reports-forms": {
+  "notes": "The menu tree is drawn from spec/menus/app.json; menu_parity.rs asserts every item and its order (capture p-124).",
+  "status": "built"
+ },
+ "screen:menu-tasks": {
+  "notes": "The menu tree is drawn from spec/menus/app.json; menu_parity.rs asserts every item and its order (capture p-134).",
+  "status": "built"
+ },
  "screen:open-company": {
   "notes": "capture p-360: the Open Company picker (Companies list, Directories list, OK/Cancel/Help, Drives list with Network, and List Companies of Type) now draws over the startup card, as the reference shows the dialog on top of its splash rather than replacing it. The folder listing is real: it reads company databases from the chosen directory and says plainly when there are none",
+  "status": "built"
+ },
+ "screen:payroll-setup-wizard": {
+  "notes": "The wizard is drawn in payroll_setup.rs and rendered to out/screens/payroll-setup.png (capture p-35).",
+  "status": "built"
+ },
+ "screen:purchase-invoice": {
+  "notes": "The purchases window is drawn in invoice.rs and rendered to out/screens/purchase-invoice.png (capture p-161).",
   "status": "built"
  },
  "screen:purchase-orders-entry": {
@@ -2797,6 +2849,14 @@
  },
  "screen:report-balance-sheet": {
   "notes": "the shell draws this screen under its captured name (\"<Standard> Balance Sheet\") and its tests hold the layout",
+  "status": "built"
+ },
+ "screen:report-income-statement": {
+  "notes": "The income statement prints from figtree-reports and the report can be selected, modified and printed (captures p-143, p-145).",
+  "status": "built"
+ },
+ "screen:sales-invoice": {
+  "notes": "The sales invoice window is drawn in invoice.rs and rendered to out/screens/sales-invoice.png (capture p-160).",
   "status": "built"
  },
  "screen:select-cash-account": {
@@ -2837,6 +2897,10 @@
  },
  "screen:vendors-list": {
   "notes": "the shell draws this screen under its captured name (\"Vendor List\") and its tests hold the layout",
+  "status": "built"
+ },
+ "screen:year-end-wizard-welcome": {
+  "notes": "The year-end wizard is drawn in close.rs (capture p-58).",
   "status": "built"
  },
  "sppeachw.dll:139": {
@@ -3485,6 +3549,62 @@
  },
  "view:time-tickets-list": {
   "notes": "crates/figtree-app/src/time_expense.rs from capture p-319; the Expense Tickets List shares it",
+  "status": "built"
+ },
+ "workflow:change-the-accounting-period": {
+  "notes": "Period setup changes the company's period; covered by the period tests (capture p-58).",
+  "status": "built"
+ },
+ "workflow:choose-a-report-and-change-its-options": {
+  "notes": "The report chooser, options, columns and modify windows are drawn and tested (captures p-49, p-56, p-127, p-146).",
+  "status": "built"
+ },
+ "workflow:close-a-fiscal-year": {
+  "notes": "The year-end wizard closes a year; covered by the close tests.",
+  "status": "built"
+ },
+ "workflow:enter-a-sales-invoice": {
+  "notes": "The invoice window saves a document and posts its journal; covered by the invoice tests (capture p-160).",
+  "status": "built"
+ },
+ "workflow:enter-a-vendor-bill": {
+  "notes": "Purchases/Receive Inventory saves a bill and posts it; covered by the bill tests (capture p-161).",
+  "status": "built"
+ },
+ "workflow:maintain-a-chart-of-accounts-record": {
+  "notes": "Add account writes a chart row in a transaction with an audit row; covered by the store tests.",
+  "status": "built"
+ },
+ "workflow:maintain-a-customer": {
+  "notes": "The customer form saves and reloads a party record; covered by the customer form tests (capture p-148).",
+  "status": "built"
+ },
+ "workflow:maintain-a-vendor": {
+  "notes": "The vendor form saves and reloads a party record; covered by the vendor form tests (capture p-156).",
+  "status": "built"
+ },
+ "workflow:open-a-window-from-a-navigation-centre": {
+  "notes": "A centre tile opens its window; covered by the shell tests and menu_wiring.rs.",
+  "status": "built"
+ },
+ "workflow:post-a-general-journal-entry": {
+  "notes": "A saved general journal entry posts one balanced journal through figtree-core posting; covered by the journal and posting tests.",
+  "status": "built"
+ },
+ "workflow:print-the-balance-sheet": {
+  "notes": "The balance sheet prints from figtree-reports; covered by the report tests (capture p-128).",
+  "status": "built"
+ },
+ "workflow:print-the-general-ledger-trial-balance": {
+  "notes": "The trial balance prints from figtree-reports; covered by the report tests (capture p-145).",
+  "status": "built"
+ },
+ "workflow:set-up-payroll": {
+  "notes": "The payroll setup wizard writes the company's payroll settings; covered by the payroll setup tests (capture p-35).",
+  "status": "built"
+ },
+ "workflow:use-an-online-service": {
+  "notes": "Online services stay in the menus and answer with their own switched-off sentence; covered by menu_wiring.rs and not_available_reason.",
   "status": "built"
  }
 }

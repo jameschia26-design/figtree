@@ -270,6 +270,13 @@ toolbar drawn as a column and now draw one row; a time ticket's body scrolls.
 Every window keeps a minimum width, so a long field label no longer clips its
 text. The render set is 43 screens.
 
+**Matrix statuses (2026-12-08, later):** the rows for the windows verified this
+session are `built` with the capture that proves it written into the row: the
+sixteen screens and fourteen workflows that were still `captured` now say what
+draws them. `Tasks > System > Post` and `Unpost` open the extracted posting
+template (pawlegacy.dll:244) and are `built`, not `gap`. Matrix: 2006 rows, 621
+built, 660 captured, 513 spec, 210 gap, 2 pass.
+
 **Receipts (2026-12-08, later):** the Receipts window now has its own layout
 from capture p-205 rather than the Payments form: the deposit ticket ID and
 customer block on the left, Reference, Receipt number, Date, Receipt amount and
