@@ -2783,6 +2783,10 @@
   "notes": "the shell draws this screen under its captured name (\"Maintain Vendors\") and its tests hold the layout",
   "status": "built"
  },
+ "screen:open-company": {
+  "notes": "capture p-360: the Open Company picker (Companies list, Directories list, OK/Cancel/Help, Drives list with Network, and List Companies of Type) now draws over the startup card, as the reference shows the dialog on top of its splash rather than replacing it. The folder listing is real: it reads company databases from the chosen directory and says plainly when there are none",
+  "status": "built"
+ },
  "screen:purchase-orders-entry": {
   "notes": "the shell draws this screen under its captured name (\"Purchase Orders\") and its tests hold the layout",
   "status": "built"

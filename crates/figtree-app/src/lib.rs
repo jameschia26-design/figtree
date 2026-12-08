@@ -1189,6 +1189,22 @@ impl Shell {
         figtree_ui::theme::apply(ctx);
         if !self.company_open {
             self.ui_startup(ctx);
+            // A picker still sits over the startup card: capture p-360 shows the
+            // Open Company dialog on top of the splash, not behind it.
+            let picker = self
+                .windows
+                .iter_mut()
+                .find(|window| window.open && matches!(window.body, Body::OpenCompany(_)));
+            if let Some(window) = picker {
+                let title = window.title.clone();
+                if let Body::OpenCompany(picker) = &mut window.body {
+                    egui::Window::new(title)
+                        .collapsible(false)
+                        .resizable(false)
+                        .anchor(egui::Align2::CENTER_CENTER, egui::Vec2::new(0.0, 40.0))
+                        .show(ctx, |ui| open_company::draw_open_company(ui, picker));
+                }
+            }
             return;
         }
         egui::TopBottomPanel::top("menubar").show(ctx, |ui| self.menu_bar(ui));
