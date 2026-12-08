@@ -44,8 +44,8 @@ mod tests {
     #[test]
     fn every_measured_window_is_a_plausible_size() {
         for (name, width, height) in MEASURED {
-            assert!(width >= 300.0 && width <= 900.0, "{name}: {width}");
-            assert!(height >= 150.0 && height <= 700.0, "{name}: {height}");
+            assert!((300.0..=900.0).contains(&width), "{name}: {width}");
+            assert!((150.0..=700.0).contains(&height), "{name}: {height}");
         }
         assert_eq!(measured("Payments"), Some((727.0, 483.0)));
         assert_eq!(measured("Not a window"), None);
