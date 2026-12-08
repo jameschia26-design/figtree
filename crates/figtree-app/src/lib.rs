@@ -1311,6 +1311,7 @@ impl Shell {
                 });
                 ui.separator();
                 let banking = self.centre == 5;
+                let vendors = self.centre == 2;
                 let mut open: Option<String> = None;
                 if banking {
                     // The banking page keeps its tasks on the left and its
@@ -1372,6 +1373,65 @@ impl Shell {
                                         false,
                                         egui::Button::new("Import Bank Statement"),
                                     );
+                                });
+                            },
+                        );
+                    });
+                } else if vendors {
+                    // The vendors page keeps its vendor list, its reports and
+                    // its aged payables beside the tasks (capture p-116).
+                    ui.horizontal_top(|ui| {
+                        ui.allocate_ui_with_layout(
+                            egui::vec2(440.0, 460.0),
+                            egui::Layout::top_down(egui::Align::LEFT),
+                            |ui| {
+                                status_panel(ui, &format!("{centre_name} Tasks"), |ui| {
+                                    open = draw_hub_tiles(ui, self.centre);
+                                });
+                            },
+                        );
+                        ui.allocate_ui_with_layout(
+                            egui::vec2(370.0, 460.0),
+                            egui::Layout::top_down(egui::Align::LEFT),
+                            |ui| {
+                                status_panel(ui, "Vendors", |ui| {
+                                    draw_vendor_list(ui, &self.vendor_list_rows());
+                                });
+                            },
+                        );
+                    });
+                    ui.horizontal_top(|ui| {
+                        ui.allocate_ui_with_layout(
+                            egui::vec2(440.0, 200.0),
+                            egui::Layout::top_down(egui::Align::LEFT),
+                            |ui| {
+                                status_panel(ui, "Recently Used Vendor Reports", |ui| {
+                                    for report in RECENT_VENDOR_REPORTS {
+                                        ui.horizontal(|ui| {
+                                            ui.label(report);
+                                            ui.with_layout(
+                                                egui::Layout::right_to_left(egui::Align::Center),
+                                                |ui| {
+                                                    let _ = ui.small_button("Print");
+                                                    let _ = ui.small_button("View");
+                                                },
+                                            );
+                                        });
+                                    }
+                                    let _ = ui.link("View All Vendor & Purchases Reports");
+                                });
+                            },
+                        );
+                        ui.allocate_ui_with_layout(
+                            egui::vec2(370.0, 200.0),
+                            egui::Layout::top_down(egui::Align::LEFT),
+                            |ui| {
+                                status_panel(ui, "Aged Payables", |ui| {
+                                    let page = self.status_page();
+                                    draw_aging(ui, &page.aged_payables, "hub-aged-payables");
+                                });
+                                status_panel(ui, "Figtree Solutions", |ui| {
+                                    let _ = ui.link("Checks & Forms");
                                 });
                             },
                         );
@@ -10839,6 +10899,27 @@ impl Shell {
         self.status.message = format!("Account List: {count} accounts");
     }
 
+    /// The vendor list rows of the vendors page (capture p-116).
+    fn vendor_list_rows(&self) -> Vec<Vec<String>> {
+        let mut rows = Vec::new();
+        for party in self
+            .db
+            .parties()
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|party| party.kind == figtree_store::subledger::PartyKind::Vendor)
+        {
+            let fields = self.db.party_fields(party.party.id).unwrap_or_default();
+            rows.push(vec![
+                self.party_code(&party, true),
+                party.party.name.clone(),
+                fields.get("Telephone 1:").cloned().unwrap_or_default(),
+                hub_money(party.party.open_balance),
+            ]);
+        }
+        rows
+    }
+
     /// The bills still open, as the banking page prints them (p-119).
     fn bills_to_pay_rows(&self) -> Vec<Vec<String>> {
         let parties = self.db.parties().unwrap_or_default();
@@ -14259,6 +14340,35 @@ fn status_panel_linked(
         body(ui);
     });
     ui.add_space(4.0);
+}
+
+/// The vendors page's report list, read off capture p-116.
+pub const RECENT_VENDOR_REPORTS: [&str; 5] = [
+    "Aged Payables",
+    "Cash Disbursements Journal",
+    "Purchase Journal",
+    "Check Register",
+    "Vendor Transaction History",
+];
+
+/// The vendors page's vendor list (capture p-116) needs no vendor id column
+/// beyond the code the party stores, then the name, telephone and balance.
+fn draw_vendor_list(ui: &mut egui::Ui, rows: &[Vec<String>]) {
+    egui::Grid::new("hub-vendors")
+        .num_columns(4)
+        .striped(true)
+        .show(ui, |ui| {
+            for heading in ["Vendor ID", "Vendor Name", "Telephone 1", "Balance"] {
+                ui.strong(heading);
+            }
+            ui.end_row();
+            for row in rows {
+                for cell in row {
+                    ui.label(cell.clone());
+                }
+                ui.end_row();
+            }
+        });
 }
 
 /// The banking page's report list, read off capture p-119.
