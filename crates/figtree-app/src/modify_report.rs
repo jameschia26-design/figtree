@@ -5,6 +5,9 @@
 //! Columns and Fonts links, and a filter list with the filters already on the
 //! report. What changes per report is the sort column, the filter names and
 //! whether the zero-amount and summarise ticks appear.
+//!
+//! Other Options carries the three links the captures show: Columns, Fonts and
+//! Page Setup (p-409, p-648, p-652).
 
 use serde::{Deserialize, Serialize};
 
@@ -381,6 +384,9 @@ pub struct ModifyReport {
     pub columns_requested: bool,
     #[serde(skip)]
     pub fonts_requested: bool,
+    /// The third link, Page Setup (capture p-652).
+    #[serde(skip)]
+    pub page_setup_requested: bool,
 }
 
 impl ModifyReport {
@@ -421,6 +427,7 @@ impl ModifyReport {
             ok_requested: false,
             columns_requested: false,
             fonts_requested: false,
+            page_setup_requested: false,
         }
     }
 }
@@ -508,6 +515,9 @@ pub fn draw_modify_report(ui: &mut egui::Ui, window: &mut ModifyReport) {
         }
         if ui.link(FONTS).clicked() {
             window.fonts_requested = true;
+        }
+        if ui.link(crate::page_setup::PAGE_SETUP_LINK).clicked() {
+            window.page_setup_requested = true;
         }
     });
     ui.group(|ui| {

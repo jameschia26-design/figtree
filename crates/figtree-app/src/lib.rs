@@ -64,6 +64,7 @@ pub mod note_window;
 pub mod notice;
 pub mod open_archive;
 mod open_company;
+pub mod page_setup;
 pub mod payroll_setup;
 pub mod period_setup;
 pub mod purge_wizard;
@@ -251,6 +252,7 @@ enum Body {
     Budget(Box<budgets::BudgetWindow>),
     CompanyInfo(Box<company_info::CompanyInfoForm>),
     ColumnsEditor(Box<columns_editor::ColumnsEditor>),
+    PageSetup(Box<page_setup::PageSetup>),
     Item(Box<inventory_item::ItemForm>),
     SalesTax(Box<sales_tax_wizard::TaxWizard>),
     Users(Box<users::UsersWindow>),
@@ -1387,6 +1389,7 @@ impl Shell {
                 Body::Budget(window) => budgets::draw_budget(ui, window),
                 Body::CompanyInfo(form) => company_info::draw_company_info(ui, form),
                 Body::ColumnsEditor(editor) => columns_editor::draw_columns_editor(ui, editor),
+                Body::PageSetup(setup) => page_setup::draw_page_setup(ui, setup),
                 Body::Item(form) => inventory_item::draw_item(ui, form),
                 Body::SalesTax(wizard) => sales_tax_wizard::draw_tax_wizard(ui, wizard),
                 Body::Users(window) => users::draw_users(ui, window),
@@ -7150,7 +7153,9 @@ impl Shell {
     /// The Modify Report window's Columns and Fonts links (capture p-409).
     fn handle_modify_report_links(&mut self) {
         let wanted = self.windows.iter().find_map(|window| match &window.body {
-            Body::ModifyReport(form) if form.columns_requested || form.fonts_requested => {
+            Body::ModifyReport(form)
+                if form.columns_requested || form.fonts_requested || form.page_setup_requested =>
+            {
                 Some((form.kind, form.fonts_requested))
             }
             _ => None,
@@ -7158,11 +7163,33 @@ impl Shell {
         let Some((kind, fonts)) = wanted else {
             return;
         };
+        let page_setup = self.windows.iter().any(|window| match &window.body {
+            Body::ModifyReport(form) => form.page_setup_requested,
+            _ => false,
+        });
         for window in &mut self.windows {
             if let Body::ModifyReport(form) = &mut window.body {
                 form.columns_requested = false;
                 form.fonts_requested = false;
+                form.page_setup_requested = false;
             }
+        }
+        if page_setup && !fonts {
+            let mut setup = page_setup::PageSetup::ledger();
+            setup.vertical_editable = false;
+            if !self
+                .windows
+                .iter()
+                .any(|window| matches!(&window.body, Body::PageSetup(_)) && window.open)
+            {
+                self.windows.push(OpenWindow {
+                    title: page_setup::TITLE.to_string(),
+                    body: Body::PageSetup(Box::new(setup)),
+                    open: true,
+                });
+            }
+            self.status.message = page_setup::TITLE.to_string();
+            return;
         }
         let report = kind
             .title()
