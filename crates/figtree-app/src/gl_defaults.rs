@@ -115,50 +115,88 @@ impl GlDefaults {
 }
 
 pub fn draw_gl_defaults(ui: &mut egui::Ui, defaults: &mut GlDefaults) {
-    ui.horizontal(|ui| {
-        for (index, tab) in TABS.iter().enumerate() {
-            ui.selectable_value(&mut defaults.tab, index, *tab);
-        }
-    });
-    if defaults.tab == 0 {
-        ui.horizontal(|ui| {
-            ui.label("Number");
-            ui.label("Description");
-        });
-        ui.horizontal(|ui| {
-            ui.text_edit_singleline(&mut defaults.rounding_number);
-            ui.text_edit_singleline(&mut defaults.rounding_description);
-        });
-    } else {
-        egui::Grid::new("account-segments")
-            .num_columns(4)
-            .show(ui, |ui| {
-                ui.label("");
-                ui.label("Segment Description");
-                ui.label("Length");
-                ui.label("Separator");
-                ui.end_row();
-                for (index, segment) in defaults.segments.iter_mut().enumerate() {
-                    ui.label((index + 1).to_string());
-                    ui.text_edit_singleline(&mut segment.description);
-                    ui.text_edit_singleline(&mut segment.length);
-                    ui.text_edit_singleline(&mut segment.separator);
-                    ui.end_row();
+    // Two tabs over an empty body, with OK, Cancel and Help in a column at the
+    // right (capture p-277).
+    ui.horizontal_top(|ui| {
+        ui.vertical(|ui| {
+            ui.set_min_width(360.0);
+            ui.horizontal(|ui| {
+                for (index, tab) in TABS.iter().enumerate() {
+                    ui.selectable_value(&mut defaults.tab, index, *tab);
                 }
             });
-        ui.horizontal(|ui| {
-            ui.label("Total Account Length");
-            ui.monospace(defaults.total_length().to_string());
+            let height = (ui.available_height() - 30.0).max(120.0);
+            egui::Frame::group(ui.style()).show(ui, |ui| {
+                ui.vertical(|ui| {
+                    ui.set_min_height(height);
+                    if defaults.tab == 0 {
+                        ui.group(|ui| {
+                            ui.vertical(|ui| {
+                                ui.label("Rounding Account");
+                                egui::Grid::new("rounding-account")
+                                    .num_columns(2)
+                                    .spacing([10.0, 6.0])
+                                    .show(ui, |ui| {
+                                        ui.label("Number");
+                                        ui.label("Description");
+                                        ui.end_row();
+                                        ui.horizontal(|ui| {
+                                            ui.add(
+                                                egui::TextEdit::singleline(
+                                                    &mut defaults.rounding_number,
+                                                )
+                                                .desired_width(60.0),
+                                            );
+                                            let _ = ui.button("..");
+                                        });
+                                        // The description is the chart account's,
+                                        // so it is read rather than typed.
+                                        ui.label(defaults.rounding_description.clone());
+                                        ui.end_row();
+                                    });
+                            });
+                        });
+                    } else {
+                        egui::Grid::new("account-segments")
+                            .num_columns(4)
+                            .show(ui, |ui| {
+                                ui.label("");
+                                ui.label("Segment Description");
+                                ui.label("Length");
+                                ui.label("Separator");
+                                ui.end_row();
+                                for (index, segment) in defaults.segments.iter_mut().enumerate() {
+                                    ui.label((index + 1).to_string());
+                                    ui.text_edit_singleline(&mut segment.description);
+                                    ui.text_edit_singleline(&mut segment.length);
+                                    ui.text_edit_singleline(&mut segment.separator);
+                                    ui.end_row();
+                                }
+                            });
+                        ui.horizontal(|ui| {
+                            ui.label("Total Account Length");
+                            ui.monospace(defaults.total_length().to_string());
+                        });
+                        ui.label("Account Structure");
+                        ui.label(STRUCTURE_NOTE);
+                    }
+                });
+            });
         });
-        ui.label("Account Structure");
-        ui.label(STRUCTURE_NOTE);
-    }
-    if let Some(message) = &defaults.message {
-        ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), message.clone());
-    }
-    if ui.button("OK").clicked() {
-        defaults.save_requested = true;
-    }
+        ui.vertical(|ui| {
+            if ui
+                .add_sized(egui::vec2(70.0, 22.0), egui::Button::new("OK"))
+                .clicked()
+            {
+                defaults.save_requested = true;
+            }
+            let _ = ui.add_sized(egui::vec2(70.0, 22.0), egui::Button::new("Cancel"));
+            let _ = ui.add_sized(egui::vec2(70.0, 22.0), egui::Button::new("Help"));
+            if let Some(message) = &defaults.message {
+                ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), message.clone());
+            }
+        });
+    });
 }
 
 #[cfg(test)]

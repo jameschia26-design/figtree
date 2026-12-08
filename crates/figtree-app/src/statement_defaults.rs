@@ -125,66 +125,153 @@ impl StatementDefaults {
 }
 
 pub fn draw_statement_defaults(ui: &mut egui::Ui, defaults: &mut StatementDefaults) {
-    ui.horizontal(|ui| {
-        for (index, tab) in TABS.iter().enumerate() {
-            ui.selectable_value(&mut defaults.tab, index, *tab);
-        }
-    });
-    if defaults.tab == 0 {
-        ui.label("Activity and Balance Print Options");
-        ui.label("Print statements for customer accounts with:");
-        ui.checkbox(
-            &mut defaults.any_activity,
-            "Any activity since the last statement was printed",
-        );
-        ui.horizontal(|ui| {
-            ui.checkbox(&mut defaults.balance_at_least, "Balances at least:");
-            ui.label("$");
-            ui.monospace(defaults.balance_amount.display());
-        });
-        ui.horizontal(|ui| {
-            ui.checkbox(&mut defaults.invoice_past_due, "At least one invoice");
-            ui.text_edit_singleline(&mut defaults.past_due_days);
-            ui.label("days past due");
-        });
-        ui.label("In addition to the above options, print statements with");
-        ui.horizontal(|ui| {
-            ui.label("Negative balances:");
-            ui.text_edit_singleline(&mut NEGATIVE_CHOICES[defaults.negative].to_string());
-            ui.label("Zero balances:");
-            ui.text_edit_singleline(&mut ZERO_CHOICES[defaults.zero].to_string());
-        });
-        ui.label("Set Default Statement Type to:");
-        ui.radio_value(&mut defaults.statement_type, 0, "Balance Forward");
-        ui.radio_value(&mut defaults.statement_type, 1, "Open Item");
-        ui.label("Company Print Option");
-        ui.checkbox(
-            &mut defaults.print_company_details,
-            "Print your company name, address, phone number and fax number on invoices and statements.",
-        );
-    } else {
-        ui.label("Dunning Messages");
-        let last = defaults.dunning.len().saturating_sub(1);
-        for (index, row) in defaults.dunning.iter_mut().enumerate() {
-            if index == last {
-                ui.label("All other invoices:");
-            } else {
-                ui.horizontal(|ui| {
-                    ui.label("Invoices <");
-                    ui.text_edit_singleline(&mut row.days);
-                    ui.label("days overdue:");
+    // Two tabs over nested option boxes, with OK, Cancel and Help in a column
+    // at the right (capture p-288).
+    ui.horizontal_top(|ui| {
+        ui.vertical(|ui| {
+            ui.set_min_width(430.0);
+            ui.horizontal(|ui| {
+                for (index, tab) in TABS.iter().enumerate() {
+                    ui.selectable_value(&mut defaults.tab, index, *tab);
+                }
+            });
+            // A frame keeps its parent's horizontal layout, so the tab body gets
+            // its own column or its rows run sideways.
+            egui::Frame::group(ui.style()).show(ui, |ui| {
+                ui.vertical(|ui| {
+                    ui.set_min_width(410.0);
+                    if defaults.tab == 0 {
+                        ui.group(|ui| {
+                            ui.vertical(|ui| {
+                                ui.label("Activity and Balance Print Options");
+                                ui.label("Print statements for customer accounts with:");
+                                ui.checkbox(
+                                    &mut defaults.any_activity,
+                                    "Any activity since the last statement was printed",
+                                );
+                                ui.horizontal(|ui| {
+                                    ui.checkbox(
+                                        &mut defaults.balance_at_least,
+                                        "Balances at least:",
+                                    );
+                                    ui.label("$");
+                                    ui.monospace(defaults.balance_amount.display());
+                                });
+                                ui.horizontal(|ui| {
+                                    ui.checkbox(
+                                        &mut defaults.invoice_past_due,
+                                        "At least one invoice",
+                                    );
+                                    ui.add(
+                                        egui::TextEdit::singleline(&mut defaults.past_due_days)
+                                            .desired_width(30.0),
+                                    );
+                                    ui.label("days past due");
+                                });
+                                ui.add_space(8.0);
+                                ui.label("In addition to the above options, print statements with");
+                                egui::Grid::new("statement-balances")
+                                    .num_columns(2)
+                                    .spacing([8.0, 6.0])
+                                    .show(ui, |ui| {
+                                        ui.label("Negative balances:");
+                                        egui::ComboBox::from_id_salt("negative-balances")
+                                            .width(120.0)
+                                            .selected_text(NEGATIVE_CHOICES[defaults.negative])
+                                            .show_ui(ui, |ui| {
+                                                for (index, choice) in
+                                                    NEGATIVE_CHOICES.iter().enumerate()
+                                                {
+                                                    if ui
+                                                        .selectable_label(
+                                                            defaults.negative == index,
+                                                            *choice,
+                                                        )
+                                                        .clicked()
+                                                    {
+                                                        defaults.negative = index;
+                                                    }
+                                                }
+                                            });
+                                        ui.end_row();
+                                        ui.label("Zero balances:");
+                                        egui::ComboBox::from_id_salt("zero-balances")
+                                            .width(120.0)
+                                            .selected_text(ZERO_CHOICES[defaults.zero])
+                                            .show_ui(ui, |ui| {
+                                                for (index, choice) in
+                                                    ZERO_CHOICES.iter().enumerate()
+                                                {
+                                                    if ui
+                                                        .selectable_label(
+                                                            defaults.zero == index,
+                                                            *choice,
+                                                        )
+                                                        .clicked()
+                                                    {
+                                                        defaults.zero = index;
+                                                    }
+                                                }
+                                            });
+                                        ui.end_row();
+                                    });
+                                ui.add_space(8.0);
+                                ui.label("Set Default Statement Type to:");
+                                ui.radio_value(
+                                    &mut defaults.statement_type,
+                                    0,
+                                    "Balance Forward",
+                                );
+                                ui.radio_value(&mut defaults.statement_type, 1, "Open Item");
+                            });
+                        });
+                        ui.add_space(6.0);
+                        ui.group(|ui| {
+                            ui.vertical(|ui| {
+                                ui.label("Company Print Option");
+                                ui.checkbox(
+                                    &mut defaults.print_company_details,
+                                    "Print your company name, address, phone number\nand fax number on invoices and statements.",
+                                );
+                            });
+                        });
+                    } else {
+                        ui.label("Dunning Messages");
+                        let last = defaults.dunning.len().saturating_sub(1);
+                        for (index, row) in defaults.dunning.iter_mut().enumerate() {
+                            if index == last {
+                                ui.label("All other invoices:");
+                            } else {
+                                ui.horizontal(|ui| {
+                                    ui.label("Invoices <");
+                                    ui.add(
+                                        egui::TextEdit::singleline(&mut row.days)
+                                            .desired_width(30.0),
+                                    );
+                                    ui.label("days overdue:");
+                                });
+                            }
+                            ui.text_edit_singleline(&mut row.message);
+                        }
+                        ui.add(egui::Label::new(OVERDUE_NOTE).wrap());
+                    }
                 });
+            });
+        });
+        ui.vertical(|ui| {
+            if ui
+                .add_sized(egui::vec2(70.0, 22.0), egui::Button::new("OK"))
+                .clicked()
+            {
+                defaults.save_requested = true;
             }
-            ui.text_edit_singleline(&mut row.message);
-        }
-        ui.label(OVERDUE_NOTE);
-    }
-    if let Some(message) = &defaults.message {
-        ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), message.clone());
-    }
-    if ui.button("OK").clicked() {
-        defaults.save_requested = true;
-    }
+            let _ = ui.add_sized(egui::vec2(70.0, 22.0), egui::Button::new("Cancel"));
+            let _ = ui.add_sized(egui::vec2(70.0, 22.0), egui::Button::new("Help"));
+            if let Some(message) = &defaults.message {
+                ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), message.clone());
+            }
+        });
+    });
 }
 
 #[cfg(test)]

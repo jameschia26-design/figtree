@@ -1391,6 +1391,18 @@ impl Shell {
                 // grid and the totals beside it (capture p-211).
                 window = window.fixed_size(egui::vec2(800.0, 520.0));
             }
+            if matches!(&w.body, Body::StatementDefaults(_)) {
+                // The nested option boxes and their button column (p-288).
+                window = window.fixed_size(egui::vec2(560.0, 430.0));
+            }
+            if matches!(&w.body, Body::GlDefaults(_)) {
+                // The rounding-account box and its button column (p-277).
+                window = window.fixed_size(egui::vec2(620.0, 380.0));
+            }
+            if matches!(&w.body, Body::JobDefaults(_)) {
+                // The Custom Fields box and its button column (capture p-287).
+                window = window.fixed_size(egui::vec2(580.0, 300.0));
+            }
             if matches!(&w.body, Body::CompanyInfo(_)) {
                 // The company-info dialog's two field columns need the capture's
                 // width and height (p-259).

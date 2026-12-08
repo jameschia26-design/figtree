@@ -73,24 +73,49 @@ impl JobDefaults {
 }
 
 pub fn draw_job_defaults(ui: &mut egui::Ui, defaults: &mut JobDefaults) {
-    ui.label("Custom Fields");
-    ui.horizontal(|ui| {
-        ui.label("Field Labels");
-        ui.label("Enabled");
-    });
-    for (index, field) in defaults.fields.iter_mut().enumerate() {
-        ui.horizontal(|ui| {
-            ui.label(format!("{}.", index + 1));
-            ui.text_edit_singleline(&mut field.label);
-            ui.checkbox(&mut field.enabled, "");
+    // OK, Cancel and Help stand in a column at the right; the Custom Fields
+    // box holds the five labels and the note under them (capture p-287).
+    ui.horizontal_top(|ui| {
+        // A frame keeps its parent's horizontal layout, so the box gets its own
+        // column or its rows run sideways.
+        egui::Frame::group(ui.style()).show(ui, |ui| {
+            ui.vertical(|ui| {
+                ui.set_min_width(400.0);
+                ui.label("Custom Fields");
+                egui::Grid::new("job-defaults-fields")
+                    .num_columns(3)
+                    .spacing([6.0, 6.0])
+                    .show(ui, |ui| {
+                        ui.label("");
+                        ui.label("Field Labels");
+                        ui.label("Enabled");
+                        ui.end_row();
+                        for (index, field) in defaults.fields.iter_mut().enumerate() {
+                            ui.label(format!("{}.", index + 1));
+                            ui.add(
+                                egui::TextEdit::singleline(&mut field.label).desired_width(150.0),
+                            );
+                            ui.checkbox(&mut field.enabled, "");
+                            ui.end_row();
+                        }
+                    });
+                ui.add_space(8.0);
+                ui.add(egui::Label::new(NOTE).wrap());
+            });
         });
-    }
-    ui.label(NOTE);
+        ui.vertical(|ui| {
+            if ui
+                .add_sized(egui::vec2(70.0, 22.0), egui::Button::new("OK"))
+                .clicked()
+            {
+                defaults.save_requested = true;
+            }
+            let _ = ui.add_sized(egui::vec2(70.0, 22.0), egui::Button::new("Cancel"));
+            let _ = ui.add_sized(egui::vec2(70.0, 22.0), egui::Button::new("Help"));
+        });
+    });
     if let Some(message) = &defaults.message {
         ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), message.clone());
-    }
-    if ui.button("OK").clicked() {
-        defaults.save_requested = true;
     }
 }
 
