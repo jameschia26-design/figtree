@@ -197,6 +197,10 @@ pub struct InvoiceForm {
     /// The Serial No button refuses when no serialized line is selected
     /// (captures p-571 and p-610).
     pub serial_requested: bool,
+    /// Print and E-mail both want the customer first (captures p-627 and
+    /// p-628).
+    pub print_requested: bool,
+    pub email_requested: bool,
     /// The Row button's little menu: Add and Remove (capture p-609).
     pub row_menu_open: bool,
     /// The Layout button's menu: a ticked Predefined Standard and Customize
@@ -245,6 +249,8 @@ impl InvoiceForm {
             event_requested: false,
             recur_requested: false,
             serial_requested: false,
+            print_requested: false,
+            email_requested: false,
             row_menu_open: false,
             layout_menu_open: false,
             customize_layout_requested: false,
@@ -352,6 +358,8 @@ pub fn draw_invoice(ui: &mut egui::Ui, form: &mut InvoiceForm) {
                     "Event" => form.event_requested = true,
                     "Recur" => form.recur_requested = true,
                     "Serial No" => form.serial_requested = true,
+                    "Print" => form.print_requested = true,
+                    "E-mail" => form.email_requested = true,
                     "Row" => form.row_menu_open = !form.row_menu_open,
                     "Layout" => form.layout_menu_open = !form.layout_menu_open,
                     "Reports" => form.reports_menu_open = !form.reports_menu_open,

@@ -1492,6 +1492,7 @@ impl Shell {
         self.handle_invoice_serial();
         self.handle_invoice_layout();
         self.handle_invoice_reports();
+        self.handle_invoice_print();
         self.handle_settlement_journal();
         self.handle_settlement_buttons();
         self.handle_print_job();
@@ -8717,6 +8718,65 @@ impl Shell {
             }
         }
         self.handle_settlement_buttons();
+    }
+
+    /// A transaction window's Print and E-mail want the party first: an unknown
+    /// customer refuses in the reference's words (captures p-627 and p-628).
+    /// With a known party, invoice printing and e-mailing are not built yet and
+    /// say so rather than doing nothing.
+    pub fn handle_invoice_print(&mut self) {
+        let wanted = self.windows.iter().position(|window| match &window.body {
+            Body::Invoice(form) => form.print_requested || form.email_requested,
+            _ => false,
+        });
+        let Some(index) = wanted else { return };
+        let (vendor, party, via_email) = match &mut self.windows[index].body {
+            Body::Invoice(form) => {
+                let via_email = form.email_requested;
+                let vendor = form.kind == invoice::Kind::Purchase;
+                form.print_requested = false;
+                form.email_requested = false;
+                (vendor, form.party.trim().to_string(), via_email)
+            }
+            _ => return,
+        };
+        let known = self.db.parties().is_ok_and(|parties| {
+            parties
+                .iter()
+                .any(|record| record.party.name.eq_ignore_ascii_case(&party))
+        });
+        if !known {
+            let notice = if vendor {
+                notice::Notice::invalid_vendor_id(&party)
+            } else {
+                notice::Notice::invalid_customer_id(&party)
+            };
+            self.windows.push(OpenWindow {
+                title: notice::INVALID_ID_TITLE.to_string(),
+                body: Body::Notice(Box::new(notice)),
+                open: true,
+            });
+            return;
+        }
+        self.status.message = if via_email {
+            "E-mailing invoices is not built yet.".to_string()
+        } else {
+            "Printing invoices is not built yet.".to_string()
+        };
+    }
+
+    /// Presses the open invoice window's Print or E-mail button, for tests.
+    pub fn press_invoice_print_for_test(&mut self, via_email: bool) {
+        for window in &mut self.windows {
+            if let Body::Invoice(form) = &mut window.body {
+                if via_email {
+                    form.email_requested = true;
+                } else {
+                    form.print_requested = true;
+                }
+            }
+        }
+        self.handle_invoice_print();
     }
 
     fn menu_bar(&mut self, ui: &mut egui::Ui) {

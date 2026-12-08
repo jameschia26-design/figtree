@@ -34,6 +34,8 @@ pub const TAX_SERVICE: &str = "Before processing payroll using the most current 
 pub const SERIAL_REFUSAL: &str = "Please select a line that contains a Serialized Stock or Serialized Assembly item before selecting the Serial Number button.";
 
 pub const INVALID_ID_TITLE: &str = "Invalid ID";
+pub const INVALID_CUSTOMER_ID: &str =
+    "The Customer ID [%s] does not exist.\n\nSelect Set Up to create this customer record.";
 pub const INVALID_VENDOR_ID: &str =
     "The Vendor ID [%s] does not exist.\n\nSelect Set Up to create this vendor record.";
 
@@ -189,6 +191,19 @@ impl Notice {
         Self {
             ok_help: true,
             ..Self::new("Figtree Accounting", SERIAL_REFUSAL, FollowUp::None)
+        }
+    }
+
+    /// The customer a sales window's Print or E-mail cannot find (captures
+    /// p-627 and p-628).
+    pub fn invalid_customer_id(id: &str) -> Self {
+        Self {
+            set_up: true,
+            ..Self::new(
+                INVALID_ID_TITLE,
+                &INVALID_CUSTOMER_ID.replace("%s", id),
+                FollowUp::None,
+            )
         }
     }
 

@@ -185,3 +185,21 @@ fn the_sales_reports_menu_names_the_captured_reports() {
     shell.press_invoice_report_for_test("Customer Ledgers");
     assert!(!shell.report_text_for_test("Customer Ledgers").is_empty());
 }
+
+#[test]
+fn print_and_email_refuse_an_unknown_customer_in_the_captured_words() {
+    for via_email in [false, true] {
+        let mut shell = Shell::default();
+        assert!(shell.open_menu_item(&item("Sales/Invoicing...")));
+        shell.press_invoice_print_for_test(via_email);
+        let text = shell.notice_text_for_test("Invalid ID");
+        assert_eq!(
+            text,
+            "The Customer ID [] does not exist.\n\nSelect Set Up to create this customer record."
+        );
+        assert_eq!(
+            shell.notice_buttons_for_test(),
+            ["Set Up", "Cancel", "Help"]
+        );
+    }
+}
