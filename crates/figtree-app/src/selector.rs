@@ -301,6 +301,14 @@ pub fn draw_forms(ui: &mut egui::Ui, forms: &FormCatalogue, state: &mut Selector
                             let _ = ui.button(label);
                         }
                     });
+                    // The letter and Crystal actions the window carries
+                    // (pawlegacy.dll:431, capture p-49).
+                    ui.horizontal(|ui| {
+                        for label in ["Print Preview", "Send Letter", "Edit Letter Template"] {
+                            let _ = ui.button(label);
+                        }
+                    });
+                    let _ = ui.button(CRYSTAL_VERIFY);
                 });
             });
         });

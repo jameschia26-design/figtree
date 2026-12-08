@@ -11111,6 +11111,15 @@ impl Shell {
         }
     }
 
+    /// Shows the Forms half of the Select a Report or Form window.
+    pub fn show_selector_forms_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::Selector(state) = &mut window.body {
+                state.forms_tab = true;
+            }
+        }
+    }
+
     /// Shows one tab of the report styles window.
     pub fn set_report_style_tab_for_test(&mut self, tab: usize) {
         for window in &mut self.windows {
