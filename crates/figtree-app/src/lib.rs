@@ -1389,6 +1389,12 @@ impl Shell {
             if matches!(&w.body, Body::ColumnsEditor(_)) {
                 window = window.fixed_size(egui::vec2(620.0, 520.0));
             }
+            if matches!(&w.body, Body::List(_)) {
+                // The record lists that do not have a captured window of their
+                // own still get the list windows' frame so the grid scrolls
+                // inside it rather than over the page behind.
+                window = window.fixed_size(egui::vec2(760.0, 460.0));
+            }
             if matches!(&w.body, Body::ListWindow(_)) {
                 // The reference's list windows are large MDI children that fill
                 // most of the application area (capture p-01).
@@ -10458,7 +10464,20 @@ impl Shell {
             if self.windows.iter().any(|w| w.title == plain && w.open) {
                 return;
             }
-            let rows = self.rows_for(plain);
+            let mut rows = self.rows_for(plain);
+            if plain == "Employees" {
+                // The employee list window is not captured, so only the two
+                // cells whose column is certain are filled; the rest stay blank
+                // rather than sitting under the wrong heading.
+                for row in rows.iter_mut() {
+                    row.truncate(2);
+                }
+            }
+            let width = view_columns(view).len().max(1);
+            for row in rows.iter_mut() {
+                row.truncate(width);
+                row.resize(width, String::new());
+            }
             let count = rows.len();
             self.windows.push(OpenWindow {
                 title: plain.to_string(),
@@ -13348,56 +13367,59 @@ fn draw_list(ui: &mut egui::Ui, list: &mut ListState) {
     }
 
     let columns = list.columns.clone();
-    egui::ScrollArea::both().max_height(260.0).show(ui, |ui| {
-        egui::Grid::new(("list", &list.view))
-            .striped(true)
-            .min_col_width(60.0)
-            .show(ui, |ui| {
-                for (i, column) in columns.iter().enumerate() {
-                    let arrow = match list.sort {
-                        Some((ascending, sorted)) if sorted == i => {
-                            if ascending {
-                                " ▲"
-                            } else {
-                                " ▼"
-                            }
-                        }
-                        _ => "",
-                    };
-                    if ui.button(format!("{}{arrow}", column.title)).clicked() {
-                        let ascending = !matches!(list.sort, Some((true, s)) if s == i);
-                        list.sort = Some((ascending, i));
-                        sort_rows(&mut list.rows, i, ascending, column.money);
-                        list.selected = None;
-                    }
-                }
-                ui.end_row();
-
-                for (r, row) in list.rows.iter().enumerate() {
+    egui::ScrollArea::both()
+        .max_height(260.0)
+        .max_width(700.0)
+        .show(ui, |ui| {
+            egui::Grid::new(("list", &list.view))
+                .striped(true)
+                .min_col_width(60.0)
+                .show(ui, |ui| {
                     for (i, column) in columns.iter().enumerate() {
-                        let text = row.get(i).map(String::as_str).unwrap_or("");
-                        if i == 0 {
-                            if ui
-                                .selectable_label(list.selected == Some(r), text)
-                                .clicked()
-                            {
-                                list.selected = Some(r);
+                        let arrow = match list.sort {
+                            Some((ascending, sorted)) if sorted == i => {
+                                if ascending {
+                                    " ▲"
+                                } else {
+                                    " ▼"
+                                }
                             }
-                        } else if column.money {
-                            ui.with_layout(
-                                egui::Layout::right_to_left(egui::Align::Center),
-                                |ui| {
-                                    ui.label(text);
-                                },
-                            );
-                        } else {
-                            ui.label(text);
+                            _ => "",
+                        };
+                        if ui.button(format!("{}{arrow}", column.title)).clicked() {
+                            let ascending = !matches!(list.sort, Some((true, s)) if s == i);
+                            list.sort = Some((ascending, i));
+                            sort_rows(&mut list.rows, i, ascending, column.money);
+                            list.selected = None;
                         }
                     }
                     ui.end_row();
-                }
-            });
-    });
+
+                    for (r, row) in list.rows.iter().enumerate() {
+                        for (i, column) in columns.iter().enumerate() {
+                            let text = row.get(i).map(String::as_str).unwrap_or("");
+                            if i == 0 {
+                                if ui
+                                    .selectable_label(list.selected == Some(r), text)
+                                    .clicked()
+                                {
+                                    list.selected = Some(r);
+                                }
+                            } else if column.money {
+                                ui.with_layout(
+                                    egui::Layout::right_to_left(egui::Align::Center),
+                                    |ui| {
+                                        ui.label(text);
+                                    },
+                                );
+                            } else {
+                                ui.label(text);
+                            }
+                        }
+                        ui.end_row();
+                    }
+                });
+        });
     ui.separator();
     ui.label(list_status(list.rows.len()));
 }
