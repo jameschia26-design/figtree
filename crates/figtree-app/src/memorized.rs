@@ -55,9 +55,20 @@ impl Kind {
 
     pub fn party_label(self) -> &'static str {
         match self {
-            Self::PurchaseOrder => "Vendor ID:",
+            // The template labels the memorized forms' blocks rather than the
+            // party box: Remit To for a purchase order, Bill To for a sale
+            // (pawlegacy.dll:801, 803, 804).
+            Self::PurchaseOrder => "Remit To:",
             Self::GeneralJournal => "",
-            _ => "Customer ID:",
+            _ => "Bill To:",
+        }
+    }
+
+    /// The total line's caption in the template's own words.
+    pub fn total_label(self) -> &'static str {
+        match self {
+            Self::PurchaseOrder => "Purchase Order Total:",
+            _ => "Total",
         }
     }
 
@@ -104,7 +115,9 @@ impl Kind {
 
     /// Only the sales side ships.
     pub fn has_ship_to(self) -> bool {
-        matches!(self, Self::Quote | Self::SalesInvoice)
+        // All three order forms carry a Ship To block (pawlegacy.dll 801, 803,
+        // 804); the payment and journal templates do not.
+        matches!(self, Self::Quote | Self::SalesInvoice | Self::PurchaseOrder)
     }
 }
 
@@ -332,7 +345,11 @@ pub fn draw_memorized(ui: &mut egui::Ui, window: &mut MemorizedWindow) {
             ui.label("Freight:");
             ui.monospace(window.draft.freight.display());
         }
-        ui.label(format!("Total {}", window.draft.total().display()));
+        ui.label(format!(
+            "{} {}",
+            window.kind.total_label(),
+            window.draft.total().display()
+        ));
     });
     if let Some(message) = &window.message {
         ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), message.clone());
@@ -368,7 +385,9 @@ mod tests {
             Some("Maintain Memorized Sales Invoices")
         );
         assert_eq!(Kind::SalesInvoice.form_title(), "Memorized Invoice");
-        assert_eq!(Kind::PurchaseOrder.party_label(), "Vendor ID:");
+        assert_eq!(Kind::PurchaseOrder.party_label(), "Remit To:");
+        assert_eq!(Kind::PurchaseOrder.total_label(), "Purchase Order Total:");
+        assert!(Kind::PurchaseOrder.has_ship_to());
         assert_eq!(Kind::SalesInvoice.account_label(), "A/R Account");
         assert_eq!(Kind::from_menu("Nonsense"), None);
     }

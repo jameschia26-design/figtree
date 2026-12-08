@@ -433,6 +433,22 @@ fn every_template_caption_is_drawn_in_its_window() {
 }
 
 #[test]
+fn the_memorized_template_windows_draw_their_captions() {
+    for (leaf, id) in [
+        ("Sales Invoices", "pawlegacy.dll:801"),
+        ("Purchase Orders", "pawlegacy.dll:804"),
+    ] {
+        let mut shell = Shell::default();
+        shell.open_memorized(leaf);
+        let placed = drawn(&mut shell);
+        assert!(!placed.is_empty(), "{leaf}: nothing drawn");
+        if let Err(missing) = report(id, &placed) {
+            panic!("{leaf} ({id}): {missing}");
+        }
+    }
+}
+
+#[test]
 #[ignore]
 fn dump_create_event_labels() {
     for (label, _) in captions_of("Create Event") {
