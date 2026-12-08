@@ -34,6 +34,7 @@ fn printing_with_no_printer_answers_in_the_captured_words() {
     assert!(shell.open_menu_item(&item("Write Checks...")));
     shell.choose_cash_account_for_test("1020");
     shell.press_write_check_print_for_test();
+    shell.set_print_first_check_number_for_test("1021");
     shell.press_print_form_print_for_test();
     assert!(shell.print_job_open_for_test());
     shell.cancel_print_job_for_test();

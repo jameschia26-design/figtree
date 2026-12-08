@@ -358,6 +358,12 @@
   "note": "a Payments window's Journal opens Accounting Behind the Screens with one Cash Disbursements Journal tab, a Check Number label and the cash account row named Check Amount; nothing typed leaves the amounts blank",
   "windows_capture": "p-623-payments-window.png"
  },
+ "window:print-forms": {
+  "capture": "p-575-print-forms-disbursement-checks.png",
+  "job_capture": "p-632-print-job-with-activation-error.png",
+  "missing_number_capture": "p-631-print-forms-missing-check-number.png",
+  "note": "Print Forms: Disbursement Checks keeps Print, Print Preview, Print Sample, Form Design, Cancel and Help beside the form block; pressing Print with no first check number raises Missing Information: First check number is required. With one it puts up Print Job and then the captured printer refusals."
+ },
  "window:purchase-layout": {
   "capture": "p-612-purchase-layout-menu.png",
   "customize_capture": "p-613-maintain-purchase-templates.png",

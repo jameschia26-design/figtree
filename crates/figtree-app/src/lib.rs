@@ -7692,6 +7692,15 @@ impl Shell {
     }
 
     /// Presses the Print Forms window's Print button, for tests.
+    /// Types the first check number into the open Print Forms window.
+    pub fn set_print_first_check_number_for_test(&mut self, number: &str) {
+        for window in &mut self.windows {
+            if let Body::PrintForm(form) = &mut window.body {
+                form.first_check_number = number.to_string();
+            }
+        }
+    }
+
     pub fn press_print_form_print_for_test(&mut self) {
         for window in &mut self.windows {
             if let Body::PrintForm(form) = &mut window.body {
@@ -7709,8 +7718,21 @@ impl Shell {
             _ => false,
         });
         if let Some(index) = wanted {
-            if let Body::PrintForm(form) = &mut self.windows[index].body {
-                form.print_requested = false;
+            let blank = match &mut self.windows[index].body {
+                Body::PrintForm(form) => {
+                    form.print_requested = false;
+                    form.first_check_number.trim().is_empty()
+                }
+                _ => false,
+            };
+            if blank {
+                // Capture p-631: no check number, no print job.
+                self.windows.push(OpenWindow {
+                    title: "Missing Information".to_string(),
+                    body: Body::Notice(Box::new(notice::Notice::missing_check_number())),
+                    open: true,
+                });
+                return;
             }
             if !self
                 .windows

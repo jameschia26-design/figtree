@@ -34,6 +34,8 @@ pub const TAX_SERVICE: &str = "Before processing payroll using the most current 
 pub const SERIAL_REFUSAL: &str = "Please select a line that contains a Serialized Stock or Serialized Assembly item before selecting the Serial Number button.";
 
 pub const INVALID_ID_TITLE: &str = "Invalid ID";
+/// Print Forms refuses to print with no first check number (capture p-631).
+pub const MISSING_CHECK_NUMBER: &str = "First check number is required.";
 /// Broadcast refuses an invoice with no lines (capture p-629).
 pub const BROADCAST_NEEDS_LINES: &str =
     "You must first enter line item information in order to broadcast an invoice.";
@@ -188,6 +190,15 @@ impl Notice {
 
     /// The payroll tax service prompt shown before Payroll Entry opens
     /// (capture p-402).
+    /// Print Forms with no first check number (capture p-631).
+    pub fn missing_check_number() -> Self {
+        Self {
+            ok_only: true,
+            show_tick: false,
+            ..Self::new("Missing Information", MISSING_CHECK_NUMBER, FollowUp::None)
+        }
+    }
+
     /// Broadcast with no line items (capture p-629).
     pub fn broadcast_needs_lines() -> Self {
         Self {
