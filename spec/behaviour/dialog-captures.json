@@ -364,6 +364,8 @@
  },
  "window:print-forms": {
   "capture": "p-575-print-forms-disbursement-checks.png",
+  "invoice_capture": "p-637-print-forms-invoices.png",
+  "invoice_note": "a sales window's Print opens Print Forms: Invoices with First invoice number 101, the Invoice form, a greyed Attachments button beside the copies and the same printer panel.",
   "job_capture": "p-632-print-job-with-activation-error.png",
   "missing_number_capture": "p-631-print-forms-missing-check-number.png",
   "note": "Print Forms: Disbursement Checks keeps Print, Print Preview, Print Sample, Form Design, Cancel and Help beside the form block; pressing Print with no first check number raises Missing Information: First check number is required. With one it puts up Print Job and then the captured printer refusals."

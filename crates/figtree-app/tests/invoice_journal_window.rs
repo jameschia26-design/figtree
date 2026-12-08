@@ -223,3 +223,15 @@ fn the_terms_lookup_opens_terms_information() {
     shell.press_terms_lookup_for_test();
     assert_eq!(shell.terms_info_text_for_test(), "|0.00||");
 }
+
+#[test]
+fn printing_for_a_known_customer_opens_the_invoice_forms() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Sales/Invoicing...")));
+    shell.fill_invoice_for_test("Synthetic Customer One", "12/6/26", "1", "1,000.00");
+    shell.press_invoice_print_for_test(false);
+    let text = shell.print_form_text_for_test();
+    assert!(text.contains("Print Forms: Invoices"), "{text}");
+    assert!(text.contains("101"), "{text}");
+    assert!(text.contains("Invoice"), "{text}");
+}

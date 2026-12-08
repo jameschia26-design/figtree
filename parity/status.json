@@ -423,6 +423,10 @@
   "notes": "crates/figtree-app/src/global_options.rs from captures p-291 to p-294",
   "status": "built"
  },
+ "dlg:pawlegacy.dll:199": {
+  "notes": "capture p-637: Print Forms: Invoices, the window a sales window's Print opens, with First invoice number starting at 101, the Invoice form, the greyed Attachments button and the same printer panel as the check form; crates/figtree-app/src/print_form.rs. The 'About to Print Invoices' confirmation itself was not reached and is not modelled.",
+  "status": "built"
+ },
  "dlg:pawlegacy.dll:201": {
   "notes": "the window titled \"Note\" is built in crates/figtree-app/src/note_window.rs with its own tests",
   "status": "built"
@@ -825,6 +829,10 @@
  },
  "dlg:sppeachw.dll:196": {
   "notes": "crates/figtree-app/src/assemblies.rs from capture p-322",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:199": {
+  "notes": "capture p-637: Print Forms: Invoices, the window a sales window's Print opens, with First invoice number starting at 101, the Invoice form, the greyed Attachments button and the same printer panel as the check form; crates/figtree-app/src/print_form.rs. The 'About to Print Invoices' confirmation itself was not reached and is not modelled.",
   "status": "built"
  },
  "dlg:sppeachw.dll:201": {

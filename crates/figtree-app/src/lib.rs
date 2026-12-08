@@ -7682,7 +7682,7 @@ impl Shell {
             .find_map(|window| match &window.body {
                 Body::PrintForm(form) => Some(format!(
                     "{}\n{}\n{}\n{}\n{}\n{}\n{}",
-                    print_form::TITLE,
+                    form.title(),
                     form.first_check_number,
                     form.form,
                     form.copies,
@@ -8785,11 +8785,24 @@ impl Shell {
             });
             return;
         }
-        self.status.message = if via_email {
-            "E-mailing invoices is not built yet.".to_string()
-        } else {
-            "Printing invoices is not built yet.".to_string()
-        };
+        if via_email {
+            self.status.message = "E-mailing invoices is not built yet.".to_string();
+            return;
+        }
+        // A known customer's Print opens the invoice form of Print Forms
+        // (capture p-637).
+        if !self
+            .windows
+            .iter()
+            .any(|window| window.title == print_form::INVOICE_TITLE && window.open)
+        {
+            self.windows.push(OpenWindow {
+                title: print_form::INVOICE_TITLE.to_string(),
+                body: Body::PrintForm(Box::new(print_form::PrintForm::for_invoice())),
+                open: true,
+            });
+        }
+        self.status.message = print_form::INVOICE_TITLE.to_string();
     }
 
     /// Presses the open invoice window's Print or E-mail button, for tests.

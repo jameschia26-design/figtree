@@ -65,7 +65,7 @@ dlg:pawlegacy.dll:180,dialog,pawlegacy.dll,180,Report Styles,built,"crates/figtr
 dlg:pawlegacy.dll:188,dialog,pawlegacy.dll,188,About to Print Checks,spec,"175x44, 6 controls"
 dlg:pawlegacy.dll:191,dialog,pawlegacy.dll,191,Select a Cash Account,built,crates/figtree-app/src/settlement.rs
 dlg:pawlegacy.dll:193,dialog,pawlegacy.dll,193,Maintain Global Options,built,crates/figtree-app/src/global_options.rs from captures p-291 to p-294
-dlg:pawlegacy.dll:199,dialog,pawlegacy.dll,199,About to Print Invoices,spec,"200x80, 4 controls"
+dlg:pawlegacy.dll:199,dialog,pawlegacy.dll,199,About to Print Invoices,built,"capture p-637: Print Forms: Invoices, the window a sales window's Print opens, with First invoice number starting at 101, the Invoice form, the greyed Attachments button and the same printer panel as the check form; crates/figtree-app/src/print_form.rs. The 'About to Print Invoices' confirmation itself was not reached and is not modelled."
 dlg:pawlegacy.dll:2008,dialog,pawlegacy.dll,2008,Create a New Company - Subsidiary Company Passwords,spec,"409x160, 4 controls"
 dlg:pawlegacy.dll:201,dialog,pawlegacy.dll,201,Note,built,"the window titled ""Note"" is built in crates/figtree-app/src/note_window.rs with its own tests"
 dlg:pawlegacy.dll:2011,dialog,pawlegacy.dll,2011,&Passwords,spec,"350x120, 1 controls"
@@ -417,7 +417,7 @@ dlg:sppeachw.dll:180,dialog,sppeachw.dll,180,Report Styles,built,"crates/figtree
 dlg:sppeachw.dll:188,dialog,sppeachw.dll,188,About to Print Checks,built,crates/figtree-app/src/select_for_po.rs; the filter from p-323 and the list from p-324
 dlg:sppeachw.dll:191,dialog,sppeachw.dll,191,Select a Cash Account,built,crates/figtree-app/src/void_checks.rs from capture p-321
 dlg:sppeachw.dll:193,dialog,sppeachw.dll,193,Maintain Global Options,built,crates/figtree-app/src/global_options.rs from captures p-291 to p-294
-dlg:sppeachw.dll:199,dialog,sppeachw.dll,199,About to Print Invoices,spec,"200x80, 4 controls"
+dlg:sppeachw.dll:199,dialog,sppeachw.dll,199,About to Print Invoices,built,"capture p-637: Print Forms: Invoices, the window a sales window's Print opens, with First invoice number starting at 101, the Invoice form, the greyed Attachments button and the same printer panel as the check form; crates/figtree-app/src/print_form.rs. The 'About to Print Invoices' confirmation itself was not reached and is not modelled."
 dlg:sppeachw.dll:2008,dialog,sppeachw.dll,2008,Create a New Company - Subsidiary Company Passwords,spec,"409x160, 4 controls"
 dlg:sppeachw.dll:201,dialog,sppeachw.dll,201,Note,built,"the window titled ""Note"" is built in crates/figtree-app/src/note_window.rs with its own tests"
 dlg:sppeachw.dll:2011,dialog,sppeachw.dll,2011,&Passwords,spec,"350x120, 1 controls"
@@ -1947,6 +1947,7 @@ cap:p-633-maintain-menu.png,capture,vm,p-633-maintain-menu.png,maintain menu,cap
 cap:p-634-maintain-customers-general.png,capture,vm,p-634-maintain-customers-general.png,maintain customers general,captured,
 cap:p-635-maintain-customers-payment-credit.png,capture,vm,p-635-maintain-customers-payment-credit.png,maintain customers payment credit,captured,
 cap:p-636-terms-information.png,capture,vm,p-636-terms-information.png,terms information,captured,
+cap:p-637-print-forms-invoices.png,capture,vm,p-637-print-forms-invoices.png,print forms invoices,captured,
 cap:p-64-payments-cash-account-prompt.png,capture,vm,p-64-payments-cash-account-prompt.png,payments cash account prompt,captured,
 cap:p-65-payroll-entry-service-obsolete.png,capture,vm,p-65-payroll-entry-service-obsolete.png,payroll entry service obsolete,captured,
 cap:p-66-payroll-wizard-options.png,capture,vm,p-66-payroll-wizard-options.png,payroll wizard options,captured,

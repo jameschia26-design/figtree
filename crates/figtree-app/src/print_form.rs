@@ -2,6 +2,12 @@
 //! form group, the printer group and the six buttons down the right.
 
 pub const TITLE: &str = "Print Forms: Disbursement Checks";
+/// The same window when a sales window's Print opens it (capture p-637): the
+/// form is Invoice, the number box starts on the next invoice number and the
+/// copies box carries a greyed Attachments button instead of nothing.
+pub const INVOICE_TITLE: &str = "Print Forms: Invoices";
+pub const INVOICE_FORM: &str = "Invoice";
+pub const FIRST_INVOICE_NUMBER: &str = "101";
 
 /// The form the fixture's printer setup selects, and the printer itself as the
 /// capture shows them.
@@ -61,6 +67,9 @@ impl PrintJob {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PrintForm {
     pub first_check_number: String,
+    /// True when a sales window opened it, which changes the title, the form
+    /// and the first number (capture p-637).
+    pub invoice: bool,
     pub form: String,
     pub copies: String,
     pub replace_item_id: String,
@@ -82,6 +91,7 @@ impl Default for PrintForm {
     fn default() -> Self {
         Self {
             first_check_number: String::new(),
+            invoice: false,
             form: DEFAULT_FORM.to_string(),
             copies: "1".to_string(),
             replace_item_id: "<Do Not Replace>".to_string(),
@@ -99,6 +109,25 @@ impl Default for PrintForm {
 }
 
 impl PrintForm {
+    /// The window a sales window's Print opens (capture p-637).
+    pub fn for_invoice() -> Self {
+        Self {
+            invoice: true,
+            first_check_number: FIRST_INVOICE_NUMBER.to_string(),
+            form: INVOICE_FORM.to_string(),
+            ..Self::default()
+        }
+    }
+
+    /// The window's title, which names checks or invoices.
+    pub fn title(&self) -> &'static str {
+        if self.invoice {
+            INVOICE_TITLE
+        } else {
+            TITLE
+        }
+    }
+
     /// The line under the list, for the form the list highlights.
     pub fn description(&self) -> &'static str {
         DEFAULT_FORM_DESCRIPTION
@@ -138,7 +167,11 @@ impl PrintForm {
         egui::Grid::new("print-form-head")
             .num_columns(2)
             .show(ui, |ui| {
-                ui.label("First check number:");
+                ui.label(if self.invoice {
+                    "First invoice number:"
+                } else {
+                    "First check number:"
+                });
                 ui.text_edit_singleline(&mut self.first_check_number);
                 ui.end_row();
                 ui.label("Use this form:");
