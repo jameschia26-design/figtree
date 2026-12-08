@@ -49,3 +49,25 @@ fn the_journal_button_shows_the_posted_lines() {
     );
     assert!(text.contains("totals 500.00 500.00"), "{text}");
 }
+
+#[test]
+fn the_recur_button_asks_how_often_in_the_captured_words() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Write Checks...")));
+    shell.press_write_check_recur_for_test();
+    assert!(shell
+        .window_titles()
+        .iter()
+        .any(|t| t == "Create Recurring Payments"));
+    let day = figtree_core::arap::Date::today().day;
+    let suffix = match day {
+        1 | 21 | 31 => "st",
+        2 | 22 => "nd",
+        3 | 23 => "rd",
+        _ => "th",
+    };
+    assert_eq!(
+        shell.recurring_sentence_for_test(),
+        format!("This transaction will recur on the {day}{suffix} every month.")
+    );
+}

@@ -379,6 +379,10 @@
   "notes": "crates/figtree-app/src/inventory_item.rs from capture p-167",
   "status": "built"
  },
+ "dlg:pawlegacy.dll:406": {
+  "notes": "capture p-583: the window Write Checks' Recur opens, with the frequency box, the date range radios (End on, End after, No end date) and the sentence naming the day and the frequency; crates/figtree-app/src/recurring_dialog.rs",
+  "status": "built"
+ },
  "dlg:pawlegacy.dll:410": {
   "notes": "crates/figtree-app/src/select_for_payment.rs from captures p-269 and p-270; the filter narrows the open bills and the empty result prints the reference's own sentence",
   "status": "built"
@@ -705,6 +709,10 @@
  },
  "dlg:sppeachw.dll:391": {
   "notes": "crates/figtree-app/src/inventory_item.rs from capture p-167",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:406": {
+  "notes": "capture p-583: the window Write Checks' Recur opens, with the frequency box, the date range radios (End on, End after, No end date) and the sentence naming the day and the frequency; crates/figtree-app/src/recurring_dialog.rs",
   "status": "built"
  },
  "dlg:sppeachw.dll:410": {

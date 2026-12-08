@@ -35,6 +35,8 @@ pub struct CheckForm {
     /// Journal the Accounting Behind the Screens window (p-584).
     pub list_requested: bool,
     pub journal_requested: bool,
+    /// The toolbar's Recur opens Create Recurring Payments (capture p-583).
+    pub recur_requested: bool,
     pub message: Option<String>,
 }
 
@@ -63,6 +65,7 @@ impl CheckForm {
             close_requested: false,
             list_requested: false,
             journal_requested: false,
+            recur_requested: false,
             message: None,
         }
     }
@@ -142,6 +145,7 @@ pub fn draw_write_check(ui: &mut egui::Ui, form: &mut CheckForm) {
                     "Print" => form.print_requested = true,
                     "List" => form.list_requested = true,
                     "Journal" => form.journal_requested = true,
+                    "Recur" => form.recur_requested = true,
                     "New" => {
                         *form = CheckForm::new(
                             form.cash_account_number.clone(),

@@ -83,6 +83,10 @@
   "validation": true,
   "validation_capture": "p-534-item-class-required.png"
  },
+ "dlg:pawlegacy.dll:406": {
+  "capture": "p-583-create-recurring-payments.png",
+  "note": "Write Checks > Recur"
+ },
  "dlg:pawlegacy.dll:410": {
   "capture": "p-270-select-for-payment.png",
   "defaults": true,
@@ -231,6 +235,10 @@
   "defaults": true,
   "validation": true,
   "validation_capture": "p-534-item-class-required.png"
+ },
+ "dlg:sppeachw.dll:406": {
+  "capture": "p-583-create-recurring-payments.png",
+  "note": "Write Checks > Recur"
  },
  "dlg:sppeachw.dll:410": {
   "capture": "p-270-select-for-payment.png",

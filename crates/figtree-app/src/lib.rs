@@ -40,6 +40,7 @@ pub mod party_defaults;
 pub mod payroll_formulas;
 pub mod payroll_run;
 pub mod print_form;
+pub mod recurring_dialog;
 
 /// The reference's own sentence when payroll is not set up yet.
 pub const PAYROLL_SETUP_REFUSAL: &str =
@@ -229,6 +230,7 @@ enum Body {
     PrintForm(Box<print_form::PrintForm>),
     PrintJob(Box<print_form::PrintJob>),
     JournalBehind(Box<journal_behind::BehindWindow>),
+    Recurring(Box<recurring_dialog::RecurringDialog>),
     Reconcile(Box<reconcile::ReconcileView>),
     Budget(Box<budgets::BudgetWindow>),
     CompanyInfo(Box<company_info::CompanyInfoForm>),
@@ -1359,6 +1361,7 @@ impl Shell {
                 Body::PrintForm(form) => form.draw(ui),
                 Body::PrintJob(job) => job.draw(ui),
                 Body::JournalBehind(window) => window.draw(ui),
+                Body::Recurring(window) => window.draw(ui),
                 Body::Reconcile(view) => reconcile::draw_reconcile(ui, view),
                 Body::Budget(window) => budgets::draw_budget(ui, window),
                 Body::CompanyInfo(form) => company_info::draw_company_info(ui, form),
@@ -1469,6 +1472,7 @@ impl Shell {
         self.handle_write_check_print();
         self.handle_write_check_list();
         self.handle_write_check_journal();
+        self.handle_write_check_recur();
         self.handle_print_job();
         // The cash account prompt hands over to the entry window on OK.
         let prompted: Option<(settlement::Kind, String, String)> =
@@ -7912,6 +7916,64 @@ impl Shell {
                     text.push_str(&format!("\ntotals {debit} {credit}"));
                     Some(text)
                 }
+                _ => None,
+            })
+            .unwrap_or_default()
+    }
+
+    /// Write Checks' Recur opens Create Recurring Payments (capture p-583).
+    pub fn handle_write_check_recur(&mut self) {
+        let wanted = self.windows.iter().position(|window| match &window.body {
+            Body::WriteCheck(form) => form.recur_requested,
+            _ => false,
+        });
+        if let Some(index) = wanted {
+            let date = match &mut self.windows[index].body {
+                Body::WriteCheck(form) => {
+                    form.recur_requested = false;
+                    form.date.clone()
+                }
+                _ => return,
+            };
+            if !self
+                .windows
+                .iter()
+                .any(|window| window.title == recurring_dialog::TITLE && window.open)
+            {
+                self.windows.push(OpenWindow {
+                    title: recurring_dialog::TITLE.to_string(),
+                    body: Body::Recurring(Box::new(recurring_dialog::RecurringDialog::new(&date))),
+                    open: true,
+                });
+            }
+            self.status.message = recurring_dialog::TITLE.to_string();
+            return;
+        }
+        let closing = self.windows.iter().position(|window| match &window.body {
+            Body::Recurring(dialog) => dialog.close_requested || dialog.ok_requested,
+            _ => false,
+        });
+        if let Some(index) = closing {
+            self.windows[index].open = false;
+        }
+    }
+
+    /// Presses Write Checks' Recur button, for tests.
+    pub fn press_write_check_recur_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::WriteCheck(form) = &mut window.body {
+                form.recur_requested = true;
+            }
+        }
+        self.handle_write_check_recur();
+    }
+
+    /// The recurring window's sentence, for tests.
+    pub fn recurring_sentence_for_test(&self) -> String {
+        self.windows
+            .iter()
+            .find_map(|window| match &window.body {
+                Body::Recurring(dialog) => Some(dialog.sentence()),
                 _ => None,
             })
             .unwrap_or_default()
