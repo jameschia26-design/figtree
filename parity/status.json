@@ -363,6 +363,10 @@
   "notes": "crates/figtree-app/src/payroll_run.rs, refused until setup (capture p-326)",
   "status": "built"
  },
+ "dlg:pawlegacy.dll:144": {
+  "notes": "capture p-636: Terms Information with its four rows and OK/Cancel; crates/figtree-app/src/terms_info.rs. Which terms fill the rows was not observed and is left blank rather than guessed.",
+  "status": "built"
+ },
  "dlg:pawlegacy.dll:145": {
   "notes": "crates/figtree-app/src/inventory_adjust.rs from captures p-215 and p-45; one balanced journal with the stock account",
   "status": "built"
@@ -741,6 +745,10 @@
  },
  "dlg:sppeachw.dll:143": {
   "notes": "crates/figtree-app/src/payroll_run.rs, refused until setup (capture p-326)",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:144": {
+  "notes": "capture p-636: Terms Information with its four rows and OK/Cancel; crates/figtree-app/src/terms_info.rs. Which terms fill the rows was not observed and is left blank rather than guessed.",
   "status": "built"
  },
  "dlg:sppeachw.dll:145": {

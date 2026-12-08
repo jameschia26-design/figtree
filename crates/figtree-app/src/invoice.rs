@@ -203,6 +203,8 @@ pub struct InvoiceForm {
     pub email_requested: bool,
     /// Broadcast wants line items first (capture p-629).
     pub broadcast_requested: bool,
+    /// The Terms lookup opens Terms Information (capture p-636).
+    pub terms_lookup_requested: bool,
     /// The Row button's little menu: Add and Remove (capture p-609).
     pub row_menu_open: bool,
     /// The Layout button's menu: a ticked Predefined Standard and Customize
@@ -254,6 +256,7 @@ impl InvoiceForm {
             print_requested: false,
             email_requested: false,
             broadcast_requested: false,
+            terms_lookup_requested: false,
             row_menu_open: false,
             layout_menu_open: false,
             customize_layout_requested: false,

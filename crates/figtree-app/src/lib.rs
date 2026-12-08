@@ -77,6 +77,7 @@ pub mod settlement;
 pub mod statement_defaults;
 pub mod status;
 pub mod system_date;
+pub mod terms_info;
 pub mod time_expense;
 pub mod users;
 pub mod void_checks;
@@ -239,6 +240,7 @@ enum Body {
     Event(Box<event_window::EventWindow>),
     PurchaseTemplates(Box<purchase_templates::PurchaseTemplates>),
     InvoiceTemplates(Box<invoice_templates::InvoiceTemplates>),
+    TermsInfo(Box<terms_info::TermsInfo>),
     Reconcile(Box<reconcile::ReconcileView>),
     Budget(Box<budgets::BudgetWindow>),
     CompanyInfo(Box<company_info::CompanyInfoForm>),
@@ -1374,6 +1376,7 @@ impl Shell {
                 Body::Event(window) => window.draw(ui),
                 Body::PurchaseTemplates(window) => window.draw(ui),
                 Body::InvoiceTemplates(window) => window.draw(ui),
+                Body::TermsInfo(window) => window.draw(ui),
                 Body::Reconcile(view) => reconcile::draw_reconcile(ui, view),
                 Body::Budget(window) => budgets::draw_budget(ui, window),
                 Body::CompanyInfo(form) => company_info::draw_company_info(ui, form),
@@ -1494,6 +1497,7 @@ impl Shell {
         self.handle_invoice_reports();
         self.handle_invoice_print();
         self.handle_invoice_broadcast();
+        self.handle_terms_lookup();
         self.handle_settlement_journal();
         self.handle_settlement_buttons();
         self.handle_print_job();
@@ -8836,6 +8840,64 @@ impl Shell {
             }
         }
         self.handle_invoice_broadcast();
+    }
+
+    /// A transaction window's Terms lookup opens Terms Information
+    /// (capture p-636).
+    pub fn handle_terms_lookup(&mut self) {
+        let wanted = self.windows.iter().position(|window| match &window.body {
+            Body::Invoice(form) => form.terms_lookup_requested,
+            _ => false,
+        });
+        if let Some(index) = wanted {
+            if let Body::Invoice(form) = &mut self.windows[index].body {
+                form.terms_lookup_requested = false;
+            }
+            if !self
+                .windows
+                .iter()
+                .any(|window| window.title == terms_info::TITLE && window.open)
+            {
+                self.windows.push(OpenWindow {
+                    title: terms_info::TITLE.to_string(),
+                    body: Body::TermsInfo(Box::new(terms_info::TermsInfo::new())),
+                    open: true,
+                });
+            }
+            self.status.message = terms_info::TITLE.to_string();
+            return;
+        }
+        let closing = self.windows.iter().position(|window| match &window.body {
+            Body::TermsInfo(window) => window.close_requested || window.ok_requested,
+            _ => false,
+        });
+        if let Some(index) = closing {
+            self.windows[index].open = false;
+        }
+    }
+
+    /// Presses the open invoice window's Terms lookup, for tests.
+    pub fn press_terms_lookup_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::Invoice(form) = &mut window.body {
+                form.terms_lookup_requested = true;
+            }
+        }
+        self.handle_terms_lookup();
+    }
+
+    /// The open Terms Information window's rows, for tests.
+    pub fn terms_info_text_for_test(&self) -> String {
+        self.windows
+            .iter()
+            .find_map(|window| match &window.body {
+                Body::TermsInfo(info) => Some(format!(
+                    "{}|{}|{}|{}",
+                    info.date_due, info.discount_amount, info.discount_date, info.displayed_terms
+                )),
+                _ => None,
+            })
+            .unwrap_or_default()
     }
 
     fn menu_bar(&mut self, ui: &mut egui::Ui) {

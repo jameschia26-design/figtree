@@ -215,3 +215,11 @@ fn broadcast_refuses_an_invoice_with_no_lines() {
     );
     assert_eq!(shell.notice_buttons_for_test(), ["OK"]);
 }
+
+#[test]
+fn the_terms_lookup_opens_terms_information() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Sales/Invoicing...")));
+    shell.press_terms_lookup_for_test();
+    assert_eq!(shell.terms_info_text_for_test(), "|0.00||");
+}

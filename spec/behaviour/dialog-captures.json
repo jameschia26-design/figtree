@@ -39,6 +39,10 @@
   "validation": true,
   "validation_capture": "p-560-payments-vendor-name-required.png"
  },
+ "dlg:pawlegacy.dll:144": {
+  "capture": "p-636-terms-information.png",
+  "note": "a transaction window's Terms lookup opens Terms Information: OK and Cancel, then Date Due, Discount Amount (0.00), Discount Date and Displayed Terms"
+ },
  "dlg:pawlegacy.dll:176": {
   "capture": "p-202-inventory-items-window-open.png"
  },

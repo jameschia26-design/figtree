@@ -45,7 +45,7 @@ dlg:pawlegacy.dll:140,dialog,pawlegacy.dll,140,Receipts,built,crates/figtree-app
 dlg:pawlegacy.dll:141,dialog,pawlegacy.dll,141,Purchases/Receive Inventory,built,crates/figtree-app/src/invoice.rs via Tasks > Purchases/Receive Inventory (capture p-161)
 dlg:pawlegacy.dll:142,dialog,pawlegacy.dll,142,Sales/Invoicing,built,"crates/figtree-app/src/invoice.rs, from capture p-160"
 dlg:pawlegacy.dll:143,dialog,pawlegacy.dll,143,Payroll Entry,built,"crates/figtree-app/src/payroll_run.rs, refused until setup (capture p-326)"
-dlg:pawlegacy.dll:144,dialog,pawlegacy.dll,144,Terms Information,spec,"173x64, 10 controls"
+dlg:pawlegacy.dll:144,dialog,pawlegacy.dll,144,Terms Information,built,capture p-636: Terms Information with its four rows and OK/Cancel; crates/figtree-app/src/terms_info.rs. Which terms fill the rows was not observed and is left blank rather than guessed.
 dlg:pawlegacy.dll:145,dialog,pawlegacy.dll,145,Inventory Adjustments,built,crates/figtree-app/src/inventory_adjust.rs from captures p-215 and p-45; one balanced journal with the stock account
 dlg:pawlegacy.dll:147,dialog,pawlegacy.dll,147,Void Existing Checks,built,crates/figtree-app/src/void_checks.rs from capture p-321
 dlg:pawlegacy.dll:148,dialog,pawlegacy.dll,148,Purchase Orders,built,crates/figtree-app/src/orders.rs from capture p-213
@@ -397,7 +397,7 @@ dlg:sppeachw.dll:140,dialog,sppeachw.dll,140,Receipts,built,crates/figtree-app/s
 dlg:sppeachw.dll:141,dialog,sppeachw.dll,141,Purchases/Receive Inventory,built,crates/figtree-app/src/invoice.rs via Tasks > Purchases/Receive Inventory (capture p-161)
 dlg:sppeachw.dll:142,dialog,sppeachw.dll,142,Sales/Invoicing,built,"crates/figtree-app/src/invoice.rs, from capture p-160"
 dlg:sppeachw.dll:143,dialog,sppeachw.dll,143,Payroll Entry,built,"crates/figtree-app/src/payroll_run.rs, refused until setup (capture p-326)"
-dlg:sppeachw.dll:144,dialog,sppeachw.dll,144,Terms Information,spec,"173x64, 10 controls"
+dlg:sppeachw.dll:144,dialog,sppeachw.dll,144,Terms Information,built,capture p-636: Terms Information with its four rows and OK/Cancel; crates/figtree-app/src/terms_info.rs. Which terms fill the rows was not observed and is left blank rather than guessed.
 dlg:sppeachw.dll:145,dialog,sppeachw.dll,145,Inventory Adjustments,built,crates/figtree-app/src/inventory_adjust.rs from captures p-215 and p-45; one balanced journal with the stock account
 dlg:sppeachw.dll:147,dialog,sppeachw.dll,147,Void Existing Checks,built,crates/figtree-app/src/void_checks.rs from capture p-321
 dlg:sppeachw.dll:148,dialog,sppeachw.dll,148,Purchase Orders,built,crates/figtree-app/src/orders.rs from capture p-213
@@ -1943,6 +1943,10 @@ cap:p-63-purchase-order-entry.png,capture,vm,p-63-purchase-order-entry.png,purch
 cap:p-630-print-forms-disbursement-checks-from-write-checks.png,capture,vm,p-630-print-forms-disbursement-checks-from-write-checks.png,print forms disbursement checks from write checks,captured,
 cap:p-631-print-forms-missing-check-number.png,capture,vm,p-631-print-forms-missing-check-number.png,print forms missing check number,captured,
 cap:p-632-print-job-with-activation-error.png,capture,vm,p-632-print-job-with-activation-error.png,print job with activation error,captured,
+cap:p-633-maintain-menu.png,capture,vm,p-633-maintain-menu.png,maintain menu,captured,
+cap:p-634-maintain-customers-general.png,capture,vm,p-634-maintain-customers-general.png,maintain customers general,captured,
+cap:p-635-maintain-customers-payment-credit.png,capture,vm,p-635-maintain-customers-payment-credit.png,maintain customers payment credit,captured,
+cap:p-636-terms-information.png,capture,vm,p-636-terms-information.png,terms information,captured,
 cap:p-64-payments-cash-account-prompt.png,capture,vm,p-64-payments-cash-account-prompt.png,payments cash account prompt,captured,
 cap:p-65-payroll-entry-service-obsolete.png,capture,vm,p-65-payroll-entry-service-obsolete.png,payroll entry service obsolete,captured,
 cap:p-66-payroll-wizard-options.png,capture,vm,p-66-payroll-wizard-options.png,payroll wizard options,captured,
