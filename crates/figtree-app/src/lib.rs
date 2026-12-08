@@ -45,6 +45,8 @@ pub mod payroll_run;
 pub mod print_form;
 pub mod purchase_templates;
 pub mod recurring_dialog;
+pub mod report_groups;
+pub mod ship_to;
 
 /// The reference's own sentence when payroll is not set up yet.
 pub const PAYROLL_SETUP_REFUSAL: &str =
@@ -304,6 +306,9 @@ enum Body {
     FinanceCharge(Box<finance_charges::FinanceChargeForm>),
     VoidChecks(Box<void_checks::VoidChecksForm>),
     Assemblies(Box<assemblies::AssemblyForm>),
+    /// The ship-to editor behind the invoice's Ship To button.
+    ShipTo(Box<ship_to::ShipTo>),
+    ReportGroups(Box<report_groups::ReportGroups>),
     SelectForPo(Box<select_for_po::PoFilter>),
     Phases(Box<job_costs::PhasesWindow>),
     PayrollFormulas(Box<payroll_formulas::FormulasWindow>),
@@ -1345,6 +1350,7 @@ impl Shell {
                     }
                 });
         }
+        let report_names = self.all_report_names();
         let mut post: Option<usize> = None;
         let mut cancel: Option<usize> = None;
         let mut report_action: Option<(String, String)> = None;
@@ -1487,6 +1493,8 @@ impl Shell {
                 Body::Restore(state) => draw_restore(ui, state),
                 Body::Customer(form) => customer::draw_customer(ui, form),
                 Body::Invoice(form) => invoice::draw_invoice(ui, form),
+                Body::ShipTo(ship) => ship.draw(ui),
+                Body::ReportGroups(groups) => groups.draw(ui, &report_names),
                 Body::PayrollSetup(wizard) => payroll_setup::draw_wizard(ui, wizard),
                 Body::PayRun(form) => payroll_run::draw_pay_run(ui, form),
                 Body::CustomerDefaults(defaults, tab) => {
@@ -1646,6 +1654,8 @@ impl Shell {
         self.handle_settlement_journal();
         self.handle_settlement_buttons();
         self.handle_order_convert();
+        self.handle_ship_to();
+        self.handle_report_groups();
         self.handle_pay_labor();
         if let Some(label) = take_link_click() {
             self.open_link(&label);
@@ -2735,6 +2745,78 @@ impl Shell {
 
     /// Convert asks the reference's Convert Quote dialog (template
     /// pawlegacy.dll:151), which is a form we do not fill in yet.
+    /// Opens the ship-to editor when the invoice's Ship To button is pressed,
+    /// and copies its fields back on OK (pawlegacy.dll:IDDLG_SOSHIPTO).
+    fn handle_ship_to(&mut self) {
+        let requested = self
+            .windows
+            .iter()
+            .any(|window| matches!(&window.body, Body::Invoice(form) if form.ship_to_requested));
+        if requested {
+            for window in &mut self.windows {
+                if let Body::Invoice(form) = &mut window.body {
+                    form.ship_to_requested = false;
+                }
+            }
+            if self.windows.iter().any(|w| w.title == "Ship To Address") {
+                return;
+            }
+            let mut ship = ship_to::ShipTo::default();
+            for window in &self.windows {
+                if let Body::Invoice(form) = &window.body {
+                    ship.name = form.ship_to.clone();
+                    ship.address1 = form.ship_address1.clone();
+                    ship.address2 = form.ship_address2.clone();
+                    ship.city = form.ship_city.clone();
+                    ship.state = form.ship_state.clone();
+                    ship.zip = form.ship_zip.clone();
+                    ship.country = form.ship_country.clone();
+                }
+            }
+            self.windows.push(OpenWindow {
+                title: "Ship To Address".to_string(),
+                body: Body::ShipTo(Box::new(ship)),
+                open: true,
+            });
+            return;
+        }
+        let mut done = None;
+        for window in &mut self.windows {
+            if let Body::ShipTo(ship) = &mut window.body {
+                if ship.ok_requested {
+                    ship.ok_requested = false;
+                    done = Some((
+                        ship.name.clone(),
+                        ship.address1.clone(),
+                        ship.address2.clone(),
+                        ship.city.clone(),
+                        ship.state.clone(),
+                        ship.zip.clone(),
+                        ship.country.clone(),
+                    ));
+                } else if ship.cancel_requested {
+                    ship.cancel_requested = false;
+                    done = Some(Default::default());
+                }
+            }
+        }
+        let Some((name, address1, address2, city, state, zip, country)) = done else {
+            return;
+        };
+        for window in &mut self.windows {
+            if let Body::Invoice(form) = &mut window.body {
+                form.ship_to = name.clone();
+                form.ship_address1 = address1.clone();
+                form.ship_address2 = address2.clone();
+                form.ship_city = city.clone();
+                form.ship_state = state.clone();
+                form.ship_zip = zip.clone();
+                form.ship_country = country.clone();
+            }
+        }
+        self.windows.retain(|w| w.title != "Ship To Address");
+    }
+
     fn handle_order_convert(&mut self) {
         let convert = self.windows.iter_mut().any(|window| {
             if let Body::Orders(orders) = &mut window.body {
@@ -9298,6 +9380,49 @@ impl Shell {
         }
     }
 
+    /// True when a window with this exact title is open, for tests.
+    pub fn has_window_for_test(&self, title: &str) -> bool {
+        self.window_titles().iter().any(|open| open == title)
+    }
+
+    /// Types a name into the open ship-to editor, for tests.
+    pub fn set_ship_to_name_for_test(&mut self, name: &str) {
+        for window in &mut self.windows {
+            if let Body::ShipTo(ship) = &mut window.body {
+                ship.name = name.to_string();
+            }
+        }
+    }
+
+    /// Presses the ship-to editor's OK, for tests.
+    pub fn press_ship_to_ok_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::ShipTo(ship) = &mut window.body {
+                ship.ok_requested = true;
+            }
+        }
+    }
+
+    /// Presses the ship-to editor's Cancel, for tests.
+    pub fn set_ship_to_cancel_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::ShipTo(ship) = &mut window.body {
+                ship.cancel_requested = true;
+            }
+        }
+    }
+
+    /// The invoice's ship-to name, for tests.
+    pub fn invoice_ship_to_name_for_test(&self) -> String {
+        self.windows
+            .iter()
+            .find_map(|window| match &window.body {
+                Body::Invoice(form) => Some(form.ship_to.clone()),
+                _ => None,
+            })
+            .unwrap_or_default()
+    }
+
     pub fn window_titles(&self) -> Vec<String> {
         self.windows
             .iter()
@@ -11109,6 +11234,89 @@ impl Shell {
                 form.tab = tab;
             }
         }
+    }
+
+    /// Every report name the selector knows, for the Report Groups editor.
+    fn all_report_names(&self) -> Vec<String> {
+        let mut names = Vec::new();
+        for category in self.catalogue.categories() {
+            names.extend(self.catalogue.reports(category));
+        }
+        names
+    }
+
+    /// Opens the Report Groups editor when its Group button is pressed, and
+    /// saves or closes it on the window's own buttons (pawlegacy.dll:155).
+    fn handle_report_groups(&mut self) {
+        let requested = self
+            .windows
+            .iter()
+            .any(|window| matches!(&window.body, Body::Selector(state) if state.group_requested));
+        if requested {
+            for window in &mut self.windows {
+                if let Body::Selector(state) = &mut window.body {
+                    state.group_requested = false;
+                }
+            }
+            if self.windows.iter().any(|w| w.title == report_groups::TITLE) {
+                return;
+            }
+            let groups = report_groups::ReportGroups::load(&self.db);
+            self.windows.push(OpenWindow {
+                title: report_groups::TITLE.to_string(),
+                body: Body::ReportGroups(Box::new(groups)),
+                open: true,
+            });
+            return;
+        }
+        let mut save = false;
+        let mut close = false;
+        for window in &mut self.windows {
+            if let Body::ReportGroups(groups) = &mut window.body {
+                if groups.save_requested {
+                    groups.save_requested = false;
+                    save = true;
+                }
+                if groups.close_requested {
+                    groups.close_requested = false;
+                    close = true;
+                    save = false;
+                }
+            }
+        }
+        if save {
+            for window in &mut self.windows {
+                if let Body::ReportGroups(groups) = &mut window.body {
+                    let _ = groups.save(&self.db);
+                }
+            }
+        }
+        if close {
+            self.windows.retain(|w| w.title != report_groups::TITLE);
+        }
+    }
+
+    /// Opens the Report Groups editor, which the Reports window's Group button
+    /// reaches (pawlegacy.dll:155).
+    pub fn open_report_groups_for_test(&mut self) {
+        self.open_screen_for_test("Select a Report or Form");
+        for window in &mut self.windows {
+            if let Body::Selector(state) = &mut window.body {
+                state.group_requested = true;
+            }
+        }
+        self.handle_report_groups();
+    }
+
+    /// Opens the invoice's Ship To editor, which has no menu entry of its own.
+    pub fn open_ship_to_for_test(&mut self) {
+        self.open_screen_for_test("Sales/Invoicing");
+        for window in &mut self.windows {
+            if let Body::Invoice(form) = &mut window.body {
+                form.ship_to_requested = true;
+            }
+        }
+        self.handle_ship_to();
     }
 
     /// Shows the Forms half of the Select a Report or Form window.

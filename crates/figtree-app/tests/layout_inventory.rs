@@ -321,7 +321,7 @@ fn report(id: &str, placed: &Placed) -> Result<(), String> {
 
 /// Windows whose template captions are all drawn today, so the check can fail
 /// the build if one goes missing.
-const VERIFIED: [(&str, &str); 29] = [
+const VERIFIED: [(&str, &str); 31] = [
     ("Company Information", "pawlegacy.dll:80"),
     ("Void Checks", "pawlegacy.dll:147"),
     ("General Ledger Defaults", "pawlegacy.dll:153"),
@@ -351,6 +351,8 @@ const VERIFIED: [(&str, &str); 29] = [
     ("About Figtree Accounting", "pawlegacy.dll:111"),
     ("Item Prices", "pawlegacy.dll:734"),
     ("Select a Report or Form", "pawlegacy.dll:431"),
+    ("Ship To Address", "pawlegacy.dll:IDDLG_SOSHIPTO"),
+    ("Report Groups", "pawlegacy.dll:155"),
 ];
 
 /// How many tabs a window has; every tab is opened in turn, because a caption
@@ -376,6 +378,8 @@ fn captions_of(screen: &str) -> Placed {
     match screen {
         "Terms Information" => shell.open_terms_info(),
         "Create Event" => shell.open_event("12/8/26", false),
+        "Ship To Address" => shell.open_ship_to_for_test(),
+        "Report Groups" => shell.open_report_groups_for_test(),
         "Select a Report or Form" => {
             // The Forms half carries its own captions (capture p-49).
             shell.open_screen_for_test(screen);

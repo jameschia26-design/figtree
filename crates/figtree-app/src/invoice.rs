@@ -176,6 +176,8 @@ pub struct InvoiceForm {
     pub ap_account: String,
     /// The Ship To box beside the bill-to name (capture p-657).
     pub ship_to: String,
+    /// The Ship To button asks for the address editor (IDDLG_SOSHIPTO).
+    pub ship_to_requested: bool,
     pub ship_address1: String,
     pub ship_address2: String,
     pub ship_city: String,
@@ -247,6 +249,7 @@ impl InvoiceForm {
             sales_rep: String::new(),
             ap_account: "2000".into(),
             ship_to: String::new(),
+            ship_to_requested: false,
             ship_address1: String::new(),
             ship_address2: String::new(),
             ship_city: String::new(),
@@ -522,7 +525,12 @@ pub fn draw_invoice(ui: &mut egui::Ui, form: &mut InvoiceForm) {
         });
         ui.add_space(8.0);
         ui.vertical(|ui| {
-            ui.label("Ship To:");
+            ui.horizontal(|ui| {
+                ui.label("Ship To:");
+                if ui.small_button("..").clicked() {
+                    form.ship_to_requested = true;
+                }
+            });
             egui::Frame::group(ui.style()).show(ui, |ui| {
                 ui.horizontal(|ui| {
                     ui.add(egui::TextEdit::singleline(&mut form.ship_to).desired_width(150.0));

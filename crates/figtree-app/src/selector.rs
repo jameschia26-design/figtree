@@ -188,6 +188,8 @@ pub struct SelectorState {
     pub crystal_notice_shown: bool,
     /// The Copy button asks for the copy window (capture p-654).
     pub copy_requested: bool,
+    /// The Group button asks for the Report Groups editor (pawlegacy.dll:155).
+    pub group_requested: bool,
 }
 
 impl SelectorState {
@@ -411,6 +413,9 @@ pub fn draw(
             }
             if response.clicked() && label == "Copy" {
                 state.copy_requested = true;
+            }
+            if response.clicked() && label == "Group" && !state.forms_tab {
+                state.group_requested = true;
             }
         }
     });
