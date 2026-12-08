@@ -1280,321 +1280,11 @@ impl Shell {
             if self.centre == 0 {
                 draw_business_status(ui, &self.status_page());
             } else {
-                // A navigation centre's page: its own header, toolbar and
-                // sub-tabs, then a framed task panel (capture p-117).
-                let centre_name = NAV[self.centre];
-                ui.horizontal(|ui| {
-                    ui.strong(centre_name);
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        let _ = ui.button("GO");
-                        ui.label("Search Help");
-                    });
-                });
-                ui.horizontal(|ui| {
-                    for caption in ["Hide", "Refresh"] {
-                        let _ = ui.button(caption);
-                    }
-                    ui.label("System Date:");
-                    ui.label(figtree_core::arap::Date::today().us_short());
-                    ui.separator();
-                    ui.label("Period");
-                    let _ = ui.button("Make this the default page");
-                });
-                ui.horizontal(|ui| {
-                    // Only the customers and sales centre's second tab is
-                    // captured (p-117, p-123); the others show their own page
-                    // alone rather than an invented tab.
-                    let _ = ui.selectable_label(true, centre_name);
-                    if self.centre == 1 {
-                        let _ = ui.selectable_label(false, "Customer Management");
-                    }
-                });
-                ui.separator();
-                let banking = self.centre == 5;
-                let vendors = self.centre == 2;
-                let inventory = self.centre == 3;
-                let payroll = self.centre == 4;
-                let mut open: Option<String> = None;
-                if banking {
-                    // The banking page keeps its tasks on the left and its
-                    // figures on the right (capture p-119).
-                    ui.horizontal_top(|ui| {
-                        ui.allocate_ui_with_layout(
-                            egui::vec2(440.0, 470.0),
-                            egui::Layout::top_down(egui::Align::LEFT),
-                            |ui| {
-                                status_panel(ui, &format!("{centre_name} Tasks"), |ui| {
-                                    open = draw_hub_tiles(ui, self.centre);
-                                });
-                            },
-                        );
-                        ui.allocate_ui_with_layout(
-                            egui::vec2(370.0, 470.0),
-                            egui::Layout::top_down(egui::Align::LEFT),
-                            |ui| {
-                                status_panel(ui, "Bills to Pay", |ui| {
-                                    draw_bills_to_pay(ui, &self.bills_to_pay_rows());
-                                });
-                                status_panel(ui, "Account Balances", |ui| {
-                                    draw_account_balances(ui, &self.status_page());
-                                });
-                            },
-                        );
-                    });
-                    ui.horizontal_top(|ui| {
-                        ui.allocate_ui_with_layout(
-                            egui::vec2(520.0, 200.0),
-                            egui::Layout::top_down(egui::Align::LEFT),
-                            |ui| {
-                                status_panel(ui, "Recently Used Banking Reports", |ui| {
-                                    for report in RECENT_BANKING_REPORTS {
-                                        ui.horizontal(|ui| {
-                                            ui.label(report);
-                                            ui.with_layout(
-                                                egui::Layout::right_to_left(egui::Align::Center),
-                                                |ui| {
-                                                    let _ = ui.small_button("Print");
-                                                    let _ = ui.small_button("View");
-                                                },
-                                            );
-                                        });
-                                    }
-                                    let _ = ui.link("View All Banking Reports");
-                                });
-                            },
-                        );
-                        ui.allocate_ui_with_layout(
-                            egui::vec2(290.0, 200.0),
-                            egui::Layout::top_down(egui::Align::LEFT),
-                            |ui| {
-                                status_panel(ui, "Online Banking", |ui| {
-                                    ui.label("Select an Account:");
-                                    ui.label("");
-                                    // Online services stay visible and switched off.
-                                    let _ = ui.add_enabled(
-                                        false,
-                                        egui::Button::new("Import Bank Statement"),
-                                    );
-                                });
-                            },
-                        );
-                    });
-                } else if vendors {
-                    // The vendors page keeps its vendor list, its reports and
-                    // its aged payables beside the tasks (capture p-116).
-                    ui.horizontal_top(|ui| {
-                        ui.allocate_ui_with_layout(
-                            egui::vec2(440.0, 460.0),
-                            egui::Layout::top_down(egui::Align::LEFT),
-                            |ui| {
-                                status_panel(ui, &format!("{centre_name} Tasks"), |ui| {
-                                    open = draw_hub_tiles(ui, self.centre);
-                                });
-                            },
-                        );
-                        ui.allocate_ui_with_layout(
-                            egui::vec2(370.0, 460.0),
-                            egui::Layout::top_down(egui::Align::LEFT),
-                            |ui| {
-                                status_panel(ui, "Vendors", |ui| {
-                                    draw_vendor_list(ui, &self.vendor_list_rows());
-                                });
-                            },
-                        );
-                    });
-                    ui.horizontal_top(|ui| {
-                        ui.allocate_ui_with_layout(
-                            egui::vec2(440.0, 200.0),
-                            egui::Layout::top_down(egui::Align::LEFT),
-                            |ui| {
-                                status_panel(ui, "Recently Used Vendor Reports", |ui| {
-                                    for report in RECENT_VENDOR_REPORTS {
-                                        ui.horizontal(|ui| {
-                                            ui.label(report);
-                                            ui.with_layout(
-                                                egui::Layout::right_to_left(egui::Align::Center),
-                                                |ui| {
-                                                    let _ = ui.small_button("Print");
-                                                    let _ = ui.small_button("View");
-                                                },
-                                            );
-                                        });
-                                    }
-                                    let _ = ui.link("View All Vendor & Purchases Reports");
-                                });
-                            },
-                        );
-                        ui.allocate_ui_with_layout(
-                            egui::vec2(370.0, 200.0),
-                            egui::Layout::top_down(egui::Align::LEFT),
-                            |ui| {
-                                status_panel(ui, "Aged Payables", |ui| {
-                                    let page = self.status_page();
-                                    draw_aging(ui, &page.aged_payables, "hub-aged-payables");
-                                });
-                                status_panel(ui, "Figtree Solutions", |ui| {
-                                    let _ = ui.link("Checks & Forms");
-                                });
-                            },
-                        );
-                    });
-                } else if inventory {
-                    // The inventory page lists its items with their stock and
-                    // its reports beside the tasks (capture p-122).
-                    ui.horizontal_top(|ui| {
-                        ui.allocate_ui_with_layout(
-                            egui::vec2(440.0, 460.0),
-                            egui::Layout::top_down(egui::Align::LEFT),
-                            |ui| {
-                                status_panel(ui, &format!("{centre_name} Tasks"), |ui| {
-                                    open = draw_hub_tiles(ui, self.centre);
-                                });
-                            },
-                        );
-                        ui.allocate_ui_with_layout(
-                            egui::vec2(370.0, 460.0),
-                            egui::Layout::top_down(egui::Align::LEFT),
-                            |ui| {
-                                status_panel(ui, "Inventory", |ui| {
-                                    draw_inventory_list(ui, &self.inventory_rows());
-                                    let _ = ui.link("View Detailed List");
-                                });
-                            },
-                        );
-                    });
-                    ui.horizontal_top(|ui| {
-                        ui.allocate_ui_with_layout(
-                            egui::vec2(440.0, 200.0),
-                            egui::Layout::top_down(egui::Align::LEFT),
-                            |ui| {
-                                status_panel(ui, "Recently Used Inventory Reports", |ui| {
-                                    for report in RECENT_INVENTORY_REPORTS {
-                                        ui.horizontal(|ui| {
-                                            ui.label(report);
-                                            ui.with_layout(
-                                                egui::Layout::right_to_left(egui::Align::Center),
-                                                |ui| {
-                                                    let _ = ui.small_button("Print");
-                                                    let _ = ui.small_button("View");
-                                                },
-                                            );
-                                        });
-                                    }
-                                    let _ = ui.link("View All Inventory & Services Reports");
-                                });
-                            },
-                        );
-                        ui.allocate_ui_with_layout(
-                            egui::vec2(370.0, 200.0),
-                            egui::Layout::top_down(egui::Align::LEFT),
-                            |ui| {
-                                status_panel(ui, "Cost of Sales Trend", |ui| {
-                                    // The chart's lines and axis labels are
-                                    // artwork we redraw; its legend is words.
-                                    ui.horizontal(|ui| {
-                                        for line in ["Revenue", "Cost of Sales", "Gross Profit"] {
-                                            ui.label(format!("- {line}"));
-                                        }
-                                    });
-                                    let _ = ui.link("View Inventory Profitability Report");
-                                });
-                                status_panel(ui, "Figtree Solutions", |ui| {
-                                    ui.horizontal(|ui| {
-                                        let _ = ui.link("3rd Party Add-on Solutions");
-                                        let _ = ui.link("Training");
-                                    });
-                                });
-                            },
-                        );
-                    });
-                } else if payroll {
-                    // The payroll page keeps its employees, its 1099 vendors
-                    // and its reports beside the tasks (capture p-118).
-                    ui.horizontal_top(|ui| {
-                        ui.allocate_ui_with_layout(
-                            egui::vec2(440.0, 460.0),
-                            egui::Layout::top_down(egui::Align::LEFT),
-                            |ui| {
-                                status_panel(ui, &format!("{centre_name} Tasks"), |ui| {
-                                    open = draw_hub_tiles(ui, self.centre);
-                                });
-                            },
-                        );
-                        ui.allocate_ui_with_layout(
-                            egui::vec2(370.0, 460.0),
-                            egui::Layout::top_down(egui::Align::LEFT),
-                            |ui| {
-                                status_panel(ui, "Employees", |ui| {
-                                    draw_employees(ui, &self.employee_list_rows());
-                                    let _ = ui.link("View Detailed List");
-                                });
-                                status_panel(ui, "1099 Vendors", |ui| {
-                                    egui::Grid::new("hub-1099")
-                                        .num_columns(4)
-                                        .striped(true)
-                                        .show(ui, |ui| {
-                                            for heading in [
-                                                "1099 Vendor ID",
-                                                "1099 Vendor Name",
-                                                "Telephone 1",
-                                                "Last Payment Amt",
-                                            ] {
-                                                ui.strong(heading);
-                                            }
-                                            ui.end_row();
-                                        });
-                                    // Nothing marks a vendor as a 1099 vendor yet,
-                                    // so the grid keeps its headings and no rows.
-                                    let _ = ui.link("View Detailed List");
-                                });
-                            },
-                        );
-                    });
-                    ui.horizontal_top(|ui| {
-                        ui.allocate_ui_with_layout(
-                            egui::vec2(440.0, 200.0),
-                            egui::Layout::top_down(egui::Align::LEFT),
-                            |ui| {
-                                status_panel(ui, "Recently Used Employee Reports", |ui| {
-                                    for report in RECENT_EMPLOYEE_REPORTS {
-                                        ui.horizontal(|ui| {
-                                            ui.label(report);
-                                            ui.with_layout(
-                                                egui::Layout::right_to_left(egui::Align::Center),
-                                                |ui| {
-                                                    let _ = ui.small_button("Print");
-                                                    let _ = ui.small_button("View");
-                                                },
-                                            );
-                                        });
-                                    }
-                                    let _ = ui.link("View All Employees & Payroll Reports");
-                                });
-                            },
-                        );
-                        ui.allocate_ui_with_layout(
-                            egui::vec2(370.0, 200.0),
-                            egui::Layout::top_down(egui::Align::LEFT),
-                            |ui| {
-                                status_panel(ui, "Figtree Solutions", |ui| {
-                                    let _ = ui.link("Full-Service Payroll");
-                                    let _ = ui.link("In-House Payroll");
-                                    ui.horizontal(|ui| {
-                                        let _ = ui.link("Checks & Forms");
-                                        let _ = ui.link("Product Feedback");
-                                    });
-                                });
-                            },
-                        );
-                    });
-                } else {
-                    status_panel(ui, &format!("{centre_name} Tasks"), |ui| {
-                        open = draw_hub_tiles(ui, self.centre);
-                    });
-                }
-                if let Some(label) = open {
-                    self.pending_tile = Some(label);
-                }
+                // A navigation centre's page scrolls: the company page alone
+                // is taller than the window (capture p-121).
+                egui::ScrollArea::vertical()
+                    .id_salt("hub-page")
+                    .show(ui, |ui| draw_centre_page(self, ui));
             }
         });
 
@@ -11050,6 +10740,56 @@ impl Shell {
         self.status.message = format!("Account List: {count} accounts");
     }
 
+    /// The Company Information block of the company page (capture p-121). A
+    /// value the company file does not hold is left blank rather than guessed.
+    fn company_information_rows(&self) -> Vec<(String, String)> {
+        let setting = |key: &str| self.db.setting(key).ok().flatten().unwrap_or_default();
+        vec![
+            (
+                "State Employer ID:".to_string(),
+                setting("company.state_employer_id"),
+            ),
+            (
+                "Fed Employer ID:".to_string(),
+                setting("company.fed_employer_id"),
+            ),
+            (
+                "State Unemployment ID:".to_string(),
+                setting("company.state_unemployment_id"),
+            ),
+            (
+                "Form Of Business:".to_string(),
+                setting("company.form_of_business"),
+            ),
+            ("Directory:".to_string(), self.db_file_display()),
+            (
+                "Posting Method:".to_string(),
+                setting("company.posting_method"),
+            ),
+            (
+                "Direct Deposit:".to_string(),
+                setting("company.direct_deposit"),
+            ),
+            (
+                "Figtree Payroll Service:".to_string(),
+                setting("company.payroll_service"),
+            ),
+            (
+                "Accounting Method:".to_string(),
+                setting("company.accounting_method"),
+            ),
+            ("Audit Trail:".to_string(), setting("company.audit_trail")),
+        ]
+    }
+
+    /// Where the open company's file sits, as the company page prints it.
+    fn db_file_display(&self) -> String {
+        self.company_file
+            .as_ref()
+            .map(|path| path.display().to_string())
+            .unwrap_or_default()
+    }
+
     /// The employee rows of the payroll page (capture p-118).
     fn employee_list_rows(&self) -> Vec<Vec<String>> {
         self.db
@@ -14531,6 +14271,55 @@ fn status_panel_linked(
     ui.add_space(4.0);
 }
 
+/// The company page's shortcut list, read off capture p-121. A line without a
+/// title is one of the shortcuts under the title above it.
+pub const COMPANY_LINKS: [(&str, &str); 14] = [
+    ("Data Maintenance", "Back up your company data"),
+    ("", "Automate your backup process"),
+    ("", "Restore a backup"),
+    ("", "Verify that company files are missing or damaged"),
+    ("", "Archive old company data"),
+    ("", "Purge unused or inactive data"),
+    ("", "Import and Export data from other applications"),
+    (
+        "Check for Figtree Updates",
+        "View or download improvements to Figtree.",
+    ),
+    (
+        "Year End Wizard",
+        "Close out an open fiscal year, payroll tax year, or both.",
+    ),
+    (
+        "General Journal Entry",
+        "Create journal entries for things like beginning balances, depreciation, and balance transfers.",
+    ),
+    (
+        "Synchronize Figtree Data on the Web",
+        "Synchronize your data with resources with your Figtree desktop application.",
+    ),
+    ("Reports", "View company reports"),
+    ("Business Analytics", "View financial analysis..."),
+    ("", ""),
+];
+
+/// The company page's financial statements (capture p-121).
+pub const FINANCIAL_STATEMENTS: [&str; 5] = [
+    "Std Income Stmnt",
+    "Std Balance Sheet",
+    "Std Income 2 yrs",
+    "Std Income/Budget",
+    "Std GL Account Summary",
+];
+
+/// The company page's report list (capture p-121).
+pub const COMPANY_REPORTS: [&str; 5] = [
+    "General Ledger",
+    "Audit Trail Report",
+    "Find Transactions Report",
+    "Daily Register",
+    "Internal Accounting Review View",
+];
+
 /// The payroll page's report list, read off capture p-118.
 pub const RECENT_EMPLOYEE_REPORTS: [&str; 5] = [
     "Payroll Register",
@@ -14632,6 +14421,421 @@ pub const RECENT_BANKING_REPORTS: [&str; 5] = [
     "Deposits in Transit",
     "Outstanding Checks",
 ];
+
+/// A navigation centre's page: header, toolbar, sub-tabs and the panels
+/// the capture shows for that centre.
+fn draw_centre_page(shell: &mut Shell, ui: &mut egui::Ui) {
+    // A navigation centre's page: its own header, toolbar and
+    // sub-tabs, then a framed task panel (capture p-117).
+    let centre_name = NAV[shell.centre];
+    ui.horizontal(|ui| {
+        ui.strong(centre_name);
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            let _ = ui.button("GO");
+            ui.label("Search Help");
+        });
+    });
+    ui.horizontal(|ui| {
+        for caption in ["Hide", "Refresh"] {
+            let _ = ui.button(caption);
+        }
+        ui.label("System Date:");
+        ui.label(figtree_core::arap::Date::today().us_short());
+        ui.separator();
+        ui.label("Period");
+        let _ = ui.button("Make this the default page");
+    });
+    ui.horizontal(|ui| {
+        // Only the customers and sales centre's second tab is
+        // captured (p-117, p-123); the others show their own page
+        // alone rather than an invented tab.
+        let _ = ui.selectable_label(true, centre_name);
+        if shell.centre == 1 {
+            let _ = ui.selectable_label(false, "Customer Management");
+        }
+    });
+    ui.separator();
+    let banking = shell.centre == 5;
+    let vendors = shell.centre == 2;
+    let inventory = shell.centre == 3;
+    let payroll = shell.centre == 4;
+    let company_page = shell.centre == 6;
+    let mut open: Option<String> = None;
+    if banking {
+        // The banking page keeps its tasks on the left and its
+        // figures on the right (capture p-119).
+        ui.horizontal_top(|ui| {
+            ui.allocate_ui_with_layout(
+                egui::vec2(440.0, 470.0),
+                egui::Layout::top_down(egui::Align::LEFT),
+                |ui| {
+                    status_panel(ui, &format!("{centre_name} Tasks"), |ui| {
+                        open = draw_hub_tiles(ui, shell.centre);
+                    });
+                },
+            );
+            ui.allocate_ui_with_layout(
+                egui::vec2(370.0, 470.0),
+                egui::Layout::top_down(egui::Align::LEFT),
+                |ui| {
+                    status_panel(ui, "Bills to Pay", |ui| {
+                        draw_bills_to_pay(ui, &shell.bills_to_pay_rows());
+                    });
+                    status_panel(ui, "Account Balances", |ui| {
+                        draw_account_balances(ui, &shell.status_page());
+                    });
+                },
+            );
+        });
+        ui.horizontal_top(|ui| {
+            ui.allocate_ui_with_layout(
+                egui::vec2(520.0, 200.0),
+                egui::Layout::top_down(egui::Align::LEFT),
+                |ui| {
+                    status_panel(ui, "Recently Used Banking Reports", |ui| {
+                        for report in RECENT_BANKING_REPORTS {
+                            ui.horizontal(|ui| {
+                                ui.label(report);
+                                ui.with_layout(
+                                    egui::Layout::right_to_left(egui::Align::Center),
+                                    |ui| {
+                                        let _ = ui.small_button("Print");
+                                        let _ = ui.small_button("View");
+                                    },
+                                );
+                            });
+                        }
+                        let _ = ui.link("View All Banking Reports");
+                    });
+                },
+            );
+            ui.allocate_ui_with_layout(
+                egui::vec2(290.0, 200.0),
+                egui::Layout::top_down(egui::Align::LEFT),
+                |ui| {
+                    status_panel(ui, "Online Banking", |ui| {
+                        ui.label("Select an Account:");
+                        ui.label("");
+                        // Online services stay visible and switched off.
+                        let _ = ui.add_enabled(false, egui::Button::new("Import Bank Statement"));
+                    });
+                },
+            );
+        });
+    } else if vendors {
+        // The vendors page keeps its vendor list, its reports and
+        // its aged payables beside the tasks (capture p-116).
+        ui.horizontal_top(|ui| {
+            ui.allocate_ui_with_layout(
+                egui::vec2(440.0, 460.0),
+                egui::Layout::top_down(egui::Align::LEFT),
+                |ui| {
+                    status_panel(ui, &format!("{centre_name} Tasks"), |ui| {
+                        open = draw_hub_tiles(ui, shell.centre);
+                    });
+                },
+            );
+            ui.allocate_ui_with_layout(
+                egui::vec2(370.0, 460.0),
+                egui::Layout::top_down(egui::Align::LEFT),
+                |ui| {
+                    status_panel(ui, "Vendors", |ui| {
+                        draw_vendor_list(ui, &shell.vendor_list_rows());
+                    });
+                },
+            );
+        });
+        ui.horizontal_top(|ui| {
+            ui.allocate_ui_with_layout(
+                egui::vec2(440.0, 200.0),
+                egui::Layout::top_down(egui::Align::LEFT),
+                |ui| {
+                    status_panel(ui, "Recently Used Vendor Reports", |ui| {
+                        for report in RECENT_VENDOR_REPORTS {
+                            ui.horizontal(|ui| {
+                                ui.label(report);
+                                ui.with_layout(
+                                    egui::Layout::right_to_left(egui::Align::Center),
+                                    |ui| {
+                                        let _ = ui.small_button("Print");
+                                        let _ = ui.small_button("View");
+                                    },
+                                );
+                            });
+                        }
+                        let _ = ui.link("View All Vendor & Purchases Reports");
+                    });
+                },
+            );
+            ui.allocate_ui_with_layout(
+                egui::vec2(370.0, 200.0),
+                egui::Layout::top_down(egui::Align::LEFT),
+                |ui| {
+                    status_panel(ui, "Aged Payables", |ui| {
+                        let page = shell.status_page();
+                        draw_aging(ui, &page.aged_payables, "hub-aged-payables");
+                    });
+                    status_panel(ui, "Figtree Solutions", |ui| {
+                        let _ = ui.link("Checks & Forms");
+                    });
+                },
+            );
+        });
+    } else if inventory {
+        // The inventory page lists its items with their stock and
+        // its reports beside the tasks (capture p-122).
+        ui.horizontal_top(|ui| {
+            ui.allocate_ui_with_layout(
+                egui::vec2(440.0, 460.0),
+                egui::Layout::top_down(egui::Align::LEFT),
+                |ui| {
+                    status_panel(ui, &format!("{centre_name} Tasks"), |ui| {
+                        open = draw_hub_tiles(ui, shell.centre);
+                    });
+                },
+            );
+            ui.allocate_ui_with_layout(
+                egui::vec2(370.0, 460.0),
+                egui::Layout::top_down(egui::Align::LEFT),
+                |ui| {
+                    status_panel(ui, "Inventory", |ui| {
+                        draw_inventory_list(ui, &shell.inventory_rows());
+                        let _ = ui.link("View Detailed List");
+                    });
+                },
+            );
+        });
+        ui.horizontal_top(|ui| {
+            ui.allocate_ui_with_layout(
+                egui::vec2(440.0, 200.0),
+                egui::Layout::top_down(egui::Align::LEFT),
+                |ui| {
+                    status_panel(ui, "Recently Used Inventory Reports", |ui| {
+                        for report in RECENT_INVENTORY_REPORTS {
+                            ui.horizontal(|ui| {
+                                ui.label(report);
+                                ui.with_layout(
+                                    egui::Layout::right_to_left(egui::Align::Center),
+                                    |ui| {
+                                        let _ = ui.small_button("Print");
+                                        let _ = ui.small_button("View");
+                                    },
+                                );
+                            });
+                        }
+                        let _ = ui.link("View All Inventory & Services Reports");
+                    });
+                },
+            );
+            ui.allocate_ui_with_layout(
+                egui::vec2(370.0, 200.0),
+                egui::Layout::top_down(egui::Align::LEFT),
+                |ui| {
+                    status_panel(ui, "Cost of Sales Trend", |ui| {
+                        // The chart's lines and axis labels are
+                        // artwork we redraw; its legend is words.
+                        ui.horizontal(|ui| {
+                            for line in ["Revenue", "Cost of Sales", "Gross Profit"] {
+                                ui.label(format!("- {line}"));
+                            }
+                        });
+                        let _ = ui.link("View Inventory Profitability Report");
+                    });
+                    status_panel(ui, "Figtree Solutions", |ui| {
+                        ui.horizontal(|ui| {
+                            let _ = ui.link("3rd Party Add-on Solutions");
+                            let _ = ui.link("Training");
+                        });
+                    });
+                },
+            );
+        });
+    } else if payroll {
+        // The payroll page keeps its employees, its 1099 vendors
+        // and its reports beside the tasks (capture p-118).
+        ui.horizontal_top(|ui| {
+            ui.allocate_ui_with_layout(
+                egui::vec2(440.0, 460.0),
+                egui::Layout::top_down(egui::Align::LEFT),
+                |ui| {
+                    status_panel(ui, &format!("{centre_name} Tasks"), |ui| {
+                        open = draw_hub_tiles(ui, shell.centre);
+                    });
+                },
+            );
+            ui.allocate_ui_with_layout(
+                egui::vec2(370.0, 460.0),
+                egui::Layout::top_down(egui::Align::LEFT),
+                |ui| {
+                    status_panel(ui, "Employees", |ui| {
+                        draw_employees(ui, &shell.employee_list_rows());
+                        let _ = ui.link("View Detailed List");
+                    });
+                    status_panel(ui, "1099 Vendors", |ui| {
+                        egui::Grid::new("hub-1099")
+                            .num_columns(4)
+                            .striped(true)
+                            .show(ui, |ui| {
+                                for heading in [
+                                    "1099 Vendor ID",
+                                    "1099 Vendor Name",
+                                    "Telephone 1",
+                                    "Last Payment Amt",
+                                ] {
+                                    ui.strong(heading);
+                                }
+                                ui.end_row();
+                            });
+                        // Nothing marks a vendor as a 1099 vendor yet,
+                        // so the grid keeps its headings and no rows.
+                        let _ = ui.link("View Detailed List");
+                    });
+                },
+            );
+        });
+        ui.horizontal_top(|ui| {
+            ui.allocate_ui_with_layout(
+                egui::vec2(440.0, 200.0),
+                egui::Layout::top_down(egui::Align::LEFT),
+                |ui| {
+                    status_panel(ui, "Recently Used Employee Reports", |ui| {
+                        for report in RECENT_EMPLOYEE_REPORTS {
+                            ui.horizontal(|ui| {
+                                ui.label(report);
+                                ui.with_layout(
+                                    egui::Layout::right_to_left(egui::Align::Center),
+                                    |ui| {
+                                        let _ = ui.small_button("Print");
+                                        let _ = ui.small_button("View");
+                                    },
+                                );
+                            });
+                        }
+                        let _ = ui.link("View All Employees & Payroll Reports");
+                    });
+                },
+            );
+            ui.allocate_ui_with_layout(
+                egui::vec2(370.0, 200.0),
+                egui::Layout::top_down(egui::Align::LEFT),
+                |ui| {
+                    status_panel(ui, "Figtree Solutions", |ui| {
+                        let _ = ui.link("Full-Service Payroll");
+                        let _ = ui.link("In-House Payroll");
+                        ui.horizontal(|ui| {
+                            let _ = ui.link("Checks & Forms");
+                            let _ = ui.link("Product Feedback");
+                        });
+                    });
+                },
+            );
+        });
+    } else if company_page {
+        // The company page lists its maintenance shortcuts on the
+        // left and its reports and figures on the right (p-121).
+        ui.horizontal_top(|ui| {
+            ui.allocate_ui_with_layout(
+                egui::vec2(440.0, 620.0),
+                egui::Layout::top_down(egui::Align::LEFT),
+                |ui| {
+                    status_panel(ui, &format!("{centre_name} Tasks"), |ui| {
+                        open = draw_hub_tiles(ui, shell.centre);
+                    });
+                    for (title, description) in COMPANY_LINKS {
+                        if !title.is_empty() {
+                            let _ = ui.link(title);
+                        }
+                        ui.label(description);
+                        ui.add_space(4.0);
+                    }
+                },
+            );
+            ui.allocate_ui_with_layout(
+                egui::vec2(370.0, 620.0),
+                egui::Layout::top_down(egui::Align::LEFT),
+                |ui| {
+                    status_panel(ui, "Recently Used Financial Stmnts", |ui| {
+                        for name in FINANCIAL_STATEMENTS {
+                            ui.horizontal(|ui| {
+                                ui.label(name);
+                                ui.with_layout(
+                                    egui::Layout::right_to_left(egui::Align::Center),
+                                    |ui| {
+                                        let _ = ui.small_button("Print");
+                                        let _ = ui.small_button("View");
+                                    },
+                                );
+                            });
+                        }
+                        let _ = ui.link("View All Financial Statements");
+                    });
+                    status_panel(ui, "Company Reports", |ui| {
+                        for name in COMPANY_REPORTS {
+                            ui.horizontal(|ui| {
+                                ui.label(name);
+                                ui.with_layout(
+                                    egui::Layout::right_to_left(egui::Align::Center),
+                                    |ui| {
+                                        let _ = ui.small_button("Print");
+                                        let _ = ui.small_button("View");
+                                    },
+                                );
+                            });
+                        }
+                        let _ = ui.link("View All Company Reports");
+                    });
+                    status_panel(ui, "Revenue: Year to Date", |ui| {
+                        let page = shell.status_page();
+                        let lines = [
+                            ("Total Revenue", page.revenue.total_revenue),
+                            ("Cost of Sales", page.revenue.cost_of_sales),
+                            ("Gross Profit", page.revenue.gross_profit),
+                            ("Expenses", page.revenue.expenses),
+                            ("Net Income", page.revenue.net_income),
+                        ];
+                        draw_line_chart(ui, &lines, "company-revenue-chart");
+                        for (label, value) in lines {
+                            ui.horizontal(|ui| {
+                                ui.label(label);
+                                ui.with_layout(
+                                    egui::Layout::right_to_left(egui::Align::Center),
+                                    |ui| ui.monospace(hub_money(value)),
+                                );
+                            });
+                        }
+                        ui.horizontal(|ui| {
+                            let _ = ui.link("View Income Statement");
+                            ui.with_layout(
+                                egui::Layout::right_to_left(egui::Align::Center),
+                                |ui| {
+                                    let _ = ui.link("Set up a Budget");
+                                },
+                            );
+                        });
+                    });
+                    status_panel(ui, "Company Information", |ui| {
+                        for (label, value) in shell.company_information_rows() {
+                            ui.horizontal(|ui| {
+                                ui.label(label);
+                                ui.with_layout(
+                                    egui::Layout::right_to_left(egui::Align::Center),
+                                    |ui| ui.label(value),
+                                );
+                            });
+                        }
+                    });
+                },
+            );
+        });
+    } else {
+        status_panel(ui, &format!("{centre_name} Tasks"), |ui| {
+            open = draw_hub_tiles(ui, shell.centre);
+        });
+    }
+    if let Some(label) = open {
+        shell.pending_tile = Some(label);
+    }
+}
 
 /// The task tiles of one navigation centre, and the tile that was pressed.
 fn draw_hub_tiles(ui: &mut egui::Ui, centre: usize) -> Option<String> {
