@@ -40,7 +40,7 @@ const SCREENS: [(&str, &str); 39] = [
     ("Jobs", "jobs"),
     ("Sales/Invoicing", "sales-invoice"),
     ("Purchases/Receive Inventory", "purchase-invoice"),
-    ("Maintain Inventory Items", "inventory-item"),
+    ("Inventory Items", "inventory-item"),
     ("Time Tickets", "time-tickets"),
     ("Sales Invoices", "memorized-invoices"),
     ("Phases", "job-phases"),

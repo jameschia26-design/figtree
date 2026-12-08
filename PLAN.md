@@ -245,6 +245,22 @@ Each was rebuilt against its capture first, so the measurement compares like wit
 like. None is claimed as `pass` on pixels: the toolbar icons, the flow-diagram
 arrows and the window chrome are redrawn, not copied.
 
+**Panels (2026-12-08, later):** the company page now carries everything capture
+p-121 shows: the maintenance shortcut list with its one-line descriptions, the five
+recent financial statements and the five company reports each with View and Print,
+the revenue-to-date block and the Company Information list. A company value the
+file does not hold is blank, not guessed. Centre pages scroll, because the company
+page is taller than the window.
+
+**Windows that were drawn but not reachable (2026-12-08, later):** Maintain >
+Memorized Transactions now opens the memorized window for each of its leaves
+(Quotes, Sales Invoices, Purchase Orders, Payments, General Journal Entries). The
+menu path decides, not the label: Tasks > Pay Bills still asks for a cash account
+first. Time tickets, the weekly timesheet and the memorized window had their
+toolbar drawn as a column and now draw one row; a time ticket's body scrolls.
+Every window keeps a minimum width, so a long field label no longer clips its
+text. The render set is 43 screens.
+
 **Lists (2026-12-08):** the Customer List now uses the reference's list window
 (capture p-01): its toolbar, the Search For row with the field combo, the Tasks
 and Reports sidebar, the six columns Customer ID, Customer Name, Contact,

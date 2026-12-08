@@ -1336,12 +1336,26 @@ impl Shell {
                 Body::NewCompany(wizard) => wizard.title(),
                 _ => w.title.clone(),
             };
-            let mut window = egui::Window::new(&title).open(&mut open).resizable(false);
+            let mut window = egui::Window::new(&title)
+                .open(&mut open)
+                .resizable(false)
+                // A window narrower than its longest field clips the label, so
+                // every window keeps a floor (capture p-167's item form).
+                .min_width(560.0);
             if matches!(&w.body, Body::Report(_)) {
                 window = window.min_width(900.0).min_height(520.0);
             }
             if matches!(&w.body, Body::ColumnsEditor(_)) {
                 window = window.fixed_size(egui::vec2(620.0, 520.0));
+            }
+            if matches!(&w.body, Body::Item(_)) {
+                // The item form's field stack is taller than the default frame.
+                window = window.fixed_size(egui::vec2(660.0, 600.0));
+            }
+            if matches!(&w.body, Body::Phases(_) | Body::CostCodes(_)) {
+                // The cost windows are a short stack of fields (capture p-43's
+                // neighbouring window is the same width).
+                window = window.fixed_size(egui::vec2(600.0, 300.0));
             }
             if matches!(&w.body, Body::List(_)) {
                 // The record lists that do not have a captured window of their
@@ -9120,19 +9134,6 @@ impl Shell {
             self.open_screen(&format!("Default Information/{leaf}"));
             return;
         }
-        if top == "Maintain" && parent == "Memorized Transactions" {
-            if let Some(kind) = memorized::Kind::from_menu(trim_label(leaf)) {
-                let mut window = memorized::MemorizedWindow::new(kind);
-                window.load(&self.db);
-                self.windows.push(OpenWindow {
-                    title: kind.title().to_string(),
-                    body: Body::Memorized(Box::new(window)),
-                    open: true,
-                });
-                self.status.message = kind.title().to_string();
-                return;
-            }
-        }
         // Lists > Chart of Accounts opens the Account List (capture p-133);
         // Reports & Forms > Chart of Accounts prints the report of that name.
         if top == "Lists" && leaf == "Chart of Accounts" {
@@ -9200,9 +9201,11 @@ impl Shell {
         if self.windows.iter().any(|w| w.title == title && w.open) {
             return;
         }
+        let mut window = memorized::MemorizedWindow::new(kind);
+        window.load(&self.db);
         self.windows.push(OpenWindow {
             title,
-            body: Body::Memorized(Box::new(memorized::MemorizedWindow::new(kind))),
+            body: Body::Memorized(Box::new(window)),
             open: true,
         });
         self.status.message = "Memorized Transactions".to_string();
