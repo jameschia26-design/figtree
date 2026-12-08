@@ -408,9 +408,16 @@ views, the stock reports and forms, plus the .NET centres.
 
 ### Phase 7 next step (recorded 2026-12-08)
 
-The `.ptb` reader pages CHART.DAT and reads account number and description tags.
-Import is blocked on one unknown: the account-type field tag, which needs a
-synthetic backup whose account types are known. The synthetic `.ptb` cannot leave
-the VM, so the learning must happen inside the clone (or against a local `/tmp`
-copy of a real backup, structure only, never printed). Importing accounts without
-that tag would guess each account's type, so it is not built yet.
+The `.ptb` reader pages CHART.DAT and reads account number (tag 2) and description
+(tag 10). The vendor DDF already names the type field: `AccountType`, offset 16,
+length 2, immediately before `AccountDescription`. What is still unproven is how a
+record's tag numbers map onto those DDF offsets: a count-only probe of a local
+backup copy found no tag carrying a small integer on every one of its 359 chart
+records, so the tag-to-offset map cannot be assumed. The known ground truth is the
+fixture's chart capture (p-248: 1010 Cash on Hand = Cash, 1100 = Accounts
+Receivable, 1200 = Inventory, 2000 = Accounts Payable, 3910 = Equity-Retained
+Earnings, 4000 = Income, and so on), which is what a decode must reproduce.
+
+Next step for this phase: decode the record's variable-length part against the DDF
+field list so offsets are known, then check the resulting AccountType codes against
+p-248. Importing accounts before that would guess each account's type.
