@@ -8502,6 +8502,22 @@ impl Shell {
             .unwrap_or_default()
     }
 
+    /// Opens Create Event once, from a transaction window's Event button
+    /// (capture p-591).
+    pub fn open_event(&mut self, date: &str, vendor: bool) {
+        if !self
+            .windows
+            .iter()
+            .any(|window| window.title == event_window::TITLE && window.open)
+        {
+            self.windows.push(OpenWindow {
+                title: event_window::TITLE.to_string(),
+                body: Body::Event(Box::new(event_window::EventWindow::new(date, vendor))),
+                open: true,
+            });
+        }
+    }
+
     /// An invoice or purchase window's Event opens Create Event (p-591).
     pub fn handle_invoice_event(&mut self) {
         let wanted = self.windows.iter().position(|window| match &window.body {
@@ -8516,17 +8532,7 @@ impl Shell {
                 }
                 _ => return,
             };
-            if !self
-                .windows
-                .iter()
-                .any(|window| window.title == event_window::TITLE && window.open)
-            {
-                self.windows.push(OpenWindow {
-                    title: event_window::TITLE.to_string(),
-                    body: Body::Event(Box::new(event_window::EventWindow::new(&date, vendor))),
-                    open: true,
-                });
-            }
+            self.open_event(&date, vendor);
             self.status.message = event_window::TITLE.to_string();
             return;
         }

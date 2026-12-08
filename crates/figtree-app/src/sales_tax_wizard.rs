@@ -213,13 +213,20 @@ pub fn draw_tax_wizard(ui: &mut egui::Ui, wizard: &mut TaxWizard) {
         ui.label(
             "If you sell items, you will need to set up how these sales taxes are calculated.",
         );
-        ui.label("What would you like to do?");
-        for choice in Choice::ALL {
-            let selected = wizard.choice == Some(choice);
-            if ui.radio(selected, choice.label()).clicked() {
-                wizard.choice = Some(choice);
-            }
-        }
+        // The question and its five choices are indented as the capture's inset
+        // panel shows them (p-314).
+        ui.horizontal(|ui| {
+            ui.add_space(40.0);
+            ui.vertical(|ui| {
+                ui.label("What would you like to do?");
+                for choice in Choice::ALL {
+                    let selected = wizard.choice == Some(choice);
+                    if ui.radio(selected, choice.label()).clicked() {
+                        wizard.choice = Some(choice);
+                    }
+                }
+            });
+        });
     } else {
         ui.heading("Sales Tax Details");
         egui::Grid::new("tax-details")
