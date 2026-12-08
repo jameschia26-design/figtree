@@ -313,6 +313,7 @@ enum Body {
     CustomizeToolbars(Box<customize_toolbars::CustomizeToolbars>),
     PeriodSetup(Box<period_setup::PeriodSetup>),
     BeginningBalances(Box<beginning_balances::ChartBeginningBalances>),
+    PartyBalances(Box<beginning_balances::PartyBalances>),
     SelectForPo(Box<select_for_po::PoFilter>),
     Phases(Box<job_costs::PhasesWindow>),
     PayrollFormulas(Box<payroll_formulas::FormulasWindow>),
@@ -1503,6 +1504,7 @@ impl Shell {
                 Body::CustomizeToolbars(form) => form.draw(ui),
                 Body::PeriodSetup(form) => form.draw(ui),
                 Body::BeginningBalances(form) => form.draw(ui),
+                Body::PartyBalances(form) => form.draw(ui),
                 Body::PayrollSetup(wizard) => payroll_setup::draw_wizard(ui, wizard),
                 Body::PayRun(form) => payroll_run::draw_pay_run(ui, form),
                 Body::CustomerDefaults(defaults, tab) => {
@@ -11386,6 +11388,27 @@ impl Shell {
         if close {
             self.windows.retain(|w| w.title != report_groups::TITLE);
         }
+    }
+
+    /// Opens a customer, vendor, employee or job beginning-balance window,
+    /// which the reference reaches from its maintenance window rather than a
+    /// menu leaf of its own.
+    pub fn open_party_balances_for_test(&mut self, kind: &str) {
+        let kind = match kind {
+            "Customer" => beginning_balances::BalancesKind::Customer,
+            "Vendor" => beginning_balances::BalancesKind::Vendor,
+            "Employee" => beginning_balances::BalancesKind::Employee,
+            _ => beginning_balances::BalancesKind::Job,
+        };
+        let title = kind.title().to_string();
+        if self.windows.iter().any(|w| w.title == title) {
+            return;
+        }
+        self.windows.push(OpenWindow {
+            title,
+            body: Body::PartyBalances(Box::new(beginning_balances::PartyBalances::new(kind))),
+            open: true,
+        });
     }
 
     /// Opens Chart of Accounts Beginning Balances, which the reference reaches

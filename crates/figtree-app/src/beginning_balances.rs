@@ -221,3 +221,144 @@ mod tests {
         assert_eq!(totals.net_income, Cents::from_cents(-120_000));
     }
 }
+
+/// Which beginning-balance window a party-style one is: the customer, vendor,
+/// employee or job dialog. Each template names its own columns and footers
+/// (pawlegacy.dll 290, 291, 298, 289), so the window prints those.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum BalancesKind {
+    Customer,
+    Vendor,
+    Employee,
+    Job,
+}
+
+impl BalancesKind {
+    pub fn title(self) -> &'static str {
+        match self {
+            Self::Customer => "Customer Beginning Balances",
+            Self::Vendor => "Vendor Beginning Balances",
+            Self::Employee => "Employee Beginning Balances",
+            Self::Job => "Job Beginning Balances",
+        }
+    }
+
+    /// The toolbar, in the template's order.
+    pub fn toolbar(self) -> &'static [&'static str] {
+        match self {
+            Self::Employee => &["Close", "Save", "Help"],
+            Self::Customer | Self::Vendor | Self::Job => {
+                &["Close", "Save", "Find", "Findnext", "Add", "Remove", "Help"]
+            }
+        }
+    }
+
+    /// The line above the grid; the job template heads its grid instead.
+    pub fn header(self) -> &'static str {
+        match self {
+            Self::Customer => "Cust. ID\t\t\t\tName\t\t\t\t\t\tAmount",
+            Self::Vendor => "Vend. ID\t\t\tName\t\t\t\t\tAmount",
+            Self::Employee => "Employee ID",
+            Self::Job => "Job ID\tDescription\tBeginning Balance",
+        }
+    }
+
+    /// The grid's own column headings.
+    pub fn columns(self) -> &'static [&'static str] {
+        match self {
+            Self::Customer | Self::Vendor => &[
+                "Invoice Number",
+                "Date",
+                "Purchase Order Number",
+                "Amount",
+                "Account",
+            ],
+            Self::Employee => &["Payroll Field", "Total"],
+            Self::Job => &["Phase ID", "Cost Code ID", "Date", "Expenses", "Revenues"],
+        }
+    }
+
+    /// The footer lines, each with the value the window prints beside it.
+    pub fn footers(self) -> &'static [&'static str] {
+        match self {
+            Self::Customer | Self::Vendor => &["Account Balance:", "Number of Transactions:"],
+            Self::Employee => &["Dates:", "Net Check:"],
+            Self::Job => &["Total Job Balances:", "Total:", "Number of Entries:"],
+        }
+    }
+}
+
+/// A customer, vendor, employee or job beginning-balance window.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PartyBalances {
+    pub kind: BalancesKind,
+    pub rows: Vec<Vec<String>>,
+    pub values: Vec<String>,
+    pub ok_requested: bool,
+}
+
+impl PartyBalances {
+    pub fn new(kind: BalancesKind) -> Self {
+        Self {
+            kind,
+            rows: Vec::new(),
+            values: vec![String::new(); kind.footers().len()],
+            ok_requested: false,
+        }
+    }
+
+    pub fn draw(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal(|ui| {
+            for label in self.kind.toolbar() {
+                if ui.button(*label).clicked() && *label == "Save" {
+                    self.ok_requested = true;
+                }
+            }
+        });
+        ui.separator();
+        ui.label(self.kind.header());
+        egui::Grid::new(("party-balances", self.kind.title()))
+            .num_columns(self.kind.columns().len())
+            .striped(true)
+            .show(ui, |ui| {
+                for heading in self.kind.columns() {
+                    ui.strong(*heading);
+                }
+                ui.end_row();
+                let width = self.kind.columns().len();
+                for row in &self.rows {
+                    for cell in row.iter().take(width) {
+                        ui.label(cell.clone());
+                    }
+                    for _ in row.len()..width {
+                        ui.label("");
+                    }
+                    ui.end_row();
+                }
+            });
+        for (index, caption) in self.kind.footers().iter().enumerate() {
+            ui.horizontal(|ui| {
+                ui.label(*caption);
+                ui.monospace(self.values.get(index).cloned().unwrap_or_default());
+            });
+        }
+    }
+}
+
+#[cfg(test)]
+mod party_tests {
+    use super::*;
+
+    #[test]
+    fn every_kind_names_its_own_toolbar_and_footers() {
+        assert_eq!(BalancesKind::Employee.toolbar().len(), 3);
+        assert_eq!(BalancesKind::Customer.toolbar().len(), 7);
+        assert_eq!(BalancesKind::Vendor.title(), "Vendor Beginning Balances");
+        assert_eq!(
+            BalancesKind::Job.footers(),
+            ["Total Job Balances:", "Total:", "Number of Entries:"]
+        );
+        let window = PartyBalances::new(BalancesKind::Employee);
+        assert_eq!(window.values.len(), BalancesKind::Employee.footers().len());
+    }
+}

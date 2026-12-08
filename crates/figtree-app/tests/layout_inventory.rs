@@ -342,7 +342,7 @@ fn report(id: &str, placed: &Placed) -> Result<(), String> {
 
 /// Windows whose template captions are all drawn today, so the check can fail
 /// the build if one goes missing.
-const VERIFIED: [(&str, &str); 45] = [
+const VERIFIED: [(&str, &str); 49] = [
     ("Company Information", "pawlegacy.dll:80"),
     ("Void Checks", "pawlegacy.dll:147"),
     ("General Ledger Defaults", "pawlegacy.dll:153"),
@@ -388,6 +388,10 @@ const VERIFIED: [(&str, &str); 45] = [
     ("Customize Toolbar", "pawlegacy.dll:820"),
     ("Set Up Accounting Periods", "pawlegacy.dll:152"),
     ("Chart of Accounts Beginning Balances", "pawlegacy.dll:282"),
+    ("Customer Beginning Balances", "pawlegacy.dll:290"),
+    ("Vendor Beginning Balances", "pawlegacy.dll:291"),
+    ("Employee Beginning Balances", "pawlegacy.dll:298"),
+    ("Job Beginning Balances", "pawlegacy.dll:289"),
 ];
 
 /// How many tabs a window has; every tab is opened in turn, because a caption
@@ -426,6 +430,10 @@ fn captions_of(screen: &str) -> Placed {
         "Report Groups" => shell.open_report_groups_for_test(),
         "Set Up Accounting Periods" => shell.open_period_setup_for_test(),
         "Chart of Accounts Beginning Balances" => shell.open_beginning_balances_for_test(),
+        "Customer Beginning Balances" => shell.open_party_balances_for_test("Customer"),
+        "Vendor Beginning Balances" => shell.open_party_balances_for_test("Vendor"),
+        "Employee Beginning Balances" => shell.open_party_balances_for_test("Employee"),
+        "Job Beginning Balances" => shell.open_party_balances_for_test("Job"),
         "Labor Distribution to Jobs" => {
             shell.save_payroll_defaults_for_test();
             shell.open_payroll_entry_past_prompt_for_test();
