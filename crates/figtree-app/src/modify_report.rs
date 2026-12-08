@@ -9,6 +9,10 @@
 use serde::{Deserialize, Serialize};
 
 pub const DATE_LABEL: &str = "Date:";
+/// The General Ledger report labels the same row "Time Frame:" (capture p-648).
+pub const TIME_FRAME_LABEL: &str = "Time Frame:";
+/// Its summary row is a list with "Detail" in it, not the tick other reports use.
+pub const SUMMARIZE_BY_LABEL: &str = "Summarize by:";
 pub const DATE_CHOICES: [&str; 4] = [
     "Specific Period",
     "This Period",
@@ -363,6 +367,8 @@ pub struct ModifyReport {
     /// Ticked for the General Ledger report, where the reference opens with it on
     /// (capture p-648).
     pub hide_period_subtotals: bool,
+    /// "Detail" in the reference's Summarize by list (capture p-648).
+    pub summarize_by: String,
     pub no_activity: bool,
     pub year: String,
     pub lower_limits: bool,
@@ -402,6 +408,7 @@ impl ModifyReport {
             // prints "with shortened descriptions" above its first line.
             shorten_description: kind == Kind::GeneralLedger,
             hide_period_subtotals: false,
+            summarize_by: "Detail".to_string(),
             no_activity: kind.no_activity_label().is_some(),
             year: year.to_string(),
             lower_limits: kind == Kind::Vendor1099,
@@ -430,7 +437,11 @@ pub fn draw_modify_report(ui: &mut egui::Ui, window: &mut ModifyReport) {
             ui.label(NO_DATES);
         } else {
             ui.horizontal(|ui| {
-                ui.label(DATE_LABEL);
+                ui.label(if window.kind == Kind::GeneralLedger {
+                    TIME_FRAME_LABEL
+                } else {
+                    DATE_LABEL
+                });
                 egui::ComboBox::from_id_salt("modify-date")
                     .selected_text(DATE_CHOICES[window.date_choice.min(DATE_CHOICES.len() - 1)])
                     .show_ui(ui, |ui| {
@@ -478,7 +489,15 @@ pub fn draw_modify_report(ui: &mut egui::Ui, window: &mut ModifyReport) {
                     }
                 });
         });
-        if window.kind.shows_summarise() {
+        if window.kind == Kind::GeneralLedger {
+            // The capture shows a list here, holding "Detail"; the tick below is
+            // what the other reports use, so both stay and the matrix says which
+            // one was seen where.
+            ui.horizontal(|ui| {
+                ui.label(SUMMARIZE_BY_LABEL);
+                ui.label(window.summarize_by.clone());
+            });
+        } else if window.kind.shows_summarise() {
             ui.checkbox(&mut window.summarise, SUMMARISE);
         }
     });
@@ -567,6 +586,10 @@ mod tests {
         let window =
             ModifyReport::new(Kind::GeneralLedger, "12/31/2026", "12/1/2026", "12/31/2026");
         assert!(window.shorten_description, "capture p-648 has this ticked");
+        assert_eq!(
+            window.summarize_by, "Detail",
+            "the capture's list says Detail"
+        );
         assert!(!window.hide_period_subtotals);
         assert!(!window.zero_amounts);
         let trial = ModifyReport::new(Kind::TrialBalance, "12/31/2026", "", "");

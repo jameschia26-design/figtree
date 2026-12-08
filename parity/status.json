@@ -2196,7 +2196,7 @@
   "status": "built"
  },
  "report:Accounts Payable/Check Register": {
-  "notes": "options window built in modify_report.rs from p-223: date range, sort Date, five filters, stored under report.filters.check-register",
+  "notes": "captures p-409, p-648: Dates (Time Frame for the General Ledger report), Sorting and Summary, Other Options with Columns/Fonts/Page Setup, the Filters list, the three ticks under it and Filters on report with Clear All Filters. The ledger report's Summarize by list holds Detail, shown as a label because its full list was not opened; combinations in the reference reach p-409's detail",
   "status": "built"
  },
  "report:Accounts Payable/Electronic Payment Register": {
@@ -2208,7 +2208,7 @@
   "status": "built"
  },
  "report:Accounts Payable/Purchase Journal": {
-  "notes": "spec/goldens/purchase-journal.json; options window built in modify_report.rs from p-225 with the captured starting filters",
+  "notes": "captures p-409, p-648: Dates (Time Frame for the General Ledger report), Sorting and Summary, Other Options with Columns/Fonts/Page Setup, the Filters list, the three ticks under it and Filters on report with Clear All Filters. The ledger report's Summarize by list holds Detail, shown as a label because its full list was not opened; combinations in the reference reach p-409's detail",
   "status": "built"
  },
  "report:Accounts Payable/Purchase Order Journal": {
