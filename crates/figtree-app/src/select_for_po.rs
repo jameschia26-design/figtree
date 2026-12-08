@@ -255,68 +255,137 @@ pub fn draw_select_for_po(ui: &mut egui::Ui, filter: &mut PoFilter) {
     if filter.message.is_some() && ui.button("Back to the filter").clicked() {
         filter.stage = 0;
     }
-    ui.group(|ui| {
-        ui.label("Select items with");
-        ui.horizontal(|ui| {
-            ui.label("Item ID:");
-            ui.radio_value(&mut filter.item_select, false, "All");
-            ui.radio_value(&mut filter.item_select, true, "Select:");
-            ui.text_edit_singleline(&mut filter.item_id);
+    // OK, Cancel and Help stand in a column at the right of the three boxes
+    // (capture p-323).
+    ui.horizontal_top(|ui| {
+        ui.vertical(|ui| {
+            ui.set_min_width(470.0);
+            ui.group(|ui| {
+                ui.vertical(|ui| {
+                    ui.label("Select items with");
+                    ui.horizontal_top(|ui| {
+                        ui.vertical(|ui| {
+                            ui.horizontal(|ui| {
+                                ui.label("Item ID:");
+                                ui.radio_value(&mut filter.item_select, false, "All");
+                                ui.radio_value(&mut filter.item_select, true, "Select:");
+                                ui.add(
+                                    egui::TextEdit::singleline(&mut filter.item_id)
+                                        .desired_width(150.0),
+                                );
+                                let _ = ui.button("..");
+                            });
+                            ui.horizontal(|ui| {
+                                ui.label("Item Type:");
+                                ui.radio_value(&mut filter.item_type_from, false, "All");
+                                ui.radio_value(&mut filter.item_type_from, true, "From:");
+                                egui::ComboBox::from_id_salt("po-type-from")
+                                    .width(120.0)
+                                    .selected_text(filter.type_from.clone())
+                                    .show_ui(ui, |ui| {
+                                        for class in CLASSES {
+                                            ui.selectable_value(
+                                                &mut filter.type_from,
+                                                class.to_string(),
+                                                class,
+                                            );
+                                        }
+                                    });
+                            });
+                            ui.horizontal(|ui| {
+                                ui.add_space(58.0);
+                                ui.label("To:");
+                                egui::ComboBox::from_id_salt("po-type-to")
+                                    .width(120.0)
+                                    .selected_text(filter.type_to.clone())
+                                    .show_ui(ui, |ui| {
+                                        for class in CLASSES {
+                                            ui.selectable_value(
+                                                &mut filter.type_to,
+                                                class.to_string(),
+                                                class,
+                                            );
+                                        }
+                                    });
+                            });
+                        });
+                        ui.vertical(|ui| {
+                            ui.label("Item Class:");
+                            for (index, class) in CLASSES.iter().enumerate() {
+                                ui.checkbox(&mut filter.classes[index], *class);
+                            }
+                        });
+                    });
+                });
+            });
+            ui.group(|ui| {
+                ui.vertical(|ui| {
+                    ui.label("And items with");
+                    ui.horizontal(|ui| {
+                        ui.label("Vendor ID:");
+                        ui.radio_value(&mut filter.vendor_select, false, "All");
+                        ui.radio_value(&mut filter.vendor_select, true, "Select:");
+                        ui.add(
+                            egui::TextEdit::singleline(&mut filter.vendor_id).desired_width(150.0),
+                        );
+                        let _ = ui.button("..");
+                    });
+                    ui.horizontal(|ui| {
+                        ui.label("Buyer ID:");
+                        ui.radio_value(&mut filter.buyer_select, false, "All");
+                        ui.radio_value(&mut filter.buyer_select, true, "Select:");
+                        ui.add(
+                            egui::TextEdit::singleline(&mut filter.buyer_id).desired_width(150.0),
+                        );
+                        let _ = ui.button("..");
+                    });
+                });
+            });
+            ui.group(|ui| {
+                ui.vertical(|ui| {
+                    ui.label("Display a list of items");
+                    ui.horizontal_top(|ui| {
+                        ui.vertical(|ui| {
+                            ui.label("Based on:");
+                            ui.radio_value(&mut filter.based_on, 0, "Quantity Available");
+                            ui.radio_value(&mut filter.based_on, 1, "Quantity On Hand");
+                            ui.add_space(10.0);
+                            ui.horizontal(|ui| {
+                                ui.label("As of:");
+                                ui.add(
+                                    egui::TextEdit::singleline(&mut filter.as_of)
+                                        .desired_width(90.0),
+                                );
+                            });
+                        });
+                        ui.add_space(10.0);
+                        ui.vertical(|ui| {
+                            ui.label("And stock status:");
+                            for (index, status) in STOCK_STATUS.iter().enumerate() {
+                                ui.radio_value(&mut filter.stock_status, index, *status);
+                            }
+                        });
+                        ui.add_space(10.0);
+                        ui.vertical(|ui| {
+                            ui.label("And set order quantity to:");
+                            for (index, rule) in QUANTITY_RULES.iter().enumerate() {
+                                ui.radio_value(&mut filter.quantity_rule, index, *rule);
+                            }
+                        });
+                    });
+                });
+            });
         });
-        ui.horizontal(|ui| {
-            ui.label("Item Type:");
-            ui.radio_value(&mut filter.item_type_from, false, "All");
-            ui.radio_value(&mut filter.item_type_from, true, "From:");
-            ui.text_edit_singleline(&mut filter.type_from);
-            ui.label("To:");
-            ui.text_edit_singleline(&mut filter.type_to);
+        ui.vertical(|ui| {
+            if ui
+                .add_sized(egui::vec2(70.0, 22.0), egui::Button::new("OK"))
+                .clicked()
+            {
+                filter.stage = 1;
+            }
+            let _ = ui.add_sized(egui::vec2(70.0, 22.0), egui::Button::new("Cancel"));
+            let _ = ui.add_sized(egui::vec2(70.0, 22.0), egui::Button::new("Help"));
         });
-        ui.label("Item Class:");
-        for (index, class) in CLASSES.iter().enumerate() {
-            ui.checkbox(&mut filter.classes[index], *class);
-        }
-    });
-    ui.group(|ui| {
-        ui.label("And items with");
-        ui.horizontal(|ui| {
-            ui.label("Vendor ID:");
-            ui.radio_value(&mut filter.vendor_select, false, "All");
-            ui.radio_value(&mut filter.vendor_select, true, "Select:");
-            ui.text_edit_singleline(&mut filter.vendor_id);
-        });
-        ui.horizontal(|ui| {
-            ui.label("Buyer ID:");
-            ui.radio_value(&mut filter.buyer_select, false, "All");
-            ui.radio_value(&mut filter.buyer_select, true, "Select:");
-            ui.text_edit_singleline(&mut filter.buyer_id);
-        });
-    });
-    ui.group(|ui| {
-        ui.label("Display a list of items");
-        ui.horizontal(|ui| {
-            ui.label("Based on:");
-            ui.radio_value(&mut filter.based_on, 0, "Quantity Available");
-            ui.radio_value(&mut filter.based_on, 1, "Quantity On Hand");
-        });
-        ui.horizontal(|ui| {
-            ui.label("As of:");
-            ui.text_edit_singleline(&mut filter.as_of);
-        });
-        ui.label("And stock status:");
-        for (index, status) in STOCK_STATUS.iter().enumerate() {
-            ui.radio_value(&mut filter.stock_status, index, *status);
-        }
-        ui.label("And set order quantity to:");
-        for (index, rule) in QUANTITY_RULES.iter().enumerate() {
-            ui.radio_value(&mut filter.quantity_rule, index, *rule);
-        }
-    });
-    ui.horizontal(|ui| {
-        if ui.button("OK").clicked() {
-            filter.stage = 1;
-        }
-        let _ = ui.button("Cancel");
-        let _ = ui.button("Help");
     });
 }
 

@@ -48,6 +48,10 @@ pub struct FindForm {
     pub transaction_type: String,
     pub reference: String,
     pub party_id: String,
+    /// The reference, job and item rows are drawn from the capture's list; a
+    /// journal line carries no job or item yet, so those two pass everything.
+    pub job_id: String,
+    pub item_id: String,
     pub account_id: String,
     pub amount: String,
     pub results: Vec<FindRow>,
@@ -81,6 +85,8 @@ impl FindForm {
             transaction_type: "All".into(),
             reference: "All".into(),
             party_id: "All".into(),
+            job_id: "All".into(),
+            item_id: "All".into(),
             account_id: "All".into(),
             amount: "All".into(),
             results: Vec::new(),
@@ -226,15 +232,23 @@ pub fn draw_find(ui: &mut egui::Ui, form: &mut FindForm) {
                 ui.strong(heading);
             }
             ui.end_row();
-            for (row, value) in [
-                ("Transaction Type", &mut form.transaction_type),
-                ("Reference Number", &mut form.reference),
-                ("Cust. or Vend. or Emp. ID", &mut form.party_id),
-                ("Account ID", &mut form.account_id),
-                ("Transaction Amount", &mut form.amount),
-            ] {
+            // The seven rows in the capture's order, each with its match type.
+            for row in FILTER_ROWS {
+                let value = match row {
+                    "Transaction Type" => &mut form.transaction_type,
+                    "Reference Number" => &mut form.reference,
+                    "Cust. or Vend. or Emp. ID" => &mut form.party_id,
+                    "Job ID" => &mut form.job_id,
+                    "Item ID" => &mut form.item_id,
+                    "Transaction Amount" => &mut form.amount,
+                    _ => &mut form.account_id,
+                };
                 ui.label(row);
-                ui.label("Equal to");
+                ui.label(if row == "Transaction Type" {
+                    "Equal to"
+                } else {
+                    "All"
+                });
                 ui.text_edit_singleline(value);
                 ui.label("");
                 ui.end_row();
