@@ -62,6 +62,7 @@ pub mod notice;
 pub mod open_archive;
 mod open_company;
 pub mod payroll_setup;
+pub mod period_setup;
 pub mod purge_wizard;
 pub mod reconcile;
 pub mod register;

@@ -387,6 +387,10 @@
   "notes": "crates/figtree-app/src/orders.rs (capture p-211)",
   "status": "built"
  },
+ "dlg:pawlegacy.dll:152": {
+  "notes": "window 368x171, captions, both fiscal-year grids and all three boxes from the dialog template; the grid arithmetic (period count, first period month, calendar year) is tested. No reference path was found that opens it, so nothing is claimed as observed behaviour",
+  "status": "built"
+ },
  "dlg:pawlegacy.dll:153": {
   "notes": "crates/figtree-app/src/gl_defaults.rs from captures p-277 and p-278",
   "status": "built"
@@ -481,6 +485,10 @@
  },
  "dlg:pawlegacy.dll:278": {
   "notes": "crates/figtree-app/src/finance_charges.rs from capture p-320",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:279": {
+  "notes": "window, paragraph, groups and mnemonics from the dialog template; the template does not say which radio starts selected, so ApplyChoice starts unchosen and OK waits for a pick (defaults declared unobserved)",
   "status": "built"
  },
  "dlg:pawlegacy.dll:284": {
@@ -775,6 +783,10 @@
   "notes": "crates/figtree-app/src/orders.rs (capture p-211)",
   "status": "built"
  },
+ "dlg:sppeachw.dll:152": {
+  "notes": "window 368x171, captions, both fiscal-year grids and all three boxes from the dialog template; the grid arithmetic (period count, first period month, calendar year) is tested. No reference path was found that opens it, so nothing is claimed as observed behaviour",
+  "status": "built"
+ },
  "dlg:sppeachw.dll:153": {
   "notes": "crates/figtree-app/src/gl_defaults.rs from captures p-277 and p-278",
   "status": "built"
@@ -893,6 +905,10 @@
  },
  "dlg:sppeachw.dll:278": {
   "notes": "crates/figtree-app/src/finance_charges.rs from capture p-320",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:279": {
+  "notes": "window, paragraph, groups and mnemonics from the dialog template; the template does not say which radio starts selected, so ApplyChoice starts unchosen and OK waits for a pick (defaults declared unobserved)",
   "status": "built"
  },
  "dlg:sppeachw.dll:284": {

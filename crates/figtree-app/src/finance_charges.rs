@@ -9,6 +9,50 @@ use figtree_core::money::Cents;
 use serde::{Deserialize, Serialize};
 
 pub const TITLE: &str = "Calculate Finance Charges";
+
+// --- Apply Finance Charges (dialog template pawlegacy.dll:279) -------------
+//
+// Built from the dialog template, which gives the window size (349 x 129), the
+// paragraph, the three option groups and the button mnemonics exactly. The
+// template does not carry which radio starts selected, so nothing is selected
+// here and the caller states the choice; that gap is declared in the matrix.
+pub const APPLY_TITLE: &str = "Apply Finance Charges";
+pub const APPLY_PARAGRAPH: [&str; 4] = [
+    "If you select No to Apply Finance Charges, you can still print or display a report that",
+    "lists the calculated finance charges without applying the charges to the customers'",
+    "balance. If you select Yes, the program will apply the finance charges to the customers'",
+    "balance, with or without a list of the finance charges.",
+];
+pub const APPLY_GROUP: &str = "Apply Finance Charges";
+pub const PRINT_GROUP: &str = "Print Calculation Sheet";
+pub const DESTINATION_GROUP: &str = "Report Destination";
+pub const DESTINATIONS: [&str; 3] = ["Printer", "Screen", "Do not print report"];
+pub const APPLY_BUTTONS: [&str; 3] = ["OK", "Cancel", "Help"];
+
+/// What the operator chose on the Apply Finance Charges dialog.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct ApplyChoice {
+    /// `None` until a radio is picked: the template does not say which one starts.
+    pub apply: Option<bool>,
+    pub print_sheet: Option<bool>,
+    pub destination: Option<usize>,
+}
+
+impl ApplyChoice {
+    /// Whether the charges should be written to the customers' balances.
+    pub fn writes_balances(&self) -> bool {
+        self.apply == Some(true)
+    }
+
+    /// Whether a calculation sheet is wanted at all.
+    pub fn wants_sheet(&self) -> bool {
+        self.print_sheet == Some(true) && self.destination != Some(2)
+    }
+
+    pub fn is_complete(&self) -> bool {
+        self.apply.is_some() && self.print_sheet.is_some() && self.destination.is_some()
+    }
+}
 pub const BUTTONS: [&str; 4] = ["OK", "Cancel", "Help", "Starting Customer Only"];
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -75,6 +119,38 @@ impl CustomerCharge {
         }
         Cents::from_cents((self.overdue.cents() * i64::from(self.rate_bp) + 5_000) / 10_000)
     }
+}
+
+/// Draw the decision dialog. OK is only offered once every group has a choice,
+/// because nothing is preselected and the reference is not being guessed at.
+pub fn draw_apply_charges(ui: &mut egui::Ui, choice: &mut ApplyChoice) {
+    for line in APPLY_PARAGRAPH {
+        ui.label(line);
+    }
+    ui.add_space(4.0);
+    ui.label(APPLY_GROUP);
+    ui.horizontal(|ui| {
+        ui.radio_value(&mut choice.apply, Some(true), "Yes");
+        ui.radio_value(&mut choice.apply, Some(false), "No");
+        ui.separator();
+        ui.label(PRINT_GROUP);
+        ui.radio_value(&mut choice.print_sheet, Some(true), "Yes");
+        ui.radio_value(&mut choice.print_sheet, Some(false), "No");
+    });
+    ui.label(DESTINATION_GROUP);
+    ui.horizontal(|ui| {
+        for (index, label) in DESTINATIONS.iter().enumerate() {
+            ui.radio_value(&mut choice.destination, Some(index), *label);
+        }
+    });
+    ui.add_space(4.0);
+    ui.horizontal(|ui| {
+        ui.add_enabled_ui(choice.is_complete(), |ui| {
+            let _ = ui.button("OK");
+        });
+        let _ = ui.button("Cancel");
+        let _ = ui.button("Help");
+    });
 }
 
 pub fn draw_finance_charges(ui: &mut egui::Ui, form: &mut FinanceChargeForm) {
@@ -147,6 +223,25 @@ mod tests {
         form.ending_customer.clear();
         form.type_mask = "30".into();
         assert_eq!(form.in_range(&customers)[0].code, "300");
+    }
+
+    #[test]
+    fn apply_dialog_refuses_to_pick_for_the_operator() {
+        let mut choice = ApplyChoice::default();
+        assert!(!choice.is_complete());
+        assert!(!choice.writes_balances());
+        choice.apply = Some(true);
+        choice.print_sheet = Some(true);
+        assert!(!choice.is_complete(), "destination still unset");
+        choice.destination = Some(2);
+        assert!(choice.is_complete());
+        assert!(choice.writes_balances());
+        // "Do not print report" wins over the sheet choice.
+        assert!(!choice.wants_sheet());
+        choice.destination = Some(0);
+        assert!(choice.wants_sheet());
+        choice.apply = Some(false);
+        assert!(!choice.writes_balances());
     }
 
     #[test]

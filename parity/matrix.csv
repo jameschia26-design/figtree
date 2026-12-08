@@ -52,7 +52,7 @@ dlg:pawlegacy.dll:148,dialog,pawlegacy.dll,148,Purchase Orders,built,crates/figt
 dlg:pawlegacy.dll:149,dialog,pawlegacy.dll,149,Sales Orders,built,crates/figtree-app/src/orders.rs from capture p-210
 dlg:pawlegacy.dll:150,dialog,pawlegacy.dll,150,Quotes,built,crates/figtree-app/src/orders.rs (capture p-211)
 dlg:pawlegacy.dll:151,dialog,pawlegacy.dll,151,Convert Quote,spec,"290x75, 9 controls"
-dlg:pawlegacy.dll:152,dialog,pawlegacy.dll,152,Set Up Accounting Periods,spec,"368x171, 20 controls"
+dlg:pawlegacy.dll:152,dialog,pawlegacy.dll,152,Set Up Accounting Periods,built,"window 368x171, captions, both fiscal-year grids and all three boxes from the dialog template; the grid arithmetic (period count, first period month, calendar year) is tested. No reference path was found that opens it, so nothing is claimed as observed behaviour"
 dlg:pawlegacy.dll:153,dialog,pawlegacy.dll,153,General Ledger Defaults,built,crates/figtree-app/src/gl_defaults.rs from captures p-277 and p-278
 dlg:pawlegacy.dll:154,dialog,pawlegacy.dll,154,Find on Report,spec,"263x106, 11 controls"
 dlg:pawlegacy.dll:155,dialog,pawlegacy.dll,155,Report Groups,built,"crates/figtree-app/src/selector.rs shows the category and its own heading line, as capture p-56 does"
@@ -110,7 +110,7 @@ dlg:pawlegacy.dll:27441,dialog,pawlegacy.dll,27441,Serial Number Selection,spec,
 dlg:pawlegacy.dll:276,dialog,pawlegacy.dll,276,Warning,spec,"192x98, 5 controls"
 dlg:pawlegacy.dll:277,dialog,pawlegacy.dll,277,Select Period,spec,"165x115, 4 controls"
 dlg:pawlegacy.dll:278,dialog,pawlegacy.dll,278,Calculate Finance Charges,built,crates/figtree-app/src/finance_charges.rs from capture p-320
-dlg:pawlegacy.dll:279,dialog,pawlegacy.dll,279,Apply Finance Charges,spec,"349x129, 20 controls"
+dlg:pawlegacy.dll:279,dialog,pawlegacy.dll,279,Apply Finance Charges,built,"window, paragraph, groups and mnemonics from the dialog template; the template does not say which radio starts selected, so ApplyChoice starts unchosen and OK waits for a pick (defaults declared unobserved)"
 dlg:pawlegacy.dll:280,dialog,pawlegacy.dll,280,Finance Charge Report Selection,spec,"268x101, 13 controls"
 dlg:pawlegacy.dll:281,dialog,pawlegacy.dll,281,Enter New Account,spec,"278x85, 9 controls"
 dlg:pawlegacy.dll:282,dialog,pawlegacy.dll,282,Chart of Accounts Beginning Balances,spec,"405x215, 23 controls"
@@ -404,7 +404,7 @@ dlg:sppeachw.dll:148,dialog,sppeachw.dll,148,Purchase Orders,built,crates/figtre
 dlg:sppeachw.dll:149,dialog,sppeachw.dll,149,Sales Orders,built,crates/figtree-app/src/orders.rs from capture p-210
 dlg:sppeachw.dll:150,dialog,sppeachw.dll,150,Quotes,built,crates/figtree-app/src/orders.rs (capture p-211)
 dlg:sppeachw.dll:151,dialog,sppeachw.dll,151,Convert Quote,spec,"290x75, 9 controls"
-dlg:sppeachw.dll:152,dialog,sppeachw.dll,152,Set Up Accounting Periods,spec,"368x171, 20 controls"
+dlg:sppeachw.dll:152,dialog,sppeachw.dll,152,Set Up Accounting Periods,built,"window 368x171, captions, both fiscal-year grids and all three boxes from the dialog template; the grid arithmetic (period count, first period month, calendar year) is tested. No reference path was found that opens it, so nothing is claimed as observed behaviour"
 dlg:sppeachw.dll:153,dialog,sppeachw.dll,153,General Ledger Defaults,built,crates/figtree-app/src/gl_defaults.rs from captures p-277 and p-278
 dlg:sppeachw.dll:154,dialog,sppeachw.dll,154,Find on Report,spec,"263x106, 11 controls"
 dlg:sppeachw.dll:155,dialog,sppeachw.dll,155,Report Groups,built,"crates/figtree-app/src/selector.rs shows the category and its own heading line, as capture p-56 does"
@@ -462,7 +462,7 @@ dlg:sppeachw.dll:27441,dialog,sppeachw.dll,27441,Serial Number Selection,spec,"2
 dlg:sppeachw.dll:276,dialog,sppeachw.dll,276,Warning,spec,"192x98, 5 controls"
 dlg:sppeachw.dll:277,dialog,sppeachw.dll,277,Select Period,spec,"165x115, 4 controls"
 dlg:sppeachw.dll:278,dialog,sppeachw.dll,278,Calculate Finance Charges,built,crates/figtree-app/src/finance_charges.rs from capture p-320
-dlg:sppeachw.dll:279,dialog,sppeachw.dll,279,Apply Finance Charges,spec,"349x129, 20 controls"
+dlg:sppeachw.dll:279,dialog,sppeachw.dll,279,Apply Finance Charges,built,"window, paragraph, groups and mnemonics from the dialog template; the template does not say which radio starts selected, so ApplyChoice starts unchosen and OK waits for a pick (defaults declared unobserved)"
 dlg:sppeachw.dll:280,dialog,sppeachw.dll,280,Finance Charge Report Selection,spec,"268x101, 13 controls"
 dlg:sppeachw.dll:281,dialog,sppeachw.dll,281,Enter New Account,spec,"278x85, 9 controls"
 dlg:sppeachw.dll:282,dialog,sppeachw.dll,282,Chart of Accounts Beginning Balances,spec,"405x215, 23 controls"
