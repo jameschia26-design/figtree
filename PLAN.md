@@ -245,6 +245,15 @@ Each was rebuilt against its capture first, so the measurement compares like wit
 like. None is claimed as `pass` on pixels: the toolbar icons, the flow-diagram
 arrows and the window chrome are redrawn, not copied.
 
+**Task flows (2026-12-08, later):** all five centres that draw a flow draw one:
+customers and sales (p-117), vendors and purchases (p-116), inventory and services
+(p-122), employees and payroll (p-118) and banking (p-119). Each page's task panel
+places its boxes at the capture's positions, wraps the labels the way the capture
+wraps them and joins them with the right-angled connectors the capture uses. The
+boxes are painted flat with thin borders and the flow diagrams' icons are redrawn
+or omitted; that artwork divergence stays declared and no hub page is claimed
+`pass` on pixels.
+
 **Panels (2026-12-08, later):** the company page now carries everything capture
 p-121 shows: the maintenance shortcut list with its one-line descriptions, the five
 recent financial statements and the five company reports each with View and Print,

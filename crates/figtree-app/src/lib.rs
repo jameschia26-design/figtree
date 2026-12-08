@@ -14492,7 +14492,7 @@ fn draw_centre_page(shell: &mut Shell, ui: &mut egui::Ui) {
                 egui::Layout::top_down(egui::Align::LEFT),
                 |ui| {
                     status_panel(ui, &format!("{centre_name} Tasks"), |ui| {
-                        open = draw_hub_tiles(ui, shell.centre);
+                        open = draw_flow(ui, &BANKING_FLOW, &BANKING_FLOW_LINKS, 62.0, 330.0);
                     });
                 },
             );
@@ -14502,6 +14502,14 @@ fn draw_centre_page(shell: &mut Shell, ui: &mut egui::Ui) {
                 |ui| {
                     status_panel(ui, "Bills to Pay", |ui| {
                         draw_bills_to_pay(ui, &shell.bills_to_pay_rows());
+                        ui.horizontal(|ui| {
+                            ui.with_layout(
+                                egui::Layout::right_to_left(egui::Align::Center),
+                                |ui| {
+                                    let _ = ui.link("View Detailed List");
+                                },
+                            );
+                        });
                     });
                     status_panel(ui, "Account Balances", |ui| {
                         draw_account_balances(ui, &shell.status_page());
@@ -14537,9 +14545,23 @@ fn draw_centre_page(shell: &mut Shell, ui: &mut egui::Ui) {
                 |ui| {
                     status_panel(ui, "Online Banking", |ui| {
                         ui.label("Select an Account:");
-                        ui.label("");
-                        // Online services stay visible and switched off.
+                        // The combo lists the cash accounts; online services
+                        // themselves stay visible and switched off (capture
+                        // p-119 shows the Import button greyed).
+                        let mut account = String::new();
+                        egui::ComboBox::from_id_salt("online-banking-account")
+                            .width(220.0)
+                            .selected_text(account.clone())
+                            .show_ui(ui, |ui| {
+                                for (number, description) in shell.payroll_cash_accounts() {
+                                    let name = format!("{number} {description}");
+                                    ui.selectable_value(&mut account, name.clone(), name);
+                                }
+                            });
                         let _ = ui.add_enabled(false, egui::Button::new("Import Bank Statement"));
+                    });
+                    status_panel(ui, "Figtree Solutions", |ui| {
+                        let _ = ui.link("Checks & Forms");
                     });
                 },
             );
@@ -14624,7 +14646,7 @@ fn draw_centre_page(shell: &mut Shell, ui: &mut egui::Ui) {
                 egui::Layout::top_down(egui::Align::LEFT),
                 |ui| {
                     status_panel(ui, &format!("{centre_name} Tasks"), |ui| {
-                        open = draw_hub_tiles(ui, shell.centre);
+                        open = draw_flow(ui, &INVENTORY_FLOW, &INVENTORY_FLOW_LINKS, 62.0, 330.0);
                     });
                 },
             );
@@ -14693,7 +14715,7 @@ fn draw_centre_page(shell: &mut Shell, ui: &mut egui::Ui) {
                 egui::Layout::top_down(egui::Align::LEFT),
                 |ui| {
                     status_panel(ui, &format!("{centre_name} Tasks"), |ui| {
-                        open = draw_hub_tiles(ui, shell.centre);
+                        open = draw_flow(ui, &PAYROLL_FLOW, &PAYROLL_FLOW_LINKS, 62.0, 330.0);
                     });
                 },
             );
@@ -14866,7 +14888,7 @@ fn draw_centre_page(shell: &mut Shell, ui: &mut egui::Ui) {
         // joined by lines, not as a grid (capture p-117). The icons are
         // redrawn and the boxes are drawn here rather than laid out by egui.
         status_panel(ui, &format!("{centre_name} Tasks"), |ui| {
-            open = draw_flow(ui, &SALES_FLOW, &SALES_FLOW_LINKS, 96.0, 700.0);
+            open = draw_flow(ui, &SALES_FLOW, &SALES_FLOW_LINKS, 88.0, 700.0);
         });
     } else {
         status_panel(ui, &format!("{centre_name} Tasks"), |ui| {
@@ -14896,6 +14918,59 @@ const SALES_FLOW: [(&str, f32, f32); 13] = [
     ("Credits and\nReturns", 324.0, 538.0),
     ("Reports", 429.0, 538.0),
 ];
+
+/// The inventory page's task flow (capture p-122).
+const INVENTORY_FLOW: [(&str, f32, f32); 11] = [
+    ("Inventory\nItems", 40.0, 31.0),
+    ("Company\nServices", 125.0, 31.0),
+    ("Assemblies", 205.0, 31.0),
+    ("Prices", 270.0, 31.0),
+    ("Purchase\nOrders", 40.0, 125.0),
+    ("Receive\nInventory", 40.0, 220.0),
+    ("Ship\nPackages", 125.0, 220.0),
+    ("Track\nPackages", 205.0, 220.0),
+    ("Inventory\nCount", 40.0, 315.0),
+    ("Inventory\nAdjustments", 125.0, 315.0),
+    ("Reports", 205.0, 315.0),
+];
+
+const INVENTORY_FLOW_LINKS: [(usize, usize); 4] = [(0, 4), (4, 5), (5, 6), (6, 7)];
+
+/// The employees and payroll page's task flow (capture p-118).
+const PAYROLL_FLOW: [(&str, f32, f32); 11] = [
+    ("Employees", 40.0, 31.0),
+    ("Users", 125.0, 31.0),
+    ("1099s", 205.0, 31.0),
+    ("Payroll\nSetup", 270.0, 31.0),
+    ("Time\nand Expense\nTickets", 40.0, 125.0),
+    ("Pay\nEmployees", 40.0, 220.0),
+    ("Direct\nDeposit", 125.0, 220.0),
+    ("Print\nPayroll\nChecks", 205.0, 220.0),
+    ("Reports", 40.0, 315.0),
+    ("Forms", 125.0, 315.0),
+    ("Void\nChecks", 205.0, 315.0),
+];
+
+const PAYROLL_FLOW_LINKS: [(usize, usize); 4] = [(0, 4), (4, 5), (5, 6), (6, 7)];
+
+/// The banking page's task flow (capture p-119).
+const BANKING_FLOW: [(&str, f32, f32); 13] = [
+    ("Write\nChecks", 40.0, 31.0),
+    ("Account\nRegister", 115.0, 31.0),
+    ("Analysis\nTools", 190.0, 31.0),
+    ("Chart of\nAccounts", 265.0, 31.0),
+    ("Receive\nMoney", 90.0, 105.0),
+    ("Enter\nBills", 240.0, 105.0),
+    ("Bank\nDeposits", 90.0, 175.0),
+    ("Pay\nBills", 240.0, 175.0),
+    ("Electronic\nBill Pay", 240.0, 247.0),
+    ("Void\nChecks", 40.0, 405.0),
+    ("Reconcile\nAccounts", 165.0, 405.0),
+    ("General\nJournal Entry", 290.0, 405.0),
+    ("Reports", 40.0, 495.0),
+];
+
+const BANKING_FLOW_LINKS: [(usize, usize); 6] = [(0, 4), (4, 6), (5, 7), (7, 8), (6, 10), (10, 11)];
 
 /// The vendors and purchases tasks, placed where capture p-116 puts them.
 const VENDOR_FLOW: [(&str, f32, f32); 11] = [
@@ -14928,17 +15003,25 @@ fn draw_flow(
 ) -> Option<String> {
     let mut open = None;
     let (response, painter) =
-        ui.allocate_painter(egui::vec2(area_width, 470.0), egui::Sense::hover());
+        ui.allocate_painter(egui::vec2(area_width, 560.0), egui::Sense::hover());
     let origin = response.rect.min;
     let centre_of = |index: usize| {
         let (_, x, y) = tiles[index];
         origin + egui::vec2(x, y)
     };
     for (from, to) in links {
+        // The reference joins the boxes with right-angled connectors, not
+        // diagonals: down from the first box, across, then down into the next.
+        let stroke = egui::Stroke::new(1.0_f32, figtree_ui::theme::SHADOW);
+        let start = centre_of(*from) + egui::vec2(0.0, 22.0);
+        let end = centre_of(*to) - egui::vec2(0.0, 22.0);
+        let mid_y = (start.y + end.y) / 2.0;
+        painter.line_segment([start, egui::pos2(start.x, mid_y)], stroke);
         painter.line_segment(
-            [centre_of(*from), centre_of(*to)],
-            egui::Stroke::new(1.0_f32, figtree_ui::theme::SHADOW),
+            [egui::pos2(start.x, mid_y), egui::pos2(end.x, mid_y)],
+            stroke,
         );
+        painter.line_segment([egui::pos2(end.x, mid_y), end], stroke);
     }
     for (index, (label, x, y)) in tiles.iter().enumerate() {
         let rect =
