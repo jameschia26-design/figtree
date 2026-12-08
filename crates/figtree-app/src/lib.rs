@@ -127,6 +127,19 @@ pub const NAV: [&str; 7] = [
     "Company",
 ];
 
+/// The sidebar's shortcut list, read off capture p-115: the reference keeps seven
+/// company shortcuts under the navigation centres, each opening the window or list
+/// it names. Ours are the reference's defaults in its order.
+pub const SHORTCUTS: [(&str, &str); 7] = [
+    ("Sales Invoice", "Sales/Invoicing..."),
+    ("Receive Money from Customer", "Receipts..."),
+    ("Bills - Pay Bill", "Payments..."),
+    ("Customer List", "Customers"),
+    ("Vendor List", "Vendors"),
+    ("Find Transactions", "Find Transactions"),
+    ("General Journal Entry", "General Journal Entry..."),
+];
+
 /// Screens whose template is known, keyed by the menu label that opens them.
 pub const SCREENS: [(&str, &str); 12] = [
     ("General Journal Entry...", "sppeachw.dll:138"),
@@ -1236,19 +1249,24 @@ impl Shell {
                         self.status.mode = if i == 4 { "Payroll" } else { "Accounting" }.into();
                     }
                 }
-                // The reference lists the centre's shortcuts in the bar itself
-                // (capture p-115).
+                // The reference lists the company's shortcuts in the bar itself
+                // (capture p-115), the same seven on every centre.
                 ui.add_space(4.0);
                 ui.separator();
                 ui.strong("Shortcuts");
-                for entry in centre_entries(&self.menus, self.centre) {
+                for (label, target) in SHORTCUTS {
                     if ui
-                        .add_enabled(entry.enabled, egui::Button::new(&entry.label).frame(false))
+                        .add(egui::Button::new(label).frame(false))
+                        .on_hover_text(target)
                         .clicked()
                     {
-                        shortcut = Some(entry.label.clone());
+                        shortcut = Some(target.to_string());
                     }
                 }
+                // The reference puts its resource centre button at the foot of
+                // the bar (capture p-115).
+                ui.add_space(ui.available_height() - 34.0);
+                let _ = ui.button("Figtree Resource Center  >");
             });
         if let Some(label) = shortcut {
             self.open_screen(&label);
@@ -13939,6 +13957,10 @@ fn draw_business_status(ui: &mut egui::Ui, status: &status::BusinessStatus) {
                 ui.separator();
                 ui.label("Period");
                 let _ = ui.button("Make this the default page");
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    let _ = ui.button("GO");
+                    ui.label("Search Help");
+                });
             });
             ui.horizontal(|ui| status_link(ui, "Customize this page"));
             ui.separator();
@@ -14235,6 +14257,31 @@ mod hub_tests {
         assert_eq!(labels, ["0-30", "31-60", "61-90", "Over 90 days"]);
         assert_eq!(rows[0].3, "100.0 %");
         assert_eq!(rows[1].3, "0.0 %");
+    }
+
+    #[test]
+    fn every_sidebar_shortcut_opens_something() {
+        let labels: Vec<&str> = SHORTCUTS.iter().map(|(label, _)| *label).collect();
+        assert_eq!(
+            labels,
+            [
+                "Sales Invoice",
+                "Receive Money from Customer",
+                "Bills - Pay Bill",
+                "Customer List",
+                "Vendor List",
+                "Find Transactions",
+                "General Journal Entry",
+            ]
+        );
+        for (label, target) in SHORTCUTS {
+            let mut shell = Shell::default();
+            shell.open_screen(target);
+            assert!(
+                !shell.window_titles().is_empty() || !shell.status_message().trim().is_empty(),
+                "{label} opened nothing"
+            );
+        }
     }
 
     #[test]
