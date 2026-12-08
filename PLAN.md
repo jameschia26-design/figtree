@@ -275,7 +275,15 @@ session are `built` with the capture that proves it written into the row: the
 sixteen screens and fourteen workflows that were still `captured` now say what
 draws them. `Tasks > System > Post` and `Unpost` open the extracted posting
 template (pawlegacy.dll:244) and are `built`, not `gap`. Matrix: 2006 rows, 629
-built, 660 captured, 505 spec, 210 gap, 2 pass.
+built, 505 spec, 210 gap, 2 pass, and the VM screenshots below.
+
+**Capture rows are evidence, not targets (2026-12-08, late):** each VM screenshot
+was a row whose status `captured` made it look like unbuilt work, so 653 rows
+counted twice — once as the picture, once as the screen, dialog, menu, report or
+form it proves. Those rows are now `evidence` and sit outside the parity
+denominator. Parity targets: **1351 rows — 628 built, 505 spec, 209 gap, 7
+captured, 2 pass.** The 505 `spec` rows are the extracted dialogs and reports
+whose gates are not built yet; the 209 gaps carry their reason in the row.
 
 **Dialog layouts (2026-12-08, late):** these dialogs now follow their capture's
 boxes and button columns: Maintain Company Information (p-259, two field columns

@@ -4,6 +4,7 @@
 Status vocabulary (PLAN.md §5):
   spec      extracted facts exist, no behaviour check yet
   captured  a synthetic-fixture capture exists for the screen
+  evidence  a VM screenshot kept as proof; not itself a parity target
   built     Figtree renders it
   pass      VM side-by-side + behaviour + golden numbers verified
   gap       known difference, reason in notes
@@ -157,7 +158,9 @@ def rows():
         if not name.startswith("p-") or not name.endswith(".png"):
             continue
         label = re.sub(r"^p-\d+-", "", name[:-4]).replace("-", " ")
-        yield [f"cap:{name}", "capture", "vm", name, label, "captured", ""]
+        # A screenshot is evidence for a screen, dialog, menu or report row; the
+        # parity gate counts those rows, not the pictures.
+        yield [f"cap:{name}", "evidence", "vm", name, label, "evidence", ""]
 
 
 def apply_overrides(data):
