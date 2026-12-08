@@ -277,6 +277,23 @@ draws them. `Tasks > System > Post` and `Unpost` open the extracted posting
 template (pawlegacy.dll:244) and are `built`, not `gap`. Matrix: 2006 rows, 629
 built, 505 spec, 210 gap, 2 pass, and the VM screenshots below.
 
+**Caption inventory gate (2026-12-08, late):** a window is only as complete as
+the captions its install-CD template names, so
+`crates/figtree-app/tests/layout_inventory.rs` opens a window, reads every label
+the accessibility tree carries (egui exposes a label's text as the node's
+*value*, not its label) and matches each template caption after stripping
+mnemonics, punctuation and the rebrand table. Seven windows pass with every
+caption drawn: Maintain Company Information, Void Checks, General Ledger
+Defaults, Find Transactions, Statement/Invoices Defaults, Receipts and
+Sales/Invoicing. Three still report captions they do not draw — Job Defaults
+(the template carries Billing Method, Retainage and Labor Burden tabs that the
+captured window does not show, so the capture wins) and Payments and Change
+Accounting Period (runtime fillers and older wording). Each omission that is
+deliberate carries its reason in the test, so the list cannot rot. Template
+rectangles are not a geometry gate: they are design-time sizes (Change Accounting
+Period is 237x92 dialog units in the resource and 500x520 px on screen), so
+geometry parity is measured against the capture.
+
 **XP text metrics (2026-12-08, late):** egui's stock spacing (8 px between
 items, 4/2 button padding, 18 px interact height) is about a third larger than
 Windows XP's dialog metrics, which is why every rebuilt window came out wider
