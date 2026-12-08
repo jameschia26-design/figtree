@@ -334,6 +334,10 @@ pub struct OrdersWindow {
     pub message: Option<String>,
     #[serde(skip)]
     pub save_requested: bool,
+    /// Convert opens the reference's Convert Quote dialog (capture p-151's
+    /// dialog, pawlegacy.dll:151).
+    #[serde(skip)]
+    pub convert_requested: bool,
 }
 
 impl OrdersWindow {
@@ -345,6 +349,7 @@ impl OrdersWindow {
             .and_then(|text| serde_json::from_str(&text).ok())
             .unwrap_or_default();
         window.save_requested = false;
+        window.convert_requested = false;
         window.message = None;
         window
     }
@@ -403,8 +408,13 @@ pub const ORDER_TOOLBAR: [&str; 15] = [
 pub fn draw_orders(ui: &mut egui::Ui, window: &mut OrdersWindow) {
     ui.horizontal(|ui| {
         for caption in ORDER_TOOLBAR {
-            if ui.button(caption).clicked() && caption == "Save" {
-                window.save_requested = true;
+            if !ui.button(caption).clicked() {
+                continue;
+            }
+            match caption {
+                "Save" => window.save_requested = true,
+                "Convert" => window.convert_requested = true,
+                _ => {}
             }
         }
     });

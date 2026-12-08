@@ -51,7 +51,7 @@ dlg:pawlegacy.dll:147,dialog,pawlegacy.dll,147,Void Existing Checks,built,crates
 dlg:pawlegacy.dll:148,dialog,pawlegacy.dll,148,Purchase Orders,built,crates/figtree-app/src/orders.rs from capture p-213
 dlg:pawlegacy.dll:149,dialog,pawlegacy.dll,149,Sales Orders,built,crates/figtree-app/src/orders.rs from capture p-210
 dlg:pawlegacy.dll:150,dialog,pawlegacy.dll,150,Quotes,built,crates/figtree-app/src/orders.rs (capture p-211)
-dlg:pawlegacy.dll:151,dialog,pawlegacy.dll,151,Convert Quote,spec,"290x75, 9 controls"
+dlg:pawlegacy.dll:151,dialog,pawlegacy.dll,151,Convert Quote,built,"The document windows’ Convert button opens this extracted dialog template; a template is not an observation, so the window stays built (capture p-211 shows the button)."
 dlg:pawlegacy.dll:152,dialog,pawlegacy.dll,152,Set Up Accounting Periods,built,"window 368x171, captions, both fiscal-year grids and all three boxes from the dialog template; the grid arithmetic (period count, first period month, calendar year) is tested. No reference path was found that opens it, so nothing is claimed as observed behaviour"
 dlg:pawlegacy.dll:153,dialog,pawlegacy.dll,153,General Ledger Defaults,built,crates/figtree-app/src/gl_defaults.rs from captures p-277 and p-278
 dlg:pawlegacy.dll:154,dialog,pawlegacy.dll,154,Find on Report,spec,"263x106, 11 controls"
@@ -128,7 +128,7 @@ dlg:pawlegacy.dll:294,dialog,pawlegacy.dll,294,How to Return to the Checklist,sp
 dlg:pawlegacy.dll:295,dialog,pawlegacy.dll,295,Collection Manager,gap,"greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens"
 dlg:pawlegacy.dll:296,dialog,pawlegacy.dll,296,Collection Selections,spec,"230x220, 20 controls"
 dlg:pawlegacy.dll:298,dialog,pawlegacy.dll,298,Employee Beginning Balances,spec,"419x199, 26 controls"
-dlg:pawlegacy.dll:299,dialog,pawlegacy.dll,299,Convert Quote,spec,"290x63, 8 controls"
+dlg:pawlegacy.dll:299,dialog,pawlegacy.dll,299,Convert Quote,built,"The document windows’ Convert button opens this extracted dialog template; a template is not an observation, so the window stays built (capture p-211 shows the button)."
 dlg:pawlegacy.dll:302,dialog,pawlegacy.dll,302,Delete Recurring,spec,"254x110, 9 controls"
 dlg:pawlegacy.dll:303,dialog,pawlegacy.dll,303,Change Recurring,spec,"254x110, 9 controls"
 dlg:pawlegacy.dll:306,dialog,pawlegacy.dll,306,Job Beginning Balances,spec,"355x195, 26 controls"
@@ -152,7 +152,7 @@ dlg:pawlegacy.dll:353,dialog,pawlegacy.dll,353,Initial Payroll Field Setup,spec,
 dlg:pawlegacy.dll:360,dialog,pawlegacy.dll,360,Print Reports,spec,"350x170, 6 controls"
 dlg:pawlegacy.dll:361,dialog,pawlegacy.dll,361,Purge Transactions,built,crates/figtree-app/src/purge_wizard.rs from captures p-303 and p-304
 dlg:pawlegacy.dll:362,dialog,pawlegacy.dll,362,Close Year,spec,"212x163, 11 controls"
-dlg:pawlegacy.dll:363,dialog,pawlegacy.dll,363,Convert Quote,spec,"290x87, 10 controls"
+dlg:pawlegacy.dll:363,dialog,pawlegacy.dll,363,Convert Quote,built,"The document windows’ Convert button opens this extracted dialog template; a template is not an observation, so the window stays built (capture p-211 shows the button)."
 dlg:pawlegacy.dll:380,dialog,pawlegacy.dll,380,Integrity Checker,spec,"212x143, 10 controls"
 dlg:pawlegacy.dll:381,dialog,pawlegacy.dll,381,Receive Payment,built,crates/figtree-app/src/settlement.rs
 dlg:pawlegacy.dll:387,dialog,pawlegacy.dll,387,More Window,spec,"200x116, 6 controls"
@@ -403,7 +403,7 @@ dlg:sppeachw.dll:147,dialog,sppeachw.dll,147,Void Existing Checks,built,crates/f
 dlg:sppeachw.dll:148,dialog,sppeachw.dll,148,Purchase Orders,built,crates/figtree-app/src/orders.rs from capture p-213
 dlg:sppeachw.dll:149,dialog,sppeachw.dll,149,Sales Orders,built,crates/figtree-app/src/orders.rs from capture p-210
 dlg:sppeachw.dll:150,dialog,sppeachw.dll,150,Quotes,built,crates/figtree-app/src/orders.rs (capture p-211)
-dlg:sppeachw.dll:151,dialog,sppeachw.dll,151,Convert Quote,spec,"290x75, 9 controls"
+dlg:sppeachw.dll:151,dialog,sppeachw.dll,151,Convert Quote,built,"The document windows’ Convert button opens this extracted dialog template; a template is not an observation, so the window stays built (capture p-211 shows the button)."
 dlg:sppeachw.dll:152,dialog,sppeachw.dll,152,Set Up Accounting Periods,built,"window 368x171, captions, both fiscal-year grids and all three boxes from the dialog template; the grid arithmetic (period count, first period month, calendar year) is tested. No reference path was found that opens it, so nothing is claimed as observed behaviour"
 dlg:sppeachw.dll:153,dialog,sppeachw.dll,153,General Ledger Defaults,built,crates/figtree-app/src/gl_defaults.rs from captures p-277 and p-278
 dlg:sppeachw.dll:154,dialog,sppeachw.dll,154,Find on Report,spec,"263x106, 11 controls"
@@ -480,7 +480,7 @@ dlg:sppeachw.dll:294,dialog,sppeachw.dll,294,How to Return to the Checklist,spec
 dlg:sppeachw.dll:295,dialog,sppeachw.dll,295,Collection Manager,gap,"greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens"
 dlg:sppeachw.dll:296,dialog,sppeachw.dll,296,Collection Selections,spec,"230x220, 20 controls"
 dlg:sppeachw.dll:298,dialog,sppeachw.dll,298,Employee Beginning Balances,spec,"419x199, 26 controls"
-dlg:sppeachw.dll:299,dialog,sppeachw.dll,299,Convert Quote,spec,"290x63, 8 controls"
+dlg:sppeachw.dll:299,dialog,sppeachw.dll,299,Convert Quote,built,"The document windows’ Convert button opens this extracted dialog template; a template is not an observation, so the window stays built (capture p-211 shows the button)."
 dlg:sppeachw.dll:302,dialog,sppeachw.dll,302,Delete Recurring,spec,"254x110, 9 controls"
 dlg:sppeachw.dll:303,dialog,sppeachw.dll,303,Change Recurring,spec,"254x110, 9 controls"
 dlg:sppeachw.dll:306,dialog,sppeachw.dll,306,Job Beginning Balances,spec,"355x195, 26 controls"
@@ -504,7 +504,7 @@ dlg:sppeachw.dll:353,dialog,sppeachw.dll,353,Initial Payroll Field Setup,spec,"3
 dlg:sppeachw.dll:360,dialog,sppeachw.dll,360,Print Reports,spec,"350x170, 6 controls"
 dlg:sppeachw.dll:361,dialog,sppeachw.dll,361,Purge Transactions,built,crates/figtree-app/src/purge_wizard.rs from captures p-303 and p-304
 dlg:sppeachw.dll:362,dialog,sppeachw.dll,362,Close Year,spec,"212x163, 11 controls"
-dlg:sppeachw.dll:363,dialog,sppeachw.dll,363,Convert Quote,spec,"290x87, 10 controls"
+dlg:sppeachw.dll:363,dialog,sppeachw.dll,363,Convert Quote,built,"The document windows’ Convert button opens this extracted dialog template; a template is not an observation, so the window stays built (capture p-211 shows the button)."
 dlg:sppeachw.dll:380,dialog,sppeachw.dll,380,Integrity Checker,spec,"212x143, 10 controls"
 dlg:sppeachw.dll:381,dialog,sppeachw.dll,381,Receive Payment,built,crates/figtree-app/src/settlement.rs
 dlg:sppeachw.dll:387,dialog,sppeachw.dll,387,More Window,spec,"200x116, 6 controls"

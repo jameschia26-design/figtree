@@ -1599,6 +1599,7 @@ impl Shell {
         self.handle_terms_lookup();
         self.handle_settlement_journal();
         self.handle_settlement_buttons();
+        self.handle_order_convert();
         self.handle_print_job();
         // The cash account prompt hands over to the entry window on OK.
         let prompted: Option<(settlement::Kind, String, String)> =
@@ -2614,6 +2615,21 @@ impl Shell {
     /// Runs the save pass over the open windows, as a frame would.
     /// Opening the Crystal Reports list raises the reference's warning once
     /// (capture p-383).
+    /// Convert asks the reference's Convert Quote dialog (template
+    /// pawlegacy.dll:151), which is a form we do not fill in yet.
+    fn handle_order_convert(&mut self) {
+        let convert = self.windows.iter_mut().any(|window| {
+            if let Body::Orders(orders) = &mut window.body {
+                std::mem::take(&mut orders.convert_requested)
+            } else {
+                false
+            }
+        });
+        if convert {
+            self.open_template("pawlegacy.dll:151");
+        }
+    }
+
     fn raise_crystal_notice(&mut self) {
         let crystal =
             self.windows
@@ -10944,6 +10960,23 @@ impl Shell {
             .as_ref()
             .map(|path| path.display().to_string())
             .unwrap_or_default()
+    }
+
+    /// Presses one button of the open document window's toolbar, as a click
+    /// on the window would.
+    pub fn press_order_toolbar_for_test(&mut self, caption: &str) {
+        for window in &mut self.windows {
+            if let Body::Orders(orders) = &mut window.body {
+                match caption {
+                    "New" => {
+                        orders.draft = Some(orders::Order::new(orders::OrderKind::Quote));
+                    }
+                    "Convert" => orders.convert_requested = true,
+                    "Save" => orders.save_requested = true,
+                    _ => {}
+                }
+            }
+        }
     }
 
     /// The employee rows of the payroll page (capture p-118).

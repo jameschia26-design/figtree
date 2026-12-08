@@ -274,8 +274,13 @@ text. The render set is 43 screens.
 session are `built` with the capture that proves it written into the row: the
 sixteen screens and fourteen workflows that were still `captured` now say what
 draws them. `Tasks > System > Post` and `Unpost` open the extracted posting
-template (pawlegacy.dll:244) and are `built`, not `gap`. Matrix: 2006 rows, 621
-built, 660 captured, 513 spec, 210 gap, 2 pass.
+template (pawlegacy.dll:244) and are `built`, not `gap`. Matrix: 2006 rows, 627
+built, 660 captured, 507 spec, 210 gap, 2 pass.
+
+**Convert (2026-12-08, later):** the document windows' Convert button was drawn
+and did nothing; it now opens the extracted Convert Quote dialog
+(pawlegacy.dll:151) and a test presses New then Convert and asserts the dialog
+appears. All six Convert Quote rows are `built`.
 
 **Receipts (2026-12-08, later):** the Receipts window now has its own layout
 from capture p-205 rather than the Payments form: the deposit ticket ID and

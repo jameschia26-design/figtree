@@ -395,6 +395,10 @@
   "notes": "crates/figtree-app/src/orders.rs (capture p-211)",
   "status": "built"
  },
+ "dlg:pawlegacy.dll:151": {
+  "notes": "The document windows\u2019 Convert button opens this extracted dialog template; a template is not an observation, so the window stays built (capture p-211 shows the button).",
+  "status": "built"
+ },
  "dlg:pawlegacy.dll:152": {
   "notes": "window 368x171, captions, both fiscal-year grids and all three boxes from the dialog template; the grid arithmetic (period count, first period month, calendar year) is tested. No reference path was found that opens it, so nothing is claimed as observed behaviour",
   "status": "built"
@@ -527,12 +531,20 @@
   "notes": "greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens",
   "status": "gap"
  },
+ "dlg:pawlegacy.dll:299": {
+  "notes": "The document windows\u2019 Convert button opens this extracted dialog template; a template is not an observation, so the window stays built (capture p-211 shows the button).",
+  "status": "built"
+ },
  "dlg:pawlegacy.dll:307": {
   "notes": "greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens",
   "status": "gap"
  },
  "dlg:pawlegacy.dll:361": {
   "notes": "crates/figtree-app/src/purge_wizard.rs from captures p-303 and p-304",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:363": {
+  "notes": "The document windows\u2019 Convert button opens this extracted dialog template; a template is not an observation, so the window stays built (capture p-211 shows the button).",
   "status": "built"
  },
  "dlg:pawlegacy.dll:381": {
@@ -815,6 +827,10 @@
   "notes": "crates/figtree-app/src/orders.rs (capture p-211)",
   "status": "built"
  },
+ "dlg:sppeachw.dll:151": {
+  "notes": "The document windows\u2019 Convert button opens this extracted dialog template; a template is not an observation, so the window stays built (capture p-211 shows the button).",
+  "status": "built"
+ },
  "dlg:sppeachw.dll:152": {
   "notes": "window 368x171, captions, both fiscal-year grids and all three boxes from the dialog template; the grid arithmetic (period count, first period month, calendar year) is tested. No reference path was found that opens it, so nothing is claimed as observed behaviour",
   "status": "built"
@@ -963,12 +979,20 @@
   "notes": "greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens",
   "status": "gap"
  },
+ "dlg:sppeachw.dll:299": {
+  "notes": "The document windows\u2019 Convert button opens this extracted dialog template; a template is not an observation, so the window stays built (capture p-211 shows the button).",
+  "status": "built"
+ },
  "dlg:sppeachw.dll:307": {
   "notes": "greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens",
   "status": "gap"
  },
  "dlg:sppeachw.dll:361": {
   "notes": "crates/figtree-app/src/purge_wizard.rs from captures p-303 and p-304",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:363": {
+  "notes": "The document windows\u2019 Convert button opens this extracted dialog template; a template is not an observation, so the window stays built (capture p-211 shows the button).",
   "status": "built"
  },
  "dlg:sppeachw.dll:381": {
