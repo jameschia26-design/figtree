@@ -25,9 +25,12 @@ pub fn release_block() -> [&'static str; 5] {
 pub fn draw_about(ui: &mut egui::Ui) {
     // The reference leads with its banner artwork (p-344); that is vendor
     // imagery we do not copy, so the heading block starts straight away.
-    // The reference window is about 580 by 430 pixels; keep the paragraphs
-    // wrapping inside that width instead of stretching the window.
-    ui.set_max_width(430.0);
+    // The window's own size comes from its template: pawlegacy.dll:111 is
+    // 387 x 286 dialog units, which the shared mapping turns into 581 x 465
+    // pixels at scale 1. A hand-picked width made the window a third too narrow,
+    // which is why it measured at 0.65 against the capture.
+    ui.set_min_width(figtree_ui::dlu_x(387, 1.0));
+    ui.set_max_width(figtree_ui::dlu_x(387, 1.0));
     ui.separator();
     ui.label(egui::RichText::new(HEADING).strong());
     ui.label(egui::RichText::new(COPYRIGHT).strong());
@@ -42,7 +45,7 @@ pub fn draw_about(ui: &mut egui::Ui) {
     ui.separator();
     ui.horizontal_top(|ui| {
         ui.allocate_ui_with_layout(
-            egui::vec2(330.0, 0.0),
+            egui::vec2(figtree_ui::dlu_x(230, 1.0), 0.0),
             egui::Layout::top_down(egui::Align::LEFT),
             |ui| {
                 ui.add(egui::Label::new(WARNING).wrap());
