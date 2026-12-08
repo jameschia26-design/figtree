@@ -52,6 +52,9 @@ pub struct DepositTicket {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct DepositWindow {
     pub account: String,
+    /// The account's description, printed beside Account ID (capture p-208).
+    #[serde(default)]
+    pub account_name: String,
     pub date: String,
     pub ticket_id: String,
     pub rows: Vec<DepositRow>,
@@ -73,6 +76,17 @@ impl DepositWindow {
         window.save_requested = false;
         window.message = None;
         window.account = account.to_string();
+        window.account_name = db
+            .chart()
+            .ok()
+            .and_then(|chart| {
+                chart
+                    .accounts()
+                    .iter()
+                    .find(|a| a.number == account)
+                    .map(|a| a.description.clone())
+            })
+            .unwrap_or_default();
         window.date = Date::today().us_long();
         window.ticket_id = (window.tickets.len() + 1).to_string();
         window.rows = undeposited(db, &window.tickets);
@@ -209,14 +223,52 @@ fn undeposited(db: &figtree_store::CompanyDb, tickets: &[DepositTicket]) -> Vec<
     rows
 }
 
+/// The window's toolbar, in the reference's order (capture p-208).
+pub const TOOLBAR: [&str; 9] = [
+    "Close",
+    "New",
+    "Open",
+    "Save",
+    "Print",
+    "Delete",
+    "Select All",
+    "Unselect All",
+    "Help",
+];
+
 pub fn draw_deposit(ui: &mut egui::Ui, window: &mut DepositWindow) {
     ui.horizontal(|ui| {
-        ui.label("Account ID");
-        ui.text_edit_singleline(&mut window.account);
-        ui.label("Deposit Ticket Date");
-        ui.text_edit_singleline(&mut window.date);
-        ui.label("Deposit Ticket ID");
-        ui.text_edit_singleline(&mut window.ticket_id);
+        for caption in TOOLBAR {
+            let pressed = ui.button(caption).clicked();
+            if !pressed {
+                continue;
+            }
+            match caption {
+                "Save" => window.save_requested = true,
+                "Select All" => window.select_all(true),
+                "Unselect All" => window.select_all(false),
+                _ => {}
+            }
+        }
+    });
+    ui.separator();
+    ui.horizontal(|ui| {
+        ui.label("Account ID:");
+        ui.add(egui::TextEdit::singleline(&mut window.account).desired_width(140.0));
+        let _ = ui.small_button("..");
+        ui.label(window.account_name.clone());
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.label(egui::RichText::new("Deposit").size(15.0));
+        });
+    });
+    ui.horizontal(|ui| {
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.add(egui::TextEdit::singleline(&mut window.ticket_id).desired_width(90.0));
+            ui.label("Deposit Ticket ID:");
+            ui.add_space(20.0);
+            ui.add(egui::TextEdit::singleline(&mut window.date).desired_width(100.0));
+            ui.label("Deposit Ticket Date:");
+        });
     });
     egui::Grid::new("deposit-rows")
         .num_columns(COLUMNS.len())
@@ -236,29 +288,20 @@ pub fn draw_deposit(ui: &mut egui::Ui, window: &mut DepositWindow) {
                 ui.end_row();
             }
         });
+    // The reference draws the four totals as labels over values joined by
+    // plus signs and an equals sign (capture p-208).
     let (cash, checks, other, total) = window.totals();
     ui.horizontal(|ui| {
-        ui.label("Total Cash");
-        ui.label(cash.display());
-        ui.label("+");
-        ui.label("Total Checks");
-        ui.label(checks.display());
-        ui.label("+");
-        ui.label("Total Other");
-        ui.label(other.display());
-        ui.label("=");
-        ui.label("Total Deposit");
-        ui.label(total.display());
+        for caption in ["Total Cash", "Total Checks", "Total Other", "Total Deposit"] {
+            ui.add_sized(egui::vec2(96.0, 16.0), egui::Label::new(caption));
+        }
     });
     ui.horizontal(|ui| {
-        if ui.button("Select All").clicked() {
-            window.select_all(true);
-        }
-        if ui.button("Unselect All").clicked() {
-            window.select_all(false);
-        }
-        if ui.button("Save").clicked() {
-            window.save_requested = true;
+        for (value, joiner) in [(cash, "+"), (checks, "+"), (other, "="), (total, "")] {
+            ui.add_sized(egui::vec2(76.0, 16.0), egui::Label::new(value.display()));
+            if !joiner.is_empty() {
+                ui.label(joiner);
+            }
         }
     });
     if let Some(message) = &window.message {
