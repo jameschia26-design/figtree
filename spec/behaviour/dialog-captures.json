@@ -382,6 +382,10 @@
   "customize_capture": "p-616-maintain-sales-invoicing-templates.png",
   "note": "a sales window's Layout menu offers Predefined>Product (ticked), Predefined>Service and Professional, then Customize Invoice Layout, which opens Maintain Sales/Invoicing Templates with its Entry Screen and Printed Form tick columns, the More Options for Printed Form panel (Invoice form, three links) and the * = required for entry screen note. Its Reports menu was not captured and stays unwired."
  },
+ "window:sales-reports": {
+  "capture": "p-626-sales-reports-menu.png",
+  "note": "the sales window's Reports menu: Customer Transaction History, Customer Ledgers, Items Sold to Customers, Job Ledger, Serial Number History Report, Unbilled Job Expense"
+ },
  "window:tasks-menu": {
   "capture": "p-620-tasks-menu-select-for-payment-submenu.png",
   "note": "Select for Payment carries a submenu: Paper Checks, Electronic Payments"

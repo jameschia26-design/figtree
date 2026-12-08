@@ -312,6 +312,16 @@ impl InvoiceForm {
     }
 }
 
+/// The Reports menu a sales window carries (capture p-626).
+pub const SALES_REPORTS: [&str; 6] = [
+    "Customer Transaction History",
+    "Customer Ledgers",
+    "Items Sold to Customers",
+    "Job Ledger",
+    "Serial Number History Report",
+    "Unbilled Job Expense",
+];
+
 /// The Reports menu a purchase window carries (capture p-611).
 pub const PURCHASE_REPORTS: [&str; 6] = [
     "Buyer Report",
@@ -350,9 +360,14 @@ pub fn draw_invoice(ui: &mut egui::Ui, form: &mut InvoiceForm) {
             }
         }
     });
-    if form.reports_menu_open && form.kind == Kind::Purchase {
+    if form.reports_menu_open {
+        let reports = if form.kind == Kind::Purchase {
+            &PURCHASE_REPORTS[..]
+        } else {
+            &SALES_REPORTS[..]
+        };
         ui.horizontal_wrapped(|ui| {
-            for name in PURCHASE_REPORTS {
+            for name in reports.iter().copied() {
                 if ui.button(name).clicked() {
                     form.report_chosen = Some(name.to_string());
                     form.reports_menu_open = false;

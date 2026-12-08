@@ -166,3 +166,22 @@ fn customize_invoice_layout_saves_the_entry_screen_columns() {
     assert!(saved.contains("Description*"), "{saved}");
     assert!(saved.contains("Unit Price"), "{saved}");
 }
+
+#[test]
+fn the_sales_reports_menu_names_the_captured_reports() {
+    assert_eq!(
+        figtree_app::invoice::SALES_REPORTS,
+        [
+            "Customer Transaction History",
+            "Customer Ledgers",
+            "Items Sold to Customers",
+            "Job Ledger",
+            "Serial Number History Report",
+            "Unbilled Job Expense"
+        ]
+    );
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Sales/Invoicing...")));
+    shell.press_invoice_report_for_test("Customer Ledgers");
+    assert!(!shell.report_text_for_test("Customer Ledgers").is_empty());
+}
