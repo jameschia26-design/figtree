@@ -11111,6 +11111,28 @@ impl Shell {
         }
     }
 
+    /// Puts the Build/Unbuild window on Unbuild, the state its own template is
+    /// read in for the components grid (pawlegacy.dll:863).
+    pub fn set_assembly_unbuild_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::Assemblies(form) = &mut window.body {
+                form.action = assemblies::Action::Unbuild;
+            }
+        }
+    }
+
+    /// Shows one tab of the customer or vendor defaults window.
+    pub fn set_defaults_tab_for_test(&mut self, tab: usize) {
+        for window in &mut self.windows {
+            match &mut window.body {
+                Body::CustomerDefaults(_, current) | Body::VendorDefaults(_, current) => {
+                    *current = tab;
+                }
+                _ => {}
+            }
+        }
+    }
+
     /// Presses Payroll Entry's Jobs button.
     pub fn press_pay_run_jobs_for_test(&mut self) {
         for window in &mut self.windows {

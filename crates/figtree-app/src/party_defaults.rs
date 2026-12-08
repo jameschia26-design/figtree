@@ -38,6 +38,7 @@ pub enum Terms {
 
 /// The customer defaults window's whole state.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CustomerDefaults {
     pub terms: Terms,
     pub net_days: String,
@@ -52,6 +53,19 @@ pub struct CustomerDefaults {
     pub custom_fields: [bool; 5],
     pub pay_methods: Vec<String>,
     pub deposit_ticket_in_receipts: bool,
+    /// Finance Charges tab (pawlegacy.dll:417, controls 300-323).
+    pub charge_finance_charges: bool,
+    pub finance_days: String,
+    pub finance_up_to: String,
+    pub finance_rate: String,
+    pub finance_rate_above: String,
+    pub finance_minimum: String,
+    pub charge_interest_on_charges: bool,
+    pub finance_gl: String,
+    pub finance_appears_as: String,
+    pub finance_warning: String,
+    /// Custom Fields tab labels (controls 9001-9005).
+    pub field_labels: [String; 5],
     #[serde(skip)]
     pub error: Option<String>,
 }
@@ -72,6 +86,17 @@ impl Default for CustomerDefaults {
             custom_fields: [true, true, true, true, false],
             pay_methods: PAY_METHODS.iter().map(|m| m.to_string()).collect(),
             deposit_ticket_in_receipts: false,
+            charge_finance_charges: false,
+            finance_days: "30".into(),
+            finance_up_to: String::new(),
+            finance_rate: "0.00".into(),
+            finance_rate_above: "0.00".into(),
+            finance_minimum: "0.00".into(),
+            charge_interest_on_charges: false,
+            finance_gl: String::new(),
+            finance_appears_as: "Finance Charge".into(),
+            finance_warning: String::new(),
+            field_labels: Default::default(),
             error: None,
         }
     }
@@ -79,6 +104,7 @@ impl Default for CustomerDefaults {
 
 /// The vendor defaults window's whole state.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct VendorDefaults {
     pub terms: Terms,
     pub net_days: String,
@@ -90,6 +116,11 @@ pub struct VendorDefaults {
     pub age_by_due_date: bool,
     pub ageing: [String; 3],
     pub custom_fields: [bool; 5],
+    /// Custom Fields tab labels (pawlegacy.dll:416, controls 9001-9005).
+    pub field_labels: [String; 5],
+    /// 1099 Settings tab (capture p-200).
+    pub is_1099_vendor: bool,
+    pub box_1099: String,
     #[serde(skip)]
     pub error: Option<String>,
 }
@@ -107,6 +138,9 @@ impl Default for VendorDefaults {
             age_by_due_date: true,
             ageing: ["30".into(), "60".into(), "90".into()],
             custom_fields: [true, true, true, true, false],
+            field_labels: Default::default(),
+            is_1099_vendor: false,
+            box_1099: "INT Box 7 or MISC Box 7".into(),
             error: None,
         }
     }
@@ -163,143 +197,423 @@ pub fn save_vendor(db: &CompanyDb, defaults: &mut VendorDefaults) -> bool {
     db.set_setting(key(true), &text).is_ok()
 }
 
+/// A labelled text field with the account picker the reference puts beside it.
+fn field_row(ui: &mut egui::Ui, label: &str, value: &mut String, width: f32) {
+    ui.horizontal(|ui| {
+        ui.label(label);
+        ui.add(egui::TextEdit::singleline(value).desired_width(width));
+        let _ = ui.small_button("..");
+    });
+}
+
+/// One of the four aging category rows: "1st Column  [30]  [30 days]".
+fn age_row(ui: &mut egui::Ui, heading: &str, days: Option<&mut String>, heading_text: &mut String) {
+    ui.horizontal(|ui| {
+        ui.label(heading);
+        match days {
+            Some(days) => {
+                ui.add(egui::TextEdit::singleline(days).desired_width(24.0));
+            }
+            None => {
+                ui.add_space(28.0);
+            }
+        }
+        ui.add(egui::TextEdit::singleline(heading_text).desired_width(90.0));
+    });
+}
+
+/// The custom field labels tab, shared by customers and vendors (pawlegacy.dll
+/// 417 and 416, controls 9016-9019).
+fn field_labels_tab(
+    ui: &mut egui::Ui,
+    labels: &mut [String; 5],
+    enabled: &mut [bool; 5],
+    who: &str,
+    one: &str,
+) {
+    ui.horizontal(|ui| {
+        ui.label("Field Labels");
+        ui.add_space(80.0);
+        ui.label("Enabled");
+    });
+    for index in 0..5 {
+        ui.horizontal(|ui| {
+            ui.label(format!("{}.", index + 1));
+            ui.add(egui::TextEdit::singleline(&mut labels[index]).desired_width(120.0));
+            ui.add_space(20.0);
+            ui.checkbox(&mut enabled[index], "");
+        });
+    }
+    ui.label(format!(
+        "Custom fields can be used to enter extra information about {who}. \
+Use the fields above to label them on all your {one} screens. The enabled \
+box must be checked for text to be entered."
+    ));
+}
+
 /// Draws the customer defaults window.
 pub fn draw_customer(ui: &mut egui::Ui, tab: &mut usize, d: &mut CustomerDefaults) {
-    ui.horizontal(|ui| {
-        for (index, name) in CUSTOMER_TABS.iter().enumerate() {
-            ui.selectable_value(tab, index, *name);
-        }
-    });
-    ui.separator();
-    match tab {
-        0 => {
-            for terms in [
-                Terms::Cod,
-                Terms::Prepaid,
-                Terms::DueInDays,
-                Terms::DueNextMonth,
-                Terms::DueEndOfMonth,
-            ] {
-                ui.radio_value(&mut d.terms, terms, terms_label(terms));
-            }
+    ui.horizontal_top(|ui| {
+        ui.vertical(|ui| {
             ui.horizontal(|ui| {
-                ui.label("Net due in");
-                ui.add(egui::TextEdit::singleline(&mut d.net_days).desired_width(40.0));
-                ui.label("days, discount in");
-                ui.add(egui::TextEdit::singleline(&mut d.discount_days).desired_width(40.0));
-                ui.label("days");
+                for (index, name) in CUSTOMER_TABS.iter().enumerate() {
+                    ui.selectable_value(tab, index, *name);
+                }
             });
-            ui.horizontal(|ui| {
-                ui.label("Discount Percent");
-                ui.add(egui::TextEdit::singleline(&mut d.discount_percent).desired_width(60.0));
-                ui.label("Credit Limit");
-                ui.label(d.credit_limit.display());
-            });
-            ui.horizontal(|ui| {
-                ui.label("Credit Status");
-                egui::ComboBox::from_id_salt("credit-status")
-                    .selected_text(d.credit_status.as_str())
-                    .show_ui(ui, |ui| {
-                        for status in CREDIT_STATUS {
-                            ui.selectable_value(&mut d.credit_status, status.to_string(), status);
-                        }
+            ui.add_space(4.0);
+            match *tab {
+                0 => customer_terms(ui, d),
+                1 => {
+                    ui.group(|ui| {
+                        ui.vertical(|ui| {
+                            ui.label("Age Invoices by:");
+                            ui.horizontal(|ui| {
+                                ui.radio_value(&mut d.age_by_due_date, false, "Invoice date");
+                                ui.radio_value(&mut d.age_by_due_date, true, "Due date");
+                            });
+                        });
                     });
-            });
-            ui.horizontal(|ui| {
-                ui.label("GL Sales Account");
-                ui.add(egui::TextEdit::singleline(&mut d.gl_sales).desired_width(60.0));
-                ui.label("Discount GL Account");
-                ui.add(egui::TextEdit::singleline(&mut d.gl_discount).desired_width(60.0));
-            });
-        }
-        1 => {
-            ui.checkbox(&mut d.age_by_due_date, "Age invoices by due date");
-            for (index, days) in d.ageing.iter_mut().enumerate() {
-                ui.horizontal(|ui| {
-                    ui.label(format!("{}", index + 1));
-                    ui.add(egui::TextEdit::singleline(days).desired_width(40.0));
-                });
+                    ui.group(|ui| {
+                        ui.vertical(|ui| {
+                            ui.label("Aging Categories");
+                            ui.horizontal(|ui| {
+                                ui.add_space(60.0);
+                                ui.label("# of days");
+                                ui.label("Column Heading");
+                            });
+                            let mut fourth = String::new();
+                            let [first, second, third] = &mut d.ageing;
+                            age_row(ui, "1st Column", Some(first), &mut String::new());
+                            age_row(ui, "2nd Column", Some(second), &mut String::new());
+                            age_row(ui, "3rd Column", Some(third), &mut String::new());
+                            age_row(ui, "4th Column", None, &mut fourth);
+                        });
+                    });
+                }
+                2 => field_labels_tab(
+                    ui,
+                    &mut d.field_labels,
+                    &mut d.custom_fields,
+                    "Customers",
+                    "Customer",
+                ),
+                3 => {
+                    ui.checkbox(&mut d.charge_finance_charges, "Charge finance charges");
+                    ui.horizontal(|ui| {
+                        ui.label("On invoices:");
+                        ui.add(egui::TextEdit::singleline(&mut d.finance_days).desired_width(24.0));
+                        ui.label("days overdue, up to: $");
+                        ui.add(
+                            egui::TextEdit::singleline(&mut d.finance_up_to).desired_width(70.0),
+                        );
+                    });
+                    ui.horizontal(|ui| {
+                        ui.label("Annual interest rate:");
+                        ui.add(egui::TextEdit::singleline(&mut d.finance_rate).desired_width(40.0));
+                        ui.label("%");
+                    });
+                    ui.horizontal(|ui| {
+                        ui.label("On balances above that:");
+                        ui.add(
+                            egui::TextEdit::singleline(&mut d.finance_rate_above)
+                                .desired_width(40.0),
+                        );
+                        ui.label("%");
+                    });
+                    ui.horizontal(|ui| {
+                        ui.label("Minimum finance charge: $");
+                        ui.add(
+                            egui::TextEdit::singleline(&mut d.finance_minimum).desired_width(70.0),
+                        );
+                    });
+                    ui.checkbox(
+                        &mut d.charge_interest_on_charges,
+                        "Charge interest on finance charges",
+                    );
+                    field_row(ui, "Finance Charge GL Account:", &mut d.finance_gl, 60.0);
+                    ui.horizontal(|ui| {
+                        ui.label("Appears on invoices and statements as:");
+                        egui::ComboBox::from_id_salt("finance-appears-as")
+                            .width(100.0)
+                            .selected_text(d.finance_appears_as.clone())
+                            .show_ui(ui, |ui| {
+                                for caption in ["Finance Charge", "Service Charge", "Late Charge"] {
+                                    ui.selectable_value(
+                                        &mut d.finance_appears_as,
+                                        caption.to_string(),
+                                        caption,
+                                    );
+                                }
+                            });
+                    });
+                    ui.checkbox(
+                        &mut d.charge_finance_charges,
+                        "Print finance charge warning message as:",
+                    );
+                    ui.add(
+                        egui::TextEdit::singleline(&mut d.finance_warning)
+                            .desired_width(200.0)
+                            .hint_text("Message"),
+                    );
+                }
+                _ => {
+                    ui.label("Payment Methods");
+                    ui.group(|ui| {
+                        ui.vertical(|ui| {
+                            let mut remove = None;
+                            for (index, method) in d.pay_methods.iter_mut().enumerate() {
+                                ui.horizontal(|ui| {
+                                    ui.add(egui::TextEdit::singleline(method).desired_width(120.0));
+                                    if ui.small_button("-").clicked() {
+                                        remove = Some(index);
+                                    }
+                                });
+                            }
+                            if ui.button("Add").clicked() {
+                                d.pay_methods.push(String::new());
+                            }
+                            if let Some(index) = remove {
+                                d.pay_methods.remove(index);
+                            }
+                        });
+                    });
+                    ui.label(
+                        "You may add up to 10 methods of payment that your business accepts. \
+This list is available from the sales/invoicing and receipts screens.",
+                    );
+                    ui.group(|ui| {
+                        ui.vertical(|ui| {
+                            ui.label("Assign Deposit Ticket IDs:");
+                            ui.radio_value(&mut d.deposit_ticket_in_receipts, true, "In Receipts");
+                            ui.radio_value(
+                                &mut d.deposit_ticket_in_receipts,
+                                false,
+                                "In Select for Deposit",
+                            );
+                        });
+                    });
+                }
             }
-        }
-        2 => {
-            for (index, enabled) in d.custom_fields.iter_mut().enumerate() {
-                ui.checkbox(enabled, format!("{}", index + 1));
-            }
-        }
-        3 => {
-            ui.label("Charge finance charges");
-            ui.label("Overdue invoices are subject to late charges.");
-        }
-        _ => {
-            for method in &d.pay_methods {
-                ui.label(method.as_str());
-            }
-            ui.checkbox(&mut d.deposit_ticket_in_receipts, "In Receipts");
-        }
-    }
+        });
+        ui.vertical(|ui| {
+            let _ = ui.add_sized(egui::vec2(60.0, 20.0), egui::Button::new("OK"));
+            let _ = ui.add_sized(egui::vec2(60.0, 20.0), egui::Button::new("Cancel"));
+            let _ = ui.add_sized(egui::vec2(60.0, 20.0), egui::Button::new("Help"));
+        });
+    });
     if let Some(error) = &d.error {
         ui.colored_label(egui::Color32::from_rgb(0x9b, 0x1c, 0x1c), error);
     }
 }
 
-/// Draws the vendor defaults window.
-pub fn draw_vendor(ui: &mut egui::Ui, tab: &mut usize, d: &mut VendorDefaults) {
+/// The Terms and Credit tab (capture p-192).
+fn customer_terms(ui: &mut egui::Ui, d: &mut CustomerDefaults) {
+    ui.group(|ui| {
+        ui.vertical(|ui| {
+            ui.horizontal(|ui| {
+                ui.label("Standard Terms");
+                ui.add_space(20.0);
+                ui.label("Sets Default Terms, Credit Limit, and Credit Status");
+            });
+            ui.separator();
+            ui.horizontal_top(|ui| {
+                ui.vertical(|ui| {
+                    for terms in [
+                        Terms::Cod,
+                        Terms::Prepaid,
+                        Terms::DueInDays,
+                        Terms::DueNextMonth,
+                        Terms::DueEndOfMonth,
+                    ] {
+                        ui.radio_value(&mut d.terms, terms, terms_label(terms));
+                    }
+                });
+                ui.add_space(20.0);
+                ui.vertical(|ui| {
+                    ui.horizontal(|ui| {
+                        ui.label("Net due in");
+                        ui.add(egui::TextEdit::singleline(&mut d.net_days).desired_width(30.0));
+                        ui.label("days");
+                    });
+                    ui.horizontal(|ui| {
+                        ui.label("Discount in");
+                        ui.add(
+                            egui::TextEdit::singleline(&mut d.discount_days).desired_width(30.0),
+                        );
+                        ui.label("days");
+                    });
+                    ui.horizontal(|ui| {
+                        ui.label("Discount Percent:");
+                        ui.add(
+                            egui::TextEdit::singleline(&mut d.discount_percent).desired_width(40.0),
+                        );
+                    });
+                    ui.horizontal(|ui| {
+                        ui.label("Credit Limit:");
+                        ui.label(d.credit_limit.display());
+                    });
+                    ui.horizontal(|ui| {
+                        ui.label("Credit Status:");
+                        egui::ComboBox::from_id_salt("credit-status")
+                            .width(120.0)
+                            .selected_text(d.credit_status.clone())
+                            .show_ui(ui, |ui| {
+                                for status in CREDIT_STATUS {
+                                    ui.selectable_value(
+                                        &mut d.credit_status,
+                                        status.to_string(),
+                                        status,
+                                    );
+                                }
+                            });
+                    });
+                });
+            });
+        });
+    });
+    ui.label("Sets Default Accounts for new Customer Records, the");
     ui.horizontal(|ui| {
-        for (index, name) in VENDOR_TABS.iter().enumerate() {
-            ui.selectable_value(tab, index, *name);
-        }
+        ui.label("GL Link Accounts");
+        ui.label("Sales Account can also be changed in each Customer Record");
     });
     ui.separator();
-    match tab {
-        0 => {
-            for terms in [
-                Terms::Cod,
-                Terms::Prepaid,
-                Terms::DueInDays,
-                Terms::DueNextMonth,
-                Terms::DueEndOfMonth,
-            ] {
-                ui.radio_value(&mut d.terms, terms, terms_label(terms));
-            }
+    ui.group(|ui| {
+        ui.vertical(|ui| {
+            field_row(ui, "GL Sales Account", &mut d.gl_sales, 60.0);
+            field_row(ui, "Discount GL Account", &mut d.gl_discount, 60.0);
+        });
+    });
+}
+
+/// Draws the vendor defaults window (captures p-197..p-200).
+pub fn draw_vendor(ui: &mut egui::Ui, tab: &mut usize, d: &mut VendorDefaults) {
+    ui.horizontal_top(|ui| {
+        ui.vertical(|ui| {
             ui.horizontal(|ui| {
-                ui.label("Net due in");
-                ui.add(egui::TextEdit::singleline(&mut d.net_days).desired_width(40.0));
-                ui.label("days, discount in");
-                ui.add(egui::TextEdit::singleline(&mut d.discount_days).desired_width(40.0));
-                ui.label("days");
+                for (index, name) in VENDOR_TABS.iter().enumerate() {
+                    ui.selectable_value(tab, index, *name);
+                }
             });
-            ui.horizontal(|ui| {
-                ui.label("Discount %");
-                ui.add(egui::TextEdit::singleline(&mut d.discount_percent).desired_width(60.0));
-                ui.label("Credit Limit");
-                ui.label(d.credit_limit.display());
-            });
-            ui.horizontal(|ui| {
-                ui.label("Expense Account");
-                ui.add(egui::TextEdit::singleline(&mut d.expense_account).desired_width(80.0));
-                ui.label("Discount GL Account");
-                ui.add(egui::TextEdit::singleline(&mut d.gl_discount).desired_width(60.0));
-            });
-        }
-        1 => {
-            ui.checkbox(&mut d.age_by_due_date, "Age invoices by due date");
-            for (index, days) in d.ageing.iter_mut().enumerate() {
-                ui.horizontal(|ui| {
-                    ui.label(format!("{}", index + 1));
-                    ui.add(egui::TextEdit::singleline(days).desired_width(40.0));
-                });
+            ui.add_space(4.0);
+            match *tab {
+                0 => {
+                    ui.group(|ui| {
+                        ui.vertical(|ui| {
+                            ui.horizontal(|ui| {
+                                ui.label("Standard Terms");
+                                ui.add_space(20.0);
+                                ui.label(
+                                    "Sets Default Terms for Purchases, Default for Credit Limit",
+                                );
+                            });
+                            ui.separator();
+                            ui.horizontal_top(|ui| {
+                                ui.vertical(|ui| {
+                                    for terms in [
+                                        Terms::Cod,
+                                        Terms::Prepaid,
+                                        Terms::DueInDays,
+                                        Terms::DueNextMonth,
+                                        Terms::DueEndOfMonth,
+                                    ] {
+                                        ui.radio_value(&mut d.terms, terms, terms_label(terms));
+                                    }
+                                });
+                                ui.add_space(20.0);
+                                ui.vertical(|ui| {
+                                    ui.horizontal(|ui| {
+                                        ui.label("Net due in");
+                                        ui.add(
+                                            egui::TextEdit::singleline(&mut d.net_days)
+                                                .desired_width(30.0),
+                                        );
+                                        ui.label("days");
+                                    });
+                                    ui.horizontal(|ui| {
+                                        ui.label("Discount in");
+                                        ui.add(
+                                            egui::TextEdit::singleline(&mut d.discount_days)
+                                                .desired_width(30.0),
+                                        );
+                                        ui.label("days");
+                                    });
+                                    ui.horizontal(|ui| {
+                                        ui.label("Discount %");
+                                        ui.add(
+                                            egui::TextEdit::singleline(&mut d.discount_percent)
+                                                .desired_width(40.0),
+                                        );
+                                    });
+                                    ui.horizontal(|ui| {
+                                        ui.label("Credit Limit:");
+                                        ui.label(d.credit_limit.display());
+                                    });
+                                });
+                            });
+                        });
+                    });
+                    ui.label("Sets Default Accounts for new Vendor Records, the");
+                    ui.horizontal(|ui| {
+                        ui.label("GL Link Accounts");
+                        ui.label("Expense Account can also be changed in each Vendor Record");
+                    });
+                    ui.separator();
+                    ui.group(|ui| {
+                        ui.vertical(|ui| {
+                            field_row(ui, "Expense Account", &mut d.expense_account, 60.0);
+                            field_row(ui, "Discount GL Account", &mut d.gl_discount, 60.0);
+                        });
+                    });
+                }
+                1 => {
+                    ui.group(|ui| {
+                        ui.vertical(|ui| {
+                            ui.label("Age Invoices by:");
+                            ui.horizontal(|ui| {
+                                ui.radio_value(&mut d.age_by_due_date, false, "Invoice date");
+                                ui.radio_value(&mut d.age_by_due_date, true, "Due date");
+                            });
+                        });
+                    });
+                    ui.group(|ui| {
+                        ui.vertical(|ui| {
+                            ui.label("Aging Categories");
+                            ui.horizontal(|ui| {
+                                ui.add_space(60.0);
+                                ui.label("# of days");
+                                ui.label("Column Heading");
+                            });
+                            let mut fourth = String::new();
+                            let [first, second, third] = &mut d.ageing;
+                            age_row(ui, "1st Column", Some(first), &mut String::new());
+                            age_row(ui, "2nd Column", Some(second), &mut String::new());
+                            age_row(ui, "3rd Column", Some(third), &mut String::new());
+                            age_row(ui, "4th Column", None, &mut fourth);
+                        });
+                    });
+                }
+                2 => field_labels_tab(
+                    ui,
+                    &mut d.field_labels,
+                    &mut d.custom_fields,
+                    "Vendors",
+                    "Vendor",
+                ),
+                _ => {
+                    ui.checkbox(&mut d.is_1099_vendor, "Vendor is eligible for 1099");
+                    field_row(ui, "Account", &mut d.box_1099, 140.0);
+                    if ui.button("Reset Default").clicked() {
+                        d.box_1099 = "INT Box 7 or MISC Box 7".into();
+                    }
+                }
             }
-        }
-        2 => {
-            for (index, enabled) in d.custom_fields.iter_mut().enumerate() {
-                ui.checkbox(enabled, format!("{}", index + 1));
-            }
-        }
-        _ => {
-            ui.label("Account");
-            ui.label("INT Box 7 or MISC Box 7");
-        }
-    }
+        });
+        ui.vertical(|ui| {
+            let _ = ui.add_sized(egui::vec2(60.0, 20.0), egui::Button::new("OK"));
+            let _ = ui.add_sized(egui::vec2(60.0, 20.0), egui::Button::new("Cancel"));
+            let _ = ui.add_sized(egui::vec2(60.0, 20.0), egui::Button::new("Help"));
+        });
+    });
     if let Some(error) = &d.error {
         ui.colored_label(egui::Color32::from_rgb(0x9b, 0x1c, 0x1c), error);
     }

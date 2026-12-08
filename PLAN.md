@@ -286,7 +286,8 @@ mnemonics, punctuation and the rebrand table. Seven windows pass with every
 caption drawn: Maintain Company Information, Void Checks, General Ledger
 Defaults, Find Transactions, Statement/Invoices Defaults, Receipts and
 Sales/Invoicing, General Journal Entry, Inventory Adjustments, Account Register
-and Account Reconciliation. Three still report captions they do not draw — Job Defaults
+Account Reconciliation, Customer Defaults, Vendor Defaults and Build/Unbuild
+Assemblies. Three still report captions they do not draw — Job Defaults
 (the template carries Billing Method, Retainage and Labor Burden tabs that the
 captured window does not show, so the capture wins) and Payments and Change
 Accounting Period (runtime fillers and older wording). Each omission that is
@@ -295,12 +296,13 @@ rectangles are not a geometry gate: they are design-time sizes (Change Accountin
 Period is 237x92 dialog units in the resource and 500x520 px on screen), so
 geometry parity is measured against the capture.
 
-A second batch runs the same check over eleven more windows and only reports,
-so the next round has a measured list: Customer Defaults misses 30 captions
-(the template has Terms, Aging Categories, Finance Charges, Payment Methods and
-Field Labels tabs), Vendor Defaults 17, Inventory Items 28, Payroll Entry 15 and
-the order/quote/credit-memo family 2-5 each (chiefly `View related
-transactions`, `Credit limit:` and `Credit status:`).
+A second batch runs the same check over eight more windows and only reports, so
+the next round has a measured list: Inventory Items misses 28 captions (its
+serial, revision and warranty blocks), Payroll Entry 15 and the
+order/quote/credit-memo family 2-5 each (chiefly `View related transactions`,
+`Credit limit:`, `Credit status:` and `Quote No.:`). The batch opens every tab a
+window has (Customer Defaults 5, Vendor Defaults 4) and both states of
+Build/Unbuild, because a caption on a tab nobody opens is not drawn either.
 
 **XP text metrics (2026-12-08, late):** egui's stock spacing (8 px between
 items, 4/2 button padding, 18 px interact height) is about a third larger than

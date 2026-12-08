@@ -271,7 +271,11 @@ pub fn draw_assemblies(ui: &mut egui::Ui, form: &mut AssemblyForm) {
                             ),
                             ("Qty on Hand:", "", form.qty_on_hand.thousandths() / 1000),
                             (
-                                "Qty to Build:",
+                                if form.action == Action::Unbuild {
+                                    "Qty to Unbuild:"
+                                } else {
+                                    "Qty to Build:"
+                                },
                                 "+",
                                 form.qty_to_build().thousandths() / 1000,
                             ),
@@ -290,7 +294,12 @@ pub fn draw_assemblies(ui: &mut egui::Ui, form: &mut AssemblyForm) {
             });
         });
     });
-    ui.label("Components Used in Build");
+    // The reference titles the grid by the action (pawlegacy.dll:863, capture p-322).
+    ui.label(if form.action == Action::Unbuild {
+        "Components Returning to Stock"
+    } else {
+        "Components Used in Build"
+    });
     egui::Frame::group(ui.style()).show(ui, |ui| {
         ui.set_min_width(520.0);
         egui::Grid::new("assembly-components")

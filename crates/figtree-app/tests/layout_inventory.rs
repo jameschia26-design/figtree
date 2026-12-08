@@ -169,6 +169,12 @@ fn ignored(id: &str, caption: &str) -> Option<&'static str> {
             "row buttons the template carries but capture p-207 does not show, whose toolbar \
              reads Cancel, Range, Find, Row, Banking, Import, Detail, Adjust, Reports"
         }
+        ("pawlegacy.dll:863", _) if caption.contains("%d") => {
+            "a formatted runtime caption whose revision number the template leaves as %d"
+        }
+        ("pawlegacy.dll:417", "notify over limit") => {
+            "a combo box's selected text is not a label node in the accessibility tree"
+        }
         ("pawlegacy.dll:228", "checkboxunchecked") | ("pawlegacy.dll:228", "newbankrecord") => {
             "internal control names with no caption"
         }
@@ -250,7 +256,7 @@ fn report(id: &str, placed: &Placed) -> Result<(), String> {
 
 /// Windows whose template captions are all drawn today, so the check can fail
 /// the build if one goes missing.
-const VERIFIED: [(&str, &str); 11] = [
+const VERIFIED: [(&str, &str); 14] = [
     ("Company Information", "pawlegacy.dll:80"),
     ("Void Checks", "pawlegacy.dll:147"),
     ("General Ledger Defaults", "pawlegacy.dll:153"),
@@ -262,6 +268,9 @@ const VERIFIED: [(&str, &str); 11] = [
     ("Inventory Adjustments", "pawlegacy.dll:145"),
     ("Account Register", "pawlegacy.dll:859"),
     ("Account Reconciliation", "pawlegacy.dll:228"),
+    ("Customer Defaults", "pawlegacy.dll:417"),
+    ("Vendor Defaults", "pawlegacy.dll:416"),
+    ("Assemblies", "pawlegacy.dll:863"),
 ];
 
 /// Windows where the template names captions Figtree does not draw yet. The
@@ -269,10 +278,7 @@ const VERIFIED: [(&str, &str); 11] = [
 /// does not fail the build while those windows are being rebuilt.
 /// A wider batch, checked and reported but not yet enforced: these windows have
 /// not been through the caption pass, so the run prints what each one misses.
-const BATCH: [(&str, &str); 11] = [
-    ("Customer Defaults", "pawlegacy.dll:417"),
-    ("Vendor Defaults", "pawlegacy.dll:416"),
-    ("Assemblies", "pawlegacy.dll:863"),
+const BATCH: [(&str, &str); 8] = [
     ("Inventory Items", "pawlegacy.dll:176"),
     ("Payroll Entry", "pawlegacy.dll:143"),
     ("Quotes", "pawlegacy.dll:150"),
@@ -289,6 +295,10 @@ const PENDING: [(&str, &str); 3] = [
     ("Change Accounting Period", "pawlegacy.dll:292"),
 ];
 
+/// How many tabs a window has; every tab is opened in turn, because a caption
+/// on a tab nobody opens is not drawn either.
+const TABS: [(&str, usize); 2] = [("Customer Defaults", 5), ("Vendor Defaults", 4)];
+
 fn captions_of(screen: &str) -> Placed {
     let mut shell = Shell::default();
     shell.open_screen_for_test(screen);
@@ -296,7 +306,21 @@ fn captions_of(screen: &str) -> Placed {
     if matches!(screen, "Receipts" | "Payments") {
         shell.choose_cash_account_for_test("1010");
     }
-    drawn(&mut shell)
+    let tabs = TABS
+        .iter()
+        .find(|(name, _)| *name == screen)
+        .map(|(_, count)| *count)
+        .unwrap_or(1);
+    let mut placed = drawn(&mut shell);
+    for tab in 1..tabs {
+        shell.set_defaults_tab_for_test(tab);
+        placed.extend(drawn(&mut shell));
+    }
+    if screen == "Assemblies" {
+        shell.set_assembly_unbuild_for_test();
+        placed.extend(drawn(&mut shell));
+    }
+    placed
 }
 
 #[test]
@@ -310,6 +334,17 @@ fn every_template_caption_is_drawn_in_its_window() {
         }
     }
     assert!(failures.is_empty(), "{failures:#?}");
+}
+
+#[test]
+#[ignore]
+fn dump_custom_fields_labels() {
+    let mut shell = Shell::default();
+    shell.open_screen_for_test("Customer Defaults");
+    shell.set_defaults_tab_for_test(2);
+    for (label, _) in drawn(&mut shell) {
+        eprintln!("TAB {label:?}");
+    }
 }
 
 #[test]
