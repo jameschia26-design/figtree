@@ -285,30 +285,6 @@ window's title bar in a capture (the saturated blue, not the drop shadow that
 read every window 26 px too wide) and its 3 px side border for the height, and
 the theme's border colour in our render. Its first run, 2026-12-09:
 
-| window | capture | ours |
-| --- | --- | --- |
-| Company Information | 532x395 | 539x224 |
-| Void Checks | 511x286 | 512x286 |
-| General Ledger Defaults | 447x382 | 444x380 |
-| Change Accounting Period | 445x555 | 446x451 |
-| Job Defaults | 556x364 | 556x233 |
-| Find Transactions | 626x506 | 570x289 |
-| Select for Purchase Orders | 664x429 | 741x360 |
-| Statement/Invoices Defaults | 442x452 | 514x360 |
-| Write Checks | 727x421 | 715x341 |
-| Payments | 727x483 | 770x324 |
-| Inventory Adjustments | 727x324 | 570x202 |
-| Account Reconciliation | 727x662 | 570x327 |
-| Account Register | 689x430 | 570x156 |
-| Calculate Finance Charges | 412x190 | 343x130 |
-
-Widths inside the reference tolerance already: Void Checks 1 px, Change
-Accounting Period 1 px, Job Defaults 0, General Ledger Defaults 3, Company
-Information 7. The rest are wrong in a way the table names: several of our
-windows open at the same 570 px floor because they size to their content, and
-most are much shorter than the reference, which keeps empty space. That is the
-next layout task, and the tool re-runs in a second so each fix is measurable.
-
 Widths are now applied from `crates/figtree-app/src/window_size.rs`: a measured
 window opens at its capture's width instead of the old 560 px floor, which fixed
 Find Transactions, Write Checks and Inventory Adjustments to within 10 px. Height is applied the way the plan said it had to be: after a measured
