@@ -8,7 +8,7 @@ Singapore rules (CPF, SDL, SHG, IR8A) inside Peachtree's payroll windows. Sync
 with Tidal Ledger comes after parity (Phase 10).
 
 Status (2026-12-08): phases 0, 1 and most of the shell and modules are built.
-The matrix carries 1948 rows: 834 captures, 532 built, 1 pass, 10 gaps, the
+The matrix carries 1948 rows: 834 captures, 545 built, 1 pass, 211 declared gaps, the
 rest still to be specified. The reference's own inner dialogs are being worked
 through one window at a time; phase 8 (polish and packages) still waits until
 parity, because polish must not move a verified control.
@@ -397,3 +397,11 @@ views, the stock reports and forms, plus the .NET centres.
 1. **Licence.** The public repo has no licence yet, so by default others may
    read the code but not reuse it. Choose one (for example MIT, Apache-2.0 or
    AGPL-3.0) or keep it this way.
+
+## Declared gaps by kind (2026-12-08)
+
+- 157 Crystal data views: this edition refuses those reports in its own words (p-531); Figtree answers the same way.
+- 26 form-designer dialogs from the install CD: Figtree ships no form designer.
+- 16 dialogs the extraction holds no title for and the reference never showed: drawn blank rather than guessed.
+- 2 Windows common dialogs: Figtree leans on the platform's own.
+- The four unreachable DLL dialogs on both copies, plus the reconciliation report that has its own entry.

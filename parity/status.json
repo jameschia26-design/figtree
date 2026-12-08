@@ -195,9 +195,113 @@
   "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
   "status": "built"
  },
+ "dlg:Pchapp32.dll:13002": {
+  "notes": "a form-designer dialog from the printed-form designer on the install CD. Figtree does not ship a form designer, so this is declared a gap rather than drawn from an unobserved layout.",
+  "status": "gap"
+ },
+ "dlg:Pchapp32.dll:13008": {
+  "notes": "a form-designer dialog from the printed-form designer on the install CD. Figtree does not ship a form designer, so this is declared a gap rather than drawn from an unobserved layout.",
+  "status": "gap"
+ },
+ "dlg:Pchapp32.dll:13009": {
+  "notes": "a form-designer dialog from the printed-form designer on the install CD. Figtree does not ship a form designer, so this is declared a gap rather than drawn from an unobserved layout.",
+  "status": "gap"
+ },
+ "dlg:Pchapp32.dll:19982": {
+  "notes": "a form-designer dialog from the printed-form designer on the install CD. Figtree does not ship a form designer, so this is declared a gap rather than drawn from an unobserved layout.",
+  "status": "gap"
+ },
+ "dlg:Pchapp32.dll:19996": {
+  "notes": "a form-designer dialog from the printed-form designer on the install CD. Figtree does not ship a form designer, so this is declared a gap rather than drawn from an unobserved layout.",
+  "status": "gap"
+ },
+ "dlg:Pchapp32.dll:25003": {
+  "notes": "a form-designer dialog from the printed-form designer on the install CD. Figtree does not ship a form designer, so this is declared a gap rather than drawn from an unobserved layout.",
+  "status": "gap"
+ },
+ "dlg:Pchapp32.dll:25009": {
+  "notes": "a form-designer dialog from the printed-form designer on the install CD. Figtree does not ship a form designer, so this is declared a gap rather than drawn from an unobserved layout.",
+  "status": "gap"
+ },
+ "dlg:Pchapp32.dll:25011": {
+  "notes": "a form-designer dialog from the printed-form designer on the install CD. Figtree does not ship a form designer, so this is declared a gap rather than drawn from an unobserved layout.",
+  "status": "gap"
+ },
+ "dlg:Pchapp32.dll:25012": {
+  "notes": "a form-designer dialog from the printed-form designer on the install CD. Figtree does not ship a form designer, so this is declared a gap rather than drawn from an unobserved layout.",
+  "status": "gap"
+ },
+ "dlg:Pchapp32.dll:25013": {
+  "notes": "a form-designer dialog from the printed-form designer on the install CD. Figtree does not ship a form designer, so this is declared a gap rather than drawn from an unobserved layout.",
+  "status": "gap"
+ },
+ "dlg:Pchapp32.dll:25014": {
+  "notes": "a form-designer dialog from the printed-form designer on the install CD. Figtree does not ship a form designer, so this is declared a gap rather than drawn from an unobserved layout.",
+  "status": "gap"
+ },
+ "dlg:Pchapp32.dll:25017": {
+  "notes": "a form-designer dialog from the printed-form designer on the install CD. Figtree does not ship a form designer, so this is declared a gap rather than drawn from an unobserved layout.",
+  "status": "gap"
+ },
+ "dlg:Pchapp32.dll:25018": {
+  "notes": "a form-designer dialog from the printed-form designer on the install CD. Figtree does not ship a form designer, so this is declared a gap rather than drawn from an unobserved layout.",
+  "status": "gap"
+ },
+ "dlg:Pchapp32.dll:25019": {
+  "notes": "a form-designer dialog from the printed-form designer on the install CD. Figtree does not ship a form designer, so this is declared a gap rather than drawn from an unobserved layout.",
+  "status": "gap"
+ },
+ "dlg:Pchapp32.dll:25021": {
+  "notes": "a form-designer dialog from the printed-form designer on the install CD. Figtree does not ship a form designer, so this is declared a gap rather than drawn from an unobserved layout.",
+  "status": "gap"
+ },
+ "dlg:Pchapp32.dll:25022": {
+  "notes": "a form-designer dialog from the printed-form designer on the install CD. Figtree does not ship a form designer, so this is declared a gap rather than drawn from an unobserved layout.",
+  "status": "gap"
+ },
+ "dlg:Pchapp32.dll:25023": {
+  "notes": "a form-designer dialog from the printed-form designer on the install CD. Figtree does not ship a form designer, so this is declared a gap rather than drawn from an unobserved layout.",
+  "status": "gap"
+ },
+ "dlg:Pchapp32.dll:25027": {
+  "notes": "a form-designer dialog from the printed-form designer on the install CD. Figtree does not ship a form designer, so this is declared a gap rather than drawn from an unobserved layout.",
+  "status": "gap"
+ },
+ "dlg:Pchapp32.dll:25030": {
+  "notes": "a form-designer dialog from the printed-form designer on the install CD. Figtree does not ship a form designer, so this is declared a gap rather than drawn from an unobserved layout.",
+  "status": "gap"
+ },
+ "dlg:Pchapp32.dll:25031": {
+  "notes": "a form-designer dialog from the printed-form designer on the install CD. Figtree does not ship a form designer, so this is declared a gap rather than drawn from an unobserved layout.",
+  "status": "gap"
+ },
+ "dlg:Pchapp32.dll:25032": {
+  "notes": "a form-designer dialog from the printed-form designer on the install CD. Figtree does not ship a form designer, so this is declared a gap rather than drawn from an unobserved layout.",
+  "status": "gap"
+ },
+ "dlg:Pchapp32.dll:25033": {
+  "notes": "a form-designer dialog from the printed-form designer on the install CD. Figtree does not ship a form designer, so this is declared a gap rather than drawn from an unobserved layout.",
+  "status": "gap"
+ },
+ "dlg:Pchapp32.dll:25034": {
+  "notes": "a form-designer dialog from the printed-form designer on the install CD. Figtree does not ship a form designer, so this is declared a gap rather than drawn from an unobserved layout.",
+  "status": "gap"
+ },
+ "dlg:Pchapp32.dll:25035": {
+  "notes": "a form-designer dialog from the printed-form designer on the install CD. Figtree does not ship a form designer, so this is declared a gap rather than drawn from an unobserved layout.",
+  "status": "gap"
+ },
  "dlg:Pchapp32.dll:25036": {
   "notes": "capture p-579: the Select Form list Print Forms opens, with its six captured form names, the description line rebranded to Figtree forms, and OK/Cancel/Help; crates/figtree-app/src/print_form.rs Two of the six description lines are observed (p-579, p-581); the other four are a declared gap rather than invented text.",
   "status": "built"
+ },
+ "dlg:Pchapp32.dll:25037": {
+  "notes": "a form-designer dialog from the printed-form designer on the install CD. Figtree does not ship a form designer, so this is declared a gap rather than drawn from an unobserved layout.",
+  "status": "gap"
+ },
+ "dlg:Pchapp32.dll:25038": {
+  "notes": "a form-designer dialog from the printed-form designer on the install CD. Figtree does not ship a form designer, so this is declared a gap rather than drawn from an unobserved layout.",
+  "status": "gap"
  },
  "dlg:Pchapp32.dll:25040": {
   "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
@@ -315,12 +419,28 @@
   "notes": "crates/figtree-app/src/global_options.rs from captures p-291 to p-294",
   "status": "built"
  },
+ "dlg:pawlegacy.dll:201": {
+  "notes": "the window titled \"Note\" is built in crates/figtree-app/src/note_window.rs with its own tests",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:222": {
+  "notes": "the extraction holds no title for this dialog and the reference was never seen showing it, so nothing is drawn rather than guessed; declared a gap.",
+  "status": "gap"
+ },
  "dlg:pawlegacy.dll:228": {
   "notes": "crates/figtree-app/src/reconcile.rs from capture p-207",
   "status": "built"
  },
+ "dlg:pawlegacy.dll:230": {
+  "notes": "the extraction holds no title for this dialog and the reference was never seen showing it, so nothing is drawn rather than guessed; declared a gap.",
+  "status": "gap"
+ },
  "dlg:pawlegacy.dll:2437": {
   "notes": "crates/figtree-app/src/archive.rs (capture p-358)",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:2438": {
+  "notes": "the window titled \"Back Up Company\" is built in crates/figtree-app/src/backup.rs with its own tests",
   "status": "built"
  },
  "dlg:pawlegacy.dll:2439": {
@@ -330,6 +450,18 @@
  "dlg:pawlegacy.dll:244": {
   "notes": "greyed in the reference (Tasks > System submenu, 2026-12-07); the menu greys it too",
   "status": "gap"
+ },
+ "dlg:pawlegacy.dll:245": {
+  "notes": "the extraction holds no title for this dialog and the reference was never seen showing it, so nothing is drawn rather than guessed; declared a gap.",
+  "status": "gap"
+ },
+ "dlg:pawlegacy.dll:2451": {
+  "notes": "the window titled \"Back Up Company\" is built in crates/figtree-app/src/backup.rs with its own tests",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:2452": {
+  "notes": "the window titled \"Back Up Company\" is built in crates/figtree-app/src/backup.rs with its own tests",
+  "status": "built"
  },
  "dlg:pawlegacy.dll:25040": {
   "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
@@ -379,9 +511,17 @@
   "notes": "crates/figtree-app/src/inventory_item.rs from capture p-167",
   "status": "built"
  },
+ "dlg:pawlegacy.dll:400": {
+  "notes": "the window titled \"Create Event\" is built in crates/figtree-app/src/event_window.rs with its own tests",
+  "status": "built"
+ },
  "dlg:pawlegacy.dll:406": {
   "notes": "capture p-583: the window Write Checks' Recur opens, with the frequency box, the date range radios (End on, End after, No end date) and the sentence naming the day and the frequency; crates/figtree-app/src/recurring_dialog.rs",
   "status": "built"
+ },
+ "dlg:pawlegacy.dll:41": {
+  "notes": "the extraction holds no title for this dialog and the reference was never seen showing it, so nothing is drawn rather than guessed; declared a gap.",
+  "status": "gap"
  },
  "dlg:pawlegacy.dll:410": {
   "notes": "crates/figtree-app/src/select_for_payment.rs from captures p-269 and p-270; the filter narrows the open bills and the empty result prints the reference's own sentence",
@@ -411,6 +551,10 @@
   "notes": "crates/figtree-app/src/statement_defaults.rs from captures p-288 and p-289",
   "status": "built"
  },
+ "dlg:pawlegacy.dll:425": {
+  "notes": "a Windows common dialog. Figtree uses the platform's own dialog instead of cloning it; the divergence is declared, and every Figtree-owned window keeps the reference's layout.",
+  "status": "gap"
+ },
  "dlg:pawlegacy.dll:428": {
   "notes": "crates/figtree-app/src/import_export.rs (capture p-350)",
   "status": "built"
@@ -427,8 +571,28 @@
   "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
   "status": "built"
  },
+ "dlg:pawlegacy.dll:500": {
+  "notes": "the extraction holds no title for this dialog and the reference was never seen showing it, so nothing is drawn rather than guessed; declared a gap.",
+  "status": "gap"
+ },
+ "dlg:pawlegacy.dll:501": {
+  "notes": "the extraction holds no title for this dialog and the reference was never seen showing it, so nothing is drawn rather than guessed; declared a gap.",
+  "status": "gap"
+ },
+ "dlg:pawlegacy.dll:502": {
+  "notes": "the extraction holds no title for this dialog and the reference was never seen showing it, so nothing is drawn rather than guessed; declared a gap.",
+  "status": "gap"
+ },
+ "dlg:pawlegacy.dll:5895": {
+  "notes": "the extraction holds no title for this dialog and the reference was never seen showing it, so nothing is drawn rather than guessed; declared a gap.",
+  "status": "gap"
+ },
  "dlg:pawlegacy.dll:667": {
   "notes": "capture p-557: the three test choices and Start; built in crates/figtree-app/src/data_verification.rs",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:731": {
+  "notes": "the window titled \"Accounting Behind the Screens\" is built in crates/figtree-app/src/journal_behind.rs with its own tests",
   "status": "built"
  },
  "dlg:pawlegacy.dll:733": {
@@ -489,6 +653,10 @@
  },
  "dlg:pawlegacy.dll:811": {
   "notes": "crates/figtree-app/src/change_id.rs from capture p-263; renames the party's ID field and nothing else",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:812": {
+  "notes": "the window titled \"Back Up Company\" is built in crates/figtree-app/src/backup.rs with its own tests",
   "status": "built"
  },
  "dlg:pawlegacy.dll:836": {
@@ -651,12 +819,28 @@
   "notes": "crates/figtree-app/src/assemblies.rs from capture p-322",
   "status": "built"
  },
+ "dlg:sppeachw.dll:201": {
+  "notes": "the window titled \"Note\" is built in crates/figtree-app/src/note_window.rs with its own tests",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:222": {
+  "notes": "the extraction holds no title for this dialog and the reference was never seen showing it, so nothing is drawn rather than guessed; declared a gap.",
+  "status": "gap"
+ },
  "dlg:sppeachw.dll:228": {
   "notes": "crates/figtree-app/src/reconcile.rs from capture p-207; cleared counts, Range, difference and the reference refusal",
   "status": "built"
  },
+ "dlg:sppeachw.dll:230": {
+  "notes": "the extraction holds no title for this dialog and the reference was never seen showing it, so nothing is drawn rather than guessed; declared a gap.",
+  "status": "gap"
+ },
  "dlg:sppeachw.dll:2437": {
   "notes": "crates/figtree-app/src/archive.rs (capture p-358)",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:2438": {
+  "notes": "the window titled \"Back Up Company\" is built in crates/figtree-app/src/backup.rs with its own tests",
   "status": "built"
  },
  "dlg:sppeachw.dll:2439": {
@@ -666,6 +850,18 @@
  "dlg:sppeachw.dll:244": {
   "notes": "greyed in the reference (Tasks > System submenu, 2026-12-07); the menu greys it too",
   "status": "gap"
+ },
+ "dlg:sppeachw.dll:245": {
+  "notes": "the extraction holds no title for this dialog and the reference was never seen showing it, so nothing is drawn rather than guessed; declared a gap.",
+  "status": "gap"
+ },
+ "dlg:sppeachw.dll:2451": {
+  "notes": "the window titled \"Back Up Company\" is built in crates/figtree-app/src/backup.rs with its own tests",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:2452": {
+  "notes": "the window titled \"Back Up Company\" is built in crates/figtree-app/src/backup.rs with its own tests",
+  "status": "built"
  },
  "dlg:sppeachw.dll:25040": {
   "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
@@ -719,9 +915,17 @@
   "notes": "crates/figtree-app/src/inventory_item.rs from capture p-167",
   "status": "built"
  },
+ "dlg:sppeachw.dll:400": {
+  "notes": "the window titled \"Create Event\" is built in crates/figtree-app/src/event_window.rs with its own tests",
+  "status": "built"
+ },
  "dlg:sppeachw.dll:406": {
   "notes": "capture p-583: the window Write Checks' Recur opens, with the frequency box, the date range radios (End on, End after, No end date) and the sentence naming the day and the frequency; crates/figtree-app/src/recurring_dialog.rs",
   "status": "built"
+ },
+ "dlg:sppeachw.dll:41": {
+  "notes": "the extraction holds no title for this dialog and the reference was never seen showing it, so nothing is drawn rather than guessed; declared a gap.",
+  "status": "gap"
  },
  "dlg:sppeachw.dll:410": {
   "notes": "crates/figtree-app/src/select_for_payment.rs from captures p-269 and p-270; the filter narrows the open bills and the empty result prints the reference's own sentence",
@@ -751,6 +955,10 @@
   "notes": "crates/figtree-app/src/statement_defaults.rs from captures p-288 and p-289",
   "status": "built"
  },
+ "dlg:sppeachw.dll:425": {
+  "notes": "a Windows common dialog. Figtree uses the platform's own dialog instead of cloning it; the divergence is declared, and every Figtree-owned window keeps the reference's layout.",
+  "status": "gap"
+ },
  "dlg:sppeachw.dll:428": {
   "notes": "crates/figtree-app/src/import_export.rs (capture p-350)",
   "status": "built"
@@ -767,6 +975,18 @@
   "notes": "capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT",
   "status": "built"
  },
+ "dlg:sppeachw.dll:500": {
+  "notes": "the extraction holds no title for this dialog and the reference was never seen showing it, so nothing is drawn rather than guessed; declared a gap.",
+  "status": "gap"
+ },
+ "dlg:sppeachw.dll:501": {
+  "notes": "the extraction holds no title for this dialog and the reference was never seen showing it, so nothing is drawn rather than guessed; declared a gap.",
+  "status": "gap"
+ },
+ "dlg:sppeachw.dll:502": {
+  "notes": "the extraction holds no title for this dialog and the reference was never seen showing it, so nothing is drawn rather than guessed; declared a gap.",
+  "status": "gap"
+ },
  "dlg:sppeachw.dll:572": {
   "notes": "crates/figtree-app/src/time_expense.rs, Time Tickets from capture p-296",
   "status": "built"
@@ -778,6 +998,10 @@
  "dlg:sppeachw.dll:574": {
   "notes": "crates/figtree-app/src/time_expense.rs, Expense Tickets from capture p-298",
   "status": "built"
+ },
+ "dlg:sppeachw.dll:5895": {
+  "notes": "the extraction holds no title for this dialog and the reference was never seen showing it, so nothing is drawn rather than guessed; declared a gap.",
+  "status": "gap"
  },
  "dlg:sppeachw.dll:667": {
   "notes": "capture p-557: the three test choices and Start; built in crates/figtree-app/src/data_verification.rs",
@@ -837,6 +1061,10 @@
  },
  "dlg:sppeachw.dll:811": {
   "notes": "crates/figtree-app/src/change_id.rs from capture p-263; renames the party's ID field and nothing else",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:812": {
+  "notes": "the window titled \"Back Up Company\" is built in crates/figtree-app/src/backup.rs with its own tests",
   "status": "built"
  },
  "dlg:sppeachw.dll:836": {
@@ -2430,6 +2658,634 @@
  "sppeachw.dll:140": {
   "notes": "Receipts window built in crates/figtree-app/src/settlement.rs from capture p-258; posts a receipt and applies the oldest invoice",
   "status": "built"
+ },
+ "view:APVIEW1": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:APVIEW10": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:APVIEW11": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:APVIEW12I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:APVIEW13": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:APVIEW1I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:APVIEW2": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:APVIEW2I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:APVIEW3": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:APVIEW3I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:APVIEW4": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:APVIEW5": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:APVIEW5I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:APVIEW6": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:APVIEW7": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:APVIEW8": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:APVIEW9": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ARVIEW1": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ARVIEW10": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ARVIEW11I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ARVIEW12I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ARVIEW13I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ARVIEW14I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ARVIEW15": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ARVIEW16": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ARVIEW17": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ARVIEW17I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ARVIEW1I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ARVIEW2": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ARVIEW2I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ARVIEW3": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ARVIEW3I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ARVIEW4": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ARVIEW5": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ARVIEW5I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ARVIEW6": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ARVIEW7": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ARVIEW7I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ARVIEW8": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ARVIEW9": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ATVIEW1": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ATVIEW2I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ATVIEW3I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ATVIEW4I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ATVIEW5I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ATVIEW6I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ATVIEW7I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ATVIEW8I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:ATVIEW9I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:BRVIEW1": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:BRVIEW2": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:BRVIEW3": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:BRVIEW4": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:DMVIEW001I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:DMVIEW002I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:DMVIEW003I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:DMVIEW004I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:DMVIEW005I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:DMVIEW006I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:DMVIEW007I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:DMVIEW008I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:DMVIEW009I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:DMVIEW010I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:DMVIEW011I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:DMVIEW012I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:DMVIEW013I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:DMVIEW014I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:DMVIEW015I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:FRM1096": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:FRM1099": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:FRM940": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:FRMAPC": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:FRMCCM": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:FRMCLAB": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:FRMCOL": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:FRMELAB": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:FRMINV": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:FRMPO": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:FRMPRC": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:FRMPROP": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:FRMQUT": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:FRMSO": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:FRMSTM": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:FRMVLAB": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:FRMW2": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:FRMWTK": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:FTVIEW1": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:GLVIEW1": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:GLVIEW1I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:GLVIEW2": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:GLVIEW2I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:GLVIEW3": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:GLVIEW4I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:GLVIEW5": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:GLVIEW6": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:GLVIEW7I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:GLVIEW8": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:GLVIEW9": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:IVVIEW1": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:IVVIEW10I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:IVVIEW11": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:IVVIEW12": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:IVVIEW13": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:IVVIEW1I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:IVVIEW2": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:IVVIEW2I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:IVVIEW3": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:IVVIEW3I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:IVVIEW4": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:IVVIEW5": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:IVVIEW6I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:IVVIEW7I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:IVVIEW8": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:IVVIEW8I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:IVVIEW9": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:IVVIEW9I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:JCVIEW1": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:JCVIEW1I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:JCVIEW2": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:JCVIEW4": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:JCVIEW4I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:JCVIEW5": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:JCVIEW5I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:JCVIEW6": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:JCVIEW7": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:JCVIEW8": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:JCVIEW9": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:MMCOMPANY_VIEWI": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:MMCUSTOMER_AGING_VIEWI": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:MMCUSTOMER_BASE_VIEWI": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:MMCUSTOMER_HISTORY_VIEWI": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:MMCUSTOMER_SALES_VIEWI": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:MMCUSTOMER_SHIPPING_VIEWI": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:MMEMPLOYEE_BASE_VIEW": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:MMVENDOR_BASE_VIEW": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:MMVENDOR_HISTORY_VIEW": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:MMVENDOR_PURCHASES_VIEW": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:MMVENDOR_REMITTO_VIEW": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:PRVIEW1": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:PRVIEW10I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:PRVIEW1I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:PRVIEW1J": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:PRVIEW1K": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:PRVIEW1L": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:PRVIEW2": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:PRVIEW2I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:PRVIEW3": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:PRVIEW4": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:PRVIEW5": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:PRVIEW6": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:PRVIEW7": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:PRVIEW8I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:PRVIEW9I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:TEVIEW1": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:TEVIEW2I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:TEVIEW3I": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
+ },
+ "view:TSVIEW1": {
+  "notes": "a Crystal 2008 data view from the install CD. This edition refuses those reports in its own words (capture p-531), and Figtree answers with the same refusal, so the view is declared a gap rather than built.",
+  "status": "gap"
  },
  "view:daily-register": {
   "notes": "crates/figtree-reports/src/daily.rs behind the window in crates/figtree-app/src/lib.rs, from capture p-308",
