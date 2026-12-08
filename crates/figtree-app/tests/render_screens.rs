@@ -5,7 +5,7 @@
 //! Every screen named here has a capture; the images land in out/screens/.
 use figtree_app::Shell;
 
-const SCREENS: [(&str, &str); 19] = [
+const SCREENS: [(&str, &str); 20] = [
     ("Select a Report or Form", "reports"),
     ("Select Import/Export", "import-export"),
     ("Automatic Backup", "auto-backup"),
@@ -25,6 +25,7 @@ const SCREENS: [(&str, &str); 19] = [
     ("Customers...", "customer-list"),
     ("", "vendor-list"),
     ("", "account-list"),
+    ("", "general-journal-list"),
 ];
 
 #[test]
@@ -43,7 +44,9 @@ fn render_every_screen() {
             // The picker only appears with no company open (capture p-360).
             shell.close_company_for_test();
         }
-        if name == "account-list" {
+        if name == "general-journal-list" {
+            shell.open_general_journal_list();
+        } else if name == "account-list" {
             shell.open_account_list();
         } else if name == "vendor-list" {
             // "Vendor List" is also the name of a report, so the vendor list is

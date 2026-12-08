@@ -298,6 +298,48 @@ pub fn account_list(rows: Vec<Vec<String>>) -> ListWindow {
     }
 }
 
+/// The sidebar of the General Journal List (capture p-16).
+pub const JOURNAL_TASKS: [&str; 3] = [
+    "View all accounts",
+    "Open Account Register",
+    "Open Internal Accounting Review",
+];
+
+pub const JOURNAL_REPORTS: [&str; 6] = [
+    "<Standard> Balance Sheet",
+    "Chart of Accounts",
+    "General Journal",
+    "General Ledger",
+    "General Ledger Trial Balance",
+    "<Standard> Income Statement",
+];
+
+/// The General Journal List the Lists menu opens (capture p-16): a transaction
+/// list, so it keeps the date range row.
+pub fn general_journal_list(rows: Vec<Vec<String>>, date_range: &str) -> ListWindow {
+    ListWindow {
+        title: "General Journal List".to_string(),
+        counted: "Journal Entries".to_string(),
+        columns: [
+            "Reference No.",
+            "Period",
+            "Date",
+            "Amount",
+            "Reverse Transaction",
+        ]
+        .iter()
+        .map(|c| (*c).to_string())
+        .collect(),
+        rows,
+        date_range: Some(date_range.to_string()),
+        search_field: "Reference No.".to_string(),
+        search: String::new(),
+        sidebar_centre: "Banking".to_string(),
+        tasks: JOURNAL_TASKS.iter().map(|t| (*t).to_string()).collect(),
+        reports: JOURNAL_REPORTS.iter().map(|t| (*t).to_string()).collect(),
+    }
+}
+
 /// The Payment List the Payments List button opens (p-559).
 pub fn payment_list(rows: Vec<Vec<String>>, date_range: &str) -> ListWindow {
     ListWindow {

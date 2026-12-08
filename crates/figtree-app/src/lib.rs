@@ -10412,6 +10412,10 @@ impl Shell {
             self.status.message = title.to_string();
             return;
         }
+        if plain == "General Journal" {
+            self.open_general_journal_list();
+            return;
+        }
         if plain == "Customers" {
             // The record list the Lists menu opens (capture p-01): the
             // reference's six columns, no date range, its own sidebar.
@@ -10684,6 +10688,43 @@ impl Shell {
 
     /// The code the reference prints in the ID column: the ID field the operator
     /// typed, or the party's name when no ID was kept.
+    /// Opens the General Journal List (capture p-16).
+    pub fn open_general_journal_list(&mut self) {
+        if self
+            .windows
+            .iter()
+            .any(|w| w.title == "General Journal List" && w.open)
+        {
+            return;
+        }
+        let entries = self.db.journals().unwrap_or_default();
+        let rows: Vec<Vec<String>> = entries
+            .iter()
+            .filter(|entry| entry.posted)
+            .map(|entry| {
+                let amount = entry
+                    .rows
+                    .iter()
+                    .fold(figtree_core::money::Cents::ZERO, |sum, row| sum + row.debit);
+                vec![
+                    entry.reference.clone(),
+                    entry.period.month.to_string(),
+                    entry.date.clone(),
+                    hub_money(amount),
+                    String::new(),
+                ]
+            })
+            .collect();
+        let count = rows.len();
+        let range = self.current_period_range();
+        self.windows.push(OpenWindow {
+            title: "General Journal List".to_string(),
+            body: Body::ListWindow(Box::new(lists_window::general_journal_list(rows, &range))),
+            open: true,
+        });
+        self.status.message = format!("General Journal List: {count} entries");
+    }
+
     /// Opens the Account List (capture p-133): every account with its type and
     /// running balance.
     pub fn open_account_list(&mut self) {
