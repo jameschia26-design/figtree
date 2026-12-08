@@ -28,10 +28,12 @@ impl ShipTo {
             ui.vertical(|ui| {
                 for (caption, cancel) in [("OK", false), ("Cancel", true)] {
                     let size = egui::vec2(66.0, 22.0);
-                    if ui.add_sized(size, egui::Button::new(caption)).clicked() && cancel {
-                        self.cancel_requested = true;
-                    } else if ui.add_sized(size, egui::Button::new(caption)).clicked() {
-                        self.ok_requested = true;
+                    if ui.add_sized(size, egui::Button::new(caption)).clicked() {
+                        if cancel {
+                            self.cancel_requested = true;
+                        } else {
+                            self.ok_requested = true;
+                        }
                     }
                 }
                 let _ = ui.add_sized(egui::vec2(66.0, 22.0), egui::Button::new("Help"));

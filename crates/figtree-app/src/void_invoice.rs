@@ -89,6 +89,7 @@ impl VoidInvoice {
             });
             ui.add_space(8.0);
             ui.vertical(|ui| {
+                ui.set_min_width(430.0);
                 ui.horizontal(|ui| {
                     ui.label(SENTENCE);
                     ui.add(egui::TextEdit::singleline(&mut self.as_of).desired_width(80.0));
@@ -96,6 +97,7 @@ impl VoidInvoice {
                 ui.separator();
                 egui::Grid::new("void-invoice-row")
                     .num_columns(HEADINGS.len())
+                    .min_col_width(52.0)
                     .show(ui, |ui| {
                         for heading in HEADINGS {
                             ui.strong(heading);

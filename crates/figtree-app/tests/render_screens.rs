@@ -5,7 +5,7 @@
 //! Every screen named here has a capture; the images land in out/screens/.
 use figtree_app::Shell;
 
-const SCREENS: [(&str, &str); 78] = [
+const SCREENS: [(&str, &str); 83] = [
     ("Select a Report or Form", "reports"),
     ("Select Import/Export", "import-export"),
     ("Automatic Backup", "auto-backup"),
@@ -84,6 +84,11 @@ const SCREENS: [(&str, &str); 78] = [
     ("Sales Invoices", "memorized-invoices"),
     ("Phases", "job-phases"),
     ("Cost Codes", "job-cost-codes"),
+    ("Void Invoice", "void-invoice"),
+    ("Customize Toolbar", "customize-toolbars"),
+    ("Ship To Address", "ship-to"),
+    ("Report Groups", "report-groups"),
+    ("Set Up Accounting Periods", "period-setup"),
 ];
 
 #[test]
@@ -118,6 +123,12 @@ fn render_every_screen() {
             shell.open_templates(false);
         } else if label == "Create Event" {
             shell.open_event("12/6/2026", false);
+        } else if label == "Ship To Address" {
+            shell.open_ship_to_for_test();
+        } else if label == "Report Groups" {
+            shell.open_report_groups_for_test();
+        } else if label == "Set Up Accounting Periods" {
+            shell.open_period_setup_for_test();
         } else {
             shell.open_screen_for_test(label);
         }

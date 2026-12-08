@@ -67,40 +67,29 @@ impl PeriodSetup {
             }
         });
         ui.separator();
-        ui.horizontal_top(|ui| {
-            ui.vertical(|ui| {
-                ui.label(FISCAL_YEAR);
-                ui.separator();
-                ui.label(PERIOD_COUNT);
-                ui.horizontal(|ui| {
-                    ui.add(
-                        egui::TextEdit::singleline(&mut self.periods.to_string())
-                            .desired_width(40.0),
-                    );
-                });
-                ui.label(FIRST_PERIOD);
-                ui.horizontal(|ui| {
-                    ui.add(
-                        egui::TextEdit::singleline(&mut self.first_period.to_string())
-                            .desired_width(40.0),
-                    );
-                });
-                ui.separator();
-                ui.label(CURRENT_HEADING);
-                period_grid(ui, "current-periods", &self.current_rows());
-            });
-            ui.add_space(16.0);
-            ui.vertical(|ui| {
-                ui.horizontal(|ui| {
-                    ui.label(CALENDAR_YEAR);
-                    ui.monospace(self.calendar_year.to_string());
-                });
-                ui.label(PAYROLL_YEAR);
+        ui.columns(2, |columns| {
+            let ui = &mut columns[0];
+            ui.label(FISCAL_YEAR);
+            ui.separator();
+            ui.label(PERIOD_COUNT);
+            ui.add(egui::TextEdit::singleline(&mut self.periods.to_string()).desired_width(40.0));
+            ui.label(FIRST_PERIOD);
+            ui.add(
+                egui::TextEdit::singleline(&mut self.first_period.to_string()).desired_width(40.0),
+            );
+            ui.separator();
+            ui.label(CURRENT_HEADING);
+            period_grid(ui, "current-periods", &self.current_rows());
+            let ui = &mut columns[1];
+            ui.horizontal(|ui| {
+                ui.label(CALENDAR_YEAR);
                 ui.monospace(self.calendar_year.to_string());
-                ui.add_space(8.0);
-                ui.label(NEXT_HEADING);
-                period_grid(ui, "next-periods", &self.next_rows());
             });
+            ui.label(PAYROLL_YEAR);
+            ui.monospace(self.calendar_year.to_string());
+            ui.add_space(8.0);
+            ui.label(NEXT_HEADING);
+            period_grid(ui, "next-periods", &self.next_rows());
         });
     }
 
