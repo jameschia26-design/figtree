@@ -294,7 +294,7 @@ fn maintain_customers_opens_the_reference_window() {
     assert_eq!(shell.window_count(), 1);
     assert_eq!(
         shell.window_titles(),
-        vec!["Maintain Customers".to_string()]
+        vec!["Maintain Customers/Prospects".to_string()]
     );
 }
 
@@ -356,7 +356,7 @@ fn reopening_a_saved_customer_fills_the_form_from_the_file() {
     assert!(!name.is_empty(), "the saved name comes back");
     assert_eq!(
         shell.window_titles(),
-        vec!["Maintain Customers".to_string()]
+        vec!["Maintain Customers/Prospects".to_string()]
     );
 }
 

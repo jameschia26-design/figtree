@@ -270,8 +270,254 @@ impl CustomerForm {
     }
 }
 
-/// Draws the window in the reference's arrangement: toolbar, ID and name
-/// header, tab strip, then the selected tab's fields.
+/// One right-aligned label and its field, as the reference's General tab lines
+/// its two columns up (capture p-148).
+fn labeled_field(ui: &mut egui::Ui, form: &mut CustomerForm, label: &str, width: f32) {
+    ui.horizontal(|ui| {
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            let mut value = form.field(label).to_string();
+            let id = ui.make_persistent_id(("customer-field", label));
+            let edit = egui::TextEdit::singleline(&mut value)
+                .desired_width(width)
+                .id(id);
+            if ui.add(edit).changed() {
+                form.set_field(label, value);
+            }
+            ui.label(label);
+        });
+    });
+}
+
+/// The General tab's own layout: labels and fields in two columns, then the
+/// Customizable Fields box (capture p-148).
+fn draw_general(ui: &mut egui::Ui, form: &mut CustomerForm) {
+    ui.horizontal_top(|ui| {
+        ui.allocate_ui_with_layout(
+            egui::vec2(330.0, 190.0),
+            egui::Layout::top_down(egui::Align::LEFT),
+            |ui| {
+                labeled_field(ui, form, "Bill to contact:", 170.0);
+                labeled_field(ui, form, "Account number:", 170.0);
+                labeled_field(ui, form, "Billing address:", 170.0);
+                // City, ST and Zip share one row of three fields.
+                ui.horizontal(|ui| {
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        for (label, width) in [("Zip:", 55.0), ("ST:", 28.0), ("City:", 60.0)] {
+                            let mut value = form.field(label).to_string();
+                            let id = ui.make_persistent_id(("customer-field", label));
+                            if ui
+                                .add(
+                                    egui::TextEdit::singleline(&mut value)
+                                        .desired_width(width)
+                                        .id(id),
+                                )
+                                .changed()
+                            {
+                                form.set_field(label, value);
+                            }
+                        }
+                        ui.label("City, ST, Zip:");
+                    });
+                });
+                ui.horizontal(|ui| {
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        let country = form.field("Country:").to_string();
+                        egui::ComboBox::from_id_salt("customer-country")
+                            .width(140.0)
+                            .selected_text(country)
+                            .show_ui(ui, |ui| {
+                                for name in ["United States", "Singapore", "Malaysia"] {
+                                    if ui.selectable_label(false, name).clicked() {
+                                        form.set_field("Country:", name);
+                                    }
+                                }
+                            });
+                        ui.label("Country:");
+                    });
+                });
+                ui.horizontal(|ui| {
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        let rate = form.field("Sales tax:").to_string();
+                        egui::ComboBox::from_id_salt("customer-sales-tax")
+                            .width(140.0)
+                            .selected_text(rate)
+                            .show_ui(ui, |ui| {
+                                for name in ["Tax 1", "Tax 2", "Non-taxable"] {
+                                    if ui.selectable_label(false, name).clicked() {
+                                        form.set_field("Sales tax:", name);
+                                    }
+                                }
+                            });
+                        ui.label("Sales tax:");
+                    });
+                });
+                let _ = ui.button("Copy to Ship Address");
+            },
+        );
+        ui.allocate_ui_with_layout(
+            egui::vec2(300.0, 190.0),
+            egui::Layout::top_down(egui::Align::LEFT),
+            |ui| {
+                // Customer type's label sits above its combo.
+                ui.label("Customer type:");
+                egui::ComboBox::from_id_salt("customer-type")
+                    .width(140.0)
+                    .selected_text(form.field("Customer type:").to_string())
+                    .show_ui(ui, |ui| {
+                        for name in ["Customer", "Prospect"] {
+                            if ui.selectable_label(false, name).clicked() {
+                                form.set_field("Customer type:", name);
+                            }
+                        }
+                    });
+                for label in [
+                    "Telephone 1:",
+                    "Telephone 2:",
+                    "Fax:",
+                    "E-mail:",
+                    "Web site:",
+                ] {
+                    labeled_field(ui, form, label, 160.0);
+                }
+            },
+        );
+    });
+    egui::Frame::group(ui.style()).show(ui, |ui| {
+        ui.label("Customizable Fields");
+        ui.horizontal_top(|ui| {
+            ui.allocate_ui_with_layout(
+                egui::vec2(300.0, 110.0),
+                egui::Layout::top_down(egui::Align::LEFT),
+                |ui| {
+                    for label in ["1. Second Contact", "2. Reference", "3. Mailing List?"] {
+                        labeled_field(ui, form, label, 180.0);
+                    }
+                },
+            );
+            ui.allocate_ui_with_layout(
+                egui::vec2(300.0, 110.0),
+                egui::Layout::top_down(egui::Align::LEFT),
+                |ui| {
+                    labeled_field(ui, form, "4. Multiple Sites?", 180.0);
+                    // The fifth field is empty and greyed in the capture.
+                    ui.horizontal(|ui| {
+                        ui.add_enabled(
+                            false,
+                            egui::TextEdit::singleline(&mut String::new()).desired_width(180.0),
+                        );
+                        ui.label("5.");
+                    });
+                },
+            );
+        });
+        let _ = ui.link("Customize these fields for your business.");
+    });
+}
+
+/// The vendor form's General tab: two columns, then the Customizable Fields box
+/// with its last two fields greyed (capture p-156).
+fn draw_vendor_general(ui: &mut egui::Ui, form: &mut CustomerForm) {
+    ui.horizontal_top(|ui| {
+        ui.allocate_ui_with_layout(
+            egui::vec2(330.0, 190.0),
+            egui::Layout::top_down(egui::Align::LEFT),
+            |ui| {
+                labeled_field(ui, form, "Contact:", 180.0);
+                labeled_field(ui, form, "Account Number:", 180.0);
+                labeled_field(ui, form, "Mailing Address:", 180.0);
+                ui.horizontal(|ui| {
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        for (label, width) in [("Zip:", 55.0), ("ST:", 28.0), ("City:", 60.0)] {
+                            let mut value = form.field(label).to_string();
+                            let id = ui.make_persistent_id(("vendor-field", label));
+                            if ui
+                                .add(
+                                    egui::TextEdit::singleline(&mut value)
+                                        .desired_width(width)
+                                        .id(id),
+                                )
+                                .changed()
+                            {
+                                form.set_field(label, value);
+                            }
+                        }
+                        ui.label("City, ST, Zip:");
+                    });
+                });
+                labeled_field(ui, form, "Country:", 140.0);
+                let _ = ui.button("Copy to Remit To Address 1");
+            },
+        );
+        ui.allocate_ui_with_layout(
+            egui::vec2(300.0, 190.0),
+            egui::Layout::top_down(egui::Align::LEFT),
+            |ui| {
+                for (label, choices) in [
+                    ("Vendor Type:", &["", "Supplier", "Subcontractor"][..]),
+                    ("1099 Type:", &["None", "Interest", "Dividends"][..]),
+                    ("*Expense Account:", &["", "Accounts Payable"][..]),
+                ] {
+                    ui.horizontal(|ui| {
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                            egui::ComboBox::from_id_salt(("vendor-combo", label))
+                                .width(140.0)
+                                .selected_text(form.field(label).to_string())
+                                .show_ui(ui, |ui| {
+                                    for name in choices {
+                                        if ui.selectable_label(false, *name).clicked() {
+                                            form.set_field(label, *name);
+                                        }
+                                    }
+                                });
+                            ui.label(label);
+                        });
+                    });
+                }
+                for label in [
+                    "Telephone 1:",
+                    "Telephone 2:",
+                    "Fax:",
+                    "E-mail:",
+                    "Web Site:",
+                ] {
+                    labeled_field(ui, form, label, 160.0);
+                }
+            },
+        );
+    });
+    egui::Frame::group(ui.style()).show(ui, |ui| {
+        ui.label("Customizable Fields");
+        ui.horizontal_top(|ui| {
+            ui.allocate_ui_with_layout(
+                egui::vec2(300.0, 110.0),
+                egui::Layout::top_down(egui::Align::LEFT),
+                |ui| {
+                    for label in ["1. Office Manager", "2. Account Rep", "3. Special Note"] {
+                        labeled_field(ui, form, label, 180.0);
+                    }
+                },
+            );
+            ui.allocate_ui_with_layout(
+                egui::vec2(300.0, 110.0),
+                egui::Layout::top_down(egui::Align::LEFT),
+                |ui| {
+                    // The fourth and fifth fields are empty and greyed.
+                    for n in ["4.", "5."] {
+                        ui.horizontal(|ui| {
+                            ui.add_enabled(
+                                false,
+                                egui::TextEdit::singleline(&mut String::new()).desired_width(180.0),
+                            );
+                            ui.label(n);
+                        });
+                    }
+                },
+            );
+        });
+        let _ = ui.link("Customize these fields for your business.");
+    });
+}
+
 pub fn draw_customer(ui: &mut egui::Ui, form: &mut CustomerForm) {
     ui.horizontal(|ui| {
         for caption in TOOLBAR {
@@ -293,14 +539,44 @@ pub fn draw_customer(ui: &mut egui::Ui, form: &mut CustomerForm) {
         }
     });
     ui.separator();
+    // The reference prints the form's name above the tab strip, right-aligned
+    // (capture p-148).
     ui.horizontal(|ui| {
-        ui.label("*Customer ID:");
-        ui.add(egui::TextEdit::singleline(&mut form.id).desired_width(140.0));
-        ui.label("Name:");
-        ui.add(egui::TextEdit::singleline(&mut form.name).desired_width(240.0));
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.label(
+                egui::RichText::new(if form.vendor {
+                    "Maintain Vendors"
+                } else {
+                    "Maintain Customers"
+                })
+                .size(14.0),
+            );
+        });
     });
     ui.horizontal(|ui| {
-        ui.checkbox(&mut form.prospect, "Prospect");
+        ui.label(if form.vendor {
+            "*Vendor ID:"
+        } else {
+            "*Customer ID:"
+        });
+        ui.add(egui::TextEdit::singleline(&mut form.id).desired_width(140.0));
+        let _ = ui.button("◀");
+        let _ = ui.button("▶");
+    });
+    // Name sits on its own row in the capture, its label right-aligned.
+    ui.horizontal(|ui| {
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.add(egui::TextEdit::singleline(&mut form.name).desired_width(320.0));
+            ui.label("Name:");
+        });
+    });
+    ui.separator();
+    ui.horizontal(|ui| {
+        // Only a customer can be a prospect; the vendor form has no such box
+        // (capture p-156).
+        if !form.vendor {
+            ui.checkbox(&mut form.prospect, "Prospect");
+        }
         ui.checkbox(&mut form.inactive, "Inactive");
     });
     ui.separator();
@@ -442,17 +718,23 @@ pub fn draw_customer(ui: &mut egui::Ui, form: &mut CustomerForm) {
         });
     }
     egui::ScrollArea::vertical().show(ui, |ui| {
-        for label in form.fields() {
-            ui.horizontal(|ui| {
-                ui.label(*label);
-                let mut value = form.fields.get(*label).cloned().unwrap_or_default();
-                if ui
-                    .add(egui::TextEdit::singleline(&mut value).desired_width(200.0))
-                    .changed()
-                {
-                    form.fields.insert(label.to_string(), value);
-                }
-            });
+        if !form.vendor && form.tab == 0 {
+            draw_general(ui, form);
+        } else if form.vendor && form.tab == 0 {
+            draw_vendor_general(ui, form);
+        } else {
+            for label in form.fields() {
+                ui.horizontal(|ui| {
+                    ui.label(*label);
+                    let mut value = form.fields.get(*label).cloned().unwrap_or_default();
+                    if ui
+                        .add(egui::TextEdit::singleline(&mut value).desired_width(200.0))
+                        .changed()
+                    {
+                        form.fields.insert(label.to_string(), value);
+                    }
+                });
+            }
         }
         if !form.vendor && form.tab == 2 {
             let _ = ui.button("Copy");
@@ -460,9 +742,6 @@ pub fn draw_customer(ui: &mut egui::Ui, form: &mut CustomerForm) {
         if !form.vendor && form.tab == 3 {
             // The history grid's own button (capture p-640).
             let _ = ui.button("Customer Beginning Balances");
-        }
-        if form.vendor && form.tab == 0 {
-            let _ = ui.button("Copy to Remit To Address 1");
         }
         if form.vendor && form.tab == 2 {
             let _ = ui.button("Vendor Beginning Balances");

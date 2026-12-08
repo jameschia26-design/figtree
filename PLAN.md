@@ -228,10 +228,10 @@ resource centre button and Search Help with GO. Each of the seven navigation
 centres is rendered to `out/screens/hub-<centre>.png` and paired with its capture
 (p-115 .. p-122) in `spec/behaviour/screen-alignments.json`; Business Status shows
 money with a dollar sign, colour swatches and the reference's link rows.
-Declared divergence: the task tiles are plain buttons in a grid, where the
-reference draws an arrowed flow diagram with icons and pale artwork we do not
-copy; icons in the bar likewise stay redrawn. Both are recorded as artwork, not
-layout, and neither screen is claimed as `pass` on pixels.
+Declared divergence: the flow diagrams' icons, the pale tile artwork and the
+window chrome are redrawn or omitted (see "Task flows" below); icons in the bar
+likewise stay redrawn. That is recorded as artwork, not layout, and no hub screen
+is claimed as `pass` on pixels.
 
 **Measured screens (2026-12-08):** every screen the render test produces is now
 paired with its capture in `spec/behaviour/screen-alignments.json` — the seven

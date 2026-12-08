@@ -1348,6 +1348,11 @@ impl Shell {
             if matches!(&w.body, Body::ColumnsEditor(_)) {
                 window = window.fixed_size(egui::vec2(620.0, 520.0));
             }
+            if matches!(&w.body, Body::Customer(_)) {
+                // The customer and vendor forms are wide and tall: two field
+                // columns plus the Customizable Fields box (capture p-148).
+                window = window.fixed_size(egui::vec2(700.0, 620.0));
+            }
             if matches!(&w.body, Body::Item(_)) {
                 // The item form's field stack is taller than the default frame.
                 window = window.fixed_size(egui::vec2(660.0, 600.0));
@@ -7521,7 +7526,7 @@ impl Shell {
         let title = if vendor {
             "Maintain Vendors"
         } else {
-            "Maintain Customers"
+            "Maintain Customers/Prospects"
         };
         let id = record.party.id;
         let mut form = customer::CustomerForm {
@@ -10377,10 +10382,12 @@ impl Shell {
             || plain == "Vendors" && !self.windows.iter().any(|w| w.title == "Vendors")
         {
             let vendor = plain == "Vendors";
+            // The reference's caption names both record kinds (capture p-148);
+            // the form's own heading stays "Maintain Customers".
             let title = if vendor {
                 "Maintain Vendors"
             } else {
-                "Maintain Customers"
+                "Maintain Customers/Prospects"
             };
             if self.windows.iter().any(|w| w.title == title) {
                 return;
