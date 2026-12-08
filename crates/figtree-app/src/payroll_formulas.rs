@@ -111,9 +111,11 @@ impl FormulasWindow {
 }
 
 pub fn draw_formulas(ui: &mut egui::Ui, window: &mut FormulasWindow) {
-    for label in TOOLBAR {
-        let _ = ui.button(label);
-    }
+    ui.horizontal(|ui| {
+        for label in TOOLBAR {
+            let _ = ui.button(label);
+        }
+    });
     ui.heading("User-Maintained Payroll Formulas");
     ui.horizontal(|ui| {
         ui.label("*Formula ID:");

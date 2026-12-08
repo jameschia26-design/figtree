@@ -267,9 +267,11 @@ impl MemorizedWindow {
 }
 
 pub fn draw_memorized(ui: &mut egui::Ui, window: &mut MemorizedWindow) {
-    for label in ["Close", "Save", "Delete", "New", "Select", "Row", "Help"] {
-        let _ = ui.button(label);
-    }
+    ui.horizontal(|ui| {
+        for label in ["Close", "Save", "Delete", "New", "Select", "Row", "Help"] {
+            let _ = ui.button(label);
+        }
+    });
     ui.separator();
     ui.heading(window.kind.form_title());
     ui.horizontal(|ui| {

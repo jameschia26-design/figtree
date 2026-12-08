@@ -384,9 +384,11 @@ impl TicketList {
 }
 
 pub fn draw_ticket_list(ui: &mut egui::Ui, list: &mut TicketList) {
-    for label in LIST_TOOLBAR {
-        let _ = ui.button(label);
-    }
+    ui.horizontal(|ui| {
+        for label in LIST_TOOLBAR {
+            let _ = ui.button(label);
+        }
+    });
     ui.horizontal(|ui| {
         ui.label("Date Range:");
         ui.text_edit_singleline(&mut list.range_label);
@@ -446,19 +448,21 @@ pub fn draw_ticket_list(ui: &mut egui::Ui, list: &mut TicketList) {
 }
 
 pub fn draw_ticket(ui: &mut egui::Ui, ticket: &mut Ticket) {
-    for label in [
-        "Close",
-        "New",
-        "List",
-        "Save",
-        "Delete",
-        "Note",
-        "Reports",
-        "Attachments",
-        "Help",
-    ] {
-        let _ = ui.button(label);
-    }
+    ui.horizontal(|ui| {
+        for label in [
+            "Close",
+            "New",
+            "List",
+            "Save",
+            "Delete",
+            "Note",
+            "Reports",
+            "Attachments",
+            "Help",
+        ] {
+            let _ = ui.button(label);
+        }
+    });
     ui.horizontal(|ui| {
         ui.heading(ticket.kind.form_title());
         ui.label("◀");
@@ -600,21 +604,23 @@ pub fn draw_ticket(ui: &mut egui::Ui, ticket: &mut Ticket) {
 }
 
 pub fn draw_timesheet(ui: &mut egui::Ui, week: &mut Week) {
-    for label in [
-        "Close",
-        "New",
-        "List",
-        "Save",
-        "Save & New",
-        "Print",
-        "Settings",
-        "Row",
-        "Description",
-        "Reports",
-        "Help",
-    ] {
-        let _ = ui.button(label);
-    }
+    ui.horizontal(|ui| {
+        for label in [
+            "Close",
+            "New",
+            "List",
+            "Save",
+            "Save & New",
+            "Print",
+            "Settings",
+            "Row",
+            "Description",
+            "Reports",
+            "Help",
+        ] {
+            let _ = ui.button(label);
+        }
+    });
     ui.heading("Time Ticket Weekly Timesheet");
     ui.group(|ui| {
         ui.label("Whose Time Is To Be Billed?");

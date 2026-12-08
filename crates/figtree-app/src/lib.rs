@@ -1442,7 +1442,13 @@ impl Shell {
                 }
                 Body::Notice(notice) => notice::draw_notice(ui, notice),
                 Body::GlobalOptions(options) => global_options::draw_global_options(ui, options),
-                Body::Ticket(ticket) => time_expense::draw_ticket(ui, ticket),
+                // A time ticket is taller than the screen it opens on, so its
+                // body scrolls (capture p-583 has the same field list).
+                Body::Ticket(ticket) => {
+                    egui::ScrollArea::vertical()
+                        .id_salt("ticket-body")
+                        .show(ui, |ui| time_expense::draw_ticket(ui, ticket));
+                }
                 Body::Timesheet(week) => time_expense::draw_timesheet(ui, week),
                 Body::YearEnd(wizard) => year_end::draw_year_end(ui, wizard),
                 Body::Purge(wizard) => purge_wizard::draw_purge_wizard(ui, wizard),
@@ -9113,6 +9119,19 @@ impl Shell {
         if parent == "Default Information" {
             self.open_screen(&format!("Default Information/{leaf}"));
             return;
+        }
+        if top == "Maintain" && parent == "Memorized Transactions" {
+            if let Some(kind) = memorized::Kind::from_menu(trim_label(leaf)) {
+                let mut window = memorized::MemorizedWindow::new(kind);
+                window.load(&self.db);
+                self.windows.push(OpenWindow {
+                    title: kind.title().to_string(),
+                    body: Body::Memorized(Box::new(window)),
+                    open: true,
+                });
+                self.status.message = kind.title().to_string();
+                return;
+            }
         }
         // Lists > Chart of Accounts opens the Account List (capture p-133);
         // Reports & Forms > Chart of Accounts prints the report of that name.

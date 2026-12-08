@@ -175,9 +175,11 @@ impl CostCodesWindow {
 }
 
 pub fn draw_phases(ui: &mut egui::Ui, window: &mut PhasesWindow) {
-    for label in TOOLBAR {
-        let _ = ui.button(label);
-    }
+    ui.horizontal(|ui| {
+        for label in TOOLBAR {
+            let _ = ui.button(label);
+        }
+    });
     ui.heading("Maintain Phases");
     ui.horizontal(|ui| {
         ui.label("*Phase ID:");
@@ -212,9 +214,11 @@ pub fn draw_phases(ui: &mut egui::Ui, window: &mut PhasesWindow) {
 }
 
 pub fn draw_cost_codes(ui: &mut egui::Ui, window: &mut CostCodesWindow) {
-    for label in TOOLBAR {
-        let _ = ui.button(label);
-    }
+    ui.horizontal(|ui| {
+        for label in TOOLBAR {
+            let _ = ui.button(label);
+        }
+    });
     ui.heading("Maintain Cost Codes");
     ui.horizontal(|ui| {
         ui.label("*Cost Code ID:");
