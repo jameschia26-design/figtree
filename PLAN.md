@@ -325,14 +325,14 @@ more room, which is a layout question and not a window one:
 | Change Accounting Period | 445x555 | 446x553 |
 | Job Defaults | 556x364 | 556x362 |
 | Find Transactions | 626x506 | 636x504 |
-| Select for Purchase Orders | 664x429 | 741x427 |
-| Statement/Invoices Defaults | 442x452 | 514x450 |
+| Select for Purchase Orders | 664x429 | 664x427 |
+| Statement/Invoices Defaults | 442x452 | 444x450 |
 | Write Checks | 727x421 | 737x419 |
 | Payments | 727x483 | 737x481 |
 | Inventory Adjustments | 727x324 | 737x322 |
 | Account Reconciliation | 727x662 | 737x660 |
 | Account Register | 689x430 | 699x428 |
-| Calculate Finance Charges | 412x190 | 343x188 |
+| Calculate Finance Charges | 412x190 | 406x188 |
 
 The register and reconciliation take their account after a dash in the title, so
 the table matches on a prefix as well as on the whole name.
@@ -340,10 +340,12 @@ the table matches on a prefix as well as on the whole name.
 Two windows were then brought to the capture by giving their *content* the width
 the capture has, not the window: Finance Charges was 343 px wide and is now 406
 against 412, Statement/Invoices Defaults was 514 and is now 444 against 442.
-Select for Purchase Orders stays 77 px too wide, and the render shows why — its
-longest quantity rule is a whole sentence drawn on one line, where the capture
-wraps it inside the box. Constraining the column did not make it wrap, so that
-row needs a deliberate two-line layout rather than a wider window.
+Select for Purchase Orders was 77 px too wide because its two longest quantity
+rules are whole sentences drawn on one line; the capture wraps them inside a
+210 px column (p-323). Given that column and the content width the capture's frame
+implies, it now lands at 664 against 664. The same run shows two windows still
+taller than their captures — Void Checks by 34 and GL Defaults by 12 — which is
+content that is airier than the reference's, not a missing frame size.
 
 Two things were tried and rejected on evidence. Making every measured window
 ignore the older per-dialog size hints regressed Void Checks (286 -> 456 tall) and

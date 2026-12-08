@@ -256,7 +256,8 @@ pub fn draw_select_for_po(ui: &mut egui::Ui, filter: &mut PoFilter) {
         filter.stage = 0;
     }
     // OK, Cancel and Help stand in a column at the right of the three boxes
-    // (capture p-323).
+    // (capture p-323, whose frame is 664 px wide).
+    ui.set_min_width(654.0);
     ui.horizontal_top(|ui| {
         ui.vertical(|ui| {
             ui.set_min_width(470.0);
@@ -366,11 +367,21 @@ pub fn draw_select_for_po(ui: &mut egui::Ui, filter: &mut PoFilter) {
                             }
                         });
                         ui.add_space(10.0);
+                        // Two of the four rules are sentences, and the capture
+                        // wraps them inside a 210 px column rather than running
+                        // them across the window (p-323).
                         ui.vertical(|ui| {
                             ui.label("And set order quantity to:");
-                            for (index, rule) in QUANTITY_RULES.iter().enumerate() {
-                                ui.radio_value(&mut filter.quantity_rule, index, *rule);
-                            }
+                            ui.allocate_ui_with_layout(
+                                egui::vec2(210.0, 0.0),
+                                egui::Layout::top_down(egui::Align::Min),
+                                |ui| {
+                                    ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Wrap);
+                                    for (index, rule) in QUANTITY_RULES.iter().enumerate() {
+                                        ui.radio_value(&mut filter.quantity_rule, index, *rule);
+                                    }
+                                },
+                            );
                         });
                     });
                 });
