@@ -31,9 +31,17 @@ pub const MEASURED: [(&str, f32, f32); 14] = [
 /// The measured size for a window, or `None` when its capture has not been
 /// measured yet.
 pub fn measured(title: &str) -> Option<(f32, f32)> {
+    // The register and reconciliation windows carry the account they are on
+    // after a dash, so the table's name is a prefix of the drawn title.
     MEASURED
         .iter()
         .find(|(name, _, _)| *name == title)
+        .or_else(|| {
+            MEASURED
+                .iter()
+                .filter(|(name, _, _)| title.starts_with(name))
+                .max_by_key(|(name, _, _)| name.len())
+        })
         .map(|(_, width, height)| (*width, *height))
 }
 

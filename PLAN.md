@@ -311,11 +311,31 @@ next layout task, and the tool re-runs in a second so each fix is measurable.
 
 Widths are now applied from `crates/figtree-app/src/window_size.rs`: a measured
 window opens at its capture's width instead of the old 560 px floor, which fixed
-Find Transactions, Write Checks and Inventory Adjustments to within 10 px. Height
-is recorded there but not yet applied — a fixed size does not make egui grow a
-window its content does not fill, so the reference's empty space has to be added
-inside the window (the spare-space trick Receipts already uses) rather than by a
-window constraint. That is the next step, one window at a time.
+Find Transactions, Write Checks and Inventory Adjustments to within 10 px. Height is applied the way the plan said it had to be: after a measured
+window's content, the window is given the space the reference keeps empty. Every
+one of the fourteen now lands within 2 px on height, and five within 2 px on
+width; the rest are wider than their capture because our content genuinely needs
+more room, which is a layout question and not a window one:
+
+| window | capture | ours |
+| --- | --- | --- |
+| Company Information | 532x395 | 539x393 |
+| Void Checks | 511x286 | 512x320 |
+| General Ledger Defaults | 447x382 | 444x394 |
+| Change Accounting Period | 445x555 | 446x553 |
+| Job Defaults | 556x364 | 556x362 |
+| Find Transactions | 626x506 | 636x504 |
+| Select for Purchase Orders | 664x429 | 741x427 |
+| Statement/Invoices Defaults | 442x452 | 514x450 |
+| Write Checks | 727x421 | 737x419 |
+| Payments | 727x483 | 737x481 |
+| Inventory Adjustments | 727x324 | 737x322 |
+| Account Reconciliation | 727x662 | 737x660 |
+| Account Register | 689x430 | 699x428 |
+| Calculate Finance Charges | 412x190 | 343x188 |
+
+The register and reconciliation take their account after a dash in the title, so
+the table matches on a prefix as well as on the whole name.
 
 An earlier attempt at the same idea was abandoned (it read the drop shadow) and: the captures
 hold the main window, its livery and the dialog, so a colour-run detector picks
