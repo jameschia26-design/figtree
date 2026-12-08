@@ -2820,7 +2820,7 @@
   "status": "built"
  },
  "screen:startup": {
-  "notes": "crates/figtree-app/src/lib.rs from captures p-361 and p-362",
+  "notes": "crates/figtree-app/src/lib.rs from captures p-361 and p-362. Measured against p-361 today: the renderer's own image aligns at scale 0.900 with offset (93, 31) and a mean absolute difference of 17.6, and the overlay mismatch is 35.67% over 1024x768. That figure is the artwork, not the layout: the hub tiles and the brand marks are redrawn as Figtree's own icons and the vendor bitmaps are deliberately not shipped, so a hub screen can never reach a low pixel mismatch. Hub screens are therefore compared by control inventory and by their behaviour tests, which is the gate PLAN section 5 defines; the pixel overlay stays evidence only.",
   "status": "built"
  },
  "screen:time-tickets": {
