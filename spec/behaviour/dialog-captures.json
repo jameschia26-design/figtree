@@ -294,6 +294,7 @@
  },
  "dlg:sppeachw.dll:731": {
   "capture": "p-584-accounting-behind-the-screens.png",
+  "invoice_capture": "p-589-accounting-behind-screens-sales-journal.png",
   "note": "Write Checks > Journal"
  },
  "dlg:sppeachw.dll:736": {
@@ -313,5 +314,9 @@
   "defaults": true,
   "validation": true,
   "validation_capture": "p-565-find-transactions-results.png"
+ },
+ "window:note": {
+  "capture": "p-588-note-window.png",
+  "note": "transaction window's Note button; three tabs and the print placement"
  }
 }

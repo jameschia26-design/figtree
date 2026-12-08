@@ -120,6 +120,12 @@
    "note": "Print Forms: printing with an unlicensed printer driver",
    "source": "capture p-578-form-printing-canceled-printer-error.png",
    "text": "Form printing canceled because of printer error."
+  },
+  {
+   "kind": "information",
+   "source": "captures p-571-payments-serial-line-required.png, p-586-sales-invoice-loaded.png",
+   "text": "Please select a line that contains a Serialized Stock or Serialized Assembly item before selecting the Serial Number button.",
+   "note": "shown by the Serial No button in both transaction windows"
   }
  ]
 }

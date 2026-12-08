@@ -54,6 +54,7 @@ pub mod job_defaults;
 pub mod memorized;
 pub mod modify_report;
 pub mod new_company;
+pub mod note_window;
 pub mod notice;
 pub mod open_archive;
 mod open_company;
@@ -231,6 +232,7 @@ enum Body {
     PrintJob(Box<print_form::PrintJob>),
     JournalBehind(Box<journal_behind::BehindWindow>),
     Recurring(Box<recurring_dialog::RecurringDialog>),
+    Note(Box<note_window::NoteWindow>),
     Reconcile(Box<reconcile::ReconcileView>),
     Budget(Box<budgets::BudgetWindow>),
     CompanyInfo(Box<company_info::CompanyInfoForm>),
@@ -1362,6 +1364,7 @@ impl Shell {
                 Body::PrintJob(job) => job.draw(ui),
                 Body::JournalBehind(window) => window.draw(ui),
                 Body::Recurring(window) => window.draw(ui),
+                Body::Note(window) => window.draw(ui),
                 Body::Reconcile(view) => reconcile::draw_reconcile(ui, view),
                 Body::Budget(window) => budgets::draw_budget(ui, window),
                 Body::CompanyInfo(form) => company_info::draw_company_info(ui, form),
@@ -1473,6 +1476,8 @@ impl Shell {
         self.handle_write_check_list();
         self.handle_write_check_journal();
         self.handle_write_check_recur();
+        self.handle_invoice_journal();
+        self.handle_invoice_note();
         self.handle_print_job();
         // The cash account prompt hands over to the entry window on OK.
         let prompted: Option<(settlement::Kind, String, String)> =
@@ -1857,6 +1862,15 @@ impl Shell {
     }
 
     /// Fills the open invoice window, as typing into it would.
+    /// Sets the invoice number in the open invoice window, for tests.
+    pub fn set_invoice_number_for_test(&mut self, number: &str) {
+        for window in &mut self.windows {
+            if let Body::Invoice(form) = &mut window.body {
+                form.number = number.to_string();
+            }
+        }
+    }
+
     pub fn fill_invoice_for_test(
         &mut self,
         party: &str,
@@ -7874,7 +7888,13 @@ impl Shell {
                 title: journal_behind::TITLE.to_string(),
                 body: Body::JournalBehind(Box::new(journal_behind::BehindWindow {
                     date,
-                    check_number: number,
+                    number_label: "Check Number:".to_string(),
+                    number,
+                    tabs: journal_behind::CHECK_TABS
+                        .iter()
+                        .map(|t| (*t).to_string())
+                        .collect(),
+                    active_tab: 0,
                     rows,
                     close_requested: false,
                 })),
@@ -7905,7 +7925,7 @@ impl Shell {
                         "{}\n{}\n{}",
                         journal_behind::TITLE,
                         window.date,
-                        window.check_number
+                        window.number
                     );
                     for row in &window.rows {
                         text.push_str(&format!(
@@ -7974,6 +7994,178 @@ impl Shell {
             .iter()
             .find_map(|window| match &window.body {
                 Body::Recurring(dialog) => Some(dialog.sentence()),
+                _ => None,
+            })
+            .unwrap_or_default()
+    }
+
+    /// An invoice window's Journal opens Accounting Behind the Screens
+    /// (capture p-589).
+    pub fn handle_invoice_journal(&mut self) {
+        let wanted = self.windows.iter().position(|window| match &window.body {
+            Body::Invoice(form) => form.journal_requested,
+            _ => false,
+        });
+        let Some(index) = wanted else {
+            return;
+        };
+        let vendor = match &self.windows[index].body {
+            Body::Invoice(form) => form.kind == invoice::Kind::Purchase,
+            _ => return,
+        };
+        let (date, number, net, tax) = match &mut self.windows[index].body {
+            Body::Invoice(form) => {
+                form.journal_requested = false;
+                (
+                    form.date.clone(),
+                    form.number.trim().to_string(),
+                    form.net_for_posting(),
+                    form.tax_breakdown(),
+                )
+            }
+            _ => return,
+        };
+        let chart = self.db.chart().unwrap_or_default();
+        let accounts = match invoice::posting_accounts(&chart) {
+            Ok(accounts) => accounts,
+            Err(message) => {
+                self.status.message = message;
+                return;
+            }
+        };
+        let period = self
+            .db
+            .period_for(figtree_core::arap::Date::today())
+            .unwrap_or(figtree_core::period::Period::new(2026, 12));
+        let entry =
+            figtree_core::posting::ar_invoice(&accounts, &date, period, &number, "", net, &tax);
+        let rows = entry
+            .map(|entry| {
+                entry
+                    .rows
+                    .iter()
+                    .map(|line| journal_behind::BehindRow {
+                        account: line.account.clone(),
+                        description: chart
+                            .accounts()
+                            .iter()
+                            .find(|account| account.number == line.account)
+                            .map(|account| account.description.clone())
+                            .unwrap_or_else(|| line.description.clone()),
+                        debit: if line.debit.cents() == 0 {
+                            String::new()
+                        } else {
+                            line.debit.display()
+                        },
+                        credit: if line.credit.cents() == 0 {
+                            String::new()
+                        } else {
+                            line.credit.display()
+                        },
+                    })
+                    .collect()
+            })
+            .unwrap_or_default();
+        let (labels, label) = if vendor {
+            // Not captured for a bill; declared rather than guessed from the
+            // invoice's window.
+            (vec!["Purchases Journal".to_string()], "Bill #:")
+        } else {
+            (
+                journal_behind::SALES_TABS
+                    .iter()
+                    .map(|t| (*t).to_string())
+                    .collect(),
+                "Invoice #:",
+            )
+        };
+        if !self
+            .windows
+            .iter()
+            .any(|window| window.title == journal_behind::TITLE && window.open)
+        {
+            self.windows.push(OpenWindow {
+                title: journal_behind::TITLE.to_string(),
+                body: Body::JournalBehind(Box::new(journal_behind::BehindWindow {
+                    date,
+                    number_label: label.to_string(),
+                    number,
+                    tabs: labels,
+                    active_tab: 0,
+                    rows,
+                    close_requested: false,
+                })),
+                open: true,
+            });
+        }
+        self.status.message = journal_behind::TITLE.to_string();
+    }
+
+    /// Presses the open invoice window's Journal button, for tests.
+    pub fn press_invoice_journal_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::Invoice(form) = &mut window.body {
+                form.journal_requested = true;
+            }
+        }
+        self.handle_invoice_journal();
+    }
+
+    /// An invoice window's Note opens the Note window (capture p-588).
+    pub fn handle_invoice_note(&mut self) {
+        let wanted = self.windows.iter().position(|window| match &window.body {
+            Body::Invoice(form) => form.note_requested,
+            _ => false,
+        });
+        if let Some(index) = wanted {
+            if let Body::Invoice(form) = &mut self.windows[index].body {
+                form.note_requested = false;
+            }
+            if !self
+                .windows
+                .iter()
+                .any(|window| window.title == note_window::TITLE && window.open)
+            {
+                self.windows.push(OpenWindow {
+                    title: note_window::TITLE.to_string(),
+                    body: Body::Note(Box::new(note_window::NoteWindow::new())),
+                    open: true,
+                });
+            }
+            self.status.message = note_window::TITLE.to_string();
+            return;
+        }
+        let closing = self.windows.iter().position(|window| match &window.body {
+            Body::Note(window) => window.close_requested || window.ok_requested,
+            _ => false,
+        });
+        if let Some(index) = closing {
+            self.windows[index].open = false;
+        }
+    }
+
+    /// Presses the open invoice window's Note button, for tests.
+    pub fn press_invoice_note_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::Invoice(form) = &mut window.body {
+                form.note_requested = true;
+            }
+        }
+        self.handle_invoice_note();
+    }
+
+    /// The Note window's drawn words, for tests.
+    pub fn note_window_text_for_test(&self) -> String {
+        self.windows
+            .iter()
+            .find_map(|window| match &window.body {
+                Body::Note(note) => Some(format!(
+                    "{}\n{}\n{}\n{}",
+                    note_window::TITLE,
+                    note_window::HINT,
+                    note_window::TABS[note.active_tab],
+                    note_window::PLACEMENTS[note.placement]
+                )),
                 _ => None,
             })
             .unwrap_or_default()

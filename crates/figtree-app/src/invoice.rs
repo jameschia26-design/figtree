@@ -185,6 +185,10 @@ pub struct InvoiceForm {
     pub save_requested: bool,
     /// The List button was pressed; the shell opens the matching list window.
     pub list_requested: bool,
+    /// The Journal button opens Accounting Behind the Screens (p-589) and Note
+    /// opens its window (p-588).
+    pub journal_requested: bool,
+    pub note_requested: bool,
     pub close_requested: bool,
 }
 
@@ -219,6 +223,8 @@ impl InvoiceForm {
             error: None,
             save_requested: false,
             list_requested: false,
+            journal_requested: false,
+            note_requested: false,
             close_requested: false,
         }
     }
@@ -285,6 +291,8 @@ pub fn draw_invoice(ui: &mut egui::Ui, form: &mut InvoiceForm) {
                     "Save" => form.save_requested = true,
                     "New" => *form = InvoiceForm::new(form.kind),
                     "List" => form.list_requested = true,
+                    "Journal" => form.journal_requested = true,
+                    "Note" => form.note_requested = true,
                     _ => {}
                 }
             }

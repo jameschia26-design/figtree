@@ -1,10 +1,14 @@
 //! Accounting Behind the Screens, the window a transaction window's Journal
-//! button opens (capture p-584): date, check number, the journal tab's grid and
-//! its totals.
+//! button opens (captures p-584 for a check and p-589 for an invoice): the
+//! date, the document's number, the journal tabs and the grid with its totals.
 
 pub const TITLE: &str = "Accounting Behind the Screens";
-pub const JOURNAL_TAB: &str = "Cash Disbursements Journal";
 pub const COLUMNS: [&str; 4] = ["Account No.", "Description", "Debit", "Credit"];
+
+/// The tabs a check's journal window carries (capture p-584).
+pub const CHECK_TABS: [&str; 1] = ["Cash Disbursements Journal"];
+/// The tabs an invoice's journal window carries (capture p-589).
+pub const SALES_TABS: [&str; 2] = ["Sales Journal", "Cash Receipts Journal"];
 
 /// One line of the journal the window shows.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -18,7 +22,11 @@ pub struct BehindRow {
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct BehindWindow {
     pub date: String,
-    pub check_number: String,
+    /// "Check Number:" or "Invoice #:", as the capture prints it.
+    pub number_label: String,
+    pub number: String,
+    pub tabs: Vec<String>,
+    pub active_tab: usize,
     pub rows: Vec<BehindRow>,
     pub close_requested: bool,
 }
@@ -54,33 +62,46 @@ impl BehindWindow {
             ui.label(self.date.clone());
         });
         ui.horizontal(|ui| {
-            ui.label("Check Number:");
-            ui.label(self.check_number.clone());
+            ui.label(self.number_label.clone());
+            ui.label(self.number.clone());
         });
         ui.separator();
-        ui.label(JOURNAL_TAB);
-        egui::Grid::new("behind-the-screens")
-            .num_columns(4)
-            .striped(true)
-            .show(ui, |ui| {
-                for column in COLUMNS {
-                    ui.strong(column);
+        ui.horizontal(|ui| {
+            for (index, tab) in self.tabs.iter().enumerate() {
+                if ui
+                    .selectable_label(self.active_tab == index, tab.clone())
+                    .clicked()
+                {
+                    self.active_tab = index;
                 }
-                ui.end_row();
-                for row in &self.rows {
-                    ui.label(&row.account);
-                    ui.label(&row.description);
-                    ui.label(&row.debit);
-                    ui.label(&row.credit);
+            }
+        });
+        // Only the posting journal was read off the reference; the second tab
+        // is a declared gap and shows an empty grid.
+        if self.active_tab == 0 {
+            egui::Grid::new("behind-the-screens")
+                .num_columns(4)
+                .striped(true)
+                .show(ui, |ui| {
+                    for column in COLUMNS {
+                        ui.strong(column);
+                    }
                     ui.end_row();
-                }
-                let (debit, credit) = self.totals();
-                ui.strong("Totals:");
-                ui.label("");
-                ui.label(debit);
-                ui.label(credit);
-                ui.end_row();
-            });
+                    for row in &self.rows {
+                        ui.label(&row.account);
+                        ui.label(&row.description);
+                        ui.label(&row.debit);
+                        ui.label(&row.credit);
+                        ui.end_row();
+                    }
+                    let (debit, credit) = self.totals();
+                    ui.strong("Totals:");
+                    ui.label("");
+                    ui.label(debit);
+                    ui.label(credit);
+                    ui.end_row();
+                });
+        }
     }
 }
 
