@@ -1310,27 +1310,80 @@ impl Shell {
                     }
                 });
                 ui.separator();
-                status_panel(ui, &format!("{centre_name} Tasks"), |ui| {
-                    let tiles = hub_tiles(self.centre);
-                    let mut open = None;
-                    ui.horizontal_wrapped(|ui| {
-                        for tile in &tiles {
-                            if ui
-                                .add(
-                                    egui::Button::new(tile)
-                                        .min_size(egui::vec2(112.0, 44.0))
-                                        .fill(egui::Color32::from_rgb(0xEF, 0xED, 0xE1)),
-                                )
-                                .clicked()
-                            {
-                                open = Some(tile.clone());
-                            }
-                        }
+                let banking = self.centre == 5;
+                let mut open: Option<String> = None;
+                if banking {
+                    // The banking page keeps its tasks on the left and its
+                    // figures on the right (capture p-119).
+                    ui.horizontal_top(|ui| {
+                        ui.allocate_ui_with_layout(
+                            egui::vec2(440.0, 470.0),
+                            egui::Layout::top_down(egui::Align::LEFT),
+                            |ui| {
+                                status_panel(ui, &format!("{centre_name} Tasks"), |ui| {
+                                    open = draw_hub_tiles(ui, self.centre);
+                                });
+                            },
+                        );
+                        ui.allocate_ui_with_layout(
+                            egui::vec2(370.0, 470.0),
+                            egui::Layout::top_down(egui::Align::LEFT),
+                            |ui| {
+                                status_panel(ui, "Bills to Pay", |ui| {
+                                    draw_bills_to_pay(ui, &self.bills_to_pay_rows());
+                                });
+                                status_panel(ui, "Account Balances", |ui| {
+                                    draw_account_balances(ui, &self.status_page());
+                                });
+                            },
+                        );
                     });
-                    if let Some(label) = open {
-                        self.pending_tile = Some(label);
-                    }
-                });
+                    ui.horizontal_top(|ui| {
+                        ui.allocate_ui_with_layout(
+                            egui::vec2(520.0, 200.0),
+                            egui::Layout::top_down(egui::Align::LEFT),
+                            |ui| {
+                                status_panel(ui, "Recently Used Banking Reports", |ui| {
+                                    for report in RECENT_BANKING_REPORTS {
+                                        ui.horizontal(|ui| {
+                                            ui.label(report);
+                                            ui.with_layout(
+                                                egui::Layout::right_to_left(egui::Align::Center),
+                                                |ui| {
+                                                    let _ = ui.small_button("Print");
+                                                    let _ = ui.small_button("View");
+                                                },
+                                            );
+                                        });
+                                    }
+                                    let _ = ui.link("View All Banking Reports");
+                                });
+                            },
+                        );
+                        ui.allocate_ui_with_layout(
+                            egui::vec2(290.0, 200.0),
+                            egui::Layout::top_down(egui::Align::LEFT),
+                            |ui| {
+                                status_panel(ui, "Online Banking", |ui| {
+                                    ui.label("Select an Account:");
+                                    ui.label("");
+                                    // Online services stay visible and switched off.
+                                    let _ = ui.add_enabled(
+                                        false,
+                                        egui::Button::new("Import Bank Statement"),
+                                    );
+                                });
+                            },
+                        );
+                    });
+                } else {
+                    status_panel(ui, &format!("{centre_name} Tasks"), |ui| {
+                        open = draw_hub_tiles(ui, self.centre);
+                    });
+                }
+                if let Some(label) = open {
+                    self.pending_tile = Some(label);
+                }
             }
         });
 
@@ -10786,6 +10839,36 @@ impl Shell {
         self.status.message = format!("Account List: {count} accounts");
     }
 
+    /// The bills still open, as the banking page prints them (p-119).
+    fn bills_to_pay_rows(&self) -> Vec<Vec<String>> {
+        let parties = self.db.parties().unwrap_or_default();
+        let mut rows = Vec::new();
+        for record in self.db.documents().unwrap_or_default() {
+            if record.kind != figtree_store::subledger::DocumentKind::Bill {
+                continue;
+            }
+            let outstanding = record.document.outstanding();
+            if outstanding <= figtree_core::money::Cents::ZERO {
+                continue;
+            }
+            let party = parties
+                .iter()
+                .find(|party| party.party.id == record.document.party);
+            let (code, name) = match party {
+                Some(party) => (self.party_code(party, true), party.party.name.clone()),
+                None => (String::new(), String::new()),
+            };
+            rows.push(vec![
+                code,
+                name,
+                hub_money(outstanding),
+                record.number.clone(),
+                record.document.due_date.us_short(),
+            ]);
+        }
+        rows
+    }
+
     /// The Customer List's rows: the code and name, then the contact and
     /// telephone the customer's own fields hold.
     fn customer_list_rows(&self) -> Vec<Vec<String>> {
@@ -14176,6 +14259,86 @@ fn status_panel_linked(
         body(ui);
     });
     ui.add_space(4.0);
+}
+
+/// The banking page's report list, read off capture p-119.
+pub const RECENT_BANKING_REPORTS: [&str; 5] = [
+    "Account Register",
+    "Bank Deposit Report",
+    "Account Reconciliation",
+    "Deposits in Transit",
+    "Outstanding Checks",
+];
+
+/// The task tiles of one navigation centre, and the tile that was pressed.
+fn draw_hub_tiles(ui: &mut egui::Ui, centre: usize) -> Option<String> {
+    let mut open = None;
+    ui.horizontal_wrapped(|ui| {
+        for tile in &hub_tiles(centre) {
+            if ui
+                .add(
+                    egui::Button::new(tile)
+                        .min_size(egui::vec2(112.0, 44.0))
+                        .fill(egui::Color32::from_rgb(0xEF, 0xED, 0xE1)),
+                )
+                .clicked()
+            {
+                open = Some(tile.clone());
+            }
+        }
+    });
+    open
+}
+
+/// The Bills to Pay panel of the banking page (capture p-119).
+fn draw_bills_to_pay(ui: &mut egui::Ui, rows: &[Vec<String>]) {
+    egui::Grid::new("bills-to-pay")
+        .num_columns(5)
+        .striped(true)
+        .show(ui, |ui| {
+            for heading in [
+                "Vendor ID",
+                "Vendor Name",
+                "Amount",
+                "Invoice No.",
+                "Due Date",
+            ] {
+                ui.strong(heading);
+            }
+            ui.end_row();
+            for row in rows {
+                for cell in row {
+                    ui.label(cell.clone());
+                }
+                ui.end_row();
+            }
+        });
+}
+
+/// The Account Balances panel the banking page repeats (capture p-119).
+fn draw_account_balances(ui: &mut egui::Ui, status: &status::BusinessStatus) {
+    egui::Grid::new("banking-balances")
+        .num_columns(3)
+        .striped(true)
+        .show(ui, |ui| {
+            for heading in ["Account Description", "Account ID", "Balance"] {
+                ui.strong(heading);
+            }
+            ui.end_row();
+            for row in &status.balances {
+                ui.label(&row.description);
+                ui.label(&row.account);
+                ui.monospace(hub_money(row.balance));
+                ui.end_row();
+            }
+        });
+    ui.horizontal(|ui| {
+        status_link(ui, "View Account List");
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            status_link(ui, "View Balance Sheet");
+        });
+    });
+    ui.horizontal(|ui| status_link(ui, "Reconcile Accounts and Import Bank Statements"));
 }
 
 /// Money as the page prints it: the reference's hub columns carry a dollar sign
