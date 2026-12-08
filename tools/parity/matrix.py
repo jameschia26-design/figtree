@@ -184,9 +184,33 @@ def apply_overrides(data):
     return data
 
 
+def annotate_unreachable(data):
+    """Say, on every extracted-only dialog row, why it has no behaviour check.
+
+    `spec/behaviour/reachability.json` records whether any captured menu, hub
+    tile or window opens each template. A row that no captured path reaches can
+    never be observed in the reference, so its note says so instead of leaving
+    the row unexplained.
+    """
+    path = os.path.join(SPEC, "behaviour", "reachability.json")
+    if not os.path.exists(path):
+        return data
+    reach = json.load(open(path))
+    for row in data:
+        if row[1] != "dialog" or row[5] != "spec" or row[6]:
+            continue
+        found = reach.get(f"{row[2]}:{row[3]}")
+        if found and not found.get("reachable"):
+            row[6] = (
+                "extracted layout only; "
+                + found.get("reason", "no captured path opens it")
+            )
+    return data
+
+
 def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    data = apply_overrides(list(rows()))
+    data = annotate_unreachable(apply_overrides(list(rows())))
     with open(OUT, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["id", "kind", "source", "ref", "name", "status", "notes"])

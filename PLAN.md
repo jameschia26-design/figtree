@@ -277,6 +277,18 @@ draws them. `Tasks > System > Post` and `Unpost` open the extracted posting
 template (pawlegacy.dll:244) and are `built`, not `gap`. Matrix: 2006 rows, 629
 built, 505 spec, 210 gap, 2 pass, and the VM screenshots below.
 
+**Extracted-only dialogs say why (2026-12-08, late):** all 505 remaining `spec`
+rows are dialog templates nothing in the reference build opens from a captured
+menu, hub tile or window — Quicken and Figtree Complete imports, subsidiary
+passwords, the trial-version notice, legacy payroll field setup and the like.
+`tools/parity/matrix.py` now writes that reason into each row from
+`spec/behaviour/reachability.json`, so the row is unexplained no longer. Only
+four of them are reached from a captured path (`Invoice #`, `Select a Report`);
+the rest cannot be observed in the reference, which is why the goal needs a
+narrower definition of done for them. A new test,
+`crates/figtree-app/tests/dialog_templates.rs`, proves every one of the 733
+templates is drawable and that exactly the same 18 resources are empty.
+
 **Capture rows are evidence, not targets (2026-12-08, late):** each VM screenshot
 was a row whose status `captured` made it look like unbuilt work, so 653 rows
 counted twice — once as the picture, once as the screen, dialog, menu, report or
