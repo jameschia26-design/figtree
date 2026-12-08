@@ -367,6 +367,11 @@ button with its caption underneath, which turned all radios into raised boxes
 drawn already selected, which a template does not record — both are drawn empty
 rather than guessed. That window is `built` from a template, never `pass`.
 
+A template window cannot join the caption inventory: its controls are painted,
+so nothing reaches the accessibility tree and every caption reads as missing.
+Tried, failed for that reason, and recorded — a painted dialog's captions are
+checked by `dialog_templates` against the template, not by the accesskit walk.
+
 The menu bar is checked twice: every leaf opens a window (`menu_wiring.rs`), and
 every accelerator the captures show is on its item (`every_captured_shortcut_is_shown`,
 against `spec/menus/shortcuts.json` — seven keys, the only ones the reference
