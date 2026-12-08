@@ -444,8 +444,7 @@ pub fn draw_pay_run(ui: &mut egui::Ui, form: &mut PayRunForm) {
                 }
             });
             ui.add_space(6.0);
-            ui.label("Pay to the");
-            ui.label("Order of:");
+            ui.label("Pay to the\nOrder of:");
         });
         egui::Frame::group(ui.style()).show(ui, |ui| {
             ui.vertical(|ui| {

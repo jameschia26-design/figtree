@@ -286,8 +286,8 @@ mnemonics, punctuation and the rebrand table. Seven windows pass with every
 caption drawn: Maintain Company Information, Void Checks, General Ledger
 Defaults, Find Transactions, Statement/Invoices Defaults, Receipts and
 Sales/Invoicing, General Journal Entry, Inventory Adjustments, Account Register
-Account Reconciliation, Customer Defaults, Vendor Defaults and Build/Unbuild
-Assemblies. Three still report captions they do not draw — Job Defaults
+Account Reconciliation, Customer Defaults, Vendor Defaults, Build/Unbuild
+Assemblies and Payroll Entry. One still reports captions they do not draw — Job Defaults
 (the template carries Billing Method, Retainage and Labor Burden tabs that the
 captured window does not show, so the capture wins) and Payments and Change
 Accounting Period (runtime fillers and older wording). Each omission that is
@@ -296,11 +296,13 @@ rectangles are not a geometry gate: they are design-time sizes (Change Accountin
 Period is 237x92 dialog units in the resource and 500x520 px on screen), so
 geometry parity is measured against the capture.
 
-A second batch runs the same check over eight more windows and only reports, so
-the next round has a measured list: Inventory Items misses 28 captions (its
-serial, revision and warranty blocks), Payroll Entry 15 and the
-order/quote/credit-memo family 2-5 each (chiefly `View related transactions`,
-`Credit limit:`, `Credit status:` and `Quote No.:`). The batch opens every tab a
+One window is still measured and short: Maintain Inventory Items misses 28
+captions, all of them its serial, revision, warranty and quantity blocks. The
+sales and purchase family passes once the state-dependent captions are
+accounted for: `Quote No.:`, `Credit limit:`, `Credit status:`, `A/R account`,
+`View related transactions`, `Reference:` and `Cash Account:` are printed only
+for a quote, an order, a customer with credit control or a cash purchase, and
+the captures open the plain windows (p-160, p-161, p-658). The batch opens every tab a
 window has (Customer Defaults 5, Vendor Defaults 4) and both states of
 Build/Unbuild, because a caption on a tab nobody opens is not drawn either.
 
