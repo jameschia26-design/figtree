@@ -1391,6 +1391,10 @@ impl Shell {
                 // grid and the totals beside it (capture p-211).
                 window = window.fixed_size(egui::vec2(800.0, 520.0));
             }
+            if matches!(&w.body, Body::ChangePeriod(_)) {
+                // The period list and its three boxes (capture p-58).
+                window = window.fixed_size(egui::vec2(620.0, 520.0));
+            }
             if matches!(&w.body, Body::SelectForPo(_)) {
                 // Three filter boxes and their button column (p-323).
                 window = window.fixed_size(egui::vec2(680.0, 440.0));

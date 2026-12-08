@@ -89,42 +89,60 @@ impl ChangePeriodWindow {
 }
 
 pub fn draw_change_period(ui: &mut egui::Ui, window: &mut ChangePeriodWindow) {
-    ui.label(TEXT);
-    ui.horizontal(|ui| {
-        ui.vertical(|ui| {
-            ui.label("Open Accounting Periods:");
-            egui::ScrollArea::vertical()
-                .max_height(180.0)
-                .show(ui, |ui| {
-                    for (index, period) in window.periods.iter().enumerate() {
-                        if ui
-                            .selectable_label(window.selected == index, period_line(*period))
-                            .clicked()
-                        {
-                            window.selected = index;
-                        }
-                    }
-                });
-        });
-        ui.vertical(|ui| {
-            ui.label("Current Accounting Period:");
-            ui.label(current_line(window.current));
-            ui.separator();
-            ui.label("Open Fiscal Years:");
-            for year in &window.fiscal_years {
-                ui.label(fiscal_year_line(*year));
-            }
-            ui.separator();
-            ui.label("Open Payroll Tax Years:");
-            for year in &window.fiscal_years {
-                ui.label(fiscal_year_line(*year));
-            }
-        });
-    });
+    // Cancel, OK and Help head the dialog, then the paragraph and the period
+    // list with its three boxes beside it (capture p-58).
     ui.horizontal(|ui| {
         let _ = ui.button("Cancel");
         let _ = ui.button("OK");
         let _ = ui.button("Help");
+    });
+    ui.label(TEXT);
+    ui.horizontal_top(|ui| {
+        ui.vertical(|ui| {
+            ui.label("Open Accounting Periods:");
+            egui::Frame::group(ui.style()).show(ui, |ui| {
+                ui.vertical(|ui| {
+                    egui::ScrollArea::vertical()
+                        .id_salt("open-periods")
+                        .max_height(300.0)
+                        .show(ui, |ui| {
+                            for (index, period) in window.periods.iter().enumerate() {
+                                if ui
+                                    .selectable_label(
+                                        window.selected == index,
+                                        period_line(*period),
+                                    )
+                                    .clicked()
+                                {
+                                    window.selected = index;
+                                }
+                            }
+                        });
+                });
+            });
+        });
+        ui.vertical(|ui| {
+            ui.label("Current Accounting Period:");
+            ui.group(|ui| ui.label(current_line(window.current)));
+            ui.add_space(10.0);
+            ui.label("Open Fiscal Years:");
+            ui.group(|ui| {
+                ui.vertical(|ui| {
+                    for year in &window.fiscal_years {
+                        ui.label(fiscal_year_line(*year));
+                    }
+                });
+            });
+            ui.add_space(10.0);
+            ui.label("Open Payroll Tax Years:");
+            ui.group(|ui| {
+                ui.vertical(|ui| {
+                    for year in &window.fiscal_years {
+                        ui.label(fiscal_year_line(*year));
+                    }
+                });
+            });
+        });
     });
 }
 
