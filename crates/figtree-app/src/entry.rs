@@ -475,15 +475,13 @@ pub fn draw_entry(ui: &mut egui::Ui, state: &mut EntryState) {
             });
         });
 
+        // The template carries a static "Out of Balance:" and its value, so the
+        // label is always drawn; a balanced draft reads 0.00 (pawlegacy.dll:138).
         let out = state.draft.out_of_balance();
-        if out.is_zero() {
-            ui.colored_label(egui::Color32::from_rgb(0x2c, 0x46, 0x32), "Totals agree");
-        } else {
-            ui.colored_label(
-                egui::Color32::from_rgb(0x80, 0x20, 0x20),
-                format!("Out of balance: {}", out.display()),
-            );
-        }
+        ui.horizontal(|ui| {
+            ui.label("Out of Balance:");
+            ui.monospace(out.display());
+        });
         if let Some(error) = &state.error {
             ui.colored_label(egui::Color32::from_rgb(0x80, 0x20, 0x20), error);
         }

@@ -238,7 +238,7 @@ pub fn draw_adjust(ui: &mut egui::Ui, form: &mut AdjustForm) {
         let _ = ui.small_button("..");
     });
     ui.horizontal(|ui| {
-        ui.label("G/L source acct:");
+        ui.label("GL source acct:");
         ui.add(egui::TextEdit::singleline(&mut form.gl_source).desired_width(140.0));
         let _ = ui.small_button("..");
         ui.label("(Account from which adjustment is taken)");

@@ -159,6 +159,20 @@ fn ignored(id: &str, caption: &str) -> Option<&'static str> {
             "change the accounting period at the beginning of each new period",
         ) => "the template's older wording; capture p-58 words the window differently",
         ("pawlegacy.dll:420", "radioblocker") => "an internal control with no caption",
+        ("pawlegacy.dll:228", _) if key(caption).starts_with("statement ending balance") => {
+            "the template prints the whole reconciliation formula as one static; the window \
+             draws its five rows separately, as capture p-207 does"
+        }
+        ("pawlegacy.dll:228", "delete")
+        | ("pawlegacy.dll:228", "manual match")
+        | ("pawlegacy.dll:228", "create new") => {
+            "row buttons the template carries but capture p-207 does not show, whose toolbar \
+             reads Cancel, Range, Find, Row, Banking, Import, Detail, Adjust, Reports"
+        }
+        ("pawlegacy.dll:228", "checkboxunchecked") | ("pawlegacy.dll:228", "newbankrecord") => {
+            "internal control names with no caption"
+        }
+        ("pawlegacy.dll:859", "xxx") => "a runtime date and amount placeholder",
         ("pawlegacy.dll:420", _) if key(caption).starts_with("balances at least") => {
             "the template's caption and its dollar sign; the window prints them as two pieces"
         }
@@ -236,7 +250,7 @@ fn report(id: &str, placed: &Placed) -> Result<(), String> {
 
 /// Windows whose template captions are all drawn today, so the check can fail
 /// the build if one goes missing.
-const VERIFIED: [(&str, &str); 7] = [
+const VERIFIED: [(&str, &str); 11] = [
     ("Company Information", "pawlegacy.dll:80"),
     ("Void Checks", "pawlegacy.dll:147"),
     ("General Ledger Defaults", "pawlegacy.dll:153"),
@@ -244,11 +258,31 @@ const VERIFIED: [(&str, &str); 7] = [
     ("Statement/Invoices Defaults", "pawlegacy.dll:420"),
     ("Receipts", "pawlegacy.dll:140"),
     ("Sales/Invoicing", "pawlegacy.dll:142"),
+    ("General Journal Entry", "pawlegacy.dll:138"),
+    ("Inventory Adjustments", "pawlegacy.dll:145"),
+    ("Account Register", "pawlegacy.dll:859"),
+    ("Account Reconciliation", "pawlegacy.dll:228"),
 ];
 
 /// Windows where the template names captions Figtree does not draw yet. The
 /// check still runs and prints them, so the list cannot rot silently, but it
 /// does not fail the build while those windows are being rebuilt.
+/// A wider batch, checked and reported but not yet enforced: these windows have
+/// not been through the caption pass, so the run prints what each one misses.
+const BATCH: [(&str, &str); 11] = [
+    ("Customer Defaults", "pawlegacy.dll:417"),
+    ("Vendor Defaults", "pawlegacy.dll:416"),
+    ("Assemblies", "pawlegacy.dll:863"),
+    ("Inventory Items", "pawlegacy.dll:176"),
+    ("Payroll Entry", "pawlegacy.dll:143"),
+    ("Quotes", "pawlegacy.dll:150"),
+    ("Sales Orders", "pawlegacy.dll:149"),
+    ("Purchase Orders", "pawlegacy.dll:148"),
+    ("Proposals", "pawlegacy.dll:162"),
+    ("Credit Memos", "pawlegacy.dll:160"),
+    ("Purchases/Receive Inventory", "pawlegacy.dll:141"),
+];
+
 const PENDING: [(&str, &str); 3] = [
     ("Job Defaults", "pawlegacy.dll:419"),
     ("Payments", "pawlegacy.dll:139"),
@@ -284,6 +318,20 @@ fn dump_sales_invoice_labels() {
     let placed = captions_of("Sales Invoice");
     for (label, _) in &placed {
         eprintln!("LBL {label}");
+    }
+}
+
+#[test]
+fn the_wide_batch_reports_its_missing_captions() {
+    for (screen, id) in BATCH {
+        let placed = captions_of(screen);
+        if placed.is_empty() {
+            eprintln!("{screen} ({id}): nothing drawn");
+            continue;
+        }
+        if let Err(missing) = report(id, &placed) {
+            eprintln!("{screen} ({id}): {missing}");
+        }
     }
 }
 
