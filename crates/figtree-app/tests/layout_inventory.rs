@@ -234,6 +234,13 @@ fn ignored(id: &str, caption: &str) -> Option<&'static str> {
             "the template's own sample entry in the preview list"
         }
         ("pawlegacy.dll:400", "invoice due") => "the preview list's own heading",
+        ("pawlegacy.dll:2437", _) if caption.starts_with("Now archiving") => {
+            "a progress line the window prints while it works"
+        }
+        ("pawlegacy.dll:2439", _) => "the archive list draws its own headings instead",
+        ("pawlegacy.dll:254", _) => {
+            "the retained earnings prompt appears only when a chart of accounts was not copied"
+        }
         ("pawlegacy.dll:202", "hours assigned to jobs")
         | ("pawlegacy.dll:202", "hours not assigned to jobs") => {
             "older statics the captured window replaces with Total Assigned and Salary Not \
@@ -326,7 +333,7 @@ fn report(id: &str, placed: &Placed) -> Result<(), String> {
 
 /// Windows whose template captions are all drawn today, so the check can fail
 /// the build if one goes missing.
-const VERIFIED: [(&str, &str); 33] = [
+const VERIFIED: [(&str, &str); 40] = [
     ("Company Information", "pawlegacy.dll:80"),
     ("Void Checks", "pawlegacy.dll:147"),
     ("General Ledger Defaults", "pawlegacy.dll:153"),
@@ -360,6 +367,13 @@ const VERIFIED: [(&str, &str); 33] = [
     ("Report Groups", "pawlegacy.dll:155"),
     ("Labor Distribution to Jobs", "pawlegacy.dll:202"),
     ("Select a Cash Account", "pawlegacy.dll:191"),
+    ("Back Up", "pawlegacy.dll:2438"),
+    ("Archive Company", "pawlegacy.dll:2437"),
+    ("Open Archived Company", "pawlegacy.dll:2439"),
+    ("Retained Earnings", "pawlegacy.dll:254"),
+    ("Select Import/Export", "pawlegacy.dll:428"),
+    ("Change System Date", "pawlegacy.dll:110"),
+    ("Select for Payment - Filter Selection", "pawlegacy.dll:409"),
 ];
 
 /// How many tabs a window has; every tab is opened in turn, because a caption
@@ -387,6 +401,13 @@ fn captions_of(screen: &str) -> Placed {
         "Create Event" => shell.open_event("12/8/26", false),
         "Ship To Address" => shell.open_ship_to_for_test(),
         "Select a Cash Account" => shell.open_screen_for_test("Receipts"),
+        "Select for Payment - Filter Selection" => {
+            shell.open_screen_for_test("Select for Payment");
+            let mut both = drawn(&mut shell);
+            shell.set_payment_filter_invoice_date_for_test(true);
+            both.extend(drawn(&mut shell));
+            return both;
+        }
         "Report Groups" => shell.open_report_groups_for_test(),
         "Labor Distribution to Jobs" => {
             shell.save_payroll_defaults_for_test();
@@ -403,9 +424,13 @@ fn captions_of(screen: &str) -> Placed {
             return both;
         }
         "Select for Payment" => {
+            // The filter is drawn first and the bill list opens once it is
+            // accepted, so both states are read (pawlegacy.dll 409 and 410).
             shell.open_screen_for_test(screen);
-            // The bill list opens once the filter is accepted.
+            let mut both = drawn(&mut shell);
             let _ = shell.select_for_payment_for_test();
+            both.extend(drawn(&mut shell));
+            return both;
         }
         _ => shell.open_screen_for_test(screen),
     }
@@ -461,6 +486,41 @@ fn the_memorized_template_windows_draw_their_captions() {
         assert!(!placed.is_empty(), "{leaf}: nothing drawn");
         if let Err(missing) = report(id, &placed) {
             panic!("{leaf} ({id}): {missing}");
+        }
+    }
+}
+
+#[test]
+#[ignore]
+fn dump_which_screens_are_wired() {
+    for screen in [
+        "Back Up",
+        "Maintain Global Options",
+        "Change System Date",
+        "Retained Earnings",
+        "Select Import/Export",
+        "Archive Company",
+        "Open Archived Company",
+        "Select a Report",
+        "Post",
+        "Find",
+        "Figtree",
+        "Open",
+    ] {
+        let placed = captions_of(screen);
+        let wired = !placed
+            .iter()
+            .any(|(label, _)| label.contains("is not wired to a window yet"));
+        eprintln!("WIRED {screen}: {wired}");
+    }
+}
+
+#[test]
+#[ignore]
+fn dump_backup_labels() {
+    for (label, _) in captions_of("Back Up Company") {
+        if label.to_lowercase().contains("back") || label.to_lowercase().contains("local") {
+            eprintln!("BK {label:?}");
         }
     }
 }

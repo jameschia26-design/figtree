@@ -49,6 +49,9 @@ pub struct PaymentFilter {
     pub vendor_to: String,
     pub type_mask: String,
     pub always_take_discounts: bool,
+    /// True when the company ages its invoices by invoice date, which changes
+    /// the wording of the days line (pawlegacy.dll:409).
+    pub by_invoice_date: bool,
 }
 
 impl Default for PaymentFilter {
@@ -72,6 +75,7 @@ impl PaymentFilter {
             vendor_to: String::new(),
             type_mask: String::new(),
             always_take_discounts: false,
+            by_invoice_date: false,
         }
     }
 
@@ -204,7 +208,13 @@ pub fn draw_filter(ui: &mut egui::Ui, form: &mut PaymentFilter) {
         ui.horizontal(|ui| {
             ui.radio_value(&mut form.all_invoices, false, "Only Invoices");
             ui.text_edit_singleline(&mut form.days_past_due);
-            ui.label("days past Due Date");
+            // The template carries both statics on one line and the window
+            // prints the one that matches how the company ages its invoices.
+            ui.label(if form.by_invoice_date {
+                "days past Inv. Date"
+            } else {
+                "days past Due Date"
+            });
         });
         ui.horizontal(|ui| {
             ui.label("with balances over:");

@@ -11296,6 +11296,17 @@ impl Shell {
         }
     }
 
+    /// Switches the payment filter's days line to its invoice-date wording,
+    /// for tests: the reference prints one of the two statics
+    /// (pawlegacy.dll:409).
+    pub fn set_payment_filter_invoice_date_for_test(&mut self, by_invoice_date: bool) {
+        for window in &mut self.windows {
+            if let Body::SelectForPayment(filter) = &mut window.body {
+                filter.filter.by_invoice_date = by_invoice_date;
+            }
+        }
+    }
+
     /// Opens the Report Groups editor, which the Reports window's Group button
     /// reaches (pawlegacy.dll:155).
     pub fn open_report_groups_for_test(&mut self) {
