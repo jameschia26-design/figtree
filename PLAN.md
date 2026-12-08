@@ -277,6 +277,15 @@ draws them. `Tasks > System > Post` and `Unpost` open the extracted posting
 template (pawlegacy.dll:244) and are `built`, not `gap`. Matrix: 2006 rows, 629
 built, 505 spec, 210 gap, 2 pass, and the VM screenshots below.
 
+**Measuring a window against its capture:** the frame width and height can be
+read by hand off a capture and off our render, and five windows were checked that
+way earlier (void checks, company information, job defaults, GL defaults, change
+period). Reading them automatically was attempted and abandoned: the captures
+hold the main window, its livery and the dialog, so a colour-run detector picks
+the wrong band on most shots and reports widths of 800 or 1024 that are clearly
+the window behind. Until a detector can be trusted, geometry is measured by hand
+and quoted with the capture it came from.
+
 **Caption inventory gate (2026-12-08, late):** a window is only as complete as
 the captions its install-CD template names, so
 `crates/figtree-app/tests/layout_inventory.rs` opens a window, reads every label
