@@ -1313,6 +1313,7 @@ impl Shell {
                 let banking = self.centre == 5;
                 let vendors = self.centre == 2;
                 let inventory = self.centre == 3;
+                let payroll = self.centre == 4;
                 let mut open: Option<String> = None;
                 if banking {
                     // The banking page keeps its tasks on the left and its
@@ -1501,6 +1502,86 @@ impl Shell {
                                     ui.horizontal(|ui| {
                                         let _ = ui.link("3rd Party Add-on Solutions");
                                         let _ = ui.link("Training");
+                                    });
+                                });
+                            },
+                        );
+                    });
+                } else if payroll {
+                    // The payroll page keeps its employees, its 1099 vendors
+                    // and its reports beside the tasks (capture p-118).
+                    ui.horizontal_top(|ui| {
+                        ui.allocate_ui_with_layout(
+                            egui::vec2(440.0, 460.0),
+                            egui::Layout::top_down(egui::Align::LEFT),
+                            |ui| {
+                                status_panel(ui, &format!("{centre_name} Tasks"), |ui| {
+                                    open = draw_hub_tiles(ui, self.centre);
+                                });
+                            },
+                        );
+                        ui.allocate_ui_with_layout(
+                            egui::vec2(370.0, 460.0),
+                            egui::Layout::top_down(egui::Align::LEFT),
+                            |ui| {
+                                status_panel(ui, "Employees", |ui| {
+                                    draw_employees(ui, &self.employee_list_rows());
+                                    let _ = ui.link("View Detailed List");
+                                });
+                                status_panel(ui, "1099 Vendors", |ui| {
+                                    egui::Grid::new("hub-1099")
+                                        .num_columns(4)
+                                        .striped(true)
+                                        .show(ui, |ui| {
+                                            for heading in [
+                                                "1099 Vendor ID",
+                                                "1099 Vendor Name",
+                                                "Telephone 1",
+                                                "Last Payment Amt",
+                                            ] {
+                                                ui.strong(heading);
+                                            }
+                                            ui.end_row();
+                                        });
+                                    // Nothing marks a vendor as a 1099 vendor yet,
+                                    // so the grid keeps its headings and no rows.
+                                    let _ = ui.link("View Detailed List");
+                                });
+                            },
+                        );
+                    });
+                    ui.horizontal_top(|ui| {
+                        ui.allocate_ui_with_layout(
+                            egui::vec2(440.0, 200.0),
+                            egui::Layout::top_down(egui::Align::LEFT),
+                            |ui| {
+                                status_panel(ui, "Recently Used Employee Reports", |ui| {
+                                    for report in RECENT_EMPLOYEE_REPORTS {
+                                        ui.horizontal(|ui| {
+                                            ui.label(report);
+                                            ui.with_layout(
+                                                egui::Layout::right_to_left(egui::Align::Center),
+                                                |ui| {
+                                                    let _ = ui.small_button("Print");
+                                                    let _ = ui.small_button("View");
+                                                },
+                                            );
+                                        });
+                                    }
+                                    let _ = ui.link("View All Employees & Payroll Reports");
+                                });
+                            },
+                        );
+                        ui.allocate_ui_with_layout(
+                            egui::vec2(370.0, 200.0),
+                            egui::Layout::top_down(egui::Align::LEFT),
+                            |ui| {
+                                status_panel(ui, "Figtree Solutions", |ui| {
+                                    let _ = ui.link("Full-Service Payroll");
+                                    let _ = ui.link("In-House Payroll");
+                                    ui.horizontal(|ui| {
+                                        let _ = ui.link("Checks & Forms");
+                                        let _ = ui.link("Product Feedback");
                                     });
                                 });
                             },
@@ -10969,6 +11050,26 @@ impl Shell {
         self.status.message = format!("Account List: {count} accounts");
     }
 
+    /// The employee rows of the payroll page (capture p-118).
+    fn employee_list_rows(&self) -> Vec<Vec<String>> {
+        self.db
+            .employees()
+            .unwrap_or_default()
+            .into_iter()
+            .map(|employee| {
+                vec![
+                    employee.code,
+                    employee.name,
+                    // First name, home phone and pay method are not stored
+                    // separately; those cells stay blank.
+                    String::new(),
+                    String::new(),
+                    String::new(),
+                ]
+            })
+            .collect()
+    }
+
     /// The item rows of the inventory page (capture p-122).
     fn inventory_rows(&self) -> Vec<Vec<String>> {
         self.db
@@ -14428,6 +14529,42 @@ fn status_panel_linked(
         body(ui);
     });
     ui.add_space(4.0);
+}
+
+/// The payroll page's report list, read off capture p-118.
+pub const RECENT_EMPLOYEE_REPORTS: [&str; 5] = [
+    "Payroll Register",
+    "Payroll Check Register",
+    "Tax Liability Report",
+    "Current Earnings Report",
+    "Payroll Journal",
+];
+
+/// The payroll page's employee list (capture p-118). The reference splits a
+/// name into Last and First; an employee here keeps one name, which is printed
+/// in the Last Name column and declared rather than split by guesswork.
+fn draw_employees(ui: &mut egui::Ui, rows: &[Vec<String>]) {
+    egui::Grid::new("hub-employees")
+        .num_columns(5)
+        .striped(true)
+        .show(ui, |ui| {
+            for heading in [
+                "Employee ID",
+                "Last Name",
+                "First Name",
+                "Home Phone",
+                "Pay Method",
+            ] {
+                ui.strong(heading);
+            }
+            ui.end_row();
+            for row in rows {
+                for cell in row {
+                    ui.label(cell.clone());
+                }
+                ui.end_row();
+            }
+        });
 }
 
 /// The inventory page's report list, read off capture p-122.
