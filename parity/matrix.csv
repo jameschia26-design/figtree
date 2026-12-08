@@ -61,7 +61,7 @@ dlg:pawlegacy.dll:161,dialog,pawlegacy.dll,161,Vendor Credit Memos,built,crates/
 dlg:pawlegacy.dll:162,dialog,pawlegacy.dll,162,Proposals,built,crates/figtree-app/src/orders.rs (capture p-212)
 dlg:pawlegacy.dll:176,dialog,pawlegacy.dll,176,Maintain Inventory Items,built,crates/figtree-app/src/inventory_item.rs from capture p-167
 dlg:pawlegacy.dll:179,dialog,pawlegacy.dll,179,Purchase Order Transactions Found,spec,"220x155, 5 controls"
-dlg:pawlegacy.dll:180,dialog,pawlegacy.dll,180,Report Styles,built,"crates/figtree-app/src/report_styles.rs from capture p-272; the eight sections and their fonts with the show ticks, kept as a company setting"
+dlg:pawlegacy.dll:180,dialog,pawlegacy.dll,180,Report Styles,built,"captures p-655 and p-656: Maintain your report styles with General and Style Defaults tabs, the Close/Save/Delete/New/Help toolbar with Group greyed, the style box set to <Standard> Professional, the eight sections with the fonts they print and their Show ticks, and the nine report areas each defaulting to <Standard> Professional. The nine areas and their order match p-370. Built in crates/figtree-app/src/report_styles.rs"
 dlg:pawlegacy.dll:188,dialog,pawlegacy.dll,188,About to Print Checks,spec,"175x44, 6 controls"
 dlg:pawlegacy.dll:191,dialog,pawlegacy.dll,191,Select a Cash Account,built,crates/figtree-app/src/settlement.rs
 dlg:pawlegacy.dll:193,dialog,pawlegacy.dll,193,Maintain Global Options,built,crates/figtree-app/src/global_options.rs from captures p-291 to p-294
@@ -413,7 +413,7 @@ dlg:sppeachw.dll:161,dialog,sppeachw.dll,161,Vendor Credit Memos,built,crates/fi
 dlg:sppeachw.dll:162,dialog,sppeachw.dll,162,Proposals,built,crates/figtree-app/src/orders.rs (capture p-212)
 dlg:sppeachw.dll:176,dialog,sppeachw.dll,176,Maintain Inventory Items,built,crates/figtree-app/src/inventory_item.rs from capture p-167
 dlg:sppeachw.dll:179,dialog,sppeachw.dll,179,Purchase Order Transactions Found,spec,"220x155, 5 controls"
-dlg:sppeachw.dll:180,dialog,sppeachw.dll,180,Report Styles,built,"crates/figtree-app/src/report_styles.rs from capture p-272; the eight sections and their fonts with the show ticks, kept as a company setting"
+dlg:sppeachw.dll:180,dialog,sppeachw.dll,180,Report Styles,built,"captures p-655 and p-656: Maintain your report styles with General and Style Defaults tabs, the Close/Save/Delete/New/Help toolbar with Group greyed, the style box set to <Standard> Professional, the eight sections with the fonts they print and their Show ticks, and the nine report areas each defaulting to <Standard> Professional. The nine areas and their order match p-370. Built in crates/figtree-app/src/report_styles.rs"
 dlg:sppeachw.dll:188,dialog,sppeachw.dll,188,About to Print Checks,built,crates/figtree-app/src/select_for_po.rs; the filter from p-323 and the list from p-324
 dlg:sppeachw.dll:191,dialog,sppeachw.dll,191,Select a Cash Account,built,crates/figtree-app/src/void_checks.rs from capture p-321
 dlg:sppeachw.dll:193,dialog,sppeachw.dll,193,Maintain Global Options,built,crates/figtree-app/src/global_options.rs from captures p-291 to p-294
@@ -1655,9 +1655,9 @@ cap:p-365-open-archived-company.png,capture,vm,p-365-open-archived-company.png,o
 cap:p-366-restore-archive.png,capture,vm,p-366-restore-archive.png,restore archive,captured,"built: File > Restore Archive opens the backup picker, crates/figtree-app/src/lib.rs"
 cap:p-367-keep-company-open.png,capture,vm,p-367-keep-company-open.png,keep company open,captured,"built: the keep-open question, crates/figtree-app/src/notice.rs + lib.rs"
 cap:p-368-report-groups.png,capture,vm,p-368-report-groups.png,report groups,captured,"built: the Report Groups category view and the selector toolbars, crates/figtree-app/src/selector.rs"
-cap:p-369-report-styles.png,capture,vm,p-369-report-styles.png,report styles,captured,"built: Report Styles toolbar, hidden print date and Filter Setting wording, crates/figtree-app/src/report_styles.rs"
+cap:p-369-report-styles.png,capture,vm,p-369-report-styles.png,report styles,captured,"captures p-655 and p-656: Maintain your report styles with General and Style Defaults tabs, the Close/Save/Delete/New/Help toolbar with Group greyed, the style box set to <Standard> Professional, the eight sections with the fonts they print and their Show ticks, and the nine report areas each defaulting to <Standard> Professional. The nine areas and their order match p-370. Built in crates/figtree-app/src/report_styles.rs"
 cap:p-37-payroll-setup-required.png,capture,vm,p-37-payroll-setup-required.png,payroll setup required,captured,
-cap:p-370-report-style-defaults.png,capture,vm,p-370-report-style-defaults.png,report style defaults,captured,"built: the Style Defaults tab, crates/figtree-app/src/report_styles.rs"
+cap:p-370-report-style-defaults.png,capture,vm,p-370-report-style-defaults.png,report style defaults,captured,"captures p-655 and p-656: Maintain your report styles with General and Style Defaults tabs, the Close/Save/Delete/New/Help toolbar with Group greyed, the style box set to <Standard> Professional, the eight sections with the fonts they print and their Show ticks, and the nine report areas each defaulting to <Standard> Professional. The nine areas and their order match p-370. Built in crates/figtree-app/src/report_styles.rs"
 cap:p-371-daily-register.png,capture,vm,p-371-daily-register.png,daily register,captured,"built: Daily Register window, crates/figtree-app/src/daily_register.rs"
 cap:p-372-internal-accounting-review.png,capture,vm,p-372-internal-accounting-review.png,internal accounting review,captured,"built: Internal Accounting Review layout, draw_internal_review in crates/figtree-app/src/lib.rs"
 cap:p-373-select-report-time-expense.png,capture,vm,p-373-select-report-time-expense.png,select report time expense,captured,"built: the report list's description column, crates/figtree-app/src/selector.rs"
@@ -1967,6 +1967,8 @@ cap:p-651-general-ledger-fonts-tab.png,capture,vm,p-651-general-ledger-fonts-tab
 cap:p-652-page-setup-general-ledger.png,capture,vm,p-652-page-setup-general-ledger.png,page setup general ledger,built,"the General Ledger report's Page Setup: preview, Paper group with Letter and Default bin, Orientation's Portrait selected, Margins in inches with left 0.733 and right 0.483 editable and top/bottom 0.25 greyed, and OK/Cancel/Printer. Built in crates/figtree-app/src/page_setup.rs, opened from Modify Report's third Other Options link; margins are kept in thousandths of an inch, never a float"
 cap:p-653-print-dialog-general-ledger.png,capture,vm,p-653-print-dialog-general-ledger.png,print dialog general ledger,gap,"the Print button on a displayed report opens the Windows common Print dialog (printer name, status, type, port, print range, copies). It is the operating system's dialog, not a Figtree window, so it is declared out of scope like the other Windows common dialogs rather than redrawn"
 cap:p-654-copy-reports-financial-statements-letter-templates.png,capture,vm,p-654-copy-reports-financial-statements-letter-templates.png,copy reports financial statements letter templates,captured,
+cap:p-655-report-styles.png,capture,vm,p-655-report-styles.png,report styles,captured,
+cap:p-656-report-styles-style-defaults.png,capture,vm,p-656-report-styles-style-defaults.png,report styles style defaults,captured,
 cap:p-66-payroll-wizard-options.png,capture,vm,p-66-payroll-wizard-options.png,payroll wizard options,captured,
 cap:p-67-payroll-wizard-inhouse-options.png,capture,vm,p-67-payroll-wizard-inhouse-options.png,payroll wizard inhouse options,captured,
 cap:p-68-payroll-wizard-other-options.png,capture,vm,p-68-payroll-wizard-other-options.png,payroll wizard other options,captured,

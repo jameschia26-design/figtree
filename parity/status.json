@@ -88,11 +88,11 @@
   "status": "captured"
  },
  "cap:p-369-report-styles.png": {
-  "notes": "built: Report Styles toolbar, hidden print date and Filter Setting wording, crates/figtree-app/src/report_styles.rs",
+  "notes": "captures p-655 and p-656: Maintain your report styles with General and Style Defaults tabs, the Close/Save/Delete/New/Help toolbar with Group greyed, the style box set to <Standard> Professional, the eight sections with the fonts they print and their Show ticks, and the nine report areas each defaulting to <Standard> Professional. The nine areas and their order match p-370. Built in crates/figtree-app/src/report_styles.rs",
   "status": "captured"
  },
  "cap:p-370-report-style-defaults.png": {
-  "notes": "built: the Style Defaults tab, crates/figtree-app/src/report_styles.rs",
+  "notes": "captures p-655 and p-656: Maintain your report styles with General and Style Defaults tabs, the Close/Save/Delete/New/Help toolbar with Group greyed, the style box set to <Standard> Professional, the eight sections with the fonts they print and their Show ticks, and the nine report areas each defaulting to <Standard> Professional. The nine areas and their order match p-370. Built in crates/figtree-app/src/report_styles.rs",
   "status": "captured"
  },
  "cap:p-371-daily-register.png": {
@@ -424,7 +424,7 @@
   "status": "built"
  },
  "dlg:pawlegacy.dll:180": {
-  "notes": "crates/figtree-app/src/report_styles.rs from capture p-272; the eight sections and their fonts with the show ticks, kept as a company setting",
+  "notes": "captures p-655 and p-656: Maintain your report styles with General and Style Defaults tabs, the Close/Save/Delete/New/Help toolbar with Group greyed, the style box set to <Standard> Professional, the eight sections with the fonts they print and their Show ticks, and the nine report areas each defaulting to <Standard> Professional. The nine areas and their order match p-370. Built in crates/figtree-app/src/report_styles.rs",
   "status": "built"
  },
  "dlg:pawlegacy.dll:191": {
@@ -848,7 +848,7 @@
   "status": "built"
  },
  "dlg:sppeachw.dll:180": {
-  "notes": "crates/figtree-app/src/report_styles.rs from capture p-272; the eight sections and their fonts with the show ticks, kept as a company setting",
+  "notes": "captures p-655 and p-656: Maintain your report styles with General and Style Defaults tabs, the Close/Save/Delete/New/Help toolbar with Group greyed, the style box set to <Standard> Professional, the eight sections with the fonts they print and their Show ticks, and the nine report areas each defaulting to <Standard> Professional. The nine areas and their order match p-370. Built in crates/figtree-app/src/report_styles.rs",
   "status": "built"
  },
  "dlg:sppeachw.dll:186": {
