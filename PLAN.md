@@ -418,6 +418,14 @@ fixture's chart capture (p-248: 1010 Cash on Hand = Cash, 1100 = Accounts
 Receivable, 1200 = Inventory, 2000 = Accounts Payable, 3910 = Equity-Retained
 Earnings, 4000 = Income, and so on), which is what a decode must reproduce.
 
-Next step for this phase: decode the record's variable-length part against the DDF
-field list so offsets are known, then check the resulting AccountType codes against
-p-248. Importing accounts before that would guess each account's type.
+A length-fingerprint probe (tag numbers and lengths only, no values) shows the
+records do not follow the CD's DDF layout at all: the chart's fields arrive under
+tags 5, 6, 11 and 12 with lengths ranging from 1 to 103, where the DDF describes a
+2228-byte fixed record whose AccountType is a 2-byte integer at offset 16. So this
+backup's chart is packed some other way and cannot be read by offset.
+
+Next step for this phase: learn that packing from synthetic ground truth inside the
+VM — make a company in the clone whose chart is known, back it up there, and decode
+against the known numbers and types from p-248 and the company's own screens. The
+synthetic `.ptb` cannot leave the clone, so this work happens in the VM. Importing
+accounts before that would guess each account's type.
