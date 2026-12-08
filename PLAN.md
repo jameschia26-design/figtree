@@ -277,6 +277,21 @@ draws them. `Tasks > System > Post` and `Unpost` open the extracted posting
 template (pawlegacy.dll:244) and are `built`, not `gap`. Matrix: 2006 rows, 629
 built, 660 captured, 505 spec, 210 gap, 2 pass.
 
+**Dialog layouts (2026-12-08, late):** these dialogs now follow their capture's
+boxes and button columns: Maintain Company Information (p-259, two field columns
+and Cancel/OK/Help down the left), Terms Information (p-636, stacked buttons
+beside four right-aligned rows), Void Existing Checks (p-321, list filling the
+body, Void/Close/Help at the foot), Job Defaults (p-287), General Ledger
+Defaults (p-277, tabs over the rounding-account box), Statement/Invoices
+Defaults (p-288, nested option boxes with the balance choices as dropdowns),
+Change Accounting Period (p-58, framed period list beside three boxes), Select
+for Purchase Orders (p-323, Item Class beside Item ID and three columns of
+rules), Find Transactions (p-261, the capture's seven filter rows), and the
+expense and time tickets (p-296/p-298, boxes two across with the invoice
+description inside Item Details). Renders: 91 screens. A box inside a
+`horizontal_top` needs its own `ui.vertical` or its rows run sideways; that trap
+bit Job Defaults, General Ledger Defaults and the party Address Defaults box.
+
 **Form tabs (2026-12-08, later):** every customer and vendor tab now has its own
 render (General, Contacts, Addresses, History, Sales Info, Payment & Credit;
 vendor General, Addresses, History, Purchase Info), 76 screens in all. The

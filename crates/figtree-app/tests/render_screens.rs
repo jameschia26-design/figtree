@@ -5,7 +5,7 @@
 //! Every screen named here has a capture; the images land in out/screens/.
 use figtree_app::Shell;
 
-const SCREENS: [(&str, &str); 73] = [
+const SCREENS: [(&str, &str); 76] = [
     ("Select a Report or Form", "reports"),
     ("Select Import/Export", "import-export"),
     ("Automatic Backup", "auto-backup"),
@@ -53,6 +53,9 @@ const SCREENS: [(&str, &str); 73] = [
     ("Select for Purchase Orders", "select-for-purchase-orders"),
     ("Change Accounting Period", "change-accounting-period"),
     ("Statement/Invoices Defaults", "statement-defaults"),
+    ("Internal Accounting Review", "internal-accounting-review"),
+    ("Purge Wizard", "purge-wizard"),
+    ("Year-End Wizard", "year-end-wizard"),
     ("Customers/Prospects", "maintain-customers"),
     ("Customers/Prospects", "maintain-customers-contacts"),
     ("Customers/Prospects", "maintain-customers-addresses"),
