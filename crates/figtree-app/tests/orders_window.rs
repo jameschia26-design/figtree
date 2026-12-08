@@ -15,11 +15,12 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn each_of_the_four_opens_its_own_window() {
+    // The window titles are the plurals the reference shows (capture p-658).
     for (word, title) in [
-        ("Quotes", "Quote"),
-        ("Sales Orders", "Sales Order"),
-        ("Proposals", "Proposal"),
-        ("Purchase Orders", "Purchase Order"),
+        ("Quotes", "Quotes"),
+        ("Sales Orders", "Sales Orders"),
+        ("Proposals", "Proposals"),
+        ("Purchase Orders", "Purchase Orders"),
     ] {
         let mut shell = Shell::default();
         assert!(shell.open_menu_item(&item(word)), "{word}");

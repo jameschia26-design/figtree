@@ -9974,7 +9974,9 @@ impl Shell {
             ("Proposals", orders::OrderKind::Proposal),
         ] {
             if plain == word {
-                let title = kind.caption().to_string();
+                // The window's title is the plural the Tasks menu uses; the
+                // document inside it is the singular (capture p-658).
+                let title = kind.window_caption().to_string();
                 let mut window = orders::OrdersWindow::load(&self.db);
                 window.start(kind);
                 self.windows.push(OpenWindow {

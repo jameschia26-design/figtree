@@ -36,6 +36,17 @@ impl OrderKind {
         }
     }
 
+    /// The window's own title, which is the plural the Tasks menu uses
+    /// (capture p-658: "Sales Orders").
+    pub fn window_caption(self) -> &'static str {
+        match self {
+            Self::PurchaseOrder => "Purchase Orders",
+            Self::SalesOrder => "Sales Orders",
+            Self::Quote => "Quotes",
+            Self::Proposal => "Proposals",
+        }
+    }
+
     /// What the id box is called: a vendor for a purchase order, a customer
     /// for the other three.
     pub fn party_label(self) -> &'static str {
@@ -168,6 +179,12 @@ pub struct Order {
     pub to_state: String,
     pub to_zip: String,
     pub to_country: String,
+    /// The ship-to block: one free line per address line, as the window draws
+    /// it (capture p-658).
+    #[serde(default)]
+    pub ship_to: String,
+    #[serde(default)]
+    pub ship_country: String,
     pub date: String,
     pub second_date: String,
     pub customer_po: String,
@@ -196,6 +213,8 @@ impl Order {
             to_state: String::new(),
             to_zip: String::new(),
             to_country: String::new(),
+            ship_to: String::new(),
+            ship_country: String::new(),
             date: String::new(),
             second_date: String::new(),
             customer_po: String::new(),
@@ -213,6 +232,31 @@ impl Order {
 
     /// The total the reference prints under the grid: the lines, plus freight,
     /// less any discount; the purchase order does not carry freight.
+    /// The Ship to block's Copy button: fills the ship-to lines from Bill to,
+    /// and only when the block is still empty.
+    pub fn copy_ship_to(&mut self) {
+        if !self.ship_to.trim().is_empty() {
+            return;
+        }
+        let bill = [
+            &self.to_name,
+            &self.to_line1,
+            &self.to_line2,
+            &self.to_city,
+            &self.to_state,
+            &self.to_zip,
+        ];
+        self.ship_to = bill
+            .iter()
+            .map(|line| line.trim())
+            .filter(|line| !line.is_empty())
+            .collect::<Vec<_>>()
+            .join("\n");
+        if self.ship_country.trim().is_empty() {
+            self.ship_country = self.to_country.clone();
+        }
+    }
+
     pub fn ticked(&self, flag: &str) -> bool {
         self.flags.iter().any(|word| word == flag)
     }
@@ -325,117 +369,166 @@ impl OrdersWindow {
     }
 }
 
+/// The toolbar the four document windows share (capture p-658).
+pub const ORDER_TOOLBAR: [&str; 14] = [
+    "Close", "New", "List", "Save", "Print", "E-mail", "Delete", "Row", "Note", "Journal", "Event",
+    "Layout", "Reports", "Help",
+];
+
+/// One document window, laid out as capture p-658 shows the Sales Order: the
+/// toolbar, the customer box with the document's title, Bill to and Ship to
+/// with its Copy button, the dates and tick boxes, the header fields, the line
+/// grid, then the tax, freight and total block.
 pub fn draw_orders(ui: &mut egui::Ui, window: &mut OrdersWindow) {
     ui.horizontal(|ui| {
-        for kind in OrderKind::ALL {
-            if ui.button(format!("New {}", kind.caption())).clicked() {
-                window.start(kind);
+        for caption in ORDER_TOOLBAR {
+            if ui.button(caption).clicked() && caption == "Save" {
+                window.save_requested = true;
             }
         }
     });
-    if !window.orders.is_empty() {
-        egui::Grid::new("orders-list")
-            .num_columns(4)
-            .striped(true)
-            .show(ui, |ui| {
-                for heading in ["Kind", "Number", "Party", "Total"] {
-                    ui.strong(heading);
-                }
-                ui.end_row();
-                for (index, order) in window.orders.iter().enumerate() {
-                    let selected = window.selected == Some(index);
-                    if ui
-                        .selectable_label(selected, order.kind.caption())
-                        .clicked()
-                    {
-                        window.selected = Some(index);
-                    }
-                    ui.label(order.number.clone());
-                    ui.label(order.party.clone());
-                    ui.label(order.total().display());
-                    ui.end_row();
-                }
-            });
-    }
+    ui.separator();
     let Some(order) = &mut window.draft else {
+        ui.label("Choose New to start a document.");
         return;
     };
-    ui.separator();
+    let kind = order.kind;
+
     ui.horizontal(|ui| {
-        ui.label(order.kind.party_label());
-        ui.text_edit_singleline(&mut order.party);
-        ui.label(order.kind.caption());
-        ui.text_edit_singleline(&mut order.number);
-        ui.label("Date");
-        ui.text_edit_singleline(&mut order.date);
+        ui.label(kind.party_label());
+        ui.add(egui::TextEdit::singleline(&mut order.party).desired_width(190.0));
+        let _ = ui.small_button("..");
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            let _ = ui.small_button("?");
+            let _ = ui.small_button("?");
+            ui.label(egui::RichText::new(kind.caption()).size(15.0));
+        });
     });
-    ui.horizontal(|ui| {
-        ui.label(order.kind.second_date_label());
-        ui.text_edit_singleline(&mut order.second_date);
-        ui.label(order.kind.number_label());
-        ui.text_edit_singleline(&mut order.number);
-        for flag in order.kind.flags() {
-            let mut ticked = order.ticked(flag);
-            if ui.checkbox(&mut ticked, *flag).changed() {
-                order.set_ticked(flag, ticked);
-            }
-        }
+
+    ui.horizontal_top(|ui| {
+        ui.vertical(|ui| {
+            ui.label("Bill to:");
+            egui::Frame::group(ui.style()).show(ui, |ui| {
+                for field in [
+                    &mut order.to_name,
+                    &mut order.to_line1,
+                    &mut order.to_line2,
+                    &mut order.to_city,
+                    &mut order.to_state,
+                    &mut order.to_zip,
+                ] {
+                    ui.add(egui::TextEdit::singleline(field).desired_width(170.0));
+                }
+            });
+        });
+        ui.vertical(|ui| {
+            ui.horizontal(|ui| {
+                ui.label("Ship to:");
+                if ui.button("Copy").clicked() {
+                    order.copy_ship_to();
+                }
+            });
+            egui::Frame::group(ui.style()).show(ui, |ui| {
+                ui.add(
+                    egui::TextEdit::multiline(&mut order.ship_to)
+                        .desired_rows(5)
+                        .desired_width(170.0),
+                );
+            });
+            ui.label("Country");
+        });
+        ui.vertical(|ui| {
+            ui.horizontal(|ui| {
+                ui.label("Date:");
+                ui.add(egui::TextEdit::singleline(&mut order.date).desired_width(100.0));
+            });
+            ui.horizontal(|ui| {
+                ui.label(kind.second_date_label());
+                ui.add(egui::TextEdit::singleline(&mut order.second_date).desired_width(100.0));
+            });
+            ui.horizontal(|ui| {
+                ui.label(kind.number_label());
+                ui.add(egui::TextEdit::singleline(&mut order.number).desired_width(90.0));
+            });
+            ui.horizontal(|ui| {
+                for flag in kind.flags() {
+                    let mut ticked = order.ticked(flag);
+                    if ui.checkbox(&mut ticked, *flag).changed() {
+                        order.set_ticked(flag, ticked);
+                    }
+                }
+            });
+        });
     });
+
     ui.horizontal(|ui| {
         ui.label("Customer PO");
-        ui.text_edit_singleline(&mut order.customer_po);
+        ui.add(egui::TextEdit::singleline(&mut order.customer_po).desired_width(90.0));
         ui.label("Ship via");
-        ui.text_edit_singleline(&mut order.ship_via);
+        ui.add(egui::TextEdit::singleline(&mut order.ship_via).desired_width(110.0));
         ui.label("Terms");
-        ui.text_edit_singleline(&mut order.terms);
-    });
-    if order.kind.is_purchase() {
-        ui.horizontal(|ui| {
+        ui.add(egui::TextEdit::singleline(&mut order.terms).desired_width(110.0));
+        if kind.is_purchase() {
             ui.label("A/P account");
-            ui.text_edit_singleline(&mut order.ap_account);
-            ui.label("Discount amount");
-            ui.text_edit_singleline(&mut order.discount);
-        });
-    } else {
-        ui.horizontal(|ui| {
+            ui.add(egui::TextEdit::singleline(&mut order.ap_account).desired_width(80.0));
+        } else {
             ui.label("Sales rep");
-            ui.text_edit_singleline(&mut order.sales_rep);
-            ui.label("Sales tax");
-            ui.text_edit_singleline(&mut order.tax);
-            ui.label("Freight");
-            ui.text_edit_singleline(&mut order.freight);
-        });
-    }
+            ui.add(egui::TextEdit::singleline(&mut order.sales_rep).desired_width(90.0));
+        }
+    });
+
+    let headings = kind.grid_headings();
     egui::Grid::new("order-lines")
-        .num_columns(order.kind.grid_headings().len() + 1)
+        .num_columns(headings.len() + 1)
         .striped(true)
         .show(ui, |ui| {
-            for heading in order.kind.grid_headings() {
+            for heading in headings {
                 ui.strong(*heading);
             }
             ui.end_row();
             for line in &mut order.lines {
-                ui.text_edit_singleline(&mut line.quantity);
-                ui.text_edit_singleline(&mut line.item);
-                ui.text_edit_singleline(&mut line.description);
-                if order.kind.is_purchase() {
-                    ui.text_edit_singleline(&mut line.account);
+                ui.add(egui::TextEdit::singleline(&mut line.quantity).desired_width(50.0));
+                ui.add(egui::TextEdit::singleline(&mut line.item).desired_width(70.0));
+                ui.add(egui::TextEdit::singleline(&mut line.description).desired_width(150.0));
+                if kind.is_purchase() {
+                    ui.add(egui::TextEdit::singleline(&mut line.account).desired_width(60.0));
                 }
-                ui.text_edit_singleline(&mut line.unit_price);
+                ui.add(egui::TextEdit::singleline(&mut line.unit_price).desired_width(70.0));
                 ui.label(line.amount().display());
-                ui.text_edit_singleline(&mut line.job);
+                ui.add(egui::TextEdit::singleline(&mut line.job).desired_width(60.0));
                 ui.end_row();
             }
+            // The reference keeps one blank row open for the next line.
+            for _ in 0..headings.len() {
+                ui.label("");
+            }
+            ui.end_row();
         });
+
+    // The reference prints the block bottom right in this order: sales tax,
+    // freight, then the document's total (capture p-658).
+    if !kind.is_purchase() {
+        ui.horizontal(|ui| {
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                ui.add(egui::TextEdit::singleline(&mut order.tax).desired_width(70.0));
+                ui.label("Sales tax:");
+            });
+        });
+        ui.horizontal(|ui| {
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                ui.add(egui::TextEdit::singleline(&mut order.freight).desired_width(70.0));
+                ui.label("Freight:");
+            });
+        });
+    }
     ui.horizontal(|ui| {
-        ui.label(order.kind.total_label());
-        ui.label(order.total().display());
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.label(order.total().display());
+            ui.label(kind.total_label());
+        });
     });
     if let Some(message) = &window.message {
         ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), message.clone());
-    }
-    if ui.button("Save").clicked() {
-        window.save_requested = true;
     }
 }
 
@@ -473,6 +566,36 @@ mod tests {
             ..OrderLine::default()
         }];
         order
+    }
+
+    #[test]
+    fn the_window_titles_are_the_plurals_the_tasks_menu_uses() {
+        assert_eq!(OrderKind::SalesOrder.window_caption(), "Sales Orders");
+        assert_eq!(OrderKind::PurchaseOrder.window_caption(), "Purchase Orders");
+        assert_eq!(OrderKind::Quote.window_caption(), "Quotes");
+        assert_eq!(OrderKind::Proposal.window_caption(), "Proposals");
+        // The document inside the window keeps the singular (capture p-658).
+        assert_eq!(OrderKind::SalesOrder.caption(), "Sales Order");
+        assert_eq!(ORDER_TOOLBAR[0], "Close");
+        assert_eq!(ORDER_TOOLBAR[4], "Print");
+        assert_eq!(ORDER_TOOLBAR[13], "Help");
+    }
+
+    #[test]
+    fn copy_fills_only_an_empty_ship_to_block() {
+        let mut order = Order::new(OrderKind::SalesOrder);
+        order.to_name = "Synthetic Customer One".into();
+        order.to_line1 = "1 Example Street".into();
+        order.to_city = "Singapore".into();
+        order.ship_country = "Singapore".into();
+        order.copy_ship_to();
+        assert_eq!(
+            order.ship_to,
+            "Synthetic Customer One\n1 Example Street\nSingapore"
+        );
+        order.ship_to = "Elsewhere".into();
+        order.copy_ship_to();
+        assert_eq!(order.ship_to, "Elsewhere", "a filled block is left alone");
     }
 
     #[test]
