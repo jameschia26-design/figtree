@@ -111,6 +111,10 @@
   "notes": "the General Ledger report's Page Setup: preview, Paper group with Letter and Default bin, Orientation's Portrait selected, Margins in inches with left 0.733 and right 0.483 editable and top/bottom 0.25 greyed, and OK/Cancel/Printer. Built in crates/figtree-app/src/page_setup.rs, opened from Modify Report's third Other Options link; margins are kept in thousandths of an inch, never a float",
   "status": "built"
  },
+ "cap:p-653-print-dialog-general-ledger.png": {
+  "notes": "the Print button on a displayed report opens the Windows common Print dialog (printer name, status, type, port, print range, copies). It is the operating system's dialog, not a Figtree window, so it is declared out of scope like the other Windows common dialogs rather than redrawn",
+  "status": "gap"
+ },
  "dialog:about": {
   "notes": "crates/figtree-app/src/about.rs from capture p-344; vendor name, web address and telephone removed",
   "status": "built"
