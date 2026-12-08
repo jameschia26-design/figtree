@@ -10,6 +10,8 @@ use figtree_core::money::Cents;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CheckForm {
+    /// The open company's name, printed across the top (capture p-189).
+    pub company: String,
     pub vendor: String,
     pub check_number: String,
     pub date: String,
@@ -43,6 +45,7 @@ pub struct CheckForm {
 impl CheckForm {
     pub fn new(cash_account_number: String, cash_account: String) -> Self {
         Self {
+            company: String::new(),
             vendor: String::new(),
             check_number: String::new(),
             date: Date::today().us_long(),
@@ -134,7 +137,7 @@ pub const TOOLBAR: [&str; 12] = [
 pub fn draw_write_check(ui: &mut egui::Ui, form: &mut CheckForm) {
     ui.horizontal(|ui| {
         for caption in TOOLBAR {
-            let enabled = !matches!(caption, "Recur" | "Attach");
+            let enabled = caption != "Attach";
             if ui
                 .add_enabled(enabled, egui::Button::new(caption))
                 .clicked()
@@ -157,65 +160,121 @@ pub fn draw_write_check(ui: &mut egui::Ui, form: &mut CheckForm) {
             }
         }
     });
-    egui::Grid::new("check-head").num_columns(2).show(ui, |ui| {
-        ui.label("Check number");
-        ui.text_edit_singleline(&mut form.check_number);
-        ui.end_row();
-        ui.label("Vendor ID");
-        ui.text_edit_singleline(&mut form.vendor);
-        ui.end_row();
-        ui.label("Date");
-        ui.text_edit_singleline(&mut form.date);
-        ui.end_row();
-        ui.label("Dollars $");
-        ui.text_edit_singleline(&mut form.dollars);
-        ui.end_row();
-        ui.label("Cash account");
-        ui.label(format!(
-            "{} {}",
-            form.cash_account_number, form.cash_account
-        ));
-        ui.end_row();
+    ui.separator();
+    ui.horizontal(|ui| {
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            let _ = ui.small_button(">");
+            let _ = ui.small_button("<");
+            ui.label(egui::RichText::new("Payment").size(15.0));
+        });
     });
-    ui.group(|ui| {
-        ui.label("Pay to the order of");
-        for (label, field) in [
-            ("Name", &mut form.payee_name),
-            ("Address Line 1", &mut form.address1),
-            ("Address Line 2", &mut form.address2),
-            ("City", &mut form.city),
-            ("State", &mut form.state),
-            ("Zip", &mut form.zip),
-            ("Country", &mut form.country),
-        ] {
-            ui.horizontal(|ui| {
-                ui.label(label);
-                ui.text_edit_singleline(field);
+    ui.horizontal_top(|ui| {
+        ui.allocate_ui_with_layout(
+            egui::vec2(430.0, 140.0),
+            egui::Layout::top_down(egui::Align::LEFT),
+            |ui| {
+                ui.checkbox(&mut false, "Electronic payment");
+                ui.horizontal(|ui| {
+                    ui.add_space(60.0);
+                    ui.strong(form.company.clone());
+                });
+                ui.horizontal(|ui| {
+                    ui.label("Vendor ID:");
+                    ui.add(egui::TextEdit::singleline(&mut form.vendor).desired_width(190.0));
+                    let _ = ui.small_button("..");
+                });
+                ui.horizontal(|ui| {
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        ui.add(egui::TextEdit::singleline(&mut form.dollars).desired_width(90.0));
+                        ui.label("$");
+                        ui.label("Dollars");
+                    });
+                });
+            },
+        );
+        ui.add_space(10.0);
+        ui.allocate_ui_with_layout(
+            egui::vec2(330.0, 140.0),
+            egui::Layout::top_down(egui::Align::LEFT),
+            |ui| {
+                ui.horizontal(|ui| {
+                    ui.label("Check number:");
+                    ui.add(egui::TextEdit::singleline(&mut form.check_number).desired_width(110.0));
+                });
+                ui.horizontal(|ui| {
+                    ui.label("Date:");
+                    ui.add(egui::TextEdit::singleline(&mut form.date).desired_width(110.0));
+                });
+                ui.add_space(10.0);
+                ui.horizontal(|ui| {
+                    ui.label("Cash account:");
+                    ui.add(
+                        egui::TextEdit::singleline(&mut form.cash_account_number)
+                            .desired_width(90.0),
+                    );
+                    let _ = ui.small_button("..");
+                });
+                ui.horizontal(|ui| {
+                    ui.add_space(60.0);
+                    ui.label(form.cash_account.clone());
+                });
+                ui.horizontal(|ui| {
+                    ui.label("Cash account balance");
+                    let _ = ui.add_enabled(
+                        false,
+                        egui::TextEdit::singleline(&mut "Uncalculated".to_string())
+                            .desired_width(100.0),
+                    );
+                });
+            },
+        );
+    });
+    ui.separator();
+    ui.horizontal_top(|ui| {
+        ui.vertical(|ui| {
+            ui.label("Pay to the\norder of");
+            egui::Frame::group(ui.style()).show(ui, |ui| {
+                ui.set_min_width(300.0);
+                ui.label("Mail To");
+                for (label, field) in [
+                    ("Name", &mut form.payee_name),
+                    ("Address Line 1", &mut form.address1),
+                    ("Address Line 2", &mut form.address2),
+                    ("City", &mut form.city),
+                    ("State", &mut form.state),
+                    ("Zip", &mut form.zip),
+                    ("Country", &mut form.country),
+                ] {
+                    ui.horizontal(|ui| {
+                        ui.label(label);
+                        ui.add(egui::TextEdit::singleline(field).desired_width(180.0));
+                    });
+                }
             });
-        }
+        });
+        ui.vertical(|ui| {
+            ui.add_space(120.0);
+            ui.horizontal(|ui| {
+                ui.label("Memo:");
+                ui.add(egui::TextEdit::singleline(&mut form.memo).desired_width(190.0));
+            });
+        });
     });
     ui.horizontal(|ui| {
-        ui.label("Memo");
-        ui.text_edit_singleline(&mut form.memo);
+        ui.label("Expense account:");
+        ui.add(egui::TextEdit::singleline(&mut form.expense_account).desired_width(110.0));
+        let _ = ui.small_button("..");
+        ui.label("Split");
+        ui.add_space(30.0);
+        ui.label("Description:");
+        ui.add(egui::TextEdit::singleline(&mut form.description).desired_width(180.0));
+        ui.add_space(20.0);
+        ui.label("Job:");
+        ui.add(egui::TextEdit::singleline(&mut form.job).desired_width(100.0));
+        let _ = ui.small_button("..");
     });
-    egui::Grid::new("check-expense")
-        .num_columns(2)
-        .show(ui, |ui| {
-            ui.label("Expense account");
-            ui.text_edit_singleline(&mut form.expense_account);
-            ui.end_row();
-            ui.label("Description");
-            ui.text_edit_singleline(&mut form.description);
-            ui.end_row();
-            ui.label("Job");
-            ui.text_edit_singleline(&mut form.job);
-            ui.end_row();
-        });
     if let Some(message) = &form.message {
         ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), message.clone());
-    }
-    if ui.button("Save").clicked() {
-        form.save_requested = true;
     }
 }
 

@@ -10022,7 +10022,8 @@ impl Shell {
         }
         if plain == "Write Checks" {
             let (number, description) = self.cash_account_labels();
-            let form = write_checks::CheckForm::new(number, description);
+            let mut form = write_checks::CheckForm::new(number, description);
+            form.company = self.db.info().map(|info| info.name).unwrap_or_default();
             if !self
                 .windows
                 .iter()
