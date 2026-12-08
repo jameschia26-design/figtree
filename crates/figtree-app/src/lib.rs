@@ -10446,25 +10446,7 @@ impl Shell {
             {
                 return;
             }
-            let rows: Vec<Vec<String>> = self
-                .db
-                .parties()
-                .unwrap_or_default()
-                .into_iter()
-                .filter(|party| party.kind == figtree_store::subledger::PartyKind::Customer)
-                .map(|party| {
-                    vec![
-                        self.party_code(&party, false),
-                        party.party.name.clone(),
-                        // Contact, telephone and type are not read off the
-                        // reference yet; they stay blank rather than invented.
-                        String::new(),
-                        String::new(),
-                        String::new(),
-                        party.party.open_balance.display(),
-                    ]
-                })
-                .collect();
+            let rows = self.customer_list_rows();
             let count = rows.len();
             self.windows.push(OpenWindow {
                 title: "Customer List".to_string(),
@@ -10804,6 +10786,52 @@ impl Shell {
         self.status.message = format!("Account List: {count} accounts");
     }
 
+    /// The Customer List's rows: the code and name, then the contact and
+    /// telephone the customer's own fields hold.
+    fn customer_list_rows(&self) -> Vec<Vec<String>> {
+        self.db
+            .parties()
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|party| party.kind == figtree_store::subledger::PartyKind::Customer)
+            .map(|party| {
+                let fields = self.db.party_fields(party.party.id).unwrap_or_default();
+                let field = |label: &str| fields.get(label).cloned().unwrap_or_default();
+                vec![
+                    self.party_code(&party, false),
+                    party.party.name.clone(),
+                    field("Bill to contact:"),
+                    field("Telephone 1:"),
+                    // The reference prints Customer or Prospect here; that flag
+                    // is not stored yet, so the cell stays blank.
+                    String::new(),
+                    party.party.open_balance.display(),
+                ]
+            })
+            .collect()
+    }
+
+    /// The customer list's rows, for tests.
+    pub fn customer_list_rows_for_test(&self) -> Vec<Vec<String>> {
+        self.customer_list_rows()
+    }
+
+    /// Stores one party field, for tests.
+    pub fn set_party_field_for_test(&mut self, name: &str, label: &str, value: &str) {
+        let Some(record) = self
+            .db
+            .parties()
+            .unwrap_or_default()
+            .into_iter()
+            .find(|party| party.party.name == name)
+        else {
+            return;
+        };
+        let mut fields = self.db.party_fields(record.party.id).unwrap_or_default();
+        fields.insert(label.to_string(), value.to_string());
+        let _ = self.db.save_party_fields(record.party.id, &fields);
+    }
+
     /// Opens the Vendor List (capture p-09).
     pub fn open_vendor_list(&mut self) {
         if self
@@ -10820,13 +10848,14 @@ impl Shell {
             .into_iter()
             .filter(|party| party.kind == figtree_store::subledger::PartyKind::Vendor)
             .map(|party| {
+                let fields = self.db.party_fields(party.party.id).unwrap_or_default();
+                let field = |label: &str| fields.get(label).cloned().unwrap_or_default();
                 vec![
                     self.party_code(&party, true),
                     party.party.name.clone(),
-                    // Contact, telephone and type are not stored yet; they stay
-                    // blank rather than invented.
-                    String::new(),
-                    String::new(),
+                    field("Bill to contact:"),
+                    field("Telephone 1:"),
+                    // Vendor type is not stored yet; the cell stays blank.
                     String::new(),
                     party.party.open_balance.display(),
                 ]
