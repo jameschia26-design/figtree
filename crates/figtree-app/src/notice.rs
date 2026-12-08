@@ -29,6 +29,10 @@ pub const TAX_SERVICE: &str = "Before processing payroll using the most current 
 
 /// The Invalid ID dialog a Recur press raises when the vendor is unknown
 /// (capture p-600).
+/// The Serial Number refusal a transaction window shows when no serialized
+/// line is selected (captures p-571 and p-610).
+pub const SERIAL_REFUSAL: &str = "Please select a line that contains a Serialized Stock or Serialized Assembly item before selecting the Serial Number button.";
+
 pub const INVALID_ID_TITLE: &str = "Invalid ID";
 pub const INVALID_VENDOR_ID: &str =
     "The Vendor ID [%s] does not exist.\n\nSelect Set Up to create this vendor record.";
@@ -64,6 +68,8 @@ pub struct Notice {
     pub tax_service: bool,
     /// The Invalid ID dialog with Set Up, Cancel and Help (capture p-600).
     pub set_up: bool,
+    /// An OK with a Help beside it, as the Serial Number refusal shows.
+    pub ok_help: bool,
     pub cancel_requested: bool,
 }
 
@@ -79,6 +85,9 @@ impl Notice {
         }
         if self.yes_no_cancel {
             return text(&["Yes", "No", "Cancel"]);
+        }
+        if self.ok_help {
+            return text(&["OK", "Help"]);
         }
         if self.ok_only {
             return text(&["OK"]);
@@ -106,6 +115,7 @@ impl Notice {
             yes_no_cancel: false,
             tax_service: false,
             set_up: false,
+            ok_help: false,
             cancel_requested: false,
         }
     }
@@ -173,6 +183,15 @@ impl Notice {
 
     /// The payroll tax service prompt shown before Payroll Entry opens
     /// (capture p-402).
+    /// A transaction window's Serial No with no serialized line selected
+    /// (captures p-571 and p-610).
+    pub fn serial_number_refusal() -> Self {
+        Self {
+            ok_help: true,
+            ..Self::new("Figtree Accounting", SERIAL_REFUSAL, FollowUp::None)
+        }
+    }
+
     /// The vendor a purchase window's Recur cannot find (capture p-600).
     pub fn invalid_vendor_id(id: &str) -> Self {
         Self {
@@ -243,6 +262,15 @@ pub fn draw_notice(ui: &mut egui::Ui, notice: &mut Notice) {
         if ui.button("OK").clicked() {
             notice.ok_requested = true;
         }
+        return;
+    }
+    if notice.ok_help {
+        ui.horizontal(|ui| {
+            if ui.button("OK").clicked() {
+                notice.ok_requested = true;
+            }
+            let _ = ui.button("Help");
+        });
         return;
     }
     if notice.set_up {

@@ -101,3 +101,27 @@ fn a_sales_recur_opens_the_payments_window() {
         .recurring_sentence_for_test()
         .starts_with("This transaction will recur on the "));
 }
+
+#[test]
+fn the_serial_button_refuses_without_a_serialized_line() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Purchases/Receive Inventory...")));
+    shell.press_invoice_serial_for_test();
+    let text = shell.notice_text_for_test("Figtree Accounting");
+    assert_eq!(
+        text,
+        "Please select a line that contains a Serialized Stock or Serialized Assembly item before selecting the Serial Number button."
+    );
+    assert_eq!(shell.notice_buttons_for_test(), ["OK", "Help"]);
+}
+
+#[test]
+fn the_row_menu_adds_and_removes_lines() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Sales/Invoicing...")));
+    let before = shell.invoice_row_count_for_test();
+    shell.press_invoice_row_add_for_test();
+    assert_eq!(shell.invoice_row_count_for_test(), before + 1);
+    shell.press_invoice_row_remove_for_test();
+    assert_eq!(shell.invoice_row_count_for_test(), before);
+}

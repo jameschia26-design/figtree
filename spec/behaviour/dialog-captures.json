@@ -352,5 +352,9 @@
   "note": "a check's window is titled Create Recurring Payments and carries no reference numbers; a purchase window's is titled Create Recurring Purchases and adds Reference Numbers with Assign invoice numbers and Begin with number. Both open on Monthly with End on set to the first transaction date. The frequency list is Monthly, Every four weeks, Biweekly, Per period, Quarterly, Twice a year, Yearly.",
   "purchase_capture": "p-601-create-recurring-purchases.png",
   "sentences": "Monthly: on the 7th every month. Per period: on the 7th every period. Quarterly: on the 7th every three months. Twice a year: on the 7th every six months. Yearly: on the 7th every twelve months. The two weekly choices name the weekday of the first date instead: Monday(s) every two weeks and Monday(s) every four weeks (captures p-603 to p-608)."
+ },
+ "window:row-menu": {
+  "capture": "p-609-purchase-row-menu.png",
+  "note": "the transaction windows' Row button opens a small menu carrying Add and Remove; Add appends a line and Remove takes the last one away"
  }
 }

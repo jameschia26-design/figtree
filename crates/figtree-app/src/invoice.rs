@@ -194,6 +194,11 @@ pub struct InvoiceForm {
     /// The Recur button opens Create Recurring Purchases or Payments
     /// (captures p-601 and p-583).
     pub recur_requested: bool,
+    /// The Serial No button refuses when no serialized line is selected
+    /// (captures p-571 and p-610).
+    pub serial_requested: bool,
+    /// The Row button's little menu: Add and Remove (capture p-609).
+    pub row_menu_open: bool,
     pub close_requested: bool,
 }
 
@@ -232,6 +237,8 @@ impl InvoiceForm {
             note_requested: false,
             event_requested: false,
             recur_requested: false,
+            serial_requested: false,
+            row_menu_open: false,
             close_requested: false,
         }
     }
@@ -282,13 +289,24 @@ impl InvoiceForm {
 
 /// Draws the window in the reference's arrangement: toolbar, party block, the
 /// two header rows, the line grid and the footer totals.
+impl InvoiceForm {
+    /// The Row menu's Add: one more blank line (capture p-609).
+    pub fn add_row(&mut self) {
+        self.lines.push(Line::default());
+    }
+
+    /// The Row menu's Remove: the last line goes.
+    pub fn remove_row(&mut self) {
+        self.lines.pop();
+    }
+}
+
 pub fn draw_invoice(ui: &mut egui::Ui, form: &mut InvoiceForm) {
     ui.horizontal(|ui| {
         for caption in form.kind.toolbar() {
-            let enabled = !matches!(
-                caption,
-                "Broadcast" | "Serial No" | "Note" | "Event" | "Layout" | "Attach"
-            );
+            // The reference greys Attach alone (capture p-598); Note, Event,
+            // Serial No and Layout all answer.
+            let enabled = !matches!(caption, "Attach");
             if ui
                 .add_enabled(enabled, egui::Button::new(caption))
                 .clicked()
@@ -302,11 +320,25 @@ pub fn draw_invoice(ui: &mut egui::Ui, form: &mut InvoiceForm) {
                     "Note" => form.note_requested = true,
                     "Event" => form.event_requested = true,
                     "Recur" => form.recur_requested = true,
+                    "Serial No" => form.serial_requested = true,
+                    "Row" => form.row_menu_open = !form.row_menu_open,
                     _ => {}
                 }
             }
         }
     });
+    if form.row_menu_open {
+        ui.horizontal(|ui| {
+            if ui.button("Add").clicked() {
+                form.add_row();
+                form.row_menu_open = false;
+            }
+            if ui.button("Remove").clicked() {
+                form.remove_row();
+                form.row_menu_open = false;
+            }
+        });
+    }
     ui.separator();
     ui.horizontal(|ui| {
         let party = if form.kind == Kind::Sales {

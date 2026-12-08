@@ -1483,6 +1483,7 @@ impl Shell {
         self.handle_invoice_note();
         self.handle_invoice_event();
         self.handle_invoice_recur();
+        self.handle_invoice_serial();
         self.handle_print_job();
         // The cash account prompt hands over to the entry window on OK.
         let prompted: Option<(settlement::Kind, String, String)> =
@@ -8304,6 +8305,63 @@ impl Shell {
             }
         }
         self.handle_invoice_recur();
+    }
+
+    /// A transaction window's Serial No with no serialized line selected
+    /// refuses in the reference's words (captures p-571 and p-610).
+    pub fn handle_invoice_serial(&mut self) {
+        let wanted = self.windows.iter().position(|window| match &window.body {
+            Body::Invoice(form) => form.serial_requested,
+            _ => false,
+        });
+        let Some(index) = wanted else { return };
+        if let Body::Invoice(form) = &mut self.windows[index].body {
+            form.serial_requested = false;
+        }
+        self.windows.push(OpenWindow {
+            title: "Figtree Accounting".to_string(),
+            body: Body::Notice(Box::new(notice::Notice::serial_number_refusal())),
+            open: true,
+        });
+    }
+
+    /// Presses the open invoice window's Serial No button, for tests.
+    pub fn press_invoice_serial_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::Invoice(form) = &mut window.body {
+                form.serial_requested = true;
+            }
+        }
+        self.handle_invoice_serial();
+    }
+
+    /// The open invoice window's line count, for tests.
+    pub fn invoice_row_count_for_test(&self) -> usize {
+        self.windows
+            .iter()
+            .find_map(|window| match &window.body {
+                Body::Invoice(form) => Some(form.lines.len()),
+                _ => None,
+            })
+            .unwrap_or(0)
+    }
+
+    /// Presses the Row menu's Add, for tests.
+    pub fn press_invoice_row_add_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::Invoice(form) = &mut window.body {
+                form.add_row();
+            }
+        }
+    }
+
+    /// Presses the Row menu's Remove, for tests.
+    pub fn press_invoice_row_remove_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::Invoice(form) = &mut window.body {
+                form.remove_row();
+            }
+        }
     }
 
     fn menu_bar(&mut self, ui: &mut egui::Ui) {
