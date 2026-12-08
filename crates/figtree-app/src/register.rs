@@ -352,18 +352,46 @@ fn date_key(date: &str) -> (i32, u8, u8) {
     }
 }
 
+/// The window's toolbar, in the reference's order (capture p-206).
+pub const TOOLBAR: [&str; 11] = [
+    "Close",
+    "New",
+    "Select",
+    "Memorize",
+    "Refresh",
+    "Print",
+    "Delete",
+    "Reconcile",
+    "Recur",
+    "Event",
+    "Help",
+];
+
 pub fn draw_register(ui: &mut egui::Ui, view: &mut RegisterView) {
     ui.horizontal(|ui| {
-        ui.label("Cash Account");
-        ui.label(view.account.clone());
-        ui.label(view.description.clone());
+        for caption in TOOLBAR {
+            if ui.button(caption).clicked() && caption == "New" {
+                view.draft = Some(RegisterDraft::default());
+            }
+        }
     });
     ui.separator();
+    ui.horizontal(|ui| {
+        ui.label("Cash Account:");
+        ui.add(egui::TextEdit::singleline(&mut view.account.clone()).desired_width(90.0));
+        let _ = ui.small_button("..");
+        ui.label(view.description.clone());
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.label("This Period");
+            ui.label("Show transactions for:");
+        });
+    });
     egui::Grid::new("register-grid")
-        .num_columns(9)
+        .num_columns(11)
         .striped(true)
         .show(ui, |ui| {
             for heading in [
+                "Edit",
                 "Date",
                 "Type",
                 "Reference",
@@ -372,12 +400,14 @@ pub fn draw_register(ui: &mut egui::Ui, view: &mut RegisterView) {
                 "Memo",
                 "Payment",
                 "Receipt",
+                "Sales Tax",
                 "Balance",
             ] {
                 ui.strong(heading);
             }
             ui.end_row();
             for row in &view.rows {
+                ui.label("");
                 ui.label(row.date.clone());
                 ui.label(row.kind.clone());
                 ui.label(row.reference.clone());
@@ -394,16 +424,19 @@ pub fn draw_register(ui: &mut egui::Ui, view: &mut RegisterView) {
                 } else {
                     row.receipt.display()
                 });
+                // The register does not store a tax figure per line yet.
+                ui.label("");
                 ui.label(row.balance.display());
                 ui.end_row();
             }
         });
     ui.horizontal(|ui| {
-        ui.label("Total:");
-        ui.label(view.closing_balance().display());
-        if view.draft.is_none() && ui.button("New Row").clicked() {
-            view.draft = Some(RegisterDraft::default());
-        }
+        ui.label("Sort By:");
+        ui.label("Date");
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.monospace(view.closing_balance().display());
+            ui.label("Total:");
+        });
     });
     let Some(draft) = &mut view.draft else {
         return;
