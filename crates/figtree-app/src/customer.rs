@@ -27,15 +27,8 @@ pub fn vendor_fields(tab: usize) -> &'static [&'static str] {
             "1. Office Manager",
             "2. Account Rep",
             "3. Special Note",
-            "4. (empty)",
         ],
-        1 => &[
-            "Mailing Address:",
-            "Copy Mailing Address to:",
-            "Payments:",
-            "Purchase Orders:",
-            "Shipments:",
-        ],
+        1 => &["Mailing Address:", "Copy Mailing Address to:"],
         2 => &[
             "Vendor Since:",
             "Last Invoice Date:",
@@ -150,6 +143,21 @@ pub fn tab_fields(tab: usize) -> &'static [&'static str] {
         ],
     }
 }
+
+/// The vendor Addresses tab's grid (capture p-157).
+pub const REMIT_COLUMNS: [&str; 8] = [
+    "Remit to",
+    "Recipient",
+    "Address Line 1",
+    "Address Line 2",
+    "City",
+    "ST",
+    "Zip Code",
+    "Country",
+];
+
+/// The vendor History tab's grid (capture p-158).
+pub const VENDOR_HISTORY_COLUMNS: [&str; 3] = ["Period", "Payments", "Purchases"];
 
 /// The Addresses tab's grid (capture p-639).
 pub const ADDRESS_COLUMNS: [&str; 8] = [
@@ -309,6 +317,91 @@ pub fn draw_customer(ui: &mut egui::Ui, form: &mut CustomerForm) {
         }
     });
     ui.separator();
+    if form.vendor && form.tab == 1 {
+        // Address Defaults and the copy row above the remit-to grid
+        // (capture p-157).
+        egui::Frame::group(ui.style()).show(ui, |ui| {
+            ui.label("Address Defaults");
+            ui.label("Select default addresses for the following transactions:");
+            for label in ["Payments:", "Purchase Orders:", "Shipments:"] {
+                ui.horizontal(|ui| {
+                    ui.label(label);
+                    egui::ComboBox::from_id_salt(label)
+                        .selected_text("Mailing Address")
+                        .show_ui(ui, |ui| {
+                            let _ = ui.selectable_label(true, "Mailing Address");
+                        });
+                });
+            }
+        });
+        ui.horizontal(|ui| {
+            ui.label("Copy Mailing Address to:");
+            egui::ComboBox::from_id_salt("copy-mailing-to")
+                .selected_text("Remit to Address 1")
+                .show_ui(ui, |ui| {
+                    let _ = ui.selectable_label(true, "Remit to Address 1");
+                });
+            let _ = ui.button("Copy");
+        });
+        egui::ScrollArea::both()
+            .id_salt("remit")
+            .max_height(220.0)
+            .show(ui, |ui| {
+                egui::Grid::new("remit-grid").show(ui, |ui| {
+                    for column in REMIT_COLUMNS {
+                        ui.strong(column);
+                    }
+                    ui.end_row();
+                    for row in 1..=form.address_rows {
+                        ui.label(row.to_string());
+                        for _ in 1..REMIT_COLUMNS.len() {
+                            let mut blank = String::new();
+                            ui.add(egui::TextEdit::singleline(&mut blank).desired_width(70.0));
+                        }
+                        ui.end_row();
+                    }
+                });
+            });
+    }
+    if form.vendor && form.tab == 2 {
+        egui::Grid::new("vendor-history").show(ui, |ui| {
+            for column in VENDOR_HISTORY_COLUMNS {
+                ui.strong(column);
+            }
+            ui.end_row();
+        });
+    }
+    if form.vendor && form.tab == 3 {
+        egui::Frame::group(ui.style()).show(ui, |ui| {
+            ui.label("Purchase Defaults");
+            let _ = ui.link("Customize the ship methods");
+        });
+        egui::Frame::group(ui.style()).show(ui, |ui| {
+            ui.label("Form Options");
+            ui.horizontal(|ui| {
+                ui.label("Batch Delivery Method:");
+                ui.radio_value(&mut form.batch_paper_form, true, "Paper form");
+                ui.radio_value(&mut form.batch_paper_form, false, "E-mail");
+            });
+            ui.checkbox(
+                &mut form.e_mail_sales_rep,
+                "E-mail purchase rep when using batch processing to send forms",
+            );
+            ui.horizontal(|ui| {
+                ui.checkbox(&mut form.replace_item_id, "Replace Item ID with:");
+                ui.radio_value(&mut form.replace_kind, 0, "UPC/SKU");
+                ui.radio_value(&mut form.replace_kind, 1, "Part number");
+            });
+        });
+        egui::Frame::group(ui.style()).show(ui, |ui| {
+            ui.label("Terms and Credit");
+            ui.label("Use default terms");
+            ui.label("Net due in 30 days");
+            ui.label("Discount in 0 days");
+            ui.label("Discount Percent: 0.00 %");
+            ui.label("Credit Limit: $5,000.00");
+        });
+    }
     if form.tab == 2 {
         // The copy row sits above the grid (capture p-639).
         ui.horizontal(|ui| {
@@ -367,6 +460,12 @@ pub fn draw_customer(ui: &mut egui::Ui, form: &mut CustomerForm) {
         if !form.vendor && form.tab == 3 {
             // The history grid's own button (capture p-640).
             let _ = ui.button("Customer Beginning Balances");
+        }
+        if form.vendor && form.tab == 0 {
+            let _ = ui.button("Copy to Remit To Address 1");
+        }
+        if form.vendor && form.tab == 2 {
+            let _ = ui.button("Vendor Beginning Balances");
         }
         if !form.vendor && form.tab == 4 {
             ui.separator();
@@ -448,6 +547,14 @@ mod tests {
         assert!(!form.e_mail_sales_rep);
         assert!(!form.replace_item_id);
         assert_eq!(form.replace_kind, 0);
+    }
+
+    #[test]
+    fn the_vendor_tabs_match_their_captures() {
+        assert_eq!(REMIT_COLUMNS.len(), 8);
+        assert_eq!(VENDOR_HISTORY_COLUMNS, ["Period", "Payments", "Purchases"]);
+        assert_eq!(VENDOR_TABS.len(), 4);
+        assert!(!vendor_fields(1).contains(&"Payments:"));
     }
 
     #[test]

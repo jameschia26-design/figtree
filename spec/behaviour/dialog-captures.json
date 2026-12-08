@@ -423,5 +423,14 @@
  "window:tasks-menu": {
   "capture": "p-620-tasks-menu-select-for-payment-submenu.png",
   "note": "Select for Payment carries a submenu: Paper Checks, Electronic Payments"
+ },
+ "window:vendor-tabs": {
+  "captures": [
+   "p-156-maintain-vendors-general.png",
+   "p-157-maintain-vendors-addresses.png",
+   "p-158-maintain-vendors-history.png",
+   "p-159-maintain-vendors-purchase-info.png"
+  ],
+  "note": "the vendor window's four tabs: General with its copy-to-remit button and three customizable fields, Addresses with Address Defaults and an eleven-row remit-to grid, History with Period/Payments/Purchases and Vendor Beginning Balances, Purchase Info with purchase defaults, form options and Terms and Credit"
  }
 }
