@@ -131,7 +131,8 @@ impl CreditMemoForm {
             terms: String::new(),
             sales_rep: String::new(),
             return_authorization: String::new(),
-            lines: (0..5).map(|_| Line::default()).collect(),
+            // The reference opens the window with one blank line (p-209).
+            lines: vec![Line::default()],
             tax: "0.00".into(),
             freight: "0.00".into(),
             other_applied_receipts: "0.00".into(),
@@ -222,25 +223,58 @@ impl CreditMemoForm {
 
 pub fn draw_credit_memo(ui: &mut egui::Ui, form: &mut CreditMemoForm) {
     ui.horizontal(|ui| {
-        ui.label("Customer ID");
-        ui.text_edit_singleline(&mut form.customer);
-        ui.label("Credit Memo");
+        for caption in TOOLBAR {
+            if ui.button(caption).clicked() && caption == "Save" {
+                form.save_requested = true;
+            }
+        }
+        let _ = ui.button("Help");
+    });
+    ui.separator();
+    ui.horizontal(|ui| {
+        ui.label(form.party_label());
+        ui.add(egui::TextEdit::singleline(&mut form.customer).desired_width(180.0));
+        let _ = ui.small_button("..");
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            let _ = ui.small_button(">");
+            let _ = ui.small_button("<");
+            ui.label(egui::RichText::new(form.caption()).size(15.0));
+        });
+    });
+    ui.horizontal_top(|ui| {
+        ui.vertical(|ui| {
+            ui.label(form.address_label());
+            egui::Frame::group(ui.style()).show(ui, |ui| {
+                ui.add_sized(egui::vec2(470.0, 70.0), egui::Label::new(""));
+            });
+        });
+        ui.vertical(|ui| {
+            ui.horizontal(|ui| {
+                ui.label("Date:");
+                ui.add(egui::TextEdit::singleline(&mut form.date).desired_width(110.0));
+            });
+            ui.horizontal(|ui| {
+                ui.label("Credit No.:");
+                ui.add(egui::TextEdit::singleline(&mut form.number).desired_width(170.0));
+            });
+        });
     });
     ui.horizontal(|ui| {
-        ui.label("Date");
-        ui.text_edit_singleline(&mut form.date);
-        ui.label("Credit No.");
-        ui.text_edit_singleline(&mut form.number);
+        ui.label("Apply to Invoice No.:");
+        ui.add(egui::TextEdit::singleline(&mut form.applied_to_invoice).desired_width(340.0))
+            .on_hover_text(format!("Apply to Sales: {}", form.applied_to_invoice));
     });
     ui.horizontal(|ui| {
         ui.label("Customer PO");
-        ui.text_edit_singleline(&mut form.customer_po);
+        ui.add(egui::TextEdit::singleline(&mut form.customer_po).desired_width(120.0));
         ui.label("Terms");
-        ui.text_edit_singleline(&mut form.terms);
+        ui.add(egui::TextEdit::singleline(&mut form.terms).desired_width(130.0));
         ui.label("Sales rep");
-        ui.text_edit_singleline(&mut form.sales_rep);
-        ui.label("Return authorization");
-        ui.text_edit_singleline(&mut form.return_authorization);
+        ui.add(egui::TextEdit::singleline(&mut form.sales_rep).desired_width(90.0));
+        if !form.vendor {
+            ui.label("Return authorization");
+            ui.add(egui::TextEdit::singleline(&mut form.return_authorization).desired_width(150.0));
+        }
     });
     egui::Grid::new("credit-memo-lines")
         .num_columns(COLUMNS.len())
@@ -251,29 +285,40 @@ pub fn draw_credit_memo(ui: &mut egui::Ui, form: &mut CreditMemoForm) {
             }
             ui.end_row();
             for line in &mut form.lines {
-                ui.text_edit_singleline(&mut line.quantity);
-                ui.text_edit_singleline(&mut line.item);
-                ui.text_edit_singleline(&mut line.description);
-                ui.text_edit_singleline(&mut line.unit_price);
-                ui.text_edit_singleline(&mut line.third);
+                ui.add(egui::TextEdit::singleline(&mut line.quantity).desired_width(50.0));
+                ui.add(egui::TextEdit::singleline(&mut line.item).desired_width(80.0));
+                ui.add(egui::TextEdit::singleline(&mut line.description).desired_width(240.0));
+                ui.add(egui::TextEdit::singleline(&mut line.unit_price).desired_width(70.0));
+                ui.add(egui::TextEdit::singleline(&mut line.third).desired_width(50.0));
                 ui.label(line.amount().display());
                 ui.label("");
                 ui.end_row();
             }
+            // The reference keeps a blank line open under the last one.
+            for _ in 0..COLUMNS.len() {
+                ui.label("");
+            }
+            ui.end_row();
         });
     egui::Grid::new("credit-memo-totals")
-        .num_columns(2)
+        .num_columns(4)
         .show(ui, |ui| {
             if form.vendor {
                 ui.label("A/P account");
-                ui.text_edit_singleline(&mut form.ap_account);
+                ui.add(egui::TextEdit::singleline(&mut form.ap_account).desired_width(70.0));
+                ui.label("");
+                ui.label("");
                 ui.end_row();
             } else {
-                ui.label("Sales tax");
-                ui.text_edit_singleline(&mut form.tax);
+                ui.label("Sales tax:");
+                ui.add(egui::TextEdit::singleline(&mut form.tax).desired_width(70.0));
+                ui.label("");
+                ui.label("");
                 ui.end_row();
-                ui.label("Freight");
-                ui.text_edit_singleline(&mut form.freight);
+                ui.label("Freight:");
+                ui.add(egui::TextEdit::singleline(&mut form.freight).desired_width(70.0));
+                ui.label("");
+                ui.label("");
                 ui.end_row();
             }
             ui.label(if form.vendor {
@@ -294,12 +339,8 @@ pub fn draw_credit_memo(ui: &mut egui::Ui, form: &mut CreditMemoForm) {
     if let Some(message) = &form.error {
         ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), message.clone());
     }
-    if ui.button("Save").clicked() {
-        form.save_requested = true;
-    }
 }
 
-/// Refuses before posting when a line names an account the chart does not hold.
 pub fn unknown_account(chart: &Chart, lines: &[Line]) -> Option<String> {
     crate::invoice::unknown_account(chart, lines)
 }
