@@ -184,6 +184,16 @@ pub struct Order {
     #[serde(default)]
     pub ship_to: String,
     #[serde(default)]
+    pub ship_line1: String,
+    #[serde(default)]
+    pub ship_line2: String,
+    #[serde(default)]
+    pub ship_city: String,
+    #[serde(default)]
+    pub ship_state: String,
+    #[serde(default)]
+    pub ship_zip: String,
+    #[serde(default)]
     pub ship_country: String,
     pub date: String,
     pub second_date: String,
@@ -214,6 +224,11 @@ impl Order {
             to_zip: String::new(),
             to_country: String::new(),
             ship_to: String::new(),
+            ship_line1: String::new(),
+            ship_line2: String::new(),
+            ship_city: String::new(),
+            ship_state: String::new(),
+            ship_zip: String::new(),
             ship_country: String::new(),
             date: String::new(),
             second_date: String::new(),
@@ -238,6 +253,12 @@ impl Order {
         if !self.ship_to.trim().is_empty() {
             return;
         }
+        self.ship_line1 = self.to_line1.clone();
+        self.ship_line2 = self.to_line2.clone();
+        self.ship_city = self.to_city.clone();
+        self.ship_state = self.to_state.clone();
+        self.ship_zip = self.to_zip.clone();
+        self.ship_country = self.to_country.clone();
         let bill = [
             &self.to_name,
             &self.to_line1,
@@ -370,9 +391,9 @@ impl OrdersWindow {
 }
 
 /// The toolbar the four document windows share (capture p-658).
-pub const ORDER_TOOLBAR: [&str; 14] = [
-    "Close", "New", "List", "Save", "Print", "E-mail", "Delete", "Row", "Note", "Journal", "Event",
-    "Layout", "Reports", "Help",
+pub const ORDER_TOOLBAR: [&str; 15] = [
+    "Close", "New", "List", "Save", "Print", "E-mail", "Delete", "Convert", "Row", "Note",
+    "Journal", "Event", "Layout", "Reports", "Help",
 ];
 
 /// One document window, laid out as capture p-658 shows the Sales Order: the
@@ -408,16 +429,34 @@ pub fn draw_orders(ui: &mut egui::Ui, window: &mut OrdersWindow) {
     ui.horizontal_top(|ui| {
         ui.vertical(|ui| {
             ui.label("Bill to:");
+            // The reference draws the Bill to block as one address area
+            // (capture p-211); its lines are read back from the same field.
             egui::Frame::group(ui.style()).show(ui, |ui| {
-                for field in [
-                    &mut order.to_name,
-                    &mut order.to_line1,
-                    &mut order.to_line2,
-                    &mut order.to_city,
-                    &mut order.to_state,
-                    &mut order.to_zip,
-                ] {
-                    ui.add(egui::TextEdit::singleline(field).desired_width(170.0));
+                let mut block = [
+                    order.to_name.as_str(),
+                    order.to_line1.as_str(),
+                    order.to_line2.as_str(),
+                ]
+                .iter()
+                .filter(|line| !line.is_empty())
+                .map(|line| (*line).to_string())
+                .collect::<Vec<_>>()
+                .join("\n");
+                if ui
+                    .add(
+                        egui::TextEdit::multiline(&mut block)
+                            .desired_rows(5)
+                            .desired_width(170.0),
+                    )
+                    .changed()
+                {
+                    let mut lines = block.lines();
+                    order.to_name = lines.next().unwrap_or_default().to_string();
+                    order.to_line1 = lines.next().unwrap_or_default().to_string();
+                    order.to_line2 = lines.next().unwrap_or_default().to_string();
+                    order.to_city = String::new();
+                    order.to_state = String::new();
+                    order.to_zip = String::new();
                 }
             });
         });
@@ -428,14 +467,47 @@ pub fn draw_orders(ui: &mut egui::Ui, window: &mut OrdersWindow) {
                     order.copy_ship_to();
                 }
             });
+            // The ship-to block stacks its lines in a frame: name, two address
+            // lines, City | St | Zip and Country (capture p-211).
             egui::Frame::group(ui.style()).show(ui, |ui| {
                 ui.add(
-                    egui::TextEdit::multiline(&mut order.ship_to)
-                        .desired_rows(5)
-                        .desired_width(170.0),
+                    egui::TextEdit::singleline(&mut order.ship_to)
+                        .hint_text("Name")
+                        .desired_width(190.0),
+                );
+                for (hint, field) in [
+                    ("Address Line 1", &mut order.ship_line1),
+                    ("Address Line 2", &mut order.ship_line2),
+                ] {
+                    ui.add(
+                        egui::TextEdit::singleline(field)
+                            .hint_text(hint)
+                            .desired_width(190.0),
+                    );
+                }
+                ui.horizontal(|ui| {
+                    ui.add(
+                        egui::TextEdit::singleline(&mut order.ship_city)
+                            .hint_text("City")
+                            .desired_width(90.0),
+                    );
+                    ui.add(
+                        egui::TextEdit::singleline(&mut order.ship_state)
+                            .hint_text("St")
+                            .desired_width(30.0),
+                    );
+                    ui.add(
+                        egui::TextEdit::singleline(&mut order.ship_zip)
+                            .hint_text("Zip")
+                            .desired_width(50.0),
+                    );
+                });
+                ui.add(
+                    egui::TextEdit::singleline(&mut order.ship_country)
+                        .hint_text("Country")
+                        .desired_width(190.0),
                 );
             });
-            ui.label("Country");
         });
         ui.vertical(|ui| {
             ui.horizontal(|ui| {
@@ -578,7 +650,9 @@ mod tests {
         assert_eq!(OrderKind::SalesOrder.caption(), "Sales Order");
         assert_eq!(ORDER_TOOLBAR[0], "Close");
         assert_eq!(ORDER_TOOLBAR[4], "Print");
-        assert_eq!(ORDER_TOOLBAR[13], "Help");
+        // Convert sits between Delete and Row (capture p-211).
+        assert_eq!(ORDER_TOOLBAR[7], "Convert");
+        assert_eq!(ORDER_TOOLBAR[14], "Help");
     }
 
     #[test]

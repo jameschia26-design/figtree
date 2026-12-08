@@ -1369,6 +1369,11 @@ impl Shell {
             if matches!(&w.body, Body::ColumnsEditor(_)) {
                 window = window.fixed_size(egui::vec2(620.0, 520.0));
             }
+            if matches!(&w.body, Body::Orders(_)) {
+                // The quote, order and proposal windows are wide enough for the
+                // grid and the totals beside it (capture p-211).
+                window = window.fixed_size(egui::vec2(800.0, 520.0));
+            }
             if matches!(&w.body, Body::Customer(_)) {
                 // The customer and vendor forms are wide and tall: two field
                 // columns plus the Customizable Fields box (capture p-148).
