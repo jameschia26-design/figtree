@@ -300,6 +300,8 @@ pub struct PayRunForm {
     pub message: Option<String>,
     pub run_requested: bool,
     pub close_requested: bool,
+    /// The Jobs button opens Labor Distribution to Jobs (capture p-406).
+    pub labor_requested: bool,
 }
 
 impl PayRunForm {
@@ -391,7 +393,9 @@ pub fn draw_pay_run(ui: &mut egui::Ui, form: &mut PayRunForm) {
     ui.set_max_width(790.0);
     ui.horizontal(|ui| {
         for label in TOOLBAR {
-            let _ = ui.button(label);
+            if ui.button(label).clicked() && label == "Jobs" {
+                form.labor_requested = true;
+            }
         }
     });
     ui.horizontal(|ui| {

@@ -71,7 +71,7 @@ dlg:pawlegacy.dll:201,dialog,pawlegacy.dll,201,Note,built,"the window titled ""N
 dlg:pawlegacy.dll:2011,dialog,pawlegacy.dll,2011,&Passwords,spec,"350x120, 1 controls"
 dlg:pawlegacy.dll:2012,dialog,pawlegacy.dll,2012,Co&mpanies,spec,"350x120, 8 controls"
 dlg:pawlegacy.dll:2014,dialog,pawlegacy.dll,2014,Create a New Company - Subsidiary Companies,spec,"409x160, 10 controls"
-dlg:pawlegacy.dll:202,dialog,pawlegacy.dll,202,Labor Distribution to Jobs,spec,"500x400, 22 controls"
+dlg:pawlegacy.dll:202,dialog,pawlegacy.dll,202,Labor Distribution to Jobs,built,Payroll Entry’s Jobs button opens this window; drawn in labor.rs and rendered to out/screens/payroll-entry.png (capture p-406).
 dlg:pawlegacy.dll:203,dialog,pawlegacy.dll,203,Raise History,spec,"460x175, 12 controls"
 dlg:pawlegacy.dll:206,dialog,pawlegacy.dll,206,About to Print Checks,spec,"222x68, 9 controls"
 dlg:pawlegacy.dll:210,dialog,pawlegacy.dll,210,Log In,spec,"210x94, 8 controls"
@@ -423,7 +423,7 @@ dlg:sppeachw.dll:201,dialog,sppeachw.dll,201,Note,built,"the window titled ""Not
 dlg:sppeachw.dll:2011,dialog,sppeachw.dll,2011,&Passwords,spec,"350x120, 1 controls"
 dlg:sppeachw.dll:2012,dialog,sppeachw.dll,2012,Co&mpanies,spec,"350x120, 8 controls"
 dlg:sppeachw.dll:2014,dialog,sppeachw.dll,2014,Create a New Company - Subsidiary Companies,spec,"409x160, 10 controls"
-dlg:sppeachw.dll:202,dialog,sppeachw.dll,202,Labor Distribution to Jobs,spec,"500x400, 22 controls"
+dlg:sppeachw.dll:202,dialog,sppeachw.dll,202,Labor Distribution to Jobs,built,Payroll Entry’s Jobs button opens this window; drawn in labor.rs and rendered to out/screens/payroll-entry.png (capture p-406).
 dlg:sppeachw.dll:203,dialog,sppeachw.dll,203,Raise History,spec,"460x175, 12 controls"
 dlg:sppeachw.dll:206,dialog,sppeachw.dll,206,About to Print Checks,spec,"222x68, 9 controls"
 dlg:sppeachw.dll:210,dialog,sppeachw.dll,210,Log In,spec,"210x94, 8 controls"

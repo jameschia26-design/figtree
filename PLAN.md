@@ -274,8 +274,14 @@ text. The render set is 43 screens.
 session are `built` with the capture that proves it written into the row: the
 sixteen screens and fourteen workflows that were still `captured` now say what
 draws them. `Tasks > System > Post` and `Unpost` open the extracted posting
-template (pawlegacy.dll:244) and are `built`, not `gap`. Matrix: 2006 rows, 627
-built, 660 captured, 507 spec, 210 gap, 2 pass.
+template (pawlegacy.dll:244) and are `built`, not `gap`. Matrix: 2006 rows, 629
+built, 660 captured, 505 spec, 210 gap, 2 pass.
+
+**Labor Distribution to Jobs (2026-12-08, later):** Payroll Entry's Jobs button
+opens the distribution window (capture p-406): five job rows over three salary
+field rows, both with their own totals, and the check's total across both boxes.
+A second press does not open a second copy. Covered by labor_distribution.rs and
+the payroll-entry render.
 
 **Hub links (2026-12-08, later):** the links every hub page prints were drawn
 and did nothing. They now act: View Account List opens the account list, View

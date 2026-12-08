@@ -447,6 +447,10 @@
   "notes": "the window titled \"Note\" is built in crates/figtree-app/src/note_window.rs with its own tests",
   "status": "built"
  },
+ "dlg:pawlegacy.dll:202": {
+  "notes": "Payroll Entry\u2019s Jobs button opens this window; drawn in labor.rs and rendered to out/screens/payroll-entry.png (capture p-406).",
+  "status": "built"
+ },
  "dlg:pawlegacy.dll:222": {
   "notes": "the extraction holds no title for this dialog and the reference was never seen showing it, so nothing is drawn rather than guessed; declared a gap.",
   "status": "gap"
@@ -897,6 +901,10 @@
  },
  "dlg:sppeachw.dll:201": {
   "notes": "the window titled \"Note\" is built in crates/figtree-app/src/note_window.rs with its own tests",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:202": {
+  "notes": "Payroll Entry\u2019s Jobs button opens this window; drawn in labor.rs and rendered to out/screens/payroll-entry.png (capture p-406).",
   "status": "built"
  },
  "dlg:sppeachw.dll:222": {

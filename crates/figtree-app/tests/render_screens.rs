@@ -97,6 +97,15 @@ fn render_every_screen() {
                 .build_ui(|ui| shell.ui(ui.ctx()));
             harness.run();
         }
+        if name == "payroll-entry" {
+            // The capture shows the Labor Distribution to Jobs window the Jobs
+            // button opens (p-406) beside the payroll window.
+            shell.press_pay_run_jobs_for_test();
+            let mut harness = egui_kittest::Harness::builder()
+                .with_size(egui::vec2(1024.0, 768.0))
+                .build_ui(|ui| shell.ui(ui.ctx()));
+            harness.run();
+        }
         if name == "reports" {
             let mut columns = Shell::default();
             columns.open_report_selector(Some("Payroll"));

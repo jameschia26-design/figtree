@@ -36,6 +36,7 @@ pub mod job_costs;
 pub mod jobs;
 pub mod journal_behind;
 pub mod journal_list;
+pub mod labor;
 pub mod lists_window;
 pub mod orders;
 pub mod party_defaults;
@@ -323,6 +324,7 @@ enum Body {
     AgedOptions(Box<aged_options::AgedOptions>),
     ModifyReport(Box<modify_report::ModifyReport>),
     CostCodes(Box<job_costs::CostCodesWindow>),
+    Labor(Box<labor::LaborDistribution>),
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -1398,6 +1400,11 @@ impl Shell {
                 // The item form's field stack is taller than the default frame.
                 window = window.fixed_size(egui::vec2(660.0, 600.0));
             }
+            if matches!(&w.body, Body::Labor(_)) {
+                // The distribution window is a short pair of boxes with its
+                // totals under each (capture p-406).
+                window = window.fixed_size(egui::vec2(430.0, 520.0));
+            }
             if matches!(&w.body, Body::Phases(_) | Body::CostCodes(_)) {
                 // The cost windows are a short stack of fields (capture p-43's
                 // neighbouring window is the same width).
@@ -1541,6 +1548,7 @@ impl Shell {
                 Body::AgedOptions(window) => aged_options::draw_aged_options(ui, window),
                 Body::ModifyReport(window) => modify_report::draw_modify_report(ui, window),
                 Body::CostCodes(window) => job_costs::draw_cost_codes(ui, window),
+                Body::Labor(window) => labor::draw_labor(ui, window),
                 Body::SelectForPayment(window) => {
                     if window.filter_open {
                         select_for_payment::draw_filter(ui, &mut window.filter);
@@ -1600,6 +1608,7 @@ impl Shell {
         self.handle_settlement_journal();
         self.handle_settlement_buttons();
         self.handle_order_convert();
+        self.handle_pay_labor();
         if let Some(label) = take_link_click() {
             self.open_link(&label);
         }
@@ -2656,6 +2665,34 @@ impl Shell {
             }
             other => self.status.message = other.to_string(),
         }
+    }
+
+    /// Payroll Entry's Jobs button opens Labor Distribution to Jobs (capture
+    /// p-406). The window allocates the check's salary across jobs.
+    fn handle_pay_labor(&mut self) {
+        let wanted = self.windows.iter_mut().any(|window| {
+            if let Body::PayRun(form) = &mut window.body {
+                std::mem::take(&mut form.labor_requested)
+            } else {
+                false
+            }
+        });
+        if !wanted {
+            return;
+        }
+        if self
+            .windows
+            .iter()
+            .any(|window| window.title == "Labor Distribution to Jobs" && window.open)
+        {
+            return;
+        }
+        self.windows.push(OpenWindow {
+            title: "Labor Distribution to Jobs".to_string(),
+            body: Body::Labor(Box::default()),
+            open: true,
+        });
+        self.status.message = "Labor Distribution to Jobs".to_string();
     }
 
     /// Convert asks the reference's Convert Quote dialog (template
@@ -11003,6 +11040,15 @@ impl Shell {
             .as_ref()
             .map(|path| path.display().to_string())
             .unwrap_or_default()
+    }
+
+    /// Presses Payroll Entry's Jobs button.
+    pub fn press_pay_run_jobs_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::PayRun(form) = &mut window.body {
+                form.labor_requested = true;
+            }
+        }
     }
 
     /// Presses one button of the open document window's toolbar, as a click
