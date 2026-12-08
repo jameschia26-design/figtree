@@ -74,3 +74,30 @@ fn the_note_button_carries_the_window_s_own_tabs() {
     assert!(text.contains("Vendor Note"));
     assert!(!text.contains("Statement Note"));
 }
+
+#[test]
+fn a_purchase_recur_with_no_vendor_refuses_in_the_captured_words() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Purchases/Receive Inventory...")));
+    shell.press_invoice_recur_for_test();
+    let text = shell.notice_text_for_test("Invalid ID");
+    assert!(text.contains("The Vendor ID [] does not exist."), "{text}");
+    assert!(
+        text.contains("Select Set Up to create this vendor record."),
+        "{text}"
+    );
+    assert_eq!(
+        shell.notice_buttons_for_test(),
+        ["Set Up", "Cancel", "Help"]
+    );
+}
+
+#[test]
+fn a_sales_recur_opens_the_payments_window() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Sales/Invoicing...")));
+    shell.press_invoice_recur_for_test();
+    assert!(shell
+        .recurring_sentence_for_test()
+        .starts_with("This transaction will recur on the "));
+}

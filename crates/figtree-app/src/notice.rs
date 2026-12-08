@@ -27,6 +27,12 @@ pub const KEEP_PROMPT: &str = "Do you want to keep %s open?";
 /// address and telephone numbers removed.
 pub const TAX_SERVICE: &str = "Before processing payroll using the most current payroll formulas, you must enter your tax registration number on the tax service registration window. If you've already purchased this year's payroll tax solutions for Figtree, click on the Register button below to enter your tax registration number.\n\nTo obtain a Figtree tax registration number, contact your Figtree dealer.\n\nTo purchase one of this year's payroll tax solutions for Figtree, contact your Figtree dealer.\n\nTo manually create and maintain payroll formulas go to File/Payroll Formulas/User-Maintained.";
 
+/// The Invalid ID dialog a Recur press raises when the vendor is unknown
+/// (capture p-600).
+pub const INVALID_ID_TITLE: &str = "Invalid ID";
+pub const INVALID_VENDOR_ID: &str =
+    "The Vendor ID [%s] does not exist.\n\nSelect Set Up to create this vendor record.";
+
 pub const DO_NOT_SHOW: &str = "Do not display this message again.";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -56,6 +62,8 @@ pub struct Notice {
     /// The payroll tax service prompt with Register, OK, Cancel and Help
     /// (capture p-402).
     pub tax_service: bool,
+    /// The Invalid ID dialog with Set Up, Cancel and Help (capture p-600).
+    pub set_up: bool,
     pub cancel_requested: bool,
 }
 
@@ -65,6 +73,9 @@ impl Notice {
         let text = |labels: &[&str]| labels.iter().map(|l| (*l).to_string()).collect();
         if self.tax_service {
             return text(&["Register", "OK", "Cancel", "Help"]);
+        }
+        if self.set_up {
+            return text(&["Set Up", "Cancel", "Help"]);
         }
         if self.yes_no_cancel {
             return text(&["Yes", "No", "Cancel"]);
@@ -94,6 +105,7 @@ impl Notice {
             three_way: false,
             yes_no_cancel: false,
             tax_service: false,
+            set_up: false,
             cancel_requested: false,
         }
     }
@@ -161,6 +173,18 @@ impl Notice {
 
     /// The payroll tax service prompt shown before Payroll Entry opens
     /// (capture p-402).
+    /// The vendor a purchase window's Recur cannot find (capture p-600).
+    pub fn invalid_vendor_id(id: &str) -> Self {
+        Self {
+            set_up: true,
+            ..Self::new(
+                INVALID_ID_TITLE,
+                &INVALID_VENDOR_ID.replace("%s", id),
+                FollowUp::None,
+            )
+        }
+    }
+
     pub fn tax_service_notice() -> Self {
         Self {
             tax_service: true,
@@ -219,6 +243,16 @@ pub fn draw_notice(ui: &mut egui::Ui, notice: &mut Notice) {
         if ui.button("OK").clicked() {
             notice.ok_requested = true;
         }
+        return;
+    }
+    if notice.set_up {
+        ui.horizontal(|ui| {
+            let _ = ui.add_enabled(false, egui::Button::new("Set Up"));
+            if ui.button("Cancel").clicked() {
+                notice.cancel_requested = true;
+            }
+            let _ = ui.button("Help");
+        });
         return;
     }
     if notice.tax_service {

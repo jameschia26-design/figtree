@@ -338,8 +338,18 @@
   "capture": "p-591-create-event.png",
   "note": "purchase window's Event button; type list p-597; ticks p-594/p-596; empty save p-593"
  },
+ "window:invalid-id": {
+  "capture": "p-600-invalid-vendor-id-recur.png",
+  "note": "the purchase window's Recur on an unknown vendor: The Vendor ID [] does not exist. / Select Set Up to create this vendor record. with Set Up, Cancel and Help"
+ },
  "window:note": {
   "capture": "p-588-note-window.png",
   "note": "transaction window's Note button; three tabs and the print placement"
+ },
+ "window:recurring": {
+  "capture": "p-583-create-recurring-payments.png",
+  "frequency_list_capture": "p-602-create-recurring-purchases-frequencies.png",
+  "note": "a check's window is titled Create Recurring Payments and carries no reference numbers; a purchase window's is titled Create Recurring Purchases and adds Reference Numbers with Assign invoice numbers and Begin with number. Both open on Monthly with End on set to the first transaction date. The frequency list is Monthly, Every four weeks, Biweekly, Per period, Quarterly, Twice a year, Yearly.",
+  "purchase_capture": "p-601-create-recurring-purchases.png"
  }
 }

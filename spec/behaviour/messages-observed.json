@@ -123,9 +123,9 @@
   },
   {
    "kind": "information",
+   "note": "shown by the Serial No button in both transaction windows",
    "source": "captures p-571-payments-serial-line-required.png, p-586-sales-invoice-loaded.png",
-   "text": "Please select a line that contains a Serialized Stock or Serialized Assembly item before selecting the Serial Number button.",
-   "note": "shown by the Serial No button in both transaction windows"
+   "text": "Please select a line that contains a Serialized Stock or Serialized Assembly item before selecting the Serial Number button."
   }
  ]
 }

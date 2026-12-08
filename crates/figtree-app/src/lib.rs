@@ -1482,6 +1482,7 @@ impl Shell {
         self.handle_invoice_journal();
         self.handle_invoice_note();
         self.handle_invoice_event();
+        self.handle_invoice_recur();
         self.handle_print_job();
         // The cash account prompt hands over to the entry window on OK.
         let prompted: Option<(settlement::Kind, String, String)> =
@@ -8239,6 +8240,70 @@ impl Shell {
             Body::Event(event) => Some((event.kind.clone(), event.date.clone())),
             _ => None,
         })
+    }
+
+    /// A transaction window's Recur opens Create Recurring Purchases or
+    /// Payments. A purchase window whose vendor is unknown refuses in the
+    /// reference's own words first (captures p-600 and p-601).
+    pub fn handle_invoice_recur(&mut self) {
+        let wanted = self.windows.iter().position(|window| match &window.body {
+            Body::Invoice(form) => form.recur_requested,
+            _ => false,
+        });
+        let Some(index) = wanted else { return };
+        let (date, vendor, id) = match &mut self.windows[index].body {
+            Body::Invoice(form) => {
+                form.recur_requested = false;
+                (
+                    form.date.clone(),
+                    form.kind == invoice::Kind::Purchase,
+                    form.party.clone(),
+                )
+            }
+            _ => return,
+        };
+        let known = self.db.parties().is_ok_and(|parties| {
+            parties
+                .iter()
+                .any(|record| record.party.name.eq_ignore_ascii_case(id.trim()))
+        });
+        if vendor && !known {
+            self.windows.push(OpenWindow {
+                title: notice::INVALID_ID_TITLE.to_string(),
+                body: Body::Notice(Box::new(notice::Notice::invalid_vendor_id(id.trim()))),
+                open: true,
+            });
+            return;
+        }
+        let title = if vendor {
+            recurring_dialog::PURCHASE_TITLE
+        } else {
+            recurring_dialog::TITLE
+        };
+        if !self
+            .windows
+            .iter()
+            .any(|window| window.title == title && window.open)
+        {
+            self.windows.push(OpenWindow {
+                title: title.to_string(),
+                body: Body::Recurring(Box::new(recurring_dialog::RecurringDialog::new_for(
+                    &date, vendor,
+                ))),
+                open: true,
+            });
+        }
+        self.status.message = title.to_string();
+    }
+
+    /// Presses the open invoice window's Recur button, for tests.
+    pub fn press_invoice_recur_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::Invoice(form) = &mut window.body {
+                form.recur_requested = true;
+            }
+        }
+        self.handle_invoice_recur();
     }
 
     fn menu_bar(&mut self, ui: &mut egui::Ui) {
