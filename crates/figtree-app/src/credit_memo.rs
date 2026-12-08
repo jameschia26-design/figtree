@@ -259,19 +259,43 @@ pub fn draw_credit_memo(ui: &mut egui::Ui, form: &mut CreditMemoForm) {
             });
         });
     });
+    // The two apply tabs sit side by side, the active one raised (capture
+    // p-209 and, for the vendor side, p-214).
     ui.horizontal(|ui| {
-        ui.label("Apply to Invoice No.:");
-        ui.add(egui::TextEdit::singleline(&mut form.applied_to_invoice).desired_width(340.0))
-            .on_hover_text(format!("Apply to Sales: {}", form.applied_to_invoice));
+        // The sales or purchases tab is the one raised; the invoice tab is the
+        // greyed one beside it (capture p-209).
+        let _ = ui.selectable_label(
+            false,
+            format!("Apply to Invoice No.: {}", form.applied_to_invoice),
+        );
+        let _ = ui.selectable_label(
+            true,
+            if form.vendor {
+                "Apply to Purchases: 0.00"
+            } else {
+                "Apply to Sales: 0.00"
+            },
+        );
     });
     ui.horizontal(|ui| {
-        ui.label("Customer PO");
-        ui.add(egui::TextEdit::singleline(&mut form.customer_po).desired_width(120.0));
+        // The vendor side has no customer PO (capture p-214).
+        if !form.vendor {
+            ui.label("Customer PO");
+            ui.add(egui::TextEdit::singleline(&mut form.customer_po).desired_width(120.0));
+        }
         ui.label("Terms");
         ui.add(egui::TextEdit::singleline(&mut form.terms).desired_width(130.0));
-        ui.label("Sales rep");
-        ui.add(egui::TextEdit::singleline(&mut form.sales_rep).desired_width(90.0));
-        if !form.vendor {
+        if form.vendor {
+            // The vendor side names the return authorization and its payable
+            // account where the customer side shows the sales rep
+            // (capture p-214).
+            ui.label("Return authorization");
+            ui.add(egui::TextEdit::singleline(&mut form.return_authorization).desired_width(150.0));
+            ui.label("A/P account");
+            ui.add(egui::TextEdit::singleline(&mut form.ap_account).desired_width(90.0));
+        } else {
+            ui.label("Sales rep");
+            ui.add(egui::TextEdit::singleline(&mut form.sales_rep).desired_width(90.0));
             ui.label("Return authorization");
             ui.add(egui::TextEdit::singleline(&mut form.return_authorization).desired_width(150.0));
         }
@@ -303,13 +327,7 @@ pub fn draw_credit_memo(ui: &mut egui::Ui, form: &mut CreditMemoForm) {
     egui::Grid::new("credit-memo-totals")
         .num_columns(4)
         .show(ui, |ui| {
-            if form.vendor {
-                ui.label("A/P account");
-                ui.add(egui::TextEdit::singleline(&mut form.ap_account).desired_width(70.0));
-                ui.label("");
-                ui.label("");
-                ui.end_row();
-            } else {
+            if !form.vendor {
                 ui.label("Sales tax:");
                 ui.add(egui::TextEdit::singleline(&mut form.tax).desired_width(70.0));
                 ui.label("");

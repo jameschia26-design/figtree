@@ -1369,6 +1369,11 @@ impl Shell {
             if matches!(&w.body, Body::ColumnsEditor(_)) {
                 window = window.fixed_size(egui::vec2(620.0, 520.0));
             }
+            if matches!(&w.body, Body::CreditMemo(_)) {
+                // The credit memo's two apply tabs and its totals need the
+                // capture's width (p-209, p-214).
+                window = window.fixed_size(egui::vec2(800.0, 520.0));
+            }
             if matches!(&w.body, Body::Settlement(_)) {
                 // Receipts and Payments stack three column blocks across the
                 // window (capture p-205).
