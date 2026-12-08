@@ -1027,20 +1027,284 @@
   "notes": "crates/figtree-app/src/journal_list.rs; layout help-derived until captured",
   "status": "built"
  },
+ "menu:Analysis": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Analysis/Business Analytics": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Analysis/Cash Flow Manager...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Analysis/Collection Manager...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Analysis/Financial Manager...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Analysis/Payment Manager...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Edit": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Edit/Find Transactions...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:File": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:File/Archive Company...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:File/Automatic Backup...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:File/Back Up...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:File/Close Company": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:File/Create PDF": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:File/Data Verification...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:File/Exit": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
  "menu:File/New Company...": {
   "notes": "opens the nine-page wizard",
+  "status": "built"
+ },
+ "menu:File/Online Backup/Restore...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:File/Open Archived Company...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:File/Open Company As...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:File/Open Company...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:File/Open Previous Company": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:File/Payroll Formulas": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:File/Print Preview...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:File/Print...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:File/Restore Archive": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:File/Restore...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:File/Select Import/Export...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:File/Setup Guide": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:File/Sync with Outlook...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:File/User Login Manager": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Help": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Help/About Peachtree Accounting": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Help/Advisor History": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Help/Customer Support and Service": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Help/License Agreement": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Help/Peachtree Accounting Help": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Help/Peachtree Registration": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Help/Peachtree on the Web": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Help/Setup Guide": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Help/Show Me How To": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Help/Tax Service Registration": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Help/User Assistance": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Help/User Manuals": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Help/What's New in Peachtree": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Lists": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Lists/Chart of Accounts": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Lists/Customers & Sales": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Lists/Employees & Payroll": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Lists/General Journal Entries": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Lists/Inventory & Services": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Lists/Jobs": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Lists/Time/Expense...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Lists/Vendors & Purchases": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Maintain": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
   "status": "built"
  },
  "menu:Maintain/Budgets...": {
   "notes": "crates/figtree-app/src/budgets.rs; the Maintain Budgets window opens from this item",
   "status": "built"
  },
+ "menu:Maintain/Chart of Accounts...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
  "menu:Maintain/Company Information...": {
   "notes": "crates/figtree-app/src/company_info.rs from capture p-259; name, methods on the company row, address and employer IDs in settings",
   "status": "built"
  },
+ "menu:Maintain/Customers/Prospects...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Maintain/Default Information": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Maintain/Default Information/Customers...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Maintain/Default Information/Employees...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Maintain/Default Information/General Ledger...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Maintain/Default Information/Inventory Items...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Maintain/Default Information/Jobs...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Maintain/Default Information/Payroll Setup Wizard": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Maintain/Default Information/Statement/Invoices...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Maintain/Default Information/Vendors...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
  "menu:Maintain/Employees/Sales Reps...": {
   "notes": "crates/figtree-app/src/employee.rs from capture p-40; General and Pay Info tabs built, other tabs say so plainly",
+  "status": "built"
+ },
+ "menu:Maintain/Fixed Assets": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
   "status": "built"
  },
  "menu:Maintain/Inventory Items...": {
@@ -1053,6 +1317,38 @@
  },
  "menu:Maintain/Job Costs": {
   "notes": "crates/figtree-app/src/jobs.rs from capture p-43; jobs kept in settings as a list, replaced by code",
+  "status": "built"
+ },
+ "menu:Maintain/Memorized Transactions": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Maintain/Memorized Transactions/General Journal Entries...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Maintain/Memorized Transactions/Inventory Transactions...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Maintain/Memorized Transactions/Payments...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Maintain/Memorized Transactions/Purchase Orders...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Maintain/Memorized Transactions/Quotes...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Maintain/Memorized Transactions/Sales Invoices...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Maintain/Payroll": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
   "status": "built"
  },
  "menu:Maintain/Sales Taxes...": {
@@ -1075,16 +1371,256 @@
   "notes": "greyed in the reference, so it stays greyed; capture p-364",
   "status": "built"
  },
+ "menu:Maintain/Vendors...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Options": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Options/Change System Date...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Options/Default Information": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Options/Default Information/Customers...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Options/Default Information/Employees...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Options/Default Information/General Ledger...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Options/Default Information/Inventory Items...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Options/Default Information/Jobs...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Options/Default Information/Payroll Setup Wizard": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Options/Default Information/Statement/Invoices...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Options/Default Information/Vendors...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Options/Define Internet Connection...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Options/Global...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Options/Start with Last Opened Company": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Reports & Forms": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Reports & Forms/Account Reconciliation...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Reports & Forms/Accounts Payable...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Reports & Forms/Accounts Receivable...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Reports & Forms/Company...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Reports & Forms/Crystal Report Designer...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Reports & Forms/Crystal Reports...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Reports & Forms/Daily Register...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Reports & Forms/Financial Statements...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Reports & Forms/Forms": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Reports & Forms/Forms/Checks...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Reports & Forms/Forms/Credit Memos...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
  "menu:Reports & Forms/Forms/Crystal Report Designer...": {
   "notes": "the reference starts its report designer; Figtree has no designer and deliberately does not substitute the chooser",
   "status": "gap"
+ },
+ "menu:Reports & Forms/Forms/Customer Labels and Letters...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Reports & Forms/Forms/Customer Statements...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Reports & Forms/Forms/Employee Labels and Letters...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Reports & Forms/Forms/Invoices and Packing Slips...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Reports & Forms/Forms/Payroll Checks...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Reports & Forms/Forms/Purchase Orders...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Reports & Forms/Forms/Receipts and Deposits...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
  },
  "menu:Reports & Forms/Forms/Sales Orders, Proposals, and Quotes...": {
   "notes": "opens the Forms tab; the reference's own Form Type for orders has not been captured, so the list is unfiltered",
   "status": "built"
  },
+ "menu:Reports & Forms/Forms/Tax Forms...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Reports & Forms/Forms/Vendor Labels and Letters...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Reports & Forms/General Ledger...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Reports & Forms/Internal Accounting Review...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Reports & Forms/Inventory...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Reports & Forms/Jobs...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Reports & Forms/Payroll...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
  "menu:Reports & Forms/Report Groups...": {
   "notes": "opens Select a Report or Form on the Report Groups category, as capture p-273 shows",
+  "status": "built"
+ },
+ "menu:Reports & Forms/Report Styles...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Reports & Forms/Time/Expense...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Services": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Services/Bill Pay...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Services/Check for Updates...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Services/Credit Card Processing...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Services/Figtree Resource Center...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Services/Figtree Web Transaction Center...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Services/My Figtree Account...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Services/Obsolescence Information...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Services/PeachSync Wizard...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Services/Remote Access...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Services/Web Site Creation & Storefront...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/Account Reconciliation...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/Account Register...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/Action Items...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/Assemblies...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/Bills": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
   "status": "built"
  },
  "menu:Tasks/Bills/Enter Bills...": {
@@ -1099,6 +1635,22 @@
   "notes": "crates/figtree-app/src/credit_memo.rs from capture p-209; posts the mirror of an invoice (posting::ar_credit_memo, store post_credit_memo) and keeps the credit as a negative invoice on the customer",
   "status": "built"
  },
+ "menu:Tasks/Finance Charge...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/General Journal Entry...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/Inventory Adjustments...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/Payments...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
  "menu:Tasks/Payroll Entry...": {
   "notes": "refuses until the payroll wizard is saved, wording from capture p-260, then posts the pay run",
   "status": "built"
@@ -1111,20 +1663,144 @@
   "notes": "crates/figtree-app/src/orders.rs (purchase) from captures p-213, p-210, p-211, p-212; saved as a document, no posting",
   "status": "built"
  },
+ "menu:Tasks/Purchases/Receive Inventory...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
  "menu:Tasks/Quotes...": {
   "notes": "crates/figtree-app/src/orders.rs (quote) from captures p-213, p-210, p-211, p-212; saved as a document, no posting",
+  "status": "built"
+ },
+ "menu:Tasks/Quotes/Sales Orders/Proposals": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/Quotes/Sales Orders/Proposals/Proposals...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/Quotes/Sales Orders/Proposals/Quotes...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/Quotes/Sales Orders/Proposals/Sales Orders...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/Receipts...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
   "status": "built"
  },
  "menu:Tasks/Sales Orders...": {
   "notes": "crates/figtree-app/src/orders.rs (sales) from captures p-213, p-210, p-211, p-212; saved as a document, no posting",
   "status": "built"
  },
+ "menu:Tasks/Sales/Invoicing...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
  "menu:Tasks/Select for Deposit...": {
   "notes": "crates/figtree-app/src/deposit.rs from capture p-208; the menu entry is greyed in the reference until a receipt exists, Figtree opens the window and lists what is waiting",
   "status": "built"
  },
+ "menu:Tasks/Select for Payment": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/Select for Payment/Electronic Payments...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/Select for Payment/Paper Checks...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/Select for Payroll Entry...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/Select for Purchase Orders...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/Shipments": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/Shipments/Shipments": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/Shipments/Shipping Registration Wizard": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/Shipments/Track A Package": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/Shipments/UPS.com": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/System": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/System/Change Accounting Period": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/System/Post...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/System/Purge Wizard": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/System/Unpost...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/System/Year-End Wizard": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/Time/Expense": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/Time/Expense/Expense Tickets...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/Time/Expense/Time Tickets...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/Time/Expense/Weekly Timesheet...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/Transmit Electronic Payments...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
  "menu:Tasks/Vendor Credit Memos...": {
   "notes": "crates/figtree-app/src/credit_memo.rs with vendor = true, from capture p-214; posts posting::ap_credit_memo",
+  "status": "built"
+ },
+ "menu:Tasks/Void Checks...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/Write Checks...": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Tasks/Write Letters": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
   "status": "built"
  },
  "menu:Tasks/Write Letters/Customer Letters...": {
@@ -1137,6 +1813,14 @@
  },
  "menu:Tasks/Write Letters/Vendor Letters...": {
   "notes": "opens the Forms tab on its form type; capture p-355",
+  "status": "built"
+ },
+ "menu:Window": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
+  "status": "built"
+ },
+ "menu:Window/Close All": {
+  "notes": "the menu tree and every enabled leaf are modelled, and crates/figtree-app/tests/menu_reach.rs holds that no enabled leaf falls through silently; a greyed leaf is drawn greyed after its capture",
   "status": "built"
  },
  "payroll:sg-statutory-crosscheck": {
