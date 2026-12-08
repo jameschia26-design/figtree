@@ -30,6 +30,9 @@ pub const FILTERS_ON: &str = "Filters on report:";
 pub const FILTER_COLUMNS: [&str; 2] = ["Filter", "Set To"];
 pub const CLEAR_ALL: &str = "Clear All Filters";
 pub const ZERO_AMOUNTS: &str = "Include accounts with zero amounts";
+/// The two ticks under it on the General Ledger report (capture p-648).
+pub const HIDE_SUBTOTALS: &str = "Hide period subtotals on multiple period report";
+pub const SHORTEN_DESCRIPTION: &str = "Shorten description";
 pub const SUMMARISE: &str = "Summarize report";
 pub const BUTTONS: [&str; 3] = ["OK", "Cancel", "Help"];
 
@@ -357,6 +360,9 @@ pub struct ModifyReport {
     pub chosen_filter: usize,
     pub filters: Vec<(String, String)>,
     pub shorten_description: bool,
+    /// Ticked for the General Ledger report, where the reference opens with it on
+    /// (capture p-648).
+    pub hide_period_subtotals: bool,
     pub no_activity: bool,
     pub year: String,
     pub lower_limits: bool,
@@ -392,7 +398,10 @@ impl ModifyReport {
             zero_amounts: false,
             summarise: kind.default_summarise(),
             chosen_filter: 0,
-            shorten_description: false,
+            // The General Ledger report opens with shortened descriptions on, and
+            // prints "with shortened descriptions" above its first line.
+            shorten_description: kind == Kind::GeneralLedger,
+            hide_period_subtotals: false,
             no_activity: kind.no_activity_label().is_some(),
             year: year.to_string(),
             lower_limits: kind == Kind::Vendor1099,
@@ -519,6 +528,8 @@ pub fn draw_modify_report(ui: &mut egui::Ui, window: &mut ModifyReport) {
         });
         if window.kind.shows_zero_amounts() {
             ui.checkbox(&mut window.zero_amounts, ZERO_AMOUNTS);
+            ui.checkbox(&mut window.hide_period_subtotals, HIDE_SUBTOTALS);
+            ui.checkbox(&mut window.shorten_description, SHORTEN_DESCRIPTION);
         }
         ui.horizontal(|ui| {
             ui.label(FILTERS_ON);
@@ -550,6 +561,20 @@ pub fn draw_modify_report(ui: &mut egui::Ui, window: &mut ModifyReport) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_general_ledger_report_opens_with_short_descriptions() {
+        let window =
+            ModifyReport::new(Kind::GeneralLedger, "12/31/2026", "12/1/2026", "12/31/2026");
+        assert!(window.shorten_description, "capture p-648 has this ticked");
+        assert!(!window.hide_period_subtotals);
+        assert!(!window.zero_amounts);
+        let trial = ModifyReport::new(Kind::TrialBalance, "12/31/2026", "", "");
+        assert!(
+            !trial.shorten_description,
+            "only the ledger opens shortened"
+        );
+    }
 
     #[test]
     fn the_payroll_journal_window_opens_as_captured() {
