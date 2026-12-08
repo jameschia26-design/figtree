@@ -8067,9 +8067,16 @@ impl Shell {
             })
             .unwrap_or_default();
         let (labels, label) = if vendor {
-            // Not captured for a bill; declared rather than guessed from the
-            // invoice's window.
-            (vec!["Purchases Journal".to_string()], "Bill #:")
+            // Capture p-592: a purchase window's journal carries the Purchases
+            // Journal and Cash Disbursements Journal tabs and the same
+            // "Invoice #" label.
+            (
+                journal_behind::PURCHASE_TABS
+                    .iter()
+                    .map(|t| (*t).to_string())
+                    .collect(),
+                "Invoice #:",
+            )
         } else {
             (
                 journal_behind::SALES_TABS

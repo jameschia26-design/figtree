@@ -684,7 +684,7 @@ dlg:sppeachw.dll:7076,dialog,sppeachw.dll,7076,Register Tax Service,spec,"389x20
 dlg:sppeachw.dll:728,dialog,sppeachw.dll,728,FRMso,spec,"505x337, 83 controls"
 dlg:sppeachw.dll:729,dialog,sppeachw.dll,729,Markup of Invoice Items,spec,"250x188, 30 controls"
 dlg:sppeachw.dll:730,dialog,sppeachw.dll,730,Figtree,spec,"350x160, 50 controls"
-dlg:sppeachw.dll:731,dialog,sppeachw.dll,731,Accounting Behind the Screens,built,"capture p-584: Accounting Behind the Screens, the window Write Checks' Journal opens, with its Date and Check Number, the Cash Disbursements Journal tab, Account No./Description/Debit/Credit and the totals; crates/figtree-app/src/journal_behind.rs. The Description column names the account."
+dlg:sppeachw.dll:731,dialog,sppeachw.dll,731,Accounting Behind the Screens,built,"capture p-584: Accounting Behind the Screens, the window Write Checks' Journal opens, with its Date and Check Number, the Cash Disbursements Journal tab, Account No./Description/Debit/Credit and the totals; crates/figtree-app/src/journal_behind.rs. The Description column names the account. Purchase windows carry the Purchases Journal and Cash Disbursements Journal tabs and the same Invoice # label (p-592); the second tab does not open in the reference and is drawn disabled."
 dlg:sppeachw.dll:732,dialog,sppeachw.dll,732,Warning,spec,"200x90, 6 controls"
 dlg:sppeachw.dll:733,dialog,sppeachw.dll,733,Maintain Item Prices - Filter Selection,spec,"360x150, 5 controls"
 dlg:sppeachw.dll:734,dialog,sppeachw.dll,734,Maintain Item Prices,built,crates/figtree-app/src/item_prices.rs from capture p-201
@@ -1897,6 +1897,9 @@ cap:p-587-row-menu.png,capture,vm,p-587-row-menu.png,row menu,captured,
 cap:p-588-note-window.png,capture,vm,p-588-note-window.png,note window,captured,
 cap:p-589-accounting-behind-screens-sales-journal.png,capture,vm,p-589-accounting-behind-screens-sales-journal.png,accounting behind screens sales journal,captured,
 cap:p-59-analysis-menu.png,capture,vm,p-59-analysis-menu.png,analysis menu,captured,
+cap:p-590-purchases-receive-inventory.png,capture,vm,p-590-purchases-receive-inventory.png,purchases receive inventory,captured,
+cap:p-591-create-event.png,capture,vm,p-591-create-event.png,create event,captured,
+cap:p-592-accounting-behind-screens-purchase-journal.png,capture,vm,p-592-accounting-behind-screens-purchase-journal.png,accounting behind screens purchase journal,captured,
 cap:p-60-year-end-wizard-welcome.png,capture,vm,p-60-year-end-wizard-welcome.png,year end wizard welcome,captured,
 cap:p-61-year-end-cancel-prompt.png,capture,vm,p-61-year-end-cancel-prompt.png,year end cancel prompt,captured,
 cap:p-62-services-menu.png,capture,vm,p-62-services-menu.png,services menu,captured,

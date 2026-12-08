@@ -772,7 +772,7 @@
   "status": "built"
  },
  "dlg:sppeachw.dll:731": {
-  "notes": "capture p-584: Accounting Behind the Screens, the window Write Checks' Journal opens, with its Date and Check Number, the Cash Disbursements Journal tab, Account No./Description/Debit/Credit and the totals; crates/figtree-app/src/journal_behind.rs. The Description column names the account.",
+  "notes": "capture p-584: Accounting Behind the Screens, the window Write Checks' Journal opens, with its Date and Check Number, the Cash Disbursements Journal tab, Account No./Description/Debit/Credit and the totals; crates/figtree-app/src/journal_behind.rs. The Description column names the account. Purchase windows carry the Purchases Journal and Cash Disbursements Journal tabs and the same Invoice # label (p-592); the second tab does not open in the reference and is drawn disabled.",
   "status": "built"
  },
  "dlg:sppeachw.dll:734": {

@@ -295,7 +295,9 @@
  "dlg:sppeachw.dll:731": {
   "capture": "p-584-accounting-behind-the-screens.png",
   "invoice_capture": "p-589-accounting-behind-screens-sales-journal.png",
-  "note": "Write Checks > Journal"
+  "note": "Write Checks > Journal",
+  "purchase_capture": "p-592-accounting-behind-screens-purchase-journal.png",
+  "second_tab_note": "p-589 shows the Cash Receipts Journal tab on an unpaid invoice; clicking it does not open it, so the window draws it disabled rather than empty."
  },
  "dlg:sppeachw.dll:736": {
   "capture": "p-545-split-transaction.png"
@@ -314,6 +316,10 @@
   "defaults": true,
   "validation": true,
   "validation_capture": "p-565-find-transactions-results.png"
+ },
+ "window:event": {
+  "capture": "p-591-create-event.png",
+  "note": "transaction windows' Event button: type, ID, event type radios, note, Action Items tick and completed-on date"
  },
  "window:note": {
   "capture": "p-588-note-window.png",
