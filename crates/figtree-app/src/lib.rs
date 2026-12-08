@@ -1600,6 +1600,9 @@ impl Shell {
         self.handle_settlement_journal();
         self.handle_settlement_buttons();
         self.handle_order_convert();
+        if let Some(label) = take_link_click() {
+            self.open_link(&label);
+        }
         self.handle_print_job();
         // The cash account prompt hands over to the entry window on OK.
         let prompted: Option<(settlement::Kind, String, String)> =
@@ -2615,6 +2618,46 @@ impl Shell {
     /// Runs the save pass over the open windows, as a frame would.
     /// Opening the Crystal Reports list raises the reference's warning once
     /// (capture p-383).
+    /// A hub page's link opens the window or report it names, as capture p-115
+    /// through p-122 show them.
+    pub fn open_link(&mut self, label: &str) {
+        match label {
+            "View Account List" => self.open_account_list(),
+            "View Balance Sheet" => self.open_report_selector(Some("Financial Statements")),
+            "View Income Statement" => self.open_report_selector(Some("Financial Statements")),
+            "View Aged Payables Report" => self.open_report_selector(Some("Accounts Payable")),
+            "View Aged Receivables Report" => {
+                self.open_report_selector(Some("Accounts Receivable"));
+            }
+            "Reconcile Accounts and Import Bank Statements" => {
+                self.open_screen("Account Reconciliation");
+            }
+            "View Sales Invoices List" => self.open_screen("Sales/Invoicing"),
+            "Receive Money" => self.open_settlement(settlement::Kind::Receipt),
+            "View Purchases List" => self.open_screen("Purchases/Receive Inventory"),
+            "Make a Payment" => self.open_settlement(settlement::Kind::Payment),
+            "Set up a Budget" => self.open_screen("Budgets"),
+            "General Journal Entry" => self.open_screen("General Journal Entry"),
+            "View All Banking Reports" => {
+                self.open_report_selector(Some("Account Reconciliation"));
+            }
+            "View All Company Reports" => self.open_report_selector(Some("Company Reports")),
+            "View All Vendor & Purchases Reports" => {
+                self.open_report_selector(Some("Accounts Payable"));
+            }
+            "View All Employees & Payroll Reports" => {
+                self.open_report_selector(Some("Payroll"));
+            }
+            "View All Inventory & Services Reports" => {
+                self.open_report_selector(Some("Inventory"));
+            }
+            "View All Financial Statements" => {
+                self.open_report_selector(Some("Financial Statements"));
+            }
+            other => self.status.message = other.to_string(),
+        }
+    }
+
     /// Convert asks the reference's Convert Quote dialog (template
     /// pawlegacy.dll:151), which is a form we do not fill in yet.
     fn handle_order_convert(&mut self) {
@@ -14673,7 +14716,7 @@ fn draw_centre_page(shell: &mut Shell, ui: &mut egui::Ui) {
                             ui.with_layout(
                                 egui::Layout::right_to_left(egui::Align::Center),
                                 |ui| {
-                                    let _ = ui.link("View Detailed List");
+                                    status_link(ui, "View Detailed List");
                                 },
                             );
                         });
@@ -14702,7 +14745,7 @@ fn draw_centre_page(shell: &mut Shell, ui: &mut egui::Ui) {
                                 );
                             });
                         }
-                        let _ = ui.link("View All Banking Reports");
+                        status_link(ui, "View All Banking Reports");
                     });
                 },
             );
@@ -14728,7 +14771,7 @@ fn draw_centre_page(shell: &mut Shell, ui: &mut egui::Ui) {
                         let _ = ui.add_enabled(false, egui::Button::new("Import Bank Statement"));
                     });
                     status_panel(ui, "Figtree Solutions", |ui| {
-                        let _ = ui.link("Checks & Forms");
+                        status_link(ui, "Checks & Forms");
                     });
                 },
             );
@@ -14774,7 +14817,7 @@ fn draw_centre_page(shell: &mut Shell, ui: &mut egui::Ui) {
                                 );
                             });
                         }
-                        let _ = ui.link("View All Vendor & Purchases Reports");
+                        status_link(ui, "View All Vendor & Purchases Reports");
                     });
                 },
             );
@@ -14796,10 +14839,10 @@ fn draw_centre_page(shell: &mut Shell, ui: &mut egui::Ui) {
                         });
                         let page = shell.status_page();
                         draw_aging(ui, &page.aged_payables, "hub-aged-payables");
-                        let _ = ui.link("View Aged Payables Report");
+                        status_link(ui, "View Aged Payables Report");
                     });
                     status_panel(ui, "Figtree Solutions", |ui| {
-                        let _ = ui.link("Checks & Forms");
+                        status_link(ui, "Checks & Forms");
                     });
                 },
             );
@@ -14823,7 +14866,7 @@ fn draw_centre_page(shell: &mut Shell, ui: &mut egui::Ui) {
                 |ui| {
                     status_panel(ui, "Inventory", |ui| {
                         draw_inventory_list(ui, &shell.inventory_rows());
-                        let _ = ui.link("View Detailed List");
+                        status_link(ui, "View Detailed List");
                     });
                 },
             );
@@ -14846,7 +14889,7 @@ fn draw_centre_page(shell: &mut Shell, ui: &mut egui::Ui) {
                                 );
                             });
                         }
-                        let _ = ui.link("View All Inventory & Services Reports");
+                        status_link(ui, "View All Inventory & Services Reports");
                     });
                 },
             );
@@ -14862,12 +14905,12 @@ fn draw_centre_page(shell: &mut Shell, ui: &mut egui::Ui) {
                                 ui.label(format!("- {line}"));
                             }
                         });
-                        let _ = ui.link("View Inventory Profitability Report");
+                        status_link(ui, "View Inventory Profitability Report");
                     });
                     status_panel(ui, "Figtree Solutions", |ui| {
                         ui.horizontal(|ui| {
-                            let _ = ui.link("3rd Party Add-on Solutions");
-                            let _ = ui.link("Training");
+                            status_link(ui, "3rd Party Add-on Solutions");
+                            status_link(ui, "Training");
                         });
                     });
                 },
@@ -14892,7 +14935,7 @@ fn draw_centre_page(shell: &mut Shell, ui: &mut egui::Ui) {
                 |ui| {
                     status_panel(ui, "Employees", |ui| {
                         draw_employees(ui, &shell.employee_list_rows());
-                        let _ = ui.link("View Detailed List");
+                        status_link(ui, "View Detailed List");
                     });
                     status_panel(ui, "1099 Vendors", |ui| {
                         egui::Grid::new("hub-1099")
@@ -14911,7 +14954,7 @@ fn draw_centre_page(shell: &mut Shell, ui: &mut egui::Ui) {
                             });
                         // Nothing marks a vendor as a 1099 vendor yet,
                         // so the grid keeps its headings and no rows.
-                        let _ = ui.link("View Detailed List");
+                        status_link(ui, "View Detailed List");
                     });
                 },
             );
@@ -14934,7 +14977,7 @@ fn draw_centre_page(shell: &mut Shell, ui: &mut egui::Ui) {
                                 );
                             });
                         }
-                        let _ = ui.link("View All Employees & Payroll Reports");
+                        status_link(ui, "View All Employees & Payroll Reports");
                     });
                 },
             );
@@ -14943,11 +14986,11 @@ fn draw_centre_page(shell: &mut Shell, ui: &mut egui::Ui) {
                 egui::Layout::top_down(egui::Align::LEFT),
                 |ui| {
                     status_panel(ui, "Figtree Solutions", |ui| {
-                        let _ = ui.link("Full-Service Payroll");
-                        let _ = ui.link("In-House Payroll");
+                        status_link(ui, "Full-Service Payroll");
+                        status_link(ui, "In-House Payroll");
                         ui.horizontal(|ui| {
-                            let _ = ui.link("Checks & Forms");
-                            let _ = ui.link("Product Feedback");
+                            status_link(ui, "Checks & Forms");
+                            status_link(ui, "Product Feedback");
                         });
                     });
                 },
@@ -14990,7 +15033,7 @@ fn draw_centre_page(shell: &mut Shell, ui: &mut egui::Ui) {
                                 );
                             });
                         }
-                        let _ = ui.link("View All Financial Statements");
+                        status_link(ui, "View All Financial Statements");
                     });
                     status_panel(ui, "Company Reports", |ui| {
                         for name in COMPANY_REPORTS {
@@ -15005,7 +15048,7 @@ fn draw_centre_page(shell: &mut Shell, ui: &mut egui::Ui) {
                                 );
                             });
                         }
-                        let _ = ui.link("View All Company Reports");
+                        status_link(ui, "View All Company Reports");
                     });
                     status_panel(ui, "Revenue: Year to Date", |ui| {
                         let page = shell.status_page();
@@ -15027,11 +15070,11 @@ fn draw_centre_page(shell: &mut Shell, ui: &mut egui::Ui) {
                             });
                         }
                         ui.horizontal(|ui| {
-                            let _ = ui.link("View Income Statement");
+                            status_link(ui, "View Income Statement");
                             ui.with_layout(
                                 egui::Layout::right_to_left(egui::Align::Center),
                                 |ui| {
-                                    let _ = ui.link("Set up a Budget");
+                                    status_link(ui, "Set up a Budget");
                                 },
                             );
                         });
@@ -15313,9 +15356,25 @@ const AGING_COLOURS: [egui::Color32; 4] = [
     egui::Color32::from_rgb(248, 106, 70),
 ];
 
-/// A link the reference prints under a panel.
+thread_local! {
+    /// The link a hub page's last frame was clicked on. The pages are drawn by
+    /// free functions, so a click on one of the reference's links comes back
+    /// through here and the shell acts on it once the frame is finished.
+    static LINK_CLICKED: std::cell::RefCell<Option<String>> =
+        const { std::cell::RefCell::new(None) };
+}
+
+/// A link the reference prints under a panel; a click is taken by the shell
+/// after the frame, so the caller stays a drawing function.
 fn status_link(ui: &mut egui::Ui, text: &str) {
-    let _ = ui.link(text);
+    if ui.link(text).clicked() {
+        LINK_CLICKED.with(|clicked| *clicked.borrow_mut() = Some(text.to_string()));
+    }
+}
+
+/// Takes the link a hub page was clicked on, if any.
+pub fn take_link_click() -> Option<String> {
+    LINK_CLICKED.with(|clicked| clicked.borrow_mut().take())
 }
 
 /// The page (capture p-115): its toolbar, then two columns of framed panels.

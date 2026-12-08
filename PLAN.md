@@ -277,6 +277,16 @@ draws them. `Tasks > System > Post` and `Unpost` open the extracted posting
 template (pawlegacy.dll:244) and are `built`, not `gap`. Matrix: 2006 rows, 627
 built, 660 captured, 507 spec, 210 gap, 2 pass.
 
+**Hub links (2026-12-08, later):** the links every hub page prints were drawn
+and did nothing. They now act: View Account List opens the account list, View
+Balance Sheet and View Income Statement open the report chooser on financial
+statements, the aged reports open theirs, Reconcile Accounts opens Account
+Reconciliation, View Sales Invoices List and View Purchases List open their
+windows, Receive Money and Make a Payment open the settlement windows, Set up a
+Budget opens budgets, and the four "View All ... Reports" links open the chooser
+on their group. A link the pages do not have only says its name. Covered by
+hub_links.rs.
+
 **Convert (2026-12-08, later):** the document windows' Convert button was drawn
 and did nothing; it now opens the extracted Convert Quote dialog
 (pawlegacy.dll:151) and a test presses New then Convert and asserts the dialog
