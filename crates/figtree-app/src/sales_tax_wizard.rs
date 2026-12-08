@@ -241,30 +241,37 @@ pub fn draw_tax_wizard(ui: &mut egui::Ui, wizard: &mut TaxWizard) {
     if let Some(message) = &wizard.message {
         ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), message.clone());
     }
+    // The wizard's buttons sit on the foot: Help on the left, the three steps
+    // on the right, rightmost first (capture p-204).
     ui.horizontal(|ui| {
         if ui.button("Help").clicked() {
             // The reference opens its help file; ours has none to open.
         }
-        if ui.button("Cancel").clicked() {
-            wizard.message = None;
-        }
-        ui.add_enabled(wizard.back_enabled(), egui::Button::new("< Back"));
-        let next = ui.add_enabled(wizard.can_advance(), egui::Button::new("Next >"));
-        if next.clicked() {
-            if wizard.step_choice {
-                wizard.step_choice = false;
-                wizard.page = 2;
-            } else {
-                wizard.page = 3;
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            let next = ui.add_enabled(wizard.can_advance(), egui::Button::new("Next >"));
+            if next.clicked() {
+                if wizard.step_choice {
+                    wizard.step_choice = false;
+                    wizard.page = 2;
+                } else {
+                    wizard.page = 3;
+                }
             }
-        }
-        if !wizard.step_choice && ui.button("Finish").clicked() {
-            wizard.tax.rate = format!(
-                "{:.5}",
-                wizard.total_rate.trim().parse::<f64>().unwrap_or(0.0)
-            );
-            wizard.save_requested = true;
-        }
+            let back = ui.add_enabled(wizard.back_enabled(), egui::Button::new("< Back"));
+            if back.clicked() && wizard.page > 1 {
+                wizard.page -= 1;
+            }
+            if ui.button("Cancel").clicked() {
+                wizard.message = None;
+            }
+            if !wizard.step_choice && ui.button("Finish").clicked() {
+                wizard.tax.rate = format!(
+                    "{:.5}",
+                    wizard.total_rate.trim().parse::<f64>().unwrap_or(0.0)
+                );
+                wizard.save_requested = true;
+            }
+        });
     });
 }
 

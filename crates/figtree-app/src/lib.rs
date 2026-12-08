@@ -1355,6 +1355,11 @@ impl Shell {
             // A wizard's title names the page it is on, so it follows the page.
             let title = match &w.body {
                 Body::NewCompany(wizard) => wizard.title(),
+                // The filter's own window names the step it is on (capture
+                // p-269); pressing OK gives the bill list its plain title.
+                Body::SelectForPayment(window) if window.filter_open => {
+                    "Select for Payment - Filter Selection".to_string()
+                }
                 _ => w.title.clone(),
             };
             let mut window = egui::Window::new(&title)

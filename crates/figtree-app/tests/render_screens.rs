@@ -51,7 +51,7 @@ const SCREENS: [(&str, &str); 53] = [
     ("Shipments", "shipments"),
     ("Finance Charge", "finance-charge"),
     ("Item Prices", "item-prices"),
-    ("Set Up Sales Taxes", "sales-taxes"),
+    ("Sales Taxes", "sales-taxes"),
     ("Select for Payment", "select-for-payment"),
     ("Account Reconciliation", "account-reconciliation"),
     ("Vendors", "maintain-vendors"),
