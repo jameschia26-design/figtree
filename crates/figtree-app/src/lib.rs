@@ -50,11 +50,13 @@ pub const PAYROLL_SETUP_REFUSAL: &str =
     "You cannot run payroll until you complete the Payroll Set Up Wizard. \
      Click OK to continue setting up payroll.";
 pub mod beginning_balances;
+pub mod customize_toolbars;
 pub mod finance_charges;
 pub mod gl_defaults;
 pub mod global_options;
 pub mod inventory_defaults;
 pub mod job_defaults;
+pub mod maintain_units;
 pub mod memorized;
 pub mod modify_report;
 pub mod new_company;
@@ -84,6 +86,7 @@ pub mod terms_info;
 pub mod time_expense;
 pub mod users;
 pub mod void_checks;
+pub mod void_invoice;
 pub mod write_checks;
 pub mod year_end;
 

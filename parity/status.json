@@ -683,6 +683,14 @@
   "notes": "the window titled \"Back Up Company\" is built in crates/figtree-app/src/backup.rs with its own tests",
   "status": "built"
  },
+ "dlg:pawlegacy.dll:820": {
+  "notes": "window 270x210 from the dialog template: windows list, commands list, Move, description line and OK/Cancel/Restore Defaults/Help. Reordering, adding an offered command and restoring the shipped order are built and tested",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:821": {
+  "notes": "window 310x56 from the dialog template: the voiding sentence with its date box, the five headings across the one invoice row, OK and Cancel. The reversal swaps every debit and credit, carries the typed date and marks itself a reversal; no invoice or an unreadable date stops it with a code, because the reference's own sentence was not captured",
+  "status": "built"
+ },
  "dlg:pawlegacy.dll:836": {
   "notes": "crates/figtree-app/src/deposit.rs from capture p-208",
   "status": "built"
@@ -697,6 +705,10 @@
  },
  "dlg:pawlegacy.dll:863": {
   "notes": "crates/figtree-app/src/assemblies.rs from capture p-322; posting derived",
+  "status": "built"
+ },
+ "dlg:pawlegacy.dll:865": {
+  "notes": "window 375x220 from the dialog template: U/M ID with record arrows, description, Inactive tick, number of stocking units, the unit grid, Close/Save/Erase/Change ID/Ne/Help. Save, erase, change-ID and lookup built and tested; an empty ID or zero stocking units is refused as a code",
   "status": "built"
  },
  "dlg:pawlegacy.dll:9000": {

@@ -357,8 +357,8 @@ dlg:pawlegacy.dll:812,dialog,pawlegacy.dll,812,Back Up Company,built,"the window
 dlg:pawlegacy.dll:813,dialog,pawlegacy.dll,813,BRView3,spec,"375x223, 69 controls"
 dlg:pawlegacy.dll:8130,dialog,pawlegacy.dll,8130,Revisions,spec,"480x250, 12 controls"
 dlg:pawlegacy.dll:817,dialog,pawlegacy.dll,817,Registration Complete,spec,"350x100, 4 controls"
-dlg:pawlegacy.dll:820,dialog,pawlegacy.dll,820,Customize Toolbars,spec,"270x210, 11 controls"
-dlg:pawlegacy.dll:821,dialog,pawlegacy.dll,821,Void Existing Invoice,spec,"310x56, 15 controls"
+dlg:pawlegacy.dll:820,dialog,pawlegacy.dll,820,Customize Toolbars,built,"window 270x210 from the dialog template: windows list, commands list, Move, description line and OK/Cancel/Restore Defaults/Help. Reordering, adding an offered command and restoring the shipped order are built and tested"
+dlg:pawlegacy.dll:821,dialog,pawlegacy.dll,821,Void Existing Invoice,built,"window 310x56 from the dialog template: the voiding sentence with its date box, the five headings across the one invoice row, OK and Cancel. The reversal swaps every debit and credit, carries the typed date and marks itself a reversal; no invoice or an unreadable date stops it with a code, because the reference's own sentence was not captured"
 dlg:pawlegacy.dll:823,dialog,pawlegacy.dll,823,Register Figtree,spec,"407x220, 25 controls"
 dlg:pawlegacy.dll:829,dialog,pawlegacy.dll,829,Figtree,spec,"308x60, 5 controls"
 dlg:pawlegacy.dll:836,dialog,pawlegacy.dll,836,Select for Deposit,built,crates/figtree-app/src/deposit.rs from capture p-208
@@ -368,7 +368,7 @@ dlg:pawlegacy.dll:861,dialog,pawlegacy.dll,861,Find,built,"captures p-565 and p-
 dlg:pawlegacy.dll:862,dialog,pawlegacy.dll,862,Clear Checks and Bank Credits,spec,"380x120, 16 controls"
 dlg:pawlegacy.dll:863,dialog,pawlegacy.dll,863,Build/Unbuild Assemblies,built,crates/figtree-app/src/assemblies.rs from capture p-322; posting derived
 dlg:pawlegacy.dll:864,dialog,pawlegacy.dll,864,Item Multi-Packs,spec,"307x263, 27 controls"
-dlg:pawlegacy.dll:865,dialog,pawlegacy.dll,865,Maintain Units/Measures,spec,"375x220, 17 controls"
+dlg:pawlegacy.dll:865,dialog,pawlegacy.dll,865,Maintain Units/Measures,built,"window 375x220 from the dialog template: U/M ID with record arrows, description, Inactive tick, number of stocking units, the unit grid, Close/Save/Erase/Change ID/Ne/Help. Save, erase, change-ID and lookup built and tested; an empty ID or zero stocking units is refused as a code"
 dlg:pawlegacy.dll:866,dialog,pawlegacy.dll,866,Create a New Revision,spec,"414x284, 26 controls"
 dlg:pawlegacy.dll:867,dialog,pawlegacy.dll,867,Imported Interest,spec,"319x140, 6 controls"
 dlg:pawlegacy.dll:869,dialog,pawlegacy.dll,869,Autoclearing Records,spec,"250x66, 2 controls"
