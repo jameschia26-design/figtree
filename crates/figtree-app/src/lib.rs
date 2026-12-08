@@ -1492,6 +1492,7 @@ impl Shell {
         self.handle_invoice_serial();
         self.handle_invoice_layout();
         self.handle_invoice_reports();
+        self.handle_settlement_journal();
         self.handle_print_job();
         // The cash account prompt hands over to the entry window on OK.
         let prompted: Option<(settlement::Kind, String, String)> =
@@ -7936,10 +7937,12 @@ impl Shell {
                 Body::JournalBehind(window) => {
                     let (debit, credit) = window.totals();
                     let mut text = format!(
-                        "{}\n{}\n{}",
+                        "{}\n{}\n{}\n{}\n{}",
                         journal_behind::TITLE,
                         window.date,
-                        window.number
+                        window.number_label,
+                        window.number,
+                        window.tabs.join("|")
                     );
                     for row in &window.rows {
                         text.push_str(&format!(
@@ -8519,6 +8522,145 @@ impl Shell {
             }
         }
         self.handle_invoice_reports();
+    }
+
+    /// A Payments window's Journal opens Accounting Behind the Screens with its
+    /// one Cash Disbursements Journal tab (capture p-624). With nothing typed the
+    /// grid holds the cash account row and no amounts, as the capture shows.
+    pub fn handle_settlement_journal(&mut self) {
+        let wanted = self.windows.iter().position(|window| match &window.body {
+            Body::Settlement(form) => form.journal_requested,
+            _ => false,
+        });
+        let Some(index) = wanted else { return };
+        let (date, number, kind, amount, cash) = match &mut self.windows[index].body {
+            Body::Settlement(form) => {
+                form.journal_requested = false;
+                (
+                    form.date.clone(),
+                    form.check_number.trim().to_string(),
+                    form.kind,
+                    form.parsed_amount().ok(),
+                    form.cash_account_number.clone(),
+                )
+            }
+            _ => return,
+        };
+        let chart = self.db.chart().unwrap_or_default();
+        let account_name = |number: &str| {
+            chart
+                .accounts()
+                .iter()
+                .find(|account| account.number == number)
+                .map(|account| account.description.clone())
+        };
+        let mut rows = Vec::new();
+        let amount = amount.filter(|value| value.cents() > 0);
+        let period = self
+            .db
+            .period_for(figtree_core::arap::Date::today())
+            .unwrap_or(figtree_core::period::Period::new(2026, 12));
+        let entry = match (amount, crate::invoice::posting_accounts(&chart)) {
+            (Some(paid), Ok(mut accounts)) => {
+                if !cash.is_empty() {
+                    accounts.bank = cash.clone();
+                }
+                let date_text = date.clone();
+                match kind {
+                    settlement::Kind::Payment => figtree_core::posting::ap_payment(
+                        &accounts,
+                        &date_text,
+                        period,
+                        &number,
+                        "00000000",
+                        paid,
+                        figtree_core::money::Cents::ZERO,
+                    )
+                    .ok(),
+                    settlement::Kind::Receipt => figtree_core::posting::ar_receipt(
+                        &accounts,
+                        &date_text,
+                        period,
+                        &number,
+                        "00000000",
+                        paid,
+                        figtree_core::money::Cents::ZERO,
+                    )
+                    .ok(),
+                }
+            }
+            _ => None,
+        };
+        if let Some(entry) = entry {
+            for line in &entry.rows {
+                let is_bank = line.account == cash;
+                rows.push(journal_behind::BehindRow {
+                    account: line.account.clone(),
+                    description: if is_bank {
+                        "Check Amount".to_string()
+                    } else {
+                        account_name(&line.account).unwrap_or_else(|| line.description.clone())
+                    },
+                    debit: if line.debit.cents() == 0 {
+                        String::new()
+                    } else {
+                        line.debit.display()
+                    },
+                    credit: if line.credit.cents() == 0 {
+                        String::new()
+                    } else {
+                        line.credit.display()
+                    },
+                });
+            }
+        } else if !cash.is_empty() {
+            rows.push(journal_behind::BehindRow {
+                account: cash.clone(),
+                description: "Check Amount".to_string(),
+                debit: String::new(),
+                credit: String::new(),
+            });
+        }
+        if rows.is_empty() {
+            // Opened before the cash account is chosen, the reference still
+            // knows which account the check will touch (capture p-624).
+            if let Ok(accounts) = crate::invoice::posting_accounts(&chart) {
+                rows.push(journal_behind::BehindRow {
+                    account: accounts.bank.clone(),
+                    description: "Check Amount".to_string(),
+                    debit: String::new(),
+                    credit: String::new(),
+                });
+            }
+        }
+        let tabs = journal_behind::PAYMENT_TABS
+            .iter()
+            .map(|tab| (*tab).to_string())
+            .collect();
+        self.windows.push(OpenWindow {
+            title: journal_behind::TITLE.to_string(),
+            body: Body::JournalBehind(Box::new(journal_behind::BehindWindow {
+                date,
+                number_label: "Check Number:".to_string(),
+                number,
+                tabs,
+                active_tab: 0,
+                rows,
+                close_requested: false,
+            })),
+            open: true,
+        });
+        self.status.message = journal_behind::TITLE.to_string();
+    }
+
+    /// Presses the open Payments window's Journal button, for tests.
+    pub fn press_settlement_journal_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::Settlement(form) = &mut window.body {
+                form.journal_requested = true;
+            }
+        }
+        self.handle_settlement_journal();
     }
 
     fn menu_bar(&mut self, ui: &mut egui::Ui) {

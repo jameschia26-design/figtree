@@ -9,6 +9,10 @@ pub const COLUMNS: [&str; 4] = ["Account No.", "Description", "Debit", "Credit"]
 pub const CHECK_TABS: [&str; 1] = ["Cash Disbursements Journal"];
 /// The tabs an invoice's journal window carries (capture p-589).
 pub const SALES_TABS: [&str; 2] = ["Sales Journal", "Cash Receipts Journal"];
+/// The tabs a Payments window's journal carries: one, named for cash going out
+/// (capture p-624).
+pub const PAYMENT_TABS: [&str; 1] = ["Cash Disbursements Journal"];
+
 /// The tabs a purchase window's journal carries (capture p-592).
 pub const PURCHASE_TABS: [&str; 2] = ["Purchases Journal", "Cash Disbursements Journal"];
 

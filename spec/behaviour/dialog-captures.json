@@ -346,6 +346,11 @@
   "capture": "p-588-note-window.png",
   "note": "transaction window's Note button; three tabs and the print placement"
  },
+ "window:payments-journal": {
+  "capture": "p-624-payments-journal.png",
+  "note": "a Payments window's Journal opens Accounting Behind the Screens with one Cash Disbursements Journal tab, a Check Number label and the cash account row named Check Amount; nothing typed leaves the amounts blank",
+  "windows_capture": "p-623-payments-window.png"
+ },
  "window:purchase-layout": {
   "capture": "p-612-purchase-layout-menu.png",
   "customize_capture": "p-613-maintain-purchase-templates.png",
@@ -362,6 +367,10 @@
   "purchase_capture": "p-601-create-recurring-purchases.png",
   "sentences": "Monthly: on the 7th every month. Per period: on the 7th every period. Quarterly: on the 7th every three months. Twice a year: on the 7th every six months. Yearly: on the 7th every twelve months. The two weekly choices name the weekday of the first date instead: Monday(s) every two weeks and Monday(s) every four weeks (captures p-603 to p-608)."
  },
+ "window:retired-service-upgrade": {
+  "capture": "p-621-service-no-longer-available-upgrade.png",
+  "note": "Transmit Electronic Payments answers with the upgrade wording and a single OK"
+ },
  "window:row-menu": {
   "capture": "p-609-purchase-row-menu.png",
   "note": "the transaction windows' Row button opens a small menu carrying Add and Remove; Add appends a line and Remove takes the last one away"
@@ -370,5 +379,9 @@
   "capture": "p-615-sales-layout-menu.png",
   "customize_capture": "p-616-maintain-sales-invoicing-templates.png",
   "note": "a sales window's Layout menu offers Predefined>Product (ticked), Predefined>Service and Professional, then Customize Invoice Layout, which opens Maintain Sales/Invoicing Templates with its Entry Screen and Printed Form tick columns, the More Options for Printed Form panel (Invoice form, three links) and the * = required for entry screen note. Its Reports menu was not captured and stays unwired."
+ },
+ "window:tasks-menu": {
+  "capture": "p-620-tasks-menu-select-for-payment-submenu.png",
+  "note": "Select for Payment carries a submenu: Paper Checks, Electronic Payments"
  }
 }

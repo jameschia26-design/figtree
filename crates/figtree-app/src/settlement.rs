@@ -97,6 +97,9 @@ pub struct SettlementForm {
     /// The head of the reference's window: check number, the payee block and
     /// the memo (capture p-558).
     pub check_number: String,
+    /// The Journal button opens Accounting Behind the Screens with its single
+    /// Cash Disbursements Journal tab (capture p-624).
+    pub journal_requested: bool,
     pub memo: String,
     pub payee_name: String,
     pub address_1: String,
@@ -126,6 +129,7 @@ impl SettlementForm {
             date: Date::today().us_long(),
             amount: String::new(),
             cash_account_number: String::new(),
+            journal_requested: false,
             cash_account,
             open: Vec::new(),
             apply_tab: ApplyTab::Invoices,
