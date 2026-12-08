@@ -233,6 +233,18 @@ reference draws an arrowed flow diagram with icons and pale artwork we do not
 copy; icons in the bar likewise stay redrawn. Both are recorded as artwork, not
 layout, and neither screen is claimed as `pass` on pixels.
 
+**Measured screens (2026-12-08):** every screen the render test produces is now
+paired with its capture in `spec/behaviour/screen-alignments.json` — the seven
+navigation centres (p-115 .. p-122) plus Sales Orders (p-658), Credit Memos
+(p-209), Select for Deposit (p-208), Inventory Adjustments (p-215), Build/Unbuild
+Assemblies (p-322), Account Reconciliation (p-207), Account Register (p-206),
+Maintain Budgets (p-217), Write Checks (p-189), Maintain Jobs (p-43),
+Sales/Invoicing (p-160), Purchases/Receive Inventory (p-161), Customer List
+(p-01), Vendor List (p-09), Account List (p-133), General Journal List (p-16).
+Each was rebuilt against its capture first, so the measurement compares like with
+like. None is claimed as `pass` on pixels: the toolbar icons, the flow-diagram
+arrows and the window chrome are redrawn, not copied.
+
 **Lists (2026-12-08):** the Customer List now uses the reference's list window
 (capture p-01): its toolbar, the Search For row with the field combo, the Tasks
 and Reports sidebar, the six columns Customer ID, Customer Name, Contact,

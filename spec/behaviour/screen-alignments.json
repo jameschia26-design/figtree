@@ -3,34 +3,70 @@
  "screens": {
   "about": {
    "capture": "p-344-about.png",
-   "mean_abs_diff": 32.2,
+   "mean_abs_diff": 31.7,
    "offset": [
     350,
     200
    ],
    "scale": 0.65
   },
+  "account-list": {
+   "capture": "p-133-account-list.png",
+   "mean_abs_diff": 33.7,
+   "offset": [
+    11,
+    235
+   ],
+   "scale": 0.65
+  },
+  "account-reconciliation": {
+   "capture": "p-207-account-reconciliation.png",
+   "mean_abs_diff": 25.0,
+   "offset": [
+    190,
+    98
+   ],
+   "scale": 0.6
+  },
+  "account-register": {
+   "capture": "p-206-account-register.png",
+   "mean_abs_diff": 36.8,
+   "offset": [
+    234,
+    108
+   ],
+   "scale": 0.77
+  },
   "action-items": {
    "capture": "p-34-action-items.png",
-   "mean_abs_diff": 38.2,
+   "mean_abs_diff": 37.8,
    "offset": [
     398,
     264
    ],
    "scale": 0.6
   },
+  "assemblies": {
+   "capture": "p-322-build-unbuild-assemblies.png",
+   "mean_abs_diff": 32.0,
+   "offset": [
+    285,
+    140
+   ],
+   "scale": 0.72
+  },
   "auto-backup": {
    "capture": "p-647-peachtree-automatic-backup.png",
-   "mean_abs_diff": 17.5,
+   "mean_abs_diff": 17.1,
    "offset": [
-    85,
+    90,
     262
    ],
    "scale": 0.6
   },
   "backup": {
    "capture": "p-349-back-up-company.png",
-   "mean_abs_diff": 27.3,
+   "mean_abs_diff": 27.0,
    "offset": [
     77,
     260
@@ -39,16 +75,34 @@
   },
   "business-status": {
    "capture": "p-115-hub-business-status.png",
-   "mean_abs_diff": 31.6,
+   "mean_abs_diff": 31.0,
    "offset": [
-    355,
-    72
+    379,
+    125
+   ],
+   "scale": 0.62
+  },
+  "credit-memos": {
+   "capture": "p-209-credit-memos.png",
+   "mean_abs_diff": 28.5,
+   "offset": [
+    99,
+    103
+   ],
+   "scale": 0.72
+  },
+  "customer-list": {
+   "capture": "p-01-customers-list.png",
+   "mean_abs_diff": 25.1,
+   "offset": [
+    160,
+    101
    ],
    "scale": 0.65
   },
   "daily-register": {
    "capture": "p-371-daily-register.png",
-   "mean_abs_diff": 32.4,
+   "mean_abs_diff": 31.9,
    "offset": [
     381,
     175
@@ -57,12 +111,21 @@
   },
   "data-verification": {
    "capture": "p-346-data-verification.png",
-   "mean_abs_diff": 27.0,
+   "mean_abs_diff": 26.8,
    "offset": [
     243,
     276
    ],
    "scale": 0.58
+  },
+  "general-journal-list": {
+   "capture": "p-16-general-journal-list.png",
+   "mean_abs_diff": 25.3,
+   "offset": [
+    307,
+    104
+   ],
+   "scale": 0.65
   },
   "hub-banking": {
    "capture": "p-119-hub-banking.png",
@@ -129,7 +192,7 @@
   },
   "import-export": {
    "capture": "p-554-select-import-export.png",
-   "mean_abs_diff": 34.1,
+   "mean_abs_diff": 33.8,
    "offset": [
     382,
     104
@@ -138,16 +201,43 @@
   },
   "internet-setup": {
    "capture": "p-342-internet-connection-setup.png",
-   "mean_abs_diff": 25.8,
+   "mean_abs_diff": 26.7,
    "offset": [
-    205,
-    138
+    214,
+    142
+   ],
+   "scale": 0.63
+  },
+  "inventory-adjustments": {
+   "capture": "p-215-inventory-adjustments.png",
+   "mean_abs_diff": 32.1,
+   "offset": [
+    330,
+    114
    ],
    "scale": 0.58
   },
+  "jobs": {
+   "capture": "p-43-maintain-jobs.png",
+   "mean_abs_diff": 25.9,
+   "offset": [
+    46,
+    157
+   ],
+   "scale": 0.67
+  },
+  "maintain-budgets": {
+   "capture": "p-217-maintain-budgets.png",
+   "mean_abs_diff": 26.3,
+   "offset": [
+    291,
+    133
+   ],
+   "scale": 0.67
+  },
   "maintain-employees": {
    "capture": "p-387-maintain-employees-general.png",
-   "mean_abs_diff": 24.8,
+   "mean_abs_diff": 24.3,
    "offset": [
     77,
     270
@@ -165,21 +255,57 @@
   },
   "payroll-entry": {
    "capture": "p-404-payroll-entry.png",
-   "mean_abs_diff": 29.6,
+   "mean_abs_diff": 29.4,
    "offset": [
     46,
     110
    ],
    "scale": 0.62
   },
+  "purchase-invoice": {
+   "capture": "p-161-purchases-receive-inventory.png",
+   "mean_abs_diff": 28.7,
+   "offset": [
+    51,
+    107
+   ],
+   "scale": 0.6
+  },
   "restore": {
    "capture": "p-561-restore-wizard-select-backup-file.png",
-   "mean_abs_diff": 22.6,
+   "mean_abs_diff": 22.5,
    "offset": [
     301,
-    220
+    223
    ],
    "scale": 0.58
+  },
+  "sales-invoice": {
+   "capture": "p-160-sales-invoicing-invoice.png",
+   "mean_abs_diff": 29.0,
+   "offset": [
+    48,
+    103
+   ],
+   "scale": 0.72
+  },
+  "sales-orders": {
+   "capture": "p-658-sales-orders-window.png",
+   "mean_abs_diff": 30.4,
+   "offset": [
+    143,
+    105
+   ],
+   "scale": 0.73
+  },
+  "select-for-deposit": {
+   "capture": "p-208-select-for-deposit.png",
+   "mean_abs_diff": 36.2,
+   "offset": [
+    71,
+    105
+   ],
+   "scale": 0.82
   },
   "startup": {
    "capture": "p-361-startup-screen.png",
@@ -189,6 +315,24 @@
     40
    ],
    "scale": 0.9
+  },
+  "vendor-list": {
+   "capture": "p-09-vendor-list.png",
+   "mean_abs_diff": 25.5,
+   "offset": [
+    304,
+    109
+   ],
+   "scale": 0.65
+  },
+  "write-checks": {
+   "capture": "p-189-write-checks.png",
+   "mean_abs_diff": 28.0,
+   "offset": [
+    57,
+    104
+   ],
+   "scale": 0.65
   }
  }
 }
