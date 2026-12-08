@@ -70,15 +70,42 @@ impl RecurringDialog {
         }
     }
 
+    /// The date the window was given, read either as M/D/YYYY or as the
+    /// reference's own "Dec 7, 2026".
+    fn date(&self) -> Option<figtree_core::arap::Date> {
+        if let Ok(date) = figtree_core::arap::Date::parse(&self.first_date) {
+            return Some(date);
+        }
+        let (month, rest) = self.first_date.split_once(' ')?;
+        let day = rest.split(',').next()?.trim();
+        let year = rest.split(',').nth(1)?.trim();
+        if year.len() != 4 {
+            return None;
+        }
+        let month = match month {
+            "Jan" => 1,
+            "Feb" => 2,
+            "Mar" => 3,
+            "Apr" => 4,
+            "May" => 5,
+            "Jun" => 6,
+            "Jul" => 7,
+            "Aug" => 8,
+            "Sep" => 9,
+            "Oct" => 10,
+            "Nov" => 11,
+            "Dec" => 12,
+            _ => return None,
+        };
+        figtree_core::arap::Date::parse(&format!("{month}/{day}/{year}")).ok()
+    }
+
     /// The day of the month the first transaction falls on, read from M/D/YYYY.
     fn day_of_month(&self) -> String {
-        let day = self
-            .first_date
-            .split('/')
-            .nth(1)
-            .unwrap_or("1")
-            .trim_start_matches('0')
-            .to_string();
+        let day = match self.date() {
+            Some(date) => date.day.to_string(),
+            None => "1".to_string(),
+        };
         let suffix = match day.as_str() {
             "1" | "21" | "31" => "st",
             "2" | "22" => "nd",
@@ -88,21 +115,38 @@ impl RecurringDialog {
         format!("{day}{suffix}")
     }
 
-    /// "This transaction will recur on the 7th every month."
+    /// The weekday the first transaction falls on, as the two weekly choices
+    /// name it ("Monday(s)", capture p-604).
+    fn weekday(&self) -> String {
+        const NAMES: [&str; 7] = [
+            "Sunday(s)",
+            "Monday(s)",
+            "Tuesday(s)",
+            "Wednesday(s)",
+            "Thursday(s)",
+            "Friday(s)",
+            "Saturday(s)",
+        ];
+        match self.date() {
+            Some(date) => NAMES[(date.weekday_sun0() % 7) as usize].to_string(),
+            None => "Monday(s)".to_string(),
+        }
+    }
+
+    /// "This transaction will recur on the 7th every month." The two weekly
+    /// choices name the weekday instead of the day (capture p-604), and the
+    /// longer gaps are counted in months (captures p-603 and p-605 to p-608).
     pub fn sentence(&self) -> String {
-        let every = match self.frequency.as_str() {
-            "Every four weeks" => "four weeks",
-            "Biweekly" => "two weeks",
-            "Per period" => "period",
-            "Quarterly" => "quarter",
-            "Twice a year" => "six months",
-            "Yearly" => "year",
-            _ => "month",
+        let on = match self.frequency.as_str() {
+            "Every four weeks" => format!("{} every four weeks", self.weekday()),
+            "Biweekly" => format!("{} every two weeks", self.weekday()),
+            "Per period" => format!("the {} every period", self.day_of_month()),
+            "Quarterly" => format!("the {} every three months", self.day_of_month()),
+            "Twice a year" => format!("the {} every six months", self.day_of_month()),
+            "Yearly" => format!("the {} every twelve months", self.day_of_month()),
+            _ => format!("the {} every month", self.day_of_month()),
         };
-        format!(
-            "This transaction will recur on the {} every {every}.",
-            self.day_of_month()
-        )
+        format!("This transaction will recur on {on}.")
     }
 
     pub fn draw(&mut self, ui: &mut egui::Ui) {
@@ -174,16 +218,34 @@ mod tests {
             "This transaction will recur on the 7th every month."
         );
         let mut daily = RecurringDialog::new("12/1/2026");
-        daily.frequency = "Per period".to_string();
+        daily.frequency = "Biweekly".to_string();
         assert_eq!(
             daily.sentence(),
-            "This transaction will recur on the 1st every period."
+            "This transaction will recur on Tuesday(s) every two weeks."
         );
-        let mut yearly = RecurringDialog::new("12/23/2026");
+        let mut yearly = RecurringDialog::new("12/23/26");
         yearly.frequency = "Yearly".to_string();
         assert_eq!(
             yearly.sentence(),
-            "This transaction will recur on the 23rd every year."
+            "This transaction will recur on the 23rd every twelve months."
+        );
+        let mut twice = RecurringDialog::new_for("Dec 7, 2026", true);
+        twice.frequency = "Twice a year".to_string();
+        assert_eq!(
+            twice.sentence(),
+            "This transaction will recur on the 7th every six months."
+        );
+        let mut quarterly = RecurringDialog::new("12/7/2026");
+        quarterly.frequency = "Quarterly".to_string();
+        assert_eq!(
+            quarterly.sentence(),
+            "This transaction will recur on the 7th every three months."
+        );
+        let mut per_period = RecurringDialog::new("12/7/2026");
+        per_period.frequency = "Per period".to_string();
+        assert_eq!(
+            per_period.sentence(),
+            "This transaction will recur on the 7th every period."
         );
     }
 
