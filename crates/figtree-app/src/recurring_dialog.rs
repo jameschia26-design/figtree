@@ -163,12 +163,14 @@ impl RecurringDialog {
         ui.horizontal(|ui| {
             ui.label("First transaction date:");
             ui.text_edit_singleline(&mut self.first_date);
+            let _ = ui.button("\u{1F4C5}");
         });
         let mut ending = self.ending;
         ui.radio_value(&mut ending, Some(Ending::OnDate), "End on:");
         ui.horizontal(|ui| {
             ui.add_space(24.0);
             ui.text_edit_singleline(&mut self.end_date);
+            let _ = ui.button("\u{1F4C5}");
         });
         ui.radio_value(&mut ending, Some(Ending::AfterCount), "End after:");
         ui.horizontal(|ui| {
@@ -181,14 +183,17 @@ impl RecurringDialog {
         if self.vendor {
             ui.separator();
             ui.label("Reference Numbers");
-            ui.checkbox(&mut self.assign_numbers, "Assign invoice numbers");
+            // The tick is set and greyed while the number box stays editable
+            // (capture p-601).
+            self.assign_numbers = true;
+            let _ = ui.add_enabled(
+                false,
+                egui::Checkbox::new(&mut self.assign_numbers, "Assign invoice numbers"),
+            );
             ui.horizontal(|ui| {
                 ui.add_space(24.0);
                 ui.label("Begin with number:");
-                ui.add_enabled(
-                    self.assign_numbers,
-                    egui::TextEdit::singleline(&mut self.begin_number).desired_width(120.0),
-                );
+                ui.add(egui::TextEdit::singleline(&mut self.begin_number).desired_width(120.0));
             });
         }
         ui.separator();
@@ -264,8 +269,8 @@ mod tests {
     fn a_purchase_window_adds_the_reference_numbers_group() {
         let dialog = RecurringDialog::new_for("12/7/2026", true);
         assert_eq!(dialog.title(), "Create Recurring Purchases");
-        assert!(!dialog.assign_numbers);
         assert_eq!(dialog.begin_number, "");
+        assert!(!dialog.assign_numbers);
     }
 
     #[test]

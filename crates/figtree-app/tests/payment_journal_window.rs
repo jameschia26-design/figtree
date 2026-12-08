@@ -28,3 +28,14 @@ fn the_payment_journal_has_one_tab_and_the_check_number_label() {
     assert!(text.contains("Check Amount"), "{text}");
     assert!(text.contains("totals 0.00 0.00"), "{text}");
 }
+
+#[test]
+fn the_payments_recur_opens_create_recurring_payments() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Payments...")));
+    shell.choose_cash_account_for_test("1020");
+    shell.press_settlement_recur_for_test();
+    assert!(shell
+        .recurring_sentence_for_test()
+        .starts_with("This transaction will recur on the "));
+}

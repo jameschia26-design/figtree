@@ -100,6 +100,12 @@ pub struct SettlementForm {
     /// The Journal button opens Accounting Behind the Screens with its single
     /// Cash Disbursements Journal tab (capture p-624).
     pub journal_requested: bool,
+    /// Recur opens Create Recurring Payments, Row opens its Add and Remove
+    /// menu, Serial No refuses without a serialized line (captures p-583,
+    /// p-609 and p-610 apply to this window too).
+    pub recur_requested: bool,
+    pub row_menu_open: bool,
+    pub serial_requested: bool,
     pub memo: String,
     pub payee_name: String,
     pub address_1: String,
@@ -130,6 +136,9 @@ impl SettlementForm {
             amount: String::new(),
             cash_account_number: String::new(),
             journal_requested: false,
+            recur_requested: false,
+            row_menu_open: false,
+            serial_requested: false,
             cash_account,
             open: Vec::new(),
             apply_tab: ApplyTab::Invoices,
@@ -254,7 +263,8 @@ pub fn amount_in_words(cents: Cents) -> String {
 pub fn draw_settlement(ui: &mut egui::Ui, form: &mut SettlementForm) {
     ui.horizontal(|ui| {
         for caption in TOOLBAR {
-            let enabled = !matches!(caption, "Recur" | "Row" | "Serial No" | "Detail" | "Attach");
+            // Attach alone is greyed on this window (capture p-623).
+            let enabled = !matches!(caption, "Attach");
             if ui
                 .add_enabled(enabled, egui::Button::new(caption))
                 .clicked()
@@ -265,6 +275,10 @@ pub fn draw_settlement(ui: &mut egui::Ui, form: &mut SettlementForm) {
                     "List" => form.list_requested = true,
                     "Print" => form.print_requested = true,
                     "New" => *form = SettlementForm::new(form.kind, form.cash_account.clone()),
+                    "Recur" => form.recur_requested = true,
+                    "Row" => form.row_menu_open = !form.row_menu_open,
+                    "Serial No" => form.serial_requested = true,
+                    "Journal" => form.journal_requested = true,
                     _ => {}
                 }
             }

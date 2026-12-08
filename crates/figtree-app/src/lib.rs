@@ -1493,6 +1493,7 @@ impl Shell {
         self.handle_invoice_layout();
         self.handle_invoice_reports();
         self.handle_settlement_journal();
+        self.handle_settlement_buttons();
         self.handle_print_job();
         // The cash account prompt hands over to the entry window on OK.
         let prompted: Option<(settlement::Kind, String, String)> =
@@ -8661,6 +8662,61 @@ impl Shell {
             }
         }
         self.handle_settlement_journal();
+    }
+
+    /// The Payments window's Recur and Serial No answer as the other
+    /// transaction windows do (captures p-583, p-610 and p-623).
+    pub fn handle_settlement_buttons(&mut self) {
+        let recur = self.windows.iter().position(|window| match &window.body {
+            Body::Settlement(form) => form.recur_requested,
+            _ => false,
+        });
+        if let Some(index) = recur {
+            let date = match &mut self.windows[index].body {
+                Body::Settlement(form) => {
+                    form.recur_requested = false;
+                    form.date.clone()
+                }
+                _ => return,
+            };
+            if !self
+                .windows
+                .iter()
+                .any(|window| window.title == recurring_dialog::TITLE && window.open)
+            {
+                self.windows.push(OpenWindow {
+                    title: recurring_dialog::TITLE.to_string(),
+                    body: Body::Recurring(Box::new(recurring_dialog::RecurringDialog::new(&date))),
+                    open: true,
+                });
+            }
+            self.status.message = recurring_dialog::TITLE.to_string();
+            return;
+        }
+        let serial = self.windows.iter().position(|window| match &window.body {
+            Body::Settlement(form) => form.serial_requested,
+            _ => false,
+        });
+        if let Some(index) = serial {
+            if let Body::Settlement(form) = &mut self.windows[index].body {
+                form.serial_requested = false;
+            }
+            self.windows.push(OpenWindow {
+                title: "Figtree Accounting".to_string(),
+                body: Body::Notice(Box::new(notice::Notice::serial_number_refusal())),
+                open: true,
+            });
+        }
+    }
+
+    /// Presses the open Payments window's Recur button, for tests.
+    pub fn press_settlement_recur_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::Settlement(form) = &mut window.body {
+                form.recur_requested = true;
+            }
+        }
+        self.handle_settlement_buttons();
     }
 
     fn menu_bar(&mut self, ui: &mut egui::Ui) {

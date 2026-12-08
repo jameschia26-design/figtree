@@ -335,6 +335,7 @@
   "validation_capture": "p-565-find-transactions-results.png"
  },
  "window:event": {
+  "audit": "p-591 shows six event types plus Other with its own box and a greyed System radio; Completed on is a tick with its date box hidden until ticked. The window carries a calendar button on Date.",
   "capture": "p-591-create-event.png",
   "note": "purchase window's Event button; type list p-597; ticks p-594/p-596; empty save p-593"
  },
@@ -361,6 +362,7 @@
   "note": "the purchase window's Reports menu: Buyer Report, Inventory Stock Status Report, Items Purchased from Vendors, Job Ledger, Vendor Ledgers, Vendor Transaction History"
  },
  "window:recurring": {
+  "audit": "p-601 shows Assign invoice numbers ticked yet greyed while Begin with number stays editable; both date boxes carry calendar buttons.",
   "capture": "p-583-create-recurring-payments.png",
   "frequency_list_capture": "p-602-create-recurring-purchases-frequencies.png",
   "note": "a check's window is titled Create Recurring Payments and carries no reference numbers; a purchase window's is titled Create Recurring Purchases and adds Reference Numbers with Assign invoice numbers and Begin with number. Both open on Monthly with End on set to the first transaction date. The frequency list is Monthly, Every four weeks, Biweekly, Per period, Quarterly, Twice a year, Yearly.",

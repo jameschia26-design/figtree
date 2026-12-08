@@ -7,15 +7,16 @@ pub const TITLE: &str = "Create Event";
 /// The Type box's choices, in the opened list's order (capture p-597).
 pub const TYPES: [&str; 4] = ["Customer/Prospect", "Employee/Sales Rep", "Event", "Vendor"];
 
-/// The event types, in the capture's two columns, read left to right.
-pub const EVENT_TYPES: [&str; 7] = [
+/// The event types, in the capture's two columns, read left to right. Other
+/// has its own radio and box, and System sits beside it greyed (capture
+/// p-591).
+pub const EVENT_TYPES: [&str; 6] = [
     "Call From",
     "Call To",
     "Meeting",
     "Letter From",
     "Letter To",
     "Comment",
-    "Other",
 ];
 
 /// Where the Action Items look for the event.
@@ -31,6 +32,9 @@ pub struct EventWindow {
     pub note: String,
     pub display_in_action_items: bool,
     pub days: String,
+    /// The Completed on tick; the reference starts unticked with the date box
+    /// hidden (capture p-591).
+    pub completed: bool,
     pub when: usize,
     pub completed_on: String,
     pub ok_requested: bool,
@@ -49,7 +53,7 @@ impl EventWindow {
             }
             .to_string(),
             date: date.to_string(),
-            days: "1".to_string(),
+            days: String::new(),
             when: 0,
             ..Self::default()
         }
@@ -91,6 +95,7 @@ impl EventWindow {
             let _ = ui.button("\u{1F50D}");
             ui.label("Date:");
             ui.text_edit_singleline(&mut self.date);
+            let _ = ui.button("\u{1F4C5}");
         });
         ui.separator();
         ui.horizontal(|ui| {
@@ -117,6 +122,12 @@ impl EventWindow {
                     self.event_type = Some("Other".to_string());
                 }
                 ui.text_edit_singleline(&mut self.other);
+            });
+            ui.horizontal(|ui| {
+                let _ = ui.add_enabled(
+                    false,
+                    egui::RadioButton::new(self.event_type.as_deref() == Some("System"), "System"),
+                );
             });
         });
         ui.label("Note:");
@@ -146,9 +157,16 @@ impl EventWindow {
             ui.label("the event date.");
         });
         ui.horizontal(|ui| {
-            ui.checkbox(&mut self.completed_on.is_empty(), "Completed on");
-            if !self.completed_on.is_empty() {
+            if ui.checkbox(&mut self.completed, "Completed on").clicked()
+                && self.completed
+                && self.completed_on.trim().is_empty()
+            {
+                // Ticking it fills today, as the capture shows (p-596).
+                self.completed_on = "12/8/26".to_string();
+            }
+            if self.completed {
                 ui.text_edit_singleline(&mut self.completed_on);
+                let _ = ui.button("\u{1F4C5}");
             }
         });
     }
@@ -163,7 +181,8 @@ mod tests {
         let window = EventWindow::new("Dec 7, 2026", true);
         assert_eq!(window.kind, "Vendor");
         assert_eq!(window.date, "Dec 7, 2026");
-        assert_eq!(window.days, "1");
+        assert_eq!(window.days, "");
+        assert!(!window.completed);
         assert_eq!(WHEN[window.when], "Before");
         assert_eq!(window.event_type, None);
         assert!(!window.display_in_action_items);
@@ -199,8 +218,7 @@ mod tests {
                 "Meeting",
                 "Letter From",
                 "Letter To",
-                "Comment",
-                "Other"
+                "Comment"
             ]
         );
     }
