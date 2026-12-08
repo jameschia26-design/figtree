@@ -148,6 +148,13 @@ pub fn apply_scaled(ctx: &egui::Context, scale: f32) {
         visuals.widgets.active.bg_stroke = Stroke::new(m.focus_width, DARK);
         visuals.widgets.hovered.bg_stroke = Stroke::new(m.border_width, DARK);
 
+        // XP text and control metrics: Tahoma 8pt sits in an 11 px line, a
+        // button is 18 px tall and items sit 2 px apart. egui's defaults are
+        // about a third larger, which pushed every window wider than its capture.
+        style.spacing.item_spacing = egui::vec2(4.0 * scale, 2.0 * scale);
+        style.spacing.button_padding = egui::vec2(4.0 * scale, 2.0 * scale);
+        style.spacing.interact_size = egui::vec2(20.0 * scale, 17.0 * scale);
+        style.spacing.window_margin = egui::Margin::same((4.0 * scale) as i8);
         style.text_styles = [
             (TextStyle::Small, font.clone()),
             (TextStyle::Body, font.clone()),

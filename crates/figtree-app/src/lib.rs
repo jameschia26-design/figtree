@@ -1398,7 +1398,7 @@ impl Shell {
             if matches!(&w.body, Body::ChangePeriod(_)) {
                 // The period list and its three boxes (capture p-58 measures
                 // 500 x 520).
-                window = window.fixed_size(egui::vec2(500.0, 520.0));
+                window = window.fixed_size(egui::vec2(436.0, 514.0));
             }
             if matches!(&w.body, Body::SelectForPo(_)) {
                 // Three filter boxes and their button column (p-323).
@@ -1411,23 +1411,23 @@ impl Shell {
             if matches!(&w.body, Body::GlDefaults(_)) {
                 // The rounding-account box and its button column (p-277).
                 // Capture p-277 measures 470 x 380.
-                window = window.fixed_size(egui::vec2(470.0, 380.0));
+                window = window.fixed_size(egui::vec2(438.0, 374.0));
             }
             if matches!(&w.body, Body::VoidChecks(_)) {
                 // Account row, list and foot buttons (capture p-321 measures
                 // 552 x 290).
-                window = window.fixed_size(egui::vec2(552.0, 290.0));
+                window = window.fixed_size(egui::vec2(502.0, 284.0));
             }
             if matches!(&w.body, Body::JobDefaults(_)) {
                 // The Custom Fields box and its button column (capture p-287:
                 // the window spans 578 x 368).
-                window = window.fixed_size(egui::vec2(578.0, 368.0));
+                window = window.fixed_size(egui::vec2(547.0, 362.0));
             }
             if matches!(&w.body, Body::CompanyInfo(_)) {
                 // The company-info dialog's two field columns need the capture's
                 // width and height (p-259).
                 // Capture p-259 measures 555 x 395.
-                window = window.fixed_size(egui::vec2(555.0, 395.0));
+                window = window.fixed_size(egui::vec2(523.0, 389.0));
             }
             if matches!(&w.body, Body::Customer(_)) {
                 // The customer and vendor forms are wide and tall: two field

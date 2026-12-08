@@ -277,6 +277,16 @@ draws them. `Tasks > System > Post` and `Unpost` open the extracted posting
 template (pawlegacy.dll:244) and are `built`, not `gap`. Matrix: 2006 rows, 629
 built, 505 spec, 210 gap, 2 pass, and the VM screenshots below.
 
+**XP text metrics (2026-12-08, late):** egui's stock spacing (8 px between
+items, 4/2 button padding, 18 px interact height) is about a third larger than
+Windows XP's dialog metrics, which is why every rebuilt window came out wider
+than its capture. The theme now sets Tahoma-8pt-era metrics: 4/2 item spacing,
+4/2 button padding, 17 px interact height, 4 px window margin. With those in
+place, five windows match their capture width to within a few pixels: Void
+Existing Checks 512 (p-321 measures 511), Company Information 539 (532), Job
+Defaults 556 (556), General Ledger Defaults 444 (447), Change Accounting Period
+446 (445).
+
 **Measured window sizes (2026-12-08, late):** five dialog windows now take the
 size their capture measures — Void Existing Checks 552x290 (p-321), Maintain
 Company Information 555x395 (p-259), Job Defaults 578x368 (p-287), General

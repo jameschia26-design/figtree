@@ -128,26 +128,26 @@ pub fn draw_company_info(ui: &mut egui::Ui, form: &mut CompanyInfoForm) {
     ui.horizontal_top(|ui| {
         ui.vertical(|ui| {
             if ui
-                .add_sized(egui::vec2(70.0, 22.0), egui::Button::new("Cancel"))
+                .add_sized(egui::vec2(62.0, 22.0), egui::Button::new("Cancel"))
                 .clicked()
             {
                 form.cancel_requested = true;
             }
             if ui
-                .add_sized(egui::vec2(70.0, 22.0), egui::Button::new("OK"))
+                .add_sized(egui::vec2(62.0, 22.0), egui::Button::new("OK"))
                 .clicked()
             {
                 form.ok_requested = true;
             }
-            let _ = ui.add_sized(egui::vec2(70.0, 22.0), egui::Button::new("Help"));
+            let _ = ui.add_sized(egui::vec2(62.0, 22.0), egui::Button::new("Help"));
         });
         ui.allocate_ui_with_layout(
-            egui::vec2(250.0, 300.0),
+            egui::vec2(196.0, 300.0),
             egui::Layout::top_down(egui::Align::LEFT),
             |ui| {
-                info_row(ui, "Company Name:", &mut form.name, 140.0);
-                info_row(ui, "Address:", &mut form.address1, 160.0);
-                info_row(ui, "", &mut form.address2, 160.0);
+                info_row(ui, "Company Name:", &mut form.name, 120.0);
+                info_row(ui, "Address:", &mut form.address1, 130.0);
+                info_row(ui, "", &mut form.address2, 130.0);
                 // City, ST and Zip share one row of three boxes.
                 ui.horizontal(|ui| {
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
@@ -171,11 +171,11 @@ pub fn draw_company_info(ui: &mut egui::Ui, form: &mut CompanyInfoForm) {
                     &mut form.state_unemployment_id,
                     80.0,
                 );
-                info_row(ui, "Directory:", &mut form.directory, 260.0);
+                info_row(ui, "Directory:", &mut form.directory, 215.0);
             },
         );
         ui.allocate_ui_with_layout(
-            egui::vec2(250.0, 300.0),
+            egui::vec2(196.0, 300.0),
             egui::Layout::top_down(egui::Align::LEFT),
             |ui| {
                 info_row(ui, "Web Site:", &mut form.web_site, 150.0);

@@ -80,7 +80,8 @@ pub fn draw_job_defaults(ui: &mut egui::Ui, defaults: &mut JobDefaults) {
         // column or its rows run sideways.
         egui::Frame::group(ui.style()).show(ui, |ui| {
             ui.vertical(|ui| {
-                ui.set_min_width(400.0);
+                ui.set_min_width(458.0);
+                ui.set_max_width(458.0);
                 ui.label("Custom Fields");
                 egui::Grid::new("job-defaults-fields")
                     .num_columns(3)
@@ -93,7 +94,7 @@ pub fn draw_job_defaults(ui: &mut egui::Ui, defaults: &mut JobDefaults) {
                         for (index, field) in defaults.fields.iter_mut().enumerate() {
                             ui.label(format!("{}.", index + 1));
                             ui.add(
-                                egui::TextEdit::singleline(&mut field.label).desired_width(150.0),
+                                egui::TextEdit::singleline(&mut field.label).desired_width(120.0),
                             );
                             ui.checkbox(&mut field.enabled, "");
                             ui.end_row();
