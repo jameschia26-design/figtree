@@ -233,27 +233,51 @@ pub fn draw_write_check(ui: &mut egui::Ui, form: &mut CheckForm) {
     ui.horizontal_top(|ui| {
         ui.vertical(|ui| {
             ui.label("Pay to the\norder of");
+        });
+        ui.vertical(|ui| {
             egui::Frame::group(ui.style()).show(ui, |ui| {
                 ui.set_min_width(300.0);
-                ui.label("Mail To");
-                for (label, field) in [
-                    ("Name", &mut form.payee_name),
-                    ("Address Line 1", &mut form.address1),
-                    ("Address Line 2", &mut form.address2),
-                    ("City", &mut form.city),
-                    ("State", &mut form.state),
-                    ("Zip", &mut form.zip),
-                    ("Country", &mut form.country),
-                ] {
+                ui.vertical(|ui| {
+                    egui::ComboBox::from_id_salt("check-mail-to")
+                        .width(200.0)
+                        .selected_text("Mail To")
+                        .show_ui(ui, |ui| {
+                            let _ = ui.selectable_label(true, "Mail To");
+                        });
+                    for (hint, field) in [
+                        ("Name", &mut form.payee_name),
+                        ("Address Line 1", &mut form.address1),
+                        ("Address Line 2", &mut form.address2),
+                    ] {
+                        ui.add(
+                            egui::TextEdit::singleline(field)
+                                .hint_text(hint)
+                                .desired_width(200.0),
+                        );
+                    }
                     ui.horizontal(|ui| {
-                        ui.label(label);
-                        ui.add(egui::TextEdit::singleline(field).desired_width(180.0));
+                        for (hint, field, width) in [
+                            ("City", &mut form.city, 90.0),
+                            ("St", &mut form.state, 26.0),
+                            ("Zip", &mut form.zip, 56.0),
+                        ] {
+                            ui.add(
+                                egui::TextEdit::singleline(field)
+                                    .hint_text(hint)
+                                    .desired_width(width),
+                            );
+                        }
                     });
-                }
+                    ui.add(
+                        egui::TextEdit::singleline(&mut form.country)
+                            .hint_text("Country")
+                            .desired_width(200.0),
+                    );
+                });
             });
         });
         ui.vertical(|ui| {
-            ui.add_space(120.0);
+            ui.add_space(90.0);
             ui.horizontal(|ui| {
                 ui.label("Memo:");
                 ui.add(egui::TextEdit::singleline(&mut form.memo).desired_width(190.0));
