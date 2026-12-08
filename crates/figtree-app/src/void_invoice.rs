@@ -58,6 +58,76 @@ impl VoidInvoice {
         }
     }
 
+    /// Checks the dialog's own state: nothing to void, or a date that will not
+    /// parse, is refused as a code and nothing is posted.
+    pub fn validate(&mut self) -> bool {
+        self.problem = if self.target.is_none() {
+            Some(Problem::NoInvoice)
+        } else if Date::parse(self.as_of.trim()).is_err() {
+            Some(Problem::BadDate)
+        } else {
+            None
+        };
+        self.problem.is_none()
+    }
+
+    /// Draws the dialog as the template lays it out (pawlegacy.dll:821, capture
+    /// p-321 shows the same shape for cheques).
+    pub fn draw(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal_top(|ui| {
+            ui.vertical(|ui| {
+                for (caption, cancel) in [("OK", false), ("Cancel", true)] {
+                    let button = egui::Button::new(caption).min_size(egui::vec2(66.0, 20.0));
+                    if ui.add(button).clicked() {
+                        if cancel {
+                            self.target = None;
+                        } else {
+                            self.ok_requested = true;
+                        }
+                    }
+                }
+            });
+            ui.add_space(8.0);
+            ui.vertical(|ui| {
+                ui.horizontal(|ui| {
+                    ui.label(SENTENCE);
+                    ui.add(egui::TextEdit::singleline(&mut self.as_of).desired_width(80.0));
+                });
+                ui.separator();
+                egui::Grid::new("void-invoice-row")
+                    .num_columns(HEADINGS.len())
+                    .show(ui, |ui| {
+                        for heading in HEADINGS {
+                            ui.strong(heading);
+                        }
+                        ui.end_row();
+                        match &self.target {
+                            Some(row) => {
+                                ui.label(row.number.clone());
+                                ui.label(row.date.clone());
+                                ui.label(row.source.clone());
+                                ui.monospace(row.amount.display());
+                                ui.label(row.customer.clone());
+                            }
+                            None => {
+                                for _ in HEADINGS {
+                                    ui.label("");
+                                }
+                            }
+                        }
+                        ui.end_row();
+                    });
+            });
+        });
+        if let Some(problem) = self.problem {
+            let text = match problem {
+                Problem::NoInvoice => "No invoice is open.",
+                Problem::BadDate => "The date cannot be read.",
+            };
+            ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), text);
+        }
+    }
+
     /// The reversal of `entry` dated as the dialog says. Returns `None` and sets
     /// the problem when there is no invoice or the date will not parse.
     pub fn reversal(&mut self, entry: &JournalEntry) -> Option<JournalEntry> {
@@ -163,5 +233,22 @@ mod tests {
         dialog.as_of = "2/1/26".into();
         assert!(dialog.reversal(&invoice()).is_some());
         assert_eq!(dialog.problem, None);
+    }
+
+    #[test]
+    fn an_empty_or_unreadable_dialog_is_refused() {
+        let mut form = VoidInvoice::new();
+        assert!(!form.validate());
+        assert_eq!(form.problem, Some(Problem::NoInvoice));
+        form.target = Some(VoidTarget {
+            number: "INV-1".into(),
+            date: "12/1/2026".into(),
+            source: "Invoice".into(),
+            amount: Cents::ZERO,
+            customer: "SYN-C1".into(),
+        });
+        form.as_of = "not a date".into();
+        assert!(!form.validate());
+        assert_eq!(form.problem, Some(Problem::BadDate));
     }
 }

@@ -339,7 +339,7 @@ fn report(id: &str, placed: &Placed) -> Result<(), String> {
 
 /// Windows whose template captions are all drawn today, so the check can fail
 /// the build if one goes missing.
-const VERIFIED: [(&str, &str); 41] = [
+const VERIFIED: [(&str, &str); 42] = [
     ("Company Information", "pawlegacy.dll:80"),
     ("Void Checks", "pawlegacy.dll:147"),
     ("General Ledger Defaults", "pawlegacy.dll:153"),
@@ -381,6 +381,7 @@ const VERIFIED: [(&str, &str); 41] = [
     ("Change System Date", "pawlegacy.dll:110"),
     ("Select for Payment - Filter Selection", "pawlegacy.dll:409"),
     ("Maintain Global Options", "pawlegacy.dll:193"),
+    ("Void Invoice", "pawlegacy.dll:821"),
 ];
 
 /// How many tabs a window has; every tab is opened in turn, because a caption

@@ -309,6 +309,7 @@ enum Body {
     /// The ship-to editor behind the invoice's Ship To button.
     ShipTo(Box<ship_to::ShipTo>),
     ReportGroups(Box<report_groups::ReportGroups>),
+    VoidInvoice(Box<void_invoice::VoidInvoice>),
     SelectForPo(Box<select_for_po::PoFilter>),
     Phases(Box<job_costs::PhasesWindow>),
     PayrollFormulas(Box<payroll_formulas::FormulasWindow>),
@@ -1495,6 +1496,7 @@ impl Shell {
                 Body::Invoice(form) => invoice::draw_invoice(ui, form),
                 Body::ShipTo(ship) => ship.draw(ui),
                 Body::ReportGroups(groups) => groups.draw(ui, &report_names),
+                Body::VoidInvoice(form) => form.draw(ui),
                 Body::PayrollSetup(wizard) => payroll_setup::draw_wizard(ui, wizard),
                 Body::PayRun(form) => payroll_run::draw_pay_run(ui, form),
                 Body::CustomerDefaults(defaults, tab) => {
@@ -1654,6 +1656,7 @@ impl Shell {
         self.handle_settlement_journal();
         self.handle_settlement_buttons();
         self.handle_order_convert();
+        self.handle_void_invoice();
         self.handle_ship_to();
         self.handle_report_groups();
         self.handle_pay_labor();
@@ -2747,6 +2750,25 @@ impl Shell {
     /// pawlegacy.dll:151), which is a form we do not fill in yet.
     /// Opens the ship-to editor when the invoice's Ship To button is pressed,
     /// and copies its fields back on OK (pawlegacy.dll:IDDLG_SOSHIPTO).
+    /// The void dialog checks its invoice and its date before anything is
+    /// reversed: nothing to void or an unreadable date is refused, never
+    /// guessed (pawlegacy.dll:821).
+    fn handle_void_invoice(&mut self) {
+        let mut asked = false;
+        for window in &mut self.windows {
+            if let Body::VoidInvoice(form) = &mut window.body {
+                if form.ok_requested {
+                    form.ok_requested = false;
+                    asked = true;
+                    let _ = form.validate();
+                }
+            }
+        }
+        if asked {
+            self.status.message = void_invoice::TITLE.to_string();
+        }
+    }
+
     fn handle_ship_to(&mut self) {
         let requested = self
             .windows
@@ -10005,6 +10027,38 @@ impl Shell {
             self.status.message = title;
             return;
         }
+        if plain == "Void Invoice" || plain == "Void Invoices" {
+            // Tasks > Void Invoice (menu leaf '|Void I&nvoice').
+            let title = void_invoice::TITLE.to_string();
+            if self.windows.iter().any(|w| w.title == title && w.open) {
+                return;
+            }
+            let mut form = void_invoice::VoidInvoice::new();
+            if let Some(window) = self
+                .windows
+                .iter()
+                .find(|w| matches!(&w.body, Body::Invoice(_)))
+            {
+                if let Body::Invoice(invoice) = &window.body {
+                    if !invoice.party.trim().is_empty() {
+                        form.target = Some(void_invoice::VoidTarget {
+                            number: invoice.number.clone(),
+                            date: invoice.date.clone(),
+                            source: invoice.kind.caption().to_string(),
+                            amount: invoice.invoice_total(),
+                            customer: invoice.party.clone(),
+                        });
+                    }
+                }
+            }
+            self.windows.push(OpenWindow {
+                title,
+                body: Body::VoidInvoice(Box::new(form)),
+                open: true,
+            });
+            self.status.message = void_invoice::TITLE.to_string();
+            return;
+        }
         if plain == "Void Checks" {
             let title = void_checks::TITLE.to_string();
             if !self.windows.iter().any(|w| w.title == title && w.open) {
@@ -11294,6 +11348,40 @@ impl Shell {
         if close {
             self.windows.retain(|w| w.title != report_groups::TITLE);
         }
+    }
+
+    /// Runs the void dialog's own handler, for tests that do not draw a frame.
+    pub fn handle_void_invoice_for_test(&mut self) {
+        self.handle_void_invoice();
+    }
+
+    /// Types the void dialog's date, for tests.
+    pub fn set_void_invoice_date_for_test(&mut self, date: &str) {
+        for window in &mut self.windows {
+            if let Body::VoidInvoice(form) = &mut window.body {
+                form.as_of = date.to_string();
+            }
+        }
+    }
+
+    /// Presses the void dialog's OK, for tests.
+    pub fn press_void_invoice_ok_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::VoidInvoice(form) = &mut window.body {
+                form.ok_requested = true;
+            }
+        }
+    }
+
+    /// The void dialog's problem code, as a name, for tests.
+    pub fn void_invoice_problem_for_test(&self) -> Option<&'static str> {
+        self.windows.iter().find_map(|window| match &window.body {
+            Body::VoidInvoice(form) => form.problem.map(|problem| match problem {
+                void_invoice::Problem::NoInvoice => "NoInvoice",
+                void_invoice::Problem::BadDate => "BadDate",
+            }),
+            _ => None,
+        })
     }
 
     /// Shows one tab of Maintain Global Options, for tests.
