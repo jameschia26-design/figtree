@@ -196,52 +196,82 @@ impl AdjustForm {
     }
 }
 
+/// The window's toolbar, in the reference's order (capture p-215).
+pub const TOOLBAR: [&str; 7] = [
+    "Close",
+    "New",
+    "List",
+    "Save",
+    "Delete",
+    "Serial No",
+    "Help",
+];
+
 pub fn draw_adjust(ui: &mut egui::Ui, form: &mut AdjustForm) {
-    egui::Grid::new("adjust-head")
-        .num_columns(2)
-        .show(ui, |ui| {
-            ui.label("Item ID");
-            ui.text_edit_singleline(&mut form.item);
-            ui.end_row();
-            ui.label("Reference");
-            ui.text_edit_singleline(&mut form.reference);
-            ui.end_row();
-            ui.label("Name");
-            ui.text_edit_singleline(&mut form.name);
-            ui.end_row();
-            ui.label("Date");
-            ui.text_edit_singleline(&mut form.date);
-            ui.end_row();
-            ui.label("Job");
-            ui.text_edit_singleline(&mut form.job);
-            ui.end_row();
-            ui.label("GL source acct");
-            ui.horizontal(|ui| {
-                ui.text_edit_singleline(&mut form.gl_source);
-                ui.label("(Account from which adjustment is taken)");
-            });
-            ui.end_row();
-            ui.label("Unit cost");
-            ui.text_edit_singleline(&mut form.unit_cost);
-            ui.end_row();
-            ui.label("Quantity on-hand");
-            ui.label(form.quantity_on_hand.clone());
-            ui.end_row();
-            ui.label("Adjust quantity by");
-            ui.text_edit_singleline(&mut form.adjust_by);
-            ui.end_row();
-            ui.label("Reason to adjust");
-            ui.text_edit_singleline(&mut form.reason);
-            ui.end_row();
-            ui.label("New quantity");
-            ui.label(form.new_quantity());
-            ui.end_row();
-        });
+    ui.horizontal(|ui| {
+        for caption in TOOLBAR {
+            if ui.button(caption).clicked() && caption == "Save" {
+                form.save_requested = true;
+            }
+        }
+    });
+    ui.separator();
+    // The reference pairs the boxes two to a row, left column first.
+    ui.horizontal(|ui| {
+        ui.label("Item ID:");
+        ui.add(egui::TextEdit::singleline(&mut form.item).desired_width(150.0));
+        let _ = ui.small_button("..");
+        let _ = ui.small_button(">");
+        ui.add_space(60.0);
+        ui.label("Reference:");
+        ui.add(egui::TextEdit::singleline(&mut form.reference).desired_width(70.0));
+    });
+    ui.horizontal(|ui| {
+        ui.label("Name:");
+        ui.add(egui::TextEdit::singleline(&mut form.name).desired_width(260.0));
+        ui.label("Date:");
+        ui.add(egui::TextEdit::singleline(&mut form.date).desired_width(100.0));
+    });
+    ui.horizontal(|ui| {
+        ui.label("Job:");
+        ui.add(egui::TextEdit::singleline(&mut form.job).desired_width(150.0));
+        let _ = ui.small_button("..");
+    });
+    ui.horizontal(|ui| {
+        ui.label("G/L source acct:");
+        ui.add(egui::TextEdit::singleline(&mut form.gl_source).desired_width(140.0));
+        let _ = ui.small_button("..");
+        ui.label("(Account from which adjustment is taken)");
+    });
+    ui.horizontal(|ui| {
+        ui.label("Unit cost:");
+        ui.add(egui::TextEdit::singleline(&mut form.unit_cost).desired_width(70.0));
+    });
+    ui.add_space(8.0);
+    ui.horizontal(|ui| {
+        ui.label("Quantity on-hand:");
+        // The reference prints the quantity on hand, it cannot be typed into.
+        ui.add_enabled(
+            false,
+            egui::TextEdit::singleline(&mut form.quantity_on_hand.clone()).desired_width(70.0),
+        );
+        ui.add_space(40.0);
+        ui.label("Adjust quantity by:");
+        ui.add(egui::TextEdit::singleline(&mut form.adjust_by).desired_width(70.0));
+        ui.add_space(40.0);
+        ui.label("Reason to adjust:");
+        ui.add(egui::TextEdit::singleline(&mut form.reason).desired_width(150.0));
+    });
+    ui.horizontal(|ui| {
+        ui.label("New quantity:");
+        let quantity = form.new_quantity();
+        ui.add_enabled(
+            false,
+            egui::TextEdit::singleline(&mut quantity.clone()).desired_width(70.0),
+        );
+    });
     if let Some(message) = &form.error {
         ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), message.clone());
-    }
-    if ui.button("Save").clicked() {
-        form.save_requested = true;
     }
 }
 
