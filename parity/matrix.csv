@@ -38,7 +38,7 @@ dlg:pawlegacy.dll:110,dialog,pawlegacy.dll,110,Change System Date,built,crates/f
 dlg:pawlegacy.dll:111,dialog,pawlegacy.dll,111,About Figtree,spec,"387x286, 8 controls"
 dlg:pawlegacy.dll:112,dialog,pawlegacy.dll,112,Product License Agreement,spec,"387x309, 5 controls"
 dlg:pawlegacy.dll:11227,dialog,pawlegacy.dll,11227,Update Company To,spec,"310x110, 5 controls"
-dlg:pawlegacy.dll:11228,dialog,pawlegacy.dll,11228,Open Company As,gap,not built; File > Open Company asks the keep-open question and opens the picker instead
+dlg:pawlegacy.dll:11228,dialog,pawlegacy.dll,11228,Open Company As,built,"crates/figtree-app/src/lib.rs open_template(""pawlegacy.dll:11228"") from File > Open Company As; drawn from the template, so built and not pass"
 dlg:pawlegacy.dll:138,dialog,pawlegacy.dll,138,General Journal Entry,pass,crates/figtree-app/src/entry.rs from capture p-54
 dlg:pawlegacy.dll:139,dialog,pawlegacy.dll,139,Payments,built,"captures p-558 (blank) and p-569 (bill applied): Vendor ID, check number, date, cash account with its Uncalculated balance, the amount spelled out beside the Dollars box, Apply to Invoices / Apply to Expenses tabs with their totals, the invoice grid (Invoice, Date Due, Amount Due, Description, Discount, Amount Paid, Pay), the expense grid (Quantity, Item, Description, GL Account, Unit Price, Amount, Job) and the discount account. Built in crates/figtree-app/src/settlement.rs."
 dlg:pawlegacy.dll:140,dialog,pawlegacy.dll,140,Receipts,built,crates/figtree-app/src/settlement.rs from capture p-211

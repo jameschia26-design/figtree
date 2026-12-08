@@ -344,8 +344,8 @@
   "status": "built"
  },
  "dlg:pawlegacy.dll:11228": {
-  "notes": "not built; File > Open Company asks the keep-open question and opens the picker instead",
-  "status": "gap"
+  "notes": "crates/figtree-app/src/lib.rs open_template(\"pawlegacy.dll:11228\") from File > Open Company As; drawn from the template, so built and not pass",
+  "status": "built"
  },
  "dlg:pawlegacy.dll:138": {
   "notes": "crates/figtree-app/src/entry.rs from capture p-54",
