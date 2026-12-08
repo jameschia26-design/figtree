@@ -464,9 +464,11 @@ pub fn draw_ticket(ui: &mut egui::Ui, ticket: &mut Ticket) {
         }
     });
     ui.horizontal(|ui| {
-        ui.heading(ticket.kind.form_title());
-        ui.label("◀");
-        ui.label("▶");
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.label("◀");
+            ui.label("▶");
+            ui.heading(ticket.kind.form_title());
+        });
     });
     ui.horizontal(|ui| {
         ui.label(format!("Ticket Number:  {}", ticket.number));
@@ -477,125 +479,191 @@ pub fn draw_ticket(ui: &mut egui::Ui, ticket: &mut Ticket) {
             "No"
         });
     });
-    ui.group(|ui| {
-        ui.label(ticket.kind.party_question());
-        ui.horizontal(|ui| {
-            ui.radio_value(&mut ticket.vendor, false, "Employee");
-            ui.radio_value(&mut ticket.vendor, true, "Vendor");
-        });
-        ui.horizontal(|ui| {
-            ui.label("* Employee ID:");
-            ui.text_edit_singleline(&mut ticket.employee_id);
-        });
-        ui.horizontal(|ui| {
-            ui.label("Employee name:");
-            ui.label(ticket.employee_name.clone());
-        });
-    });
-    ui.group(|ui| {
-        ui.label("Why Is This Ticket Being Recorded?");
-        ui.horizontal(|ui| {
-            ui.label("To be applied:");
-            ui.text_edit_singleline(
-                &mut TO_APPLY[ticket.apply_to.min(TO_APPLY.len() - 1)].to_string(),
-            );
-        });
-        ui.horizontal(|ui| {
-            ui.label("* Customer ID:");
-            ui.text_edit_singleline(&mut ticket.customer_id);
-        });
-        ui.horizontal(|ui| {
-            ui.label("Customer name:");
-            ui.label(ticket.customer_name.clone());
-        });
-    });
-    ui.group(|ui| {
-        ui.label("Ticket Details");
-        ui.horizontal(|ui| {
-            ui.label(ticket.kind.item_label());
-            ui.text_edit_singleline(&mut ticket.item);
-        });
-        ui.horizontal(|ui| {
-            ui.label(ticket.kind.item_name_label());
-            ui.label(ticket.item_name.clone());
-        });
-        ui.horizontal(|ui| {
-            ui.label("Invoice description:");
-            ui.text_edit_singleline(&mut ticket.invoice_description);
-        });
-    });
-    ui.group(|ui| {
-        ui.label("Ticket Details");
-        ui.horizontal(|ui| {
-            ui.label("* Ticket date:");
-            ui.text_edit_singleline(&mut ticket.date);
-        });
-        match ticket.kind {
-            Kind::Time => {
-                ui.radio_value(&mut ticket.apply_to, 0, "Enter time");
-                ui.radio_value(&mut ticket.apply_to, 1, "Calculate time");
-                ui.horizontal(|ui| {
-                    ui.label("Duration:");
-                    ui.text_edit_singleline(&mut ticket.duration);
+    // The boxes sit two across, as the capture's four frames do (p-296, p-298).
+    ui.horizontal_top(|ui| {
+        ui.vertical(|ui| {
+            ui.group(|ui| {
+                ui.vertical(|ui| {
+                    ui.label(ticket.kind.party_question());
+                    ui.horizontal(|ui| {
+                        ui.radio_value(&mut ticket.vendor, false, "Employee");
+                        ui.radio_value(&mut ticket.vendor, true, "Vendor");
+                    });
+                    ui.horizontal(|ui| {
+                        ui.label("* Employee ID:");
+                        ui.add(
+                            egui::TextEdit::singleline(&mut ticket.employee_id)
+                                .desired_width(140.0),
+                        );
+                        let _ = ui.button("..");
+                    });
+                    ui.horizontal(|ui| {
+                        ui.label("Employee name:");
+                        ui.label(ticket.employee_name.clone());
+                    });
                 });
-                let _ = ui.button("Start Timer");
-            }
-            Kind::Expense => {
-                ui.checkbox(&mut ticket.reimbursable, "Reimbursable to employee?");
-            }
-        }
-    });
-    ui.group(|ui| {
-        ui.label("Billing Details");
-        for (label, choice, words) in [
-            (
-                "Billing status:",
-                &mut ticket.billing_status,
-                BILLING_STATUSES,
-            ),
-            ("Billing type:", &mut ticket.billing_type, BILLING_TYPES),
-        ] {
-            ui.horizontal(|ui| {
-                ui.label(label);
-                ui.text_edit_singleline(&mut words[(*choice).min(words.len() - 1)].to_string());
             });
-        }
-        match ticket.kind {
-            Kind::Time => {
-                ui.horizontal(|ui| {
-                    ui.label("Billing rate:");
-                    ui.text_edit_singleline(&mut ticket.billing_rate);
+        });
+        ui.vertical(|ui| {
+            ui.group(|ui| {
+                ui.vertical(|ui| {
+                    ui.label("Why Is This Ticket Being Recorded?");
+                    ui.horizontal(|ui| {
+                        ui.label("To be applied:");
+                        egui::ComboBox::from_id_salt("ticket-apply-to")
+                            .width(150.0)
+                            .selected_text(TO_APPLY[ticket.apply_to.min(TO_APPLY.len() - 1)])
+                            .show_ui(ui, |ui| {
+                                for (index, choice) in TO_APPLY.iter().enumerate() {
+                                    ui.selectable_value(&mut ticket.apply_to, index, *choice);
+                                }
+                            });
+                    });
+                    ui.horizontal(|ui| {
+                        ui.label("* Customer ID:");
+                        ui.add(
+                            egui::TextEdit::singleline(&mut ticket.customer_id)
+                                .desired_width(140.0),
+                        );
+                        let _ = ui.button("..");
+                    });
+                    ui.horizontal(|ui| {
+                        ui.label("Customer name:");
+                        ui.label(ticket.customer_name.clone());
+                    });
                 });
-                ui.horizontal(|ui| {
-                    ui.label("Unit duration:");
-                    ui.text_edit_singleline(&mut ticket.unit_duration);
+            });
+        });
+    });
+    // Item Details and the invoice description share one frame, the item on its
+    // left and the description box on its right (capture p-298).
+    ui.group(|ui| {
+        ui.vertical(|ui| {
+            ui.label("Item Details");
+            ui.horizontal_top(|ui| {
+                ui.vertical(|ui| {
+                    ui.horizontal(|ui| {
+                        ui.label(ticket.kind.item_label());
+                        ui.add(egui::TextEdit::singleline(&mut ticket.item).desired_width(140.0));
+                        let _ = ui.button("..");
+                    });
+                    ui.horizontal(|ui| {
+                        ui.label(ticket.kind.item_name_label());
+                        ui.label(ticket.item_name.clone());
+                    });
                 });
-            }
-            Kind::Expense => {
-                ui.horizontal(|ui| {
-                    ui.label("Quantity:");
-                    ui.text_edit_singleline(&mut ticket.quantity);
+                ui.vertical(|ui| {
+                    ui.label("Invoice description:");
+                    ui.add(
+                        egui::TextEdit::multiline(&mut ticket.invoice_description)
+                            .desired_width(160.0)
+                            .desired_rows(3),
+                    );
                 });
-                ui.horizontal(|ui| {
-                    ui.label("Unit Price:");
-                    ui.text_edit_singleline(&mut ticket.unit_price);
+            });
+        });
+    });
+    ui.horizontal_top(|ui| {
+        ui.vertical(|ui| {
+            ui.group(|ui| {
+                ui.vertical(|ui| {
+                    ui.label("Ticket Details");
+                    ui.horizontal(|ui| {
+                        ui.label("* Ticket date:");
+                        ui.add(egui::TextEdit::singleline(&mut ticket.date).desired_width(100.0));
+                        let _ = ui.button("..");
+                    });
+                    match ticket.kind {
+                        Kind::Time => {
+                            ui.radio_value(&mut ticket.apply_to, 0, "Enter time");
+                            ui.radio_value(&mut ticket.apply_to, 1, "Calculate time");
+                            ui.horizontal(|ui| {
+                                ui.label("Duration:");
+                                ui.text_edit_singleline(&mut ticket.duration);
+                            });
+                            let _ = ui.button("Start Timer");
+                        }
+                        Kind::Expense => {
+                            ui.checkbox(&mut ticket.reimbursable, "Reimbursable to employee?");
+                        }
+                    }
                 });
-            }
-        }
-        ui.horizontal(|ui| {
-            ui.label("Billing amount:");
-            ui.monospace(ticket.computed_amount().display());
+            });
+        });
+        ui.vertical(|ui| {
+            ui.group(|ui| {
+                ui.vertical(|ui| {
+                    ui.label("Billing Details");
+                    for (label, choice, words) in [
+                        (
+                            "Billing status:",
+                            &mut ticket.billing_status,
+                            BILLING_STATUSES,
+                        ),
+                        ("Billing type:", &mut ticket.billing_type, BILLING_TYPES),
+                    ] {
+                        if ticket.kind == Kind::Expense && label == "Billing type:" {
+                            continue;
+                        }
+                        ui.horizontal(|ui| {
+                            ui.label(label);
+                            egui::ComboBox::from_id_salt(label)
+                                .width(140.0)
+                                .selected_text(words[(*choice).min(words.len() - 1)])
+                                .show_ui(ui, |ui| {
+                                    for (index, word) in words.iter().enumerate() {
+                                        ui.selectable_value(choice, index, *word);
+                                    }
+                                });
+                        });
+                    }
+                    match ticket.kind {
+                        Kind::Time => {
+                            ui.horizontal(|ui| {
+                                ui.label("Billing rate:");
+                                ui.text_edit_singleline(&mut ticket.billing_rate);
+                            });
+                            ui.horizontal(|ui| {
+                                ui.label("Unit duration:");
+                                ui.text_edit_singleline(&mut ticket.unit_duration);
+                            });
+                        }
+                        Kind::Expense => {
+                            ui.horizontal(|ui| {
+                                ui.label("Quantity:");
+                                ui.add(
+                                    egui::TextEdit::singleline(&mut ticket.quantity)
+                                        .desired_width(90.0),
+                                );
+                            });
+                            ui.horizontal(|ui| {
+                                ui.label("Unit Price:");
+                                ui.add(
+                                    egui::TextEdit::singleline(&mut ticket.unit_price)
+                                        .desired_width(90.0),
+                                );
+                            });
+                        }
+                    }
+                    ui.horizontal(|ui| {
+                        ui.label("Billing amount:");
+                        ui.monospace(ticket.computed_amount().display());
+                    });
+                });
+            });
         });
     });
     ui.group(|ui| {
-        ui.label("Payroll Details");
-        ui.horizontal(|ui| {
-            ui.label("Pay level:");
-            ui.text_edit_singleline(&mut ticket.pay_level);
-        });
-        ui.horizontal(|ui| {
-            ui.label("Has this ticket been applied to Payroll?");
-            ui.checkbox(&mut ticket.applied_to_payroll, "");
+        ui.vertical(|ui| {
+            ui.label("Payroll Details");
+            ui.horizontal(|ui| {
+                ui.label("Pay level:");
+                ui.text_edit_singleline(&mut ticket.pay_level);
+            });
+            ui.horizontal(|ui| {
+                ui.label("Has this ticket been applied to Payroll?");
+                ui.checkbox(&mut ticket.applied_to_payroll, "");
+            });
         });
     });
     if let Some(error) = &ticket.error {
