@@ -87,10 +87,17 @@ impl JobRecord {
 pub struct JobsWindow {
     pub records: Vec<JobRecord>,
     pub selected: Option<usize>,
+    /// The job being typed in, before Save puts it in the list.
+    #[serde(default)]
+    pub draft: Option<JobRecord>,
     pub tab: usize,
     pub message: Option<String>,
     #[serde(skip)]
     pub save_requested: bool,
+    /// Bound to the form when there is neither a draft nor a selected job, so
+    /// the window always draws the reference's fields.
+    #[serde(skip)]
+    pub blank_record: JobRecord,
 }
 
 impl JobsWindow {
@@ -128,41 +135,177 @@ impl JobsWindow {
     }
 }
 
+/// The window's toolbar, in the reference's order (capture p-43).
+pub const TOOLBAR: [&str; 10] = [
+    "Close",
+    "New",
+    "List",
+    "Save",
+    "Save & New",
+    "Delete",
+    "Change ID",
+    "Reports",
+    "Attachments",
+    "Help",
+];
+
 pub fn draw_jobs(ui: &mut egui::Ui, window: &mut JobsWindow) {
     ui.horizontal(|ui| {
-        ui.label("Jobs");
-        ui.label(format!("{} in the file", window.records.len()));
-    });
-    egui::Grid::new("jobs-list")
-        .num_columns(3)
-        .striped(true)
-        .show(ui, |ui| {
-            for heading in ["Job ID", "Description", "Status"] {
-                ui.strong(heading);
-            }
-            ui.end_row();
-            for (index, record) in window.records.iter().enumerate() {
-                let selected = window.selected == Some(index);
-                if ui.selectable_label(selected, record.code.clone()).clicked() {
-                    window.selected = Some(index);
+        for caption in TOOLBAR {
+            if ui.button(caption).clicked() {
+                match caption {
+                    "New" => window.draft = Some(JobRecord::default()),
+                    "Save" | "Save & New" => {
+                        let record = window.draft.clone().or_else(|| {
+                            window.selected.and_then(|i| window.records.get(i).cloned())
+                        });
+                        if let Some(record) = record {
+                            if window.upsert(record).is_ok() && caption == "Save & New" {
+                                window.draft = Some(JobRecord::default());
+                            } else {
+                                window.draft = None;
+                            }
+                        }
+                        window.save_requested = true;
+                    }
+                    _ => {}
                 }
-                ui.label(record.description.clone());
-                ui.label(if record.inactive {
-                    "Inactive"
-                } else {
-                    "Active"
-                });
-                ui.end_row();
             }
-        });
-    if let Some(message) = &window.message {
-        ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), message.clone());
-    }
+        }
+    });
+    ui.separator();
+    let record: &mut JobRecord = match window.draft.as_mut() {
+        Some(draft) => draft,
+        None => match window.selected.and_then(|i| window.records.get_mut(i)) {
+            Some(record) => record,
+            None => &mut window.blank_record,
+        },
+    };
+    ui.horizontal(|ui| {
+        ui.label("*Job ID:");
+        ui.add(egui::TextEdit::singleline(&mut record.code).desired_width(170.0));
+        let _ = ui.small_button("..");
+        let _ = ui.small_button("<");
+        let _ = ui.small_button(">");
+        ui.add_space(40.0);
+        ui.label("Start Date:");
+        ui.add(egui::TextEdit::singleline(&mut record.start_date).desired_width(120.0));
+        let _ = ui.small_button("..");
+        ui.checkbox(&mut record.inactive, "Inactive");
+    });
+    ui.horizontal(|ui| {
+        ui.label("Description:");
+        ui.add(egui::TextEdit::singleline(&mut record.description).desired_width(320.0));
+        ui.add_space(30.0);
+        ui.label("End Date:");
+        ui.add(egui::TextEdit::singleline(&mut record.end_date).desired_width(120.0));
+        let _ = ui.small_button("..");
+    });
+    ui.checkbox(
+        &mut record.use_phases,
+        "Use phases to track job in more detail",
+    );
+    ui.separator();
     ui.horizontal(|ui| {
         for (index, tab) in TABS.iter().enumerate() {
             ui.selectable_value(&mut window.tab, index, *tab);
         }
     });
+    if window.tab == 0 {
+        egui::Frame::group(ui.style()).show(ui, |ui| {
+            ui.set_min_width(540.0);
+            ui.horizontal_top(|ui| {
+                ui.vertical(|ui| {
+                    ui.horizontal(|ui| {
+                        ui.label("Supervisor:");
+                        ui.add(
+                            egui::TextEdit::singleline(&mut record.supervisor).desired_width(180.0),
+                        );
+                    });
+                    ui.horizontal(|ui| {
+                        ui.label("For Customer:");
+                        ui.add(
+                            egui::TextEdit::singleline(&mut record.for_customer)
+                                .desired_width(150.0),
+                        );
+                        let _ = ui.small_button("..");
+                    });
+                    ui.horizontal(|ui| {
+                        ui.label("Job Address:");
+                        ui.add(
+                            egui::TextEdit::singleline(&mut record.job_address)
+                                .desired_width(180.0),
+                        );
+                    });
+                    ui.horizontal(|ui| {
+                        ui.label("City, ST, Zip:");
+                        ui.add(egui::TextEdit::singleline(&mut record.city).desired_width(80.0));
+                        ui.add(egui::TextEdit::singleline(&mut record.state).desired_width(30.0));
+                        ui.add(egui::TextEdit::singleline(&mut record.zip).desired_width(60.0));
+                    });
+                    ui.horizontal(|ui| {
+                        ui.label("Country:");
+                        ui.add(
+                            egui::TextEdit::singleline(&mut record.country).desired_width(140.0),
+                        );
+                    });
+                });
+                ui.add_space(20.0);
+                ui.vertical(|ui| {
+                    ui.horizontal(|ui| {
+                        ui.label("Job Type:");
+                        ui.add(
+                            egui::TextEdit::singleline(&mut record.job_type).desired_width(100.0),
+                        );
+                        let _ = ui.small_button("..");
+                    });
+                    ui.horizontal(|ui| {
+                        ui.label("PO Number:");
+                        ui.add(
+                            egui::TextEdit::singleline(&mut record.po_number).desired_width(100.0),
+                        );
+                    });
+                    ui.horizontal(|ui| {
+                        ui.label("Percent Complete:");
+                        ui.add(
+                            egui::TextEdit::singleline(&mut record.percent_complete)
+                                .desired_width(70.0),
+                        );
+                    });
+                    let _ = ui.button("Job Beginning Balances");
+                });
+            });
+            ui.separator();
+            ui.label("Customizable Fields");
+            egui::Grid::new("job-custom").num_columns(2).show(ui, |ui| {
+                for (index, label, field) in [
+                    (1, "Second Contact", &mut record.second_contact),
+                    (2, "Special Instruct", &mut record.special_instructions),
+                    (3, "Site Phone #", &mut record.site_phone),
+                ] {
+                    ui.label(format!("{index}. {label}"));
+                    ui.add(egui::TextEdit::singleline(field).desired_width(160.0));
+                    ui.label("");
+                    ui.label("");
+                    ui.end_row();
+                }
+                for (index, label, field) in [
+                    (4, "Contract Date", &mut record.contract_date),
+                    (5, "Work Phone #", &mut record.work_phone),
+                ] {
+                    ui.label(format!("{index}. {label}"));
+                    ui.add(egui::TextEdit::singleline(field).desired_width(160.0));
+                    ui.label("");
+                    ui.label("");
+                    ui.end_row();
+                }
+            });
+            let _ = ui.link("Customize these fields for your business.");
+        });
+    }
+    if let Some(message) = &window.message {
+        ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), message.clone());
+    }
 }
 
 #[cfg(test)]
