@@ -37,6 +37,78 @@ impl CustomizeToolbars {
         }
     }
 
+    /// Draws the window as its template lays it out (pawlegacy.dll:820).
+    pub fn draw(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal_top(|ui| {
+            ui.vertical(|ui| {
+                ui.label(WINDOWS_LABEL);
+                egui::Frame::group(ui.style()).show(ui, |ui| {
+                    ui.set_min_size(egui::vec2(200.0, 90.0));
+                    egui::ScrollArea::vertical()
+                        .id_salt("toolbar-windows")
+                        .max_height(90.0)
+                        .show(ui, |ui| {
+                            ui.vertical(|ui| {
+                                for (index, name) in self.windows.iter().enumerate() {
+                                    if ui
+                                        .selectable_label(self.window_index == index, name.as_str())
+                                        .clicked()
+                                    {
+                                        self.window_index = index;
+                                    }
+                                }
+                            });
+                        });
+                });
+                ui.label(COMMANDS_LABEL);
+                egui::Frame::group(ui.style()).show(ui, |ui| {
+                    ui.set_min_size(egui::vec2(200.0, 60.0));
+                    egui::ScrollArea::vertical()
+                        .id_salt("toolbar-commands")
+                        .max_height(60.0)
+                        .show(ui, |ui| {
+                            ui.vertical(|ui| {
+                                for (index, name) in self.commands.iter().enumerate() {
+                                    if ui
+                                        .selectable_label(
+                                            self.command_index == index,
+                                            name.as_str(),
+                                        )
+                                        .clicked()
+                                    {
+                                        self.command_index = index;
+                                        self.description = name.clone();
+                                    }
+                                }
+                            });
+                        });
+                });
+                ui.label(MOVE_LABEL);
+                ui.horizontal(|ui| {
+                    if ui.button("Up").clicked() {
+                        self.move_up();
+                    }
+                    if ui.button("Down").clicked() {
+                        self.move_down();
+                    }
+                });
+                ui.label(DESCRIPTION_LABEL);
+                ui.add(
+                    egui::TextEdit::multiline(&mut self.description)
+                        .desired_width(200.0)
+                        .desired_rows(2),
+                );
+            });
+            ui.add_space(12.0);
+            ui.vertical(|ui| {
+                for label in BUTTONS {
+                    let button = egui::Button::new(label).min_size(egui::vec2(90.0, 20.0));
+                    let _ = ui.add(button);
+                }
+            });
+        });
+    }
+
     /// Move the chosen command one place towards the front of the toolbar.
     pub fn move_up(&mut self) -> bool {
         let index = self.command_index;

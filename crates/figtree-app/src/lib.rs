@@ -310,6 +310,8 @@ enum Body {
     ShipTo(Box<ship_to::ShipTo>),
     ReportGroups(Box<report_groups::ReportGroups>),
     VoidInvoice(Box<void_invoice::VoidInvoice>),
+    CustomizeToolbars(Box<customize_toolbars::CustomizeToolbars>),
+    PeriodSetup(Box<period_setup::PeriodSetup>),
     SelectForPo(Box<select_for_po::PoFilter>),
     Phases(Box<job_costs::PhasesWindow>),
     PayrollFormulas(Box<payroll_formulas::FormulasWindow>),
@@ -1497,6 +1499,8 @@ impl Shell {
                 Body::ShipTo(ship) => ship.draw(ui),
                 Body::ReportGroups(groups) => groups.draw(ui, &report_names),
                 Body::VoidInvoice(form) => form.draw(ui),
+                Body::CustomizeToolbars(form) => form.draw(ui),
+                Body::PeriodSetup(form) => form.draw(ui),
                 Body::PayrollSetup(wizard) => payroll_setup::draw_wizard(ui, wizard),
                 Body::PayRun(form) => payroll_run::draw_pay_run(ui, form),
                 Body::CustomerDefaults(defaults, tab) => {
@@ -10027,6 +10031,38 @@ impl Shell {
             self.status.message = title;
             return;
         }
+        if plain == "Customize Toolbar" {
+            // Options > Customize Toolbar (menu leaf '&Customize Toolbar...').
+            let title = customize_toolbars::TITLE.to_string();
+            if self.windows.iter().any(|w| w.title == title && w.open) {
+                return;
+            }
+            let form = customize_toolbars::CustomizeToolbars::new(
+                &[
+                    "Sales/Invoicing",
+                    "Receipts",
+                    "Payments",
+                    "General Journal Entry",
+                ],
+                &["Close", "New", "Save", "Print", "Delete", "Help"],
+                &[
+                    "Recur",
+                    "Broadcast",
+                    "Row",
+                    "Serial No",
+                    "Note",
+                    "Journal",
+                    "Event",
+                ],
+            );
+            self.windows.push(OpenWindow {
+                title,
+                body: Body::CustomizeToolbars(Box::new(form)),
+                open: true,
+            });
+            self.status.message = customize_toolbars::TITLE.to_string();
+            return;
+        }
         if plain == "Void Invoice" || plain == "Void Invoices" {
             // Tasks > Void Invoice (menu leaf '|Void I&nvoice').
             let title = void_invoice::TITLE.to_string();
@@ -11348,6 +11384,18 @@ impl Shell {
         if close {
             self.windows.retain(|w| w.title != report_groups::TITLE);
         }
+    }
+
+    /// Opens Set Up Accounting Periods, which no captured path reaches.
+    pub fn open_period_setup_for_test(&mut self) {
+        if self.windows.iter().any(|w| w.title == period_setup::TITLE) {
+            return;
+        }
+        self.windows.push(OpenWindow {
+            title: period_setup::TITLE.to_string(),
+            body: Body::PeriodSetup(Box::default()),
+            open: true,
+        });
     }
 
     /// Runs the void dialog's own handler, for tests that do not draw a frame.
