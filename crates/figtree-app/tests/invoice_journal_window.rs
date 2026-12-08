@@ -44,3 +44,18 @@ fn the_note_button_opens_the_note_window_as_captured() {
     assert!(text.contains("Customer Note"), "{text}");
     assert!(text.contains("Before Line Items"), "{text}");
 }
+
+#[test]
+fn the_event_button_opens_create_event_on_the_right_type() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Sales/Invoicing...")));
+    shell.press_invoice_event_for_test();
+    let (kind, _date) = shell.event_window_for_test().expect("event window");
+    assert_eq!(kind, "Customer");
+
+    let mut purchase = Shell::default();
+    assert!(purchase.open_menu_item(&item("Purchases/Receive Inventory...")));
+    purchase.press_invoice_event_for_test();
+    let (kind, _date) = purchase.event_window_for_test().expect("event window");
+    assert_eq!(kind, "Vendor");
+}

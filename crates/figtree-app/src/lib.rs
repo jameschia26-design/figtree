@@ -22,6 +22,7 @@ mod data_verification;
 pub mod deposit;
 pub mod employee;
 pub mod entry;
+pub mod event_window;
 pub mod find_transactions;
 pub mod import_export;
 mod import_file;
@@ -233,6 +234,7 @@ enum Body {
     JournalBehind(Box<journal_behind::BehindWindow>),
     Recurring(Box<recurring_dialog::RecurringDialog>),
     Note(Box<note_window::NoteWindow>),
+    Event(Box<event_window::EventWindow>),
     Reconcile(Box<reconcile::ReconcileView>),
     Budget(Box<budgets::BudgetWindow>),
     CompanyInfo(Box<company_info::CompanyInfoForm>),
@@ -1365,6 +1367,7 @@ impl Shell {
                 Body::JournalBehind(window) => window.draw(ui),
                 Body::Recurring(window) => window.draw(ui),
                 Body::Note(window) => window.draw(ui),
+                Body::Event(window) => window.draw(ui),
                 Body::Reconcile(view) => reconcile::draw_reconcile(ui, view),
                 Body::Budget(window) => budgets::draw_budget(ui, window),
                 Body::CompanyInfo(form) => company_info::draw_company_info(ui, form),
@@ -1478,6 +1481,7 @@ impl Shell {
         self.handle_write_check_recur();
         self.handle_invoice_journal();
         self.handle_invoice_note();
+        self.handle_invoice_event();
         self.handle_print_job();
         // The cash account prompt hands over to the entry window on OK.
         let prompted: Option<(settlement::Kind, String, String)> =
@@ -8176,6 +8180,61 @@ impl Shell {
                 _ => None,
             })
             .unwrap_or_default()
+    }
+
+    /// An invoice or purchase window's Event opens Create Event (p-591).
+    pub fn handle_invoice_event(&mut self) {
+        let wanted = self.windows.iter().position(|window| match &window.body {
+            Body::Invoice(form) => form.event_requested,
+            _ => false,
+        });
+        if let Some(index) = wanted {
+            let (date, vendor) = match &mut self.windows[index].body {
+                Body::Invoice(form) => {
+                    form.event_requested = false;
+                    (form.date.clone(), form.kind == invoice::Kind::Purchase)
+                }
+                _ => return,
+            };
+            if !self
+                .windows
+                .iter()
+                .any(|window| window.title == event_window::TITLE && window.open)
+            {
+                self.windows.push(OpenWindow {
+                    title: event_window::TITLE.to_string(),
+                    body: Body::Event(Box::new(event_window::EventWindow::new(&date, vendor))),
+                    open: true,
+                });
+            }
+            self.status.message = event_window::TITLE.to_string();
+            return;
+        }
+        let closing = self.windows.iter().position(|window| match &window.body {
+            Body::Event(window) => window.close_requested || window.ok_requested,
+            _ => false,
+        });
+        if let Some(index) = closing {
+            self.windows[index].open = false;
+        }
+    }
+
+    /// Presses the open invoice window's Event button, for tests.
+    pub fn press_invoice_event_for_test(&mut self) {
+        for window in &mut self.windows {
+            if let Body::Invoice(form) = &mut window.body {
+                form.event_requested = true;
+            }
+        }
+        self.handle_invoice_event();
+    }
+
+    /// The Event window's Type box, for tests.
+    pub fn event_window_for_test(&self) -> Option<(String, String)> {
+        self.windows.iter().find_map(|window| match &window.body {
+            Body::Event(event) => Some((event.kind.clone(), event.date.clone())),
+            _ => None,
+        })
     }
 
     fn menu_bar(&mut self, ui: &mut egui::Ui) {

@@ -189,6 +189,8 @@ pub struct InvoiceForm {
     /// opens its window (p-588).
     pub journal_requested: bool,
     pub note_requested: bool,
+    /// The Event button opens Create Event (capture p-591).
+    pub event_requested: bool,
     pub close_requested: bool,
 }
 
@@ -225,6 +227,7 @@ impl InvoiceForm {
             list_requested: false,
             journal_requested: false,
             note_requested: false,
+            event_requested: false,
             close_requested: false,
         }
     }
@@ -293,6 +296,7 @@ pub fn draw_invoice(ui: &mut egui::Ui, form: &mut InvoiceForm) {
                     "List" => form.list_requested = true,
                     "Journal" => form.journal_requested = true,
                     "Note" => form.note_requested = true,
+                    "Event" => form.event_requested = true,
                     _ => {}
                 }
             }

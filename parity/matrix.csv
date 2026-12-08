@@ -168,7 +168,7 @@ dlg:pawlegacy.dll:41,dialog,pawlegacy.dll,41,,spec,"500x300, 0 controls"
 dlg:pawlegacy.dll:410,dialog,pawlegacy.dll,410,Select For Payment,built,crates/figtree-app/src/select_for_payment.rs from captures p-269 and p-270; the filter narrows the open bills and the empty result prints the reference's own sentence
 dlg:pawlegacy.dll:411,dialog,pawlegacy.dll,411,Invoice #,spec,"415x190, 23 controls"
 dlg:pawlegacy.dll:412,dialog,pawlegacy.dll,412,Reimbursable Expense,spec,"375x250, 62 controls"
-dlg:pawlegacy.dll:414,dialog,pawlegacy.dll,414,Action Items and Event Log Options,spec,"346x203, 26 controls"
+dlg:pawlegacy.dll:414,dialog,pawlegacy.dll,414,Action Items and Event Log Options,built,"capture p-591: Create Event, which a transaction window's Event button opens, with the Type box (Vendor/Customer/Employee), ID, Date, the seven event-type choices, the note, the Action Items tick with its days and Before/After, and Completed on; crates/figtree-app/src/event_window.rs. Which fields must be filled before saving was not captured and is not guessed."
 dlg:pawlegacy.dll:415,dialog,pawlegacy.dll,415,Action Items,built,capture p-567. A bad date typed into the Date box is silently reset to today when the box loses focus; no refusal is shown.
 dlg:pawlegacy.dll:416,dialog,pawlegacy.dll,416,Vendor Defaults,built,crates/figtree-app/src/party_defaults.rs
 dlg:pawlegacy.dll:417,dialog,pawlegacy.dll,417,Customer Defaults,built,crates/figtree-app/src/party_defaults.rs
@@ -520,7 +520,7 @@ dlg:sppeachw.dll:41,dialog,sppeachw.dll,41,,spec,"500x300, 0 controls"
 dlg:sppeachw.dll:410,dialog,sppeachw.dll,410,Select For Payment,built,crates/figtree-app/src/select_for_payment.rs from captures p-269 and p-270; the filter narrows the open bills and the empty result prints the reference's own sentence
 dlg:sppeachw.dll:411,dialog,sppeachw.dll,411,Invoice #,spec,"415x190, 23 controls"
 dlg:sppeachw.dll:412,dialog,sppeachw.dll,412,Reimbursable Expense,spec,"375x250, 62 controls"
-dlg:sppeachw.dll:414,dialog,sppeachw.dll,414,Action Items and Event Log Options,spec,"346x203, 26 controls"
+dlg:sppeachw.dll:414,dialog,sppeachw.dll,414,Action Items and Event Log Options,built,"capture p-591: Create Event, which a transaction window's Event button opens, with the Type box (Vendor/Customer/Employee), ID, Date, the seven event-type choices, the note, the Action Items tick with its days and Before/After, and Completed on; crates/figtree-app/src/event_window.rs. Which fields must be filled before saving was not captured and is not guessed."
 dlg:sppeachw.dll:415,dialog,sppeachw.dll,415,Action Items,built,capture p-567. Bad date silently reset on focus loss; no refusal.
 dlg:sppeachw.dll:416,dialog,sppeachw.dll,416,Vendor Defaults,built,crates/figtree-app/src/party_defaults.rs
 dlg:sppeachw.dll:417,dialog,sppeachw.dll,417,Customer Defaults,built,crates/figtree-app/src/party_defaults.rs

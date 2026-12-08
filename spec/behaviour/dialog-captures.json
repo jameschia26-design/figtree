@@ -93,6 +93,10 @@
   "validation": true,
   "validation_capture": "p-542-select-for-payment-no-invoices.png"
  },
+ "dlg:pawlegacy.dll:414": {
+  "capture": "p-591-create-event.png",
+  "note": "purchase window's Event button; a sales window shows the same window with Type Customer"
+ },
  "dlg:pawlegacy.dll:415": {
   "capture": "p-567-action-items-alerts.png",
   "defaults": true,
@@ -245,6 +249,10 @@
   "defaults": true,
   "validation": true,
   "validation_capture": "p-542-select-for-payment-no-invoices.png"
+ },
+ "dlg:sppeachw.dll:414": {
+  "capture": "p-591-create-event.png",
+  "note": "purchase window's Event button; a sales window shows the same window with Type Customer"
  },
  "dlg:sppeachw.dll:415": {
   "capture": "p-567-action-items-alerts.png",

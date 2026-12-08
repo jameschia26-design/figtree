@@ -387,6 +387,10 @@
   "notes": "crates/figtree-app/src/select_for_payment.rs from captures p-269 and p-270; the filter narrows the open bills and the empty result prints the reference's own sentence",
   "status": "built"
  },
+ "dlg:pawlegacy.dll:414": {
+  "notes": "capture p-591: Create Event, which a transaction window's Event button opens, with the Type box (Vendor/Customer/Employee), ID, Date, the seven event-type choices, the note, the Action Items tick with its days and Before/After, and Completed on; crates/figtree-app/src/event_window.rs. Which fields must be filled before saving was not captured and is not guessed.",
+  "status": "built"
+ },
  "dlg:pawlegacy.dll:415": {
   "notes": "capture p-567. A bad date typed into the Date box is silently reset to today when the box loses focus; no refusal is shown.",
   "status": "built"
@@ -717,6 +721,10 @@
  },
  "dlg:sppeachw.dll:410": {
   "notes": "crates/figtree-app/src/select_for_payment.rs from captures p-269 and p-270; the filter narrows the open bills and the empty result prints the reference's own sentence",
+  "status": "built"
+ },
+ "dlg:sppeachw.dll:414": {
+  "notes": "capture p-591: Create Event, which a transaction window's Event button opens, with the Type box (Vendor/Customer/Employee), ID, Date, the seven event-type choices, the note, the Action Items tick with its days and Before/After, and Completed on; crates/figtree-app/src/event_window.rs. Which fields must be filled before saving was not captured and is not guessed.",
   "status": "built"
  },
  "dlg:sppeachw.dll:415": {
