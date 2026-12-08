@@ -33,7 +33,10 @@ pub struct EmployeeForm {
     /// Employee, Sales Rep or Both.
     pub kind: String,
     pub inactive: bool,
+    /// The address block is three stacked lines in the reference (p-387).
     pub address: String,
+    pub address2: String,
+    pub address3: String,
     pub city: String,
     pub state: String,
     pub zip: String,
@@ -105,6 +108,8 @@ impl EmployeeForm {
             kind: "Employee".into(),
             inactive: false,
             address: String::new(),
+            address2: String::new(),
+            address3: String::new(),
             city: String::new(),
             state: String::new(),
             zip: String::new(),
@@ -453,9 +458,6 @@ pub fn draw_employee(ui: &mut egui::Ui, form: &mut EmployeeForm) {
     if let Some(message) = &form.message {
         ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), message.clone());
     }
-    if ui.button("Save").clicked() {
-        form.save_requested = true;
-    }
 }
 
 fn draw_general(ui: &mut egui::Ui, form: &mut EmployeeForm) {
@@ -464,9 +466,23 @@ fn draw_general(ui: &mut egui::Ui, form: &mut EmployeeForm) {
             egui::Grid::new("employee-general-left")
                 .num_columns(2)
                 .show(ui, |ui| {
+                    // Three address lines, then City / ST / Zip as three
+                    // boxes, exactly as the reference draws them (p-387).
+                    ui.label("Address");
+                    ui.vertical(|ui| {
+                        ui.text_edit_singleline(&mut form.address);
+                        ui.text_edit_singleline(&mut form.address2);
+                        ui.text_edit_singleline(&mut form.address3);
+                    });
+                    ui.end_row();
+                    ui.label("City, ST, Zip");
+                    ui.horizontal(|ui| {
+                        ui.add(egui::TextEdit::singleline(&mut form.city).desired_width(90.0));
+                        ui.add(egui::TextEdit::singleline(&mut form.state).desired_width(36.0));
+                        ui.add(egui::TextEdit::singleline(&mut form.zip).desired_width(60.0));
+                    });
+                    ui.end_row();
                     for (label, field) in [
-                        ("Address", &mut form.address),
-                        ("City, ST, Zip", &mut form.city),
                         ("Country", &mut form.country),
                         ("E-mail", &mut form.email),
                         ("E-mail 2", &mut form.email2),
