@@ -27,7 +27,7 @@ dlg:Pchapp32.dll:25035,dialog,Pchapp32.dll,25035,Copy Report to Excel,gap,"a for
 dlg:Pchapp32.dll:25036,dialog,Pchapp32.dll,25036,Print Forms: ,built,"capture p-579: the Select Form list Print Forms opens, with its six captured form names, the description line rebranded to Figtree forms, and OK/Cancel/Help; crates/figtree-app/src/print_form.rs Two of the six description lines are observed (p-579, p-581); the other four are a declared gap rather than invented text."
 dlg:Pchapp32.dll:25037,dialog,Pchapp32.dll,25037,Preview Forms: ,gap,"a form-designer dialog from the printed-form designer on the install CD. Figtree does not ship a form designer, so this is declared a gap rather than drawn from an unobserved layout."
 dlg:Pchapp32.dll:25038,dialog,Pchapp32.dll,25038,Copy Report to Excel,gap,"a form-designer dialog from the printed-form designer on the install CD. Figtree does not ship a form designer, so this is declared a gap rather than drawn from an unobserved layout."
-dlg:Pchapp32.dll:25040,dialog,Pchapp32.dll,25040,Find ,built,"captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs"
+dlg:Pchapp32.dll:25040,dialog,Pchapp32.dll,25040,Find ,built,"captures p-565, p-568 and p-649 (opened from a report with Ctrl+F): This Period, the seven filter rows with their Filter/Type/From/To headings, the three numbered steps and the six result columns; built in crates/figtree-app/src/find_transactions.rs. Job ID and Item ID filter rows are drawn but pass everything, because a journal line does not yet carry a job or an item"
 dlg:pawlegacy.dll:1025,dialog,pawlegacy.dll,1025,Open,built,capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT
 dlg:pawlegacy.dll:1078,dialog,pawlegacy.dll,1078,Figtree,spec,"300x140, 13 controls"
 dlg:pawlegacy.dll:1079,dialog,pawlegacy.dll,1079,Figtree,spec,"300x169, 11 controls"
@@ -115,7 +115,7 @@ dlg:pawlegacy.dll:280,dialog,pawlegacy.dll,280,Finance Charge Report Selection,s
 dlg:pawlegacy.dll:281,dialog,pawlegacy.dll,281,Enter New Account,spec,"278x85, 9 controls"
 dlg:pawlegacy.dll:282,dialog,pawlegacy.dll,282,Chart of Accounts Beginning Balances,built,"window 405x215, both explanatory paragraphs, the four summary rows and six buttons from the dialog template. Trial-balance arithmetic built and tested: debit and credit totals, the difference that posts to beginning-balance equity, income less expenses, net income. Which figure sits in which column was not observed (the template shows 0.00 throughout), so no column pairing is claimed"
 dlg:pawlegacy.dll:284,dialog,pawlegacy.dll,284,Open,built,capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT
-dlg:pawlegacy.dll:285,dialog,pawlegacy.dll,285,Find,built,"captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs"
+dlg:pawlegacy.dll:285,dialog,pawlegacy.dll,285,Find,built,"captures p-565, p-568 and p-649 (opened from a report with Ctrl+F): This Period, the seven filter rows with their Filter/Type/From/To headings, the three numbered steps and the six result columns; built in crates/figtree-app/src/find_transactions.rs. Job ID and Item ID filter rows are drawn but pass everything, because a journal line does not yet carry a job or an item"
 dlg:pawlegacy.dll:286,dialog,pawlegacy.dll,286,Payment Manager,gap,"greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens"
 dlg:pawlegacy.dll:287,dialog,pawlegacy.dll,287,Payment Selections,spec,"230x220, 20 controls"
 dlg:pawlegacy.dll:288,dialog,pawlegacy.dll,288,Inventory Beginning Balances,spec,"412x181, 23 controls"
@@ -336,7 +336,7 @@ dlg:pawlegacy.dll:731,dialog,pawlegacy.dll,731,Accounting Behind the Screens,bui
 dlg:pawlegacy.dll:732,dialog,pawlegacy.dll,732,Warning,spec,"200x90, 6 controls"
 dlg:pawlegacy.dll:733,dialog,pawlegacy.dll,733,Maintain Item Prices - Filter Selection,built,"capture p-599: the purchase window's Note holds two tabs, Vendor Note and Internal Note, with no statement note, the same hint, note box and Before/After Line Items choice; crates/figtree-app/src/note_window.rs. A sales window keeps its three tabs (p-588)."
 dlg:pawlegacy.dll:734,dialog,pawlegacy.dll,734,Maintain Item Prices,built,crates/figtree-app/src/item_prices.rs from capture p-201
-dlg:pawlegacy.dll:735,dialog,pawlegacy.dll,735,Find Transactions,built,"crates/figtree-app/src/find_transactions.rs from capture p-261; searches the posted journal by date range, type, reference, party, account and amount"
+dlg:pawlegacy.dll:735,dialog,pawlegacy.dll,735,Find Transactions,built,"captures p-565, p-568 and p-649 (opened from a report with Ctrl+F): This Period, the seven filter rows with their Filter/Type/From/To headings, the three numbered steps and the six result columns; built in crates/figtree-app/src/find_transactions.rs. Job ID and Item ID filter rows are drawn but pass everything, because a journal line does not yet carry a job or an item"
 dlg:pawlegacy.dll:736,dialog,pawlegacy.dll,736,Split Transaction,built,"capture p-545: Split Transaction grid (Account No., Description, Amount, Job), Add and Remove, Amount Distributed / Amount Remaining / Transaction Total, OK and Cancel. Built in crates/figtree-app/src/register.rs; a split posts one journal entry with a line per account and the register row then reads ""Split""."
 dlg:pawlegacy.dll:740,dialog,pawlegacy.dll,740,FRMprop,spec,"505x337, 85 controls"
 dlg:pawlegacy.dll:80,dialog,pawlegacy.dll,80,Maintain Company Information,built,crates/figtree-app/src/company_info.rs
@@ -364,7 +364,7 @@ dlg:pawlegacy.dll:829,dialog,pawlegacy.dll,829,Figtree,spec,"308x60, 5 controls"
 dlg:pawlegacy.dll:836,dialog,pawlegacy.dll,836,Select for Deposit,built,crates/figtree-app/src/deposit.rs from capture p-208
 dlg:pawlegacy.dll:859,dialog,pawlegacy.dll,859, Account Register,built,crates/figtree-app/src/register.rs (capture p-206)
 dlg:pawlegacy.dll:860,dialog,pawlegacy.dll,860,Manual Matching,spec,"380x260, 20 controls"
-dlg:pawlegacy.dll:861,dialog,pawlegacy.dll,861,Find,built,"captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs"
+dlg:pawlegacy.dll:861,dialog,pawlegacy.dll,861,Find,built,"captures p-565, p-568 and p-649 (opened from a report with Ctrl+F): This Period, the seven filter rows with their Filter/Type/From/To headings, the three numbered steps and the six result columns; built in crates/figtree-app/src/find_transactions.rs. Job ID and Item ID filter rows are drawn but pass everything, because a journal line does not yet carry a job or an item"
 dlg:pawlegacy.dll:862,dialog,pawlegacy.dll,862,Clear Checks and Bank Credits,spec,"380x120, 16 controls"
 dlg:pawlegacy.dll:863,dialog,pawlegacy.dll,863,Build/Unbuild Assemblies,built,crates/figtree-app/src/assemblies.rs from capture p-322; posting derived
 dlg:pawlegacy.dll:864,dialog,pawlegacy.dll,864,Item Multi-Packs,spec,"307x263, 27 controls"
@@ -467,7 +467,7 @@ dlg:sppeachw.dll:280,dialog,sppeachw.dll,280,Finance Charge Report Selection,spe
 dlg:sppeachw.dll:281,dialog,sppeachw.dll,281,Enter New Account,spec,"278x85, 9 controls"
 dlg:sppeachw.dll:282,dialog,sppeachw.dll,282,Chart of Accounts Beginning Balances,spec,"405x215, 23 controls"
 dlg:sppeachw.dll:284,dialog,sppeachw.dll,284,Open,built,capture p-555 keep-open question and p-360 picker; the dialog is crates/figtree-app/src/open_company.rs and the question is notice.rs KEEP_PROMPT
-dlg:sppeachw.dll:285,dialog,sppeachw.dll,285,Find,built,"captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs"
+dlg:sppeachw.dll:285,dialog,sppeachw.dll,285,Find,built,"captures p-565, p-568 and p-649 (opened from a report with Ctrl+F): This Period, the seven filter rows with their Filter/Type/From/To headings, the three numbered steps and the six result columns; built in crates/figtree-app/src/find_transactions.rs. Job ID and Item ID filter rows are drawn but pass everything, because a journal line does not yet carry a job or an item"
 dlg:sppeachw.dll:286,dialog,sppeachw.dll,286,Payment Manager,gap,"greyed in the reference (capture p-136 Options menu); the menu greys it too, so nothing opens"
 dlg:sppeachw.dll:287,dialog,sppeachw.dll,287,Payment Selections,spec,"230x220, 20 controls"
 dlg:sppeachw.dll:288,dialog,sppeachw.dll,288,Inventory Beginning Balances,spec,"412x181, 23 controls"
@@ -716,7 +716,7 @@ dlg:sppeachw.dll:829,dialog,sppeachw.dll,829,Figtree,spec,"308x60, 5 controls"
 dlg:sppeachw.dll:836,dialog,sppeachw.dll,836,Select for Deposit,built,crates/figtree-app/src/deposit.rs from capture p-208
 dlg:sppeachw.dll:859,dialog,sppeachw.dll,859, Account Register,built,"crates/figtree-app/src/register.rs from capture p-206; read-only, running balance and Total"
 dlg:sppeachw.dll:860,dialog,sppeachw.dll,860,Manual Matching,spec,"380x260, 20 controls"
-dlg:sppeachw.dll:861,dialog,sppeachw.dll,861,Find,built,"captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs"
+dlg:sppeachw.dll:861,dialog,sppeachw.dll,861,Find,built,"captures p-565, p-568 and p-649 (opened from a report with Ctrl+F): This Period, the seven filter rows with their Filter/Type/From/To headings, the three numbered steps and the six result columns; built in crates/figtree-app/src/find_transactions.rs. Job ID and Item ID filter rows are drawn but pass everything, because a journal line does not yet carry a job or an item"
 dlg:sppeachw.dll:862,dialog,sppeachw.dll,862,Clear Checks and Bank Credits,spec,"380x120, 16 controls"
 dlg:sppeachw.dll:863,dialog,sppeachw.dll,863,Build/Unbuild Assemblies,built,crates/figtree-app/src/assemblies.rs from capture p-322; posting derived
 dlg:sppeachw.dll:864,dialog,sppeachw.dll,864,Item Multi-Packs,spec,"307x263, 27 controls"
@@ -1959,6 +1959,8 @@ cap:p-644-maintain-employees-employee-fields.png,capture,vm,p-644-maintain-emplo
 cap:p-645-maintain-employees-company-fields.png,capture,vm,p-645-maintain-employees-company-fields.png,maintain employees company fields,captured,
 cap:p-646-file-menu-full.png,capture,vm,p-646-file-menu-full.png,file menu full,captured,
 cap:p-647-peachtree-automatic-backup.png,capture,vm,p-647-peachtree-automatic-backup.png,peachtree automatic backup,captured,
+cap:p-648-modify-report-general-ledger.png,capture,vm,p-648-modify-report-general-ledger.png,modify report general ledger,captured,
+cap:p-649-find-transactions-from-report.png,capture,vm,p-649-find-transactions-from-report.png,find transactions from report,captured,
 cap:p-65-payroll-entry-service-obsolete.png,capture,vm,p-65-payroll-entry-service-obsolete.png,payroll entry service obsolete,captured,
 cap:p-66-payroll-wizard-options.png,capture,vm,p-66-payroll-wizard-options.png,payroll wizard options,captured,
 cap:p-67-payroll-wizard-inhouse-options.png,capture,vm,p-67-payroll-wizard-inhouse-options.png,payroll wizard inhouse options,captured,

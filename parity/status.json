@@ -304,7 +304,7 @@
   "status": "gap"
  },
  "dlg:Pchapp32.dll:25040": {
-  "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
+  "notes": "captures p-565, p-568 and p-649 (opened from a report with Ctrl+F): This Period, the seven filter rows with their Filter/Type/From/To headings, the three numbered steps and the six result columns; built in crates/figtree-app/src/find_transactions.rs. Job ID and Item ID filter rows are drawn but pass everything, because a journal line does not yet carry a job or an item",
   "status": "built"
  },
  "dlg:Pchapp32.dll:284": {
@@ -504,7 +504,7 @@
   "status": "built"
  },
  "dlg:pawlegacy.dll:285": {
-  "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
+  "notes": "captures p-565, p-568 and p-649 (opened from a report with Ctrl+F): This Period, the seven filter rows with their Filter/Type/From/To headings, the three numbered steps and the six result columns; built in crates/figtree-app/src/find_transactions.rs. Job ID and Item ID filter rows are drawn but pass everything, because a journal line does not yet carry a job or an item",
   "status": "built"
  },
  "dlg:pawlegacy.dll:286": {
@@ -628,7 +628,7 @@
   "status": "built"
  },
  "dlg:pawlegacy.dll:735": {
-  "notes": "crates/figtree-app/src/find_transactions.rs from capture p-261; searches the posted journal by date range, type, reference, party, account and amount",
+  "notes": "captures p-565, p-568 and p-649 (opened from a report with Ctrl+F): This Period, the seven filter rows with their Filter/Type/From/To headings, the three numbered steps and the six result columns; built in crates/figtree-app/src/find_transactions.rs. Job ID and Item ID filter rows are drawn but pass everything, because a journal line does not yet carry a job or an item",
   "status": "built"
  },
  "dlg:pawlegacy.dll:736": {
@@ -700,7 +700,7 @@
   "status": "built"
  },
  "dlg:pawlegacy.dll:861": {
-  "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
+  "notes": "captures p-565, p-568 and p-649 (opened from a report with Ctrl+F): This Period, the seven filter rows with their Filter/Type/From/To headings, the three numbered steps and the six result columns; built in crates/figtree-app/src/find_transactions.rs. Job ID and Item ID filter rows are drawn but pass everything, because a journal line does not yet carry a job or an item",
   "status": "built"
  },
  "dlg:pawlegacy.dll:863": {
@@ -936,7 +936,7 @@
   "status": "built"
  },
  "dlg:sppeachw.dll:285": {
-  "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
+  "notes": "captures p-565, p-568 and p-649 (opened from a report with Ctrl+F): This Period, the seven filter rows with their Filter/Type/From/To headings, the three numbered steps and the six result columns; built in crates/figtree-app/src/find_transactions.rs. Job ID and Item ID filter rows are drawn but pass everything, because a journal line does not yet carry a job or an item",
   "status": "built"
  },
  "dlg:sppeachw.dll:286": {
@@ -1132,7 +1132,7 @@
   "status": "built"
  },
  "dlg:sppeachw.dll:861": {
-  "notes": "captures p-565 and p-568: Ctrl+F in a list opens Find Transactions with This Period, its filter rows and the Find button; built in crates/figtree-app/src/find_transactions.rs",
+  "notes": "captures p-565, p-568 and p-649 (opened from a report with Ctrl+F): This Period, the seven filter rows with their Filter/Type/From/To headings, the three numbered steps and the six result columns; built in crates/figtree-app/src/find_transactions.rs. Job ID and Item ID filter rows are drawn but pass everything, because a journal line does not yet carry a job or an item",
   "status": "built"
  },
  "dlg:sppeachw.dll:863": {

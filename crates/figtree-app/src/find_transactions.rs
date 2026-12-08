@@ -1,10 +1,11 @@
 //! Find Transactions.
 //!
 //! The filter table, the three numbered instructions and the result columns come
-//! from capture p-261. The filter rows the reference shows are reproduced with
-//! the ones that carry meaning here: transaction type, reference, ID and the
-//! date range. Job, item and amount filtering arrive with the modules that record
-//! those fields on a journal.
+//! from captures p-261 and p-649 (the same window, opened from a report with
+//! Ctrl+F). The filter grid lists seven rows and the four columns Filter, Type,
+//! From, To. Transaction type, reference, ID, amount, account and the date range
+//! filter today; Job ID and Item ID are drawn and declared, because a journal
+//! line does not yet carry a job or an item.
 
 use figtree_core::arap::Date;
 use figtree_core::journal::JournalEntry;
@@ -12,13 +13,24 @@ use figtree_core::money::Cents;
 
 pub const DATE_RANGES: [&str; 3] = ["This Period", "Today", "All Dates"];
 
-pub const FILTER_ROWS: [&str; 5] = [
+/// The seven filter rows in the order capture p-649 shows them. Job ID and
+/// Item ID are listed because the reference lists them; their filters wait for
+/// the modules that record a job and an item on a journal line, and until then
+/// those two rows pass everything rather than guess.
+pub const FILTER_ROWS: [&str; 7] = [
     "Transaction Type",
     "Reference Number",
     "Cust. or Vend. or Emp. ID",
-    "Account ID",
+    "Job ID",
+    "Item ID",
     "Transaction Amount",
+    "Account ID",
 ];
+
+/// The filter grid's four headings, left to right.
+pub const FILTER_COLUMNS: [&str; 4] = ["Filter", "Type", "From", "To"];
+/// The two match types a filter row offers.
+pub const MATCH_TYPES: [&str; 2] = ["All", "Equal to"];
 
 pub const RESULT_COLUMNS: [&str; 6] = ["Date", "Type", "Reference", "ID", "Name", "Amount"];
 
@@ -315,6 +327,16 @@ mod tests {
                 ],
             ),
         ]
+    }
+
+    #[test]
+    fn the_filter_grid_has_the_seven_rows_the_capture_shows() {
+        assert_eq!(FILTER_ROWS.len(), 7);
+        assert_eq!(FILTER_ROWS[3], "Job ID");
+        assert_eq!(FILTER_ROWS[4], "Item ID");
+        assert_eq!(FILTER_ROWS[6], "Account ID");
+        assert_eq!(FILTER_COLUMNS, ["Filter", "Type", "From", "To"]);
+        assert_eq!(MATCH_TYPES, ["All", "Equal to"]);
     }
 
     #[test]
