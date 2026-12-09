@@ -55,6 +55,37 @@ impl AccountType {
         Self::Expenses,
     ];
 
+    /// The reference's own account-type number, as its chart export prints it.
+    ///
+    /// Proven by reading the synthetic fixture's chart export: every account
+    /// under a number fits one type (0 cash; 1 receivables with an allowance;
+    /// 2 inventory; 4 prepaid; 5 property; 6 accumulated depreciation; 10
+    /// payables; 12 payroll and sales taxes payable; 14 long-term debt; 16
+    /// paid-in capital and stock; 18 retained earnings; 19 dividends; 21
+    /// fees, sales and other income; 23 cost of sales; 24 wages and expenses).
+    /// A number this fixture does not exercise returns `None` so an import can
+    /// refuse rather than guess.
+    pub fn from_reference_number(number: u16) -> Option<Self> {
+        Some(match number {
+            0 => Self::Cash,
+            1 => Self::AccountsReceivable,
+            2 => Self::Inventory,
+            4 => Self::OtherCurrentAssets,
+            5 => Self::FixedAssets,
+            6 => Self::AccumulatedDepreciation,
+            10 => Self::AccountsPayable,
+            12 => Self::OtherCurrentLiabilities,
+            14 => Self::LongTermLiabilities,
+            16 => Self::EquityDoesntClose,
+            18 => Self::EquityRetainedEarnings,
+            19 => Self::EquityGetsClosed,
+            21 => Self::Income,
+            23 => Self::CostOfSales,
+            24 => Self::Expenses,
+            _ => return None,
+        })
+    }
+
     pub fn label(self) -> &'static str {
         match self {
             Self::Cash => "Cash",

@@ -353,6 +353,38 @@ impl CompanyDb {
         Ok(id)
     }
 
+    /// Write a whole chart in one transaction, or nothing at all.
+    ///
+    /// Each row is the reference's own tuple: number, description, and its
+    /// account-type number. A type number that has no proven meaning refuses
+    /// the whole import before a single account is written.
+    pub fn import_chart(&mut self, rows: &[(String, String, u16)]) -> Result<usize, StoreError> {
+        if rows.is_empty() {
+            return Err(StoreError::AccountType(-1));
+        }
+        let mut prepared = Vec::with_capacity(rows.len());
+        for (number, description, kind) in rows {
+            let kind = figtree_core::account::AccountType::from_reference_number(*kind)
+                .ok_or(StoreError::AccountType(*kind as i64))?;
+            prepared.push((number.clone(), description.clone(), kind));
+        }
+        let tx = self.conn.transaction()?;
+        for (number, description, kind) in &prepared {
+            let id = uuid::Uuid::new_v4();
+            tx.execute(
+                "INSERT INTO account(id,number,description,kind,inactive) VALUES(?1,?2,?3,?4,0)",
+                params![id.to_string(), number, description, *kind as i64],
+            )?;
+            audit(&tx, "create", "account", number)?;
+            tx.execute(
+                "INSERT INTO change_log(entity,entity_id,op) VALUES('account',?1,'create')",
+                params![id.to_string()],
+            )?;
+        }
+        tx.commit()?;
+        Ok(prepared.len())
+    }
+
     pub fn company_name(&self) -> Result<String, StoreError> {
         Ok(self
             .conn
