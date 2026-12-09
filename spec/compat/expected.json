@@ -1,11 +1,16 @@
 {
   "_what": "Ground truth for the .ptb compatibility check: the synthetic company's chart totals as the reference itself displays them. Recorded from the offline VM, not from our decoder, so a decoder that agrees with this cannot be agreeing with itself.",
   "_source": "spec/goldens/trial-balance.json, capture p-253-trial-balance-with-data.png (General Ledger Trial Balance, As of Dec 31, 2026, printed in Detail Format)",
-  "_status": "partial: the trial balance gives per-account debit and credit totals. Journal line detail and transaction counts still have to be recorded from p-143-golden-general-journal.png (General Journal report), and both must be re-checked against the fixture backup once it is extracted from the VM.",
+  "_status": "partial: account totals come from the trial balance (p-253); the General Journal list below is the reference's own journal report (p-143). Postings the journal report does not cover (invoices, bills, deposits) explain why a journal's net is smaller than the account total for 1100 and 4000. Both still have to be re-checked against the fixture backup once it is extracted from the VM.",
   "company": "SYNTHETIC PARITY FIXTURE",
   "as_of": "2026-12-31",
   "accounts": [
-    { "number": "1010", "description": "Cash on Hand", "debit": "3000.00", "credit": "0.00" },
+    {
+      "number": "1010",
+      "description": "Cash on Hand",
+      "debit": "3000.00",
+      "credit": "0.00"
+    },
     {
       "number": "1100",
       "description": "Accounts Receivable",
@@ -18,10 +23,91 @@
       "debit": "2000.00",
       "credit": "0.00"
     },
-    { "number": "2000", "description": "Accounts Payable", "debit": "0.00", "credit": "500.00" },
-    { "number": "3920", "description": "Paid-In Capital", "debit": "0.00", "credit": "5000.00" },
-    { "number": "4000", "description": "Professional Fees", "debit": "0.00", "credit": "2250.00" },
-    { "number": "5000", "description": "Cost of Sales", "debit": "500.00", "credit": "0.00" }
+    {
+      "number": "2000",
+      "description": "Accounts Payable",
+      "debit": "0.00",
+      "credit": "500.00"
+    },
+    {
+      "number": "3920",
+      "description": "Paid-In Capital",
+      "debit": "0.00",
+      "credit": "5000.00"
+    },
+    {
+      "number": "4000",
+      "description": "Professional Fees",
+      "debit": "0.00",
+      "credit": "2250.00"
+    },
+    {
+      "number": "5000",
+      "description": "Cost of Sales",
+      "debit": "500.00",
+      "credit": "0.00"
+    }
   ],
-  "totals": { "debit": "7750.00", "credit": "7750.00" }
+  "totals": {
+    "debit": "7750.00",
+    "credit": "7750.00"
+  },
+  "journal_source": "spec/goldens/general-journal-report.json and capture p-143-golden-general-journal.png (General Journal, For the Period From Dec 1, 2026 to Dec 31, 2026, Detail Format)",
+  "journals": [
+    {
+      "date": "2026-12-05",
+      "reference": "GJ1",
+      "description": "Capital",
+      "lines": [
+        {
+          "account": "1010",
+          "debit": "5000.00",
+          "credit": "0.00"
+        },
+        {
+          "account": "3920",
+          "debit": "0.00",
+          "credit": "5000.00"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "reference": "GJ2",
+      "description": "Sale on account",
+      "lines": [
+        {
+          "account": "1100",
+          "debit": "1250.00",
+          "credit": "0.00"
+        },
+        {
+          "account": "4000",
+          "debit": "0.00",
+          "credit": "1250.00"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "reference": "GJ3",
+      "description": "Equipment bought; cash paid",
+      "lines": [
+        {
+          "account": "1500",
+          "debit": "2000.00",
+          "credit": "0.00"
+        },
+        {
+          "account": "1010",
+          "debit": "0.00",
+          "credit": "2000.00"
+        }
+      ]
+    }
+  ],
+  "journal_totals": {
+    "debit": "8250.00",
+    "credit": "8250.00"
+  }
 }

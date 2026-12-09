@@ -54,3 +54,59 @@ fn the_recorded_trial_balance_balances() {
         "recorded total disagrees with the accounts"
     );
 }
+
+#[test]
+fn the_recorded_journals_balance_and_name_known_accounts() {
+    let raw = std::fs::read_to_string(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../spec/compat/expected.json"
+    ))
+    .expect("expected.json");
+    let doc: Value = serde_json::from_str(&raw).expect("json");
+    let known: Vec<String> = doc["accounts"]
+        .as_array()
+        .expect("accounts")
+        .iter()
+        .map(|a| a["number"].as_str().unwrap_or_default().to_string())
+        .collect();
+    let journals = doc["journals"].as_array().expect("journals");
+    assert_eq!(
+        journals.len(),
+        3,
+        "the reference's journal report lists three entries"
+    );
+
+    let mut debit = 0;
+    let mut credit = 0;
+    for entry in journals {
+        let mut entry_debit = 0;
+        let mut entry_credit = 0;
+        for line in entry["lines"].as_array().expect("lines") {
+            let account = line["account"].as_str().expect("account");
+            assert!(
+                known.iter().any(|k| k == account),
+                "journal names unknown account {account}"
+            );
+            let d = cents(line["debit"].as_str().expect("debit"));
+            let c = cents(line["credit"].as_str().expect("credit"));
+            entry_debit += d;
+            entry_credit += c;
+        }
+        assert_eq!(
+            entry_debit,
+            entry_credit,
+            "{} does not balance: {entry_debit} against {entry_credit}",
+            entry["reference"].as_str().unwrap_or("?")
+        );
+        debit += entry_debit;
+        credit += entry_credit;
+    }
+    assert_eq!(
+        debit,
+        cents(doc["journal_totals"]["debit"].as_str().expect("total"))
+    );
+    assert_eq!(
+        credit,
+        cents(doc["journal_totals"]["credit"].as_str().expect("total"))
+    );
+}
