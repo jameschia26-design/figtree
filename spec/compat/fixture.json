@@ -88,5 +88,22 @@
     "evidence": "the launch screen now reads 'You have no unregistered uses left' and refuses to open any company without a registration number.",
     "means": "no further VM observation, capture or backup is possible until the guest is restored from an earlier disk image or registered.",
     "note": "data.img is still intact and was shut down cleanly (container exit 0); the two backups are already off the image."
+  },
+  "ptb_older": {
+    "file": "fixture.ptb",
+    "bytes": 1326557,
+    "sha256": "91c724d0f29ff092aed0e6c7582e40ba8b27f9580263ef7c28bedadddbc2f6a4",
+    "why": "an older backup of the same company, found in the company folder",
+    "result": "no amount either: it holds no 5000.00, 1250.00, 2000.00, 3000.00 or 2250.00, and no 5000/1250/2000/3000/2250/7750 digits outside the chart's own account numbers."
+  },
+  "ground_truth_conflict": {
+    "what": "The captured trial balance and journal report show money this file does not contain.",
+    "evidence": "the three general-journal headers and their row descriptions are present (GJ1 Capital, GJ2 Sale on account, GJ3 Equipment bought, dates 12-05, 12-10, 12-15), but the only amount stored anywhere across all 74 tables is a single receipt's \"1000.00\"; the journal report total of 8250.00 and the trial balance of 7750.00 cannot be produced from it.",
+    "means": "the goldens in spec/compat/expected.json were recorded from a company state that is not the one in these backups, so the backup cannot be used to prove the money side until a matching file exists.",
+    "options": [
+      "restore an earlier copy of the guest disk",
+      "register the reference so a fresh backup can be taken",
+      "narrow Target 1 to chart, journals and text, with the money side declared unproven"
+    ]
   }
 }
