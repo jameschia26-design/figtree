@@ -66,9 +66,22 @@
   },
   "amounts_absent": {
     "what": "No debit, credit or balance figure exists anywhere in this backup.",
-    "checked": "all 74 .DAT members, searched for the reference's own figures as ASCII (3000.00, 2000.00, 5000.00, 2250.00, 7750) and as u32/u64 cents (300000, 225000, 500000).",
+    "checked": "all 74 .DAT members, searched for the reference's own figures as ASCII (3000.00, 2000.00, 5000.00, 2250.00, 7750) and as u32/u64 cents (300000, 225000, 500000). Also float32/float64 for 3000, 2250, 2000, 5000, 500, 1250 and 7750 (only hit: a 2000.0 offset value in FIELD.DDF).",
     "hits": "only 2250.00, inside _default_user_.cac, a screen cache - not the chart.",
     "means": "The chart's balances and the journal report totals cannot be reproduced from this file. Importing it must refuse rather than show zeroes.",
     "next": "Take a fresh backup of the same company now that the VM holds the posted transactions, then diff JRNLROW.DAT against this one: the differing bytes give the amount field."
+  },
+  "ptb2": {
+    "file": "synth-parity2.ptb",
+    "bytes": 1404290,
+    "sha256": "d567c96b8e96366692fedf8f33ef61c606c84e1b94029366fce15edb23ed4271",
+    "why": "a second backup of the same company, taken after the app had run again, to see whether any amount appears",
+    "result": "only AUDITTR.DAT, COMPANY.DAT, SYSPREF.DAT and the screen cache differ. CHART.DAT, JRNLHDR.DAT and JRNLROW.DAT are byte-identical, so no amount was added: the money is not merely stale in the first backup, it is absent from both."
+  },
+  "vm_blocker": {
+    "what": "The reference installation has used its last unregistered launch.",
+    "evidence": "the launch screen now reads 'You have no unregistered uses left' and refuses to open any company without a registration number.",
+    "means": "no further VM observation, capture or backup is possible until the guest is restored from an earlier disk image or registered.",
+    "note": "data.img is still intact and was shut down cleanly (container exit 0); the two backups are already off the image."
   }
 }
