@@ -19,3 +19,7 @@ out/
 /reference/
 __pycache__/
 *.pyc
+
+# Local, unpublished plans: they name a sibling project and the comparison method.
+COMPAT-PLAN.md
+*-COMPAT-PLAN.md
