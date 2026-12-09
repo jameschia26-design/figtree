@@ -123,6 +123,9 @@ pub struct Record {
     /// description field `0e 00 | 00 | 0c 00 | "Cash on Hand"`.
     pub key: Vec<u8>,
     pub fields: Vec<Field>,
+    /// The record ended in bytes that do not form an entry: the fields before
+    /// that point are kept, but the caller must not treat the record as whole.
+    pub truncated: bool,
 }
 
 impl Record {
@@ -210,9 +213,30 @@ impl<'a> Dat<'a> {
                 None => skipped_pages += 1,
             }
         }
-        let mut seen: std::collections::HashSet<Vec<u8>> = std::collections::HashSet::new();
+        // Stale pages repeat whole records. Keep one copy per key, preferring a
+        // whole record over a truncated one; the first copy wins otherwise, so
+        // the order of the file survives.
         let before = records.len();
-        records.retain(|r| r.key.is_empty() || seen.insert(r.key.clone()));
+        let mut kept: Vec<Record> = Vec::with_capacity(records.len());
+        let mut at: std::collections::HashMap<Vec<u8>, usize> = std::collections::HashMap::new();
+        for record in records {
+            if record.key.is_empty() {
+                kept.push(record);
+                continue;
+            }
+            match at.get(&record.key) {
+                Some(&i) => {
+                    if kept[i].truncated && !record.truncated {
+                        kept[i] = record;
+                    }
+                }
+                None => {
+                    at.insert(record.key.clone(), kept.len());
+                    kept.push(record);
+                }
+            }
+        }
+        let records = kept;
         let duplicate_records = before - records.len();
         Ok(Self {
             name: name.to_string(),
@@ -296,7 +320,12 @@ fn page_records(raw: &[u8], base: usize, page_size: usize) -> Option<(Vec<Record
     for (i, &start) in slots.iter().enumerate() {
         let end = slots.get(i + 1).map_or(limit, |&next| base + next);
         match parse_record(raw, base + start, end) {
-            Ok(record) => records.push(record),
+            Ok(record) => {
+                if record.truncated {
+                    bad += 1;
+                }
+                records.push(record);
+            }
             Err(_) => bad += 1,
         }
     }
@@ -322,14 +351,16 @@ fn parse_record(raw: &[u8], start: usize, end: usize) -> Result<Record, PtbError
         .to_vec();
     p += key_len;
     let mut fields = Vec::new();
+    let mut truncated = false;
     while p + 5 <= end {
         let tag = field(p)?;
-        let flags = *raw
-            .get(p + 2)
-            .ok_or(PtbError::BadPage("short field header"))?;
+        let flags = raw[p + 2];
         let len = field(p + 3)? as usize;
         if p + 5 + len > end {
-            return Err(PtbError::BadPage("field runs past its record"));
+            // A record's tail often carries slack the entry framing does not
+            // describe. Keep what came before it and say so.
+            truncated = true;
+            break;
         }
         fields.push(Field {
             tag,
@@ -344,6 +375,7 @@ fn parse_record(raw: &[u8], start: usize, end: usize) -> Result<Record, PtbError
         key_id,
         key,
         fields,
+        truncated,
     })
 }
 
@@ -427,7 +459,11 @@ fn chart_name(record: &Record) -> Option<(u16, String)> {
 }
 
 fn trim_text(data: &[u8]) -> String {
-    String::from_utf8_lossy(data).trim_end().to_string()
+    // A text field runs to its first NUL and is space-padded after that; a
+    // 31-character account name shares its entry with other bytes, so stopping
+    // at the NUL is what keeps the tail out of the name.
+    let end = data.iter().position(|&b| b == 0).unwrap_or(data.len());
+    String::from_utf8_lossy(&data[..end]).trim_end().to_string()
 }
 
 /// A chart account number: digits, dashes and dots only, at least two digits.
@@ -496,6 +532,7 @@ mod tests {
         let base = page_size;
         file[base + PAGE_TYPE_AT..base + PAGE_TYPE_AT + 2]
             .copy_from_slice(&PAGE_TYPE_DATA.to_le_bytes());
+        file[base + 8..base + 14].copy_from_slice(&[0xff, 0xff, 0xff, 0xff, 0xff, 0x00]);
         let count = records.len();
         let table_at = base + page_size - count * 2;
         let mut at = base + PAGE_HEADER_LEN;
@@ -570,15 +607,18 @@ mod tests {
     }
 
     #[test]
-    fn a_field_running_past_its_record_is_refused() {
+    fn a_field_running_past_its_record_is_marked_not_guessed() {
         let mut dat = synthetic_dat(512, &[vec![(2, b"abcd".as_slice())]]);
         let at = 512 + PAGE_HEADER_LEN + 8 + 3; // the field's length word
         dat[at] = 0xff;
         dat[at + 1] = 0xff;
-        // The record is dropped, not guessed at, and the page still counts as
-        // read so one bad record cannot hide its neighbours.
+        // The fields before the broken entry are kept, the record is marked
+        // truncated, and the page still counts as read so one bad record
+        // cannot hide its neighbours. Nothing past the break is guessed at.
         let table = Dat::parse("CHART.DAT", &dat).unwrap();
-        assert!(table.records.is_empty());
+        assert_eq!(table.records.len(), 1);
+        assert!(table.records[0].truncated);
+        assert!(table.records[0].fields.is_empty());
         assert_eq!(table.bad_records, 1);
         assert_eq!(table.data_pages, 1);
     }
@@ -594,6 +634,7 @@ mod tests {
         let base = page_size;
         file[base + PAGE_TYPE_AT..base + PAGE_TYPE_AT + 2]
             .copy_from_slice(&PAGE_TYPE_DATA.to_le_bytes());
+        file[base + 8..base + 14].copy_from_slice(&[0xff, 0xff, 0xff, 0xff, 0xff, 0x00]);
         let at = base + PAGE_HEADER_LEN;
         file[base + page_size - 2..base + page_size].copy_from_slice(&16u16.to_le_bytes());
         file[base + 14..base + 16].copy_from_slice(&1u16.to_le_bytes());

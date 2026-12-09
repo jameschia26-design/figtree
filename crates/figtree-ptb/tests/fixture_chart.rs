@@ -39,9 +39,13 @@ fn every_decoded_account_matches_the_reference_export() {
 
     let backup = Ptb::open(&ptb).expect("fixture opens");
     let accounts = backup.accounts().expect("chart decodes");
+    let missing: Vec<&String> = known
+        .keys()
+        .filter(|number| !accounts.iter().any(|a| &a.number == *number))
+        .collect();
     assert!(
-        accounts.len() >= 40,
-        "decoded only {} of {} accounts",
+        missing.is_empty(),
+        "decoded {} of {} accounts; missing {missing:?}",
         accounts.len(),
         known.len()
     );
