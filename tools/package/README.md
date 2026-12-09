@@ -72,3 +72,35 @@ tools/package/release.sh
 - Code signing (Windows) and a maintained `wix\main.wxs` are not set up.
 - .deb dependencies are whatever `cargo-deb` infers from the linked libraries;
   they have not been reviewed against a clean machine.
+
+## Windows build from this Linux host
+
+No sudo and no network installer is needed: the cross toolchain and the NSIS
+compiler are fetched as `.deb` files and unpacked into `~/opt`.
+
+```bash
+# one-off: mingw (for the MSVC-free gnu target) and NSIS
+mkdir -p /tmp/mingw && cd /tmp/mingw
+apt-get download binutils-mingw-w64-base binutils-mingw-w64-x86-64 \
+  mingw-w64-common mingw-w64-x86-64-dev gcc-mingw-w64-base \
+  gcc-mingw-w64-x86-64-posix gcc-mingw-w64-x86-64-posix-runtime
+mkdir -p ~/opt/mingw && for d in *.deb; do dpkg -x "$d" ~/opt/mingw; done
+ln -sf x86_64-w64-mingw32-gcc-posix ~/opt/mingw/usr/bin/x86_64-w64-mingw32-gcc
+
+mkdir -p /tmp/nsis && cd /tmp/nsis
+apt-get download nsis nsis-common
+mkdir -p ~/opt/nsis && for d in *.deb; do dpkg -x "$d" ~/opt/nsis; done
+
+# build the GUI exe and the installer
+export PATH=$HOME/opt/mingw/usr/bin:$HOME/.cargo/bin:$PATH
+cargo build --release -p figtree-app --target x86_64-pc-windows-gnu
+NSISDIR=$HOME/opt/nsis/usr/share/nsis ~/opt/nsis/usr/bin/makensis \
+  -DVERSION=$(sed -n 's/^version = "\([^"]*\)"/\1/p' Cargo.toml | head -1) \
+  -DROOT=$PWD tools/package/figtree.nsi
+```
+
+`tools/package/figtree.nsi` installs `figtree-app.exe` plus the `spec/` folder it
+reads at run time, and points the shortcuts' "start in" at the install
+directory. Windowing is GUI-subsystem in release builds, so no console opens
+behind the app. **The installer has not been run on a Windows machine yet** —
+that is the next check.

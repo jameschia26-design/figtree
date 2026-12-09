@@ -1089,7 +1089,7 @@ dependencies = [
 
 [[package]]
 name = "figtree-app"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "eframe",
  "egui",
@@ -1109,7 +1109,7 @@ dependencies = [
 
 [[package]]
 name = "figtree-core"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "serde",
  "thiserror 2.0.21",
@@ -1118,7 +1118,7 @@ dependencies = [
 
 [[package]]
 name = "figtree-forms"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "figtree-core",
  "serde",
@@ -1127,7 +1127,7 @@ dependencies = [
 
 [[package]]
 name = "figtree-parity"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "image",
@@ -1137,7 +1137,7 @@ dependencies = [
 
 [[package]]
 name = "figtree-payroll"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "figtree-core",
  "serde",
@@ -1148,7 +1148,7 @@ dependencies = [
 
 [[package]]
 name = "figtree-ptb"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "serde_json",
  "zip",
@@ -1156,7 +1156,7 @@ dependencies = [
 
 [[package]]
 name = "figtree-reports"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "figtree-core",
  "serde",
@@ -1166,7 +1166,7 @@ dependencies = [
 
 [[package]]
 name = "figtree-store"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "figtree-core",
  "rusqlite",
@@ -1177,7 +1177,7 @@ dependencies = [
 
 [[package]]
 name = "figtree-ui"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "egui",
