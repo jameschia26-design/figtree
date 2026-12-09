@@ -1,129 +1,170 @@
 {
-  "_what": "The fixture and the reference's own chart export, pulled from the offline VM's disk image after a normal Windows shutdown. Kept out of the repo: this file records only counts and hashes.",
-  "ptb": {
-    "file": "synth-parity.ptb",
-    "bytes": 1404615,
-    "sha256": "a8a86ae8c3899abf1af11570df17e92e3511dbff185e483eb243a164fb54995a",
-    "members": 123,
-    "decoded": {
-      "CHART.DAT": {
-        "records": 71,
-        "undecoded": 33
-      },
-      "JRNLHDR.DAT": {
-        "records": 18,
-        "undecoded": 1
-      },
-      "JRNLROW.DAT": {
-        "records": 46,
-        "undecoded": 2
-      }
-    }
-  },
-  "chart_csv": {
-    "file": "CHART.CSV",
-    "sha256": "050c41db8329dddeb8bcc6efced97c18f47b26666f6a30195f45b4985014d0e1",
-    "accounts": 52,
-    "_source": "File > Select Import/Export > General Ledger > Chart of Accounts List"
-  },
-  "_note": "The decoder reads 71 chart records and cannot yet interpret 33 of them; the chart export names 52 accounts. Closing that gap is phase C1.",
+ "_what": "The fixture and the reference's own chart export, pulled from the offline VM's disk image after a normal Windows shutdown. Kept out of the repo: this file records only counts and hashes.",
+ "ptb": {
+  "file": "synth-parity.ptb",
+  "bytes": 1404615,
+  "sha256": "a8a86ae8c3899abf1af11570df17e92e3511dbff185e483eb243a164fb54995a",
+  "members": 123,
   "decoded": {
-    "CHART.DAT": {
-      "records": 66,
-      "undecoded": 33,
-      "duplicates_dropped": 38,
-      "accounts_decoded": 53,
-      "accounts_in_export": 53
-    },
-    "JRNLHDR.DAT": {
-      "records": 10,
-      "undecoded": 1,
-      "duplicates_dropped": 9,
-      "journals_decoded": 10
-    },
-    "JRNLROW.DAT": {
-      "records": 18,
-      "undecoded": 2,
-      "duplicates_dropped": 30,
-      "lines_decoded": true
-    }
+   "CHART.DAT": {
+    "records": 71,
+    "undecoded": 33
+   },
+   "JRNLHDR.DAT": {
+    "records": 18,
+    "undecoded": 1
+   },
+   "JRNLROW.DAT": {
+    "records": 46,
+    "undecoded": 2
+   }
   },
-  "layout": {
-    "_source": "derived by hexdump against this fixture's own values, see crates/figtree-ptb",
-    "page_type_at": 4,
-    "page_type_data": "0x0056",
-    "page_type_index": "0x8000+",
-    "page_type_ddf": "0x0044",
-    "page_header_len": 16,
-    "slot_table": "count u16 at page offset 14; slots are u16 at page_size-2*count+2*i; 0xffff free",
-    "record": "number u16, flags u16, key_id u16, key_len u16, key, then entries",
-    "entry": "code u16, flags u8, len u16, value",
-    "chart": {
-      "number": "record key",
-      "name": "entry 0x0e, or entry 0x0c with a leading u16 account type",
-      "guid": "entry 0x14, 16 bytes plus a trailing byte"
-    },
-    "dates": "u32 little-endian packed as (year<<16)|(month<<8)|day",
-    "money": "NOT FOUND - see amounts_absent",
-    "journal": {
-      "date": "record key bytes 15..18, packed (year<<16)|(month<<8)|day",
-      "reference": "entry 0x2d (journal), 0x05 (invoice) or 0x0c (receipt): a length byte then the text",
-      "rows": "key byte 0 is the ledger, bytes 1..5 the transaction number read big-endian, then the description in entry 0x0b after a three-byte prefix; the row repeats 0x0b as filler, so the copy that carries text is the description"
-    }
-  },
-  "amounts_absent": {
-    "what": "No debit, credit or balance figure exists anywhere in this backup.",
-    "checked": "all 74 .DAT members, searched for the reference's own figures as ASCII (3000.00, 2000.00, 5000.00, 2250.00, 7750) and as u32/u64 cents (300000, 225000, 500000). Also float32/float64 for 3000, 2250, 2000, 5000, 500, 1250 and 7750 (only hit: a 2000.0 offset value in FIELD.DDF).",
-    "hits": "only 2250.00, inside _default_user_.cac, a screen cache - not the chart.",
-    "means": "The chart's balances and the journal report totals cannot be reproduced from this file. Importing it must refuse rather than show zeroes.",
-    "next": "Take a fresh backup of the same company now that the VM holds the posted transactions, then diff JRNLROW.DAT against this one: the differing bytes give the amount field."
-  },
-  "ptb2": {
-    "file": "synth-parity2.ptb",
-    "bytes": 1404290,
-    "sha256": "d567c96b8e96366692fedf8f33ef61c606c84e1b94029366fce15edb23ed4271",
-    "why": "a second backup of the same company, taken after the app had run again, to see whether any amount appears",
-    "result": "only AUDITTR.DAT, COMPANY.DAT, SYSPREF.DAT and the screen cache differ. CHART.DAT, JRNLHDR.DAT and JRNLROW.DAT are byte-identical, so no amount was added: the money is not merely stale in the first backup, it is absent from both."
-  },
-  "vm_blocker": {
-    "what": "The reference installation has used its last unregistered launch.",
-    "evidence": "the launch screen now reads 'You have no unregistered uses left' and refuses to open any company without a registration number.",
-    "means": "no further VM observation, capture or backup is possible until the guest is restored from an earlier disk image or registered.",
-    "note": "data.img is still intact and was shut down cleanly (container exit 0); the two backups are already off the image."
-  },
-  "ptb_older": {
-    "file": "fixture.ptb",
-    "bytes": 1326557,
-    "sha256": "91c724d0f29ff092aed0e6c7582e40ba8b27f9580263ef7c28bedadddbc2f6a4",
-    "why": "an older backup of the same company, found in the company folder",
-    "result": "chart only: 53 accounts decode, but no journal header, no row and no party is present, so this is an earlier state of the company rather than a richer one. It holds no amount either."
-  },
-  "ground_truth_conflict": {
-    "what": "The captured trial balance and journal report show money this file does not contain.",
-    "evidence": "the three general-journal headers and their row descriptions are present (GJ1 Capital, GJ2 Sale on account, GJ3 Equipment bought, dates 12-05, 12-10, 12-15), but the only amount stored anywhere across all 74 tables is a single receipt's \"1000.00\"; the journal report total of 8250.00 and the trial balance of 7750.00 cannot be produced from it.",
-    "means": "the goldens in spec/compat/expected.json were recorded from a company state that is not the one in these backups, so the backup cannot be used to prove the money side until a matching file exists.",
-    "options": [
-      "restore an earlier copy of the guest disk",
-      "register the reference so a fresh backup can be taken",
-      "narrow Target 1 to chart, journals and text, with the money side declared unproven"
-    ]
-  },
-  "phase_status": {
-    "C0": "done in the VM: expected.json holds the trial balance and the three journals, plus the fixture extract and its chart export.",
-    "C1": "chart 53/53 accounts matching the export; journal headers (date, reference) and row descriptions matching the golden report; parties by name. Per-line account and amount: not in the file.",
-    "C2": "chart writes into a new company in one transaction with audit rows, or nothing; a journal without money refuses the import. Parties and journals wait on evidence for their terms and their lines.",
-    "C3": "tools/parity/compat.py diffs two exports in cents and passes its own self-check; neither application can export amounts for this fixture because the file holds none.",
-    "C4": "not started: needs a real backup whose amounts decode, and the reference is out of launches."
-  },
-  "real_backup_check": {
-    "what": "A real backup was opened read-only to check the reader against real data.",
-    "members": 527,
-    "tables_with_records": 17,
-    "records": 2367,
-    "hash_before": "d9943495e0e9f468\u2026",
-    "hash_after_same": true,
-    "verdict": "refused: the journals carry no debit or credit",
-    "why_that_is_not_a_money_claim": "the amount detector only recognises the plain decimal text the fixture proves. A real company certainly has money, so this refusal means the binary amount encoding is still undecoded, not that the company is empty. It is recorded here so the refusal is never read as 'no money in the real file'.",
-    "note": "no value, name or figure from that file is printed, stored or committed; only counts and the hash of the file itself."
+  "_synth4": {
+   "file": "SYNTH4.ptb",
+   "bytes": 1405203,
+   "sha256": "6fc9a5d40ce466e595dc6dbd8aab1f2df22d5c5e5e6e3c59530d941c07ee99c5",
+   "taken": "2026-12-10, before the probe posting"
   }
+ },
+ "chart_csv": {
+  "file": "CHART.CSV",
+  "sha256": "050c41db8329dddeb8bcc6efced97c18f47b26666f6a30195f45b4985014d0e1",
+  "accounts": 52,
+  "_source": "File > Select Import/Export > General Ledger > Chart of Accounts List"
+ },
+ "_note": "The decoder reads 71 chart records and cannot yet interpret 33 of them; the chart export names 52 accounts. Closing that gap is phase C1.",
+ "decoded": {
+  "CHART.DAT": {
+   "records": 66,
+   "undecoded": 33,
+   "duplicates_dropped": 38,
+   "accounts_decoded": 53,
+   "accounts_in_export": 53
+  },
+  "JRNLHDR.DAT": {
+   "records": 10,
+   "undecoded": 1,
+   "duplicates_dropped": 9,
+   "journals_decoded": 10
+  },
+  "JRNLROW.DAT": {
+   "records": 18,
+   "undecoded": 2,
+   "duplicates_dropped": 30,
+   "lines_decoded": true
+  }
+ },
+ "layout": {
+  "_source": "derived by hexdump against this fixture's own values, see crates/figtree-ptb",
+  "page_type_at": 4,
+  "page_type_data": "0x0056",
+  "page_type_index": "0x8000+",
+  "page_type_ddf": "0x0044",
+  "page_header_len": 16,
+  "slot_table": "count u16 at page offset 14; slots are u16 at page_size-2*count+2*i; 0xffff free",
+  "record": "number u16, flags u16, key_id u16, key_len u16, key, then entries",
+  "entry": "code u16, flags u8, len u16, value",
+  "chart": {
+   "number": "record key",
+   "name": "entry 0x0e, or entry 0x0c with a leading u16 account type",
+   "guid": "entry 0x14, 16 bytes plus a trailing byte"
+  },
+  "dates": "u32 little-endian packed as (year<<16)|(month<<8)|day",
+  "money": "NOT FOUND - see amounts_absent",
+  "journal": {
+   "date": "record key bytes 15..18, packed (year<<16)|(month<<8)|day",
+   "reference": "entry 0x2d (journal), 0x05 (invoice) or 0x0c (receipt): a length byte then the text",
+   "rows": "key byte 0 is the ledger, bytes 1..5 the transaction number read big-endian, then the description in entry 0x0b after a three-byte prefix; the row repeats 0x0b as filler, so the copy that carries text is the description"
+  }
+ },
+ "amounts_absent": {
+  "what": "Superseded 2026-12-10. Figures are present after all; the earlier search missed them because they are packed BCD, not ASCII or binary integers.",
+  "superseded": true,
+  "kept_because": "The negative result still holds for every encoding it did search: no figure in this backup appears as ASCII, as a u32/u64 count of cents, or as float32/float64.",
+  "searched_then": "all 74 .DAT members, searched for the reference's own figures as ASCII (3000.00, 2000.00, 5000.00, 2250.00, 7750) and as u32/u64 cents (300000, 225000, 500000). Also float32/float64 for 3000, 2250, 2000, 5000, 500, 1250 and 7750 (only hit: a 2000.0 offset value in FIELD.DDF)."
+ },
+ "ptb2": {
+  "file": "synth-parity2.ptb",
+  "bytes": 1404290,
+  "sha256": "d567c96b8e96366692fedf8f33ef61c606c84e1b94029366fce15edb23ed4271",
+  "why": "a second backup of the same company, taken after the app had run again, to see whether any amount appears",
+  "result": "only AUDITTR.DAT, COMPANY.DAT, SYSPREF.DAT and the screen cache differ. CHART.DAT, JRNLHDR.DAT and JRNLROW.DAT are byte-identical, so no amount was added: the money is not merely stale in the first backup, it is absent from both."
+ },
+ "vm_blocker": {
+  "status": "cleared 2026-12-10",
+  "what": "the reference refused to open a company with no unregistered uses left",
+  "fix": "registered the VM with the serial and registration number the user supplied; Peachtree then opened the company and posted a journal",
+  "note": "registration number and customer id are the user's; they are not written into this repo"
+ },
+ "ptb_older": {
+  "file": "fixture.ptb",
+  "bytes": 1326557,
+  "sha256": "91c724d0f29ff092aed0e6c7582e40ba8b27f9580263ef7c28bedadddbc2f6a4",
+  "why": "an older backup of the same company, found in the company folder",
+  "result": "chart only: 53 accounts decode, but no journal header, no row and no party is present, so this is an earlier state of the company rather than a richer one. It holds no amount either."
+ },
+ "ground_truth_conflict": {
+  "what": "The captured trial balance and journal report show money this file does not contain.",
+  "evidence": "the three general-journal headers and their row descriptions are present (GJ1 Capital, GJ2 Sale on account, GJ3 Equipment bought, dates 12-05, 12-10, 12-15), but the only amount stored anywhere across all 74 tables is a single receipt's \"1000.00\"; the journal report total of 8250.00 and the trial balance of 7750.00 cannot be produced from it.",
+  "means": "the goldens in spec/compat/expected.json were recorded from a company state that is not the one in these backups, so the backup cannot be used to prove the money side until a matching file exists.",
+  "options": [
+   "restore an earlier copy of the guest disk",
+   "register the reference so a fresh backup can be taken",
+   "narrow Target 1 to chart, journals and text, with the money side declared unproven"
+  ]
+ },
+ "phase_status": {
+  "C0": "done in the VM: expected.json holds the trial balance and the three journals, plus the fixture extract and its chart export.",
+  "C1": "chart 53/53 accounts matching the export; journal headers (date, reference) and row descriptions matching the golden report; parties by name. Per-line account and amount: not in the file.",
+  "C2": "chart writes into a new company in one transaction with audit rows, or nothing; a journal without money refuses the import. Parties and journals wait on evidence for their terms and their lines.",
+  "C3": "tools/parity/compat.py diffs two exports in cents and passes its own self-check; neither application can export amounts for this fixture because the file holds none.",
+  "C4": "not started: needs a real backup whose amounts decode, and the reference is out of launches."
+ },
+ "real_backup_check": {
+  "what": "A real backup was opened read-only to check the reader against real data.",
+  "members": 527,
+  "tables_with_records": 17,
+  "records": 2367,
+  "hash_before": "d9943495e0e9f468…",
+  "hash_after_same": true,
+  "verdict": "refused: the journals carry no debit or credit",
+  "why_that_is_not_a_money_claim": "the amount detector only recognises the plain decimal text the fixture proves. A real company certainly has money, so this refusal means the binary amount encoding is still undecoded, not that the company is empty. It is recorded here so the refusal is never read as 'no money in the real file'.",
+  "note": "no value, name or figure from that file is printed, stored or committed; only counts and the hash of the file itself."
+ },
+ "amount_encoding": {
+  "entry": {
+   "tag": "0x0010",
+   "meaning": "Amount",
+   "rows": "GL rows only (9-byte key)"
+  },
+  "digits": "packed BCD, two digits per byte, right-padded with zeros to 12 digits",
+  "scale": "the 12-digit integer divided by 1_000_000 is the amount in cents (equivalently the major unit scaled by 10^8)",
+  "sign": {
+   "where": "the last byte of tag 0x0010 when that byte holds a nibble above 9 (0x0f debit, 0x0d credit), otherwise tag 0x0005's single byte",
+   "values": {
+    "0x0f": "debit",
+    "0x0d": "credit"
+   }
+  },
+  "evidence": {
+   "method": "registered the reference VM (serial 84200000 / registration 558503624), posted one general journal dated 2026-12-15 for 4321.09 between 1010 and 3920, then took a second backup and compared JRNLROW.DAT byte for byte with the backup made before the posting",
+   "new_bytes": "the only new amount in that file is the 7-byte entry 10 00 | 00 | 07 00 | 43 21 09 00 00 00 0f (debit) and its twin ending 0d (credit)",
+   "arithmetic_check": "summing every GL row of SYNTH4 this way reproduces the reference's own trial balance to the cent (3000.00 / 2000.00 / 500.00 / 5000.00 / 2250.00 / 3000.00 debit-credit split), once the three stale copies of the data pages are dropped"
+  },
+  "open": {
+   "account_id": "a GL row's key starts with one byte that selects the account (1010 -> 1, 1100 -> 3, 1500 -> 7, 4000 -> 21, 5000 -> 27, 3920 -> 51). It is neither the account-number order nor the file order nor the GUID order; the mapping is not yet proven, so no account is attached to a decoded row.",
+   "subledger": "5-byte keys (invoices, receipts, bills) carry no amount entry; their figures live in another table and are still undecoded"
+  }
+ },
+ "ptb3": {
+  "file": "SYNTH5.ptb",
+  "bytes": 1407807,
+  "sha256": "982c481c61172bea8a7f62ad255f88273985b2b9e940b15dbdd4c6b46c73606e",
+  "taken": "2026-12-10, after the 4321.09 probe posting",
+  "kept_at": "~/.cache/figtree-ptb-local/ and ~/projects/peachtree-vm/storage/export2 (never in the repo)"
+ },
+ "trial_balance_capture": {
+  "capture": "/tmp (not committed); printed from the VM on 2026-12-10: 1010 3000.00, 1020 1100.00, 1100 2250.00, 1500 2000.00, 3920 5000.00 credit, 4000 2250.00 credit, 5000 1100.00, totals 8350.00 both sides",
+  "why_it_matters": "it disagrees with spec/compat/expected.json, which was recorded from an earlier company state; expected.json has to be re-recorded from this state before it can judge a decoder"
+ }
 }
