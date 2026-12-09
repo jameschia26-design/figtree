@@ -114,5 +114,16 @@
     "C2": "chart writes into a new company in one transaction with audit rows, or nothing; a journal without money refuses the import. Parties and journals wait on evidence for their terms and their lines.",
     "C3": "tools/parity/compat.py diffs two exports in cents and passes its own self-check; neither application can export amounts for this fixture because the file holds none.",
     "C4": "not started: needs a real backup whose amounts decode, and the reference is out of launches."
+  },
+  "real_backup_check": {
+    "what": "A real backup was opened read-only to check the reader against real data.",
+    "members": 527,
+    "tables_with_records": 17,
+    "records": 2367,
+    "hash_before": "d9943495e0e9f468\u2026",
+    "hash_after_same": true,
+    "verdict": "refused: the journals carry no debit or credit",
+    "why_that_is_not_a_money_claim": "the amount detector only recognises the plain decimal text the fixture proves. A real company certainly has money, so this refusal means the binary amount encoding is still undecoded, not that the company is empty. It is recorded here so the refusal is never read as 'no money in the real file'.",
+    "note": "no value, name or figure from that file is printed, stored or committed; only counts and the hash of the file itself."
   }
 }
