@@ -117,12 +117,25 @@ pub struct Record {
     pub number: u16,
     pub flags: u16,
     pub key_id: u16,
+    /// The record's own key bytes. A chart account's number lives here, not in
+    /// a field: in the synthetic backup the record at `CHART.DAT` page 13
+    /// offset 16 reads `16 00 | 00 00 | 01 00 | 04 00 | "1010"`, then a
+    /// description field `0e 00 | 00 | 0c 00 | "Cash on Hand"`.
+    pub key: Vec<u8>,
     pub fields: Vec<Field>,
 }
 
 impl Record {
     pub fn field(&self, tag: u16) -> Option<&Field> {
         self.fields.iter().find(|f| f.tag == tag)
+    }
+
+    /// The key bytes as text, trimmed; `None` when empty.
+    pub fn key_text(&self) -> Option<String> {
+        if self.key.is_empty() {
+            return None;
+        }
+        Some(String::from_utf8_lossy(&self.key).trim_end().to_string())
     }
 
     /// First text field for a tag, decoded as UTF-8 lossily.
@@ -264,6 +277,14 @@ fn page_records(raw: &[u8], base: usize, page_size: usize) -> Option<(Vec<Record
     let mut bad = 0;
     for (i, &start) in slots.iter().enumerate() {
         let end = slots.get(i + 1).map_or(limit, |&next| base + next);
+        // A deleted slot keeps its old bytes and its number is 0xffff; its
+        // remainder is stale, so parsing it would only invent an error.
+        if raw
+            .get(base + start..base + start + 2)
+            .is_some_and(|b| b == [0xff, 0xff])
+        {
+            continue;
+        }
         match parse_record(raw, base + start, end) {
             Ok(record) => records.push(record),
             Err(_) => bad += 1,
@@ -284,7 +305,12 @@ fn parse_record(raw: &[u8], start: usize, end: usize) -> Result<Record, PtbError
     let key_id = field(p + 4)?;
     p += 6;
     let key_len = field(p)? as usize;
-    p += 2 + key_len;
+    p += 2;
+    let key = raw
+        .get(p..p + key_len)
+        .ok_or(PtbError::BadPage("key runs past its record"))?
+        .to_vec();
+    p += key_len;
     let mut fields = Vec::new();
     while p + 5 <= end {
         let tag = field(p)?;
@@ -306,6 +332,7 @@ fn parse_record(raw: &[u8], start: usize, end: usize) -> Result<Record, PtbError
         number,
         flags,
         key_id,
+        key,
         fields,
     })
 }
@@ -328,9 +355,11 @@ pub struct BackupAccount {
     pub description: String,
 }
 
-/// Field tags proven for `CHART.DAT` against the synthetic and real files.
+/// Field tags proven for `CHART.DAT` by hexdump against the synthetic backup:
+/// page 13 offset 16 reads key `"1010"`, then `0e 00 | 00 | 0c 00 |
+/// "Cash on Hand"` — tag 14, no flags, 12 bytes.
 const CHART_NUMBER_TAG: u16 = 2;
-const CHART_DESCRIPTION_TAG: u16 = 10;
+const CHART_DESCRIPTION_TAG: u16 = 14;
 
 impl Ptb {
     /// Accounts in the backup's chart, in record order.
@@ -343,7 +372,14 @@ impl Ptb {
             .records
             .iter()
             .filter_map(|r| {
-                let number = r.text(CHART_NUMBER_TAG)?;
+                // The number is the record key on this table; a tag-2 field
+                // carries it only in the older files, so prefer whichever of
+                // the two actually reads as an account number.
+                let key = r.key_text().filter(|k| looks_like_account_number(k));
+                let number = match key.or_else(|| r.text(CHART_NUMBER_TAG)) {
+                    Some(n) => n,
+                    None => return None,
+                };
                 let description = r.text(CHART_DESCRIPTION_TAG)?;
                 if !looks_like_account_number(&number) || !looks_like_text(&description) {
                     return None;
@@ -500,6 +536,57 @@ mod tests {
         assert!(table.records.is_empty());
         assert_eq!(table.bad_records, 1);
         assert_eq!(table.data_pages, 1);
+    }
+
+    /// One record whose account number sits in the key, exactly as the
+    /// synthetic backup writes it (`CHART.DAT` page 13 offset 16).
+    fn dat_with_key(key: &[u8], fields: &[(u16, &[u8])]) -> Vec<u8> {
+        let page_size = 512;
+        let mut file = vec![0u8; page_size * 2];
+        file[0..2].copy_from_slice(&FILE_MAGIC);
+        file[PAGE_SIZE_AT] = (page_size & 0xff) as u8;
+        file[PAGE_SIZE_AT + 1] = (page_size >> 8) as u8;
+        let base = page_size;
+        let at = base + PAGE_HEADER_LEN;
+        file[base + page_size - 2..base + page_size].copy_from_slice(&16u16.to_le_bytes());
+        file[base + 14..base + 16].copy_from_slice(&1u16.to_le_bytes());
+        file[at..at + 2].copy_from_slice(&22u16.to_le_bytes());
+        file[at + 2..at + 4].copy_from_slice(&0u16.to_le_bytes());
+        file[at + 4..at + 6].copy_from_slice(&1u16.to_le_bytes());
+        file[at + 6..at + 8].copy_from_slice(&(key.len() as u16).to_le_bytes());
+        let mut p = at + 8;
+        file[p..p + key.len()].copy_from_slice(key);
+        p += key.len();
+        for (tag, data) in fields {
+            file[p..p + 2].copy_from_slice(&tag.to_le_bytes());
+            file[p + 2] = 0;
+            file[p + 3..p + 5].copy_from_slice(&(data.len() as u16).to_le_bytes());
+            file[p + 5..p + 5 + data.len()].copy_from_slice(data);
+            p += 5 + data.len();
+        }
+        file
+    }
+
+    #[test]
+    fn an_account_number_may_live_in_the_record_key() {
+        let dat = dat_with_key(b"1010", &[(CHART_DESCRIPTION_TAG, b"Cash on Hand")]);
+        let parsed = Dat::parse("CHART.DAT", &dat).expect("parses");
+        assert_eq!(parsed.records.len(), 1);
+        assert_eq!(parsed.records[0].key_text().as_deref(), Some("1010"));
+        assert_eq!(
+            parsed.records[0].text(CHART_DESCRIPTION_TAG).as_deref(),
+            Some("Cash on Hand")
+        );
+    }
+
+    #[test]
+    fn a_deleted_slot_is_skipped_not_counted_bad() {
+        let mut dat = synthetic_dat(512, &[vec![(14, b"first")], vec![(14, b"second")]]);
+        let first = 512 + PAGE_HEADER_LEN;
+        dat[first..first + 2].copy_from_slice(&0xffff_u16.to_le_bytes());
+        let parsed = Dat::parse("CHART.DAT", &dat).expect("parses");
+        assert_eq!(parsed.records.len(), 1);
+        assert_eq!(parsed.bad_records, 0);
     }
 
     #[test]
