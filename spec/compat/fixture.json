@@ -1,0 +1,30 @@
+{
+  "_what": "The fixture and the reference's own chart export, pulled from the offline VM's disk image after a normal Windows shutdown. Kept out of the repo: this file records only counts and hashes.",
+  "ptb": {
+    "file": "synth-parity.ptb",
+    "bytes": 1404615,
+    "sha256": "a8a86ae8c3899abf1af11570df17e92e3511dbff185e483eb243a164fb54995a",
+    "members": 123,
+    "decoded": {
+      "CHART.DAT": {
+        "records": 71,
+        "undecoded": 33
+      },
+      "JRNLHDR.DAT": {
+        "records": 18,
+        "undecoded": 1
+      },
+      "JRNLROW.DAT": {
+        "records": 46,
+        "undecoded": 2
+      }
+    }
+  },
+  "chart_csv": {
+    "file": "CHART.CSV",
+    "sha256": "050c41db8329dddeb8bcc6efced97c18f47b26666f6a30195f45b4985014d0e1",
+    "accounts": 52,
+    "_source": "File > Select Import/Export > General Ledger > Chart of Accounts List"
+  },
+  "_note": "The decoder reads 71 chart records and cannot yet interpret 33 of them; the chart export names 52 accounts. Closing that gap is phase C1."
+}
