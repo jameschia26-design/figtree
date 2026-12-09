@@ -96,7 +96,7 @@
     "bytes": 1326557,
     "sha256": "91c724d0f29ff092aed0e6c7582e40ba8b27f9580263ef7c28bedadddbc2f6a4",
     "why": "an older backup of the same company, found in the company folder",
-    "result": "no amount either: it holds no 5000.00, 1250.00, 2000.00, 3000.00 or 2250.00, and no 5000/1250/2000/3000/2250/7750 digits outside the chart's own account numbers."
+    "result": "chart only: 53 accounts decode, but no journal header, no row and no party is present, so this is an earlier state of the company rather than a richer one. It holds no amount either."
   },
   "ground_truth_conflict": {
     "what": "The captured trial balance and journal report show money this file does not contain.",
