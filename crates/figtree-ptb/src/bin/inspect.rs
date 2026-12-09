@@ -25,8 +25,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("members {}", names.len());
     for summary in backup.summary() {
         println!(
-            "{:<16} page {:>5}  records {:>7}  bad records {:>4}",
-            summary.name, summary.page_size, summary.records, summary.bad_records
+            "{:<16} page {:>5}  records {:>7}  bad {:>3}  dup {:>3}  pages {}/{}",
+            summary.name,
+            summary.page_size,
+            summary.records,
+            summary.bad_records,
+            summary.duplicates,
+            summary.data_pages,
+            summary.pages
         );
     }
     Ok(())

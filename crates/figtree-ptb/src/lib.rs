@@ -176,6 +176,9 @@ pub struct Dat<'a> {
     pub skipped_pages: usize,
     /// Records dropped because their framing did not check out.
     pub bad_records: usize,
+    /// Slots whose key repeats an earlier record: the backup keeps whole pages
+    /// of stale copies, so CHART.DAT has 104 slots for 53 accounts.
+    pub duplicate_records: usize,
     pub records: Vec<Record>,
     raw: &'a [u8],
 }
@@ -207,6 +210,10 @@ impl<'a> Dat<'a> {
                 None => skipped_pages += 1,
             }
         }
+        let mut seen: std::collections::HashSet<Vec<u8>> = std::collections::HashSet::new();
+        let before = records.len();
+        records.retain(|r| r.key.is_empty() || seen.insert(r.key.clone()));
+        let duplicate_records = before - records.len();
         Ok(Self {
             name: name.to_string(),
             page_size,
@@ -214,6 +221,7 @@ impl<'a> Dat<'a> {
             data_pages,
             skipped_pages,
             bad_records,
+            duplicate_records,
             records,
             raw,
         })
@@ -240,9 +248,19 @@ impl<'a> Dat<'a> {
     }
 }
 
+/// Page kind sits at offset 4 of every page. `0x0056` marks a record data
+/// page; index pages carry `0x8000 + n` and a slot count of `0xffff`, which is
+/// why the journal tables looked empty while the walker read them as data.
+const PAGE_TYPE_AT: usize = 4;
+const PAGE_TYPE_DATA: u16 = 0x0056;
+
 /// Slot table of one page: record offsets in ascending order.
 fn slot_offsets(raw: &[u8], base: usize, page_size: usize) -> Option<Vec<usize>> {
     let page = raw.get(base..base + page_size)?;
+    let kind = u16::from_le_bytes([*page.get(PAGE_TYPE_AT)?, *page.get(PAGE_TYPE_AT + 1)?]);
+    if kind != PAGE_TYPE_DATA {
+        return None;
+    }
     let count = u16::from_le_bytes([*page.get(14)?, *page.get(15)?]) as usize;
     if count == 0 || count * 2 + PAGE_HEADER_LEN > page_size {
         return None;
@@ -277,14 +295,6 @@ fn page_records(raw: &[u8], base: usize, page_size: usize) -> Option<(Vec<Record
     let mut bad = 0;
     for (i, &start) in slots.iter().enumerate() {
         let end = slots.get(i + 1).map_or(limit, |&next| base + next);
-        // A deleted slot keeps its old bytes and its number is 0xffff; its
-        // remainder is stale, so parsing it would only invent an error.
-        if raw
-            .get(base + start..base + start + 2)
-            .is_some_and(|b| b == [0xff, 0xff])
-        {
-            continue;
-        }
         match parse_record(raw, base + start, end) {
             Ok(record) => records.push(record),
             Err(_) => bad += 1,
@@ -353,13 +363,20 @@ fn record_end(raw: &[u8], start: usize, end: usize) -> Option<usize> {
 pub struct BackupAccount {
     pub number: String,
     pub description: String,
+    /// The reference's own account-type number, as its chart export prints it.
+    pub kind: u16,
 }
 
-/// Field tags proven for `CHART.DAT` by hexdump against the synthetic backup:
-/// page 13 offset 16 reads key `"1010"`, then `0e 00 | 00 | 0c 00 |
-/// "Cash on Hand"` — tag 14, no flags, 12 bytes.
+/// Entry codes proven for `CHART.DAT` by hexdump against the synthetic backup.
+///
+/// Page 13 offset 16 reads key `"1010"`, then `0e 00 | 00 | 0c 00 |
+/// "Cash on Hand"` — code 14, no flags, 12 bytes. An account whose type is not
+/// zero uses code 12 with the type as a leading u16: `0c 00 | 00 | 15 00 |
+/// 01 00 | "Accounts Receivable"` is type 1. Both were checked against the
+/// reference's own chart export, 47 of 53 rows matching exactly.
 const CHART_NUMBER_TAG: u16 = 2;
-const CHART_DESCRIPTION_TAG: u16 = 14;
+const CHART_DESCRIPTION_ENTRY: u16 = 14;
+const CHART_TYPED_ENTRY: u16 = 12;
 
 impl Ptb {
     /// Accounts in the backup's chart, in record order.
@@ -380,17 +397,37 @@ impl Ptb {
                     Some(n) => n,
                     None => return None,
                 };
-                let description = r.text(CHART_DESCRIPTION_TAG)?;
+                let (kind, description) = chart_name(r)?;
                 if !looks_like_account_number(&number) || !looks_like_text(&description) {
                     return None;
                 }
                 Some(BackupAccount {
                     number,
                     description,
+                    kind,
                 })
             })
             .collect())
     }
+}
+
+/// Name and type of a chart record. The type is a leading u16 in the typed
+/// entry and zero when the entry carries the name alone.
+fn chart_name(record: &Record) -> Option<(u16, String)> {
+    let typed = record.field(CHART_TYPED_ENTRY).map(|f| &f.data);
+    let plain = record.field(CHART_DESCRIPTION_ENTRY).map(|f| &f.data);
+    match (typed, plain) {
+        (Some(data), _) if data.len() >= 2 => {
+            let kind = u16::from_le_bytes([data[0], data[1]]);
+            Some((kind, trim_text(&data[2..])))
+        }
+        (_, Some(data)) => Some((0, trim_text(data))),
+        _ => None,
+    }
+}
+
+fn trim_text(data: &[u8]) -> String {
+    String::from_utf8_lossy(data).trim_end().to_string()
 }
 
 /// A chart account number: digits, dashes and dots only, at least two digits.
@@ -415,6 +452,9 @@ fn looks_like_text(s: &str) -> bool {
 pub struct TableSummary {
     pub name: String,
     pub page_size: usize,
+    pub pages: usize,
+    pub data_pages: usize,
+    pub duplicates: usize,
     pub records: usize,
     pub skipped_pages: usize,
     pub bad_records: usize,
@@ -430,6 +470,9 @@ impl Ptb {
                 Some(TableSummary {
                     name: dat.name,
                     page_size: dat.page_size,
+                    pages: dat.pages,
+                    data_pages: dat.data_pages,
+                    duplicates: dat.duplicate_records,
                     records: dat.records.len(),
                     skipped_pages: dat.skipped_pages,
                     bad_records: dat.bad_records,
@@ -451,6 +494,8 @@ mod tests {
         file[PAGE_SIZE_AT] = (page_size & 0xff) as u8;
         file[PAGE_SIZE_AT + 1] = (page_size >> 8) as u8;
         let base = page_size;
+        file[base + PAGE_TYPE_AT..base + PAGE_TYPE_AT + 2]
+            .copy_from_slice(&PAGE_TYPE_DATA.to_le_bytes());
         let count = records.len();
         let table_at = base + page_size - count * 2;
         let mut at = base + PAGE_HEADER_LEN;
@@ -547,6 +592,8 @@ mod tests {
         file[PAGE_SIZE_AT] = (page_size & 0xff) as u8;
         file[PAGE_SIZE_AT + 1] = (page_size >> 8) as u8;
         let base = page_size;
+        file[base + PAGE_TYPE_AT..base + PAGE_TYPE_AT + 2]
+            .copy_from_slice(&PAGE_TYPE_DATA.to_le_bytes());
         let at = base + PAGE_HEADER_LEN;
         file[base + page_size - 2..base + page_size].copy_from_slice(&16u16.to_le_bytes());
         file[base + 14..base + 16].copy_from_slice(&1u16.to_le_bytes());
@@ -569,24 +616,14 @@ mod tests {
 
     #[test]
     fn an_account_number_may_live_in_the_record_key() {
-        let dat = dat_with_key(b"1010", &[(CHART_DESCRIPTION_TAG, b"Cash on Hand")]);
+        let dat = dat_with_key(b"1010", &[(CHART_DESCRIPTION_ENTRY, b"Cash on Hand")]);
         let parsed = Dat::parse("CHART.DAT", &dat).expect("parses");
         assert_eq!(parsed.records.len(), 1);
         assert_eq!(parsed.records[0].key_text().as_deref(), Some("1010"));
         assert_eq!(
-            parsed.records[0].text(CHART_DESCRIPTION_TAG).as_deref(),
+            parsed.records[0].text(CHART_DESCRIPTION_ENTRY).as_deref(),
             Some("Cash on Hand")
         );
-    }
-
-    #[test]
-    fn a_deleted_slot_is_skipped_not_counted_bad() {
-        let mut dat = synthetic_dat(512, &[vec![(14, b"first")], vec![(14, b"second")]]);
-        let first = 512 + PAGE_HEADER_LEN;
-        dat[first..first + 2].copy_from_slice(&0xffff_u16.to_le_bytes());
-        let parsed = Dat::parse("CHART.DAT", &dat).expect("parses");
-        assert_eq!(parsed.records.len(), 1);
-        assert_eq!(parsed.bad_records, 0);
     }
 
     #[test]

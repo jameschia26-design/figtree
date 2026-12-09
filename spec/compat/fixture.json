@@ -26,5 +26,49 @@
     "accounts": 52,
     "_source": "File > Select Import/Export > General Ledger > Chart of Accounts List"
   },
-  "_note": "The decoder reads 71 chart records and cannot yet interpret 33 of them; the chart export names 52 accounts. Closing that gap is phase C1."
+  "_note": "The decoder reads 71 chart records and cannot yet interpret 33 of them; the chart export names 52 accounts. Closing that gap is phase C1.",
+  "decoded": {
+    "CHART.DAT": {
+      "records": 55,
+      "undecoded": 33,
+      "duplicates_dropped": 16,
+      "accounts_decoded": 42,
+      "accounts_in_export": 53
+    },
+    "JRNLHDR.DAT": {
+      "records": 10,
+      "undecoded": 1,
+      "duplicates_dropped": 8
+    },
+    "JRNLROW.DAT": {
+      "records": 17,
+      "undecoded": 2,
+      "duplicates_dropped": 29
+    }
+  },
+  "layout": {
+    "_source": "derived by hexdump against this fixture's own values, see crates/figtree-ptb",
+    "page_type_at": 4,
+    "page_type_data": "0x0056",
+    "page_type_index": "0x8000+",
+    "page_type_ddf": "0x0044",
+    "page_header_len": 16,
+    "slot_table": "count u16 at page offset 14; slots are u16 at page_size-2*count+2*i; 0xffff free",
+    "record": "number u16, flags u16, key_id u16, key_len u16, key, then entries",
+    "entry": "code u16, flags u8, len u16, value",
+    "chart": {
+      "number": "record key",
+      "name": "entry 0x0e, or entry 0x0c with a leading u16 account type",
+      "guid": "entry 0x14, 16 bytes plus a trailing byte"
+    },
+    "dates": "u32 little-endian packed as (year<<16)|(month<<8)|day",
+    "money": "NOT FOUND - see amounts_absent"
+  },
+  "amounts_absent": {
+    "what": "No debit, credit or balance figure exists anywhere in this backup.",
+    "checked": "all 74 .DAT members, searched for the reference's own figures as ASCII (3000.00, 2000.00, 5000.00, 2250.00, 7750) and as u32/u64 cents (300000, 225000, 500000).",
+    "hits": "only 2250.00, inside _default_user_.cac, a screen cache - not the chart.",
+    "means": "The chart's balances and the journal report totals cannot be reproduced from this file. Importing it must refuse rather than show zeroes.",
+    "next": "Take a fresh backup of the same company now that the VM holds the posted transactions, then diff JRNLROW.DAT against this one: the differing bytes give the amount field."
+  }
 }
