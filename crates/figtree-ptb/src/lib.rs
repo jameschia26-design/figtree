@@ -228,8 +228,24 @@ impl<'a> Dat<'a> {
         }
         // Stale pages repeat whole records. Keep one copy per key, preferring a
         // whole record over a truncated one; the first copy wins otherwise, so
-        // the order of the file survives.
+        // the order of the file survives. The address table is exempt: an
+        // address record repeats its party's key, so dropping by key would keep
+        // one address and lose the party's other copies with it.
         let before = records.len();
+        if name == "ADDRESS.DAT" {
+            let duplicate_records = 0;
+            return Ok(Self {
+                name: name.to_string(),
+                page_size,
+                pages,
+                data_pages,
+                skipped_pages,
+                bad_records,
+                duplicate_records,
+                records,
+                raw,
+            });
+        }
         let mut kept: Vec<Record> = Vec::with_capacity(records.len());
         let mut at: std::collections::HashMap<Vec<u8>, usize> = std::collections::HashMap::new();
         for record in records {
@@ -454,7 +470,59 @@ impl Ptb {
         if !journals.is_empty() && !self.every_journal_has_money() {
             return Err(PtbError::MissingAmounts);
         }
-        Ok(BackupCompany { accounts, journals })
+        let parties = self.parties()?;
+        Ok(BackupCompany {
+            accounts,
+            journals,
+            parties,
+        })
+    }
+
+    /// Customers and vendors named by the backup's address records.
+    ///
+    /// Only records whose key starts with a known kind byte and whose name
+    /// entry reads as text are returned, and a party appears once.
+    pub fn parties(&self) -> Result<Vec<BackupParty>, PtbError> {
+        let Ok(dat) = self.table("ADDRESS.DAT") else {
+            return Ok(Vec::new());
+        };
+        let mut out: Vec<BackupParty> = Vec::new();
+        for record in &dat.records {
+            let Some(&kind) = record.key.first() else {
+                continue;
+            };
+            let customer = match kind {
+                CUSTOMER_KIND => true,
+                VENDOR_KIND => false,
+                _ => continue,
+            };
+            let entry = if customer {
+                CUSTOMER_NAME_ENTRY
+            } else {
+                VENDOR_NAME_ENTRY
+            };
+            let Some(name) = record.field(entry).map(|f| trim_text(&f.data)) else {
+                continue;
+            };
+            if !looks_like_text(&name) || name.len() < 2 {
+                continue;
+            }
+            // A stale copy of an address record carries the reference's own
+            // mangled name: two names overlapped in one fixed-width field, so
+            // the first word appears twice ("Synthetic CSynthetic CustomeuStomer
+            // One"). Such a copy is dropped, which leaves the intact one. The
+            // ceiling is a real name that repeats its own first word, which the
+            // reference's field width makes improbable.
+            let first_word = name.split_whitespace().next().unwrap_or("");
+            let repeated = !first_word.is_empty() && name[first_word.len()..].contains(first_word);
+            if repeated {
+                continue;
+            }
+            if !out.iter().any(|p| p.customer == customer && p.name == name) {
+                out.push(BackupParty { name, customer });
+            }
+        }
+        Ok(out)
     }
 
     /// Journal headers: date and reference, nothing invented.
@@ -564,6 +632,22 @@ fn packed_date(bytes: &[u8]) -> Option<String> {
     Some(format!("{year:04}-{month:02}-{day:02}"))
 }
 
+/// One party from a backup, as its address record states it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct BackupParty {
+    pub name: String,
+    pub customer: bool,
+}
+
+/// Party names live in `ADDRESS.DAT`, one record per address, keyed by a kind
+/// byte (`0x01` vendor, `0x02` customer). A vendor's name is entry `0x0e`, a
+/// customer's `0x20`; the fixture's stale copies carry the reference's own
+/// over-long concatenation, which the caller sees as the name it was given.
+const VENDOR_NAME_ENTRY: u16 = 0x0e;
+const CUSTOMER_NAME_ENTRY: u16 = 0x20;
+const VENDOR_KIND: u8 = 0x01;
+const CUSTOMER_KIND: u8 = 0x02;
+
 /// A money entry: the only amount encoding the fixture proves is plain ASCII,
 /// as the receipt header's `"1000.00"`. Nothing else is treated as money.
 fn looks_like_amount(data: &[u8]) -> bool {
@@ -581,6 +665,7 @@ fn looks_like_amount(data: &[u8]) -> bool {
 pub struct BackupCompany {
     pub accounts: Vec<BackupAccount>,
     pub journals: Vec<BackupJournal>,
+    pub parties: Vec<BackupParty>,
 }
 
 impl BackupCompany {

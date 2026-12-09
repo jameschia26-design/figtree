@@ -69,3 +69,28 @@ fn every_decoded_account_matches_the_reference_export() {
         "decoder disagrees with the export: {wrong:#?}"
     );
 }
+
+/// The backup names one synthetic customer and one vendor; both must come out
+/// of the address records without borrowing the stale copies' mangled text.
+#[test]
+fn the_fixture_parties_come_out_of_its_address_records() {
+    let home = std::env::var("HOME").expect("HOME");
+    let ptb = std::path::PathBuf::from(&home).join(".cache/figtree-ptb-local/synth-parity.ptb");
+    if !ptb.is_file() {
+        eprintln!("fixture not in the cache; nothing checked");
+        return;
+    }
+    let backup = Ptb::open(&ptb).expect("fixture opens");
+    let parties = backup.parties().expect("parties decode");
+    let customer = parties
+        .iter()
+        .find(|p| p.customer)
+        .unwrap_or_else(|| panic!("a customer; parties were {parties:?}"));
+    let vendor = parties.iter().find(|p| !p.customer).expect("a vendor");
+    assert!(
+        customer.name.starts_with("Synthetic Customer"),
+        "customer name reads {:?}",
+        customer.name
+    );
+    assert_eq!(vendor.name, "Synthetic Vendor One");
+}
