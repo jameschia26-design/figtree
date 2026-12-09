@@ -151,6 +151,27 @@ fn the_fixture_journals_match_the_golden_report() {
         }
     }
     assert!(wrong.is_empty(), "{wrong:#?}");
+
+    // The rows carry a description but no account and no figure; the golden
+    // report's first line for each entry must still be there.
+    for journal in expected {
+        let reference = journal["reference"].as_str().expect("reference");
+        let description = journal["description"].as_str().expect("description");
+        let decoded = journals
+            .iter()
+            .find(|j| j.reference == reference)
+            .expect("header decoded");
+        // The report joins an entry's row descriptions with a semicolon, so a
+        // row is checked against the golden text rather than for equality.
+        assert!(
+            decoded
+                .lines
+                .iter()
+                .any(|line| description.contains(line.as_str())),
+            "{reference} rows are {:?}, expected to explain {description:?}",
+            decoded.lines
+        );
+    }
 }
 
 /// This fixture cannot become a company: the journals name three entries whose

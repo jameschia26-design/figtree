@@ -44,7 +44,8 @@
     "JRNLROW.DAT": {
       "records": 18,
       "undecoded": 2,
-      "duplicates_dropped": 30
+      "duplicates_dropped": 30,
+      "lines_decoded": true
     }
   },
   "layout": {
@@ -66,7 +67,8 @@
     "money": "NOT FOUND - see amounts_absent",
     "journal": {
       "date": "record key bytes 15..18, packed (year<<16)|(month<<8)|day",
-      "reference": "entry 0x2d (journal), 0x05 (invoice) or 0x0c (receipt): a length byte then the text"
+      "reference": "entry 0x2d (journal), 0x05 (invoice) or 0x0c (receipt): a length byte then the text",
+      "rows": "key byte 0 is the ledger, bytes 1..5 the transaction number read big-endian, then the description in entry 0x0b after a three-byte prefix; the row repeats 0x0b as filler, so the copy that carries text is the description"
     }
   },
   "amounts_absent": {

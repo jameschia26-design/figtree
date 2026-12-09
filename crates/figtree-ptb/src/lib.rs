@@ -478,6 +478,38 @@ impl Ptb {
         })
     }
 
+    /// Row descriptions per transaction number, from `JRNLROW.DAT`.
+    ///
+    /// A row's key carries the ledger byte first, then the transaction number
+    /// as a u32; the description is entry `0x0b` after a three-byte prefix.
+    fn journal_lines(&self) -> std::collections::HashMap<u32, Vec<String>> {
+        let mut out: std::collections::HashMap<u32, Vec<String>> = std::collections::HashMap::new();
+        let Ok(dat) = self.table("JRNLROW.DAT") else {
+            return out;
+        };
+        for record in &dat.records {
+            let Some(trx) = record.key.get(1..5) else {
+                continue;
+            };
+            // The row's transaction number is big-endian, matching the header.
+            let trx = u32::from_be_bytes([trx[0], trx[1], trx[2], trx[3]]);
+            // A row repeats entry 0x0b as one-byte filler; the description is
+            // the copy that carries text after its three-byte prefix.
+            let Some(line) = record
+                .fields
+                .iter()
+                .filter(|f| f.tag == 0x0b)
+                .find_map(|f| f.data.get(3..))
+                .map(trim_text)
+                .filter(|text| looks_like_text(text) && !text.is_empty())
+            else {
+                continue;
+            };
+            out.entry(trx).or_default().push(line);
+        }
+        out
+    }
+
     /// Customers and vendors named by the backup's address records.
     ///
     /// Only records whose key starts with a known kind byte and whose name
@@ -536,6 +568,7 @@ impl Ptb {
         let Ok(dat) = self.table("JRNLHDR.DAT") else {
             return Ok(Vec::new());
         };
+        let mut lines = self.journal_lines();
         Ok(dat
             .records
             .iter()
@@ -547,7 +580,19 @@ impl Ptb {
                     .and_then(|data| data.get(1..))
                     .map(trim_text)
                     .filter(|text| looks_like_text(text))?;
-                Some(BackupJournal { date, reference })
+                let trx = r
+                    .key
+                    // The header stores its transaction number big-endian
+                    // ("00 01" for GJ1); the rows store it little-endian.
+                    .get(..2)
+                    .map(|b| u16::from_be_bytes([b[0], b[1]]) as u32)
+                    .unwrap_or_default();
+                let lines = lines.remove(&trx).unwrap_or_default();
+                Some(BackupJournal {
+                    date,
+                    reference,
+                    lines,
+                })
             })
             .collect())
     }
@@ -615,6 +660,9 @@ pub struct BackupJournal {
     /// The entry date, as `YYYY-MM-DD`.
     pub date: String,
     pub reference: String,
+    /// Row descriptions in file order. The fixture keeps no account and no
+    /// figure on these rows, so this is all a line carries.
+    pub lines: Vec<String>,
 }
 
 /// Entry codes that carry a document reference. The value starts with a length
