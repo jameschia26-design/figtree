@@ -205,7 +205,10 @@ impl<'a> Dat<'a> {
             return Err(PtbError::BadFile("bad magic"));
         }
         let page_size = u16::from_le_bytes([raw[PAGE_SIZE_AT], raw[PAGE_SIZE_AT + 1]]) as usize;
-        if !(512..=65_536).contains(&page_size) || !page_size.is_power_of_two() {
+        // Btrieve page sizes are multiples of the 512-byte sector, not powers
+        // of two: the fixture's customer file uses 3072 and its company file
+        // 1536, both of which a power-of-two rule silently dropped.
+        if !(512..=65_536).contains(&page_size) || !page_size.is_multiple_of(512) {
             return Err(PtbError::UnknownPageSize(page_size as u16));
         }
         let pages = raw.len() / page_size;
@@ -482,7 +485,11 @@ impl Ptb {
     }
 
     pub fn accounts(&self) -> Result<Vec<BackupAccount>, PtbError> {
-        let dat = self.table("CHART.DAT")?;
+        // A backup with no chart member holds no chart, which the caller
+        // reports as an empty chart rather than a broken file.
+        let Ok(dat) = self.table("CHART.DAT") else {
+            return Ok(Vec::new());
+        };
         Ok(dat
             .records
             .iter()
@@ -694,7 +701,9 @@ mod tests {
 
     #[test]
     fn the_page_size_comes_from_the_file_header() {
-        for size in [1024usize, 2048, 4096] {
+        // 3072 and 1536 are real: the fixture's customer file and company file
+        // use them, and neither is a power of two.
+        for size in [1024usize, 1536, 2048, 3072, 4096] {
             let dat = synthetic_dat(size, &[vec![(2, b"x".as_slice())]]);
             let table = Dat::parse("CHART.DAT", &dat).unwrap();
             assert_eq!(table.page_size, size);

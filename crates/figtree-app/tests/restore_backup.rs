@@ -106,3 +106,32 @@ fn the_file_menu_offers_restore_and_it_opens_a_window() {
     assert!(shell.open_menu_item(&item), "Restore must open");
     assert!(shell.window_count() > before);
 }
+
+#[test]
+fn a_backup_becomes_a_company_only_when_its_chart_reads() {
+    let dir = std::env::temp_dir().join(format!("figtree-ptb-{}", uuid::Uuid::new_v4()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let periods =
+        figtree_core::period::PeriodSettings::new(1, figtree_core::period::Period::new(2026, 12));
+
+    let good = dir.join("Good.ptb");
+    write_backup(&good, true);
+    let (db, written) = figtree_app::restore::company_from_backup(&good, "Restored", &periods)
+        .expect("a readable chart restores");
+    assert_eq!(written, 1);
+    let chart = db.chart().unwrap();
+    assert_eq!(chart.accounts().len(), 1, "the account was written");
+    assert_eq!(chart.accounts()[0].number, "1000");
+
+    let empty = dir.join("Empty.ptb");
+    write_backup(&empty, false);
+    let refusal = match figtree_app::restore::company_from_backup(&empty, "Restored", &periods) {
+        Ok(_) => panic!("an empty chart must not become a company"),
+        Err(e) => e,
+    };
+    assert!(
+        matches!(&refusal, WizardError::Unreadable(why) if why.contains("chart")),
+        "the refusal says what is missing: {refusal}"
+    );
+    std::fs::remove_dir_all(&dir).ok();
+}

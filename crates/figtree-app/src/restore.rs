@@ -218,6 +218,36 @@ pub fn read_backup(path: &std::path::Path) -> Result<Vec<BackupCompany>, WizardE
     }])
 }
 
+/// Build a company from a backup's chart.
+///
+/// The company is built in memory and only handed back once every account has
+/// been written, so a refused backup leaves the caller with nothing to adopt -
+/// no half company, no partially written chart.
+pub fn company_from_backup(
+    path: &std::path::Path,
+    name: &str,
+    periods: &figtree_core::period::PeriodSettings,
+) -> Result<(figtree_store::CompanyDb, usize), WizardError> {
+    let backup =
+        figtree_ptb::Ptb::open(path).map_err(|e| WizardError::Unreadable(e.to_string()))?;
+    let company = backup
+        .read_company()
+        .map_err(|e| WizardError::Unreadable(e.to_string()))?;
+    let rows: Vec<(String, String, u16)> = company
+        .accounts
+        .iter()
+        .map(|a| (a.number.clone(), a.description.clone(), a.kind))
+        .collect();
+    let mut db = figtree_store::CompanyDb::open_memory()
+        .map_err(|e| WizardError::Unreadable(e.to_string()))?;
+    db.create_company(name, periods, true, true)
+        .map_err(|e| WizardError::Unreadable(e.to_string()))?;
+    let written = db
+        .import_chart(&rows)
+        .map_err(|e| WizardError::Unreadable(e.to_string()))?;
+    Ok((db, written))
+}
+
 #[cfg(test)]
 mod tests {
     #[test]
