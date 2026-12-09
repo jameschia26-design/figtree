@@ -152,9 +152,10 @@
    "arithmetic_check": "summing every GL row of SYNTH4 this way reproduces the reference's own trial balance to the cent (3000.00 / 2000.00 / 500.00 / 5000.00 / 2250.00 / 3000.00 debit-credit split), once the three stale copies of the data pages are dropped"
   },
   "open": {
-   "account_id": "a GL row's key starts with one byte that selects the account (1010 -> 1, 1100 -> 3, 1500 -> 7, 4000 -> 21, 5000 -> 27, 3920 -> 51). It is neither the account-number order nor the file order nor the GUID order; the mapping is not yet proven, so no account is attached to a decoded row.",
+   "account_id": "a GL row's key starts with one byte that selects the account (1010 -> 1, 1100 -> 3, 1500 -> 7, 4000 -> 21, 5000 -> 27, 3920 -> 51). The number is neither the account-number order, nor the file order, nor the GUID order, so no rule is claimed and no account is attached to a decoded row. What is solid: the row's own description copies the account's name when the entry has no memo (the 4000 row reads \"Professional fees\"), so each pair above is read off the reference rather than guessed.",
    "subledger": "5-byte keys (invoices, receipts, bills) carry no amount entry; their figures live in another table and are still undecoded"
-  }
+  },
+  "decoded_by": "crates/figtree-ptb/src/lib.rs, Ptb::journal_rows; test crates/figtree-ptb/tests/fixture_journal_rows.rs"
  },
  "ptb3": {
   "file": "SYNTH5.ptb",

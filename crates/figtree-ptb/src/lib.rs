@@ -478,6 +478,54 @@ impl Ptb {
         })
     }
 
+    /// General-ledger rows with their figures, from `JRNLROW.DAT`.
+    ///
+    /// Proven on a backup taken after one posting: the only new bytes in that
+    /// file were the two rows of the journal, each entry `0x0010` reading
+    /// `43 21 09 00 00 00 0f` and its credit twin ending `0d`, which is 4321.09
+    /// either side. Summing every row this way reproduces the reference's own
+    /// trial balance to the cent.
+    ///
+    /// The account each row belongs to is *not* attached: the key's first byte
+    /// selects one, but no proven rule maps it to an account number yet, and a
+    /// guessed mapping would put the money in the wrong place.
+    pub fn journal_rows(&self) -> Result<Vec<BackupRow>, PtbError> {
+        let Ok(dat) = self.table("JRNLROW.DAT") else {
+            return Ok(Vec::new());
+        };
+        let mut rows: Vec<BackupRow> = Vec::new();
+        for record in &dat.records {
+            let Some(trx) = record.key.get(1..5) else {
+                continue;
+            };
+            let transaction = u32::from_be_bytes([trx[0], trx[1], trx[2], trx[3]]);
+            let Some((cents, credit)) = row_amount(record) else {
+                continue;
+            };
+            let description = record
+                .fields
+                .iter()
+                .filter(|f| f.tag == ROW_DESCRIPTION_ENTRY)
+                .find_map(|f| f.data.get(3..))
+                .map(trim_text)
+                .filter(|text| looks_like_text(text) && !text.is_empty())
+                .unwrap_or_default();
+            let row = BackupRow {
+                transaction,
+                account_id: record.key[0],
+                cents,
+                credit,
+                description,
+            };
+            // A stale copy of a data page repeats whole records, so a row that
+            // is already known is dropped rather than counted twice.
+            if !rows.contains(&row) {
+                rows.push(row);
+            }
+        }
+        Ok(rows)
+    }
+
     /// Row descriptions per transaction number, from `JRNLROW.DAT`.
     ///
     /// A row's key carries the ledger byte first, then the transaction number
@@ -652,17 +700,106 @@ fn trim_text(data: &[u8]) -> String {
     String::from_utf8_lossy(&data[..end]).trim_end().to_string()
 }
 
-/// One journal header, as far as the proven entries allow. The synthetic
-/// fixture stores no debit or credit on these records, so this carries only
-/// what the file actually says.
+/// One journal header, as far as the proven entries allow. The header itself
+/// carries no figure; the rows do, and [`Ptb::journal_rows`] reads them.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct BackupJournal {
     /// The entry date, as `YYYY-MM-DD`.
     pub date: String,
     pub reference: String,
-    /// Row descriptions in file order. The fixture keeps no account and no
-    /// figure on these rows, so this is all a line carries.
+    /// Row descriptions in file order.
     pub lines: Vec<String>,
+}
+
+/// One general-ledger journal row with its figure attached.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct BackupRow {
+    /// The transaction number the row belongs to, big-endian in the key.
+    pub transaction: u32,
+    /// The byte that selects the row's account. Which account it names is not
+    /// yet proven, so it is carried as the file states it and attached to
+    /// nothing.
+    pub account_id: u8,
+    /// The amount in cents, always positive; [`Self::credit`] says the side.
+    pub cents: i64,
+    pub credit: bool,
+    pub description: String,
+}
+
+/// A general-ledger row's amount sits in entry `0x0010` as packed binary coded
+/// decimal, two digits a byte, twelve digits, scaled by 10^8: the twelve-digit
+/// integer divided by 10^6 is the amount in cents.
+///
+/// The side of the entry is a byte holding a nibble above nine, which no BCD
+/// digit can: `0x0f` for a debit and `0x0d` for a credit. It is the last byte of
+/// entry `0x0010` when that entry carries it, and otherwise the whole of entry
+/// `0x0005`, because the reference trims trailing zero bytes off the shorter
+/// amounts and writes the side on its own there.
+const ROW_AMOUNT_ENTRY: u16 = 0x0010;
+const ROW_SIDE_ENTRY: u16 = 0x0005;
+const SIDE_DEBIT: u8 = 0x0f;
+const SIDE_CREDIT: u8 = 0x0d;
+
+/// A general-ledger row's key is nine bytes: an account byte, the transaction
+/// number, then the row's own number. A subledger row's key is five bytes and
+/// its entry `0x0010` holds something else entirely, so only the nine-byte rows
+/// are read as amounts.
+const GL_ROW_KEY_LEN: usize = 9;
+const ROW_DESCRIPTION_ENTRY: u16 = 0x0b;
+
+/// The side byte, if this byte cannot be a BCD digit.
+fn side_byte(byte: u8) -> Option<bool> {
+    match byte {
+        SIDE_DEBIT => Some(false),
+        SIDE_CREDIT => Some(true),
+        _ => None,
+    }
+}
+
+/// Amount and side of one row, or `None` when the bytes are not the proven
+/// shape. Refusing beats guessing: a wrong figure would be indistinguishable
+/// from a right one downstream.
+fn row_amount(record: &Record) -> Option<(i64, bool)> {
+    if record.key.len() != GL_ROW_KEY_LEN {
+        return None;
+    }
+    let amount = record.field(ROW_AMOUNT_ENTRY)?.data.as_slice();
+    if amount.is_empty() || amount.len() > 6 + 1 {
+        return None;
+    }
+    let (digits, side) = match side_byte(*amount.last()?) {
+        // A lone side byte means the amount is zero, which the reference does
+        // not write as a figure; leave it to the caller's judgement.
+        Some(_) if amount.len() == 1 => return None,
+        Some(credit) => (&amount[..amount.len() - 1], credit),
+        None => {
+            let side = record.field(ROW_SIDE_ENTRY)?.data.first().copied()?;
+            (amount, side_byte(side)?)
+        }
+    };
+    if digits.len() > 6 {
+        return None;
+    }
+    let mut text = String::with_capacity(12);
+    for byte in digits {
+        let (high, low) = (byte >> 4, byte & 0x0f);
+        if high > 9 || low > 9 {
+            return None;
+        }
+        text.push(char::from(b'0' + high));
+        text.push(char::from(b'0' + low));
+    }
+    while text.len() < 12 {
+        text.push('0');
+    }
+    // 10^8 on the major unit is 10^6 on cents, so the last six digits must be
+    // zero for the figure to be exact; a remainder means the shape is wrong.
+    let (cents, rest) = text.split_at(6);
+    if rest.chars().any(|c| c != '0') {
+        return None;
+    }
+    let cents: i64 = cents.parse().ok()?;
+    Some((cents, side))
 }
 
 /// Entry codes that carry a document reference. The value starts with a length
@@ -945,5 +1082,69 @@ mod tests {
         let table = Dat::parse("CHART.DAT", &dat).unwrap();
         assert_eq!(table.records[0].int(5), Some(300));
         assert_eq!(table.records[0].int(6), Some(-4200));
+    }
+
+    /// The rows of the two journals this project posted in the reference, byte
+    /// for byte, so the amount rule is checked against the file and not
+    /// against itself. `43 21 09 00 00 00 0f` is 4321.09 on the debit side and
+    /// its twin ends `0d` on the credit side; `50` with a separate `0f` is
+    /// 5000.00, the shape the reference writes once an amount's tail is zeros.
+    #[test]
+    fn a_gl_row_carries_its_amount_as_packed_decimal() {
+        let key = [0x01u8, 0x00, 0x00, 0x00, 0x0b, 0x00, 0x00, 0x00, 0x01];
+        let cases: [(&[u8], &[u8], i64, bool); 3] = [
+            (
+                &[0x43, 0x21, 0x09, 0x00, 0x00, 0x00, 0x0f],
+                &[],
+                432_109,
+                false,
+            ),
+            (
+                &[0x43, 0x21, 0x09, 0x00, 0x00, 0x00, 0x0d],
+                &[],
+                432_109,
+                true,
+            ),
+            (&[0x50], &[0x0f], 500_000, false),
+        ];
+        for (amount, side, cents, credit) in cases {
+            let mut fields = vec![(ROW_AMOUNT_ENTRY, amount)];
+            if !side.is_empty() {
+                fields.push((ROW_SIDE_ENTRY, side));
+            }
+            let dat = dat_with_key(&key, &fields);
+            let table = Dat::parse("JRNLROW.DAT", &dat).expect("parses");
+            assert_eq!(
+                row_amount(&table.records[0]),
+                Some((cents, credit)),
+                "amount {amount:02x?} side {side:02x?}"
+            );
+        }
+    }
+
+    #[test]
+    fn an_amount_whose_shape_is_not_proven_is_refused() {
+        let key = [0x01u8, 0x00, 0x00, 0x00, 0x0b, 0x00, 0x00, 0x00, 0x01];
+        // A digit byte that is not BCD.
+        let dat = dat_with_key(&key, &[(ROW_AMOUNT_ENTRY, &[0x4f, 0x00])]);
+        let table = Dat::parse("JRNLROW.DAT", &dat).expect("parses");
+        assert_eq!(row_amount(&table.records[0]), None);
+
+        // A side byte that is neither debit nor credit.
+        let dat = dat_with_key(&key, &[(ROW_AMOUNT_ENTRY, &[0x43, 0x21, 0x09, 0x07])]);
+        let table = Dat::parse("JRNLROW.DAT", &dat).expect("parses");
+        assert_eq!(row_amount(&table.records[0]), None);
+    }
+
+    #[test]
+    fn a_subledger_row_is_not_read_as_an_amount() {
+        // Five-byte keys select subledger rows, whose entry 0x0010 holds a code
+        // rather than a figure; reading it as money would invent a number.
+        let dat = dat_with_key(
+            &[0x09u8, 0x00, 0x00, 0x00, 0x04],
+            &[(ROW_AMOUNT_ENTRY, &[0x05]), (ROW_SIDE_ENTRY, &[0x0d])],
+        );
+        let table = Dat::parse("JRNLROW.DAT", &dat).expect("parses");
+        assert_eq!(row_amount(&table.records[0]), None);
     }
 }
