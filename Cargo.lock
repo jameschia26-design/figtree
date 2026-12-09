@@ -1150,6 +1150,7 @@ dependencies = [
 name = "figtree-ptb"
 version = "0.0.0"
 dependencies = [
+ "serde_json",
  "zip",
 ]
 
