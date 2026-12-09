@@ -28,6 +28,11 @@ pub enum PtbError {
     BadFile(&'static str),
     BadPage(&'static str),
     UnknownPageSize(u16),
+    /// The journals name transactions but carry no debit or credit, so an
+    /// import would have to invent every figure.
+    MissingAmounts,
+    /// The chart yielded no account, so the file cannot become a company.
+    EmptyChart,
 }
 
 impl fmt::Display for PtbError {
@@ -39,6 +44,11 @@ impl fmt::Display for PtbError {
             Self::BadFile(m) => write!(f, "bad file: {m}"),
             Self::BadPage(m) => write!(f, "bad page: {m}"),
             Self::UnknownPageSize(v) => write!(f, "unknown page size {v}"),
+            Self::MissingAmounts => write!(
+                f,
+                "the journals carry no debit or credit, so the file cannot be imported"
+            ),
+            Self::EmptyChart => write!(f, "the chart holds no account that could be read"),
         }
     }
 }
@@ -415,6 +425,35 @@ impl Ptb {
     ///
     /// Only records whose number field looks like a chart account and whose
     /// description is printable text are returned; the rest are left alone.
+    /// Whether every journal header carries a debit or credit. One header
+    /// without a figure is enough to refuse: the fixture's general-journal
+    /// entries store none, while its receipt header stores "1000.00".
+    fn every_journal_has_money(&self) -> bool {
+        let Ok(dat) = self.table("JRNLHDR.DAT") else {
+            return true;
+        };
+        dat.records
+            .iter()
+            .all(|r| r.fields.iter().any(|f| looks_like_amount(&f.data)))
+    }
+
+    /// The whole backup, or an error saying why it cannot become a company.
+    ///
+    /// Fails closed: a chart that yields nothing, or journals that name
+    /// transactions but carry no figure, are refused rather than imported with
+    /// zeroes in place of the money.
+    pub fn read_company(&self) -> Result<BackupCompany, PtbError> {
+        let accounts = self.accounts()?;
+        if accounts.is_empty() {
+            return Err(PtbError::EmptyChart);
+        }
+        let journals = self.journals()?;
+        if !journals.is_empty() && !self.every_journal_has_money() {
+            return Err(PtbError::MissingAmounts);
+        }
+        Ok(BackupCompany { accounts, journals })
+    }
+
     /// Journal headers: date and reference, nothing invented.
     ///
     /// The date lives in the record key at byte 15 and is repeated elsewhere;
@@ -422,7 +461,10 @@ impl Ptb {
     /// [`REFERENCE_ENTRIES`]. Both are checked against the golden journal
     /// report in `spec/compat/expected.json`.
     pub fn journals(&self) -> Result<Vec<BackupJournal>, PtbError> {
-        let dat = self.table("JRNLHDR.DAT")?;
+        // A company with nothing posted yet has no journal member at all.
+        let Ok(dat) = self.table("JRNLHDR.DAT") else {
+            return Ok(Vec::new());
+        };
         Ok(dat
             .records
             .iter()
@@ -513,6 +555,31 @@ fn packed_date(bytes: &[u8]) -> Option<String> {
         return None;
     }
     Some(format!("{year:04}-{month:02}-{day:02}"))
+}
+
+/// A money entry: the only amount encoding the fixture proves is plain ASCII,
+/// as the receipt header's `"1000.00"`. Nothing else is treated as money.
+fn looks_like_amount(data: &[u8]) -> bool {
+    let text = trim_text(data);
+    !text.is_empty()
+        && text.len() <= 20
+        && text.chars().any(|c| c.is_ascii_digit())
+        && text
+            .chars()
+            .all(|c| c.is_ascii_digit() || c == '.' || c == '-')
+}
+
+/// What a backup proved it holds, before anything is written.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct BackupCompany {
+    pub accounts: Vec<BackupAccount>,
+    pub journals: Vec<BackupJournal>,
+}
+
+impl BackupCompany {
+    pub fn is_empty(&self) -> bool {
+        self.accounts.is_empty() && self.journals.is_empty()
+    }
 }
 
 /// A chart account number: digits, dashes and dots only, at least two digits.

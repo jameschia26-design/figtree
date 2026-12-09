@@ -23,6 +23,13 @@ fn synthetic_dat(page_size: usize) -> Vec<u8> {
     file[at + 10] = 0; // flags
     file[at + 11..at + 13].copy_from_slice(&4u16.to_le_bytes()); // length
     file[at + 13..at + 17].copy_from_slice(b"1000");
+    // A name entry, so the record reads as a chart account rather than a
+    // nameless one the decoder rightly leaves alone.
+    let name = at + 17;
+    file[name..name + 2].copy_from_slice(&0x000e_u16.to_le_bytes());
+    file[name + 2] = 0;
+    file[name + 3..name + 5].copy_from_slice(&4u16.to_le_bytes());
+    file[name + 5..name + 9].copy_from_slice(b"Cash");
     file[base + 14..base + 16].copy_from_slice(&1u16.to_le_bytes());
     file
 }

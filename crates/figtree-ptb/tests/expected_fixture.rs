@@ -152,3 +152,21 @@ fn the_fixture_journals_match_the_golden_report() {
     }
     assert!(wrong.is_empty(), "{wrong:#?}");
 }
+
+/// This fixture cannot become a company: the journals name three entries whose
+/// money is not in the file, so the import must refuse instead of opening a
+/// company full of zeroes.
+#[test]
+fn the_fixture_is_refused_because_its_journals_carry_no_money() {
+    let home = std::env::var("HOME").expect("HOME");
+    let ptb = std::path::PathBuf::from(&home).join(".cache/figtree-ptb-local/synth-parity.ptb");
+    if !ptb.is_file() {
+        eprintln!("fixture not in the cache; nothing checked");
+        return;
+    }
+    let backup = figtree_ptb::Ptb::open(&ptb).expect("fixture opens");
+    match backup.read_company() {
+        Err(figtree_ptb::PtbError::MissingAmounts) => {}
+        other => panic!("expected a refusal, got {other:?}"),
+    }
+}
