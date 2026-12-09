@@ -9,6 +9,7 @@ use figtree_core::period::{Period, PeriodSettings};
 use rusqlite::{params, Connection};
 use uuid::Uuid;
 
+pub mod exchange;
 pub mod payroll;
 pub mod subledger;
 pub use subledger::{DocumentKind, DocumentRecord, ItemMove, MoveKind, PartyKind, PartyRecord};
@@ -207,6 +208,8 @@ pub enum StoreError {
     NoParty(Uuid),
     #[error("item {0} not found")]
     NoItem(String),
+    #[error("{0}")]
+    Exchange(String),
 }
 
 /// One row of the audit log, as the Audit Trail Report prints it.
