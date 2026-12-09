@@ -166,5 +166,10 @@
  "trial_balance_capture": {
   "capture": "/tmp (not committed); printed from the VM on 2026-12-10: 1010 3000.00, 1020 1100.00, 1100 2250.00, 1500 2000.00, 3920 5000.00 credit, 4000 2250.00 credit, 5000 1100.00, totals 8350.00 both sides",
   "why_it_matters": "it disagrees with spec/compat/expected.json, which was recorded from an earlier company state; expected.json has to be re-recorded from this state before it can judge a decoder"
+ },
+ "vm_state": {
+  "company": "SYNTHETIC PARITY FIXTURE (synthetic only)",
+  "after_probe": "one extra general journal, dated 2026-12-15, reference AMT5-style, 4321.09 between 1010 and 3920 — synthetic test data, kept in SYNTH5.ptb only",
+  "notice": "the reference VM is shut down; storage/data.img shut down cleanly (container exit 0)"
  }
 }
