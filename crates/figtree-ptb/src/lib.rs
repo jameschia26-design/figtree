@@ -415,6 +415,30 @@ impl Ptb {
     ///
     /// Only records whose number field looks like a chart account and whose
     /// description is printable text are returned; the rest are left alone.
+    /// Journal headers: date and reference, nothing invented.
+    ///
+    /// The date lives in the record key at byte 15 and is repeated elsewhere;
+    /// the reference is the text after a length byte in one of
+    /// [`REFERENCE_ENTRIES`]. Both are checked against the golden journal
+    /// report in `spec/compat/expected.json`.
+    pub fn journals(&self) -> Result<Vec<BackupJournal>, PtbError> {
+        let dat = self.table("JRNLHDR.DAT")?;
+        Ok(dat
+            .records
+            .iter()
+            .filter_map(|r| {
+                let date = packed_date(r.key.get(15..19)?)?;
+                let reference = REFERENCE_ENTRIES
+                    .iter()
+                    .find_map(|&code| r.field(code).map(|f| &f.data))
+                    .and_then(|data| data.get(1..))
+                    .map(trim_text)
+                    .filter(|text| looks_like_text(text))?;
+                Some(BackupJournal { date, reference })
+            })
+            .collect())
+    }
+
     pub fn accounts(&self) -> Result<Vec<BackupAccount>, PtbError> {
         let dat = self.table("CHART.DAT")?;
         Ok(dat
@@ -464,6 +488,31 @@ fn trim_text(data: &[u8]) -> String {
     // at the NUL is what keeps the tail out of the name.
     let end = data.iter().position(|&b| b == 0).unwrap_or(data.len());
     String::from_utf8_lossy(&data[..end]).trim_end().to_string()
+}
+
+/// One journal header, as far as the proven entries allow. The synthetic
+/// fixture stores no debit or credit on these records, so this carries only
+/// what the file actually says.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct BackupJournal {
+    /// The entry date, as `YYYY-MM-DD`.
+    pub date: String,
+    pub reference: String,
+}
+
+/// Entry codes that carry a document reference. The value starts with a length
+/// byte (`0x0f` in every fixture record) and then the text itself.
+const REFERENCE_ENTRIES: [u16; 3] = [0x2d, 0x05, 0x0c];
+
+/// A packed date: `(year << 16) | (month << 8) | day`.
+fn packed_date(bytes: &[u8]) -> Option<String> {
+    let b: [u8; 4] = bytes.get(..4)?.try_into().ok()?;
+    let raw = u32::from_le_bytes(b);
+    let (year, month, day) = (raw >> 16, (raw >> 8) & 0xff, raw & 0xff);
+    if !(1900..=2200).contains(&year) || !(1..=12).contains(&month) || !(1..=31).contains(&day) {
+        return None;
+    }
+    Some(format!("{year:04}-{month:02}-{day:02}"))
 }
 
 /// A chart account number: digits, dashes and dots only, at least two digits.

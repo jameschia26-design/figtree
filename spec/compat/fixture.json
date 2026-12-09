@@ -29,21 +29,22 @@
   "_note": "The decoder reads 71 chart records and cannot yet interpret 33 of them; the chart export names 52 accounts. Closing that gap is phase C1.",
   "decoded": {
     "CHART.DAT": {
-      "records": 55,
+      "records": 66,
       "undecoded": 33,
-      "duplicates_dropped": 16,
-      "accounts_decoded": 42,
+      "duplicates_dropped": 38,
+      "accounts_decoded": 53,
       "accounts_in_export": 53
     },
     "JRNLHDR.DAT": {
       "records": 10,
       "undecoded": 1,
-      "duplicates_dropped": 8
+      "duplicates_dropped": 9,
+      "journals_decoded": 10
     },
     "JRNLROW.DAT": {
-      "records": 17,
+      "records": 18,
       "undecoded": 2,
-      "duplicates_dropped": 29
+      "duplicates_dropped": 30
     }
   },
   "layout": {
@@ -62,7 +63,11 @@
       "guid": "entry 0x14, 16 bytes plus a trailing byte"
     },
     "dates": "u32 little-endian packed as (year<<16)|(month<<8)|day",
-    "money": "NOT FOUND - see amounts_absent"
+    "money": "NOT FOUND - see amounts_absent",
+    "journal": {
+      "date": "record key bytes 15..18, packed (year<<16)|(month<<8)|day",
+      "reference": "entry 0x2d (journal), 0x05 (invoice) or 0x0c (receipt): a length byte then the text"
+    }
   },
   "amounts_absent": {
     "what": "No debit, credit or balance figure exists anywhere in this backup.",

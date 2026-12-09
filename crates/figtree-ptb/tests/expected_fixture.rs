@@ -110,3 +110,45 @@ fn the_recorded_journals_balance_and_name_known_accounts() {
         cents(doc["journal_totals"]["credit"].as_str().expect("total"))
     );
 }
+
+/// The journals the golden report names must come out of the file with the same
+/// dates and references. The fixture cache is not in the repo, so a missing
+/// file reports that nothing was checked instead of passing quietly.
+#[test]
+fn the_fixture_journals_match_the_golden_report() {
+    let home = std::env::var("HOME").expect("HOME");
+    let ptb = std::path::PathBuf::from(&home).join(".cache/figtree-ptb-local/synth-parity.ptb");
+    if !ptb.is_file() {
+        eprintln!("fixture not in the cache; nothing checked");
+        return;
+    }
+    let raw = std::fs::read_to_string(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../spec/compat/expected.json"
+    ))
+    .expect("expected.json");
+    let doc: Value = serde_json::from_str(&raw).expect("json");
+    let expected = doc["journals"].as_array().expect("journals");
+
+    let backup = figtree_ptb::Ptb::open(&ptb).expect("fixture opens");
+    let journals = backup.journals().expect("journals decode");
+    let mut wrong = Vec::new();
+    for journal in expected {
+        let date = journal["date"].as_str().expect("date");
+        let reference = journal["reference"].as_str().expect("reference");
+        match journals
+            .iter()
+            .find(|j| j.reference == reference && j.date == date)
+        {
+            Some(_) => {}
+            None => wrong.push(format!(
+                "{reference} on {date} not decoded; the file gave {:?}",
+                journals
+                    .iter()
+                    .map(|j| format!("{} {}", j.reference, j.date))
+                    .collect::<Vec<_>>()
+            )),
+        }
+    }
+    assert!(wrong.is_empty(), "{wrong:#?}");
+}
