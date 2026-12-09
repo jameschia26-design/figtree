@@ -9,6 +9,8 @@ fn synthetic_dat(page_size: usize) -> Vec<u8> {
     file[42] = (page_size & 0xff) as u8;
     file[43] = (page_size >> 8) as u8;
     let base = page_size;
+    // A record data page: the kind word at offset 4 is what marks one.
+    file[base + 4..base + 6].copy_from_slice(&0x0056u16.to_le_bytes());
     let table_at = base + page_size - 2;
     file[table_at] = 16;
     file[table_at + 1] = 0;
