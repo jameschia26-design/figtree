@@ -107,5 +107,12 @@
       "register the reference so a fresh backup can be taken",
       "narrow Target 1 to chart, journals and text, with the money side declared unproven"
     ]
+  },
+  "phase_status": {
+    "C0": "done in the VM: expected.json holds the trial balance and the three journals, plus the fixture extract and its chart export.",
+    "C1": "chart 53/53 accounts matching the export; journal headers (date, reference) and row descriptions matching the golden report; parties by name. Per-line account and amount: not in the file.",
+    "C2": "chart writes into a new company in one transaction with audit rows, or nothing; a journal without money refuses the import. Parties and journals wait on evidence for their terms and their lines.",
+    "C3": "tools/parity/compat.py diffs two exports in cents and passes its own self-check; neither application can export amounts for this fixture because the file holds none.",
+    "C4": "not started: needs a real backup whose amounts decode, and the reference is out of launches."
   }
 }
