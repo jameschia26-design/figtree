@@ -185,5 +185,10 @@
   },
   "stated_gap": "the sheet's two sides are 9350.00 against 9250.00. The 100.00 difference is exactly the rows whose other side is an invoice, a bill or a receipt the decoder does not read yet: 1100.00 of one-sided debits against 1000.00 of one-sided credits. It is reported, never filled in.",
   "harness_check": "compat.py reads a backup sheet with 0 differences against itself, and reports a one-cent change in a copy."
+ },
+ "restore_behaviour": {
+  "decision": "company_from_backup writes the chart and every journal the decoder proves, and refuses the whole restore when a document's figure is not decoded, when a journal does not balance, or when a row names an account the chart does not list. Nothing is handed back on refusal.",
+  "why": "an invoice, a bill or a receipt whose total this build cannot read would otherwise restore as an entry with no money in it, which is a wrong company rather than a smaller one.",
+  "next": "decode the subledger totals. Searched the fixture for 1000.00 / 1250.00 / 500.00 as ASCII, packed BCD, u32 cents and f32/f64 without finding the invoice or bill figure; the receipt is the only document whose total is plain ASCII, in JRNLHDR entry 0x0074. The proven way forward is the same probe that settled the ledger amounts: post one more document in the reference with a distinctive figure, take a backup, diff every member against the previous one."
  }
 }

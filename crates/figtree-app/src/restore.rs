@@ -348,11 +348,176 @@ pub fn company_from_backup(
     let written = db
         .import_chart(&rows)
         .map_err(|e| WizardError::Unreadable(e.to_string()))?;
+    for entry in journal_entries(
+        &backup
+            .journals()
+            .map_err(|e| WizardError::Unreadable(e.to_string()))?,
+    )? {
+        db.save_journal(&entry)
+            .map_err(|e| WizardError::Unreadable(e.to_string()))?;
+    }
     Ok((db, written))
+}
+
+/// Journal entries as the file states them, or a refusal naming the document
+/// that stops the restore.
+///
+/// A document whose figure is not decoded (an invoice, a bill, a receipt) would
+/// otherwise restore as an entry with no money in it, so it refuses instead; and
+/// an entry whose two sides do not meet, or whose row names an account the chart
+/// does not list, is a decode that disagrees with itself and is refused too.
+fn journal_entries(
+    journals: &[figtree_ptb::BackupJournal],
+) -> Result<Vec<figtree_core::journal::JournalEntry>, WizardError> {
+    use figtree_core::journal::{JournalEntry, JournalRow};
+    use figtree_core::money::Cents;
+    let mut entries = Vec::new();
+    for journal in journals {
+        if journal.rows.is_empty() {
+            if journal.lines.is_empty() {
+                continue;
+            }
+            return Err(WizardError::Unreadable(format!(
+                "the backup holds document {} whose figures this build cannot read yet, \
+                 so nothing was written; restore it in the reference product or wait for a \
+                 reader that knows them",
+                journal.reference
+            )));
+        }
+        let (debit, credit) = journal.totals();
+        if debit != credit {
+            return Err(WizardError::Unreadable(format!(
+                "journal {} does not balance: {}.{:02} against {}.{:02}",
+                journal.reference,
+                debit / 100,
+                debit % 100,
+                credit / 100,
+                credit % 100
+            )));
+        }
+        let date = figtree_core::arap::Date::parse(&journal.date).map_err(|_| {
+            WizardError::Unreadable(format!("journal {} has no usable date", journal.reference))
+        })?;
+        let mut rows = Vec::with_capacity(journal.rows.len());
+        for row in &journal.rows {
+            let Some(account) = row.account.as_ref() else {
+                return Err(WizardError::Unreadable(format!(
+                    "a row of journal {} names an account this build cannot place (id {})",
+                    journal.reference, row.account_id
+                )));
+            };
+            let amount = Cents::from_cents(row.cents);
+            rows.push(if row.credit {
+                JournalRow::credit(account, &row.description, amount)
+            } else {
+                JournalRow::debit(account, &row.description, amount)
+            });
+        }
+        entries.push(JournalEntry {
+            id: uuid::Uuid::new_v4(),
+            date: journal.date.clone(),
+            period: figtree_core::period::Period::new(date.year, date.month),
+            reference: journal.reference.clone(),
+            description: String::new(),
+            reversing: false,
+            rows,
+            posted: true,
+        });
+    }
+    Ok(entries)
 }
 
 #[cfg(test)]
 mod tests {
+    fn row(account: Option<&str>, cents: i64, credit: bool) -> figtree_ptb::BackupRow {
+        figtree_ptb::BackupRow {
+            transaction: 1,
+            account_id: 3,
+            account: account.map(str::to_string),
+            cents,
+            credit,
+            description: "synthetic".into(),
+        }
+    }
+
+    fn journal(reference: &str, rows: Vec<figtree_ptb::BackupRow>) -> figtree_ptb::BackupJournal {
+        figtree_ptb::BackupJournal {
+            date: "2026-12-10".into(),
+            reference: reference.into(),
+            lines: vec!["synthetic".into()],
+            rows,
+        }
+    }
+
+    #[test]
+    fn a_decoded_journal_becomes_an_entry_with_its_accounts() {
+        let entries = super::journal_entries(&[journal(
+            "GJ1",
+            vec![
+                row(Some("1010"), 50_000, false),
+                row(Some("3920"), 50_000, true),
+            ],
+        )])
+        .expect("a decoded journal restores");
+        assert_eq!(entries.len(), 1);
+        let entry = &entries[0];
+        assert_eq!(entry.reference, "GJ1");
+        assert_eq!(entry.period, figtree_core::period::Period::new(2026, 12));
+        assert_eq!(entry.rows[0].account, "1010");
+        assert_eq!(entry.rows[0].debit.cents(), 50_000);
+        assert_eq!(entry.rows[1].credit.cents(), 50_000);
+        assert_eq!(entry.out_of_balance().cents(), 0);
+    }
+
+    #[test]
+    fn a_document_whose_figure_is_not_decoded_refuses_the_whole_restore() {
+        let undecoded = figtree_ptb::BackupJournal {
+            date: "2026-12-06".into(),
+            reference: "INV-1".into(),
+            lines: vec!["synthetic".into()],
+            rows: Vec::new(),
+        };
+        let error = super::journal_entries(&[
+            journal(
+                "GJ1",
+                vec![
+                    row(Some("1010"), 50_000, false),
+                    row(Some("3920"), 50_000, true),
+                ],
+            ),
+            undecoded,
+        ])
+        .expect_err("an undecoded document must stop the restore");
+        assert!(error.to_string().contains("INV-1"), "{error}");
+        assert!(
+            error.to_string().contains("nothing"),
+            "the refusal says nothing was written: {error}"
+        );
+    }
+
+    #[test]
+    fn a_journal_that_does_not_balance_is_refused_by_name() {
+        let error = super::journal_entries(&[journal(
+            "GJ9",
+            vec![
+                row(Some("1010"), 50_000, false),
+                row(Some("3920"), 40_000, true),
+            ],
+        )])
+        .expect_err("an unbalanced journal must be refused");
+        assert!(error.to_string().contains("GJ9"), "{error}");
+    }
+
+    #[test]
+    fn a_row_whose_account_is_unknown_is_refused_rather_than_dropped() {
+        let error = super::journal_entries(&[journal(
+            "GJ1",
+            vec![row(None, 50_000, false), row(Some("3920"), 50_000, true)],
+        )])
+        .expect_err("an unattached row must be refused");
+        assert!(error.to_string().contains("id 3"), "{error}");
+    }
+
     #[test]
     fn cancelling_on_the_confirmation_step_asks_first() {
         let mut wizard = super::RestoreWizard::default();
