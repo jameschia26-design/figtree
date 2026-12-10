@@ -43,6 +43,14 @@ pub struct Exchange {
     pub checksums: BTreeMap<String, String>,
 }
 
+/// Cents as decimal text: `-1234.56`. The comparison sheet never carries a
+/// float, so a reader in another language cannot round it differently.
+fn amount(cents: i64) -> String {
+    let sign = if cents < 0 { "-" } else { "" };
+    let cents = cents.abs();
+    format!("{sign}{}.{:02}", cents / 100, cents % 100)
+}
+
 fn checksum<T: Serialize>(value: &T) -> Result<String, StoreError> {
     let json = serde_json::to_string(value).map_err(|e| StoreError::Exchange(e.to_string()))?;
     let mut hasher = std::collections::hash_map::DefaultHasher::new();
@@ -84,6 +92,73 @@ impl Exchange {
             parties,
             checksums,
         })
+    }
+
+    /// The comparison sheet the compatibility harness reads: what each account
+    /// ends up owing or holding, and what each journal line says, with amounts
+    /// as plain decimal text so a program in another language can read them.
+    ///
+    /// Two exports of the same backup must agree here to the cent; the checksums
+    /// above guard the document, this guards the numbers.
+    pub fn comparison(&self) -> serde_json::Value {
+        use serde_json::json;
+        let mut totals: BTreeMap<&str, (i64, i64)> = BTreeMap::new();
+        for account in &self.accounts {
+            totals.insert(account.number.as_str(), (0, 0));
+        }
+        let mut journals = Vec::with_capacity(self.journals.len());
+        for entry in &self.journals {
+            let mut lines = Vec::with_capacity(entry.rows.len());
+            for row in &entry.rows {
+                let (debit, credit) = (row.debit.cents(), row.credit.cents());
+                if let Some(total) = totals.get_mut(row.account.as_str()) {
+                    total.0 += debit;
+                    total.1 += credit;
+                }
+                lines.push(json!({
+                    "account": row.account,
+                    "description": row.description,
+                    "debit": amount(debit),
+                    "credit": amount(credit),
+                }));
+            }
+            journals.push(json!({
+                "date": entry.date,
+                "reference": entry.reference,
+                "description": entry.description,
+                "lines": lines,
+            }));
+        }
+        let accounts: Vec<serde_json::Value> = self
+            .accounts
+            .iter()
+            .map(|account| {
+                let (debit, credit) = totals[account.number.as_str()];
+                json!({
+                    "number": account.number,
+                    "description": account.description,
+                    "type": account.kind.label(),
+                    "normal_balance": if account.kind.is_credit_balance() { "credit" } else { "debit" },
+                    "debit": amount(debit),
+                    "credit": amount(credit),
+                })
+            })
+            .collect();
+        json!({
+            "format": self.format,
+            "company": self.company,
+            "accounts": accounts,
+            "journals": journals,
+            "journal_totals": {
+                "debit": amount(self.journals.iter().map(|e| e.totals().0.cents()).sum()),
+                "credit": amount(self.journals.iter().map(|e| e.totals().1.cents()).sum()),
+            },
+        })
+    }
+
+    pub fn to_comparison_json(&self) -> Result<String, StoreError> {
+        serde_json::to_string_pretty(&self.comparison())
+            .map_err(|e| StoreError::Exchange(e.to_string()))
     }
 
     pub fn to_json(&self) -> Result<String, StoreError> {

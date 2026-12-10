@@ -12,9 +12,11 @@ fn main() -> Result<(), String> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.as_slice() {
         [what, from] if what == "export" => export(from, &format!("{from}.json")),
+        [what, from, to] if what == "compare" => comparison(from, to),
         [what, from, to] if what == "export" => export(from, to),
         [what, from, to] if what == "import" => import(from, to),
         _ => Err("usage: exchange export <company.db> [out.json]\n       \
+             exchange compare <company.db> <out.json>\n       \
              exchange import <in.json> <company.db>"
             .into()),
     }
@@ -26,6 +28,18 @@ fn export(from: &str, to: &str) -> Result<(), String> {
         .map_err(|_| format!("no company in {from}"))?;
     let json = Exchange::read(&db)
         .and_then(|document| document.to_json())
+        .map_err(|e| e.to_string())?;
+    std::fs::write(to, json).map_err(|e| e.to_string())?;
+    println!("wrote {to}");
+    Ok(())
+}
+
+fn comparison(from: &str, to: &str) -> Result<(), String> {
+    let db = CompanyDb::open(from).map_err(|e| e.to_string())?;
+    db.company_name()
+        .map_err(|_| format!("no company in {from}"))?;
+    let json = Exchange::read(&db)
+        .and_then(|document| document.to_comparison_json())
         .map_err(|e| e.to_string())?;
     std::fs::write(to, json).map_err(|e| e.to_string())?;
     println!("wrote {to}");
