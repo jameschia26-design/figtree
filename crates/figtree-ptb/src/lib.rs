@@ -690,6 +690,10 @@ impl Ptb {
             return Ok(Vec::new());
         };
         let mut lines = self.journal_lines();
+        let mut rows: std::collections::HashMap<u32, Vec<BackupRow>> = Default::default();
+        for row in self.journal_rows()? {
+            rows.entry(row.transaction).or_default().push(row);
+        }
         Ok(dat
             .records
             .iter()
@@ -709,10 +713,12 @@ impl Ptb {
                     .map(|b| u16::from_be_bytes([b[0], b[1]]) as u32)
                     .unwrap_or_default();
                 let lines = lines.remove(&trx).unwrap_or_default();
+                let rows = rows.remove(&trx).unwrap_or_default();
                 Some(BackupJournal {
                     date,
                     reference,
                     lines,
+                    rows,
                 })
             })
             .collect())
@@ -773,8 +779,7 @@ fn trim_text(data: &[u8]) -> String {
     String::from_utf8_lossy(&data[..end]).trim_end().to_string()
 }
 
-/// One journal header, as far as the proven entries allow. The header itself
-/// carries no figure; the rows do, and [`Ptb::journal_rows`] reads them.
+/// One journal header with the rows the file holds for it.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct BackupJournal {
     /// The entry date, as `YYYY-MM-DD`.
@@ -782,6 +787,26 @@ pub struct BackupJournal {
     pub reference: String,
     /// Row descriptions in file order.
     pub lines: Vec<String>,
+    /// The same rows with their account and figure, when the file carries them.
+    /// A backup whose rows hold no amount leaves this empty rather than filled
+    /// with zeroes.
+    pub rows: Vec<BackupRow>,
+}
+
+impl BackupJournal {
+    /// Debit and credit totals in cents, from the rows that carry a figure.
+    pub fn totals(&self) -> (i64, i64) {
+        let mut debit = 0;
+        let mut credit = 0;
+        for row in &self.rows {
+            if row.credit {
+                credit += row.cents;
+            } else {
+                debit += row.cents;
+            }
+        }
+        (debit, credit)
+    }
 }
 
 /// One general-ledger journal row with its figure attached.

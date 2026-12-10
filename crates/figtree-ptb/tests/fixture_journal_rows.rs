@@ -82,6 +82,31 @@ fn every_row_names_its_account() {
 }
 
 #[test]
+fn a_journal_header_carries_the_rows_that_balance_it() {
+    let Some(after) = cached("SYNTH6.ptb") else {
+        eprintln!("fixture not in the cache; nothing checked");
+        return;
+    };
+    let backup = Ptb::open(&after).expect("opens");
+    let journals = backup.journals().expect("journals");
+    // The first general journal the company came with: 5000.00 of capital, one
+    // account on each side. A header's own transaction link is only proven for
+    // the general journals, so the check uses one of those.
+    let capital = journals
+        .iter()
+        .find(|j| j.reference == "GJ1")
+        .expect("the fixture's first general journal");
+    assert_eq!(capital.totals(), (500_000, 500_000));
+    let mut accounts: Vec<&str> = capital
+        .rows
+        .iter()
+        .filter_map(|r| r.account.as_deref())
+        .collect();
+    accounts.sort();
+    assert_eq!(accounts, ["1010", "3920"]);
+}
+
+#[test]
 fn the_reference_trial_balance_comes_back_out_of_the_rows() {
     let (Some(before), Some(after)) = (cached("SYNTH4.ptb"), cached("SYNTH5.ptb")) else {
         eprintln!("fixtures not in the cache; nothing checked");
