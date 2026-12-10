@@ -123,15 +123,47 @@
     "C4": "not started: needs a real backup whose amounts decode, and the reference is out of launches."
   },
   "real_backup_check": {
-    "what": "A real backup was opened read-only to check the reader against real data.",
+    "_what": "read-only pass over the real backup on 2026-12-10; counts only, no figures leave the file",
+    "file": "backup.ptb",
     "members": 527,
-    "tables_with_records": 17,
-    "records": 2367,
-    "hash_before": "d9943495e0e9f468…",
-    "hash_after_same": true,
-    "verdict": "refused: the journals carry no debit or credit",
-    "why_that_is_not_a_money_claim": "the amount detector only recognises the plain decimal text the fixture proves. A real company certainly has money, so this refusal means the binary amount encoding is still undecoded, not that the company is empty. It is recorded here so the refusal is never read as 'no money in the real file'.",
-    "note": "no value, name or figure from that file is printed, stored or committed; only counts and the hash of the file itself."
+    "dat_members": 77,
+    "chart": {
+      "page_size": 4096,
+      "records": 524,
+      "unique_keys": 249,
+      "index_entries": 148,
+      "index_ids": "1..149",
+      "numbers_the_index_lists_twice": 6
+    },
+    "journal_headers": {
+      "page_size": 8192,
+      "records": 5013,
+      "unique_keys": 4381,
+      "principal_key_lengths": [
+        44,
+        69,
+        65,
+        48
+      ]
+    },
+    "journal_rows": {
+      "page_size": 4096,
+      "records": 23300,
+      "unique_keys": 23183,
+      "key_lengths": {
+        "9": 18354,
+        "6": 4702,
+        "5": 229
+      }
+    },
+    "rows": {
+      "figure_read": 7218,
+      "figure_entry_absent": 10299,
+      "single_byte_figure": 837
+    },
+    "what_the_reader_does_now": "7,566 rows come back with a figure and, after the id-to-number map fix, every one of them names its account. The rest of the rows hold no 0x0010 entry at all, so nothing is read from them and nothing is invented.",
+    "why_it_does_not_balance": "those 10,299 rows carry no figure entry, so the sheet is one-sided on a file this size; the import refuses it. The 6-byte rows are left out on purpose: no reference observation yet says what the extra byte is.",
+    "arbiter": "none yet. The real company may not be opened in the VM, so there is no printed trial balance to check these rows against; the synthetic fixture is the only file with one."
   },
   "amount_encoding": {
     "entry": {

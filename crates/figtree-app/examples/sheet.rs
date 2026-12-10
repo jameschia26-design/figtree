@@ -14,7 +14,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .ok_or("usage: sheet <backup.ptb> [--rows]")?;
     if std::env::args().any(|a| a == "--rows") {
         let backup = figtree_ptb::Ptb::open(std::path::Path::new(&path))?;
-        for row in backup.journal_rows()? {
+        let rows = backup.journal_rows()?;
+        println!(
+            "rows {} without an account {}",
+            rows.len(),
+            rows.iter().filter(|r| r.account.is_none()).count()
+        );
+        let chart = backup.table("CHART.DAT")?;
+        println!("chart ids {}", chart.account_ids().len());
+        for row in rows {
             println!(
                 "trx {:>4} id {:>3} {:>6} {:>10}.{:02} {}",
                 row.transaction,

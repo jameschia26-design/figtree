@@ -151,6 +151,46 @@ impl Dat<'_> {
     /// Entries that do not read as a number and an id are left out rather than
     /// guessed at; a caller that finds an account missing keeps its rows
     /// unattached.
+    /// Account number by id, the inverse of [`Dat::account_ids`] and kept by
+    /// id rather than by number.
+    ///
+    /// The index can list the same number twice — a real company's chart does,
+    /// six times — and building the map the other way round silently drops one
+    /// of the two ids, which costs every row that names it its account.
+    pub fn account_numbers(&self) -> std::collections::BTreeMap<u16, String> {
+        let mut numbers = std::collections::BTreeMap::new();
+        let pages = self.raw.len() / self.page_size;
+        for page in 0..pages {
+            let base = page * self.page_size;
+            let kind = u16::from_le_bytes([self.raw[base + 4], self.raw[base + 5]]);
+            if kind != CHART_NUMBER_INDEX {
+                continue;
+            }
+            let mut at = base + INDEX_HEADER_LEN;
+            while at + INDEX_ENTRY_LEN <= base + self.page_size {
+                let key = &self.raw[at..at + 4];
+                if !key.iter().all(u8::is_ascii_digit) {
+                    break;
+                }
+                let word = u32::from_le_bytes([
+                    self.raw[at + INDEX_ID_AT],
+                    self.raw[at + INDEX_ID_AT + 1],
+                    self.raw[at + INDEX_ID_AT + 2],
+                    self.raw[at + INDEX_ID_AT + 3],
+                ]);
+                let Some(id) = word.checked_sub(INDEX_ID_BIAS) else {
+                    break;
+                };
+                if !(1..=0x1ff).contains(&id) {
+                    break;
+                }
+                numbers.insert(id as u16, String::from_utf8_lossy(key).to_string());
+                at += INDEX_ENTRY_LEN;
+            }
+        }
+        numbers
+    }
+
     pub fn account_ids(&self) -> std::collections::BTreeMap<String, u16> {
         let mut ids = std::collections::BTreeMap::new();
         let pages = self.raw.len() / self.page_size;
@@ -558,9 +598,9 @@ impl Ptb {
             .table("CHART.DAT")
             .map(|chart| {
                 chart
-                    .account_ids()
+                    .account_numbers()
                     .into_iter()
-                    .filter_map(|(number, id)| u8::try_from(id).ok().map(|id| (id, number)))
+                    .filter_map(|(id, number)| u8::try_from(id).ok().map(|id| (id, number)))
                     .collect()
             })
             .unwrap_or_default();
@@ -1365,6 +1405,20 @@ mod tests {
         assert_eq!(ids.get("1010"), Some(&1));
         assert_eq!(ids.get("1100"), Some(&3));
         assert_eq!(ids.get("3920"), Some(&51));
+    }
+
+    #[test]
+    fn a_number_the_index_lists_twice_keeps_both_ids() {
+        // A real company's chart repeats six numbers in its index. Building the
+        // number-to-id map collapses them and costs every row on the id it
+        // dropped its account; the id-to-number map keeps both.
+        let dat = chart_index(&[("1010", 1), ("1010", 2), ("1100", 3)]);
+        let table = Dat::parse("CHART.DAT", &dat).expect("parses");
+        assert_eq!(table.account_ids().len(), 2);
+        let numbers = table.account_numbers();
+        assert_eq!(numbers.get(&1).map(String::as_str), Some("1010"));
+        assert_eq!(numbers.get(&2).map(String::as_str), Some("1010"));
+        assert_eq!(numbers.get(&3).map(String::as_str), Some("1100"));
     }
 
     #[test]
