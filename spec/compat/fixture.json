@@ -53,7 +53,8 @@
    "duplicates_dropped": 30,
    "lines_decoded": true
   },
-  "account_id": "SOLVED. CHART.DAT keeps a number-keyed index page (page type 0x8000) whose entries are 24 bytes from offset 0x12: four ASCII digits of the account number, twelve bytes of page business, then a u32 reading 0x6ff + the account's id, then four 0xff bytes. The id is the first byte of a ledger row's key. Six pairs check out against journals the reference itself posted: 1010=1, 1100=3, 1500=7, 4000=21, 5000=27, 3920=51. The last was forced by posting a fresh 123.45 journal to 3920 against 4000 and reading the row back out of SYNTH6. A row is attached only when the chart lists its id; anything else stays unattached."
+  "account_id": "SOLVED. CHART.DAT keeps a number-keyed index page (page type 0x8000) whose entries are 24 bytes from offset 0x12: four ASCII digits of the account number, twelve bytes of page business, then a u32 reading 0x6ff + the account's id, then four 0xff bytes. The id is the first byte of a ledger row's key. Six pairs check out against journals the reference itself posted: 1010=1, 1100=3, 1500=7, 4000=21, 5000=27, 3920=51. The last was forced by posting a fresh 123.45 journal to 3920 against 4000 and reading the row back out of SYNTH6. A row is attached only when the chart lists its id; anything else stays unattached.",
+  "subledger_amounts": "entry 0x0010 on a five-byte row is the same packed BCD as on a nine-byte row, once the entry is longer than one byte; a single-byte value there is a code."
  },
  "layout": {
   "_source": "derived by hexdump against this fixture's own values, see crates/figtree-ptb",
@@ -190,5 +191,27 @@
   "decision": "company_from_backup writes the chart and every journal the decoder proves, and refuses the whole restore when a document's figure is not decoded, when a journal does not balance, or when a row names an account the chart does not list. Nothing is handed back on refusal.",
   "why": "an invoice, a bill or a receipt whose total this build cannot read would otherwise restore as an entry with no money in it, which is a wrong company rather than a smaller one.",
   "next": "decode the subledger totals. Searched the fixture for 1000.00 / 1250.00 / 500.00 as ASCII, packed BCD, u32 cents and f32/f64 without finding the invoice or bill figure; the receipt is the only document whose total is plain ASCII, in JRNLHDR entry 0x0074. The proven way forward is the same probe that settled the ledger amounts: post one more document in the reference with a distinctive figure, take a backup, diff every member against the previous one."
+ },
+ "ptb4": {
+  "file": "SYNTH7.ptb",
+  "bytes": 1409368,
+  "sha256": "83681f405d68191be48ff1bf7e2c2de5cf080cfaa21c594eff59fab614acf2f3",
+  "probe": "posted a purchase (bill) for vendor SYN-V1 dated 12/10/26, invoice number PROBE777, amount 777.77 to GL account 5000, counter account 2000",
+  "members_changed_vs_SYNTH6": [
+   "AUDITTR.DAT",
+   "CHART.DAT",
+   "COMPANY.DAT",
+   "Details.ini",
+   "EVENTLOG.DAT",
+   "GENERAL.DAT",
+   "JRNLHDR.DAT",
+   "JRNLROW.DAT",
+   "SYSPREF.DAT",
+   "TEMPLATE.DAT",
+   "VENDOR.DAT",
+   "_default_user_.cac"
+  ],
+  "finding": "a subledger row carries its amount exactly as a general-ledger row does: JRNLROW entry 0x0010, packed BCD, twelve digits, scale 10^8, with 0x0f debit / 0x0d credit. The new five-byte row read 07 77 77 00 00 00 0d on account byte 9 (2000) and its nine-byte twin 07 77 77 00 00 00 0f on account byte 27 (5000). The bill header carried the same figure in its own 0x0010 entry.",
+  "still_open": "the fixture's older invoice and receipt rows hold a single-byte code (01, 05, 10) where the amount would sit, so their figures are still unread and the comparison sheet keeps a 100.00 difference: two general-ledger rows whose counter-legs are those documents. A short-entry subledger row is therefore still refused rather than read as a small amount."
  }
 }
