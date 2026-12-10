@@ -687,6 +687,20 @@ impl CompanyDb {
         Ok(out)
     }
 
+    /// One audit row, for something worth recording that is not a write of its
+    /// own — a restored document the file carried no ledger line for.
+    pub fn record_note(
+        &mut self,
+        action: &str,
+        subject: &str,
+        detail: &str,
+    ) -> Result<(), StoreError> {
+        let tx = self.conn.transaction()?;
+        audit(&tx, action, subject, detail)?;
+        tx.commit()?;
+        Ok(())
+    }
+
     /// Every audit row, oldest first. `at` is SQLite's `datetime('now')` text.
     pub fn audit_rows(&self) -> Result<Vec<AuditRow>, StoreError> {
         let mut stmt = self

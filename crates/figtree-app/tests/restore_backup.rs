@@ -145,21 +145,65 @@ fn cached(name: &str) -> Option<std::path::PathBuf> {
 }
 
 #[test]
-fn the_fixture_restore_stops_at_the_document_with_no_ledger_rows() {
+fn the_fixture_restores_and_reconciles_to_the_printed_balances() {
     let Some(path) = cached("SYNTH8.ptb") else {
         eprintln!("fixture not in the cache; nothing checked");
         return;
     };
     let periods =
         figtree_core::period::PeriodSettings::new(1, figtree_core::period::Period::new(2026, 12));
-    // Fourteen of the fixture's fifteen journals pair with their rows and
-    // balance; the receipt RCPT-1 states "1000.00" and has no row at all, so
-    // its money is nowhere in the file. Restoring it as nothing would be a
-    // wrong company rather than a smaller one, so the whole file is refused
-    // and the refusal names the document.
-    let refusal = match figtree_app::restore::company_from_backup(&path, "Restored", &periods) {
-        Ok(_) => panic!("a document with no ledger rows must not be imported"),
-        Err(e) => e.to_string(),
+    let (db, written) = figtree_app::restore::company_from_backup(&path, "Restored", &periods)
+        .expect("every journal that has ledger lines restores");
+    assert_eq!(written, 53, "the whole chart is written");
+
+    // Fourteen of the fifteen headers carry rows; the receipt RCPT-1 states a
+    // figure in text and has no ledger line at all, so it is left out and the
+    // audit trail says which document that was.
+    let journals = db.journals().expect("journals");
+    assert_eq!(journals.len(), 13, "one entry per header that has rows");
+    for entry in &journals {
+        let (debit, credit) = entry.totals();
+        assert_eq!(debit, credit, "{} does not balance", entry.reference);
+    }
+    let notes = db
+        .audit_rows()
+        .expect("audit")
+        .iter()
+        .map(|row| format!("{} {} {}", row.action, row.subject, row.detail))
+        .collect::<Vec<String>>();
+    assert!(
+        notes.iter().any(|note| note.contains("RCPT-1")),
+        "the skipped document is named in the trail: {notes:?}"
+    );
+
+    // And the restored company's own figures meet the ones the reference
+    // printed, account for account.
+    let mut net: std::collections::BTreeMap<String, i64> = Default::default();
+    for entry in &journals {
+        for row in &entry.rows {
+            let signed = row.debit.cents() - row.credit.cents();
+            *net.entry(row.account.clone()).or_default() += signed;
+        }
+    }
+    let expected =
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../spec/compat/expected.json");
+    let raw = std::fs::read_to_string(expected).expect("expected.json");
+    let doc: serde_json::Value = serde_json::from_str(&raw).expect("json");
+    let cents = |text: &str| -> i64 {
+        let (whole, frac) = text.split_once('.').expect("decimal");
+        let frac: i64 = frac[..2].parse().expect("cents");
+        let sign = if whole.starts_with('-') { -1 } else { 1 };
+        let whole: i64 = whole.trim_start_matches('-').parse().expect("whole");
+        sign * (whole * 100 + frac)
     };
-    assert!(refusal.contains("RCPT-1"), "{refusal}");
+    for account in doc["accounts"].as_array().expect("accounts") {
+        let number = account["number"].as_str().expect("number");
+        let printed = cents(account["debit"].as_str().expect("debit"))
+            - cents(account["credit"].as_str().expect("credit"));
+        assert_eq!(
+            net.get(number).copied().unwrap_or(0),
+            printed,
+            "account {number} after restore"
+        );
+    }
 }

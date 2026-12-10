@@ -31,6 +31,9 @@ pub enum PtbError {
     /// A document names transactions but carries no figure for them, so an
     /// import would have to invent the money it moved.
     MissingAmounts(String),
+    /// No journal in the file carries a figure at all: the money is absent by
+    /// construction, so there is nothing faithful to import.
+    NoFigures,
     /// The chart yielded no account, so the file cannot become a company.
     EmptyChart,
 }
@@ -47,6 +50,11 @@ impl fmt::Display for PtbError {
             Self::MissingAmounts(reference) => write!(
                 f,
                 "document {reference} carries no debit or credit in this file, \
+                 so the file cannot be imported"
+            ),
+            Self::NoFigures => write!(
+                f,
+                "the journals name transactions but not one of them carries a figure, \
                  so the file cannot be imported"
             ),
             Self::EmptyChart => write!(f, "the chart holds no account that could be read"),
@@ -546,6 +554,25 @@ impl Ptb {
     ///
     /// Only records whose number field looks like a chart account and whose
     /// description is printable text are returned; the rest are left alone.
+    /// Transactions that own at least one row record carrying an amount entry,
+    /// whether or not this build could read that amount.
+    fn transactions_with_a_figure(&self) -> std::collections::HashSet<u32> {
+        let mut set = std::collections::HashSet::new();
+        let Ok(dat) = self.table("JRNLROW.DAT") else {
+            return set;
+        };
+        for record in &dat.records {
+            let Some(trx) = record.key.get(1..5) else {
+                continue;
+            };
+            if record.field(ROW_AMOUNT_ENTRY).is_none() {
+                continue;
+            }
+            set.insert(u32::from_be_bytes([trx[0], trx[1], trx[2], trx[3]]));
+        }
+        set
+    }
+
     /// The first document that names lines but no row carrying a figure, if
     /// there is one. Such a document cannot be restored without inventing the
     /// money it moved, so the whole file is refused and this names the culprit.
@@ -553,7 +580,7 @@ impl Ptb {
         let journals = self.journals().ok()?;
         journals
             .iter()
-            .find(|j| !j.lines.is_empty() && j.rows.is_empty())
+            .find(|j| !j.lines.is_empty() && j.rows.is_empty() && !j.figure_absent)
             .map(|j| j.reference.clone())
     }
 
@@ -570,6 +597,12 @@ impl Ptb {
         let journals = self.journals()?;
         if let Some(reference) = self.document_without_figures() {
             return Err(PtbError::MissingAmounts(reference));
+        }
+        // A document with no ledger line can be left out while the rest of the
+        // file carries figures; a file where none of them does is a backup this
+        // build cannot read at all, and says so.
+        if !journals.is_empty() && journals.iter().all(|j| j.rows.is_empty()) {
+            return Err(PtbError::NoFigures);
         }
         let parties = self.parties()?;
         Ok(BackupCompany {
@@ -734,6 +767,11 @@ impl Ptb {
         for row in self.journal_rows()? {
             rows.entry(row.transaction).or_default().push(row);
         }
+        // A transaction whose row records hold no amount entry at all simply has
+        // no ledger lines in this file — a saved document, not a figure the
+        // reader missed. That is told apart from a row that has a figure the
+        // reader could not read, which must still refuse.
+        let with_figure = self.transactions_with_a_figure();
         Ok(dat
             .records
             .iter()
@@ -745,11 +783,14 @@ impl Ptb {
                 let trx = header_transaction(&r.key).unwrap_or_default();
                 let lines = lines.remove(&trx).unwrap_or_default();
                 let rows = rows.remove(&trx).unwrap_or_default();
+                let figure_absent =
+                    rows.is_empty() && !lines.is_empty() && !with_figure.contains(&trx);
                 Some(BackupJournal {
                     date,
                     reference,
                     lines,
                     rows,
+                    figure_absent,
                 })
             })
             .collect())
@@ -842,6 +883,10 @@ pub struct BackupJournal {
     /// A backup whose rows hold no amount leaves this empty rather than filled
     /// with zeroes.
     pub rows: Vec<BackupRow>,
+    /// True when the transaction has no row record holding any amount at all,
+    /// so the file itself carries no ledger line for it. A saved document looks
+    /// like this; a figure the reader failed on does not.
+    pub figure_absent: bool,
 }
 
 impl BackupJournal {

@@ -174,11 +174,10 @@ fn the_fixture_journals_match_the_golden_report() {
     }
 }
 
-/// This fixture cannot become a company: the journals name three entries whose
-/// money is not in the file, so the import must refuse instead of opening a
-/// company full of zeroes.
+/// The older fixture used to be refused because its money could not be read.
+/// It can now, so it is a readable company and its entries must balance.
 #[test]
-fn the_fixture_is_refused_because_its_journals_carry_no_money() {
+fn the_older_fixture_reads_and_balances() {
     let home = std::env::var("HOME").expect("HOME");
     let ptb = std::path::PathBuf::from(&home).join(".cache/figtree-ptb-local/synth-parity.ptb");
     if !ptb.is_file() {
@@ -186,41 +185,100 @@ fn the_fixture_is_refused_because_its_journals_carry_no_money() {
         return;
     }
     let backup = figtree_ptb::Ptb::open(&ptb).expect("fixture opens");
-    match backup.read_company() {
-        Err(figtree_ptb::PtbError::MissingAmounts(_)) => {}
-        other => panic!("expected a refusal, got {other:?}"),
+    let company = backup.read_company().expect("every entry carries a figure");
+    assert!(!company.journals.is_empty(), "the file holds journals");
+    for journal in &company.journals {
+        let (debit, credit) = journal.totals();
+        if !journal.rows.is_empty() {
+            assert_eq!(debit, credit, "{} does not balance", journal.reference);
+        }
     }
 }
 
-/// The decoder must land on the printed balances, not merely on a set of
-/// figures that happen to add up.
+/// A file whose every row lacks an amount entry is refused with nothing read:
+/// the money is absent by construction, not a figure this build missed.
 #[test]
-fn the_decoded_rows_reproduce_each_printed_balance() {
-    let path = std::path::PathBuf::from(std::env::var("HOME").expect("HOME"))
-        .join(".cache/figtree-ptb-local/SYNTH8.ptb");
-    if !path.is_file() {
-        eprintln!("fixture not in the cache; nothing checked");
-        return;
-    }
-    let raw = std::fs::read_to_string(concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/../../spec/compat/expected.json"
-    ))
-    .expect("expected.json");
-    let doc: Value = serde_json::from_str(&raw).expect("json");
+fn a_file_with_no_figure_anywhere_is_refused() {
+    let dir = std::env::temp_dir().join(format!("figtree-ptb-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("NoFigures.ptb");
+    let file = std::fs::File::create(&path).unwrap();
+    let mut zip = zip::ZipWriter::new(file);
+    let options: zip::write::SimpleFileOptions = Default::default();
+    // One chart account, so the file is not refused for an empty chart.
+    zip.start_file("CHART.DAT", options).unwrap();
+    std::io::Write::write_all(
+        &mut zip,
+        &table(&[(
+            vec![b'1', b'0', b'0', b'0'],
+            vec![(0x000e, b"Cash".to_vec())],
+        )]),
+    )
+    .unwrap();
+    // One header naming a journal and one row with no amount entry at all.
+    zip.start_file("JRNLHDR.DAT", options).unwrap();
+    let mut header_key = vec![0u8; 19];
+    header_key[15..19].copy_from_slice(&[0x05, 0x0c, 0xea, 0x07]);
+    header_key.push(0x01);
+    std::io::Write::write_all(
+        &mut zip,
+        &table(&[(header_key, vec![(0x002d, b"\x0fGJ1".to_vec())])]),
+    )
+    .unwrap();
+    zip.start_file("JRNLROW.DAT", options).unwrap();
+    std::io::Write::write_all(
+        &mut zip,
+        &table(&[(
+            vec![0x01, 0x00, 0x00, 0x00, 0x01],
+            vec![(0x000b, b"\x0f\x00\x00Capital".to_vec())],
+        )]),
+    )
+    .unwrap();
+    zip.finish().unwrap();
 
     let backup = figtree_ptb::Ptb::open(&path).expect("opens");
-    let mut net: std::collections::BTreeMap<String, i64> = Default::default();
-    for row in backup.journal_rows().expect("rows") {
-        let account = row.account.expect("every row names its account");
-        let signed = if row.credit { -row.cents } else { row.cents };
-        *net.entry(account).or_default() += signed;
+    match backup.read_company() {
+        Err(figtree_ptb::PtbError::NoFigures) => {}
+        other => panic!("expected a refusal, got {other:?}"),
     }
-    for account in doc["accounts"].as_array().expect("accounts") {
-        let number = account["number"].as_str().expect("number");
-        let printed = cents(account["debit"].as_str().expect("debit"))
-            - cents(account["credit"].as_str().expect("credit"));
-        let decoded = net.get(number).copied().unwrap_or(0);
-        assert_eq!(decoded, printed, "account {number}");
+    std::fs::remove_dir_all(&dir).ok();
+}
+
+/// One record as the file frames it: its key and then its entries.
+type Built = (Vec<u8>, Vec<(u16, Vec<u8>)>);
+
+/// A one-page `.DAT` holding the given records, written the way the reference
+/// frames them: file header page, then a record page with its slot table.
+fn table(records: &[Built]) -> Vec<u8> {
+    let page_size = 512usize;
+    let mut file = vec![0u8; page_size * 2];
+    file[0..2].copy_from_slice(b"FC");
+    file[42] = (page_size & 0xff) as u8;
+    file[43] = (page_size >> 8) as u8;
+    let base = page_size;
+    file[base + 4..base + 6].copy_from_slice(&0x0056u16.to_le_bytes());
+    let table_end = page_size - 2 * records.len();
+    let mut at = base + 16;
+    for (i, (key, fields)) in records.iter().enumerate() {
+        let start = at;
+        file[at..at + 2].copy_from_slice(&(i as u16 + 1).to_le_bytes());
+        file[at + 2..at + 4].copy_from_slice(&0u16.to_le_bytes());
+        file[at + 4..at + 6].copy_from_slice(&0u16.to_le_bytes());
+        file[at + 6..at + 8].copy_from_slice(&(key.len() as u16).to_le_bytes());
+        at += 8;
+        file[at..at + key.len()].copy_from_slice(key);
+        at += key.len();
+        for (tag, value) in fields {
+            file[at..at + 2].copy_from_slice(&tag.to_le_bytes());
+            file[at + 2] = 0;
+            file[at + 3..at + 5].copy_from_slice(&(value.len() as u16).to_le_bytes());
+            at += 5;
+            file[at..at + value.len()].copy_from_slice(value);
+            at += value.len();
+        }
+        let slot = base + table_end + 2 * i;
+        file[slot..slot + 2].copy_from_slice(&((start - base) as u16).to_le_bytes());
     }
+    file[base + 14..base + 16].copy_from_slice(&(records.len() as u16).to_le_bytes());
+    file
 }

@@ -311,6 +311,15 @@ pub fn backup_comparison(path: &std::path::Path) -> Result<serde_json::Value, Wi
         "journals": entries,
         "journal_totals": { "debit": amount(debit), "credit": amount(credit) },
         "rows_without_account": rows.iter().filter(|r| r.account.is_none()).count(),
+        "documents_without_ledger_lines": backup
+            .journals()
+            .map(|all| {
+                all.iter()
+                    .filter(|j| j.figure_absent && !j.lines.is_empty())
+                    .map(|j| j.reference.clone())
+                    .collect::<Vec<String>>()
+            })
+            .unwrap_or_default(),
     }))
 }
 
@@ -348,11 +357,25 @@ pub fn company_from_backup(
     let written = db
         .import_chart(&rows)
         .map_err(|e| WizardError::Unreadable(e.to_string()))?;
-    for entry in journal_entries(
-        &backup
-            .journals()
-            .map_err(|e| WizardError::Unreadable(e.to_string()))?,
-    )? {
+    let journals = backup
+        .journals()
+        .map_err(|e| WizardError::Unreadable(e.to_string()))?;
+    for journal in &journals {
+        if journal.rows.is_empty() && journal.figure_absent && !journal.lines.is_empty() {
+            // Nothing is written for it, but the file did hold the document, so
+            // the trail says so rather than leaving it to be discovered later.
+            db.record_note(
+                "skip",
+                "document",
+                &format!(
+                    "{} dated {} carries no ledger line in the backup, so no entry was made",
+                    journal.reference, journal.date
+                ),
+            )
+            .map_err(|e| WizardError::Unreadable(e.to_string()))?;
+        }
+    }
+    for entry in journal_entries(&journals)? {
         db.save_journal(&entry)
             .map_err(|e| WizardError::Unreadable(e.to_string()))?;
     }
@@ -374,7 +397,10 @@ fn journal_entries(
     let mut entries = Vec::new();
     for journal in journals {
         if journal.rows.is_empty() {
-            if journal.lines.is_empty() {
+            // A document with no row record holding an amount has no ledger
+            // line in this file at all — the reference prints no balance for it
+            // either — so it is left out and the caller records that it was.
+            if journal.lines.is_empty() || journal.figure_absent {
                 continue;
             }
             return Err(WizardError::Unreadable(format!(
@@ -446,6 +472,7 @@ mod tests {
             reference: reference.into(),
             lines: vec!["synthetic".into()],
             rows,
+            figure_absent: false,
         }
     }
 
@@ -476,6 +503,7 @@ mod tests {
             reference: "INV-1".into(),
             lines: vec!["synthetic".into()],
             rows: Vec::new(),
+            figure_absent: false,
         };
         let error = super::journal_entries(&[
             journal(
