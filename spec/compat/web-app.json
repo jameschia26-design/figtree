@@ -36,7 +36,9 @@
     "balances": "53 of 53 equal to the cent against the sheet this build writes",
     "journal_entries": 13,
     "balancing": "every transaction sums to zero, which their importer enforces",
-    "still_diverging": "account types and party names, for the reasons above"
+    "still_diverging": "account types and party names, for the reasons above",
+    "command": "this build: ./target/debug/exchange csv <restored.db> /tmp/compat-csv ; theirs: python3 seed_import.py COPY.ptb --out seed.json --balances-csv 'Chart of Accounts.csv' --journal-csv 'General Journal.csv' ; then python3 tools/parity/compat.py <our sheet> <their seed.json> -- the harness converts a seed to the sheet shape, and compares net where a side carries one figure per account instead of two",
+    "result": "0 differences: 53 accounts, 13 journals, both totals 17380.95"
   },
   "conclusion": "Target 1 is met for the chart, and for journals and balances only through the exchange CSVs, because the web app cannot read a journal out of a .ptb at all. The type and party-name differences are in their reader, not in the file: the same bytes give one answer here and a coarser one there."
 }

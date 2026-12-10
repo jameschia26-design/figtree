@@ -10,8 +10,9 @@
 //! - money is decimal text (`-1234.56`), never a float;
 //! - a journal amount is signed, debit positive and credit negative, so a
 //!   transaction that balances sums to zero;
-//! - `Transaction Number` is the entry's position in this export, so two
-//!   entries on one date never merge.
+//! - the entry's own reference is what groups a transaction, because that is the
+//!   only identifier the record carries; two entries sharing a date and a blank
+//!   reference would merge in a reader that groups this way.
 
 use crate::exchange::Exchange;
 use crate::StoreError;
@@ -64,10 +65,8 @@ impl Exchange {
 
     /// One row per distribution: `General Journal.csv`.
     pub fn journal_csv(&self) -> String {
-        let mut out =
-            String::from("Date,Transaction Number,Account ID,Description,Reference,Amount\n");
-        for (number, entry) in self.journals.iter().enumerate() {
-            let number = (number + 1).to_string();
+        let mut out = String::from("Date,Account ID,Description,Reference,Amount\n");
+        for entry in &self.journals {
             for line in &entry.rows {
                 let signed = line.debit.cents() - line.credit.cents();
                 let description = if line.description.is_empty() {
@@ -79,7 +78,6 @@ impl Exchange {
                     &mut out,
                     &[
                         entry.date.clone(),
-                        number.clone(),
                         line.account.clone(),
                         description,
                         entry.reference.clone(),

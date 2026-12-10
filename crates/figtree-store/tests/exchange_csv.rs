@@ -76,33 +76,25 @@ fn the_journal_is_one_row_per_distribution_and_each_transaction_sums_to_zero() {
     let lines: Vec<&str> = text.lines().collect();
     assert_eq!(
         cells(lines[0]),
-        [
-            "Date",
-            "Transaction Number",
-            "Account ID",
-            "Description",
-            "Reference",
-            "Amount"
-        ],
+        ["Date", "Account ID", "Description", "Reference", "Amount"],
         "a reader matches these columns by name, so they must not drift"
     );
     assert_eq!(lines.len(), 5, "two transactions, two distributions each");
 
-    // Two entries share a date, so the transaction number is what keeps them
-    // apart; without it the reader would merge them into one group.
+    // Two entries share a date, so the reference is what keeps them apart.
     let mut groups: std::collections::BTreeMap<&str, i64> = Default::default();
     for line in &lines[1..] {
         let row = cells(line);
-        *groups.entry(row[1]).or_default() += cents_of(row[5]);
+        *groups.entry(row[3]).or_default() += cents_of(row[4]);
     }
     assert_eq!(groups.len(), 2, "one group per transaction");
-    for (number, total) in groups {
-        assert_eq!(total, 0, "transaction {number} must balance");
+    for (reference, total) in groups {
+        assert_eq!(total, 0, "transaction {reference} must balance");
     }
 
     // Debits positive, credits negative: the sign is what tells the sides apart.
-    assert!(lines.iter().any(|l| cells(l)[5] == "4321.09"));
-    assert!(lines.iter().any(|l| cells(l)[5] == "-4321.09"));
+    assert!(lines.iter().any(|l| cells(l)[4] == "4321.09"));
+    assert!(lines.iter().any(|l| cells(l)[4] == "-4321.09"));
 }
 
 #[test]
