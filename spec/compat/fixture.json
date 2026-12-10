@@ -308,7 +308,7 @@
       "any TERMS table: the container has none"
     ],
     "observed_ui": "Maintain Customers > Payment & Credit > Terms and Credit: a dropdown of 'Use default terms' / 'Customize terms for this customer', then radios C.O.D. / Prepaid / Due in number of days / Due on day of next month / Due at end of month, a 'Net due in n days' box, 'Use discounts' with 'Discount in n days' and 'Discount percent', 'Charge finance charges', and a credit limit and status.",
-    "next_probe": "Read the page in CUSTOMER.DAT whose bytes changed (around offset 52,230, page 12 of 4096) and identify the record framing there, or use the reference's own customer export to see the field order.",
+    "next_probe": "Two fresh records are needed, made in one go so every field starts empty: a customer with Net due in 12 and discounts on for 5 days at 1.5 per cent, and one with 30, 10 days, 2 per cent. Three day values and three percentages then separate the two numbers and settle the scale. Record editing traps met while trying this (VM, 2026-12-10): the customer ID and name boxes are insert-mode and ignore ctrl-a and backspace after a click, but 'end' then repeated backspace clears them, a double-click selects one word, and the money and day boxes with a mask cannot be retyped in place at all, so a record whose terms are already set cannot be changed by typing over them. Abandoned mid-probe rather than leaving a half-typed customer behind; no backup was taken, so the last file is still SYNTH9.",
     "terms_block": {
       "where": "the whole record lives in the 0x0044 page at offset 52248 (key 'SYN-C1'); entries follow the record header key as code u16, flags u8, len u16, value",
       "seen_only_after_terms_were_customized": {
