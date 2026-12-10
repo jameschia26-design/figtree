@@ -48,6 +48,40 @@ fn assert_each_two_sided_transaction_balances(path: &std::path::Path) {
 }
 
 #[test]
+fn every_row_names_its_account() {
+    let Some(after) = cached("SYNTH6.ptb") else {
+        eprintln!("fixture not in the cache; nothing checked");
+        return;
+    };
+    let backup = Ptb::open(&after).expect("opens");
+    let rows = backup.journal_rows().expect("rows");
+    let mut pairs: Vec<(u32, String, i64, bool)> = rows
+        .iter()
+        .map(|r| {
+            (
+                r.transaction,
+                r.account.clone().unwrap_or_default(),
+                r.cents,
+                r.credit,
+            )
+        })
+        .collect();
+    pairs.sort();
+    // The two journals this project posted, and the first one the company came
+    // with: 1010 against 3920 for the capital, then 3920 against 4000 for the
+    // probe that settled the amount encoding.
+    assert!(pairs.contains(&(1, "1010".into(), 500_000, false)));
+    assert!(pairs.contains(&(1, "3920".into(), 500_000, true)));
+    assert!(pairs.contains(&(12, "3920".into(), 12_345, false)));
+    assert!(pairs.contains(&(12, "4000".into(), 12_345, true)));
+    // And no row is left without an account in this file.
+    assert!(
+        rows.iter().all(|r| r.account.is_some()),
+        "a row's id was not in the chart's number index"
+    );
+}
+
+#[test]
 fn the_reference_trial_balance_comes_back_out_of_the_rows() {
     let (Some(before), Some(after)) = (cached("SYNTH4.ptb"), cached("SYNTH5.ptb")) else {
         eprintln!("fixtures not in the cache; nothing checked");

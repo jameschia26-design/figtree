@@ -138,6 +138,54 @@ pub struct Record {
     pub truncated: bool,
 }
 
+impl Dat<'_> {
+    /// The account id each account number carries in the ledger rows.
+    ///
+    /// The chart keeps a number-keyed index page whose entries are the four
+    /// digits of the number and then a word that reads as `0x6ff + id`. The
+    /// same file proves the reading: 1010 carries id 1, 1100 id 3, 1500 id 7,
+    /// 4000 id 21, 5000 id 27 and 3920 id 51, and every one of those is the
+    /// byte the posted journal rows carry for that account.
+    ///
+    /// Entries that do not read as a number and an id are left out rather than
+    /// guessed at; a caller that finds an account missing keeps its rows
+    /// unattached.
+    pub fn account_ids(&self) -> std::collections::BTreeMap<String, u16> {
+        let mut ids = std::collections::BTreeMap::new();
+        let pages = self.raw.len() / self.page_size;
+        for page in 0..pages {
+            let base = page * self.page_size;
+            let kind = u16::from_le_bytes([self.raw[base + 4], self.raw[base + 5]]);
+            if kind != CHART_NUMBER_INDEX {
+                continue;
+            }
+            let mut at = base + INDEX_HEADER_LEN;
+            while at + INDEX_ENTRY_LEN <= base + self.page_size {
+                let key = &self.raw[at..at + 4];
+                if !key.iter().all(u8::is_ascii_digit) {
+                    break;
+                }
+                let word = u32::from_le_bytes([
+                    self.raw[at + INDEX_ID_AT],
+                    self.raw[at + INDEX_ID_AT + 1],
+                    self.raw[at + INDEX_ID_AT + 2],
+                    self.raw[at + INDEX_ID_AT + 3],
+                ]);
+                let Some(id) = word.checked_sub(INDEX_ID_BIAS) else {
+                    break;
+                };
+                if !(1..=0x1ff).contains(&id) {
+                    break;
+                }
+                let number = String::from_utf8_lossy(key).to_string();
+                ids.insert(number, id as u16);
+                at += INDEX_ENTRY_LEN;
+            }
+        }
+        ids
+    }
+}
+
 impl Record {
     pub fn field(&self, tag: u16) -> Option<&Field> {
         self.fields.iter().find(|f| f.tag == tag)
@@ -439,6 +487,19 @@ const CHART_NUMBER_TAG: u16 = 2;
 const CHART_DESCRIPTION_ENTRY: u16 = 14;
 const CHART_TYPED_ENTRY: u16 = 12;
 
+/// The chart's number index: a page whose type word says it is keyed by the
+/// account number, so its entries run in number order and each one carries the
+/// id the ledger rows use.
+const CHART_NUMBER_INDEX: u16 = 0x8000;
+/// Where the entries start in an index page, and how far apart they sit.
+const INDEX_HEADER_LEN: usize = 0x12;
+const INDEX_ENTRY_LEN: usize = 24;
+/// The id sits four bytes from the end of the entry's own payload.
+const INDEX_ID_AT: usize = 16;
+/// Every id in the fixture's chart reads as this plus the id: account 1010
+/// carries 0x700 (id 1) and 3920 carries 0x732 (id 51).
+const INDEX_ID_BIAS: u32 = 0x6ff;
+
 impl Ptb {
     /// Accounts in the backup's chart, in record order.
     ///
@@ -493,6 +554,16 @@ impl Ptb {
         let Ok(dat) = self.table("JRNLROW.DAT") else {
             return Ok(Vec::new());
         };
+        let by_id: std::collections::HashMap<u8, String> = self
+            .table("CHART.DAT")
+            .map(|chart| {
+                chart
+                    .account_ids()
+                    .into_iter()
+                    .filter_map(|(number, id)| u8::try_from(id).ok().map(|id| (id, number)))
+                    .collect()
+            })
+            .unwrap_or_default();
         let mut rows: Vec<BackupRow> = Vec::new();
         for record in &dat.records {
             let Some(trx) = record.key.get(1..5) else {
@@ -510,9 +581,11 @@ impl Ptb {
                 .map(trim_text)
                 .filter(|text| looks_like_text(text) && !text.is_empty())
                 .unwrap_or_default();
+            let account_id = record.key[0];
             let row = BackupRow {
                 transaction,
-                account_id: record.key[0],
+                account_id,
+                account: by_id.get(&account_id).cloned(),
                 cents,
                 credit,
                 description,
@@ -716,10 +789,11 @@ pub struct BackupJournal {
 pub struct BackupRow {
     /// The transaction number the row belongs to, big-endian in the key.
     pub transaction: u32,
-    /// The byte that selects the row's account. Which account it names is not
-    /// yet proven, so it is carried as the file states it and attached to
-    /// nothing.
+    /// The byte that selects the row's account, and the account it names when
+    /// the chart's number index holds that id. A row whose id the chart does
+    /// not list keeps `None` and stays unattached rather than guessed.
     pub account_id: u8,
+    pub account: Option<String>,
     /// The amount in cents, always positive; [`Self::credit`] says the side.
     pub cents: i64,
     pub credit: bool,
@@ -1146,5 +1220,52 @@ mod tests {
         );
         let table = Dat::parse("JRNLROW.DAT", &dat).expect("parses");
         assert_eq!(row_amount(&table.records[0]), None);
+    }
+
+    /// One number-keyed index page, built byte for byte the way the fixture
+    /// writes it: the digits, twelve bytes of the page's own business, then the
+    /// word that reads as `0x6ff + id`, then four `ff` bytes.
+    fn chart_index(entries: &[(&str, u16)]) -> Vec<u8> {
+        let page_size = 512;
+        let mut file = vec![0u8; page_size * 2];
+        file[0..2].copy_from_slice(&FILE_MAGIC);
+        file[PAGE_SIZE_AT] = (page_size & 0xff) as u8;
+        file[PAGE_SIZE_AT + 1] = (page_size >> 8) as u8;
+        let base = page_size;
+        file[base + PAGE_TYPE_AT..base + PAGE_TYPE_AT + 2]
+            .copy_from_slice(&CHART_NUMBER_INDEX.to_le_bytes());
+        let mut at = base + INDEX_HEADER_LEN;
+        for (number, id) in entries {
+            file[at..at + 4].copy_from_slice(number.as_bytes());
+            let word = INDEX_ID_BIAS + u32::from(*id);
+            file[at + INDEX_ID_AT..at + INDEX_ID_AT + 4].copy_from_slice(&word.to_le_bytes());
+            file[at + INDEX_ENTRY_LEN - 4..at + INDEX_ENTRY_LEN].copy_from_slice(&[0xff; 4]);
+            at += INDEX_ENTRY_LEN;
+        }
+        file
+    }
+
+    #[test]
+    fn the_chart_index_yields_the_id_each_account_carries() {
+        let dat = chart_index(&[("1010", 1), ("1100", 3), ("3920", 51)]);
+        let table = Dat::parse("CHART.DAT", &dat).expect("parses");
+        let ids = table.account_ids();
+        assert_eq!(ids.get("1010"), Some(&1));
+        assert_eq!(ids.get("1100"), Some(&3));
+        assert_eq!(ids.get("3920"), Some(&51));
+    }
+
+    #[test]
+    fn an_index_entry_that_is_not_a_number_and_an_id_is_left_out() {
+        let mut dat = chart_index(&[("1010", 1), ("1100", 3)]);
+        // A word far outside the id range stops the walk instead of inventing
+        // an id for the entry after it.
+        let at = 512 + INDEX_HEADER_LEN + INDEX_ENTRY_LEN + INDEX_ID_AT;
+        dat[at] = 0x00;
+        dat[at + 1] = 0x00;
+        let table = Dat::parse("CHART.DAT", &dat).expect("parses");
+        let ids = table.account_ids();
+        assert_eq!(ids.get("1010"), Some(&1));
+        assert_eq!(ids.get("1100"), None);
     }
 }
