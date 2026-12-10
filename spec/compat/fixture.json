@@ -301,14 +301,34 @@
       "SYSPREF.DAT",
       "_default_user_.cac"
     ],
-    "finding": "CUSTOMER.DAT changed as a file, but its one parsed record (SYN-C1) is byte-identical in every entry. The terms are therefore NOT in the customer's customer-table record, and the change landed on a page the record walker does not read.",
+    "finding": "CUSTOMER.DAT holds SYN-C1 twice: a fixed record on the record page (page 21, one slot), and a second copy inside the file's single variable-length page (page 12, kind 0x0044). Only the page-12 copy carries the terms, so the earlier reading that the terms are absent was wrong: the reader was looking at the record page and dropping the page-12 copy as a duplicate key. The fixed copy is byte-identical in both files.",
     "where_the_terms_are_not": [
       "CUSTOMER.DAT records",
       "ADDRESS.DAT (party master data only)",
       "any TERMS table: the container has none"
     ],
     "observed_ui": "Maintain Customers > Payment & Credit > Terms and Credit: a dropdown of 'Use default terms' / 'Customize terms for this customer', then radios C.O.D. / Prepaid / Due in number of days / Due on day of next month / Due at end of month, a 'Net due in n days' box, 'Use discounts' with 'Discount in n days' and 'Discount percent', 'Charge finance charges', and a credit limit and status.",
-    "next_probe": "Read the page in CUSTOMER.DAT whose bytes changed (around offset 52,230, page 12 of 4096) and identify the record framing there, or use the reference's own customer export to see the field order."
+    "next_probe": "Read the page in CUSTOMER.DAT whose bytes changed (around offset 52,230, page 12 of 4096) and identify the record framing there, or use the reference's own customer export to see the field order.",
+    "terms_block": {
+      "where": "the whole record lives in the 0x0044 page at offset 52248 (key 'SYN-C1'); entries follow the record header key as code u16, flags u8, len u16, value",
+      "seen_only_after_terms_were_customized": {
+        "0x0007": "l1 01, followed by a zero-length 0x0007",
+        "0x0009": "l5, value 030000000f",
+        "0x000b": "l7, value 0f00000000c201 (a second 0x000b entry appears; the plain ones hold 0f)"
+      },
+      "replaced_on_the_same_record": {
+        "0x0013": "l1 0f, present with the default terms and gone after",
+        "0x0005": "l4 0f000001, present with the default terms and gone after"
+      },
+      "numbers": "the reference re-displays this same file (capture /tmp/v8.png, saved SYNTH9) as 'Due in number of days, Net due in 45 days, Use discounts unchecked, Discount in 0 days, Discount percent 0.03, Credit limit 2,500.00, Notify over limit', so 3 pairs with 0.03 and 450 pairs with 45",
+      "unproven": [
+        "which of the two numbers is net days and which is discount days (both are days, one is zero)",
+        "what 0x0007 = 01 encodes: the terms kind, or a flag",
+        "the scale: 45 read as 450 is either days x10 or a different quantity; one further datum settles it",
+        "whether 0x01e7 moving from 0700000001 to 0a00000001 is the credit status or a terms flag"
+      ],
+      "why_not_written": "a party with guessed terms would carry a promise the company never made, so restore still writes none"
+    }
   },
   "credit_terms": {
     "status": "gap",
