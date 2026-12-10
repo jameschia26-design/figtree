@@ -135,3 +135,31 @@ fn a_backup_becomes_a_company_only_when_its_chart_reads() {
     );
     std::fs::remove_dir_all(&dir).ok();
 }
+
+fn cached(name: &str) -> Option<std::path::PathBuf> {
+    let home = std::env::var("HOME").ok()?;
+    let path = std::path::PathBuf::from(home)
+        .join(".cache/figtree-ptb-local")
+        .join(name);
+    path.is_file().then_some(path)
+}
+
+#[test]
+fn the_fixture_restore_stops_at_the_document_with_no_ledger_rows() {
+    let Some(path) = cached("SYNTH8.ptb") else {
+        eprintln!("fixture not in the cache; nothing checked");
+        return;
+    };
+    let periods =
+        figtree_core::period::PeriodSettings::new(1, figtree_core::period::Period::new(2026, 12));
+    // Fourteen of the fixture's fifteen journals pair with their rows and
+    // balance; the receipt RCPT-1 states "1000.00" and has no row at all, so
+    // its money is nowhere in the file. Restoring it as nothing would be a
+    // wrong company rather than a smaller one, so the whole file is refused
+    // and the refusal names the document.
+    let refusal = match figtree_app::restore::company_from_backup(&path, "Restored", &periods) {
+        Ok(_) => panic!("a document with no ledger rows must not be imported"),
+        Err(e) => e.to_string(),
+    };
+    assert!(refusal.contains("RCPT-1"), "{refusal}");
+}

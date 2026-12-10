@@ -28,9 +28,9 @@ pub enum PtbError {
     BadFile(&'static str),
     BadPage(&'static str),
     UnknownPageSize(u16),
-    /// The journals name transactions but carry no debit or credit, so an
-    /// import would have to invent every figure.
-    MissingAmounts,
+    /// A document names transactions but carries no figure for them, so an
+    /// import would have to invent the money it moved.
+    MissingAmounts(String),
     /// The chart yielded no account, so the file cannot become a company.
     EmptyChart,
 }
@@ -44,9 +44,10 @@ impl fmt::Display for PtbError {
             Self::BadFile(m) => write!(f, "bad file: {m}"),
             Self::BadPage(m) => write!(f, "bad page: {m}"),
             Self::UnknownPageSize(v) => write!(f, "unknown page size {v}"),
-            Self::MissingAmounts => write!(
+            Self::MissingAmounts(reference) => write!(
                 f,
-                "the journals carry no debit or credit, so the file cannot be imported"
+                "document {reference} carries no debit or credit in this file, \
+                 so the file cannot be imported"
             ),
             Self::EmptyChart => write!(f, "the chart holds no account that could be read"),
         }
@@ -505,16 +506,15 @@ impl Ptb {
     ///
     /// Only records whose number field looks like a chart account and whose
     /// description is printable text are returned; the rest are left alone.
-    /// Whether every journal header carries a debit or credit. One header
-    /// without a figure is enough to refuse: the fixture's general-journal
-    /// entries store none, while its receipt header stores "1000.00".
-    fn every_journal_has_money(&self) -> bool {
-        let Ok(dat) = self.table("JRNLHDR.DAT") else {
-            return true;
-        };
-        dat.records
+    /// The first document that names lines but no row carrying a figure, if
+    /// there is one. Such a document cannot be restored without inventing the
+    /// money it moved, so the whole file is refused and this names the culprit.
+    fn document_without_figures(&self) -> Option<String> {
+        let journals = self.journals().ok()?;
+        journals
             .iter()
-            .all(|r| r.fields.iter().any(|f| looks_like_amount(&f.data)))
+            .find(|j| !j.lines.is_empty() && j.rows.is_empty())
+            .map(|j| j.reference.clone())
     }
 
     /// The whole backup, or an error saying why it cannot become a company.
@@ -528,8 +528,8 @@ impl Ptb {
             return Err(PtbError::EmptyChart);
         }
         let journals = self.journals()?;
-        if !journals.is_empty() && !self.every_journal_has_money() {
-            return Err(PtbError::MissingAmounts);
+        if let Some(reference) = self.document_without_figures() {
+            return Err(PtbError::MissingAmounts(reference));
         }
         let parties = self.parties()?;
         Ok(BackupCompany {
@@ -699,19 +699,10 @@ impl Ptb {
             .iter()
             .filter_map(|r| {
                 let date = packed_date(r.key.get(15..19)?)?;
-                let reference = REFERENCE_ENTRIES
-                    .iter()
-                    .find_map(|&code| r.field(code).map(|f| &f.data))
-                    .and_then(|data| data.get(1..))
-                    .map(trim_text)
-                    .filter(|text| looks_like_text(text))?;
-                let trx = r
-                    .key
-                    // The header stores its transaction number big-endian
-                    // ("00 01" for GJ1); the rows store it little-endian.
-                    .get(..2)
-                    .map(|b| u16::from_be_bytes([b[0], b[1]]) as u32)
-                    .unwrap_or_default();
+                // A header without a reference still carries rows, so it is
+                // kept with a blank reference rather than dropping its money.
+                let reference = reference_of(r).unwrap_or_default();
+                let trx = header_transaction(&r.key).unwrap_or_default();
                 let lines = lines.remove(&trx).unwrap_or_default();
                 let rows = rows.remove(&trx).unwrap_or_default();
                 Some(BackupJournal {
@@ -754,6 +745,26 @@ impl Ptb {
             })
             .collect())
     }
+}
+
+/// The transaction number a journal header belongs to.
+///
+/// A header key is: two bytes of page business, the length word, four bytes of
+/// kind business, the header kind, the account's own number, the packed date,
+/// a sixteen-byte guid, and then the transaction number. General journals write
+/// it in one byte, documents write it in four (`0d 00 00 00` for the bill the
+/// reference numbers 13), so it is read as a little-endian number of whatever
+/// length is there rather than by a fixed width.
+fn header_transaction(key: &[u8]) -> Option<u32> {
+    const TAIL_AT: usize = 15 + 4 + 16;
+    let tail = key.get(TAIL_AT..)?;
+    if tail.is_empty() {
+        return None;
+    }
+    let mut buf = [0u8; 4];
+    let n = tail.len().min(4);
+    buf[..n].copy_from_slice(&tail[..n]);
+    Some(u32::from_le_bytes(buf))
 }
 
 /// Name and type of a chart record. The type is a leading u16 in the typed
@@ -845,9 +856,12 @@ const SIDE_CREDIT: u8 = 0x0d;
 ///
 /// Both carry their figure in entry `0x0010`, proved by posting a bill of
 /// 777.77 in the reference: the new five-byte row read `07 77 77 00 00 00 0d`
-/// and its general-ledger twin `07 77 77 00 00 00 0f`. A *single-byte* `0x0010`
-/// on a five-byte row is a code, not money (the fixture's older invoice and
-/// receipt rows hold `05`, `01` or `10`), so those rows are left alone.
+/// and its general-ledger twin `07 77 77 00 00 00 0f`. The twelve digits are
+/// written left to right and trailing zero *bytes* are dropped, so a figure
+/// arrives as one, four or six bytes: `50` is 5000.00, `0125` is 1250.00 and
+/// `0125000000000f` is 1250.00 again with the side byte still on it. Reading a
+/// short entry as a small number instead would put 50.00 where the reference
+/// puts 5000.00, so `0x0010` is always padded on the right, never on the left.
 const GL_ROW_KEY_LEN: usize = 9;
 const SUBLEDGER_ROW_KEY_LEN: usize = 5;
 const ROW_DESCRIPTION_ENTRY: u16 = 0x0b;
@@ -861,23 +875,27 @@ fn side_byte(byte: u8) -> Option<bool> {
     }
 }
 
+/// The side of a row whose amount entry does not carry it: entry `0x0005` as a
+/// lone byte. A row can hold several `0x0005` entries, and the link to the
+/// document comes first, so the side is the short one rather than the first
+/// one — a fixture payment wrote `02000000070cea070001` and then `0f`.
+fn row_side(record: &Record) -> Option<bool> {
+    record
+        .fields
+        .iter()
+        .filter(|field| field.tag == ROW_SIDE_ENTRY && field.data.len() == 1)
+        .find_map(|field| side_byte(field.data[0]))
+}
+
 /// Amount and side of one row, or `None` when the bytes are not the proven
 /// shape. Refusing beats guessing: a wrong figure would be indistinguishable
 /// from a right one downstream.
 fn row_amount(record: &Record) -> Option<(i64, bool)> {
-    let subledger = match record.key.len() {
-        GL_ROW_KEY_LEN => false,
-        SUBLEDGER_ROW_KEY_LEN => true,
-        _ => return None,
-    };
-    let amount = record.field(ROW_AMOUNT_ENTRY)?.data.as_slice();
-    if amount.is_empty() || amount.len() > 6 + 1 {
+    if !matches!(record.key.len(), GL_ROW_KEY_LEN | SUBLEDGER_ROW_KEY_LEN) {
         return None;
     }
-    // One byte is a code where a subledger row is concerned, and only a figure
-    // on a general-ledger row, so a short entry there is refused rather than
-    // read as a small amount.
-    if subledger && amount.len() < 2 {
+    let amount = record.field(ROW_AMOUNT_ENTRY)?.data.as_slice();
+    if amount.is_empty() || amount.len() > 6 + 1 {
         return None;
     }
     let (digits, side) = match side_byte(*amount.last()?) {
@@ -885,10 +903,7 @@ fn row_amount(record: &Record) -> Option<(i64, bool)> {
         // not write as a figure; leave it to the caller's judgement.
         Some(_) if amount.len() == 1 => return None,
         Some(credit) => (&amount[..amount.len() - 1], credit),
-        None => {
-            let side = record.field(ROW_SIDE_ENTRY)?.data.first().copied()?;
-            (amount, side_byte(side)?)
-        }
+        None => (amount, row_side(record)?),
     };
     if digits.len() > 6 {
         return None;
@@ -913,6 +928,35 @@ fn row_amount(record: &Record) -> Option<(i64, bool)> {
     }
     let cents: i64 = cents.parse().ok()?;
     Some((cents, side))
+}
+
+/// The document reference on a journal header, or `None` when it has none.
+///
+/// Older headers keep it after a length byte in one of
+/// [`REFERENCE_ENTRIES`]; the ones written now put the amount first, then the
+/// side byte, then the reference — `07 77 77 00 00 00 0d` followed by
+/// `PROBE777` — because a posted bill records its own total there.
+fn reference_of(record: &Record) -> Option<String> {
+    let carried = REFERENCE_ENTRIES
+        .iter()
+        .filter_map(|&code| record.field(code).map(|f| &f.data))
+        // Entry `0x0005` holds an amount and a side on the documents written
+        // now, and read as text its last six bytes come out as "T2"; only the
+        // length-prefixed form is a reference.
+        .filter(|data| !is_money_entry(data))
+        .filter_map(|data| data.get(1..));
+    let with_amount = [ROW_AMOUNT_ENTRY, 0x0006]
+        .iter()
+        .filter_map(|&code| record.field(code).map(|f| &f.data))
+        .filter_map(|data| data.get(7..));
+    carried.chain(with_amount).find_map(|data| {
+        let end = data
+            .iter()
+            .position(|b| !(0x20..0x7f).contains(b))
+            .unwrap_or(data.len());
+        let text = trim_text(&data[..end]);
+        (looks_like_text(&text) && !text.is_empty()).then_some(text)
+    })
 }
 
 /// Entry codes that carry a document reference. The value starts with a length
@@ -948,14 +992,9 @@ const CUSTOMER_KIND: u8 = 0x02;
 
 /// A money entry: the only amount encoding the fixture proves is plain ASCII,
 /// as the receipt header's `"1000.00"`. Nothing else is treated as money.
-fn looks_like_amount(data: &[u8]) -> bool {
-    let text = trim_text(data);
-    !text.is_empty()
-        && text.len() <= 20
-        && text.chars().any(|c| c.is_ascii_digit())
-        && text
-            .chars()
-            .all(|c| c.is_ascii_digit() || c == '.' || c == '-')
+/// Whether an entry is a whole row or header amount: six digits and a side.
+fn is_money_entry(data: &[u8]) -> bool {
+    data.len() == 7 && side_byte(data[6]).is_some()
 }
 
 /// What a backup proved it holds, before anything is written.
@@ -1265,15 +1304,34 @@ mod tests {
     }
 
     #[test]
-    fn a_single_byte_code_on_a_subledger_row_is_not_money() {
-        // The fixture's older invoice and receipt rows hold a one-byte code in
-        // 0x0010; read as a figure it would become a small invented amount.
+    fn a_trimmed_row_is_padded_on_the_right_not_the_left() {
+        // The fixture's older bill row holds `05` for 500.00: the reference
+        // dropped the trailing zero bytes, so the digits that are left lead.
         let dat = dat_with_key(
             &[0x09u8, 0x00, 0x00, 0x00, 0x04],
             &[(ROW_AMOUNT_ENTRY, &[0x05]), (ROW_SIDE_ENTRY, &[0x0d])],
         );
         let table = Dat::parse("JRNLROW.DAT", &dat).expect("parses");
-        assert_eq!(row_amount(&table.records[0]), None);
+        assert_eq!(row_amount(&table.records[0]), Some((50_000, true)));
+    }
+
+    #[test]
+    fn the_side_is_found_behind_the_document_link() {
+        // A fixture payment wrote the invoice link in one 0x0005 entry and the
+        // side in the next, so only the short entry is the side.
+        let dat = dat_with_key(
+            &[0x09u8, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x01],
+            &[
+                (ROW_AMOUNT_ENTRY, &[0x05]),
+                (
+                    ROW_SIDE_ENTRY,
+                    &[0x02, 0x00, 0x00, 0x00, 0x07, 0x0c, 0xea, 0x07, 0x00, 0x01],
+                ),
+                (ROW_SIDE_ENTRY, &[0x0f]),
+            ],
+        );
+        let table = Dat::parse("JRNLROW.DAT", &dat).expect("parses");
+        assert_eq!(row_amount(&table.records[0]), Some((50_000, false)));
     }
 
     /// One number-keyed index page, built byte for byte the way the fixture

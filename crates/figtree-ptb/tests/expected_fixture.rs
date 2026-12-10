@@ -187,7 +187,7 @@ fn the_fixture_is_refused_because_its_journals_carry_no_money() {
     }
     let backup = figtree_ptb::Ptb::open(&ptb).expect("fixture opens");
     match backup.read_company() {
-        Err(figtree_ptb::PtbError::MissingAmounts) => {}
+        Err(figtree_ptb::PtbError::MissingAmounts(_)) => {}
         other => panic!("expected a refusal, got {other:?}"),
     }
 }

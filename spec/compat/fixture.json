@@ -1,217 +1,266 @@
 {
- "_what": "The fixture and the reference's own chart export, pulled from the offline VM's disk image after a normal Windows shutdown. Kept out of the repo: this file records only counts and hashes.",
- "ptb": {
-  "file": "synth-parity.ptb",
-  "bytes": 1404615,
-  "sha256": "a8a86ae8c3899abf1af11570df17e92e3511dbff185e483eb243a164fb54995a",
-  "members": 123,
+  "_what": "The fixture and the reference's own chart export, pulled from the offline VM's disk image after a normal Windows shutdown. Kept out of the repo: this file records only counts and hashes.",
+  "ptb": {
+    "file": "synth-parity.ptb",
+    "bytes": 1404615,
+    "sha256": "a8a86ae8c3899abf1af11570df17e92e3511dbff185e483eb243a164fb54995a",
+    "members": 123,
+    "decoded": {
+      "CHART.DAT": {
+        "records": 71,
+        "undecoded": 33
+      },
+      "JRNLHDR.DAT": {
+        "records": 18,
+        "undecoded": 1
+      },
+      "JRNLROW.DAT": {
+        "records": 46,
+        "undecoded": 2
+      }
+    },
+    "_synth4": {
+      "file": "SYNTH4.ptb",
+      "bytes": 1405203,
+      "sha256": "6fc9a5d40ce466e595dc6dbd8aab1f2df22d5c5e5e6e3c59530d941c07ee99c5",
+      "taken": "2026-12-10, before the probe posting"
+    }
+  },
+  "chart_csv": {
+    "file": "CHART.CSV",
+    "sha256": "050c41db8329dddeb8bcc6efced97c18f47b26666f6a30195f45b4985014d0e1",
+    "accounts": 52,
+    "_source": "File > Select Import/Export > General Ledger > Chart of Accounts List"
+  },
+  "_note": "The decoder reads 71 chart records and cannot yet interpret 33 of them; the chart export names 52 accounts. Closing that gap is phase C1.",
   "decoded": {
-   "CHART.DAT": {
-    "records": 71,
-    "undecoded": 33
-   },
-   "JRNLHDR.DAT": {
-    "records": 18,
-    "undecoded": 1
-   },
-   "JRNLROW.DAT": {
-    "records": 46,
-    "undecoded": 2
-   }
+    "CHART.DAT": {
+      "records": 66,
+      "undecoded": 33,
+      "duplicates_dropped": 38,
+      "accounts_decoded": 53,
+      "accounts_in_export": 53
+    },
+    "JRNLHDR.DAT": {
+      "records": 10,
+      "undecoded": 1,
+      "duplicates_dropped": 9,
+      "journals_decoded": 10
+    },
+    "JRNLROW.DAT": {
+      "records": 18,
+      "undecoded": 2,
+      "duplicates_dropped": 30,
+      "lines_decoded": true
+    },
+    "account_id": "SOLVED. CHART.DAT keeps a number-keyed index page (page type 0x8000) whose entries are 24 bytes from offset 0x12: four ASCII digits of the account number, twelve bytes of page business, then a u32 reading 0x6ff + the account's id, then four 0xff bytes. The id is the first byte of a ledger row's key. Six pairs check out against journals the reference itself posted: 1010=1, 1100=3, 1500=7, 4000=21, 5000=27, 3920=51. The last was forced by posting a fresh 123.45 journal to 3920 against 4000 and reading the row back out of SYNTH6. A row is attached only when the chart lists its id; anything else stays unattached.",
+    "subledger_amounts": "entry 0x0010 on a five-byte row is the same packed BCD as on a nine-byte row, once the entry is longer than one byte; a single-byte value there is a code."
   },
-  "_synth4": {
-   "file": "SYNTH4.ptb",
-   "bytes": 1405203,
-   "sha256": "6fc9a5d40ce466e595dc6dbd8aab1f2df22d5c5e5e6e3c59530d941c07ee99c5",
-   "taken": "2026-12-10, before the probe posting"
+  "layout": {
+    "_source": "derived by hexdump against this fixture's own values, see crates/figtree-ptb",
+    "page_type_at": 4,
+    "page_type_data": "0x0056",
+    "page_type_index": "0x8000+",
+    "page_type_ddf": "0x0044",
+    "page_header_len": 16,
+    "slot_table": "count u16 at page offset 14; slots are u16 at page_size-2*count+2*i; 0xffff free",
+    "record": "number u16, flags u16, key_id u16, key_len u16, key, then entries",
+    "entry": "code u16, flags u8, len u16, value",
+    "chart": {
+      "number": "record key",
+      "name": "entry 0x0e, or entry 0x0c with a leading u16 account type",
+      "guid": "entry 0x14, 16 bytes plus a trailing byte"
+    },
+    "dates": "u32 little-endian packed as (year<<16)|(month<<8)|day",
+    "money": "NOT FOUND - see amounts_absent",
+    "journal": {
+      "date": "record key bytes 15..18, packed (year<<16)|(month<<8)|day",
+      "reference": "entry 0x2d (journal), 0x05 (invoice) or 0x0c (receipt): a length byte then the text",
+      "rows": "key byte 0 is the ledger, bytes 1..5 the transaction number read big-endian, then the description in entry 0x0b after a three-byte prefix; the row repeats 0x0b as filler, so the copy that carries text is the description"
+    }
+  },
+  "amounts_absent": {
+    "what": "Superseded 2026-12-10. Figures are present after all; the earlier search missed them because they are packed BCD, not ASCII or binary integers.",
+    "superseded": true,
+    "kept_because": "The negative result still holds for every encoding it did search: no figure in this backup appears as ASCII, as a u32/u64 count of cents, or as float32/float64.",
+    "searched_then": "all 74 .DAT members, searched for the reference's own figures as ASCII (3000.00, 2000.00, 5000.00, 2250.00, 7750) and as u32/u64 cents (300000, 225000, 500000). Also float32/float64 for 3000, 2250, 2000, 5000, 500, 1250 and 7750 (only hit: a 2000.0 offset value in FIELD.DDF)."
+  },
+  "ptb2": {
+    "file": "synth-parity2.ptb",
+    "bytes": 1404290,
+    "sha256": "d567c96b8e96366692fedf8f33ef61c606c84e1b94029366fce15edb23ed4271",
+    "why": "a second backup of the same company, taken after the app had run again, to see whether any amount appears",
+    "result": "only AUDITTR.DAT, COMPANY.DAT, SYSPREF.DAT and the screen cache differ. CHART.DAT, JRNLHDR.DAT and JRNLROW.DAT are byte-identical, so no amount was added: the money is not merely stale in the first backup, it is absent from both."
+  },
+  "vm_blocker": {
+    "status": "cleared 2026-12-10",
+    "what": "the reference refused to open a company with no unregistered uses left",
+    "fix": "registered the VM with the serial and registration number the user supplied; Peachtree then opened the company and posted a journal",
+    "note": "registration number and customer id are the user's; they are not written into this repo"
+  },
+  "ptb_older": {
+    "file": "fixture.ptb",
+    "bytes": 1326557,
+    "sha256": "91c724d0f29ff092aed0e6c7582e40ba8b27f9580263ef7c28bedadddbc2f6a4",
+    "why": "an older backup of the same company, found in the company folder",
+    "result": "chart only: 53 accounts decode, but no journal header, no row and no party is present, so this is an earlier state of the company rather than a richer one. It holds no amount either."
+  },
+  "ground_truth_conflict": {
+    "what": "The captured trial balance and journal report show money this file does not contain.",
+    "evidence": "the three general-journal headers and their row descriptions are present (GJ1 Capital, GJ2 Sale on account, GJ3 Equipment bought, dates 12-05, 12-10, 12-15), but the only amount stored anywhere across all 74 tables is a single receipt's \"1000.00\"; the journal report total of 8250.00 and the trial balance of 7750.00 cannot be produced from it.",
+    "means": "the goldens in spec/compat/expected.json were recorded from a company state that is not the one in these backups, so the backup cannot be used to prove the money side until a matching file exists.",
+    "options": [
+      "restore an earlier copy of the guest disk",
+      "register the reference so a fresh backup can be taken",
+      "narrow Target 1 to chart, journals and text, with the money side declared unproven"
+    ]
+  },
+  "phase_status": {
+    "C0": "done in the VM: expected.json holds the trial balance and the three journals, plus the fixture extract and its chart export.",
+    "C1": "chart 53/53 accounts matching the export; journal headers (date, reference) and row descriptions matching the golden report; parties by name. Per-line account and amount: not in the file.",
+    "C2": "chart writes into a new company in one transaction with audit rows, or nothing; a journal without money refuses the import. Parties and journals wait on evidence for their terms and their lines.",
+    "C3": "tools/parity/compat.py diffs two exports in cents and passes its own self-check; neither application can export amounts for this fixture because the file holds none.",
+    "C4": "not started: needs a real backup whose amounts decode, and the reference is out of launches."
+  },
+  "real_backup_check": {
+    "what": "A real backup was opened read-only to check the reader against real data.",
+    "members": 527,
+    "tables_with_records": 17,
+    "records": 2367,
+    "hash_before": "d9943495e0e9f468…",
+    "hash_after_same": true,
+    "verdict": "refused: the journals carry no debit or credit",
+    "why_that_is_not_a_money_claim": "the amount detector only recognises the plain decimal text the fixture proves. A real company certainly has money, so this refusal means the binary amount encoding is still undecoded, not that the company is empty. It is recorded here so the refusal is never read as 'no money in the real file'.",
+    "note": "no value, name or figure from that file is printed, stored or committed; only counts and the hash of the file itself."
+  },
+  "amount_encoding": {
+    "entry": {
+      "tag": "0x0010",
+      "meaning": "Amount",
+      "rows": "GL rows only (9-byte key)"
+    },
+    "digits": "packed BCD, two digits per byte, right-padded with zeros to 12 digits",
+    "scale": "the 12-digit integer divided by 1_000_000 is the amount in cents (equivalently the major unit scaled by 10^8)",
+    "sign": {
+      "where": "the last byte of tag 0x0010 when that byte holds a nibble above 9 (0x0f debit, 0x0d credit), otherwise tag 0x0005's single byte",
+      "values": {
+        "0x0f": "debit",
+        "0x0d": "credit"
+      }
+    },
+    "evidence": {
+      "method": "registered the reference VM (serial 84200000 / registration 558503624), posted one general journal dated 2026-12-15 for 4321.09 between 1010 and 3920, then took a second backup and compared JRNLROW.DAT byte for byte with the backup made before the posting",
+      "new_bytes": "the only new amount in that file is the 7-byte entry 10 00 | 00 | 07 00 | 43 21 09 00 00 00 0f (debit) and its twin ending 0d (credit)",
+      "arithmetic_check": "summing every GL row of SYNTH4 this way reproduces the reference's own trial balance to the cent (3000.00 / 2000.00 / 500.00 / 5000.00 / 2250.00 / 3000.00 debit-credit split), once the three stale copies of the data pages are dropped"
+    },
+    "open": {
+      "subledger_tables": "Invoice, receipt and bill rows have five-byte keys and their entry 0x0010 holds a code, not money. Their figures live elsewhere (LINEITEM.DAT, the party history tables) and are still not decoded.",
+      "index_pages_in_general": "Only the chart's number index has been walked. A larger chart spreads that index over more pages and levels; the reader takes every 0x8000 page it can parse and stops at the first entry that is not a number and an id, so a chart read only in part is detectable rather than silently half-read."
+    },
+    "decoded_by": "crates/figtree-ptb/src/lib.rs, Ptb::journal_rows; test crates/figtree-ptb/tests/fixture_journal_rows.rs"
+  },
+  "ptb3": {
+    "file": "SYNTH5.ptb",
+    "bytes": 1407807,
+    "sha256": "982c481c61172bea8a7f62ad255f88273985b2b9e940b15dbdd4c6b46c73606e",
+    "taken": "2026-12-10, after the 4321.09 probe posting",
+    "kept_at": "~/.cache/figtree-ptb-local/ and ~/projects/peachtree-vm/storage/export2 (never in the repo)"
+  },
+  "trial_balance_capture": {
+    "capture": "/tmp (not committed); printed from the VM on 2026-12-10: 1010 3000.00, 1020 1100.00, 1100 2250.00, 1500 2000.00, 3920 5000.00 credit, 4000 2250.00 credit, 5000 1100.00, totals 8350.00 both sides",
+    "why_it_matters": "it disagrees with spec/compat/expected.json, which was recorded from an earlier company state; expected.json has to be re-recorded from this state before it can judge a decoder"
+  },
+  "vm_state": {
+    "company": "SYNTHETIC PARITY FIXTURE (synthetic only)",
+    "after_probe": "one extra general journal, dated 2026-12-15, reference AMT5-style, 4321.09 between 1010 and 3920 — synthetic test data, kept in SYNTH5.ptb only",
+    "notice": "the reference VM is shut down; storage/data.img shut down cleanly (container exit 0)"
+  },
+  "comparison_sheet": {
+    "where": "figtree_app::restore::backup_comparison, read by tools/parity/compat.py",
+    "agrees_with_the_reference": {
+      "1010": "in 5000.00, out 2000.00 (the report prints the 3000.00 balance)",
+      "1500": "2000.00 in",
+      "5000": "1100.00 in",
+      "4000": "2250.00 of income",
+      "3920": "5000.00 of capital"
+    },
+    "stated_gap": "the sheet's two sides are 9350.00 against 9250.00. The 100.00 difference is exactly the rows whose other side is an invoice, a bill or a receipt the decoder does not read yet: 1100.00 of one-sided debits against 1000.00 of one-sided credits. It is reported, never filled in.",
+    "harness_check": "compat.py reads a backup sheet with 0 differences against itself, and reports a one-cent change in a copy."
+  },
+  "restore_behaviour": {
+    "decision": "company_from_backup writes the chart and every journal the decoder proves, and refuses the whole restore when a document's figure is not decoded, when a journal does not balance, or when a row names an account the chart does not list. Nothing is handed back on refusal.",
+    "why": "an invoice, a bill or a receipt whose total this build cannot read would otherwise restore as an entry with no money in it, which is a wrong company rather than a smaller one.",
+    "next": "decode the subledger totals. Searched the fixture for 1000.00 / 1250.00 / 500.00 as ASCII, packed BCD, u32 cents and f32/f64 without finding the invoice or bill figure; the receipt is the only document whose total is plain ASCII, in JRNLHDR entry 0x0074. The proven way forward is the same probe that settled the ledger amounts: post one more document in the reference with a distinctive figure, take a backup, diff every member against the previous one."
+  },
+  "ptb4": {
+    "file": "SYNTH7.ptb",
+    "bytes": 1409368,
+    "sha256": "83681f405d68191be48ff1bf7e2c2de5cf080cfaa21c594eff59fab614acf2f3",
+    "probe": "posted a purchase (bill) for vendor SYN-V1 dated 12/10/26, invoice number PROBE777, amount 777.77 to GL account 5000, counter account 2000",
+    "members_changed_vs_SYNTH6": [
+      "AUDITTR.DAT",
+      "CHART.DAT",
+      "COMPANY.DAT",
+      "Details.ini",
+      "EVENTLOG.DAT",
+      "GENERAL.DAT",
+      "JRNLHDR.DAT",
+      "JRNLROW.DAT",
+      "SYSPREF.DAT",
+      "TEMPLATE.DAT",
+      "VENDOR.DAT",
+      "_default_user_.cac"
+    ],
+    "finding": "a subledger row carries its amount exactly as a general-ledger row does: JRNLROW entry 0x0010, packed BCD, twelve digits, scale 10^8, with 0x0f debit / 0x0d credit. The new five-byte row read 07 77 77 00 00 00 0d on account byte 9 (2000) and its nine-byte twin 07 77 77 00 00 00 0f on account byte 27 (5000). The bill header carried the same figure in its own 0x0010 entry.",
+    "still_open": "the fixture's older invoice and receipt rows hold a single-byte code (01, 05, 10) where the amount would sit, so their figures are still unread and the comparison sheet keeps a 100.00 difference: two general-ledger rows whose counter-legs are those documents. A short-entry subledger row is therefore still refused rather than read as a small amount."
+  },
+  "ptb5": {
+    "_what": "SYNTH8: a sales invoice (PROBEINV, 654.32) and a receipt (654.32 applied to it) posted in the reference, taken after SYNTH7.",
+    "file": "SYNTH8.ptb",
+    "bytes": 1411518,
+    "sha256": "5a34ee9d127840974e1537588036c80f470c64513217a24a030d9b265d14bc40",
+    "members_changed_vs_SYNTH7": [
+      "AUDITTR.DAT",
+      "CHART.DAT",
+      "COMPANY.DAT",
+      "CUSTOMER.DAT",
+      "EVENTLOG.DAT",
+      "GENERAL.DAT",
+      "JRNLHDR.DAT",
+      "JRNLROW.DAT",
+      "SYSPREF.DAT",
+      "TEMPLATE.DAT",
+      "_default_user_.cac"
+    ],
+    "finding": "The invoice posts a five-byte receivable row (account 3) debit 654.32 and a nine-byte revenue row (account 21) credit 654.32; the receipt posts the checking row (account 2) debit 654.32 and the receivable row credit 654.32. Receipts default to the company's default cash account, which here is 1020 Checking, not 1010.",
+    "trimmed_amounts": "The fixture's older rows hold one byte where a figure belongs because the reference drops trailing zero BYTES: 0x50 is 5000.00, 0x10 is 1000.00, 0x05 is 500.00. Reading a short entry as a small number instead puts 50.00 where 5000.00 belongs.",
+    "side_behind_a_link": "A payment writes its document link in one 0x0005 entry and the side in the next, so the side is the short 0x0005 rather than the first one."
+  },
+  "ground_truth_synth8": {
+    "_what": "The reference's own General Ledger Trial Balance, printed As of Dec 31 2026 with SYNTH8 loaded, captured 2026-12-10. Debit balances positive.",
+    "capture": "peachtree-vm captures are local only; the table is transcribed here, not the screen",
+    "as_of": "2026-12-31",
+    "accounts": {
+      "1010": 7321.09,
+      "1020": -445.68,
+      "1100": 2250.0,
+      "1500": 2000.0,
+      "2000": -777.77,
+      "3920": -9197.64,
+      "4000": -3027.77,
+      "5000": 1877.77
+    },
+    "total": 13448.86,
+    "agreement": "crates/figtree-ptb now reproduces every line of this table from JRNLROW alone, to the cent, and both sides of the sheet meet at 17380.95."
+  },
+  "journal_headers": {
+    "transaction_number": "key bytes 35.. little-endian, of whatever width is present: one byte on a general journal (0x01 for GJ1), four on a document (0d 00 00 00 for the bill numbered 13). The older rule that read the first two bytes big-endian paired documents with the wrong rows.",
+    "reference": "after a length byte in entry 0x002d or 0x000c, or after the seven amount bytes in 0x0010/0x0006 (07 77 77 00 00 00 0d then PROBE777). Entry 0x0005 carries either side+text (0d then B-1) or amount+side, and the second form read as text gives 'T2'.",
+    "no_reference": "A header with rows but no reference is kept with a blank reference rather than dropping its money."
+  },
+  "restore_state": {
+    "decision": "fourteen of the fixture's fifteen journals pair with rows and balance; RCPT-1 states 1000.00 in entry 0x0074 and holds no row at all, and a payment header likewise, so the restore refuses the whole file and names the document",
+    "why": "the reference's own trial balance contains no effect for that receipt either, so an import of it would be a wrong company rather than a smaller one",
+    "next": "post a receipt in the reference whose rows are then inspected (done for SYNTH8's own receipt: rows carry their figures), then decide whether a row-less document can ever be trusted"
   }
- },
- "chart_csv": {
-  "file": "CHART.CSV",
-  "sha256": "050c41db8329dddeb8bcc6efced97c18f47b26666f6a30195f45b4985014d0e1",
-  "accounts": 52,
-  "_source": "File > Select Import/Export > General Ledger > Chart of Accounts List"
- },
- "_note": "The decoder reads 71 chart records and cannot yet interpret 33 of them; the chart export names 52 accounts. Closing that gap is phase C1.",
- "decoded": {
-  "CHART.DAT": {
-   "records": 66,
-   "undecoded": 33,
-   "duplicates_dropped": 38,
-   "accounts_decoded": 53,
-   "accounts_in_export": 53
-  },
-  "JRNLHDR.DAT": {
-   "records": 10,
-   "undecoded": 1,
-   "duplicates_dropped": 9,
-   "journals_decoded": 10
-  },
-  "JRNLROW.DAT": {
-   "records": 18,
-   "undecoded": 2,
-   "duplicates_dropped": 30,
-   "lines_decoded": true
-  },
-  "account_id": "SOLVED. CHART.DAT keeps a number-keyed index page (page type 0x8000) whose entries are 24 bytes from offset 0x12: four ASCII digits of the account number, twelve bytes of page business, then a u32 reading 0x6ff + the account's id, then four 0xff bytes. The id is the first byte of a ledger row's key. Six pairs check out against journals the reference itself posted: 1010=1, 1100=3, 1500=7, 4000=21, 5000=27, 3920=51. The last was forced by posting a fresh 123.45 journal to 3920 against 4000 and reading the row back out of SYNTH6. A row is attached only when the chart lists its id; anything else stays unattached.",
-  "subledger_amounts": "entry 0x0010 on a five-byte row is the same packed BCD as on a nine-byte row, once the entry is longer than one byte; a single-byte value there is a code."
- },
- "layout": {
-  "_source": "derived by hexdump against this fixture's own values, see crates/figtree-ptb",
-  "page_type_at": 4,
-  "page_type_data": "0x0056",
-  "page_type_index": "0x8000+",
-  "page_type_ddf": "0x0044",
-  "page_header_len": 16,
-  "slot_table": "count u16 at page offset 14; slots are u16 at page_size-2*count+2*i; 0xffff free",
-  "record": "number u16, flags u16, key_id u16, key_len u16, key, then entries",
-  "entry": "code u16, flags u8, len u16, value",
-  "chart": {
-   "number": "record key",
-   "name": "entry 0x0e, or entry 0x0c with a leading u16 account type",
-   "guid": "entry 0x14, 16 bytes plus a trailing byte"
-  },
-  "dates": "u32 little-endian packed as (year<<16)|(month<<8)|day",
-  "money": "NOT FOUND - see amounts_absent",
-  "journal": {
-   "date": "record key bytes 15..18, packed (year<<16)|(month<<8)|day",
-   "reference": "entry 0x2d (journal), 0x05 (invoice) or 0x0c (receipt): a length byte then the text",
-   "rows": "key byte 0 is the ledger, bytes 1..5 the transaction number read big-endian, then the description in entry 0x0b after a three-byte prefix; the row repeats 0x0b as filler, so the copy that carries text is the description"
-  }
- },
- "amounts_absent": {
-  "what": "Superseded 2026-12-10. Figures are present after all; the earlier search missed them because they are packed BCD, not ASCII or binary integers.",
-  "superseded": true,
-  "kept_because": "The negative result still holds for every encoding it did search: no figure in this backup appears as ASCII, as a u32/u64 count of cents, or as float32/float64.",
-  "searched_then": "all 74 .DAT members, searched for the reference's own figures as ASCII (3000.00, 2000.00, 5000.00, 2250.00, 7750) and as u32/u64 cents (300000, 225000, 500000). Also float32/float64 for 3000, 2250, 2000, 5000, 500, 1250 and 7750 (only hit: a 2000.0 offset value in FIELD.DDF)."
- },
- "ptb2": {
-  "file": "synth-parity2.ptb",
-  "bytes": 1404290,
-  "sha256": "d567c96b8e96366692fedf8f33ef61c606c84e1b94029366fce15edb23ed4271",
-  "why": "a second backup of the same company, taken after the app had run again, to see whether any amount appears",
-  "result": "only AUDITTR.DAT, COMPANY.DAT, SYSPREF.DAT and the screen cache differ. CHART.DAT, JRNLHDR.DAT and JRNLROW.DAT are byte-identical, so no amount was added: the money is not merely stale in the first backup, it is absent from both."
- },
- "vm_blocker": {
-  "status": "cleared 2026-12-10",
-  "what": "the reference refused to open a company with no unregistered uses left",
-  "fix": "registered the VM with the serial and registration number the user supplied; Peachtree then opened the company and posted a journal",
-  "note": "registration number and customer id are the user's; they are not written into this repo"
- },
- "ptb_older": {
-  "file": "fixture.ptb",
-  "bytes": 1326557,
-  "sha256": "91c724d0f29ff092aed0e6c7582e40ba8b27f9580263ef7c28bedadddbc2f6a4",
-  "why": "an older backup of the same company, found in the company folder",
-  "result": "chart only: 53 accounts decode, but no journal header, no row and no party is present, so this is an earlier state of the company rather than a richer one. It holds no amount either."
- },
- "ground_truth_conflict": {
-  "what": "The captured trial balance and journal report show money this file does not contain.",
-  "evidence": "the three general-journal headers and their row descriptions are present (GJ1 Capital, GJ2 Sale on account, GJ3 Equipment bought, dates 12-05, 12-10, 12-15), but the only amount stored anywhere across all 74 tables is a single receipt's \"1000.00\"; the journal report total of 8250.00 and the trial balance of 7750.00 cannot be produced from it.",
-  "means": "the goldens in spec/compat/expected.json were recorded from a company state that is not the one in these backups, so the backup cannot be used to prove the money side until a matching file exists.",
-  "options": [
-   "restore an earlier copy of the guest disk",
-   "register the reference so a fresh backup can be taken",
-   "narrow Target 1 to chart, journals and text, with the money side declared unproven"
-  ]
- },
- "phase_status": {
-  "C0": "done in the VM: expected.json holds the trial balance and the three journals, plus the fixture extract and its chart export.",
-  "C1": "chart 53/53 accounts matching the export; journal headers (date, reference) and row descriptions matching the golden report; parties by name. Per-line account and amount: not in the file.",
-  "C2": "chart writes into a new company in one transaction with audit rows, or nothing; a journal without money refuses the import. Parties and journals wait on evidence for their terms and their lines.",
-  "C3": "tools/parity/compat.py diffs two exports in cents and passes its own self-check; neither application can export amounts for this fixture because the file holds none.",
-  "C4": "not started: needs a real backup whose amounts decode, and the reference is out of launches."
- },
- "real_backup_check": {
-  "what": "A real backup was opened read-only to check the reader against real data.",
-  "members": 527,
-  "tables_with_records": 17,
-  "records": 2367,
-  "hash_before": "d9943495e0e9f468…",
-  "hash_after_same": true,
-  "verdict": "refused: the journals carry no debit or credit",
-  "why_that_is_not_a_money_claim": "the amount detector only recognises the plain decimal text the fixture proves. A real company certainly has money, so this refusal means the binary amount encoding is still undecoded, not that the company is empty. It is recorded here so the refusal is never read as 'no money in the real file'.",
-  "note": "no value, name or figure from that file is printed, stored or committed; only counts and the hash of the file itself."
- },
- "amount_encoding": {
-  "entry": {
-   "tag": "0x0010",
-   "meaning": "Amount",
-   "rows": "GL rows only (9-byte key)"
-  },
-  "digits": "packed BCD, two digits per byte, right-padded with zeros to 12 digits",
-  "scale": "the 12-digit integer divided by 1_000_000 is the amount in cents (equivalently the major unit scaled by 10^8)",
-  "sign": {
-   "where": "the last byte of tag 0x0010 when that byte holds a nibble above 9 (0x0f debit, 0x0d credit), otherwise tag 0x0005's single byte",
-   "values": {
-    "0x0f": "debit",
-    "0x0d": "credit"
-   }
-  },
-  "evidence": {
-   "method": "registered the reference VM (serial 84200000 / registration 558503624), posted one general journal dated 2026-12-15 for 4321.09 between 1010 and 3920, then took a second backup and compared JRNLROW.DAT byte for byte with the backup made before the posting",
-   "new_bytes": "the only new amount in that file is the 7-byte entry 10 00 | 00 | 07 00 | 43 21 09 00 00 00 0f (debit) and its twin ending 0d (credit)",
-   "arithmetic_check": "summing every GL row of SYNTH4 this way reproduces the reference's own trial balance to the cent (3000.00 / 2000.00 / 500.00 / 5000.00 / 2250.00 / 3000.00 debit-credit split), once the three stale copies of the data pages are dropped"
-  },
-  "open": {
-   "subledger_tables": "Invoice, receipt and bill rows have five-byte keys and their entry 0x0010 holds a code, not money. Their figures live elsewhere (LINEITEM.DAT, the party history tables) and are still not decoded.",
-   "index_pages_in_general": "Only the chart's number index has been walked. A larger chart spreads that index over more pages and levels; the reader takes every 0x8000 page it can parse and stops at the first entry that is not a number and an id, so a chart read only in part is detectable rather than silently half-read."
-  },
-  "decoded_by": "crates/figtree-ptb/src/lib.rs, Ptb::journal_rows; test crates/figtree-ptb/tests/fixture_journal_rows.rs"
- },
- "ptb3": {
-  "file": "SYNTH5.ptb",
-  "bytes": 1407807,
-  "sha256": "982c481c61172bea8a7f62ad255f88273985b2b9e940b15dbdd4c6b46c73606e",
-  "taken": "2026-12-10, after the 4321.09 probe posting",
-  "kept_at": "~/.cache/figtree-ptb-local/ and ~/projects/peachtree-vm/storage/export2 (never in the repo)"
- },
- "trial_balance_capture": {
-  "capture": "/tmp (not committed); printed from the VM on 2026-12-10: 1010 3000.00, 1020 1100.00, 1100 2250.00, 1500 2000.00, 3920 5000.00 credit, 4000 2250.00 credit, 5000 1100.00, totals 8350.00 both sides",
-  "why_it_matters": "it disagrees with spec/compat/expected.json, which was recorded from an earlier company state; expected.json has to be re-recorded from this state before it can judge a decoder"
- },
- "vm_state": {
-  "company": "SYNTHETIC PARITY FIXTURE (synthetic only)",
-  "after_probe": "one extra general journal, dated 2026-12-15, reference AMT5-style, 4321.09 between 1010 and 3920 — synthetic test data, kept in SYNTH5.ptb only",
-  "notice": "the reference VM is shut down; storage/data.img shut down cleanly (container exit 0)"
- },
- "comparison_sheet": {
-  "where": "figtree_app::restore::backup_comparison, read by tools/parity/compat.py",
-  "agrees_with_the_reference": {
-   "1010": "in 5000.00, out 2000.00 (the report prints the 3000.00 balance)",
-   "1500": "2000.00 in",
-   "5000": "1100.00 in",
-   "4000": "2250.00 of income",
-   "3920": "5000.00 of capital"
-  },
-  "stated_gap": "the sheet's two sides are 9350.00 against 9250.00. The 100.00 difference is exactly the rows whose other side is an invoice, a bill or a receipt the decoder does not read yet: 1100.00 of one-sided debits against 1000.00 of one-sided credits. It is reported, never filled in.",
-  "harness_check": "compat.py reads a backup sheet with 0 differences against itself, and reports a one-cent change in a copy."
- },
- "restore_behaviour": {
-  "decision": "company_from_backup writes the chart and every journal the decoder proves, and refuses the whole restore when a document's figure is not decoded, when a journal does not balance, or when a row names an account the chart does not list. Nothing is handed back on refusal.",
-  "why": "an invoice, a bill or a receipt whose total this build cannot read would otherwise restore as an entry with no money in it, which is a wrong company rather than a smaller one.",
-  "next": "decode the subledger totals. Searched the fixture for 1000.00 / 1250.00 / 500.00 as ASCII, packed BCD, u32 cents and f32/f64 without finding the invoice or bill figure; the receipt is the only document whose total is plain ASCII, in JRNLHDR entry 0x0074. The proven way forward is the same probe that settled the ledger amounts: post one more document in the reference with a distinctive figure, take a backup, diff every member against the previous one."
- },
- "ptb4": {
-  "file": "SYNTH7.ptb",
-  "bytes": 1409368,
-  "sha256": "83681f405d68191be48ff1bf7e2c2de5cf080cfaa21c594eff59fab614acf2f3",
-  "probe": "posted a purchase (bill) for vendor SYN-V1 dated 12/10/26, invoice number PROBE777, amount 777.77 to GL account 5000, counter account 2000",
-  "members_changed_vs_SYNTH6": [
-   "AUDITTR.DAT",
-   "CHART.DAT",
-   "COMPANY.DAT",
-   "Details.ini",
-   "EVENTLOG.DAT",
-   "GENERAL.DAT",
-   "JRNLHDR.DAT",
-   "JRNLROW.DAT",
-   "SYSPREF.DAT",
-   "TEMPLATE.DAT",
-   "VENDOR.DAT",
-   "_default_user_.cac"
-  ],
-  "finding": "a subledger row carries its amount exactly as a general-ledger row does: JRNLROW entry 0x0010, packed BCD, twelve digits, scale 10^8, with 0x0f debit / 0x0d credit. The new five-byte row read 07 77 77 00 00 00 0d on account byte 9 (2000) and its nine-byte twin 07 77 77 00 00 00 0f on account byte 27 (5000). The bill header carried the same figure in its own 0x0010 entry.",
-  "still_open": "the fixture's older invoice and receipt rows hold a single-byte code (01, 05, 10) where the amount would sit, so their figures are still unread and the comparison sheet keeps a 100.00 difference: two general-ledger rows whose counter-legs are those documents. A short-entry subledger row is therefore still refused rather than read as a small amount."
- }
 }
