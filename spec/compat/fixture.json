@@ -173,5 +173,17 @@
   "company": "SYNTHETIC PARITY FIXTURE (synthetic only)",
   "after_probe": "one extra general journal, dated 2026-12-15, reference AMT5-style, 4321.09 between 1010 and 3920 — synthetic test data, kept in SYNTH5.ptb only",
   "notice": "the reference VM is shut down; storage/data.img shut down cleanly (container exit 0)"
+ },
+ "comparison_sheet": {
+  "where": "figtree_app::restore::backup_comparison, read by tools/parity/compat.py",
+  "agrees_with_the_reference": {
+   "1010": "in 5000.00, out 2000.00 (the report prints the 3000.00 balance)",
+   "1500": "2000.00 in",
+   "5000": "1100.00 in",
+   "4000": "2250.00 of income",
+   "3920": "5000.00 of capital"
+  },
+  "stated_gap": "the sheet's two sides are 9350.00 against 9250.00. The 100.00 difference is exactly the rows whose other side is an invoice, a bill or a receipt the decoder does not read yet: 1100.00 of one-sided debits against 1000.00 of one-sided credits. It is reported, never filled in.",
+  "harness_check": "compat.py reads a backup sheet with 0 differences against itself, and reports a one-cent change in a copy."
  }
 }
