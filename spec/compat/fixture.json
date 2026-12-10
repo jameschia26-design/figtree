@@ -283,8 +283,36 @@
     "no_reference": "A header with rows but no reference is kept with a blank reference rather than dropping its money."
   },
   "restore_state": {
-    "decision": "fourteen of the fixture's fifteen journals pair with rows and balance; RCPT-1 states 1000.00 in entry 0x0074 and holds no row at all, and a payment header likewise, so the restore refuses the whole file and names the document",
-    "why": "the reference's own trial balance contains no effect for that receipt either, so an import of it would be a wrong company rather than a smaller one",
-    "next": "post a receipt in the reference whose rows are then inspected (done for SYNTH8's own receipt: rows carry their figures), then decide whether a row-less document can ever be trusted"
+    "decision": "a header whose transaction has no row record holding any amount is a document the file left without ledger lines; it is left out of the restore and named in the audit trail. A file where no journal carries a figure at all is still refused (PtbError::NoFigures).",
+    "why": "the reference's own trial balance prints no balance for such a document, so writing nothing for it is faithful; writing an entry with no money in it would not be.",
+    "result": "the fixture restores: 53 accounts, 13 balanced entries, RCPT-1 and one unnamed payment recorded as skipped, and the restored company's figures match spec/compat/expected.json account for account.",
+    "test": "crates/figtree-app/tests/restore_backup.rs::the_fixture_restores_and_reconciles_to_the_printed_balances",
+    "open": "the two row-less documents still cannot be reproduced as documents, only noted as skipped; a document store would be needed to carry them."
+  },
+  "ptb6": {
+    "_what": "SYNTH9: the customer's terms changed in the reference from the default (Prepaid, 0 days, 0.00 per cent) to a custom setting with 'Due in number of days' and the discount box ticked at 0.03 per cent, then saved. Taken after SYNTH8.",
+    "file": "SYNTH9.ptb",
+    "bytes": 1411627,
+    "sha256": "279caed34bd31abc45126677d80fd2ccfffed867de34b0f4529f5c4c2aac8e54",
+    "members_changed_vs_SYNTH8": [
+      "AUDITTR.DAT",
+      "COMPANY.DAT",
+      "CUSTOMER.DAT",
+      "SYSPREF.DAT",
+      "_default_user_.cac"
+    ],
+    "finding": "CUSTOMER.DAT changed as a file, but its one parsed record (SYN-C1) is byte-identical in every entry. The terms are therefore NOT in the customer's customer-table record, and the change landed on a page the record walker does not read.",
+    "where_the_terms_are_not": [
+      "CUSTOMER.DAT records",
+      "ADDRESS.DAT (party master data only)",
+      "any TERMS table: the container has none"
+    ],
+    "observed_ui": "Maintain Customers > Payment & Credit > Terms and Credit: a dropdown of 'Use default terms' / 'Customize terms for this customer', then radios C.O.D. / Prepaid / Due in number of days / Due on day of next month / Due at end of month, a 'Net due in n days' box, 'Use discounts' with 'Discount in n days' and 'Discount percent', 'Charge finance charges', and a credit limit and status.",
+    "next_probe": "Read the page in CUSTOMER.DAT whose bytes changed (around offset 52,230, page 12 of 4096) and identify the record framing there, or use the reference's own customer export to see the field order."
+  },
+  "credit_terms": {
+    "status": "gap",
+    "reason": "the terms a party carries are not in the customer or vendor record this build decodes, and no terms table exists in the container; the probe that changed them in the UI left every decoded entry untouched",
+    "consequence": "a restore writes parties with their names and kinds but cannot state their terms, and inventing Net 30 would be a lie about the company"
   }
 }
