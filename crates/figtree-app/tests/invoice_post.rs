@@ -51,6 +51,7 @@ fn a_posted_invoice_reaches_the_trial_balance() {
         party: party.clone(),
         kind: PartyKind::Customer,
         inactive: false,
+        terms_known: true,
     })
     .unwrap();
 
@@ -185,6 +186,7 @@ fn a_posted_bill_credits_payables_and_debits_purchases() {
         party: vendor.clone(),
         kind: PartyKind::Vendor,
         inactive: false,
+        terms_known: true,
     })
     .unwrap();
 
@@ -316,6 +318,7 @@ fn the_whole_fixture_reproduces_the_captured_trial_balance() {
         party: vendor.clone(),
         kind: PartyKind::Vendor,
         inactive: false,
+        terms_known: true,
     })
     .unwrap();
     let accounts = invoice::posting_accounts(&db.chart().unwrap()).unwrap();

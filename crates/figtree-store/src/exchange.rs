@@ -30,6 +30,15 @@ pub struct ExchangeParty {
     pub discount_days: i64,
     pub discount_percent: i64,
     pub inactive: bool,
+    /// False when the terms in this record are a placeholder because the source
+    /// backup states terms this build cannot read. A reader that cares about
+    /// terms must check this before trusting the three numbers above.
+    #[serde(default = "terms_known_default")]
+    pub terms_known: bool,
+}
+
+fn terms_known_default() -> bool {
+    true
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -77,6 +86,7 @@ impl Exchange {
                 discount_days: record.party.terms.discount_days,
                 discount_percent: record.party.terms.discount_percent,
                 inactive: record.inactive,
+                terms_known: record.terms_known,
             })
             .collect();
         parties.sort_by(|a, b| (&a.kind, &a.name).cmp(&(&b.kind, &b.name)));
@@ -244,6 +254,7 @@ impl Exchange {
                 party: record,
                 kind,
                 inactive: party.inactive,
+                terms_known: party.terms_known,
             })?;
         }
         Ok(())

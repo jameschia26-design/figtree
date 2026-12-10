@@ -183,6 +183,7 @@ pub fn import_csv(
                     party,
                     kind,
                     inactive: false,
+                    terms_known: true,
                 })
                 .map_err(|error| error.to_string())?;
                 imported += 1;

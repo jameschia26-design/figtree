@@ -156,6 +156,31 @@ fn the_fixture_restores_and_reconciles_to_the_printed_balances() {
         .expect("every journal that has ledger lines restores");
     assert_eq!(written, 53, "the whole chart is written");
 
+    // The parties come across with the names and kinds the file states, and
+    // their terms are recorded as unknown rather than as zero days.
+    // Two parties, because that is what this build can prove from the file: the
+    // address table holds one clean vendor name and one clean customer name, and
+    // the per-party tables carry a name this reader does not yet map. Reading
+    // three customers and four vendors out of the same bytes needs that mapping,
+    // which is a declared gap, not something to pad with guesses.
+    let parties = db.parties().expect("parties");
+    assert_eq!(parties.len(), 2, "one customer and one vendor");
+    for record in &parties {
+        assert!(
+            !record.terms_known,
+            "{} has terms this build has not read",
+            record.party.name
+        );
+        assert_eq!(record.party.terms.net_days, 0, "no term is invented");
+        assert!(!record.party.name.is_empty());
+    }
+    assert!(
+        parties
+            .iter()
+            .any(|p| p.kind == figtree_store::PartyKind::Customer),
+        "customers and vendors are kept apart"
+    );
+
     // Fourteen of the fifteen headers carry rows; the receipt RCPT-1 states a
     // figure in text and has no ledger line at all, so it is left out and the
     // audit trail says which document that was.

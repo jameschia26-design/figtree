@@ -52,6 +52,10 @@ pub struct PartyRecord {
     pub party: Party,
     pub kind: PartyKind,
     pub inactive: bool,
+    /// False when the record came from a backup that states terms this build
+    /// cannot read yet. The stored day counts are then zeroes, not the
+    /// company's terms, and a screen must not present them as if they were.
+    pub terms_known: bool,
 }
 
 /// Which way money moved when a party settled up.
@@ -156,13 +160,14 @@ impl CompanyDb {
         let party = &record.party;
         let tx = self.conn.transaction()?;
         tx.execute(
-            "INSERT INTO party(id,name,kind,net_days,discount_days,discount_percent,credit_limit,inactive)
-             VALUES(?1,?2,?3,?4,?5,?6,?7,?8)
+            "INSERT INTO party(id,name,kind,net_days,discount_days,discount_percent,credit_limit,inactive,terms_known)
+             VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9)
              ON CONFLICT(id) DO UPDATE SET
                name=excluded.name, kind=excluded.kind, net_days=excluded.net_days,
                discount_days=excluded.discount_days,
                discount_percent=excluded.discount_percent,
-               credit_limit=excluded.credit_limit, inactive=excluded.inactive",
+               credit_limit=excluded.credit_limit, inactive=excluded.inactive,
+               terms_known=excluded.terms_known",
             params![
                 party.id.to_string(),
                 party.name,
@@ -171,7 +176,8 @@ impl CompanyDb {
                 party.terms.discount_days,
                 party.terms.discount_percent,
                 party.credit_limit.map(Cents::cents),
-                record.inactive as i64
+                record.inactive as i64,
+                record.terms_known as i64
             ],
         )?;
         audit(&tx, "save", "party", &party.id.to_string())?;
@@ -184,7 +190,7 @@ impl CompanyDb {
         let raw = self
             .conn
             .query_row(
-                "SELECT id,name,kind,net_days,discount_days,discount_percent,credit_limit,inactive
+                "SELECT id,name,kind,net_days,discount_days,discount_percent,credit_limit,inactive,terms_known
                  FROM party WHERE id=?1",
                 params![id.to_string()],
                 party_raw,
@@ -198,7 +204,7 @@ impl CompanyDb {
 
     pub fn parties(&self) -> Result<Vec<PartyRecord>, StoreError> {
         let mut stmt = self.conn.prepare(
-            "SELECT id,name,kind,net_days,discount_days,discount_percent,credit_limit,inactive
+            "SELECT id,name,kind,net_days,discount_days,discount_percent,credit_limit,inactive,terms_known
              FROM party ORDER BY name, id",
         )?;
         let rows = stmt
@@ -753,7 +759,7 @@ fn replay(conn: &Connection, item: &mut Item) -> Result<(), StoreError> {
     Ok(())
 }
 
-type PartyRaw = (String, String, String, i64, i64, i64, Option<i64>, i64);
+type PartyRaw = (String, String, String, i64, i64, i64, Option<i64>, i64, i64);
 
 fn party_raw(row: &Row<'_>) -> rusqlite::Result<PartyRaw> {
     Ok((
@@ -765,11 +771,22 @@ fn party_raw(row: &Row<'_>) -> rusqlite::Result<PartyRaw> {
         row.get(5)?,
         row.get(6)?,
         row.get(7)?,
+        row.get(8)?,
     ))
 }
 
 fn party_from_raw(raw: PartyRaw) -> Result<PartyRecord, StoreError> {
-    let (id, name, kind, net_days, discount_days, discount_percent, credit_limit, inactive) = raw;
+    let (
+        id,
+        name,
+        kind,
+        net_days,
+        discount_days,
+        discount_percent,
+        credit_limit,
+        inactive,
+        terms_known,
+    ) = raw;
     Ok(PartyRecord {
         party: Party {
             id: Uuid::parse_str(&id).unwrap_or_else(|_| Uuid::new_v4()),
@@ -784,6 +801,7 @@ fn party_from_raw(raw: PartyRaw) -> Result<PartyRecord, StoreError> {
         },
         kind: PartyKind::parse(&kind)?,
         inactive: inactive != 0,
+        terms_known: terms_known != 0,
     })
 }
 

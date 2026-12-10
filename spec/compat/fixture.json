@@ -331,8 +331,9 @@
     }
   },
   "credit_terms": {
-    "status": "gap",
-    "reason": "the terms a party carries are not in the customer or vendor record this build decodes, and no terms table exists in the container; the probe that changed them in the UI left every decoded entry untouched",
-    "consequence": "a restore writes parties with their names and kinds but cannot state their terms, and inventing Net 30 would be a lie about the company"
+    "status": "gap, partially closed",
+    "reason": "the terms a party carries are not in the address table; they sit in the second copy of the per-party record, in a variable-length page this build does not read, and the day scale is not settled (see ptb6.terms_block)",
+    "what_restore_now_does": "writes each party's name and kind with the terms marked unknown: schema v10 adds party.terms_known, a list shows a dash instead of a day count, the exchange document carries the flag, and the audit trail records that no terms were set",
+    "party_count_gap": "the address table yields one clean customer name and one clean vendor name for SYNTH8. The per-party tables also carry names (a customer record holds 'Synthetic CSynthetic Customeustomer One', and the reference's own screen shows that same glued text as the name), so the true count is larger and reading it needs the per-party name entry mapped to its id. The web app scrapes three customers and four vendors from the same bytes, which is evidence a mapping exists, not evidence of what it is"
   }
 }

@@ -379,6 +379,35 @@ pub fn company_from_backup(
         db.save_journal(&entry)
             .map_err(|e| WizardError::Unreadable(e.to_string()))?;
     }
+    // The parties come across with the names and kinds the file states. Their
+    // credit terms are not decoded yet, so they are written as unknown rather
+    // than as zero days, which a screen would present as the company's terms.
+    for party in &company.parties {
+        let kind = if party.customer {
+            figtree_store::PartyKind::Customer
+        } else {
+            figtree_store::PartyKind::Vendor
+        };
+        db.save_party(&figtree_store::PartyRecord {
+            party: figtree_core::arap::Party::new(&party.name, figtree_core::arap::Terms::net(0)),
+            kind,
+            inactive: false,
+            terms_known: false,
+        })
+        .map_err(|e| WizardError::Unreadable(e.to_string()))?;
+    }
+    if !company.parties.is_empty() {
+        db.record_note(
+            "skip",
+            "party terms",
+            &format!(
+                "{} parties kept their names and kinds; their credit terms are not in a \
+                 form this build reads yet, so none were set",
+                company.parties.len()
+            ),
+        )
+        .map_err(|e| WizardError::Unreadable(e.to_string()))?;
+    }
     Ok((db, written))
 }
 

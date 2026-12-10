@@ -23,6 +23,7 @@ fn party_record(name: &str, kind: PartyKind) -> PartyRecord {
         party,
         kind,
         inactive: false,
+        terms_known: true,
     }
 }
 
@@ -315,6 +316,7 @@ fn posting_an_invoice_writes_the_document_and_the_journal_together() {
         party: customer.clone(),
         kind: PartyKind::Customer,
         inactive: false,
+        terms_known: true,
     })
     .unwrap();
 

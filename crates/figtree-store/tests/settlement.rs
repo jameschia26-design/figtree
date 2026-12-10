@@ -50,6 +50,7 @@ fn party(db: &mut CompanyDb, kind: PartyKind) -> Party {
         party: party.clone(),
         kind,
         inactive: false,
+        terms_known: true,
     })
     .expect("party");
     party

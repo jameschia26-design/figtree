@@ -4795,6 +4795,7 @@ impl Shell {
                 party: figtree_core::arap::Party::new(name, figtree_core::arap::Terms::net(30)),
                 kind,
                 inactive: false,
+                terms_known: true,
             });
         }
         self.status.company = "Figtree Sample Company".to_string();
@@ -7900,6 +7901,7 @@ impl Shell {
                         figtree_store::subledger::PartyKind::Customer
                     },
                     inactive: form.inactive,
+                    terms_known: true,
                 };
                 let party_id = record.party.id;
                 let fields = form.fields.clone();
@@ -11081,7 +11083,13 @@ impl Shell {
                 .map(|p| {
                     vec![
                         p.party.name.clone(),
-                        format!("{}", p.party.terms.net_days),
+                        if p.terms_known {
+                            format!("{}", p.party.terms.net_days)
+                        } else {
+                            // The backup states terms this build does not read
+                            // yet; a zero here would read as due immediately.
+                            "—".to_string()
+                        },
                         p.party
                             .credit_limit
                             .map(|c| c.display())
@@ -14670,6 +14678,7 @@ fn demo_company() -> figtree_store::CompanyDb {
             party,
             kind,
             inactive: false,
+            terms_known: true,
         })
         .expect("party");
         let label = if kind == PartyKind::Vendor {

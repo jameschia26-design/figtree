@@ -51,6 +51,7 @@ fn filled() -> CompanyDb {
         party: Party::new("Synthetic Customer", Terms::net(30)),
         kind: PartyKind::Customer,
         inactive: false,
+        terms_known: true,
     })
     .unwrap();
     db
@@ -154,6 +155,7 @@ fn an_unknown_party_kind_is_named_not_guessed() {
         discount_days: 0,
         discount_percent: 0,
         inactive: false,
+        terms_known: true,
     }];
     document.checksums.remove("parties");
     let mut target = company("Synthetic Exchange Co");
