@@ -839,11 +839,17 @@ const ROW_SIDE_ENTRY: u16 = 0x0005;
 const SIDE_DEBIT: u8 = 0x0f;
 const SIDE_CREDIT: u8 = 0x0d;
 
-/// A general-ledger row's key is nine bytes: an account byte, the transaction
-/// number, then the row's own number. A subledger row's key is five bytes and
-/// its entry `0x0010` holds something else entirely, so only the nine-byte rows
-/// are read as amounts.
+/// A ledger row's key starts with the account byte and then the transaction
+/// number. Nine-byte keys are general-ledger rows; five-byte keys are the
+/// subledger rows of a purchase, a sale or a payment.
+///
+/// Both carry their figure in entry `0x0010`, proved by posting a bill of
+/// 777.77 in the reference: the new five-byte row read `07 77 77 00 00 00 0d`
+/// and its general-ledger twin `07 77 77 00 00 00 0f`. A *single-byte* `0x0010`
+/// on a five-byte row is a code, not money (the fixture's older invoice and
+/// receipt rows hold `05`, `01` or `10`), so those rows are left alone.
 const GL_ROW_KEY_LEN: usize = 9;
+const SUBLEDGER_ROW_KEY_LEN: usize = 5;
 const ROW_DESCRIPTION_ENTRY: u16 = 0x0b;
 
 /// The side byte, if this byte cannot be a BCD digit.
@@ -859,11 +865,19 @@ fn side_byte(byte: u8) -> Option<bool> {
 /// shape. Refusing beats guessing: a wrong figure would be indistinguishable
 /// from a right one downstream.
 fn row_amount(record: &Record) -> Option<(i64, bool)> {
-    if record.key.len() != GL_ROW_KEY_LEN {
-        return None;
-    }
+    let subledger = match record.key.len() {
+        GL_ROW_KEY_LEN => false,
+        SUBLEDGER_ROW_KEY_LEN => true,
+        _ => return None,
+    };
     let amount = record.field(ROW_AMOUNT_ENTRY)?.data.as_slice();
     if amount.is_empty() || amount.len() > 6 + 1 {
+        return None;
+    }
+    // One byte is a code where a subledger row is concerned, and only a figure
+    // on a general-ledger row, so a short entry there is refused rather than
+    // read as a small amount.
+    if subledger && amount.len() < 2 {
         return None;
     }
     let (digits, side) = match side_byte(*amount.last()?) {
@@ -1236,9 +1250,24 @@ mod tests {
     }
 
     #[test]
-    fn a_subledger_row_is_not_read_as_an_amount() {
-        // Five-byte keys select subledger rows, whose entry 0x0010 holds a code
-        // rather than a figure; reading it as money would invent a number.
+    fn a_subledger_row_carries_its_amount_the_same_way() {
+        // A bill of 777.77 posted in the reference wrote this five-byte row: the
+        // account byte 9, transaction 13, then the amount and the credit side.
+        let dat = dat_with_key(
+            &[0x09u8, 0x00, 0x00, 0x00, 0x0d],
+            &[(
+                ROW_AMOUNT_ENTRY,
+                &[0x07, 0x77, 0x77, 0x00, 0x00, 0x00, 0x0d],
+            )],
+        );
+        let table = Dat::parse("JRNLROW.DAT", &dat).expect("parses");
+        assert_eq!(row_amount(&table.records[0]), Some((77_777, true)));
+    }
+
+    #[test]
+    fn a_single_byte_code_on_a_subledger_row_is_not_money() {
+        // The fixture's older invoice and receipt rows hold a one-byte code in
+        // 0x0010; read as a figure it would become a small invented amount.
         let dat = dat_with_key(
             &[0x09u8, 0x00, 0x00, 0x00, 0x04],
             &[(ROW_AMOUNT_ENTRY, &[0x05]), (ROW_SIDE_ENTRY, &[0x0d])],

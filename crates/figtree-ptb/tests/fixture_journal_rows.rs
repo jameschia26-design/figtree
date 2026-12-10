@@ -107,6 +107,32 @@ fn a_journal_header_carries_the_rows_that_balance_it() {
 }
 
 #[test]
+fn a_posted_bill_posts_both_of_its_legs() {
+    let Some(after) = cached("SYNTH7.ptb") else {
+        eprintln!("fixture not in the cache; nothing checked");
+        return;
+    };
+    let backup = Ptb::open(&after).expect("opens");
+    let rows = backup.journal_rows().expect("rows");
+    // The bill of 777.77 posted in the reference: the expense side lands on a
+    // general-ledger row and the payable side on a five-byte subledger row, and
+    // both carry the same figure, one each way.
+    let pairs: Vec<(Option<String>, i64, bool)> = rows
+        .iter()
+        .filter(|r| r.transaction == 13)
+        .map(|r| (r.account.clone(), r.cents, r.credit))
+        .collect();
+    assert!(
+        pairs.contains(&(Some("5000".into()), 77_777, false)),
+        "{pairs:?}"
+    );
+    assert!(
+        pairs.contains(&(Some("2000".into()), 77_777, true)),
+        "{pairs:?}"
+    );
+}
+
+#[test]
 fn the_reference_trial_balance_comes_back_out_of_the_rows() {
     let (Some(before), Some(after)) = (cached("SYNTH4.ptb"), cached("SYNTH5.ptb")) else {
         eprintln!("fixtures not in the cache; nothing checked");
