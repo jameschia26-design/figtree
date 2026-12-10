@@ -1,114 +1,119 @@
 {
- "_what": "Ground truth for the .ptb compatibility check: the synthetic company's chart totals as the reference itself displays them. Recorded from the offline VM, not from our decoder, so a decoder that agrees with this cannot be agreeing with itself.",
- "_source": "spec/goldens/trial-balance.json, capture p-253-trial-balance-with-data.png (General Ledger Trial Balance, As of Dec 31, 2026, printed in Detail Format)",
- "_status": "STALE as of 2026-12-10. The company state now in the VM prints totals of 8350.00 a side with an extra checking account (1020 1100.00) and Cost of Sales at 1100.00, so these rows no longer describe the file being decoded. Kept for the journal dates and references only until the figures are re-recorded from the reference. The trial balance captured from the VM on 2026-12-10 is listed in spec/compat/fixture.json under trial_balance_capture.",
- "company": "SYNTHETIC PARITY FIXTURE",
- "as_of": "2026-12-31",
- "accounts": [
-  {
-   "number": "1010",
-   "description": "Cash on Hand",
-   "debit": "3000.00",
-   "credit": "0.00"
+  "_what": "Ground truth for the .ptb compatibility check: the synthetic company's figures as the reference itself prints them. Recorded from the offline VM, not from our decoder, so a decoder that agrees with this cannot be agreeing with itself.",
+  "_source": "General Ledger Trial Balance, As of Dec 31, 2026, printed in the reference on 2026-12-10 after the bill of 777.77, the invoice and the receipt in spec/compat/fixture.json (capture p-659-trial-balance-synth8.png); journals from spec/goldens/general-journal-report.json and capture p-143-golden-general-journal.png (General Journal, Dec 1 2026 to Dec 31 2026).",
+  "_status": "CURRENT as of 2026-12-10. Each account shows the balance the report prints in its own Debit Amt or Credit Amt column, so the two columns meet at 13,448.86. The rows behind those balances now decode and reproduce them to the cent; see spec/compat/fixture.json under ground_truth_synth8 for what each row carries.",
+  "company": "SYNTHETIC PARITY FIXTURE",
+  "as_of": "2026-12-31",
+  "accounts": [
+    {
+      "number": "1010",
+      "description": "Cash on Hand",
+      "debit": "7321.09",
+      "credit": "0.00"
+    },
+    {
+      "number": "1020",
+      "description": "Checking Account",
+      "debit": "0.00",
+      "credit": "445.68"
+    },
+    {
+      "number": "1100",
+      "description": "Accounts Receivable",
+      "debit": "2250.00",
+      "credit": "0.00"
+    },
+    {
+      "number": "1500",
+      "description": "Property and Equipment",
+      "debit": "2000.00",
+      "credit": "0.00"
+    },
+    {
+      "number": "2000",
+      "description": "Accounts Payable",
+      "debit": "0.00",
+      "credit": "777.77"
+    },
+    {
+      "number": "3920",
+      "description": "Paid-in Capital",
+      "debit": "0.00",
+      "credit": "9197.64"
+    },
+    {
+      "number": "4000",
+      "description": "Professional Fees",
+      "debit": "0.00",
+      "credit": "3027.77"
+    },
+    {
+      "number": "5000",
+      "description": "Cost of Sales",
+      "debit": "1877.77",
+      "credit": "0.00"
+    }
+  ],
+  "totals": {
+    "debit": "13448.86",
+    "credit": "13448.86"
   },
-  {
-   "number": "1100",
-   "description": "Accounts Receivable",
-   "debit": "2250.00",
-   "credit": "0.00"
-  },
-  {
-   "number": "1500",
-   "description": "Property and Equipment",
-   "debit": "2000.00",
-   "credit": "0.00"
-  },
-  {
-   "number": "2000",
-   "description": "Accounts Payable",
-   "debit": "0.00",
-   "credit": "500.00"
-  },
-  {
-   "number": "3920",
-   "description": "Paid-In Capital",
-   "debit": "0.00",
-   "credit": "5000.00"
-  },
-  {
-   "number": "4000",
-   "description": "Professional Fees",
-   "debit": "0.00",
-   "credit": "2250.00"
-  },
-  {
-   "number": "5000",
-   "description": "Cost of Sales",
-   "debit": "500.00",
-   "credit": "0.00"
+  "journal_source": "spec/goldens/general-journal-report.json and capture p-143-golden-general-journal.png (General Journal, For the Period From Dec 1, 2026 to Dec 31, 2026, Detail Format)",
+  "journals": [
+    {
+      "date": "2026-12-05",
+      "reference": "GJ1",
+      "description": "Capital",
+      "lines": [
+        {
+          "account": "1010",
+          "debit": "5000.00",
+          "credit": "0.00"
+        },
+        {
+          "account": "3920",
+          "debit": "0.00",
+          "credit": "5000.00"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "reference": "GJ2",
+      "description": "Sale on account",
+      "lines": [
+        {
+          "account": "1100",
+          "debit": "1250.00",
+          "credit": "0.00"
+        },
+        {
+          "account": "4000",
+          "debit": "0.00",
+          "credit": "1250.00"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "reference": "GJ3",
+      "description": "Equipment bought; cash paid",
+      "lines": [
+        {
+          "account": "1500",
+          "debit": "2000.00",
+          "credit": "0.00"
+        },
+        {
+          "account": "1010",
+          "debit": "0.00",
+          "credit": "2000.00"
+        }
+      ]
+    }
+  ],
+  "journal_totals": {
+    "debit": "8250.00",
+    "credit": "8250.00"
   }
- ],
- "totals": {
-  "debit": "7750.00",
-  "credit": "7750.00"
- },
- "journal_source": "spec/goldens/general-journal-report.json and capture p-143-golden-general-journal.png (General Journal, For the Period From Dec 1, 2026 to Dec 31, 2026, Detail Format)",
- "journals": [
-  {
-   "date": "2026-12-05",
-   "reference": "GJ1",
-   "description": "Capital",
-   "lines": [
-    {
-     "account": "1010",
-     "debit": "5000.00",
-     "credit": "0.00"
-    },
-    {
-     "account": "3920",
-     "debit": "0.00",
-     "credit": "5000.00"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-10",
-   "reference": "GJ2",
-   "description": "Sale on account",
-   "lines": [
-    {
-     "account": "1100",
-     "debit": "1250.00",
-     "credit": "0.00"
-    },
-    {
-     "account": "4000",
-     "debit": "0.00",
-     "credit": "1250.00"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-15",
-   "reference": "GJ3",
-   "description": "Equipment bought; cash paid",
-   "lines": [
-    {
-     "account": "1500",
-     "debit": "2000.00",
-     "credit": "0.00"
-    },
-    {
-     "account": "1010",
-     "debit": "0.00",
-     "credit": "2000.00"
-    }
-   ]
-  }
- ],
- "journal_totals": {
-  "debit": "8250.00",
-  "credit": "8250.00"
- },
- "_superseded_by": "spec/compat/fixture.json -> amounts_absent (superseded), amount_encoding, trial_balance_capture"
 }

@@ -269,21 +269,13 @@
     "side_behind_a_link": "A payment writes its document link in one 0x0005 entry and the side in the next, so the side is the short 0x0005 rather than the first one."
   },
   "ground_truth_synth8": {
-    "_what": "The reference's own General Ledger Trial Balance, printed As of Dec 31 2026 with SYNTH8 loaded, captured 2026-12-10. Debit balances positive.",
-    "capture": "peachtree-vm captures are local only; the table is transcribed here, not the screen",
-    "as_of": "2026-12-31",
-    "accounts": {
-      "1010": 7321.09,
-      "1020": -445.68,
-      "1100": 2250.0,
-      "1500": 2000.0,
-      "2000": -777.77,
-      "3920": -9197.64,
-      "4000": -3027.77,
-      "5000": 1877.77
-    },
-    "total": 13448.86,
-    "agreement": "crates/figtree-ptb now reproduces every line of this table from JRNLROW alone, to the cent, and both sides of the sheet meet at 17380.95."
+    "_what": "The reference's own General Ledger Trial Balance with SYNTH8 loaded, printed As of Dec 31 2026 and captured 2026-12-10 (peachtree-vm captures/p-659-trial-balance-synth8.png).",
+    "recorded_in": "spec/compat/expected.json — that file is the one home for the figures; they are not repeated here.",
+    "agreement": "crates/figtree-ptb reproduces every line of that table from JRNLROW alone, to the cent, and both sides of the comparison sheet meet at 17380.95.",
+    "tests": [
+      "crates/figtree-ptb/tests/expected_fixture.rs::the_decoded_rows_reproduce_each_printed_balance",
+      "crates/figtree-app/tests/backup_comparison.rs::the_sheet_agrees_with_the_trial_balance_the_reference_prints"
+    ]
   },
   "journal_headers": {
     "transaction_number": "key bytes 35.. little-endian, of whatever width is present: one byte on a general journal (0x01 for GJ1), four on a document (0d 00 00 00 for the bill numbered 13). The older rule that read the first two bytes big-endian paired documents with the wrong rows.",

@@ -191,3 +191,36 @@ fn the_fixture_is_refused_because_its_journals_carry_no_money() {
         other => panic!("expected a refusal, got {other:?}"),
     }
 }
+
+/// The decoder must land on the printed balances, not merely on a set of
+/// figures that happen to add up.
+#[test]
+fn the_decoded_rows_reproduce_each_printed_balance() {
+    let path = std::path::PathBuf::from(std::env::var("HOME").expect("HOME"))
+        .join(".cache/figtree-ptb-local/SYNTH8.ptb");
+    if !path.is_file() {
+        eprintln!("fixture not in the cache; nothing checked");
+        return;
+    }
+    let raw = std::fs::read_to_string(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../spec/compat/expected.json"
+    ))
+    .expect("expected.json");
+    let doc: Value = serde_json::from_str(&raw).expect("json");
+
+    let backup = figtree_ptb::Ptb::open(&path).expect("opens");
+    let mut net: std::collections::BTreeMap<String, i64> = Default::default();
+    for row in backup.journal_rows().expect("rows") {
+        let account = row.account.expect("every row names its account");
+        let signed = if row.credit { -row.cents } else { row.cents };
+        *net.entry(account).or_default() += signed;
+    }
+    for account in doc["accounts"].as_array().expect("accounts") {
+        let number = account["number"].as_str().expect("number");
+        let printed = cents(account["debit"].as_str().expect("debit"))
+            - cents(account["credit"].as_str().expect("credit"));
+        let decoded = net.get(number).copied().unwrap_or(0);
+        assert_eq!(decoded, printed, "account {number}");
+    }
+}

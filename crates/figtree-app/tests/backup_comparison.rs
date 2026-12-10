@@ -76,41 +76,29 @@ fn the_sheet_agrees_with_the_trial_balance_the_reference_prints() {
         eprintln!("fixture not in the cache; nothing checked");
         return;
     };
+    let raw = std::fs::read_to_string(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../spec/compat/expected.json"
+    ))
+    .expect("expected.json");
+    let doc: serde_json::Value = serde_json::from_str(&raw).expect("json");
     let sheet = backup_comparison(&path).expect("reads");
-    // Printed by the reference on 2026-12-10, As of Dec 31 2026, after the
-    // bill of 777.77, the invoice and the receipt taken for this reading:
-    // a debit balance is positive here.
-    let printed = [
-        ("1010", 7_321.09_f64),
-        ("1020", -445.68),
-        ("1100", 2_250.00),
-        ("1500", 2_000.00),
-        ("2000", -777.77),
-        ("3920", -9_197.64),
-        ("4000", -3_027.77),
-        ("5000", 1_877.77),
-    ];
-    for (number, want) in printed {
-        let account = sheet["accounts"]
+    let cents = |text: &str| -> f64 { text.parse().expect("number") };
+    for account in doc["accounts"].as_array().expect("accounts") {
+        let number = account["number"].as_str().expect("number");
+        let printed = cents(account["debit"].as_str().expect("debit"))
+            - cents(account["credit"].as_str().expect("credit"));
+        let row = sheet["accounts"]
             .as_array()
             .expect("accounts")
             .iter()
             .find(|a| a["number"] == number)
             .unwrap_or_else(|| panic!("account {number} missing"));
-        let debit: f64 = account["debit"]
-            .as_str()
-            .expect("debit")
-            .parse()
-            .expect("number");
-        let credit: f64 = account["credit"]
-            .as_str()
-            .expect("credit")
-            .parse()
-            .expect("number");
+        let net = cents(row["debit"].as_str().expect("debit"))
+            - cents(row["credit"].as_str().expect("credit"));
         assert!(
-            (debit - credit - want).abs() < 0.005,
-            "account {number} reads {} but the reference prints {want}",
-            debit - credit
+            (net - printed).abs() < 0.005,
+            "account {number} reads {net} but the reference prints {printed}"
         );
     }
     // Both sides of the printed table meet, so the sheet must as well.
