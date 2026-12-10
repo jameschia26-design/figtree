@@ -52,7 +52,8 @@
    "undecoded": 2,
    "duplicates_dropped": 30,
    "lines_decoded": true
-  }
+  },
+  "account_id": "SOLVED. CHART.DAT keeps a number-keyed index page (page type 0x8000) whose entries are 24 bytes from offset 0x12: four ASCII digits of the account number, twelve bytes of page business, then a u32 reading 0x6ff + the account's id, then four 0xff bytes. The id is the first byte of a ledger row's key. Six pairs check out against journals the reference itself posted: 1010=1, 1100=3, 1500=7, 4000=21, 5000=27, 3920=51. The last was forced by posting a fresh 123.45 journal to 3920 against 4000 and reading the row back out of SYNTH6. A row is attached only when the chart lists its id; anything else stays unattached."
  },
  "layout": {
   "_source": "derived by hexdump against this fixture's own values, see crates/figtree-ptb",
@@ -152,9 +153,8 @@
    "arithmetic_check": "summing every GL row of SYNTH4 this way reproduces the reference's own trial balance to the cent (3000.00 / 2000.00 / 500.00 / 5000.00 / 2250.00 / 3000.00 debit-credit split), once the three stale copies of the data pages are dropped"
   },
   "open": {
-   "account_id": "a GL row's key starts with one byte that selects the account. Known pairs: 1010 -> 1, 1100 -> 3, 1500 -> 7, 4000 -> 21, 5000 -> 27, and a 51 seen on the row the trial balance attributes to 3920. Sorted by account number in the 53-account chart, 1010/1100/1500 sit at rank 1/3/7 (matches), 4000 at 25 and 5000 at 31 (both four too high). A creation-order reading explains that: four accounts below 4000 were added after the company was made, so every later account's id is four below its rank. It does not explain 51 on the 3920 row, which the same reading predicts as 18. The 51 is therefore either a wrong association or an account whose number is not 3920, and until one of those is settled no account is attached to a decoded row.",
-   "subledger": "5-byte keys (invoices, receipts, bills) carry no amount entry; their figures live in another table and are still undecoded",
-   "account_id_next": "post one more journal in the reference, to 3920 and to 4000, and read the two key bytes off the new rows. If 3920 comes out 18 the rank-minus-four reading holds and the 51 was a mis-association; if 51 comes back again the reading is wrong and the ids are creation order with a different history than the chart numbers suggest."
+   "subledger_tables": "Invoice, receipt and bill rows have five-byte keys and their entry 0x0010 holds a code, not money. Their figures live elsewhere (LINEITEM.DAT, the party history tables) and are still not decoded.",
+   "index_pages_in_general": "Only the chart's number index has been walked. A larger chart spreads that index over more pages and levels; the reader takes every 0x8000 page it can parse and stops at the first entry that is not a number and an id, so a chart read only in part is detectable rather than silently half-read."
   },
   "decoded_by": "crates/figtree-ptb/src/lib.rs, Ptb::journal_rows; test crates/figtree-ptb/tests/fixture_journal_rows.rs"
  },
