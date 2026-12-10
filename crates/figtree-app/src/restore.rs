@@ -218,6 +218,109 @@ pub fn read_backup(path: &std::path::Path) -> Result<Vec<BackupCompany>, WizardE
     }])
 }
 
+/// What a backup says, in the shape the compatibility harness compares.
+///
+/// This reads the backup as it stands: the chart, and every row whose account
+/// and figure the decoder proves. It does not refuse on undecoded documents —
+/// a reader comparing two programs wants to see the gap, not a silence — but it
+/// never invents a figure: an account or an amount the file does not state is
+/// simply absent from the totals.
+pub fn backup_comparison(path: &std::path::Path) -> Result<serde_json::Value, WizardError> {
+    use serde_json::json;
+    let backup =
+        figtree_ptb::Ptb::open(path).map_err(|e| WizardError::Unreadable(e.to_string()))?;
+    let accounts = backup
+        .accounts()
+        .map_err(|e| WizardError::Unreadable(e.to_string()))?;
+    let rows = backup
+        .journal_rows()
+        .map_err(|e| WizardError::Unreadable(e.to_string()))?;
+
+    let mut totals: std::collections::BTreeMap<String, (i64, i64)> = Default::default();
+    for row in &rows {
+        let Some(account) = row.account.as_ref() else {
+            continue;
+        };
+        let total = totals.entry(account.clone()).or_default();
+        if row.credit {
+            total.1 += row.cents;
+        } else {
+            total.0 += row.cents;
+        }
+    }
+
+    let mut chart = Vec::with_capacity(accounts.len());
+    for account in &accounts {
+        let Some(kind) = figtree_core::account::AccountType::from_reference_number(account.kind)
+        else {
+            return Err(WizardError::Unreadable(format!(
+                "account {} has an account type this build does not know ({})",
+                account.number, account.kind
+            )));
+        };
+        let (debit, credit) = totals.get(&account.number).copied().unwrap_or((0, 0));
+        chart.push(json!({
+            "number": account.number,
+            "description": account.description,
+            "type": kind.label(),
+            "normal_balance": if kind.is_credit_balance() { "credit" } else { "debit" },
+            "debit": amount(debit),
+            "credit": amount(credit),
+        }));
+    }
+
+    // One line per decoded row, grouped by the entry the row belongs to. A
+    // document whose rows the decoder cannot read contributes nothing here,
+    // and the totals above show that as a gap rather than a zero.
+    let mut entries: Vec<serde_json::Value> = Vec::new();
+    for journal in backup
+        .journals()
+        .map_err(|e| WizardError::Unreadable(e.to_string()))?
+    {
+        if journal.rows.is_empty() {
+            continue;
+        }
+        let lines: Vec<serde_json::Value> = journal
+            .rows
+            .iter()
+            .map(|row| {
+                json!({
+                    "account": row.account,
+                    "description": row.description,
+                    "debit": amount(if row.credit { 0 } else { row.cents }),
+                    "credit": amount(if row.credit { row.cents } else { 0 }),
+                })
+            })
+            .collect();
+        entries.push(json!({
+            "date": journal.date,
+            "reference": journal.reference,
+            "lines": lines,
+        }));
+    }
+
+    let debit: i64 = rows.iter().filter(|r| !r.credit).map(|r| r.cents).sum();
+    let credit: i64 = rows.iter().filter(|r| r.credit).map(|r| r.cents).sum();
+    Ok(json!({
+        "format": 1,
+        "company": path
+            .file_stem()
+            .map(|s| s.to_string_lossy().into_owned())
+            .unwrap_or_else(|| "Backup".to_string()),
+        "accounts": chart,
+        "journals": entries,
+        "journal_totals": { "debit": amount(debit), "credit": amount(credit) },
+        "rows_without_account": rows.iter().filter(|r| r.account.is_none()).count(),
+    }))
+}
+
+/// Cents as decimal text, never a float.
+fn amount(cents: i64) -> String {
+    let sign = if cents < 0 { "-" } else { "" };
+    let cents = cents.abs();
+    format!("{sign}{}.{:02}", cents / 100, cents % 100)
+}
+
 /// Build a company from a backup's chart.
 ///
 /// The company is built in memory and only handed back once every account has
