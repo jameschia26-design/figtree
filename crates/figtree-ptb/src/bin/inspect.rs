@@ -34,6 +34,22 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         println!("accounts {} (all-digit numbers {numeric})", accounts.len());
         return Ok(());
     }
+    if std::env::args().any(|a| a == "--accounts") {
+        // Number and heading only, as JSON: the shape both sides compare.
+        let accounts = backup.accounts().unwrap_or_default();
+        let rows: Vec<String> = accounts
+            .iter()
+            .map(|a| {
+                format!(
+                    "{{\"number\":\"{}\",\"name\":\"{}\"}}",
+                    a.number,
+                    a.description.replace('\\', "\\\\").replace('"', "\\\"")
+                )
+            })
+            .collect();
+        println!("[{}]", rows.join(","));
+        return Ok(());
+    }
     println!("members {}", names.len());
     for summary in backup.summary() {
         println!(

@@ -1,0 +1,42 @@
+{
+  "_what": "What the Fig Tree web app (the separate project in ~/projects/sage) reads from the same synthetic backup as this build, measured 2026-12-10 with its own importer, run from a copy. Black-box: its output only; no code copied.",
+  "file": "SYNTH8.ptb",
+  "sha256": "5a34ee9d127840974e1537588036c80f470c64513217a24a030d9b265d14bc40",
+  "their_entry_point": "python3 seed_import.py <copy.ptb> --out <json> [--chart/--journal/--party CSVs]",
+  "from_the_backup_alone": {
+    "accounts": 53,
+    "customers": 3,
+    "vendors": 4,
+    "journal_entries": 0,
+    "account_balances": 0,
+    "party_balances": 0,
+    "note": "their own docs: dates, transactions and balances are not decoded from a .ptb"
+  },
+  "chart_agreement": {
+    "numbers_and_headings": "53 of 53 agree, none missing on either side",
+    "types": "11 of 53 agree; 18 come out Unclassified and 24 carry a coarser label (Expenses for Expense, every equity kind collapsed to Equity), because the type is inferred from heading words rather than read from the file"
+  },
+  "party_divergence": {
+    "customers_theirs": [
+      "Synthetic CSynthetic Customeustomer One",
+      "AirborneQ",
+      "Synthetic Customer One"
+    ],
+    "customers_ours": [
+      "Synthetic Customer One",
+      "Airborne",
+      "Synthetic Customer Two"
+    ],
+    "cause": "with no party index pages read, their importer scrapes printable runs out of the page bytes, so names arrive mangled and without identifiers",
+    "note": "their own message says so: 'this backup has no party index pages, so names were scraped'"
+  },
+  "bridge_measured": {
+    "how": "this build restored SYNTH8, wrote its four exchange CSVs, and their importer was run again with --balances-csv and --journal-csv",
+    "accounts": 53,
+    "balances": "53 of 53 equal to the cent against the sheet this build writes",
+    "journal_entries": 13,
+    "balancing": "every transaction sums to zero, which their importer enforces",
+    "still_diverging": "account types and party names, for the reasons above"
+  },
+  "conclusion": "Target 1 is met for the chart, and for journals and balances only through the exchange CSVs, because the web app cannot read a journal out of a .ptb at all. The type and party-name differences are in their reader, not in the file: the same bytes give one answer here and a coarser one there."
+}

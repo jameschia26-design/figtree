@@ -13,10 +13,12 @@ fn main() -> Result<(), String> {
     match args.as_slice() {
         [what, from] if what == "export" => export(from, &format!("{from}.json")),
         [what, from, to] if what == "compare" => comparison(from, to),
+        [what, from, to] if what == "csv" => csv(from, to),
         [what, from, to] if what == "export" => export(from, to),
         [what, from, to] if what == "import" => import(from, to),
         _ => Err("usage: exchange export <company.db> [out.json]\n       \
              exchange compare <company.db> <out.json>\n       \
+             exchange csv <company.db> <dir>\n       \
              exchange import <in.json> <company.db>"
             .into()),
     }
@@ -43,6 +45,20 @@ fn comparison(from: &str, to: &str) -> Result<(), String> {
         .map_err(|e| e.to_string())?;
     std::fs::write(to, json).map_err(|e| e.to_string())?;
     println!("wrote {to}");
+    Ok(())
+}
+
+fn csv(from: &str, dir: &str) -> Result<(), String> {
+    let db = CompanyDb::open(from).map_err(|e| e.to_string())?;
+    let document = Exchange::read(&db).map_err(|e| e.to_string())?;
+    let written = document
+        .write_csv_dir(std::path::Path::new(dir))
+        .map_err(|e| e.to_string())?;
+    println!(
+        "{} -> {} files in {dir}",
+        document.csv_summary(),
+        written.len()
+    );
     Ok(())
 }
 

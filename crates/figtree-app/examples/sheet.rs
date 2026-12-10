@@ -49,6 +49,26 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         return Ok(());
     }
+    if let Some(at) = std::env::args().position(|a| a == "--write") {
+        // The restore path itself, into a named database file: the same company
+        // the wizard builds, so the exchange CSVs can be taken from it.
+        let target = std::env::args()
+            .nth(at + 1)
+            .ok_or("--write needs a database path")?;
+        let (db, written) = figtree_app::restore::company_from_backup(
+            std::path::Path::new(&path),
+            "COMPAT SYNTH8",
+            &figtree_core::period::PeriodSettings::new(
+                1,
+                figtree_core::period::Period::new(2026, 12),
+            ),
+        )?;
+        db.save_copy(&target)?;
+        println!("wrote {written} entries into {target}");
+        let document = figtree_store::exchange::Exchange::read(&db)?;
+        println!("{}", document.csv_summary());
+        return Ok(());
+    }
     let sheet = figtree_app::restore::backup_comparison(std::path::Path::new(&path))?;
     println!("{}", serde_json::to_string_pretty(&sheet)?);
     Ok(())

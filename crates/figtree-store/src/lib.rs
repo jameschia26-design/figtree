@@ -10,6 +10,7 @@ use rusqlite::{params, Connection};
 use uuid::Uuid;
 
 pub mod exchange;
+pub mod exchange_csv;
 pub mod payroll;
 pub mod subledger;
 pub use subledger::{DocumentKind, DocumentRecord, ItemMove, MoveKind, PartyKind, PartyRecord};
