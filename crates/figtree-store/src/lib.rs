@@ -154,9 +154,6 @@ pub const MIGRATIONS: &[&str] = &[
        value TEXT NOT NULL,
        PRIMARY KEY (party_id, label)
      );",
-    // v10: a party restored from a backup whose terms this build does not read
-    // yet must say so, rather than pass off zero days as the company's terms.
-    "ALTER TABLE party ADD COLUMN terms_known INTEGER NOT NULL DEFAULT 1",
     // v5: the reference prints an invoice or bill number on its aged reports
     "ALTER TABLE party_document ADD COLUMN number TEXT NOT NULL DEFAULT ''",
     // v6: SHG routing needs the employee's race and religion, and any explicit
@@ -186,6 +183,9 @@ pub const MIGRATIONS: &[&str] = &[
      ALTER TABLE payment ADD COLUMN period INTEGER NOT NULL DEFAULT 0;
      ALTER TABLE payment ADD COLUMN cash_account TEXT NOT NULL DEFAULT '';
      ALTER TABLE payment ADD COLUMN memo TEXT NOT NULL DEFAULT ''",
+    // v10: a party restored from a backup whose terms this build does not read
+    // yet must say so, rather than pass off zero days as the company's terms.
+    "ALTER TABLE party ADD COLUMN terms_known INTEGER NOT NULL DEFAULT 1",
 ];
 
 #[derive(Debug, thiserror::Error)]

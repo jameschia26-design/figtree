@@ -1,11 +1,13 @@
 use figtree_core::arap::{ArapError, Date, Document, Party, Payment, Terms};
 use figtree_core::inventory::{CostingMethod, Inventory, Item, Qty};
 use figtree_core::money::Cents;
+use figtree_store::subledger::PaymentRecord;
 use figtree_store::{
     CompanyDb, DocumentKind, DocumentRecord, ItemMove, MoveKind, PartyKind, PartyRecord,
     StoreError, MIGRATIONS,
 };
 use rusqlite::Connection;
+use std::collections::BTreeMap;
 use uuid::Uuid;
 
 fn money(s: &str) -> Cents {
@@ -39,6 +41,26 @@ fn document_record(party: &Party, amount: &str) -> DocumentRecord {
         terms: terms(),
         number: "B-1".into(),
     }
+}
+
+fn has_column(conn: &Connection, table: &str, column: &str) -> bool {
+    conn.query_row(
+        "SELECT EXISTS (SELECT 1 FROM pragma_table_info(?1) WHERE name = ?2)",
+        [table, column],
+        |row| row.get(0),
+    )
+    .unwrap()
+}
+
+fn stored_version(conn: &Connection) -> i64 {
+    conn.query_row(
+        "SELECT value FROM meta WHERE key='schema_version'",
+        [],
+        |r| r.get::<_, String>(0),
+    )
+    .unwrap()
+    .parse()
+    .unwrap()
 }
 
 #[test]
@@ -97,6 +119,117 @@ fn v1_to_v2_migration_preserves_a_journal() {
     db.save_party(&record).unwrap();
     assert_eq!(db.party(record.party.id).unwrap(), record);
 
+    std::fs::remove_file(&path).unwrap();
+}
+
+#[test]
+fn v9_company_file_upgrades_to_v10_with_payment_and_party_data_intact() {
+    let path = std::env::temp_dir().join(format!("figtree-v9-{}.db", Uuid::new_v4()));
+    let party_id = Uuid::new_v4();
+    let payment_id = Uuid::new_v4();
+    {
+        let mut conn = Connection::open(&path).unwrap();
+        let tx = conn.transaction().unwrap();
+        for sql in &MIGRATIONS[..9] {
+            tx.execute_batch(sql).unwrap();
+        }
+        tx.execute_batch(
+            "CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+             INSERT INTO meta VALUES('schema_version','9');",
+        )
+        .unwrap();
+        assert_eq!(stored_version(&tx), 9);
+        assert!(has_column(&tx, "payment", "kind"));
+        assert!(!has_column(&tx, "party", "terms_known"));
+
+        tx.execute(
+            "INSERT INTO party(id,name,kind,net_days,discount_days,discount_percent,credit_limit,inactive)
+             VALUES(?1,'Synthetic Legacy Customer','customer',30,5,2,250000,1)",
+            [party_id.to_string()],
+        )
+        .unwrap();
+        tx.execute(
+            "INSERT INTO party_field(party_id,label,value)
+             VALUES(?1,'Telephone 1:','555-0199'),(?1,'Customer type:','Wholesale')",
+            [party_id.to_string()],
+        )
+        .unwrap();
+        tx.execute(
+            "INSERT INTO payment(id,kind,party_id,number,date,period,amount,cash_account,memo)
+             VALUES(?1,'receipt',?2,'1057','2026-12-02',12,123400,'1010','Synthetic legacy receipt')",
+            [payment_id.to_string(), party_id.to_string()],
+        )
+        .unwrap();
+        tx.commit().unwrap();
+    }
+
+    let expected_party = PartyRecord {
+        party: Party {
+            id: party_id,
+            name: "Synthetic Legacy Customer".into(),
+            terms: Terms::with_discount(5, 2, 30),
+            credit_limit: Some(money("2500.00")),
+            open_balance: Cents::ZERO,
+        },
+        kind: PartyKind::Customer,
+        inactive: true,
+        terms_known: true,
+    };
+    let expected_payments = [PaymentRecord {
+        id: payment_id,
+        kind: "receipt".into(),
+        party: party_id,
+        number: "1057".into(),
+        date: "2026-12-02".into(),
+        period: 12,
+        amount: money("1234.00"),
+        cash_account: "1010".into(),
+        memo: "Synthetic legacy receipt".into(),
+    }];
+    let expected_fields = BTreeMap::from([
+        ("Telephone 1:".into(), "555-0199".into()),
+        ("Customer type:".into(), "Wholesale".into()),
+    ]);
+
+    // Check both the in-place upgrade and opening the same file again.
+    for _ in 0..2 {
+        let db = CompanyDb::open(&path).unwrap();
+        assert_eq!(db.party(party_id).unwrap(), expected_party);
+        assert_eq!(db.payments().unwrap(), expected_payments);
+        assert_eq!(db.party_fields(party_id).unwrap(), expected_fields);
+        drop(db);
+        let conn = Connection::open(&path).unwrap();
+        assert_eq!(stored_version(&conn), 10);
+    }
+    std::fs::remove_file(&path).unwrap();
+}
+
+#[test]
+fn fresh_company_file_is_v10_and_reopens_idempotently() {
+    use figtree_core::period::{Period, PeriodSettings};
+
+    let path = std::env::temp_dir().join(format!("figtree-v10-{}.db", Uuid::new_v4()));
+    let record = party_record("Synthetic Fresh Customer", PartyKind::Customer);
+    {
+        let mut db = CompanyDb::open(&path).unwrap();
+        db.create_company(
+            "Synthetic Fresh",
+            &PeriodSettings::new(1, Period::new(2026, 12)),
+            true,
+            true,
+        )
+        .unwrap();
+        db.save_party(&record).unwrap();
+    }
+    {
+        let conn = Connection::open(&path).unwrap();
+        assert_eq!(stored_version(&conn), 10);
+        assert!(has_column(&conn, "party", "terms_known"));
+    }
+
+    let db = CompanyDb::open(&path).unwrap();
+    assert_eq!(db.party(record.party.id).unwrap(), record);
+    drop(db);
     std::fs::remove_file(&path).unwrap();
 }
 
