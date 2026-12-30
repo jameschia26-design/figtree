@@ -136,6 +136,37 @@ fn an_invalid_purchase_draft_clears_the_preview_and_says_why() {
 }
 
 #[test]
+fn a_purchase_draft_save_refuses_previews_no_postings_and_the_same_reason() {
+    for (vendor, date, reason) in [
+        ("", "12/18/26", "Vendor ID field"),
+        ("Synthetic Vendor Nowhere", "12/18/26", "Vendor ID field"),
+        ("Synthetic Vendor One", "", "Date field"),
+    ] {
+        let mut shell = Shell::default();
+        assert!(shell.open_menu_item(&item("Purchases/Receive Inventory...")));
+        shell.fill_invoice_for_test("Synthetic Vendor One", "12/18/26", "4", "125.00");
+        shell.press_invoice_journal_for_test();
+        let text = shell.journal_behind_text_for_test();
+        assert!(text.contains("totals 500.00 500.00"), "{text}");
+
+        let before = shell.general_journal_rows().len();
+        shell.fill_invoice_for_test(vendor, date, "4", "125.00");
+        shell.press_invoice_journal_for_test();
+        let text = shell.journal_behind_text_for_test();
+        assert!(
+            text.ends_with("Cash Disbursements Journal\ntotals 0.00 0.00"),
+            "{text}"
+        );
+        let previewed = shell.status_message().to_string();
+        assert!(previewed.contains(reason), "{previewed}");
+
+        let _ = shell.save_open_invoice_for_test();
+        assert_eq!(shell.invoice_error_for_test(), Some(previewed));
+        assert_eq!(shell.general_journal_rows().len(), before);
+    }
+}
+
+#[test]
 fn the_note_button_opens_the_note_window_as_captured() {
     let mut shell = Shell::default();
     assert!(shell.open_menu_item(&item("Sales/Invoicing...")));

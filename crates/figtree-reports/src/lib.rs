@@ -902,7 +902,11 @@ pub fn income_and_retained_earnings(
         .cloned()
         .collect();
     let opening_nets = chart_nets(chart, &opening);
-    let year_nets = chart_nets(chart, &in_year(entries, period.year.0));
+    // The same year to date as the Net Income row above, so later months never
+    // reach the ending balance.
+    let year_nets = chart_nets_where(chart, entries, |entry| {
+        entry.period.year == period.year && entry.period <= period
+    });
     let beginning = retained_balance(&opening_nets);
     let earnings = net_income(&year_nets);
     let dividends = dividends_paid(&year_nets);
