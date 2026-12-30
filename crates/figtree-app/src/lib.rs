@@ -7001,12 +7001,6 @@ impl Shell {
             accounts.bank = cash.clone();
         }
         let details = figtree_store::subledger::PaymentDetails {
-            kind: if kind == settlement::Kind::Payment {
-                "payment"
-            } else {
-                "receipt"
-            }
-            .to_string(),
             number: check_number,
             period: i64::from(date.month),
             cash_account: cash,
@@ -8298,8 +8292,9 @@ impl Shell {
         }
     }
 
-    /// Writes a maintain window onto the record it was opened from, or onto the
-    /// one its ID names; only an ID the company does not hold makes a new one.
+    /// Writes a maintain window onto the record it was opened from. A new form
+    /// makes a new record, and is refused when its ID is taken; the one record
+    /// it may fill in is a restored party that carries no ID, found by name.
     /// Terms left blank keep the stored terms and whether they are known.
     fn store_party_form(&mut self, form: &customer::CustomerForm) -> Result<(), String> {
         use figtree_store::subledger::{PartyKind, PartyRecord};
@@ -8313,14 +8308,31 @@ impl Shell {
             Some(id) => Some(self.db.party(id).map_err(|error| error.to_string())?),
             None => {
                 let (id, name) = (form.id.trim(), form.name.trim());
-                let parties = self.db.parties().map_err(|error| error.to_string())?;
-                parties.into_iter().find(|record| {
+                let mut without_id = None;
+                for record in self.db.parties().map_err(|error| error.to_string())? {
+                    if record.kind != kind {
+                        continue;
+                    }
+                    let fields = self
+                        .db
+                        .party_fields(record.party.id)
+                        .map_err(|error| error.to_string())?;
+                    let code = fields
+                        .get(id_label)
+                        .map(|code| code.trim())
+                        .filter(|code| !code.is_empty());
                     // A name only identifies a record that carries no ID of its
                     // own, so two parties sharing a name stay two parties.
-                    let code = self.party_code(record, form.vendor);
-                    record.kind == kind
-                        && (code == id || (code == name && record.party.name == name))
-                })
+                    if code.is_none() && record.party.name == name {
+                        without_id = without_id.or(Some(record));
+                    } else if code.unwrap_or(&record.party.name) == id {
+                        // A record with no ID is listed under its name.
+                        return Err(format!(
+                            "This {id_label} already exists in the company database."
+                        ));
+                    }
+                }
+                without_id
             }
         };
         let mut fields = match &existing {
@@ -8355,8 +8367,7 @@ impl Shell {
             },
         };
         self.db
-            .save_party(&record)
-            .and_then(|()| self.db.save_party_fields(record.party.id, &fields))
+            .save_party_with_fields(&record, &fields)
             .map_err(|error| error.to_string())
     }
 
@@ -17024,10 +17035,10 @@ mod party_form_tests {
     use super::*;
 
     #[test]
-    fn a_new_form_updates_the_id_it_names_and_never_a_mere_namesake() {
+    fn a_new_form_never_overwrites_the_party_that_holds_its_id() {
         for (vendor, id_label) in [(false, "Customer ID"), (true, "Vendor ID")] {
             let mut shell = Shell::default();
-            let save = |shell: &mut Shell, id: &str, name: &str, net_days: &str| {
+            let typed = |id: &str, name: &str, net_days: &str| {
                 let mut form = customer::CustomerForm {
                     vendor,
                     id: id.into(),
@@ -17035,14 +17046,51 @@ mod party_form_tests {
                     ..customer::CustomerForm::empty()
                 };
                 form.set_field("Net days:", net_days);
-                shell.store_party_form(&form).expect("saved");
+                form
             };
-            save(&mut shell, "NEW-1", "Same Name", "15");
-            save(&mut shell, "NEW-2", "Same Name", "20");
+            let duplicate = format!("This {id_label} already exists in the company database.");
+            for (id, net_days) in [("NEW-1", "15"), ("NEW-2", "20")] {
+                shell
+                    .store_party_form(&typed(id, "Same Name", net_days))
+                    .expect("saved");
+            }
             assert_eq!(shell.parties_named_for_test("Same Name").len(), 2);
 
-            // The same ID is the same record, whose untyped terms stay put.
-            save(&mut shell, "NEW-1", "Renamed", "");
+            // The same ID in a new window is refused, whatever name it carries,
+            // and the window stays open with what was typed.
+            let stored = shell.db.parties().expect("parties");
+            let counts = shell.record_counts_for_test();
+            for name in ["Renamed", "Same Name"] {
+                let mut form = typed("NEW-1", name, "");
+                form.inactive = true;
+                shell.windows.push(OpenWindow {
+                    title: "Maintain".to_string(),
+                    body: Body::Customer(Box::new(form)),
+                    open: true,
+                });
+                assert_eq!(shell.save_party_form_for_test(), duplicate);
+                let window = shell.windows.pop().expect("window");
+                assert!(window.open);
+                assert_eq!(shell.db.parties().expect("parties"), stored);
+                assert_eq!(shell.record_counts_for_test(), counts);
+            }
+
+            // The other kind keeps its own IDs.
+            let mut form = typed("NEW-1", "Other Kind", "10");
+            form.vendor = !vendor;
+            shell.store_party_form(&form).expect("other kind");
+            assert_eq!(shell.parties_named_for_test("Other Kind").len(), 1);
+
+            // The record's own window renames it; untyped terms stay put.
+            let first = stored
+                .iter()
+                .find(|record| {
+                    record.party.name == "Same Name" && record.party.terms.net_days == 15
+                })
+                .expect("NEW-1");
+            let mut form = typed("NEW-1", "Renamed", "");
+            form.record_id = Some(first.party.id);
+            shell.store_party_form(&form).expect("renamed");
             assert_eq!(shell.parties_named_for_test("Same Name").len(), 1);
             let renamed = shell.parties_named_for_test("Renamed");
             assert_eq!(renamed.len(), 1);
@@ -17061,7 +17109,14 @@ mod party_form_tests {
                 terms_known: false,
             };
             shell.db.save_party(&restored).expect("restored");
-            save(&mut shell, "RESTORED", "Restored", "45");
+            // It is listed under its name, so that name is taken as an ID.
+            assert_eq!(
+                shell.store_party_form(&typed("Restored", "Someone Else", "45")),
+                Err(duplicate)
+            );
+            shell
+                .store_party_form(&typed("RESTORED", "Restored", "45"))
+                .expect("restored");
             let found = shell.parties_named_for_test("Restored");
             assert_eq!(found.len(), 1);
             assert_eq!(found[0].party.id, restored.party.id);

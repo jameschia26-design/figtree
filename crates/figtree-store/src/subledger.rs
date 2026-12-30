@@ -27,11 +27,11 @@ pub struct PaymentRecord {
 }
 
 /// The Payment List and Check Register columns a settlement writes with its
-/// own Payment id: the display kind (`payment` or `receipt`), the check or
-/// receipt number, the period, the cash account and the memo.
+/// own Payment id: the check or receipt number, the period, the cash account
+/// and the memo. The display kind is not among them: the posting function
+/// states it, so it cannot disagree with what was posted.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PaymentDetails {
-    pub kind: String,
     pub number: String,
     pub period: i64,
     pub cash_account: String,
@@ -129,6 +129,16 @@ pub enum Settlement {
     Payment,
 }
 
+impl Settlement {
+    /// The kind stored on the payment row and on its cash link.
+    fn as_str(self) -> &'static str {
+        match self {
+            Self::Receipt => "receipt",
+            Self::Payment => "payment",
+        }
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum DocumentKind {
     Invoice,
@@ -219,8 +229,29 @@ fn text(row: &Row<'_>, i: usize) -> rusqlite::Result<String> {
 
 impl CompanyDb {
     pub fn save_party(&mut self, record: &PartyRecord) -> Result<(), StoreError> {
+        self.save_parties(std::slice::from_ref(record))
+    }
+
+    /// Writes every party in one transaction, or none of them.
+    pub fn save_parties(&mut self, records: &[PartyRecord]) -> Result<(), StoreError> {
+        let tx = self.conn.transaction()?;
+        for record in records {
+            save_party_in(&tx, record)?;
+        }
+        tx.commit()?;
+        Ok(())
+    }
+
+    /// Writes a party and replaces its typed fields in one transaction, so a
+    /// maintain window's save is kept whole or not at all.
+    pub fn save_party_with_fields(
+        &mut self,
+        record: &PartyRecord,
+        fields: &std::collections::BTreeMap<String, String>,
+    ) -> Result<(), StoreError> {
         let tx = self.conn.transaction()?;
         save_party_in(&tx, record)?;
+        write_party_fields_in(&tx, record.party.id, fields)?;
         tx.commit()?;
         Ok(())
     }
@@ -395,8 +426,8 @@ impl CompanyDb {
             insert_payment_in(
                 &tx,
                 payment,
+                "check",
                 &PaymentDetails {
-                    kind: "check".into(),
                     number: entry.reference.clone(),
                     period: i64::from(entry.period.month),
                     cash_account: cash.account.clone(),
@@ -679,7 +710,7 @@ impl CompanyDb {
             payment.apply_to(document.id, take);
             left -= take;
         }
-        apply_payment_in(&tx, &payment, Some(details))?;
+        apply_payment_in(&tx, &payment, Some((kind, details)))?;
         crate::insert_journal(&tx, &entry)?;
         let payee = if details.payee.trim().is_empty() {
             tx.query_row(
@@ -692,13 +723,13 @@ impl CompanyDb {
         };
         // The receipts journal prints the customer's reference; a payment is
         // known by its check number.
-        let (source, number) = match kind {
-            Settlement::Receipt => ("receipt", first_filled(reference, &details.number)),
-            Settlement::Payment => ("payment", first_filled(&details.number, reference)),
+        let number = match kind {
+            Settlement::Receipt => first_filled(reference, &details.number),
+            Settlement::Payment => first_filled(&details.number, reference),
         };
         link_cash_in(
             &tx,
-            source,
+            kind.as_str(),
             &entry,
             Some(payment.id),
             &number,
@@ -978,6 +1009,29 @@ pub(crate) fn save_party_in(tx: &Connection, record: &PartyRecord) -> Result<(),
     Ok(())
 }
 
+/// Replaces every stored field of one party inside the caller's transaction.
+fn write_party_fields_in(
+    tx: &Connection,
+    party_id: Uuid,
+    fields: &std::collections::BTreeMap<String, String>,
+) -> Result<(), StoreError> {
+    tx.execute(
+        "DELETE FROM party_field WHERE party_id=?1",
+        params![party_id.to_string()],
+    )?;
+    for (label, value) in fields {
+        if value.trim().is_empty() {
+            continue;
+        }
+        tx.execute(
+            "INSERT INTO party_field(party_id,label,value) VALUES(?1,?2,?3)",
+            params![party_id.to_string(), label, value],
+        )?;
+    }
+    change(tx, "party_field", &party_id.to_string())?;
+    Ok(())
+}
+
 /// Replaces one document's item lines inside the caller's transaction, bound to
 /// the document id the posting wrote.
 fn write_document_lines_in(
@@ -1135,6 +1189,7 @@ fn legacy_journal(
 fn insert_payment_in(
     tx: &Connection,
     payment: &Payment,
+    kind: &str,
     details: &PaymentDetails,
 ) -> Result<(), StoreError> {
     tx.execute(
@@ -1142,7 +1197,7 @@ fn insert_payment_in(
          VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9)",
         params![
             payment.id.to_string(),
-            details.kind,
+            kind,
             payment.party.to_string(),
             details.number,
             date_string(payment.date),
@@ -1157,12 +1212,12 @@ fn insert_payment_in(
 
 /// Validates a payment against the documents stored in `conn` and writes the
 /// payment, its applications, the paid totals and the audit/change rows inside
-/// the caller's transaction. `details` fills the Payment List columns; a direct
+/// the caller's transaction. `settled` fills the Payment List columns; a direct
 /// caller leaves them at the schema's defaults.
 fn apply_payment_in(
     tx: &Connection,
     payment: &Payment,
-    details: Option<&PaymentDetails>,
+    settled: Option<(Settlement, &PaymentDetails)>,
 ) -> Result<(), StoreError> {
     let mut documents: Vec<Document> = documents_in(tx)?
         .into_iter()
@@ -1179,8 +1234,8 @@ fn apply_payment_in(
             None => applied.push((application.document, application.amount)),
         }
     }
-    match details {
-        Some(details) => insert_payment_in(tx, payment, details)?,
+    match settled {
+        Some((kind, details)) => insert_payment_in(tx, payment, kind.as_str(), details)?,
         None => {
             tx.execute(
                 "INSERT INTO payment(id,party_id,date,amount) VALUES(?1,?2,?3,?4)",
@@ -1325,21 +1380,8 @@ impl CompanyDb {
         party_id: Uuid,
         fields: &std::collections::BTreeMap<String, String>,
     ) -> Result<(), StoreError> {
-        let tx = self.conn.unchecked_transaction()?;
-        tx.execute(
-            "DELETE FROM party_field WHERE party_id=?1",
-            params![party_id.to_string()],
-        )?;
-        for (label, value) in fields {
-            if value.trim().is_empty() {
-                continue;
-            }
-            tx.execute(
-                "INSERT INTO party_field(party_id,label,value) VALUES(?1,?2,?3)",
-                params![party_id.to_string(), label, value],
-            )?;
-        }
-        change(&tx, "party_field", &party_id.to_string())?;
+        let tx = self.conn.transaction()?;
+        write_party_fields_in(&tx, party_id, fields)?;
         tx.commit()?;
         Ok(())
     }

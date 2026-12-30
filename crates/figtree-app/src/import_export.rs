@@ -153,7 +153,9 @@ pub fn export_csv(
 
 /// Reads comma-separated text back in for the templates that export. The header
 /// row is ignored, a blank line is skipped, and any row that does not parse
-/// stops the whole import with its line number.
+/// stops the whole import with its line number. Every row is read before the
+/// first is written, and they are written in one transaction, so a refused
+/// file imports nothing.
 pub fn import_csv(
     db: &mut figtree_store::CompanyDb,
     module: &str,
@@ -162,7 +164,9 @@ pub fn import_csv(
 ) -> Result<usize, String> {
     let mut lines = text.lines();
     let _header = lines.next();
-    let mut imported = 0;
+    // The template decides which of the two fills; the other stays empty.
+    let mut accounts = Vec::new();
+    let mut parties = Vec::new();
     for (offset, line) in lines.enumerate() {
         let line_number = offset + 2;
         if line.trim().is_empty() {
@@ -177,10 +181,11 @@ pub fn import_csv(
                 let Some(kind) = figtree_core::account::AccountType::from_name(kind) else {
                     return Err(format!("Line {line_number}: unknown account type {kind}."));
                 };
-                let account = figtree_core::account::Chart::new_account(number, description, kind);
-                db.add_account(&account)
-                    .map_err(|error| error.to_string())?;
-                imported += 1;
+                accounts.push(figtree_core::account::Chart::new_account(
+                    number,
+                    description,
+                    kind,
+                ));
             }
             ("Accounts Receivable", "Customer List") | ("Accounts Payable", "Vendor List") => {
                 let [id, name] = fields.as_slice() else {
@@ -235,13 +240,18 @@ pub fn import_csv(
                         }
                     }
                 };
-                db.save_party(&record).map_err(|error| error.to_string())?;
-                imported += 1;
+                parties.push(record);
             }
             _ => return Err(format!("{template} cannot be imported yet.")),
         }
     }
-    Ok(imported)
+    let written = if parties.is_empty() {
+        db.add_accounts(&accounts)
+    } else {
+        db.save_parties(&parties)
+    };
+    written.map_err(|error| error.to_string())?;
+    Ok(accounts.len() + parties.len())
 }
 
 pub fn draw_import_export(ui: &mut egui::Ui, window: &mut ImportExport) {
@@ -437,6 +447,70 @@ mod tests {
             assert!(error.starts_with("Line 3:"), "{error}");
             assert_eq!(db.party(stranger.party.id).expect("stranger"), stranger);
         }
+    }
+
+    #[test]
+    fn a_party_list_with_one_bad_row_imports_nothing() {
+        use figtree_core::arap::{Party, Terms};
+        use figtree_store::{PartyKind, PartyRecord};
+        for (module, template, kind, other) in [
+            (
+                "Accounts Receivable",
+                "Customer List",
+                PartyKind::Customer,
+                PartyKind::Vendor,
+            ),
+            (
+                "Accounts Payable",
+                "Vendor List",
+                PartyKind::Vendor,
+                PartyKind::Customer,
+            ),
+        ] {
+            let mut db = company();
+            let record = |name: &str, kind| PartyRecord {
+                party: Party::new(name, Terms::net(15)),
+                kind,
+                inactive: false,
+                terms_known: true,
+            };
+            let held = record("Held", kind);
+            let stranger = record("Stranger", other);
+            db.save_parties(&[held.clone(), stranger.clone()])
+                .expect("parties");
+            let stored = db.parties().expect("parties");
+            let before = (db.audit_count().unwrap(), db.change_count().unwrap());
+            // A record of the other kind, then a row with a missing column.
+            for bad in [format!("{},Taken Over", stranger.party.id), "Lone".into()] {
+                let text = format!(
+                    "Customer ID,Name\n{},Renamed\n{},Brand New\n{bad}\n",
+                    held.party.id,
+                    uuid::Uuid::new_v4()
+                );
+                let error = import_csv(&mut db, module, template, &text).expect_err("refused");
+                assert!(error.starts_with("Line 4:"), "{error}");
+                assert_eq!(db.parties().expect("parties"), stored);
+                assert_eq!(
+                    (db.audit_count().unwrap(), db.change_count().unwrap()),
+                    before
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn a_chart_with_a_repeated_account_imports_nothing() {
+        let mut db = company();
+        let stored = db.chart().expect("chart").accounts().len();
+        let before = (db.audit_count().unwrap(), db.change_count().unwrap());
+        // Every row parses; the store refuses the second 9900.
+        let text = "Account ID,Description,Type\n9900,One,Cash\n9900,Two,Cash\n";
+        import_csv(&mut db, "General Ledger", "Chart of Accounts", text).expect_err("refused");
+        assert_eq!(db.chart().expect("chart").accounts().len(), stored);
+        assert_eq!(
+            (db.audit_count().unwrap(), db.change_count().unwrap()),
+            before
+        );
     }
 
     #[test]

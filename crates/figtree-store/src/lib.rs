@@ -397,8 +397,15 @@ impl CompanyDb {
     }
 
     pub fn add_account(&mut self, account: &Account) -> Result<(), StoreError> {
+        self.add_accounts(std::slice::from_ref(account))
+    }
+
+    /// Writes every account in one transaction, or none of them.
+    pub fn add_accounts(&mut self, accounts: &[Account]) -> Result<(), StoreError> {
         let tx = self.conn.transaction()?;
-        insert_account_in(&tx, account)?;
+        for account in accounts {
+            insert_account_in(&tx, account)?;
+        }
         tx.commit()?;
         Ok(())
     }
