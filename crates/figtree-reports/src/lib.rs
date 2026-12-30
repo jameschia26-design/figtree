@@ -3604,8 +3604,19 @@ pub fn account_variance(
 }
 
 /// `<Standard> Transaction Detail Report` (capture p-431): one line per posted
-/// transaction with its type, reference, name and amount.
-pub fn transaction_detail(company: &str, heading: &str, entries: &[JournalEntry]) -> Report {
+/// transaction dated `from` to `to` inclusive, with its type, reference, name
+/// and amount. A transaction whose date cannot be read is in no range, so it is
+/// left out.
+pub fn transaction_detail(
+    company: &str,
+    from: figtree_core::arap::Date,
+    to: figtree_core::arap::Date,
+    entries: &[JournalEntry],
+) -> Report {
+    let long = |date: figtree_core::arap::Date| {
+        let month = &MONTH_NAMES[usize::from(date.month.clamp(1, 12)) - 1][..3];
+        format!("{month} {}, {}", date.day, date.year)
+    };
     let columns = vec![
         Column {
             title: "Date".into(),
@@ -3642,7 +3653,7 @@ pub fn transaction_detail(company: &str, heading: &str, entries: &[JournalEntry]
         vec![
             company.to_string(),
             "Transaction Detail Report".into(),
-            heading.to_string(),
+            format!("For the Period From {} to {}", long(from), long(to)),
         ],
         columns,
     );
@@ -3650,16 +3661,20 @@ pub fn transaction_detail(company: &str, heading: &str, entries: &[JournalEntry]
         "Filter Criteria includes: 1) All Transaction Types. Report order is by Date. Report is printed in Summary Format."
             .into(),
     );
-    let mut rows: Vec<&JournalEntry> = entries.iter().filter(|entry| entry.posted).collect();
-    rows.sort_by(|a, b| a.date.cmp(&b.date));
+    let mut rows: Vec<(figtree_core::arap::Date, &JournalEntry)> = entries
+        .iter()
+        .filter(|entry| entry.posted)
+        .filter_map(|entry| Some((figtree_core::arap::Date::parse(&entry.date).ok()?, entry)))
+        .filter(|(date, _)| (from..=to).contains(date))
+        .collect();
+    rows.sort_by(|(a_date, a), (b_date, b)| {
+        (a_date, &a.reference, a.id).cmp(&(b_date, &b.reference, b.id))
+    });
     let empty = rows.is_empty();
-    for entry in rows {
-        let date = figtree_core::arap::Date::parse(&entry.date)
-            .map(|date| date.us_short())
-            .unwrap_or_else(|_| entry.date.clone());
+    for (date, entry) in rows {
         let (debit, _) = entry.totals();
         report.row(vec![
-            Cell::text(date),
+            Cell::text(date.us_short()),
             Cell::text("General Journal"),
             Cell::text(entry.reference.clone()),
             Cell::text(entry.description.clone()),

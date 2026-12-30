@@ -7110,11 +7110,11 @@ impl Shell {
             return;
         };
         window.ok_requested = false;
-        // The cash reports take their dates and sort from here, so a range that
+        // These reports take their dates and sort from here, so a range that
         // cannot be used, or a choice that will not save, keeps the window open.
-        if window.kind.is_cash() {
+        if window.kind.keeps_range() {
             window.message = window
-                .cash_options()
+                .kept_options()
                 .and_then(|json| {
                     self.db
                         .set_setting(&window.kind.options_key(), &json)
@@ -7126,6 +7126,7 @@ impl Shell {
             }
         }
         let ignored = window.not_applied();
+        let transaction_detail = window.kind == modify_report::Kind::TransactionDetail;
         if window.kind == modify_report::Kind::TrialBalance {
             let value = if window.zero_amounts { "Yes" } else { "No" };
             let _ = self.db.set_setting("report.gl.zero_amounts", value);
@@ -7142,11 +7143,23 @@ impl Shell {
             .get(index)
             .map(|window| window.title.clone())
             .unwrap_or_default();
+        // A Transaction Detail already on screen follows its new range.
+        if transaction_detail
+            && self.windows.iter().any(|window| {
+                window.open
+                    && window.title == ReportKind::TransactionDetail.title()
+                    && matches!(&window.body, Body::Report(_))
+            })
+        {
+            self.open_report(ReportKind::TransactionDetail);
+        }
         self.status.message = format!("{title} options saved{ignored}");
     }
 
     /// The Modify Report window for a report, on the open period. The cash
-    /// reports reopen on the choices their last OK kept.
+    /// reports and the Transaction Detail reopen on the choices their last OK
+    /// kept; until then the Transaction Detail covers the system date alone
+    /// (capture p-431).
     fn modify_report_window(&self, kind: modify_report::Kind) -> modify_report::ModifyReport {
         let (year, month, start) = self
             .db
@@ -7163,7 +7176,11 @@ impl Shell {
         let last = report_dates(year, month).3;
         let mut window =
             modify_report::ModifyReport::with_year(kind, &last, &first, &last, &year.to_string());
-        if kind.is_cash() {
+        if kind == modify_report::Kind::TransactionDetail {
+            window.from = long_date(figtree_core::arap::Date::today());
+            window.to.clone_from(&window.from);
+        }
+        if kind.keeps_range() {
             // The company's current month is a calendar month; its year runs
             // from the first fiscal month.
             let start_year = if month >= start { year } else { year - 1 };
@@ -7631,6 +7648,28 @@ impl Shell {
         let _ = ctx.run(egui::RawInput::default(), |ctx| self.ui(ctx));
     }
 
+    /// Presses Cancel on the open Modify Report, for tests.
+    pub fn press_modify_options_cancel_for_test(&mut self) {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
+            if let Body::ModifyReport(options) = &mut window.body {
+                options.cancel_requested = true;
+            }
+        }
+        self.dispatch_requests();
+    }
+
+    /// Presses Options on an open report's toolbar, for tests.
+    pub fn press_report_options_for_test(&mut self, title: &str) {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
+            if let Body::Report(report) = &mut window.body {
+                if window.title == title {
+                    report.requested = Some("Options");
+                }
+            }
+        }
+        self.dispatch_requests();
+    }
+
     /// Types an as-of date into the open aged options window, for tests.
     pub fn set_aged_as_of_for_test(&mut self, text: &str) {
         for window in &mut self.windows {
@@ -7654,6 +7693,14 @@ impl Shell {
     /// Opens the chosen report's Options window, as the selector's Options
     /// button does (capture p-127).
     fn handle_selector_options(&mut self) {
+        // Cancel closes the window and keeps what the last OK saved.
+        for window in self.windows.iter_mut().filter(|window| window.open) {
+            if let Body::ModifyReport(options) = &mut window.body {
+                if std::mem::take(&mut options.cancel_requested) {
+                    window.open = false;
+                }
+            }
+        }
         let modify_ok = self.windows.iter().position(|window| {
             window.open
                 && match &window.body {
@@ -7971,6 +8018,22 @@ impl Shell {
                         open: true,
                     });
                 }
+            }
+            "Options" if title == ReportKind::TransactionDetail.title() => {
+                let kind = modify_report::Kind::TransactionDetail;
+                if !self
+                    .windows
+                    .iter()
+                    .any(|window| window.title == kind.title() && window.open)
+                {
+                    let window = self.modify_report_window(kind);
+                    self.windows.push(OpenWindow {
+                        title: kind.title().to_string(),
+                        body: Body::ModifyReport(Box::new(window)),
+                        open: true,
+                    });
+                }
+                self.status.message = format!("{title} options");
             }
             "Options" => {
                 let (year, month) = self
@@ -13961,11 +14024,32 @@ impl Shell {
                     &self.history_rows(vendor),
                 ))
             }
-            ReportKind::TransactionDetail => Ok(figtree_reports::transaction_detail(
-                &company,
-                &format!("For the Period From Dec 7, {year} to Dec 7, {year}"),
-                &entries,
-            )),
+            ReportKind::TransactionDetail => {
+                let options = self.modify_report_window(modify_report::Kind::TransactionDetail);
+                let range = match &options.message {
+                    Some(message) => Err(message.clone()),
+                    None => options.range(),
+                };
+                let (from, to) = match range {
+                    Ok(range) => range,
+                    Err(message) => {
+                        self.status.message = format!("{} not available: {message}", kind.title());
+                        return;
+                    }
+                };
+                let undated = entries
+                    .iter()
+                    .filter(|entry| {
+                        entry.posted && figtree_core::arap::Date::parse(&entry.date).is_err()
+                    })
+                    .count();
+                if undated > 0 {
+                    note = format!(". Left out {undated} transaction(s) with an unreadable date");
+                }
+                Ok(figtree_reports::transaction_detail(
+                    &company, from, to, &entries,
+                ))
+            }
             ReportKind::WorkingTrialBalance => Ok(figtree_reports::working_trial_balance(
                 &company, as_of, &chart, &entries, year,
             )),
@@ -16972,6 +17056,49 @@ fn draw_line_chart(ui: &mut egui::Ui, lines: &[(&str, figtree_core::money::Cents
 #[cfg(test)]
 mod dispatcher_tests {
     use super::*;
+
+    #[test]
+    fn posting_a_journal_refreshes_the_transaction_detail_on_its_saved_range() {
+        let mut shell = Shell::synthetic();
+        shell
+            .db
+            .set_setting(
+                &modify_report::Kind::TransactionDetail.options_key(),
+                r#"{"dates":"Specific Period","from":"12/20/26","to":"12/21/26","sort":"Date"}"#,
+            )
+            .unwrap();
+        shell.open_report(ReportKind::TransactionDetail);
+        let title = ReportKind::TransactionDetail.title();
+        let empty = shell.report_text_for_test(title);
+        assert!(empty.contains("This report contains no data."), "{empty}");
+        for (date, reference) in [("12/21/26", "INSIDE"), ("12/22/26", "OUTSIDE")] {
+            shell.open_entry();
+            let state = shell
+                .windows
+                .iter_mut()
+                .find_map(|window| match &mut window.body {
+                    Body::Entry(state) => Some(state),
+                    _ => None,
+                })
+                .expect("journal entry window");
+            state.draft.date = date.into();
+            state.draft.reference = reference.into();
+            state.draft.lines[0].account = "1010".into();
+            state.draft.lines[0].debit = "10.00".into();
+            state.draft.lines[1].account = "3920".into();
+            state.draft.lines[1].credit = "10.00".into();
+            state.post_requested = true;
+            shell.dispatch_requests();
+            assert_eq!(shell.journal_line_count_for_test(reference), 2);
+        }
+        let text = shell.report_text_for_test(title);
+        assert!(
+            text.contains("For the Period From Dec 20, 2026 to Dec 21, 2026"),
+            "{text}"
+        );
+        assert!(text.contains("INSIDE"), "{text}");
+        assert!(!text.contains("OUTSIDE"), "{text}");
+    }
 
     #[test]
     fn switching_companies_drops_open_and_closed_requests_from_the_old_company() {
