@@ -217,9 +217,9 @@ fn a_file_with_no_figure_anywhere_is_refused() {
     .unwrap();
     // One header naming a journal and one row with no amount entry at all.
     zip.start_file("JRNLHDR.DAT", options).unwrap();
-    let mut header_key = vec![0u8; 19];
+    let mut header_key = vec![0u8; 36];
     header_key[15..19].copy_from_slice(&[0x05, 0x0c, 0xea, 0x07]);
-    header_key.push(0x01);
+    header_key[35] = 1;
     std::io::Write::write_all(
         &mut zip,
         &table(&[(header_key, vec![(0x002d, b"\x0fGJ1".to_vec())])]),
@@ -230,7 +230,10 @@ fn a_file_with_no_figure_anywhere_is_refused() {
         &mut zip,
         &table(&[(
             vec![0x01, 0x00, 0x00, 0x00, 0x01],
-            vec![(0x000b, b"\x0f\x00\x00Capital".to_vec())],
+            vec![
+                (0x0016, vec![0x0f]),
+                (0x000b, b"\x0f\x00\x00Capital".to_vec()),
+            ],
         )]),
     )
     .unwrap();
@@ -280,5 +283,7 @@ fn table(records: &[Built]) -> Vec<u8> {
         file[slot..slot + 2].copy_from_slice(&((start - base) as u16).to_le_bytes());
     }
     file[base + 14..base + 16].copy_from_slice(&(records.len() as u16).to_le_bytes());
+    let free_word = base + table_end;
+    file[free_word - 2..free_word].copy_from_slice(&((at - base) as u16).to_le_bytes());
     file
 }
