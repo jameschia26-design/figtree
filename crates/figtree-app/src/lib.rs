@@ -1766,26 +1766,13 @@ impl Shell {
         };
         form.save_requested = false;
         let vendor = form.kind == invoice::Kind::Purchase;
-        let wanted = form.party.trim().to_ascii_uppercase();
-        let party = self.db.parties().unwrap_or_default().into_iter().find(|p| {
-            (p.kind == figtree_store::subledger::PartyKind::Vendor) == vendor
-                && p.party.name.trim().to_ascii_uppercase() == wanted
-        });
-        let Some(record) = party else {
-            let field = if vendor { "Vendor ID" } else { "Customer ID" };
-            form.error = Some(format!(
-                "You must enter a value in the {field} field before continuing."
-            ));
-            return;
+        let record = match validated_party(&self.db, form) {
+            Ok(record) => record,
+            Err(message) => {
+                form.error = Some(message);
+                return;
+            }
         };
-        if let Err(message) = form.validate() {
-            form.error = Some(message);
-            return;
-        }
-        if !record.terms_known {
-            form.error = Some(unknown_terms_message(&record.party.name, vendor));
-            return;
-        }
         let chart = self.db.chart().unwrap_or_default();
         if let Some(message) = invoice::unknown_account(&chart, &form.lines) {
             form.error = Some(message);
@@ -8986,8 +8973,12 @@ impl Shell {
         let date = form.date.clone();
         let number = form.number.trim().to_string();
         let blank = form.lines.iter().all(invoice::Line::is_blank);
-        let unknown = if vendor {
-            invoice::unknown_account(&chart, &form.lines)
+        // Save's own checks, in Save's order: a bill it would refuse has no
+        // postings to preview.
+        let refused = if vendor && !blank {
+            validated_party(&self.db, form)
+                .err()
+                .or_else(|| invoice::unknown_account(&chart, &form.lines))
         } else {
             None
         };
@@ -9007,7 +8998,7 @@ impl Shell {
                 account: accounts.accounts_payable.clone(),
                 ..Default::default()
             }])
-        } else if let Some(message) = unknown {
+        } else if let Some(message) = refused {
             Err(message)
         } else {
             invoice::parse_window_date(date.trim())
@@ -15365,6 +15356,33 @@ fn unknown_terms_message(name: &str, vendor: bool) -> String {
         "The payment terms for {name} are not known. Enter and save the terms on the {} record before posting.",
         if vendor { "vendor" } else { "customer" }
     )
+}
+
+/// The party an invoice or bill draft posts to, or Save's reason for refusing
+/// the draft. The purchase journal preview asks the same question.
+fn validated_party(
+    db: &figtree_store::CompanyDb,
+    form: &invoice::InvoiceForm,
+) -> Result<figtree_store::subledger::PartyRecord, String> {
+    let vendor = form.kind == invoice::Kind::Purchase;
+    let wanted = form.party.trim().to_ascii_uppercase();
+    let record = db
+        .parties()
+        .unwrap_or_default()
+        .into_iter()
+        .find(|p| {
+            (p.kind == figtree_store::subledger::PartyKind::Vendor) == vendor
+                && p.party.name.trim().to_ascii_uppercase() == wanted
+        })
+        .ok_or_else(|| {
+            let field = if vendor { "Vendor ID" } else { "Customer ID" };
+            format!("You must enter a value in the {field} field before continuing.")
+        })?;
+    form.validate()?;
+    if !record.terms_known {
+        return Err(unknown_terms_message(&record.party.name, vendor));
+    }
+    Ok(record)
 }
 
 /// The nonblank grid lines of an invoice, bill or credit memo, with the item's

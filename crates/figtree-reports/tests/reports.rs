@@ -585,6 +585,63 @@ fn the_combined_income_and_retained_statement_keeps_its_rows_distinct() {
 }
 
 #[test]
+fn ending_retained_earnings_stops_at_the_selected_period() {
+    let mut chart = Chart::default();
+    for (number, description, kind) in [
+        ("1000", "Cash", AccountType::Cash),
+        (
+            "3100",
+            "Retained Earnings",
+            AccountType::EquityRetainedEarnings,
+        ),
+        ("4000", "Sales", AccountType::Income),
+    ] {
+        chart
+            .add(Chart::new_account(number, description, kind))
+            .expect("account");
+    }
+    let receipt = |date: &str, period: Period, account: &str, value: &str| {
+        post(entry(
+            date,
+            period,
+            "SYN",
+            "Synthetic",
+            vec![
+                JournalRow::debit("1000", "Synthetic", amount(value)),
+                JournalRow::credit(account, "Synthetic", amount(value)),
+            ],
+        ))
+    };
+    let entries = vec![
+        receipt("12/10/25", Period::new(2025, 12), "3100", "200.00"),
+        receipt("02/10/26", Period::new(2026, 2), "4000", "1,000.00"),
+        receipt("06/10/26", Period::new(2026, 6), "4000", "400.00"),
+        receipt("07/10/26", Period::new(2026, 7), "4000", "700.00"),
+        receipt("01/10/27", Period::new(2027, 1), "4000", "50.00"),
+    ];
+    for (month, net_income, ending) in [(6, "1,400.00", "1,600.00"), (7, "2,100.00", "2,300.00")] {
+        let report = income_and_retained_earnings(
+            "SYNTHETIC PARITY FIXTURE",
+            "Synthetic period",
+            &chart,
+            &entries,
+            Period::new(2026, month),
+        );
+        assert_eq!(income_cells(&report, "Net Income")[3], net_income);
+        for column in [1, 3] {
+            assert_eq!(
+                income_cells(&report, "Beginning Retained Earnings")[column],
+                "200.00"
+            );
+            assert_eq!(
+                income_cells(&report, "Ending Retained Earnings")[column],
+                ending
+            );
+        }
+    }
+}
+
+#[test]
 fn a_loss_drives_retained_earnings_negative() {
     let chart = company();
     let entries = vec![
