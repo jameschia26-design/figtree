@@ -354,18 +354,26 @@ fn section(kind: AccountType) -> Section {
 }
 
 /// Signed balance per chart account: debits positive, credits negative.
-// ponytail: statements total every posted entry given; the caller filters the
-// period. Add date filters when the report options window needs them.
 fn chart_nets(
     chart: &Chart,
     entries: &[JournalEntry],
+) -> Vec<(String, String, AccountType, Cents)> {
+    chart_nets_where(chart, entries, |_| true)
+}
+
+/// Signed balance per chart account from the posted entries that match `keep`,
+/// without cloning the journals to filter them.
+fn chart_nets_where(
+    chart: &Chart,
+    entries: &[JournalEntry],
+    keep: impl Fn(&JournalEntry) -> bool,
 ) -> Vec<(String, String, AccountType, Cents)> {
     chart
         .accounts()
         .iter()
         .map(|account| {
             let mut balance = Cents::ZERO;
-            for entry in entries.iter().filter(|e| e.posted) {
+            for entry in entries.iter().filter(|e| e.posted && keep(e)) {
                 for row in entry.rows.iter().filter(|r| r.account == account.number) {
                     balance += net(row);
                 }
@@ -886,7 +894,7 @@ pub fn income_and_retained_earnings(
     entries: &[JournalEntry],
     period: Period,
 ) -> Report {
-    let mut report = income_statement(company, label, chart, entries);
+    let mut report = income_statement(company, label, chart, entries, period);
     report.titles[1] = "Statement of Income and Retained Earnings".into();
     let opening: Vec<JournalEntry> = entries
         .iter()
@@ -1189,14 +1197,19 @@ pub fn balance_sheet_with_budget(
     Ok(report)
 }
 
-/// Income statement: income, cost of sales, expenses and net income.
+/// Income statement: income, cost of sales, expenses and net income for the
+/// selected period and for that fiscal year through the same period.
 pub fn income_statement(
     company: &str,
     period_label: &str,
     chart: &Chart,
     entries: &[JournalEntry],
+    period: Period,
 ) -> Report {
-    let nets = chart_nets(chart, entries);
+    let current_nets = chart_nets_where(chart, entries, |entry| entry.period == period);
+    let ytd_nets = chart_nets_where(chart, entries, |entry| {
+        entry.period.year == period.year && entry.period.month <= period.month
+    });
     // The reference prints the amount, then a percent of revenue beside it, for
     // both the current month and the year to date (capture p-416).
     let columns = vec![
@@ -1240,37 +1253,21 @@ pub fn income_statement(
         columns,
     );
     // The statement prints the indented description alone, without the account
-    // number the ledgers carry (capture p-416).
-    let plain = |rows: Vec<(String, Cents)>| -> Vec<(String, Cents)> {
-        rows.into_iter()
-            .map(|(text, amount)| {
-                let description = text
-                    .trim()
-                    .split_once("  ")
-                    .map(|(_, rest)| rest.to_string())
-                    .unwrap_or(text);
-                (format!("    {description}"), amount)
-            })
-            .collect()
-    };
-    let (income_rows, total_income) = (
-        plain(section_rows(&nets, Section::Income, true, true).0),
-        section_rows(&nets, Section::Income, true, true).1,
-    );
-    let (cos_rows, total_cos) = (
-        plain(section_rows(&nets, Section::CostOfSales, false, true).0),
-        section_rows(&nets, Section::CostOfSales, false, true).1,
-    );
-    let (expense_rows, total_expenses) = (
-        plain(section_rows(&nets, Section::Expenses, false, true).0),
-        section_rows(&nets, Section::Expenses, false, true).1,
-    );
+    // number the ledgers carry (capture p-416), in chart order. Rows pair by
+    // account, never by label.
+    let paired =
+        |want, credit_side| income_section_rows(&current_nets, &ytd_nets, want, credit_side);
+    let (income_rows, total_income, ytd_income) = paired(Section::Income, true);
+    let (cos_rows, total_cos, ytd_cos) = paired(Section::CostOfSales, false);
+    let (expense_rows, total_expenses, ytd_expenses) = paired(Section::Expenses, false);
     write_income_section(
         &mut report,
         "Revenues",
         &income_rows,
         total_income,
         total_income,
+        ytd_income,
+        ytd_income,
     );
     write_income_section(
         &mut report,
@@ -1278,15 +1275,18 @@ pub fn income_statement(
         &cos_rows,
         total_cos,
         total_income,
+        ytd_cos,
+        ytd_income,
     );
     // Gross profit follows the cost of sales, as the capture shows.
     let gross = total_income - total_cos;
+    let ytd_gross = ytd_income - ytd_cos;
     report.subtotal(vec![
         Cell::text("Gross Profit"),
         Cell::amount(gross),
         Cell::text(percent(gross, total_income)),
-        Cell::amount(gross),
-        Cell::text(percent(gross, total_income)),
+        Cell::amount(ytd_gross),
+        Cell::text(percent(ytd_gross, ytd_income)),
     ]);
     report.row(Vec::new());
     write_income_section(
@@ -1295,40 +1295,70 @@ pub fn income_statement(
         &expense_rows,
         total_expenses,
         total_income,
+        ytd_expenses,
+        ytd_income,
     );
+    let net = net_income(&current_nets);
+    let ytd_net = net_income(&ytd_nets);
     report.total(vec![
         Cell::text("Net Income"),
-        Cell::amount(net_income(&nets)),
-        Cell::text(percent(net_income(&nets), total_income)),
-        Cell::amount(net_income(&nets)),
-        Cell::text(percent(net_income(&nets), total_income)),
+        Cell::amount(net),
+        Cell::text(percent(net, total_income)),
+        Cell::amount(ytd_net),
+        Cell::text(percent(ytd_net, ytd_income)),
     ]);
     report
+}
+
+/// One income statement section: each account's selected-period and year-to-date
+/// amounts, then the two totals. Both nets come from the same chart, so they
+/// hold the same accounts in the same order.
+fn income_section_rows(
+    current: &[(String, String, AccountType, Cents)],
+    ytd: &[(String, String, AccountType, Cents)],
+    want: Section,
+    credit_side: bool,
+) -> (Vec<(String, Cents, Cents)>, Cents, Cents) {
+    let side = |amount: Cents| if credit_side { -amount } else { amount };
+    let mut rows = Vec::new();
+    let mut totals = (Cents::ZERO, Cents::ZERO);
+    for ((_, description, kind, month), (_, _, _, year)) in current.iter().zip(ytd) {
+        if section(*kind) != want {
+            continue;
+        }
+        let (month, year) = (side(*month), side(*year));
+        totals.0 += month;
+        totals.1 += year;
+        rows.push((format!("    {description}"), month, year));
+    }
+    (rows, totals.0, totals.1)
 }
 
 fn write_income_section(
     report: &mut Report,
     label: &str,
-    rows: &[(String, Cents)],
+    rows: &[(String, Cents, Cents)],
     total: Cents,
     revenue_total: Cents,
+    ytd_total: Cents,
+    ytd_revenue_total: Cents,
 ) {
     report.row(vec![Cell::text(label)]);
-    for (text, amount) in rows {
+    for (text, amount, ytd_amount) in rows {
         report.row(vec![
             Cell::text(text.clone()),
             Cell::amount(*amount),
             Cell::text(percent(*amount, revenue_total)),
-            Cell::amount(*amount),
-            Cell::text(percent(*amount, revenue_total)),
+            Cell::amount(*ytd_amount),
+            Cell::text(percent(*ytd_amount, ytd_revenue_total)),
         ]);
     }
     report.subtotal(vec![
         Cell::text(format!("Total {label}")),
         Cell::amount(total),
         Cell::text(percent(total, revenue_total)),
-        Cell::amount(total),
-        Cell::text(percent(total, revenue_total)),
+        Cell::amount(ytd_total),
+        Cell::text(percent(ytd_total, ytd_revenue_total)),
     ]);
     report.row(Vec::new());
 }

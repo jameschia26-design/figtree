@@ -84,6 +84,31 @@ fn fixture_entries() -> Vec<JournalEntry> {
     ]
 }
 
+fn income_cells(report: &figtree_reports::Report, label: &str) -> Vec<String> {
+    report
+        .lines
+        .iter()
+        .find_map(|line| {
+            let cells = match line {
+                Line::Row(cells) | Line::Subtotal(cells) | Line::Total(cells) => cells,
+            };
+            let first = match cells.first()? {
+                Cell::Text(text) => text.trim(),
+                Cell::Amount(_) => return None,
+            };
+            (first == label).then(|| {
+                cells
+                    .iter()
+                    .map(|cell| match cell {
+                        Cell::Text(text) => text.clone(),
+                        Cell::Amount(cents) => cents.display(),
+                    })
+                    .collect()
+            })
+        })
+        .unwrap_or_else(|| panic!("no income statement row {label:?}"))
+}
+
 fn figure(report: &figtree_reports::Report, label: &str) -> String {
     let page = report.render_text();
     let line = page
@@ -133,15 +158,20 @@ fn the_fixture_income_statement_matches_the_captured_figures() {
         "For the Twelve Months Ending December 31, 2026",
         &fixture_chart(),
         &fixture_entries(),
+        Period::new(2026, 12),
     );
-    for (label, expected) in [
-        ("Total Revenues", "1,250.00"),
-        ("Total Cost of Sales", "0.00"),
-        ("Gross Profit", "1,250.00"),
-        ("Total Expenses", "0.00"),
-        ("Net Income", "1,250.00"),
+    for (label, current, current_pct, ytd, ytd_pct) in [
+        ("Total Revenues", "1,250.00", "100.00", "1,250.00", "100.00"),
+        ("Total Cost of Sales", "0.00", "0.00", "0.00", "0.00"),
+        ("Gross Profit", "1,250.00", "100.00", "1,250.00", "100.00"),
+        ("Total Expenses", "0.00", "0.00", "0.00", "0.00"),
+        ("Net Income", "1,250.00", "100.00", "1,250.00", "100.00"),
     ] {
-        assert_eq!(figure(&report, label), expected, "{label}");
+        let cells = income_cells(&report, label);
+        assert_eq!(cells[1], current, "{label} current month");
+        assert_eq!(cells[2], current_pct, "{label} current month percent");
+        assert_eq!(cells[3], ytd, "{label} year to date");
+        assert_eq!(cells[4], ytd_pct, "{label} year to date percent");
     }
 }
 
@@ -380,6 +410,7 @@ fn the_financial_statements_head_the_page_as_captured() {
         "For the Twelve Months Ending December 31, 2026",
         &fixture_chart(),
         &fixture_entries(),
+        Period::new(2026, 12),
     );
     let text = statement.render_text().lines.join("\n");
     assert!(
@@ -541,6 +572,7 @@ fn the_income_statement_carries_the_captured_column_pairs_and_percentages() {
         "For the Twelve Months Ending December 31, 2026",
         &fixture_chart(),
         &fixture_entries(),
+        Period::new(2026, 12),
     );
     let headings: Vec<&str> = report.columns.iter().map(|c| c.title.as_str()).collect();
     assert_eq!(headings, ["", "Current Month", "", "Year to Date", ""]);
@@ -551,10 +583,35 @@ fn the_income_statement_carries_the_captured_column_pairs_and_percentages() {
         .map(|c| c.as_str().unwrap())
         .collect();
     assert_eq!(&headings[..captured.len()], captured.as_slice());
+    for (label, expected) in golden["expected_figures"].as_object().unwrap() {
+        let cells = income_cells(&report, label);
+        assert_eq!(
+            cells[1],
+            expected["current_month"].as_str().unwrap(),
+            "{label} current month"
+        );
+        if let Some(percent) = expected.get("current_month_percent") {
+            assert_eq!(
+                cells[2],
+                percent.as_str().unwrap(),
+                "{label} current month percent"
+            );
+        }
+        assert_eq!(
+            cells[3],
+            expected["year_to_date"].as_str().unwrap(),
+            "{label} year to date"
+        );
+        if let Some(percent) = expected.get("year_to_date_percent") {
+            assert_eq!(
+                cells[4],
+                percent.as_str().unwrap(),
+                "{label} year to date percent"
+            );
+        }
+    }
     let page = report.render_text();
     let text = page.lines.join("\n");
-    // The only income account is the whole of revenue, so its percent is 100.00.
-    assert!(text.contains("100.00"), "{text}");
     // Statements print the description, not the account number.
     assert!(!text.contains("4000"), "{text}");
 }

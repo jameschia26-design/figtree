@@ -4,8 +4,8 @@ use figtree_core::journal::{JournalEntry, JournalRow};
 use figtree_core::money::Cents;
 use figtree_core::period::Period;
 use figtree_reports::{
-    balance_sheet, general_ledger, income_statement, trial_balance_report, Align, Cell, Column,
-    LedgerHeading, Report, ReportError,
+    balance_sheet, general_ledger, income_and_retained_earnings, income_statement,
+    trial_balance_report, Align, Cell, Column, LedgerHeading, Line, Report, ReportError,
 };
 use uuid::Uuid;
 
@@ -42,6 +42,31 @@ fn line_with<'a>(lines: &'a [String], needle: &str) -> &'a str {
         .iter()
         .find(|l| l.contains(needle))
         .unwrap_or_else(|| panic!("no line containing {needle:?}:\n{}", lines.join("\n")))
+}
+
+fn income_cells(report: &Report, label: &str) -> Vec<String> {
+    report
+        .lines
+        .iter()
+        .find_map(|line| {
+            let cells = match line {
+                Line::Row(cells) | Line::Subtotal(cells) | Line::Total(cells) => cells,
+            };
+            let first = match cells.first()? {
+                Cell::Text(text) => text.trim(),
+                Cell::Amount(_) => return None,
+            };
+            (first == label).then(|| {
+                cells
+                    .iter()
+                    .map(|cell| match cell {
+                        Cell::Text(text) => text.clone(),
+                        Cell::Amount(cents) => cents.display(),
+                    })
+                    .collect()
+            })
+        })
+        .unwrap_or_else(|| panic!("no income statement row {label:?}"))
 }
 
 fn company() -> Chart {
@@ -303,6 +328,7 @@ fn income_statement_reports_net_income() {
         "For the Year Ended Dec 31, 2026",
         &chart,
         &trading_entries(),
+        period(),
     );
     let lines = report.render_text().lines;
     // The amount is followed by its percent of revenue (capture p-416).
@@ -310,6 +336,252 @@ fn income_statement_reports_net_income() {
     assert!(line_with(&lines, "Total Cost of Sales").contains("500.00"));
     assert!(line_with(&lines, "Total Expenses").contains("300.00"));
     assert!(line_with(&lines, "Net Income").contains("450.00"));
+}
+
+#[test]
+fn the_income_statement_splits_the_month_from_the_fiscal_year_to_date() {
+    let mut chart = Chart::default();
+    for (number, description, kind) in [
+        ("1000", "Cash", AccountType::Cash),
+        ("4000", "Sales", AccountType::Income),
+        ("4100", "Service Revenue", AccountType::Income),
+        ("5000", "Materials", AccountType::CostOfSales),
+        ("6000", "Rent", AccountType::Expenses),
+        ("6100", "Supplies", AccountType::Expenses),
+    ] {
+        chart
+            .add(Chart::new_account(number, description, kind))
+            .expect("account");
+    }
+    let sale = |date: &str, period: Period, account: &str, text: &str| {
+        post(entry(
+            date,
+            period,
+            text,
+            text,
+            vec![
+                JournalRow::debit("1000", text, amount(text)),
+                JournalRow::credit(account, text, amount(text)),
+            ],
+        ))
+    };
+    let expense = |date: &str, period: Period, account: &str, text: &str| {
+        post(entry(
+            date,
+            period,
+            text,
+            text,
+            vec![
+                JournalRow::debit(account, text, amount(text)),
+                JournalRow::credit("1000", text, amount(text)),
+            ],
+        ))
+    };
+    let entries = vec![
+        sale("12/10/25", Period::new(2025, 12), "4000", "999.00"),
+        sale("02/10/26", Period::new(2026, 2), "4100", "300.00"),
+        expense("02/11/26", Period::new(2026, 2), "6000", "50.00"),
+        expense("02/12/26", Period::new(2026, 2), "5000", "20.00"),
+        sale("06/10/26", Period::new(2026, 6), "4000", "800.00"),
+        sale("06/11/26", Period::new(2026, 6), "4100", "120.00"),
+        expense("06/12/26", Period::new(2026, 6), "5000", "150.00"),
+        expense("06/13/26", Period::new(2026, 6), "6000", "200.00"),
+        expense("06/14/26", Period::new(2026, 6), "6100", "30.00"),
+        entry(
+            "06/15/26",
+            Period::new(2026, 6),
+            "UNPOSTED",
+            "Unposted",
+            vec![
+                JournalRow::debit("1000", "Unposted", amount("1,000.00")),
+                JournalRow::credit("4000", "Unposted", amount("1,000.00")),
+            ],
+        ),
+        sale("07/10/26", Period::new(2026, 7), "4000", "700.00"),
+        expense("07/11/26", Period::new(2026, 7), "6000", "400.00"),
+    ];
+    let report = income_statement(
+        "SYNTHETIC PARITY FIXTURE",
+        "For June 30, 2026",
+        &chart,
+        &entries,
+        Period::new(2026, 6),
+    );
+    let check = |label: &str, current: &str, current_pct: &str, ytd: &str, ytd_pct: &str| {
+        let cells = income_cells(&report, label);
+        assert_eq!(cells[1], current, "{label} current month");
+        assert_eq!(cells[2], current_pct, "{label} current month percent");
+        assert_eq!(cells[3], ytd, "{label} year to date");
+        assert_eq!(cells[4], ytd_pct, "{label} year to date percent");
+    };
+    check("Sales", "800.00", "86.95", "800.00", "65.57");
+    check("Service Revenue", "120.00", "13.04", "420.00", "34.42");
+    check("Total Revenues", "920.00", "100.00", "1,220.00", "100.00");
+    check("Materials", "150.00", "16.30", "170.00", "13.93");
+    check("Total Cost of Sales", "150.00", "16.30", "170.00", "13.93");
+    check("Gross Profit", "770.00", "83.69", "1,050.00", "86.06");
+    check("Rent", "200.00", "21.73", "250.00", "20.49");
+    check("Supplies", "30.00", "3.26", "30.00", "2.45");
+    check("Total Expenses", "230.00", "25.00", "280.00", "22.95");
+    check("Net Income", "540.00", "58.69", "770.00", "63.11");
+}
+
+#[test]
+fn an_income_statement_with_no_current_month_revenue_prints_zero_percents() {
+    let mut chart = Chart::default();
+    for (number, description, kind) in [
+        ("1000", "Cash", AccountType::Cash),
+        ("4000", "Sales", AccountType::Income),
+        ("5000", "Materials", AccountType::CostOfSales),
+        ("6000", "Rent", AccountType::Expenses),
+    ] {
+        chart
+            .add(Chart::new_account(number, description, kind))
+            .expect("account");
+    }
+    let entries = vec![
+        post(entry(
+            "03/15/26",
+            Period::new(2026, 3),
+            "PRIOR",
+            "Sales",
+            vec![
+                JournalRow::debit("1000", "Sales", amount("1,000.00")),
+                JournalRow::credit("4000", "Sales", amount("1,000.00")),
+            ],
+        )),
+        entry(
+            "06/15/26",
+            Period::new(2026, 6),
+            "UNPOSTED",
+            "Unposted sale",
+            vec![
+                JournalRow::debit("1000", "Unposted sale", amount("200.00")),
+                JournalRow::credit("4000", "Unposted sale", amount("200.00")),
+            ],
+        ),
+        post(entry(
+            "07/10/26",
+            Period::new(2026, 7),
+            "FUTURE",
+            "Future sale",
+            vec![
+                JournalRow::debit("1000", "Future sale", amount("300.00")),
+                JournalRow::credit("4000", "Future sale", amount("300.00")),
+            ],
+        )),
+        post(entry(
+            "06/20/26",
+            Period::new(2026, 6),
+            "RENT",
+            "Rent",
+            vec![
+                JournalRow::debit("6000", "Rent", amount("500.00")),
+                JournalRow::credit("1000", "Rent", amount("500.00")),
+            ],
+        )),
+    ];
+    let report = income_statement(
+        "SYNTHETIC PARITY FIXTURE",
+        "For June 30, 2026",
+        &chart,
+        &entries,
+        Period::new(2026, 6),
+    );
+    let check = |label: &str, current: &str, current_pct: &str, ytd: &str, ytd_pct: &str| {
+        let cells = income_cells(&report, label);
+        assert_eq!(cells[1], current, "{label} current month");
+        assert_eq!(cells[2], current_pct, "{label} current month percent");
+        assert_eq!(cells[3], ytd, "{label} year to date");
+        assert_eq!(cells[4], ytd_pct, "{label} year to date percent");
+    };
+    check("Sales", "0.00", "0.00", "1,000.00", "100.00");
+    check("Total Revenues", "0.00", "0.00", "1,000.00", "100.00");
+    check("Materials", "0.00", "0.00", "0.00", "0.00");
+    check("Total Cost of Sales", "0.00", "0.00", "0.00", "0.00");
+    check("Gross Profit", "0.00", "0.00", "1,000.00", "100.00");
+    check("Rent", "500.00", "0.00", "500.00", "50.00");
+    check("Total Expenses", "500.00", "0.00", "500.00", "50.00");
+    check("Net Income", "-500.00", "0.00", "500.00", "50.00");
+}
+
+#[test]
+fn the_combined_income_and_retained_statement_keeps_its_rows_distinct() {
+    let mut chart = Chart::default();
+    for (number, description, kind) in [
+        ("1000", "Cash", AccountType::Cash),
+        (
+            "3100",
+            "Retained Earnings",
+            AccountType::EquityRetainedEarnings,
+        ),
+        ("4000", "Sales", AccountType::Income),
+        ("6000", "Rent", AccountType::Expenses),
+    ] {
+        chart
+            .add(Chart::new_account(number, description, kind))
+            .expect("account");
+    }
+    let entries = vec![
+        post(entry(
+            "12/10/25",
+            Period::new(2025, 12),
+            "OPENING",
+            "Opening retained earnings",
+            vec![
+                JournalRow::debit("1000", "Opening", amount("200.00")),
+                JournalRow::credit("3100", "Opening", amount("200.00")),
+            ],
+        )),
+        post(entry(
+            "02/10/26",
+            Period::new(2026, 2),
+            "SALE-1",
+            "Sale",
+            vec![
+                JournalRow::debit("1000", "Sale", amount("1,000.00")),
+                JournalRow::credit("4000", "Sale", amount("1,000.00")),
+            ],
+        )),
+        post(entry(
+            "06/10/26",
+            Period::new(2026, 6),
+            "SALE-2",
+            "Sale",
+            vec![
+                JournalRow::debit("1000", "Sale", amount("400.00")),
+                JournalRow::credit("4000", "Sale", amount("400.00")),
+            ],
+        )),
+        post(entry(
+            "06/12/26",
+            Period::new(2026, 6),
+            "RENT",
+            "Rent",
+            vec![
+                JournalRow::debit("6000", "Rent", amount("100.00")),
+                JournalRow::credit("1000", "Rent", amount("100.00")),
+            ],
+        )),
+    ];
+    let report = income_and_retained_earnings(
+        "SYNTHETIC PARITY FIXTURE",
+        "For the Twelve Months Ending June 30, 2026",
+        &chart,
+        &entries,
+        Period::new(2026, 6),
+    );
+    let check = |label: &str, current: &str, ytd: &str| {
+        let cells = income_cells(&report, label);
+        assert_eq!(cells[1], current, "{label} current month");
+        assert_eq!(cells[3], ytd, "{label} year to date");
+    };
+    check("Total Revenues", "400.00", "1,400.00");
+    check("Net Income", "300.00", "1,300.00");
+    // Retained earnings keeps its own beginning/ending balances in both columns,
+    // distinct from the income rows' selected month and year to date.
+    check("Beginning Retained Earnings", "200.00", "200.00");
+    check("Ending Retained Earnings", "1,500.00", "1,500.00");
 }
 
 #[test]
@@ -364,6 +636,7 @@ fn a_loss_drives_retained_earnings_negative() {
         "For the Year Ended Dec 31, 2026",
         &chart,
         &entries,
+        period(),
     );
     assert!(line_with(&statement.render_text().lines, "Net Income").contains("-1,500.00"));
 }
@@ -378,6 +651,7 @@ fn statements_use_the_reference_headings() {
         "December 2026",
         &chart,
         &entries,
+        period(),
     );
     let text = income.render_text().lines.join("\n");
     for heading in [
