@@ -165,7 +165,6 @@ pub fn enforce_deduction_cap_at(
 
     let capped = absence_total.cents() > cap_amount.cents() && absence_total.cents() > 0;
     if capped {
-        let mut last_capped: Option<usize> = None;
         let mut shared = Cents::ZERO;
         for (idx, item) in items.iter().enumerate() {
             if !item.is_capped() {
@@ -178,16 +177,21 @@ pub fn enforce_deduction_cap_at(
             out[idx].allowed = share;
             out[idx].blocked = Cents::from_cents(item.amount.cents() - share.cents());
             shared += share;
-            last_capped = Some(idx);
         }
-        // Rounded shares can overshoot the cap by a cent or two; the last
-        // absence line absorbs the difference.
-        let overshoot = shared.cents() - allowed_absence.cents();
-        if overshoot > 0 {
-            let last = last_capped.expect("capped means at least one absence line");
-            out[last].allowed = Cents::from_cents((out[last].allowed.cents() - overshoot).max(0));
-            out[last].blocked =
-                Cents::from_cents(out[last].original.cents() - out[last].allowed.cents());
+        // Rounded shares can overshoot the cap by a few cents. Absence lines
+        // absorb the difference from the last one back, none going below zero.
+        let mut overshoot = shared.cents() - allowed_absence.cents();
+        for (line, item) in out.iter_mut().zip(items).rev() {
+            if overshoot <= 0 {
+                break;
+            }
+            if !item.is_capped() {
+                continue;
+            }
+            let cut = overshoot.min(line.allowed.cents().max(0));
+            line.allowed = Cents::from_cents(line.allowed.cents() - cut);
+            line.blocked = Cents::from_cents(line.original.cents() - line.allowed.cents());
+            overshoot -= cut;
         }
     }
 
@@ -241,5 +245,65 @@ mod tests {
         let out = enforce_deduction_cap(Cents::from_cents(100_000), &items);
         assert_eq!(out.allowed_total().cents(), 100_000);
         assert_eq!(out.blocked_total.cents(), 30_000);
+    }
+
+    fn absence(amount: i64) -> DeductionItem {
+        DeductionItem::new("Absence", Cents::from_cents(amount), "absent")
+    }
+
+    /// Caps `items` at S$1,000 gross, checks every line, and returns the
+    /// allowed cents in order.
+    fn allowed_at_1000_gross(items: &[DeductionItem]) -> Vec<i64> {
+        let out = enforce_deduction_cap(Cents::from_cents(100_000), items);
+        assert!(out.capped);
+        assert_eq!(out.blocked_total.cents(), 50_000);
+        for line in &out.items {
+            assert!(line.allowed.cents() >= 0, "{line:?}");
+            assert!(line.allowed.cents() <= line.original.cents(), "{line:?}");
+            assert_eq!(
+                line.allowed.cents() + line.blocked.cents(),
+                line.original.cents(),
+                "{line:?}"
+            );
+        }
+        out.items.iter().map(|i| i.allowed.cents()).collect()
+    }
+
+    #[test]
+    fn overshoot_larger_than_the_last_line_carries_backwards() {
+        // Shares round to 166.67 x 3 + 0.01, two cents over the 500.00 cap.
+        let items = [33_333, 33_333, 33_333, 1].map(absence);
+        let allowed = allowed_at_1000_gross(&items);
+        assert_eq!(allowed, [16_667, 16_667, 16_666, 0]);
+        assert_eq!(allowed.iter().sum::<i64>(), 50_000);
+    }
+
+    #[test]
+    fn overshoot_is_absorbed_in_any_line_order() {
+        for (amounts, expected) in [
+            ([1, 33_333, 33_333, 33_333], [1, 16_667, 16_667, 16_665]),
+            ([33_333, 1, 33_333, 33_333], [16_667, 1, 16_667, 16_665]),
+            ([33_333, 33_333, 1, 33_333], [16_667, 16_667, 1, 16_665]),
+        ] {
+            let allowed = allowed_at_1000_gross(&amounts.map(absence));
+            assert_eq!(allowed, expected);
+            assert_eq!(allowed.iter().sum::<i64>(), 50_000);
+        }
+    }
+
+    #[test]
+    fn overshoot_never_touches_uncapped_lines() {
+        let items = [
+            absence(33_333),
+            absence(33_333),
+            absence(33_333),
+            DeductionItem::new("CPF", Cents::from_cents(20_000), "cpf"),
+            absence(1),
+            DeductionItem::new("Loan", Cents::from_cents(5_000), "loan repayment"),
+        ];
+        assert_eq!(
+            allowed_at_1000_gross(&items),
+            [16_667, 16_667, 16_666, 20_000, 0, 5_000]
+        );
     }
 }
