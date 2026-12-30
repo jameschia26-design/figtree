@@ -41,6 +41,24 @@ fn terms_known_default() -> bool {
     true
 }
 
+/// The party shape earlier format-1 writers checksummed, before
+/// `terms_known` existed. Field order is the original serialized order.
+#[derive(Serialize)]
+struct LegacyParty<'a> {
+    kind: &'a str,
+    name: &'a str,
+    net_days: i64,
+    discount_days: i64,
+    discount_percent: i64,
+    inactive: bool,
+}
+
+enum PartyShape {
+    Current,
+    Legacy,
+    Mixed,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Exchange {
     pub format: u32,
@@ -65,6 +83,47 @@ fn checksum<T: Serialize>(value: &T) -> Result<String, StoreError> {
     let mut hasher = std::collections::hash_map::DefaultHasher::new();
     json.hash(&mut hasher);
     Ok(format!("{:016x}", hasher.finish()))
+}
+
+/// The parties checksum a format-1 writer recorded before `terms_known` was
+/// added, over the original six ordered fields.
+fn legacy_parties_checksum(parties: &[ExchangeParty]) -> Result<String, StoreError> {
+    let legacy: Vec<LegacyParty> = parties
+        .iter()
+        .map(|party| LegacyParty {
+            kind: &party.kind,
+            name: &party.name,
+            net_days: party.net_days,
+            discount_days: party.discount_days,
+            discount_percent: party.discount_percent,
+            inactive: party.inactive,
+        })
+        .collect();
+    checksum(&legacy)
+}
+
+/// Whether the raw JSON's parties all carry `terms_known` (current writer),
+/// all omit it (older format-1 writer), or mix two shapes neither produced.
+fn party_shape(raw: &serde_json::Value) -> PartyShape {
+    let Some(parties) = raw.get("parties").and_then(|value| value.as_array()) else {
+        return PartyShape::Current;
+    };
+    let mut with = 0usize;
+    let mut without = 0usize;
+    for party in parties {
+        match party.as_object() {
+            Some(object) if object.contains_key("terms_known") => with += 1,
+            Some(_) => without += 1,
+            None => {}
+        }
+    }
+    if without == 0 {
+        PartyShape::Current
+    } else if with == 0 {
+        PartyShape::Legacy
+    } else {
+        PartyShape::Mixed
+    }
 }
 
 impl Exchange {
@@ -176,8 +235,41 @@ impl Exchange {
     }
 
     pub fn from_json(text: &str) -> Result<Self, StoreError> {
-        let exchange: Self =
+        let mut exchange: Self =
             serde_json::from_str(text).map_err(|e| StoreError::Exchange(e.to_string()))?;
+        // The typed record defaults a missing flag, so only the raw JSON can
+        // say which writer produced the parties.
+        let raw: serde_json::Value =
+            serde_json::from_str(text).map_err(|e| StoreError::Exchange(e.to_string()))?;
+        let shape = party_shape(&raw);
+        if exchange.format != FORMAT_VERSION {
+            return Err(StoreError::Exchange(format!(
+                "format {} is not the one this build reads ({FORMAT_VERSION})",
+                exchange.format
+            )));
+        }
+        match shape {
+            PartyShape::Mixed => {
+                return Err(StoreError::Exchange(
+                    "parties mixes records with and without terms_known".into(),
+                ));
+            }
+            PartyShape::Legacy => {
+                let expected = exchange
+                    .checksums
+                    .get("parties")
+                    .ok_or_else(|| StoreError::Exchange("parties has no checksum".into()))?;
+                if &legacy_parties_checksum(&exchange.parties)? != expected {
+                    return Err(StoreError::Exchange(
+                        "parties does not match its checksum".into(),
+                    ));
+                }
+                exchange
+                    .checksums
+                    .insert("parties".into(), checksum(&exchange.parties)?);
+            }
+            PartyShape::Current => {}
+        }
         exchange.verify()?;
         Ok(exchange)
     }
@@ -190,15 +282,20 @@ impl Exchange {
                 self.format
             )));
         }
-        for (table, expected) in &self.checksums {
-            let actual = match table.as_str() {
-                "accounts" => checksum(&self.accounts)?,
-                "journals" => checksum(&self.journals)?,
-                "parties" => checksum(&self.parties)?,
-                other => {
-                    return Err(StoreError::Exchange(format!("unknown table {other}")));
-                }
-            };
+        for table in self.checksums.keys() {
+            if !matches!(table.as_str(), "accounts" | "journals" | "parties") {
+                return Err(StoreError::Exchange(format!("unknown table {table}")));
+            }
+        }
+        for (table, actual) in [
+            ("accounts", checksum(&self.accounts)?),
+            ("journals", checksum(&self.journals)?),
+            ("parties", checksum(&self.parties)?),
+        ] {
+            let expected = self
+                .checksums
+                .get(table)
+                .ok_or_else(|| StoreError::Exchange(format!("{table} has no checksum")))?;
             if &actual != expected {
                 return Err(StoreError::Exchange(format!(
                     "{table} does not match its checksum"
@@ -216,47 +313,105 @@ impl Exchange {
         Ok(())
     }
 
+    /// Decodes every party kind and record before anything is written, so a
+    /// bad party stops the import ahead of the transaction.
+    fn prepare_parties(&self) -> Result<Vec<PartyRecord>, StoreError> {
+        self.parties
+            .iter()
+            .map(|party| {
+                let kind = match party.kind.as_str() {
+                    "customer" => PartyKind::Customer,
+                    "vendor" => PartyKind::Vendor,
+                    other => {
+                        return Err(StoreError::Exchange(format!("unknown party kind {other}")));
+                    }
+                };
+                let mut record = Party::new(
+                    &party.name,
+                    Terms {
+                        net_days: party.net_days,
+                        discount_days: party.discount_days,
+                        discount_percent: party.discount_percent,
+                    },
+                );
+                record.open_balance = figtree_core::money::Cents::ZERO;
+                Ok(PartyRecord {
+                    party: record,
+                    kind,
+                    inactive: party.inactive,
+                    terms_known: party.terms_known,
+                })
+            })
+            .collect()
+    }
+
+    /// Writes the accounts, journals and parties inside the caller's
+    /// transaction, using the store's transaction-aware writers.
+    fn write_records_in(
+        &self,
+        tx: &rusqlite::Connection,
+        parties: &[PartyRecord],
+    ) -> Result<(), StoreError> {
+        for account in &self.accounts {
+            crate::insert_account_in(tx, account)?;
+        }
+        for entry in &self.journals {
+            crate::insert_journal(tx, entry)?;
+        }
+        for party in parties {
+            crate::subledger::save_party_in(tx, party)?;
+        }
+        Ok(())
+    }
+
     /// Writes the whole document into an empty company: every account, every
     /// journal and every party, or an error naming the record that stopped it.
     /// The identifiers travel with the records, so two imports of the same
-    /// document produce the same company.
+    /// document produce the same company. The eligibility check and every
+    /// write share one transaction, so a SQL failure leaves no partial data.
     pub fn write(&self, db: &mut CompanyDb) -> Result<(), StoreError> {
         self.verify()?;
-        if !db.chart()?.accounts().is_empty() {
+        let parties = self.prepare_parties()?;
+        let tx = db.begin()?;
+        let accounts: i64 = tx.query_row("SELECT count(*) FROM account", [], |row| row.get(0))?;
+        if accounts > 0 {
             return Err(StoreError::Exchange(
                 "the company already holds a chart".into(),
             ));
         }
-        for account in &self.accounts {
-            db.add_account(account)?;
-        }
-        for entry in &self.journals {
-            db.save_journal(entry)?;
-        }
-        for party in &self.parties {
-            let kind = match party.kind.as_str() {
-                "customer" => PartyKind::Customer,
-                "vendor" => PartyKind::Vendor,
-                other => {
-                    return Err(StoreError::Exchange(format!("unknown party kind {other}")));
-                }
-            };
-            let mut record = Party::new(
-                &party.name,
-                Terms {
-                    net_days: party.net_days,
-                    discount_days: party.discount_days,
-                    discount_percent: party.discount_percent,
-                },
-            );
-            record.open_balance = figtree_core::money::Cents::ZERO;
-            db.save_party(&PartyRecord {
-                party: record,
-                kind,
-                inactive: party.inactive,
-                terms_known: party.terms_known,
-            })?;
-        }
+        self.write_records_in(&tx, &parties)?;
+        tx.commit()?;
         Ok(())
+    }
+
+    /// Creates the company row and writes the whole document in one
+    /// transaction. A destination that already holds a company is refused
+    /// rather than given a second one.
+    pub fn write_into_new_company(
+        &self,
+        db: &mut CompanyDb,
+        periods: &figtree_core::period::PeriodSettings,
+        accrual: bool,
+        realtime_posting: bool,
+    ) -> Result<uuid::Uuid, StoreError> {
+        self.verify()?;
+        let parties = self.prepare_parties()?;
+        let tx = db.begin()?;
+        let companies: i64 = tx.query_row("SELECT count(*) FROM company", [], |row| row.get(0))?;
+        if companies > 0 {
+            return Err(StoreError::Exchange(
+                "the destination already holds a company".into(),
+            ));
+        }
+        let accounts: i64 = tx.query_row("SELECT count(*) FROM account", [], |row| row.get(0))?;
+        if accounts > 0 {
+            return Err(StoreError::Exchange(
+                "the company already holds a chart".into(),
+            ));
+        }
+        let id = crate::create_company_in(&tx, &self.company, periods, accrual, realtime_posting)?;
+        self.write_records_in(&tx, &parties)?;
+        tx.commit()?;
+        Ok(id)
     }
 }

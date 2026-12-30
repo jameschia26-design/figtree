@@ -24,6 +24,18 @@ pub struct PaymentRecord {
     pub memo: String,
 }
 
+/// The Payment List and Check Register columns a settlement writes with its
+/// own Payment id: the display kind (`payment` or `receipt`), the check or
+/// receipt number, the period, the cash account and the memo.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PaymentDetails {
+    pub kind: String,
+    pub number: String,
+    pub period: i64,
+    pub cash_account: String,
+    pub memo: String,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PartyKind {
     Customer,
@@ -157,31 +169,8 @@ fn text(row: &Row<'_>, i: usize) -> rusqlite::Result<String> {
 
 impl CompanyDb {
     pub fn save_party(&mut self, record: &PartyRecord) -> Result<(), StoreError> {
-        let party = &record.party;
         let tx = self.conn.transaction()?;
-        tx.execute(
-            "INSERT INTO party(id,name,kind,net_days,discount_days,discount_percent,credit_limit,inactive,terms_known)
-             VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9)
-             ON CONFLICT(id) DO UPDATE SET
-               name=excluded.name, kind=excluded.kind, net_days=excluded.net_days,
-               discount_days=excluded.discount_days,
-               discount_percent=excluded.discount_percent,
-               credit_limit=excluded.credit_limit, inactive=excluded.inactive,
-               terms_known=excluded.terms_known",
-            params![
-                party.id.to_string(),
-                party.name,
-                record.kind.as_str(),
-                party.terms.net_days,
-                party.terms.discount_days,
-                party.terms.discount_percent,
-                party.credit_limit.map(Cents::cents),
-                record.inactive as i64,
-                record.terms_known as i64
-            ],
-        )?;
-        audit(&tx, "save", "party", &party.id.to_string())?;
-        change(&tx, "party", &party.id.to_string())?;
+        save_party_in(&tx, record)?;
         tx.commit()?;
         Ok(())
     }
@@ -228,6 +217,7 @@ impl CompanyDb {
         accounts: &figtree_core::posting::PostingAccounts,
         net: Cents,
         tax: &figtree_core::sales_tax::TaxBreakdown,
+        lines: &[DocumentLineRecord],
     ) -> Result<Uuid, StoreError> {
         let period = self.period_for(record.document.date)?;
         let entry = figtree_core::posting::ar_invoice(
@@ -239,9 +229,22 @@ impl CompanyDb {
             net,
             tax,
         )?;
+        self.post_document(record, lines, &entry)
+    }
+
+    /// Writes a document, its item lines and its journal in one transaction.
+    fn post_document(
+        &mut self,
+        record: &DocumentRecord,
+        lines: &[DocumentLineRecord],
+        entry: &figtree_core::journal::JournalEntry,
+    ) -> Result<Uuid, StoreError> {
         let tx = self.conn.transaction()?;
         save_document_in(&tx, record)?;
-        crate::insert_journal(&tx, &entry)?;
+        if !lines.is_empty() {
+            write_document_lines_in(&tx, record.document.id, lines)?;
+        }
+        crate::insert_journal(&tx, entry)?;
         tx.commit()?;
         Ok(entry.id)
     }
@@ -254,6 +257,7 @@ impl CompanyDb {
         accounts: &figtree_core::posting::PostingAccounts,
         net: Cents,
         tax: &figtree_core::sales_tax::TaxBreakdown,
+        lines: &[DocumentLineRecord],
     ) -> Result<Uuid, StoreError> {
         let period = self.period_for(record.document.date)?;
         let entry = figtree_core::posting::ar_credit_memo(
@@ -267,11 +271,7 @@ impl CompanyDb {
         )?;
         let mut record = record.clone();
         record.document.amount = Cents::ZERO - (net + tax.total);
-        let tx = self.conn.transaction()?;
-        save_document_in(&tx, &record)?;
-        crate::insert_journal(&tx, &entry)?;
-        tx.commit()?;
-        Ok(entry.id)
+        self.post_document(&record, lines, &entry)
     }
 
     /// Posts a vendor credit memo as a negative bill on the vendor's account.
@@ -281,6 +281,7 @@ impl CompanyDb {
         accounts: &figtree_core::posting::PostingAccounts,
         net: Cents,
         tax: &figtree_core::sales_tax::TaxBreakdown,
+        lines: &[DocumentLineRecord],
     ) -> Result<Uuid, StoreError> {
         let period = self.period_for(record.document.date)?;
         let entry = figtree_core::posting::ap_credit_memo(
@@ -294,11 +295,7 @@ impl CompanyDb {
         )?;
         let mut record = record.clone();
         record.document.amount = Cents::ZERO - (net + tax.total);
-        let tx = self.conn.transaction()?;
-        save_document_in(&tx, &record)?;
-        crate::insert_journal(&tx, &entry)?;
-        tx.commit()?;
-        Ok(entry.id)
+        self.post_document(&record, lines, &entry)
     }
 
     /// Posts a vendor bill the same way.
@@ -309,6 +306,7 @@ impl CompanyDb {
         net: Cents,
         tax: &figtree_core::sales_tax::TaxBreakdown,
         to_inventory: bool,
+        lines: &[DocumentLineRecord],
     ) -> Result<Uuid, StoreError> {
         let period = self.period_for(record.document.date)?;
         let entry = figtree_core::posting::ap_bill(
@@ -321,11 +319,7 @@ impl CompanyDb {
             tax,
             to_inventory,
         )?;
-        let tx = self.conn.transaction()?;
-        save_document_in(&tx, record)?;
-        crate::insert_journal(&tx, &entry)?;
-        tx.commit()?;
-        Ok(entry.id)
+        self.post_document(record, lines, &entry)
     }
 
     /// Writes one payment row where the posting does not write its own, as a
@@ -362,38 +356,6 @@ impl CompanyDb {
         Ok(id)
     }
 
-    /// Fills in the columns the Payment List prints on the row the posting
-    /// already wrote (p-559).
-    #[allow(clippy::too_many_arguments)]
-    pub fn annotate_payment(
-        &self,
-        party: Uuid,
-        date: &str,
-        amount: Cents,
-        kind: &str,
-        number: &str,
-        period: i64,
-        cash_account: &str,
-        memo: &str,
-    ) -> Result<(), StoreError> {
-        self.conn.execute(
-            "UPDATE payment SET kind=?1, number=?2, period=?3, cash_account=?4, memo=?5
-             WHERE party_id=?6 AND amount=?7 AND (date=?8 OR date=?9)",
-            params![
-                kind,
-                number,
-                period,
-                cash_account,
-                memo,
-                party.to_string(),
-                amount.cents(),
-                date,
-                date.replace('-', "/")
-            ],
-        )?;
-        Ok(())
-    }
-
     pub fn payments(&self) -> Result<Vec<PaymentRecord>, StoreError> {
         let mut stmt = self.conn.prepare(
             "SELECT id,kind,party_id,number,date,period,amount,cash_account,memo
@@ -418,57 +380,13 @@ impl CompanyDb {
     }
 
     pub fn documents(&self) -> Result<Vec<DocumentRecord>, StoreError> {
-        let mut stmt = self.conn.prepare(
-            "SELECT id,party_id,kind,date,due_date,amount,paid,
-                    net_days,discount_days,discount_percent,number
-             FROM party_document ORDER BY date, id",
-        )?;
-        let mut rows = stmt.query([])?;
-        let mut out = Vec::new();
-        while let Some(row) = rows.next()? {
-            let id = Uuid::parse_str(&text(row, 0)?).unwrap_or_else(|_| Uuid::new_v4());
-            let party = Uuid::parse_str(&text(row, 1)?).unwrap_or_else(|_| Uuid::new_v4());
-            let kind = DocumentKind::parse(&text(row, 2)?)?;
-            let date: String = row.get(3)?;
-            let due_date: String = row.get(4)?;
-            let terms = Terms {
-                net_days: row.get(7)?,
-                discount_days: row.get(8)?,
-                discount_percent: row.get(9)?,
-            };
-            let mut applied = self.conn.prepare(
-                "SELECT payment_id,amount FROM party_application
-                 WHERE document_id=?1 ORDER BY payment_id",
-            )?;
-            let applied = applied
-                .query_map(params![id.to_string()], |r| {
-                    Ok(arap::Applied {
-                        payment: Uuid::parse_str(&r.get::<_, String>(0)?)
-                            .unwrap_or_else(|_| Uuid::new_v4()),
-                        amount: Cents::from_cents(r.get(1)?),
-                    })
-                })?
-                .collect::<Result<Vec<_>, _>>()?;
-            let number: String = row.get(10)?;
-            out.push(DocumentRecord {
-                number,
-                document: Document {
-                    id,
-                    party,
-                    date: parse_date(&date)?,
-                    due_date: parse_date(&due_date)?,
-                    amount: Cents::from_cents(row.get(5)?),
-                    paid: Cents::from_cents(row.get(6)?),
-                    applied,
-                },
-                kind,
-                terms,
-            });
-        }
-        Ok(out)
+        documents_in(&self.conn)
     }
 
-    /// What kind of settlement a party is getting.
+    /// Settles a party's oldest open documents. The payment, its applications,
+    /// the documents' paid totals, the journal and the audit/change rows are
+    /// one transaction, so a failed journal leaves nothing behind.
+    #[allow(clippy::too_many_arguments)]
     pub fn post_settlement(
         &mut self,
         kind: Settlement,
@@ -477,29 +395,8 @@ impl CompanyDb {
         reference: &str,
         amount: Cents,
         accounts: &figtree_core::posting::PostingAccounts,
+        details: &PaymentDetails,
     ) -> Result<Payment, StoreError> {
-        let wanted = match kind {
-            Settlement::Receipt => DocumentKind::Invoice,
-            Settlement::Payment => DocumentKind::Bill,
-        };
-        let mut open: Vec<Document> = self
-            .documents()?
-            .into_iter()
-            .filter(|record| record.kind == wanted && record.document.party == party)
-            .map(|record| record.document)
-            .filter(|document| document.outstanding() > Cents::ZERO)
-            .collect();
-        open.sort_by_key(|document| (document.date, document.id));
-        let mut payment = Payment::new(party, date, amount);
-        let mut left = amount;
-        for document in &open {
-            if left <= Cents::ZERO {
-                break;
-            }
-            let take = left.min(document.outstanding());
-            payment.apply_to(document.id, take);
-            left -= take;
-        }
         let period = self.period_for(date)?;
         let entry = match kind {
             Settlement::Receipt => figtree_core::posting::ar_receipt(
@@ -521,56 +418,39 @@ impl CompanyDb {
                 Cents::ZERO,
             )?,
         };
-        self.apply_payment(&payment)?;
-        self.save_journal(&entry)?;
+        let wanted = match kind {
+            Settlement::Receipt => DocumentKind::Invoice,
+            Settlement::Payment => DocumentKind::Bill,
+        };
+        let tx = self.conn.transaction()?;
+        let mut open: Vec<Document> = documents_in(&tx)?
+            .into_iter()
+            .filter(|record| record.kind == wanted && record.document.party == party)
+            .map(|record| record.document)
+            .filter(|document| document.outstanding() > Cents::ZERO)
+            .collect();
+        open.sort_by_key(|document| (document.date, document.id));
+        let mut payment = Payment::new(party, date, amount);
+        let mut left = amount;
+        for document in &open {
+            if left <= Cents::ZERO {
+                break;
+            }
+            let take = left.min(document.outstanding());
+            payment.apply_to(document.id, take);
+            left -= take;
+        }
+        apply_payment_in(&tx, &payment, Some(details))?;
+        crate::insert_journal(&tx, &entry)?;
+        tx.commit()?;
         Ok(payment)
     }
 
     /// Validates the whole payment against open documents first, so a rejected
     /// payment writes nothing.
     pub fn apply_payment(&mut self, payment: &Payment) -> Result<(), StoreError> {
-        let mut documents: Vec<Document> = self
-            .documents()?
-            .into_iter()
-            .map(|record| record.document)
-            .collect();
-        arap::apply_payment(payment, &mut documents)?;
-        let mut applied: Vec<(Uuid, Cents)> = Vec::new();
-        for application in &payment.applications {
-            match applied
-                .iter_mut()
-                .find(|(id, _)| *id == application.document)
-            {
-                Some((_, total)) => *total += application.amount,
-                None => applied.push((application.document, application.amount)),
-            }
-        }
         let tx = self.conn.transaction()?;
-        tx.execute(
-            "INSERT INTO payment(id,party_id,date,amount) VALUES(?1,?2,?3,?4)",
-            params![
-                payment.id.to_string(),
-                payment.party.to_string(),
-                date_string(payment.date),
-                payment.amount.cents()
-            ],
-        )?;
-        for (document, amount) in applied {
-            tx.execute(
-                "INSERT INTO party_application(payment_id,document_id,amount) VALUES(?1,?2,?3)",
-                params![payment.id.to_string(), document.to_string(), amount.cents()],
-            )?;
-        }
-        for document in &documents {
-            if document.applied.iter().any(|a| a.payment == payment.id) {
-                tx.execute(
-                    "UPDATE party_document SET paid=?2 WHERE id=?1",
-                    params![document.id.to_string(), document.paid.cents()],
-                )?;
-            }
-        }
-        audit(&tx, "save", "payment", &payment.id.to_string())?;
-        change(&tx, "payment", &payment.id.to_string())?;
+        apply_payment_in(&tx, payment, None)?;
         tx.commit()?;
         Ok(())
     }
@@ -805,6 +685,193 @@ fn party_from_raw(raw: PartyRaw) -> Result<PartyRecord, StoreError> {
     })
 }
 
+/// Writes one party inside the caller's transaction.
+pub(crate) fn save_party_in(tx: &Connection, record: &PartyRecord) -> Result<(), StoreError> {
+    let party = &record.party;
+    tx.execute(
+        "INSERT INTO party(id,name,kind,net_days,discount_days,discount_percent,credit_limit,inactive,terms_known)
+         VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9)
+         ON CONFLICT(id) DO UPDATE SET
+           name=excluded.name, kind=excluded.kind, net_days=excluded.net_days,
+           discount_days=excluded.discount_days,
+           discount_percent=excluded.discount_percent,
+           credit_limit=excluded.credit_limit, inactive=excluded.inactive,
+           terms_known=excluded.terms_known",
+        params![
+            party.id.to_string(),
+            party.name,
+            record.kind.as_str(),
+            party.terms.net_days,
+            party.terms.discount_days,
+            party.terms.discount_percent,
+            party.credit_limit.map(Cents::cents),
+            record.inactive as i64,
+            record.terms_known as i64
+        ],
+    )?;
+    audit(tx, "save", "party", &party.id.to_string())?;
+    change(tx, "party", &party.id.to_string())?;
+    Ok(())
+}
+
+/// Replaces one document's item lines inside the caller's transaction, bound to
+/// the document id the posting wrote.
+fn write_document_lines_in(
+    tx: &Connection,
+    document_id: Uuid,
+    lines: &[DocumentLineRecord],
+) -> Result<(), StoreError> {
+    tx.execute(
+        "DELETE FROM document_line WHERE document_id=?1",
+        params![document_id.to_string()],
+    )?;
+    for line in lines {
+        tx.execute(
+            "INSERT INTO document_line(document_id,line_no,item,description,quantity,
+                                       unit_price,amount_cents,cost_cents,account)
+             VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9)",
+            params![
+                document_id.to_string(),
+                line.line_no,
+                line.item,
+                line.description,
+                line.quantity,
+                line.unit_price,
+                line.amount.cents(),
+                line.cost.cents(),
+                line.account
+            ],
+        )?;
+    }
+    audit(tx, "save", "document_line", &document_id.to_string())?;
+    Ok(())
+}
+
+/// Validates a payment against the documents stored in `conn` and writes the
+/// payment, its applications, the paid totals and the audit/change rows inside
+/// the caller's transaction. `details` fills the Payment List columns; a direct
+/// caller leaves them at the schema's defaults.
+fn apply_payment_in(
+    tx: &Connection,
+    payment: &Payment,
+    details: Option<&PaymentDetails>,
+) -> Result<(), StoreError> {
+    let mut documents: Vec<Document> = documents_in(tx)?
+        .into_iter()
+        .map(|record| record.document)
+        .collect();
+    arap::apply_payment(payment, &mut documents)?;
+    let mut applied: Vec<(Uuid, Cents)> = Vec::new();
+    for application in &payment.applications {
+        match applied
+            .iter_mut()
+            .find(|(id, _)| *id == application.document)
+        {
+            Some((_, total)) => *total += application.amount,
+            None => applied.push((application.document, application.amount)),
+        }
+    }
+    match details {
+        Some(details) => {
+            tx.execute(
+                "INSERT INTO payment(id,kind,party_id,number,date,period,amount,cash_account,memo)
+                 VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9)",
+                params![
+                    payment.id.to_string(),
+                    details.kind,
+                    payment.party.to_string(),
+                    details.number,
+                    date_string(payment.date),
+                    details.period,
+                    payment.amount.cents(),
+                    details.cash_account,
+                    details.memo
+                ],
+            )?;
+        }
+        None => {
+            tx.execute(
+                "INSERT INTO payment(id,party_id,date,amount) VALUES(?1,?2,?3,?4)",
+                params![
+                    payment.id.to_string(),
+                    payment.party.to_string(),
+                    date_string(payment.date),
+                    payment.amount.cents()
+                ],
+            )?;
+        }
+    }
+    for (document, amount) in applied {
+        tx.execute(
+            "INSERT INTO party_application(payment_id,document_id,amount) VALUES(?1,?2,?3)",
+            params![payment.id.to_string(), document.to_string(), amount.cents()],
+        )?;
+    }
+    for document in &documents {
+        if document.applied.iter().any(|a| a.payment == payment.id) {
+            tx.execute(
+                "UPDATE party_document SET paid=?2 WHERE id=?1",
+                params![document.id.to_string(), document.paid.cents()],
+            )?;
+        }
+    }
+    audit(tx, "save", "payment", &payment.id.to_string())?;
+    change(tx, "payment", &payment.id.to_string())?;
+    Ok(())
+}
+
+/// Reads every document and its applications.
+fn documents_in(conn: &Connection) -> Result<Vec<DocumentRecord>, StoreError> {
+    let mut stmt = conn.prepare(
+        "SELECT id,party_id,kind,date,due_date,amount,paid,
+                net_days,discount_days,discount_percent,number
+         FROM party_document ORDER BY date, id",
+    )?;
+    let mut rows = stmt.query([])?;
+    let mut out = Vec::new();
+    while let Some(row) = rows.next()? {
+        let id = Uuid::parse_str(&text(row, 0)?).unwrap_or_else(|_| Uuid::new_v4());
+        let party = Uuid::parse_str(&text(row, 1)?).unwrap_or_else(|_| Uuid::new_v4());
+        let kind = DocumentKind::parse(&text(row, 2)?)?;
+        let date: String = row.get(3)?;
+        let due_date: String = row.get(4)?;
+        let terms = Terms {
+            net_days: row.get(7)?,
+            discount_days: row.get(8)?,
+            discount_percent: row.get(9)?,
+        };
+        let mut applied = conn.prepare(
+            "SELECT payment_id,amount FROM party_application
+             WHERE document_id=?1 ORDER BY payment_id",
+        )?;
+        let applied = applied
+            .query_map(params![id.to_string()], |r| {
+                Ok(arap::Applied {
+                    payment: Uuid::parse_str(&r.get::<_, String>(0)?)
+                        .unwrap_or_else(|_| Uuid::new_v4()),
+                    amount: Cents::from_cents(r.get(1)?),
+                })
+            })?
+            .collect::<Result<Vec<_>, _>>()?;
+        let number: String = row.get(10)?;
+        out.push(DocumentRecord {
+            number,
+            document: Document {
+                id,
+                party,
+                date: parse_date(&date)?,
+                due_date: parse_date(&due_date)?,
+                amount: Cents::from_cents(row.get(5)?),
+                paid: Cents::from_cents(row.get(6)?),
+                applied,
+            },
+            kind,
+            terms,
+        });
+    }
+    Ok(out)
+}
+
 /// Writes one document inside the caller's transaction.
 fn save_document_in(tx: &Connection, record: &DocumentRecord) -> Result<(), StoreError> {
     let document = &record.document;
@@ -929,29 +996,7 @@ impl CompanyDb {
         lines: &[DocumentLineRecord],
     ) -> Result<(), StoreError> {
         let tx = self.conn.transaction()?;
-        tx.execute(
-            "DELETE FROM document_line WHERE document_id=?1",
-            params![document_id.to_string()],
-        )?;
-        for line in lines {
-            tx.execute(
-                "INSERT INTO document_line(document_id,line_no,item,description,quantity,
-                                           unit_price,amount_cents,cost_cents,account)
-                 VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9)",
-                params![
-                    line.document_id.to_string(),
-                    line.line_no,
-                    line.item,
-                    line.description,
-                    line.quantity,
-                    line.unit_price,
-                    line.amount.cents(),
-                    line.cost.cents(),
-                    line.account
-                ],
-            )?;
-        }
-        audit(&tx, "save", "document_line", &document_id.to_string())?;
+        write_document_lines_in(&tx, document_id, lines)?;
         tx.commit()?;
         Ok(())
     }

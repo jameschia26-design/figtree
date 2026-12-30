@@ -51,6 +51,33 @@ fn an_unknown_customer_is_refused_in_the_reference_wording() {
 }
 
 #[test]
+fn unknown_terms_block_both_credits_until_they_are_typed_on_the_record() {
+    for (vendor, menu) in [(false, "Credit Memos"), (true, "Vendor Credit Memos")] {
+        let mut shell = Shell::default();
+        shell.set_item_last_cost_for_test("WIDGET", "40.00");
+        shell.add_party_for_test("Restored Party", vendor, false, 0, 0, 0);
+        assert!(shell.open_menu_item(&item(menu)));
+        let before = shell.record_counts_for_test();
+        let message = shell.save_credit_memo_for_test("Restored Party", "CM-9", "2", "250.00");
+        assert!(message.contains("payment terms"), "{message}");
+        assert_eq!(shell.record_counts_for_test(), before);
+
+        assert!(shell.open_party_form_by_name_for_test("Restored Party", vendor));
+        shell.set_party_form_field_for_test("Net days:", "0");
+        shell.save_party_form_for_test();
+        let message = shell.save_credit_memo_for_test("Restored Party", "CM-9", "2", "250.00");
+        assert_eq!(message, "");
+        let posted = shell.document_for_test("CM-9").expect("posted credit");
+        assert_eq!(posted.document.amount, amount("-500.00"));
+        assert_eq!(posted.document.due_date, posted.document.date);
+        let lines = shell.document_lines_for_test(posted.document.id);
+        assert_eq!(lines.len(), 1);
+        assert_eq!(lines[0].amount, amount("-500.00"));
+        assert_eq!(lines[0].cost, amount("-80.00"));
+    }
+}
+
+#[test]
 fn a_vendor_credit_memo_reduces_what_we_owe_that_vendor() {
     let mut shell = Shell::default();
     assert!(shell.open_menu_item(&item("Vendor Credit Memos")));

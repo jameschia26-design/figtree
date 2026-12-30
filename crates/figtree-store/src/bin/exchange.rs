@@ -67,14 +67,14 @@ fn import(from: &str, to: &str) -> Result<(), String> {
     let document = Exchange::from_json(&text).map_err(|e| e.to_string())?;
     let mut db = CompanyDb::open(to).map_err(|e| e.to_string())?;
     let today = figtree_core::arap::Date::today();
-    db.create_company(
-        &document.company,
-        &PeriodSettings::new(1, Period::new(today.year, today.month)),
-        true,
-        true,
-    )
-    .map_err(|e| e.to_string())?;
-    document.write(&mut db).map_err(|e| e.to_string())?;
+    document
+        .write_into_new_company(
+            &mut db,
+            &PeriodSettings::new(1, Period::new(today.year, today.month)),
+            true,
+            true,
+        )
+        .map_err(|e| e.to_string())?;
     println!(
         "imported {} accounts, {} journals, {} parties into {to}",
         document.accounts.len(),

@@ -333,31 +333,16 @@ impl CompanyDb {
         accrual: bool,
         realtime_posting: bool,
     ) -> Result<Uuid, StoreError> {
-        let id = Uuid::new_v4();
         let tx = self.conn.transaction()?;
-        tx.execute(
-            "INSERT INTO company(id,name,fiscal_start_month,current_year,current_month,accrual,posting_method)
-             VALUES(?1,?2,?3,?4,?5,?6,?7)",
-            params![
-                id.to_string(),
-                name,
-                periods.fiscal_start_month,
-                periods.current.year.0,
-                periods.current.month,
-                accrual as i64,
-                if realtime_posting { "real-time" } else { "batch" }
-            ],
-        )?;
-        tx.execute(
-            "INSERT INTO audit(action,subject,detail) VALUES('create','company',?1)",
-            params![name],
-        )?;
-        tx.execute(
-            "INSERT INTO change_log(entity,entity_id,op) VALUES('company',?1,'create')",
-            params![id.to_string()],
-        )?;
+        let id = create_company_in(&tx, name, periods, accrual, realtime_posting)?;
         tx.commit()?;
         Ok(id)
+    }
+
+    /// Starts a transaction on the company file, for the store's own
+    /// transaction-aware writers.
+    pub(crate) fn begin(&mut self) -> Result<rusqlite::Transaction<'_>, StoreError> {
+        Ok(self.conn.transaction()?)
     }
 
     /// Write a whole chart in one transaction, or nothing at all.
@@ -400,21 +385,7 @@ impl CompanyDb {
 
     pub fn add_account(&mut self, account: &Account) -> Result<(), StoreError> {
         let tx = self.conn.transaction()?;
-        tx.execute(
-            "INSERT INTO account(id,number,description,kind,inactive) VALUES(?1,?2,?3,?4,?5)",
-            params![
-                account.id.to_string(),
-                account.number,
-                account.description,
-                account.kind as i64,
-                account.inactive as i64
-            ],
-        )?;
-        audit(&tx, "create", "account", &account.number)?;
-        tx.execute(
-            "INSERT INTO change_log(entity,entity_id,op) VALUES('account',?1,'create')",
-            params![account.id.to_string()],
-        )?;
+        insert_account_in(&tx, account)?;
         tx.commit()?;
         Ok(())
     }
@@ -734,6 +705,61 @@ impl CompanyDb {
             .conn
             .query_row("SELECT count(*) FROM change_log", [], |r| r.get(0))?)
     }
+}
+
+/// Writes one company row and its audit/change-log rows inside the caller's
+/// transaction.
+fn create_company_in(
+    tx: &Connection,
+    name: &str,
+    periods: &PeriodSettings,
+    accrual: bool,
+    realtime_posting: bool,
+) -> Result<Uuid, StoreError> {
+    let id = Uuid::new_v4();
+    tx.execute(
+        "INSERT INTO company(id,name,fiscal_start_month,current_year,current_month,accrual,posting_method)
+         VALUES(?1,?2,?3,?4,?5,?6,?7)",
+        params![
+            id.to_string(),
+            name,
+            periods.fiscal_start_month,
+            periods.current.year.0,
+            periods.current.month,
+            accrual as i64,
+            if realtime_posting { "real-time" } else { "batch" }
+        ],
+    )?;
+    tx.execute(
+        "INSERT INTO audit(action,subject,detail) VALUES('create','company',?1)",
+        params![name],
+    )?;
+    tx.execute(
+        "INSERT INTO change_log(entity,entity_id,op) VALUES('company',?1,'create')",
+        params![id.to_string()],
+    )?;
+    Ok(id)
+}
+
+/// Writes one account and its audit/change-log rows inside the caller's
+/// transaction.
+fn insert_account_in(tx: &Connection, account: &Account) -> Result<(), StoreError> {
+    tx.execute(
+        "INSERT INTO account(id,number,description,kind,inactive) VALUES(?1,?2,?3,?4,?5)",
+        params![
+            account.id.to_string(),
+            account.number,
+            account.description,
+            account.kind as i64,
+            account.inactive as i64
+        ],
+    )?;
+    audit(tx, "create", "account", &account.number)?;
+    tx.execute(
+        "INSERT INTO change_log(entity,entity_id,op) VALUES('account',?1,'create')",
+        params![account.id.to_string()],
+    )?;
+    Ok(())
 }
 
 /// Writes one journal and its audit/change-log rows inside the caller's
