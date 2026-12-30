@@ -21,14 +21,16 @@ fn a_split_posts_one_entry_with_a_line_for_each_account() {
 }
 
 #[test]
-fn a_split_that_does_not_add_up_is_refused_without_a_message_from_the_reference() {
+fn a_split_that_does_not_add_up_leaves_the_register_unchanged() {
     let mut shell = Shell::default();
     shell.open_screen_with_menu("Tasks", "Account Register...");
     let message =
-        shell.split_register_for_test("SPL-2", "300.00", true, &[("6100", "Rent", "300.00")]);
-    assert_eq!(message, "");
-    let text = shell.register_text_for_test();
-    assert!(text.contains("SPL-2"), "{text}");
+        shell.split_register_for_test("SPL-2", "300.00", true, &[("6100", "Rent", "200.00")]);
+    assert_eq!(
+        message,
+        "The split amounts must add up to the transaction amount."
+    );
+    assert_eq!(shell.journal_line_count_for_test("SPL-2"), 0);
 }
 
 #[test]

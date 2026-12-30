@@ -19,6 +19,7 @@ pub struct PurgeWizard {
     pub last_closed: FiscalYear,
     pub company_in_backup_name: bool,
     pub backup_made: bool,
+    pub backup_requested: bool,
     pub purge_requested: bool,
     pub message: Option<String>,
 }
@@ -30,6 +31,7 @@ impl PurgeWizard {
             last_closed,
             company_in_backup_name: true,
             backup_made: false,
+            backup_requested: false,
             purge_requested: false,
             message: None,
         }
@@ -73,8 +75,7 @@ pub fn draw_purge_wizard(ui: &mut egui::Ui, wizard: &mut PurgeWizard) {
                 "Include company name in the backup file name",
             );
             if ui.button("Back Up").clicked() {
-                wizard.backup_made = true;
-                wizard.message = Some("Backup written.".to_string());
+                wizard.backup_requested = true;
             }
             ui.label(BACKUP_NOTE);
         }

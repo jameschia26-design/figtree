@@ -247,7 +247,7 @@ pub struct Entry {
 enum Body {
     Dialog(Dialog),
     Entry(entry::EntryState),
-    Report(Vec<String>),
+    Report(ReportWindow),
     List(ListState),
     Restore(RestoreState),
     Customer(Box<customer::CustomerForm>),
@@ -340,6 +340,20 @@ enum Body {
     ModifyReport(Box<modify_report::ModifyReport>),
     CostCodes(Box<job_costs::CostCodesWindow>),
     Labor(Box<labor::LaborDistribution>),
+}
+
+impl Body {
+    fn at_startup(&self) -> bool {
+        matches!(
+            self,
+            Self::OpenCompany(_) | Self::NewCompany(_) | Self::OpenArchive(_) | Self::Restore(_)
+        ) || matches!(self, Self::Notice(notice) if notice.follow_up == notice::FollowUp::None)
+    }
+}
+
+struct ReportWindow {
+    lines: Vec<String>,
+    requested: Option<&'static str>,
 }
 
 /// The Restore Wizard as the shell holds it: the wizard itself plus the path
@@ -1244,24 +1258,14 @@ impl Shell {
 
         if !self.company_open {
             self.ui_startup(ctx);
-            // A picker still sits over the startup card: capture p-360 shows the
-            // Open Company dialog on top of the splash, not behind it.
-            let picker = self
-                .windows
-                .iter_mut()
-                .find(|window| window.open && matches!(window.body, Body::OpenCompany(_)));
-            if let Some(window) = picker {
-                let title = window.title.clone();
-                if let Body::OpenCompany(picker) = &mut window.body {
-                    egui::Window::new(title)
-                        .collapsible(false)
-                        .resizable(false)
-                        .anchor(egui::Align2::CENTER_CENTER, egui::Vec2::new(0.0, 40.0))
-                        .show(ctx, |ui| open_company::draw_open_company(ui, picker));
-                }
-            }
-            return;
+        } else {
+            self.ui_company(ctx);
         }
+        self.draw_windows(ctx);
+        self.dispatch_requests();
+    }
+
+    fn ui_company(&mut self, ctx: &egui::Context) {
         egui::TopBottomPanel::top("menubar").show(ctx, |ui| self.menu_bar(ui));
 
         egui::TopBottomPanel::bottom("status").show(ctx, |ui| {
@@ -1329,44 +1333,24 @@ impl Shell {
         if let Some(label) = self.pending_tile.take() {
             self.open_screen(&label);
         }
+    }
 
-        if !self.company_open {
-            // The startup screen sits over everything until a company opens
-            // (capture p-361).
-            egui::Window::new("Figtree Accounting")
-                .collapsible(false)
-                .resizable(false)
-                .anchor(egui::Align2::CENTER_CENTER, egui::Vec2::ZERO)
-                .show(ctx, |ui| {
-                    let mut ask = None;
-                    if ui.button(STARTUP_OPEN).clicked() {
-                        ask = Some(STARTUP_OPEN);
-                    }
-                    if ui.button(STARTUP_NEW).clicked() {
-                        ask = Some(STARTUP_NEW);
-                    }
-                    ui.separator();
-                    ui.label(STARTUP_OTHER);
-                    if ui.button(STARTUP_SAMPLE).clicked() {
-                        self.open_sample_company();
-                    }
-                    if ui.button(STARTUP_CONVERT).clicked() {
-                        self.status.message =
-                            "Converting from another accounting program is not built yet."
-                                .to_string();
-                    }
-                    if let Some(label) = ask {
-                        self.open_screen(label);
-                    }
-                });
-        }
-        let report_names = self.all_report_names();
-        let mut post: Option<usize> = None;
-        let mut cancel: Option<usize> = None;
-        let mut report_action: Option<(String, String)> = None;
-        let mut closed_dirty: Option<usize> = None;
+    fn draw_windows(&mut self, ctx: &egui::Context) {
+        let report_names = if self.company_open {
+            self.all_report_names()
+        } else {
+            Vec::new()
+        };
+        let startup = !self.company_open;
+        // Keep confirmation dialogs above, and prevent input to the windows behind them.
+        let modal = self.windows.iter().rposition(|window| {
+            window.open
+                && matches!(window.body, Body::Notice(_))
+                && (!startup || window.body.at_startup())
+        });
+        let mut closed_dirty = None;
         for (index, w) in self.windows.iter_mut().enumerate() {
-            if !w.open {
+            if !w.open || (startup && !w.body.at_startup()) {
                 continue;
             }
             let mut open = w.open;
@@ -1382,6 +1366,8 @@ impl Shell {
             };
             let measured_size = window_size::measured(&title);
             let mut window = egui::Window::new(&title)
+                .id(egui::Id::new(("company-window", index, &w.title)))
+                .enabled(modal.is_none_or(|modal| modal == index))
                 .open(&mut open)
                 .resizable(false)
                 // A window narrower than its longest field clips the label, so
@@ -1392,6 +1378,14 @@ impl Shell {
                 // a window to a height it has no content for, so the height is
                 // recorded and not yet applied (see PLAN).
                 .min_width(measured_size.map(|(width, _)| width).unwrap_or(560.0));
+            if modal == Some(index) || (startup && modal.is_none()) {
+                window = window.order(egui::Order::Foreground);
+            }
+            if startup && matches!(&w.body, Body::OpenCompany(_)) {
+                window = window
+                    .collapsible(false)
+                    .anchor(egui::Align2::CENTER_CENTER, egui::Vec2::new(0.0, 40.0));
+            }
             if let Body::Dialog(d) = &w.body {
                 // A template dialog is painted at its dialog-unit size (1.5 x
                 // 1.625 px per unit at 96 dpi), so the window opens around it.
@@ -1493,19 +1487,10 @@ impl Shell {
             window.show(ctx, |ui| {
                 match &mut w.body {
                     Body::Dialog(d) => figtree_ui::render_dialog(ui, d, 1.0),
-                    Body::Entry(entry) => {
-                        entry::draw_entry(ui, entry);
-                        if entry.post_requested {
-                            post = Some(index);
-                        }
-                        if entry.cancel_requested {
-                            cancel = Some(index);
-                        }
-                    }
-                    Body::Report(lines) => {
-                        if let Some(action) = report_view::toolbar(ui) {
-                            report_action = Some((title.clone(), action.to_string()));
-                        }
+                    Body::Entry(entry) => entry::draw_entry(ui, entry),
+                    Body::Report(report) => {
+                        report.requested = report_view::toolbar(ui);
+                        let lines = &report.lines;
                         egui::ScrollArea::both().show(ui, |ui| {
                             for line in lines {
                                 ui.add(
@@ -1537,9 +1522,7 @@ impl Shell {
                         party_defaults::draw_vendor(ui, tab, defaults);
                     }
                     Body::Selector(state) => {
-                        let catalogue = self.catalogue.clone();
-                        let forms = self.forms.clone();
-                        selector::draw(ui, &catalogue, &forms, state);
+                        selector::draw(ui, &self.catalogue, &self.forms, state);
                     }
                     Body::Settlement(form) => settlement::draw_settlement(ui, form),
                     Body::CashPrompt(prompt) => settlement::draw_cash_prompt(ui, prompt),
@@ -1634,7 +1617,7 @@ impl Shell {
                     Body::Labor(window) => labor::draw_labor(ui, window),
                     Body::SelectForPayment(window) => {
                         if window.filter_open {
-                            select_for_payment::draw_filter(ui, &mut window.filter);
+                            select_for_payment::draw_filter(ui, window);
                         } else {
                             select_for_payment::draw_payments(ui, window);
                         }
@@ -1650,204 +1633,14 @@ impl Shell {
                     }
                 }
             });
-            // A record still being typed survives the close button; the
-            // reference asks first (capture p-340).
-            if !open && draft_dirty(&w.body) {
-                open = true;
+            if !open && draft_dirty(&w.body) && !self.read_only {
                 closed_dirty = Some(index);
+            } else {
+                w.open = open;
             }
-            w.open = open;
-        }
-        if let Some((title, action)) = report_action {
-            self.handle_report_action(&title, &action);
         }
         if let Some(index) = closed_dirty {
-            let title = "Figtree Accounting".to_string();
-            if !self
-                .windows
-                .iter()
-                .any(|window| window.title == title && window.open)
-            {
-                self.windows.push(OpenWindow {
-                    title: title.clone(),
-                    body: Body::Notice(Box::new(notice::Notice::unsaved_record(index))),
-                    open: true,
-                });
-            }
-        }
-        // A frame that ended with Display or Options pressed acts on it, so the
-        // running program does what the headless tests drive directly.
-        self.handle_selector_options();
-        self.handle_selector_display();
-        self.handle_selector_columns();
-        self.handle_modify_report_links();
-        self.handle_columns_editor();
-        self.raise_crystal_notice();
-        self.handle_settlement_close();
-        self.handle_write_check_print();
-        self.handle_write_check_list();
-        self.handle_write_check_journal();
-        self.handle_write_check_recur();
-        self.handle_invoice_journal();
-        self.handle_invoice_note();
-        self.handle_invoice_event();
-        self.handle_invoice_recur();
-        self.handle_invoice_serial();
-        self.handle_invoice_layout();
-        self.handle_invoice_reports();
-        self.handle_invoice_print();
-        self.handle_invoice_broadcast();
-        self.handle_terms_lookup();
-        self.handle_settlement_journal();
-        self.handle_settlement_buttons();
-        self.handle_order_convert();
-        self.handle_void_invoice();
-        self.handle_ship_to();
-        self.handle_report_groups();
-        self.handle_pay_labor();
-        if let Some(label) = take_link_click() {
-            self.open_link(&label);
-        }
-        self.handle_print_job();
-        // The cash account prompt hands over to the entry window on OK.
-        let prompted: Option<(settlement::Kind, String, String)> =
-            self.windows.iter().find_map(|window| match &window.body {
-                Body::CashPrompt(prompt) if prompt.ok_requested => {
-                    prompt.selected().map(|(number, description)| {
-                        (prompt.kind, number.clone(), description.clone())
-                    })
-                }
-                _ => None,
-            });
-        if let Some((kind, number, description)) = prompted {
-            let payroll = self
-                .windows
-                .iter()
-                .any(|window| matches!(&window.body, Body::CashPrompt(prompt) if prompt.payroll));
-            self.windows
-                .retain(|window| !matches!(&window.body, Body::CashPrompt(_)));
-            if payroll {
-                let _ = self
-                    .db
-                    .set_setting("payroll.cash_account", &format!("{number}|{description}"));
-                self.open_screen("Payroll Entry");
-            } else {
-                self.open_settlement_with(kind, number, description);
-            }
-        }
-        // A settlement window lists the party's open documents once a party is
-        // typed, the way the reference fills its Apply to Invoices grid.
-        let pending: Vec<usize> = self
-            .windows
-            .iter()
-            .enumerate()
-            .filter(|(_, window)| {
-                matches!(&window.body, Body::Settlement(form)
-                    if form.open.is_empty() && !form.party.trim().is_empty())
-            })
-            .map(|(index, _)| index)
-            .collect();
-        for index in pending {
-            self.load_settlement_open_items(index);
-        }
-        let mut open_record: Option<(bool, usize)> = None;
-        for w in &mut self.windows {
-            if let Body::List(list) = &mut w.body {
-                if list.open_requested {
-                    list.open_requested = false;
-                    if let Some(index) = list.selected {
-                        let vendor = w.title == "Vendors";
-                        if vendor || w.title == "Customers" {
-                            open_record = Some((vendor, index));
-                        }
-                    }
-                }
-            }
-        }
-        if let Some((vendor, index)) = open_record {
-            self.open_party_form(vendor, index);
-        }
-        let mut close_restore: Option<usize> = None;
-        for (index, w) in self.windows.iter().enumerate() {
-            if let Body::Restore(state) = &w.body {
-                if state.wizard.closed {
-                    close_restore = Some(index);
-                }
-            }
-        }
-        if let Some(index) = close_restore {
-            self.windows[index].open = false;
-        }
-        let mut want_list: Option<usize> = None;
-        let mut want_payment_list: Option<usize> = None;
-        let mut want_print_form: Option<usize> = None;
-        let mut save_customer: Option<usize> = None;
-        let mut save_invoice: Option<usize> = None;
-        for (index, w) in self.windows.iter().enumerate() {
-            match &w.body {
-                Body::Customer(form) if form.save_requested => save_customer = Some(index),
-                Body::Invoice(form) if form.list_requested => want_list = Some(index),
-                Body::Settlement(form) if form.list_requested => want_payment_list = Some(index),
-                Body::Settlement(form) if form.print_requested => want_print_form = Some(index),
-                Body::Invoice(form) if form.save_requested => save_invoice = Some(index),
-                _ => {}
-            }
-        }
-        if let Some(index) = want_print_form {
-            let number = match &self.windows[index].body {
-                Body::Settlement(form) => form.check_number.trim().to_string(),
-                _ => String::new(),
-            };
-            if let Body::Settlement(form) = &mut self.windows[index].body {
-                form.print_requested = false;
-            }
-            self.open_print_form(number);
-        }
-        if let Some(index) = want_payment_list {
-            if let Body::Settlement(form) = &mut self.windows[index].body {
-                form.list_requested = false;
-            }
-            self.open_payment_list();
-        }
-        if let Some(index) = want_list {
-            if let Body::Invoice(form) = &mut self.windows[index].body {
-                form.list_requested = false;
-            }
-            self.open_invoice_list();
-        }
-        if let Some(index) = save_invoice {
-            self.save_invoice(index);
-        }
-        let mut run_payroll: Option<usize> = None;
-        for (index, w) in self.windows.iter().enumerate() {
-            if let Body::PayRun(form) = &w.body {
-                if form.run_requested {
-                    run_payroll = Some(index);
-                }
-            }
-        }
-        if let Some(index) = run_payroll {
-            self.run_payroll(index);
-        }
-        let mut save_payroll: Option<usize> = None;
-        for (index, w) in self.windows.iter().enumerate() {
-            if let Body::PayrollSetup(wizard) = &w.body {
-                if wizard.save_requested {
-                    save_payroll = Some(index);
-                }
-            }
-        }
-        if let Some(index) = save_payroll {
-            self.save_payroll_setup(index);
-        }
-        if let Some(index) = save_customer {
-            self.save_customer(index);
-        }
-        if let Some(index) = post {
-            self.post_entry(index);
-        }
-        if let Some(index) = cancel {
-            self.windows[index].open = false;
+            self.prompt_to_save_draft(index);
         }
     }
 }
@@ -1960,7 +1753,6 @@ impl Shell {
             }
         }
         wizard.error = None;
-        wizard.cancel_requested = true;
         let _ = self.db.set_setting("payroll.setup.complete", "1");
         self.status.message = "Payroll settings saved".to_string();
         self.windows[index].open = false;
@@ -2086,7 +1878,7 @@ impl Shell {
             }
             Err(e) => form.error = Some(e.to_string()),
         }
-        if form.close_requested {
+        if std::mem::take(&mut form.close_requested) {
             self.windows[index].open = false;
         }
     }
@@ -2174,12 +1966,12 @@ impl Shell {
 
     /// Saves the open invoice window and returns the status line it produced.
     pub fn save_open_invoice_for_test(&mut self) -> String {
-        for w in &mut self.windows {
+        for w in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::Invoice(form) = &mut w.body {
                 form.save_requested = true;
             }
         }
-        self.save_all_for_test();
+        self.dispatch_requests();
         self.status.message.clone()
     }
 
@@ -2229,7 +2021,7 @@ impl Shell {
 
     /// Clicks Pay Employees and returns the window's message.
     pub fn run_payroll_for_test(&mut self) -> String {
-        for w in &mut self.windows {
+        for w in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::PayRun(form) = &mut w.body {
                 // The reference starts with every employee unticked; a test that
                 // asks for a pay run wants them all.
@@ -2239,13 +2031,7 @@ impl Shell {
                 form.run_requested = true;
             }
         }
-        let index = self
-            .windows
-            .iter()
-            .position(|w| matches!(w.body, Body::PayRun(_)));
-        if let Some(index) = index {
-            self.run_payroll(index);
-        }
+        self.dispatch_requests();
         self.windows
             .iter()
             .find_map(|w| match &w.body {
@@ -2371,12 +2157,12 @@ impl Shell {
     /// Answers OK on the cash account prompt, choosing the account by number.
     /// Presses the Payments window's Close button, for tests.
     pub fn press_settlement_close_for_test(&mut self) {
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::Settlement(form) = &mut window.body {
                 form.close_requested = true;
             }
         }
-        self.handle_settlement_close();
+        self.dispatch_requests();
     }
 
     /// Whether the Payments window is still open, for tests.
@@ -2411,7 +2197,7 @@ impl Shell {
     }
 
     pub fn choose_cash_account_for_test(&mut self, number: &str) {
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::CashPrompt(prompt) = &mut window.body {
                 if let Some(index) = prompt
                     .accounts
@@ -2423,31 +2209,7 @@ impl Shell {
                 }
             }
         }
-        let prompted: Option<(settlement::Kind, String, String)> =
-            self.windows.iter().find_map(|window| match &window.body {
-                Body::CashPrompt(prompt) if prompt.ok_requested => {
-                    prompt.selected().map(|(number, description)| {
-                        (prompt.kind, number.clone(), description.clone())
-                    })
-                }
-                _ => None,
-            });
-        if let Some((kind, number, description)) = prompted {
-            let payroll = self
-                .windows
-                .iter()
-                .any(|window| matches!(&window.body, Body::CashPrompt(prompt) if prompt.payroll));
-            self.windows
-                .retain(|window| !matches!(&window.body, Body::CashPrompt(_)));
-            if payroll {
-                let _ = self
-                    .db
-                    .set_setting("payroll.cash_account", &format!("{number}|{description}"));
-                self.open_screen("Payroll Entry");
-            } else {
-                self.open_settlement_with(kind, number, description);
-            }
-        }
+        self.dispatch_requests();
     }
 
     /// The reconciliation window's lines and headings, for tests.
@@ -2521,38 +2283,35 @@ impl Shell {
         date: &str,
         amount: &str,
     ) {
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::Settlement(form) = &mut window.body {
+                if form.party != party {
+                    form.open.clear();
+                }
                 form.party = party.into();
                 form.reference = reference.into();
                 form.date = date.into();
                 form.amount = amount.into();
             }
         }
-        let pending: Vec<usize> = self
-            .windows
-            .iter()
-            .enumerate()
-            .filter(|(_, window)| matches!(&window.body, Body::Settlement(_)))
-            .map(|(index, _)| index)
-            .collect();
-        for index in pending {
-            self.load_settlement_open_items(index);
-        }
+        self.dispatch_requests();
     }
 
     /// Activates Save in the settlement window and returns its status or error.
     pub fn save_settlement_for_test(&mut self) -> String {
         let mut index = None;
         for (position, window) in self.windows.iter().enumerate() {
-            if matches!(&window.body, Body::Settlement(_)) {
+            if window.open && matches!(&window.body, Body::Settlement(_)) {
                 index = Some(position);
             }
         }
         let Some(index) = index else {
             return String::new();
         };
-        self.save_settlement(index);
+        if let Body::Settlement(form) = &mut self.windows[index].body {
+            form.save_requested = true;
+        }
+        self.dispatch_requests();
         match &self.windows[index].body {
             Body::Settlement(form) => form.error.clone().unwrap_or_else(|| "Posted".into()),
             _ => String::new(),
@@ -2599,13 +2358,12 @@ impl Shell {
 
     /// Activates Display in the selector and returns the answer it shows.
     pub fn display_selected_report_for_test(&mut self) -> String {
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::Selector(state) = &mut window.body {
                 state.display_requested = true;
             }
         }
-        self.handle_selector_options();
-        self.handle_selector_display();
+        self.dispatch_requests();
         self.windows
             .iter()
             .find_map(|window| match &window.body {
@@ -2621,7 +2379,7 @@ impl Shell {
             .iter()
             .find(|w| w.title == title)
             .map(|w| match &w.body {
-                Body::Report(lines) => lines.join("\n"),
+                Body::Report(report) => report.lines.join("\n"),
                 _ => String::new(),
             })
             .unwrap_or_default()
@@ -2643,18 +2401,12 @@ impl Shell {
 
     /// Saves the open payroll wizard, as clicking Save for Later does.
     pub fn save_payroll_for_test(&mut self) {
-        for w in &mut self.windows {
+        for w in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::PayrollSetup(wizard) = &mut w.body {
                 wizard.save_requested = true;
             }
         }
-        let index = self
-            .windows
-            .iter()
-            .position(|w| matches!(w.body, Body::PayrollSetup(_)));
-        if let Some(index) = index {
-            self.save_payroll_setup(index);
-        }
+        self.dispatch_requests();
     }
 
     /// One stored payroll setting, for tests.
@@ -2720,9 +2472,6 @@ impl Shell {
         )
     }
 
-    /// Runs the save pass over the open windows, as a frame would.
-    /// Opening the Crystal Reports list raises the reference's warning once
-    /// (capture p-383).
     /// A hub page's link opens the window or report it names, as capture p-115
     /// through p-122 show them.
     pub fn open_link(&mut self, label: &str) {
@@ -2766,13 +2515,17 @@ impl Shell {
     /// Payroll Entry's Jobs button opens Labor Distribution to Jobs (capture
     /// p-406). The window allocates the check's salary across jobs.
     fn handle_pay_labor(&mut self) {
-        let wanted = self.windows.iter_mut().any(|window| {
-            if let Body::PayRun(form) = &mut window.body {
-                std::mem::take(&mut form.labor_requested)
-            } else {
-                false
-            }
-        });
+        let wanted = self
+            .windows
+            .iter_mut()
+            .filter(|window| window.open)
+            .any(|window| {
+                if let Body::PayRun(form) = &mut window.body {
+                    std::mem::take(&mut form.labor_requested)
+                } else {
+                    false
+                }
+            });
         if !wanted {
             return;
         }
@@ -2800,7 +2553,7 @@ impl Shell {
     /// guessed (pawlegacy.dll:821).
     fn handle_void_invoice(&mut self) {
         let mut asked = false;
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::VoidInvoice(form) = &mut window.body {
                 if form.ok_requested {
                     form.ok_requested = false;
@@ -2815,21 +2568,24 @@ impl Shell {
     }
 
     fn handle_ship_to(&mut self) {
-        let requested = self
-            .windows
-            .iter()
-            .any(|window| matches!(&window.body, Body::Invoice(form) if form.ship_to_requested));
+        let requested = self.windows.iter().any(|window| {
+            window.open && matches!(&window.body, Body::Invoice(form) if form.ship_to_requested)
+        });
         if requested {
-            for window in &mut self.windows {
+            for window in self.windows.iter_mut().filter(|window| window.open) {
                 if let Body::Invoice(form) = &mut window.body {
                     form.ship_to_requested = false;
                 }
             }
-            if self.windows.iter().any(|w| w.title == "Ship To Address") {
+            if self
+                .windows
+                .iter()
+                .any(|w| w.title == "Ship To Address" && w.open)
+            {
                 return;
             }
             let mut ship = ship_to::ShipTo::default();
-            for window in &self.windows {
+            for window in self.windows.iter().filter(|window| window.open) {
                 if let Body::Invoice(form) = &window.body {
                     ship.name = form.ship_to.clone();
                     ship.address1 = form.ship_address1.clone();
@@ -2848,7 +2604,7 @@ impl Shell {
             return;
         }
         let mut done = None;
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::ShipTo(ship) = &mut window.body {
                 if ship.ok_requested {
                     ship.ok_requested = false;
@@ -2863,14 +2619,14 @@ impl Shell {
                     ));
                 } else if ship.cancel_requested {
                     ship.cancel_requested = false;
-                    done = Some(Default::default());
+                    window.open = false;
                 }
             }
         }
         let Some((name, address1, address2, city, state, zip, country)) = done else {
             return;
         };
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::Invoice(form) = &mut window.body {
                 form.ship_to = name.clone();
                 form.ship_address1 = address1.clone();
@@ -2881,39 +2637,48 @@ impl Shell {
                 form.ship_country = country.clone();
             }
         }
-        self.windows.retain(|w| w.title != "Ship To Address");
+        for window in self.windows.iter_mut().filter(|window| window.open) {
+            if matches!(window.body, Body::ShipTo(_)) {
+                window.open = false;
+            }
+        }
     }
 
     fn handle_order_convert(&mut self) {
-        let convert = self.windows.iter_mut().any(|window| {
-            if let Body::Orders(orders) = &mut window.body {
-                std::mem::take(&mut orders.convert_requested)
-            } else {
-                false
-            }
-        });
+        let convert = self
+            .windows
+            .iter_mut()
+            .filter(|window| window.open)
+            .any(|window| {
+                if let Body::Orders(orders) = &mut window.body {
+                    std::mem::take(&mut orders.convert_requested)
+                } else {
+                    false
+                }
+            });
         if convert {
             self.open_template("pawlegacy.dll:151");
         }
     }
 
     fn raise_crystal_notice(&mut self) {
-        let crystal =
-            self.windows
-                .iter()
-                .enumerate()
-                .find_map(|(index, window)| match &window.body {
-                    Body::Selector(state) if !state.forms_tab && !state.crystal_notice_shown => {
-                        let category = self
-                            .catalogue
-                            .categories()
-                            .get(state.category)
-                            .map(|name| name.to_string())
-                            .unwrap_or_default();
-                        (category == "Crystal Reports").then_some(index)
-                    }
-                    _ => None,
-                });
+        let crystal = self
+            .windows
+            .iter()
+            .enumerate()
+            .filter(|(_, window)| window.open)
+            .find_map(|(index, window)| match &window.body {
+                Body::Selector(state) if !state.forms_tab && !state.crystal_notice_shown => {
+                    let category = self
+                        .catalogue
+                        .categories()
+                        .get(state.category)
+                        .map(|name| name.to_string())
+                        .unwrap_or_default();
+                    (category == "Crystal Reports").then_some(index)
+                }
+                _ => None,
+            });
         let Some(index) = crystal else {
             return;
         };
@@ -2942,82 +2707,358 @@ impl Shell {
         });
     }
 
-    fn save_all_for_test(&mut self) {
-        let mut save_invoice: Option<usize> = None;
-        let mut save_customer: Option<usize> = None;
-        for (index, w) in self.windows.iter().enumerate() {
-            match &w.body {
-                Body::Invoice(form) if form.save_requested => save_invoice = Some(index),
-                Body::Customer(form) if form.save_requested => save_customer = Some(index),
-                _ => {}
-            }
-        }
-        if let Some(index) = save_invoice {
-            self.save_invoice(index);
-        }
-        let mut run_payroll: Option<usize> = None;
-        for (index, w) in self.windows.iter().enumerate() {
-            if let Body::PayRun(form) = &w.body {
-                if form.run_requested {
-                    run_payroll = Some(index);
+    /// Dispatches only requests from windows that are still open. Find a
+    /// target immediately before acting: a confirmation can close or replace
+    /// the company and its windows, and a selector can open another window.
+    fn dispatch_requests(&mut self) {
+        macro_rules! request {
+            ($kind:ident, $flag:ident, $handler:ident) => {
+                if let Some(index) = self.requested(|body| {
+                    matches!(body, Body::$kind(form) if form.$flag)
+                }) {
+                    self.$handler(index);
                 }
-            }
+            };
         }
-        if let Some(index) = run_payroll {
-            self.run_payroll(index);
-        }
-        let mut save_payroll: Option<usize> = None;
-        for (index, w) in self.windows.iter().enumerate() {
-            if let Body::PayrollSetup(wizard) = &w.body {
-                if wizard.save_requested {
-                    save_payroll = Some(index);
+
+        // Startup dialogs and notices are handled before company-bound actions.
+        // Cancel wins over OK, and changing companies ends this pass.
+        for window in self.windows.iter_mut().filter(|window| window.open) {
+            let cancelled = match &mut window.body {
+                Body::OpenCompany(form) if form.cancel_requested => {
+                    form.cancel_requested = false;
+                    form.open_requested = false;
+                    true
                 }
+                Body::NewCompany(form) if form.cancel_requested => {
+                    form.cancel_requested = false;
+                    form.create_requested = false;
+                    true
+                }
+                Body::OpenArchive(form) if form.close_requested => {
+                    form.close_requested = false;
+                    form.ok_requested = false;
+                    true
+                }
+                Body::Restore(state) => state.wizard.closed,
+                _ => false,
+            };
+            if cancelled {
+                window.open = false;
             }
         }
-        if let Some(index) = save_payroll {
-            self.save_payroll_setup(index);
+        if let Some(index) = self.requested(|body| {
+            matches!(body, Body::Notice(notice) if notice.yes_requested || notice.no_requested
+                || notice.ok_requested || notice.cancel_requested)
+        }) {
+            self.answer_notice(index);
+            return;
         }
-        if let Some(index) = save_customer {
-            self.save_customer(index);
+        if let Some(index) =
+            self.requested(|body| matches!(body, Body::OpenCompany(form) if form.open_requested))
+        {
+            self.open_chosen_company(index);
+            return;
+        }
+        if let Some(index) =
+            self.requested(|body| matches!(body, Body::NewCompany(form) if form.create_requested))
+        {
+            self.create_company(index);
+            return;
+        }
+        if let Some(index) =
+            self.requested(|body| matches!(body, Body::OpenArchive(form) if form.ok_requested))
+        {
+            self.open_chosen_archive(index);
+            return;
+        }
+        if !self.company_open {
+            return;
+        }
+
+        let report_action = self
+            .windows
+            .iter_mut()
+            .filter(|window| window.open)
+            .find_map(|window| {
+                let Body::Report(report) = &mut window.body else {
+                    return None;
+                };
+                report
+                    .requested
+                    .take()
+                    .map(|action| (window.title.clone(), action))
+            });
+        if let Some((title, action)) = report_action {
+            self.handle_report_action(&title, action);
         }
         self.handle_selector_options();
         self.handle_selector_display();
-        let style_save = self.windows.iter().position(|window| match &window.body {
-            Body::ReportStyles(style) => style.save_requested,
-            _ => false,
-        });
-        let memorized_save = self.windows.iter().position(|window| match &window.body {
-            Body::Memorized(window) => window.save_requested,
-            _ => false,
-        });
-        let gl_save = self.windows.iter().position(|window| match &window.body {
-            Body::GlDefaults(defaults) => defaults.save_requested,
-            _ => false,
-        });
-        let open_company = self.windows.iter().position(|window| match &window.body {
-            Body::OpenCompany(window) => window.open_requested,
-            _ => false,
-        });
-        if let Some(index) = open_company {
-            self.open_chosen_company(index);
+        self.handle_selector_columns();
+        self.handle_modify_report_links();
+        self.handle_columns_editor();
+        self.raise_crystal_notice();
+        self.handle_settlement_close();
+        if self
+            .requested(|body| {
+                matches!(body, Body::Notice(notice) if matches!(notice.follow_up,
+                    notice::FollowUp::SettlementUnsaved(_) | notice::FollowUp::Unsaved(_)))
+            })
+            .is_some()
+        {
+            return;
         }
-        let create_company = self.windows.iter().position(|window| match &window.body {
-            Body::NewCompany(wizard) => wizard.create_requested,
-            _ => false,
-        });
-        if let Some(index) = create_company {
-            self.create_company(index);
+        self.handle_write_check_print();
+        self.handle_write_check_list();
+        self.handle_write_check_journal();
+        self.handle_write_check_recur();
+        self.handle_invoice_journal();
+        self.handle_invoice_note();
+        self.handle_invoice_event();
+        self.handle_invoice_recur();
+        self.handle_invoice_serial();
+        self.handle_invoice_layout();
+        self.handle_invoice_reports();
+        self.handle_invoice_print();
+        self.handle_invoice_broadcast();
+        self.handle_terms_lookup();
+        self.handle_settlement_journal();
+        self.handle_settlement_buttons();
+        self.handle_order_convert();
+        self.handle_void_invoice();
+        self.handle_ship_to();
+        self.handle_report_groups();
+        self.handle_pay_labor();
+        if let Some(label) = take_link_click() {
+            self.open_link(&label);
         }
-        let archive_requested = self.windows.iter().position(|window| match &window.body {
+        self.handle_print_job();
+        self.handle_cash_prompt();
+
+        for index in 0..self.windows.len() {
+            if self.windows[index].open
+                && matches!(&self.windows[index].body,
+                Body::Settlement(form) if form.open.is_empty() && !form.party.trim().is_empty())
+            {
+                self.load_settlement_open_items(index);
+            }
+        }
+        let mut open_record = None;
+        for window in self.windows.iter_mut().filter(|window| window.open) {
+            if let Body::List(list) = &mut window.body {
+                if std::mem::take(&mut list.open_requested) {
+                    if let Some(index) = list.selected {
+                        let vendor = window.title == "Vendors";
+                        if vendor || window.title == "Customers" {
+                            open_record = Some((vendor, index));
+                        }
+                    }
+                }
+            }
+        }
+        if let Some((vendor, index)) = open_record {
+            self.open_party_form(vendor, index);
+        }
+
+        // Toolbar requests use the current form, before its save resets it.
+        if let Some(index) =
+            self.requested(|body| matches!(body, Body::Settlement(form) if form.print_requested))
+        {
+            if let Body::Settlement(form) = &mut self.windows[index].body {
+                form.print_requested = false;
+                let number = form.check_number.trim().to_string();
+                self.open_print_form(number);
+            }
+        }
+        if let Some(index) =
+            self.requested(|body| matches!(body, Body::Settlement(form) if form.list_requested))
+        {
+            if let Body::Settlement(form) = &mut self.windows[index].body {
+                form.list_requested = false;
+            }
+            self.open_payment_list();
+        }
+        if let Some(index) =
+            self.requested(|body| matches!(body, Body::Invoice(form) if form.list_requested))
+        {
+            if let Body::Invoice(form) = &mut self.windows[index].body {
+                form.list_requested = false;
+            }
+            self.open_invoice_list();
+        }
+        self.close_requested_windows();
+        request!(Invoice, save_requested, save_invoice);
+        request!(PayRun, run_requested, run_payroll);
+        request!(PayrollSetup, save_requested, save_payroll_setup);
+        request!(Customer, save_requested, save_customer);
+        request!(Entry, post_requested, post_entry);
+
+        self.dispatch_file_requests();
+        // Only forms with a real backing operation take part. Draw-only
+        // controls (for example Copy Reports and custom opening balances)
+        // must not acquire a write path just because they expose a flag.
+        request!(PayrollFormulas, save_requested, save_payroll_formula);
+        request!(Phases, save_requested, save_phases);
+        request!(CostCodes, save_requested, save_cost_codes);
+        if let Some(index) = self.requested(
+            |body| matches!(body, Body::SelectForPo(form) if form.stage == 1 && !form.filled),
+        ) {
+            self.fill_po_list(index);
+        }
+        request!(Assemblies, save_requested, save_assembly);
+        request!(Reconcile, accept_requested, finish_reconciliation);
+        request!(VoidChecks, void_requested, void_check);
+        request!(FinanceCharge, run_requested, run_finance_charges);
+        request!(Purge, backup_requested, back_up_before_purge);
+        request!(Purge, purge_requested, run_purge);
+        request!(YearEnd, close_requested, run_year_end);
+        request!(GlobalOptions, save_requested, save_global_options);
+        request!(JobDefaults, save_requested, save_job_defaults);
+        request!(StatementDefaults, save_requested, save_statement_defaults);
+        request!(InventoryDefaults, save_requested, save_inventory_defaults);
+        request!(GlDefaults, save_requested, save_gl_defaults);
+        request!(Memorized, save_requested, save_memorized);
+        request!(ReportStyles, save_requested, save_report_style);
+        request!(SelectForPayment, filter_ok_requested, apply_payment_filter);
+        request!(SelectForPayment, select_requested, pay_selected);
+        request!(Find, find_requested, run_find);
+        request!(Adjust, save_requested, save_adjust);
+        if let Some(index) = self.requested(|body| {
+            matches!(body, Body::Register(view)
+            if view.save_requested || view.split_ok_requested)
+        }) {
+            self.save_register_row(index);
+        }
+        request!(Deposit, save_requested, save_deposit);
+        request!(CreditMemo, save_requested, save_credit_memo);
+        for window in self.windows.iter_mut().filter(|window| window.open) {
+            match &mut window.body {
+                Body::Orders(form) if form.save_requested => {
+                    form.save_requested = false;
+                    form.save_open(&mut self.db);
+                }
+                Body::Jobs(form) if form.save_requested => {
+                    form.save_requested = false;
+                    if let Err(message) = form.store(&mut self.db) {
+                        form.message = Some(message);
+                    }
+                }
+                _ => {}
+            }
+        }
+        request!(Employee, save_requested, save_employee_form);
+        request!(WriteCheck, save_requested, save_check);
+        if let Some(index) = self.requested(
+            |body| matches!(body, Body::Users(form) if form.add_requested || form.remove_requested),
+        ) {
+            let adding =
+                matches!(&self.windows[index].body, Body::Users(form) if form.add_requested);
+            self.handle_users(index, adding);
+        }
+        request!(SalesTax, save_requested, save_sales_tax);
+        request!(Item, save_requested, save_item_form);
+        request!(CompanyInfo, ok_requested, save_company_info);
+        request!(Budget, save_requested, save_budget);
+        request!(Settlement, save_requested, save_settlement);
+    }
+
+    fn requested(&self, matches: impl Fn(&Body) -> bool) -> Option<usize> {
+        self.windows.iter().position(|window| {
+            window.open && (self.company_open || window.body.at_startup()) && matches(&window.body)
+        })
+    }
+
+    fn company_directory(&self) -> PathBuf {
+        self.db.path().and_then(|path| path.parent()).map_or_else(
+            || std::env::current_dir().unwrap_or_default(),
+            std::path::Path::to_path_buf,
+        )
+    }
+
+    fn safe_company_file_name(name: &str) -> bool {
+        !name.is_empty() && !name.contains(['/', '\\', ':']) && name != "." && name != ".."
+    }
+
+    fn handle_cash_prompt(&mut self) {
+        let Some(index) = self.requested(|body| {
+            matches!(body, Body::CashPrompt(prompt)
+            if prompt.ok_requested || prompt.cancel_requested)
+        }) else {
+            return;
+        };
+        let Body::CashPrompt(prompt) = &mut self.windows[index].body else {
+            return;
+        };
+        prompt.ok_requested = false;
+        if std::mem::take(&mut prompt.cancel_requested) {
+            self.windows[index].open = false;
+            return;
+        }
+        let Some((number, description)) = prompt.selected().cloned() else {
+            return;
+        };
+        let (kind, payroll) = (prompt.kind, prompt.payroll);
+        self.windows[index].open = false;
+        if payroll {
+            match self
+                .db
+                .set_setting("payroll.cash_account", &format!("{number}|{description}"))
+            {
+                Ok(()) => self.open_screen("Payroll Entry"),
+                Err(error) => self.status.message = error.to_string(),
+            }
+        } else {
+            self.open_settlement_with(kind, number, description);
+        }
+    }
+
+    fn close_requested_windows(&mut self) {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
+            let close = match &mut window.body {
+                Body::Entry(form) => std::mem::take(&mut form.cancel_requested),
+                Body::Customer(form) => std::mem::take(&mut form.close_requested),
+                Body::Invoice(form) => std::mem::take(&mut form.close_requested),
+                Body::PayRun(form) => std::mem::take(&mut form.close_requested),
+                Body::PayrollSetup(form) => std::mem::take(&mut form.cancel_requested),
+                Body::Settlement(form) => std::mem::take(&mut form.cancel_requested),
+                Body::CompanyInfo(form) => std::mem::take(&mut form.cancel_requested),
+                Body::Labor(form) => {
+                    std::mem::take(&mut form.ok_requested)
+                        | std::mem::take(&mut form.cancel_requested)
+                }
+                Body::SelectForPayment(form) if form.filter_cancel_requested => {
+                    form.filter_cancel_requested = false;
+                    form.filter_ok_requested = false;
+                    true
+                }
+                _ => false,
+            };
+            if close {
+                window.open = false;
+            }
+        }
+    }
+
+    fn dispatch_file_requests(&mut self) {
+        // The file operations run only from their respective explicit buttons.
+        let archive_requested = self.requested(|body| match body {
             Body::Archive(window) => window.archive_requested,
             _ => false,
         });
         if let Some(index) = archive_requested {
+            let dir = self.company_directory();
             let mut message = String::new();
             if let Body::Archive(window) = &mut self.windows[index].body {
                 window.archive_requested = false;
-                let dir = std::env::current_dir().unwrap_or_default();
-                message = match window.archive(&self.db, &dir) {
+                message = match if self.read_only {
+                    Err("An archived company is read-only.".to_string())
+                } else if !window.name.trim().is_empty()
+                    && !Self::safe_company_file_name(window.name.trim())
+                {
+                    Err("Enter an archive name, not a file path.".to_string())
+                } else {
+                    window.archive(&self.db, &dir)
+                } {
                     Ok(path) => format!("Archived to {}", path.display()),
                     Err(error) => error,
                 };
@@ -3025,7 +3066,7 @@ impl Shell {
             }
             self.status.message = message;
         }
-        let auto_save = self.windows.iter().position(|window| match &window.body {
+        let auto_save = self.requested(|body| match body {
             Body::AutoBackup(window) => window.save_requested,
             _ => false,
         });
@@ -3042,11 +3083,12 @@ impl Shell {
             }
             self.status.message = "Automatic Backup".to_string();
         }
-        let export_requested = self.windows.iter().position(|window| match &window.body {
+        let export_requested = self.requested(|body| match body {
             Body::ImportExport(window) => window.export_requested,
             _ => false,
         });
         if let Some(index) = export_requested {
+            let dir = self.company_directory();
             let mut message = String::new();
             if let Body::ImportExport(window) = &mut self.windows[index].body {
                 window.export_requested = false;
@@ -3054,10 +3096,14 @@ impl Shell {
                 let template = window.template_name().to_string();
                 message = match import_export::export_csv(&self.db, &module, &template) {
                     Ok(csv) => {
-                        let path = std::env::current_dir()
-                            .unwrap_or_default()
-                            .join(format!("{}.csv", template.replace(' ', "-")));
-                        match std::fs::write(&path, csv) {
+                        let path = dir.join(format!("{}.csv", template.replace(' ', "-")));
+                        match std::fs::OpenOptions::new()
+                            .write(true)
+                            .create_new(true)
+                            .open(&path)
+                            .and_then(|mut file| {
+                                std::io::Write::write_all(&mut file, csv.as_bytes())
+                            }) {
                             Ok(()) => format!("Exported to {}", path.display()),
                             Err(error) => format!("The file could not be written: {error}"),
                         }
@@ -3068,16 +3114,24 @@ impl Shell {
             }
             self.status.message = message;
         }
-        let backup_requested = self.windows.iter().position(|window| match &window.body {
+        let backup_requested = self.requested(|body| match body {
             Body::Backup(window) => window.back_up_requested,
             _ => false,
         });
         if let Some(index) = backup_requested {
+            let dir = self.company_directory();
             let mut outcome = String::new();
             if let Body::Backup(window) = &mut self.windows[index].body {
                 window.back_up_requested = false;
-                let dir = std::env::current_dir().unwrap_or_default();
-                match window.back_up(&self.db, &dir) {
+                let result = if self.read_only {
+                    Err("An archived company is read-only.".to_string())
+                } else if window.include_name && !Self::safe_company_file_name(&self.status.company)
+                {
+                    Err("The company name cannot be used in a file name.".to_string())
+                } else {
+                    window.back_up(&self.db, &dir)
+                };
+                match result {
                     Ok(path) => {
                         outcome = format!("Backed up to {}", path.display());
                         let _ = window.store(&self.db);
@@ -3088,7 +3142,7 @@ impl Shell {
             }
             self.status.message = outcome;
         }
-        let verify_start = self.windows.iter().position(|window| match &window.body {
+        let verify_start = self.requested(|body| match body {
             Body::DataVerification(window) => window.start_requested,
             _ => false,
         });
@@ -3102,7 +3156,7 @@ impl Shell {
             }
             self.status.message = "Data Verification".to_string();
         }
-        let internet_save = self.windows.iter().position(|window| match &window.body {
+        let internet_save = self.requested(|body| match body {
             Body::InternetSetup(setup) => setup.save_requested,
             _ => false,
         });
@@ -3113,98 +3167,8 @@ impl Shell {
             }
             self.status.message = "Internet connection choice saved".to_string();
         }
-        let formula_save = self.windows.iter().position(|window| match &window.body {
-            Body::PayrollFormulas(window) => window.save_requested,
-            _ => false,
-        });
-        if let Some(index) = formula_save {
-            self.save_payroll_formula(index);
-        }
-        let phase_save = self.windows.iter().position(|window| match &window.body {
-            Body::Phases(window) => window.save_requested,
-            _ => false,
-        });
-        if let Some(index) = phase_save {
-            self.save_phases(index);
-        }
-        let code_save = self.windows.iter().position(|window| match &window.body {
-            Body::CostCodes(window) => window.save_requested,
-            _ => false,
-        });
-        if let Some(index) = code_save {
-            self.save_cost_codes(index);
-        }
-        let po_list = self.windows.iter().position(|window| match &window.body {
-            Body::SelectForPo(filter) => filter.stage == 1 && !filter.filled,
-            _ => false,
-        });
-        if let Some(index) = po_list {
-            self.fill_po_list(index);
-        }
-        let build_request = self.windows.iter().position(|window| match &window.body {
-            Body::Assemblies(form) => form.save_requested,
-            _ => false,
-        });
-        if let Some(index) = build_request {
-            self.save_assembly(index);
-        }
-        let accept_rec = self.windows.iter().position(|window| match &window.body {
-            Body::Reconcile(view) => view.accept_requested,
-            _ => false,
-        });
-        if let Some(index) = accept_rec {
-            self.finish_reconciliation(index);
-        }
-        let void_request = self.windows.iter().position(|window| match &window.body {
-            Body::VoidChecks(form) => form.void_requested,
-            _ => false,
-        });
-        if let Some(index) = void_request {
-            self.void_check(index);
-        }
-        let charge_request = self.windows.iter().position(|window| match &window.body {
-            Body::FinanceCharge(form) => form.run_requested,
-            _ => false,
-        });
-        if let Some(index) = charge_request {
-            self.run_finance_charges(index);
-        }
-        let purge_request = self.windows.iter().position(|window| match &window.body {
-            Body::Purge(wizard) => wizard.purge_requested,
-            _ => false,
-        });
-        if let Some(index) = purge_request {
-            self.run_purge(index);
-        }
-        let close_request = self.windows.iter().position(|window| match &window.body {
-            Body::YearEnd(wizard) => wizard.close_requested,
-            _ => false,
-        });
-        if let Some(index) = close_request {
-            self.run_year_end(index);
-        }
-        let options_save = self.windows.iter().position(|window| match &window.body {
-            Body::GlobalOptions(options) => options.save_requested,
-            _ => false,
-        });
-        if let Some(index) = options_save {
-            self.save_global_options(index);
-        }
-        let job_save = self.windows.iter().position(|window| match &window.body {
-            Body::JobDefaults(defaults) => defaults.save_requested,
-            _ => false,
-        });
-        if let Some(index) = job_save {
-            self.save_job_defaults(index);
-        }
-        let statement_save = self.windows.iter().position(|window| match &window.body {
-            Body::StatementDefaults(defaults) => defaults.save_requested,
-            _ => false,
-        });
-        if let Some(index) = statement_save {
-            self.save_statement_defaults(index);
-        }
-        let import_wanted = self.windows.iter().position(|window| match &window.body {
+
+        let import_wanted = self.requested(|body| match body {
             Body::ImportExport(window) => window.import_requested,
             _ => false,
         });
@@ -3232,216 +3196,12 @@ impl Shell {
             }
             self.status.message = title;
         }
-        let import_run = self.windows.iter().position(|window| match &window.body {
+        let import_run = self.requested(|body| match body {
             Body::ImportFile(window) => window.import_requested,
             _ => false,
         });
         if let Some(index) = import_run {
             self.run_csv_import(index);
-        }
-        self.raise_crystal_notice();
-        let archive_open = self.windows.iter().position(|window| match &window.body {
-            Body::OpenArchive(window) => window.ok_requested,
-            _ => false,
-        });
-        if let Some(index) = archive_open {
-            self.open_chosen_archive(index);
-        }
-        let archive_close = self.windows.iter().position(|window| match &window.body {
-            Body::OpenArchive(window) => window.close_requested,
-            _ => false,
-        });
-        if let Some(index) = archive_close {
-            self.windows[index].open = false;
-        }
-        let notice_follow = self.windows.iter().position(|window| match &window.body {
-            Body::Notice(notice) => {
-                notice.yes_requested || notice.no_requested || notice.ok_requested
-            }
-            _ => false,
-        });
-        if let Some(index) = notice_follow {
-            self.answer_notice(index);
-        }
-        let inventory_save = self.windows.iter().position(|window| match &window.body {
-            Body::InventoryDefaults(defaults) => defaults.save_requested,
-            _ => false,
-        });
-        if let Some(index) = inventory_save {
-            self.save_inventory_defaults(index);
-        }
-        if let Some(index) = gl_save {
-            self.save_gl_defaults(index);
-        }
-        if let Some(index) = memorized_save {
-            self.save_memorized(index);
-        }
-        if let Some(index) = style_save {
-            self.save_report_style(index);
-        }
-        let pay_select = self.windows.iter().position(|window| match &window.body {
-            Body::SelectForPayment(form) => form.select_requested,
-            _ => false,
-        });
-        if let Some(index) = pay_select {
-            if let Body::SelectForPayment(form) = &mut self.windows[index].body {
-                form.select_requested = false;
-            }
-            self.pay_selected(index);
-        }
-        let mut press_find: Option<usize> = None;
-        for (index, window) in self.windows.iter().enumerate() {
-            if let Body::Find(form) = &window.body {
-                if form.find_requested {
-                    press_find = Some(index);
-                }
-            }
-        }
-        if let Some(index) = press_find {
-            self.run_find(index);
-        }
-        let mut save_adjust: Option<usize> = None;
-        for (index, window) in self.windows.iter().enumerate() {
-            if let Body::Adjust(form) = &window.body {
-                if form.save_requested {
-                    save_adjust = Some(index);
-                }
-            }
-        }
-        if let Some(index) = save_adjust {
-            self.save_adjust(index);
-        }
-        let mut save_register: Option<usize> = None;
-        for (index, window) in self.windows.iter().enumerate() {
-            if let Body::Register(view) = &window.body {
-                if view.save_requested {
-                    save_register = Some(index);
-                }
-            }
-        }
-        if let Some(index) = save_register {
-            self.save_register_row(index);
-        }
-        let mut save_deposit: Option<usize> = None;
-        for (index, window) in self.windows.iter().enumerate() {
-            if let Body::Deposit(form) = &window.body {
-                if form.save_requested {
-                    save_deposit = Some(index);
-                }
-            }
-        }
-        if let Some(index) = save_deposit {
-            self.save_deposit(index);
-        }
-        let mut save_credit_memo: Option<usize> = None;
-        for (index, window) in self.windows.iter().enumerate() {
-            if let Body::CreditMemo(form) = &window.body {
-                if form.save_requested {
-                    save_credit_memo = Some(index);
-                }
-            }
-        }
-        if let Some(index) = save_credit_memo {
-            self.save_credit_memo(index);
-        }
-        let db = &mut self.db;
-        for window in self.windows.iter_mut() {
-            if let Body::Orders(orders) = &mut window.body {
-                if orders.save_requested {
-                    orders.save_requested = false;
-                    orders.save_open(db);
-                }
-            }
-        }
-        let mut save_employee: Option<usize> = None;
-        for (index, window) in self.windows.iter().enumerate() {
-            if let Body::Employee(form) = &window.body {
-                if form.save_requested {
-                    save_employee = Some(index);
-                }
-            }
-        }
-        if let Some(index) = save_employee {
-            self.save_employee_form(index);
-        }
-        let mut save_check: Option<usize> = None;
-        for (index, window) in self.windows.iter().enumerate() {
-            if let Body::WriteCheck(form) = &window.body {
-                if form.save_requested {
-                    save_check = Some(index);
-                }
-            }
-        }
-        if let Some(index) = save_check {
-            self.save_check(index);
-        }
-        let mut users_action: Option<(usize, bool)> = None;
-        for (index, window) in self.windows.iter().enumerate() {
-            if let Body::Users(users_window) = &window.body {
-                if users_window.add_requested {
-                    users_action = Some((index, true));
-                } else if users_window.remove_requested {
-                    users_action = Some((index, false));
-                }
-            }
-        }
-        if let Some((index, adding)) = users_action {
-            self.handle_users(index, adding);
-        }
-        let mut save_tax: Option<usize> = None;
-        for (index, window) in self.windows.iter().enumerate() {
-            if let Body::SalesTax(wizard) = &window.body {
-                if wizard.save_requested {
-                    save_tax = Some(index);
-                }
-            }
-        }
-        if let Some(index) = save_tax {
-            self.save_sales_tax(index);
-        }
-        let mut save_item: Option<usize> = None;
-        for (index, window) in self.windows.iter().enumerate() {
-            if let Body::Item(form) = &window.body {
-                if form.save_requested {
-                    save_item = Some(index);
-                }
-            }
-        }
-        if let Some(index) = save_item {
-            self.save_item_form(index);
-        }
-        let mut save_company: Option<usize> = None;
-        for (index, window) in self.windows.iter().enumerate() {
-            if let Body::CompanyInfo(form) = &window.body {
-                if form.ok_requested {
-                    save_company = Some(index);
-                }
-            }
-        }
-        if let Some(index) = save_company {
-            self.save_company_info(index);
-        }
-        let mut save_budget: Option<usize> = None;
-        for (index, window) in self.windows.iter().enumerate() {
-            if let Body::Budget(budget) = &window.body {
-                if budget.save_requested {
-                    save_budget = Some(index);
-                }
-            }
-        }
-        if let Some(index) = save_budget {
-            self.save_budget(index);
-        }
-        let mut save_settlement: Option<usize> = None;
-        for (index, window) in self.windows.iter().enumerate() {
-            if let Body::Settlement(form) = &window.body {
-                if form.save_requested {
-                    save_settlement = Some(index);
-                }
-            }
-        }
-        if let Some(index) = save_settlement {
-            self.save_settlement(index);
         }
     }
 
@@ -3451,31 +3211,39 @@ impl Shell {
         let Body::SelectForPayment(window) = &mut self.windows[index].body else {
             return;
         };
-        let ticked: Vec<select_for_payment::PayableLine> = window
-            .lines
-            .iter()
-            .filter(|line| line.ticked)
-            .cloned()
-            .collect();
-        if ticked.is_empty() {
+        window.select_requested = false;
+        let mut ticked = window.lines.iter().filter(|line| line.ticked);
+        let Some(first) = ticked.next() else {
             window.message = Some("You must select at least one invoice to pay.".to_string());
+            return;
+        };
+        if ticked.any(|line| line.vendor != first.vendor) {
+            window.message = Some("Select invoices for one vendor at a time.".to_string());
             return;
         }
         let (pay, _) = window.selected();
-        let vendor = ticked[0].vendor.clone();
+        let vendor = first.vendor.clone();
+        let account = window.cash_account.trim();
+        let bank = self.db.chart().ok().and_then(|chart| {
+            chart
+                .get(account)
+                .filter(|account| {
+                    !account.inactive && account.kind == figtree_core::account::AccountType::Cash
+                })
+                .map(|account| (account.number.clone(), account.description.clone()))
+        });
+        let Some((number, description)) = bank else {
+            window.message = Some(settlement::CashPrompt::instruction().into());
+            return;
+        };
         self.windows[index].open = false;
-        self.open_settlement(settlement::Kind::Payment);
-        let opened = self
-            .windows
-            .iter()
-            .rposition(|window| matches!(&window.body, Body::Settlement(_)));
-        if let Some(position) = opened {
-            if let Body::Settlement(form) = &mut self.windows[position].body {
-                form.party = vendor;
-                form.amount = pay.display();
-            }
-            self.load_settlement_open_items(position);
+        self.open_settlement_with(settlement::Kind::Payment, number, description);
+        let position = self.windows.len() - 1;
+        if let Body::Settlement(form) = &mut self.windows[position].body {
+            form.party = vendor;
+            form.amount = pay.display();
         }
+        self.load_settlement_open_items(position);
     }
 
     /// Runs the payment filter and lists the bills it lets through, for the shell
@@ -3499,6 +3267,7 @@ impl Shell {
         let Body::SelectForPayment(window) = &mut self.windows[index].body else {
             return;
         };
+        window.filter_ok_requested = false;
         if window.cash_account.is_empty() {
             window.cash_account = cash;
         }
@@ -3546,14 +3315,17 @@ impl Shell {
     pub fn select_for_payment_for_test(&mut self) -> (usize, String, String) {
         let mut index = None;
         for (position, window) in self.windows.iter().enumerate() {
-            if matches!(&window.body, Body::SelectForPayment(_)) {
+            if window.open && matches!(&window.body, Body::SelectForPayment(_)) {
                 index = Some(position);
             }
         }
         let Some(index) = index else {
             return (0, String::new(), "no select for payment window".to_string());
         };
-        self.apply_payment_filter(index);
+        if let Body::SelectForPayment(form) = &mut self.windows[index].body {
+            form.filter_ok_requested = true;
+        }
+        self.dispatch_requests();
         match &mut self.windows[index].body {
             Body::SelectForPayment(window) => {
                 window.tick_all(true);
@@ -3711,15 +3483,10 @@ impl Shell {
         if self
             .windows
             .get(index)
-            .map(|window| draft_dirty(&window.body))
-            == Some(true)
+            .is_some_and(|window| window.open && draft_dirty(&window.body))
         {
-            self.windows.push(OpenWindow {
-                title: "Figtree Accounting".to_string(),
-                body: Body::Notice(Box::new(notice::Notice::unsaved_record(index))),
-                open: true,
-            });
-            return "You have modified the current record and have not saved it. Do you want to save this record first?".to_string();
+            self.prompt_to_save_draft(index);
+            return self.notice_for_test().unwrap_or_default();
         }
         if let Some(window) = self.windows.get_mut(index) {
             window.open = false;
@@ -3727,12 +3494,27 @@ impl Shell {
         String::new()
     }
 
+    fn prompt_to_save_draft(&mut self, index: usize) {
+        let title = "Figtree Accounting".to_string();
+        if !self
+            .windows
+            .iter()
+            .any(|window| window.title == title && window.open)
+        {
+            self.windows.push(OpenWindow {
+                title,
+                body: Body::Notice(Box::new(notice::Notice::unsaved_record(index))),
+                open: true,
+            });
+        }
+    }
+
     /// Types a formula and saves it, for tests. Returns the refusal, if any.
     pub fn save_payroll_formula_for_test(&mut self, id: &str, name: &str, formula: &str) -> String {
         let index = self
             .windows
             .iter()
-            .position(|window| matches!(&window.body, Body::PayrollFormulas(_)));
+            .position(|window| window.open && matches!(&window.body, Body::PayrollFormulas(_)));
         let Some(index) = index else {
             return "no window".to_string();
         };
@@ -3743,7 +3525,7 @@ impl Shell {
             window.save_requested = true;
             window.message = None;
         }
-        self.save_payroll_formula(index);
+        self.dispatch_requests();
         match &self.windows[index].body {
             Body::PayrollFormulas(window) => window.message.clone().unwrap_or_default(),
             _ => "no window".to_string(),
@@ -3781,31 +3563,74 @@ impl Shell {
         let Some(path) = path else {
             return;
         };
-        match figtree_store::CompanyDb::open(&path) {
-            Ok(db) => {
-                if let Ok(info) = db.info() {
-                    let _ = info;
-                }
-                let saved = db.setting("system.date").ok().flatten();
-                figtree_core::arap::set_system_date(
-                    saved.and_then(|text| figtree_core::arap::Date::parse(&text).ok()),
-                );
-                self.status.message = format!("Opened {}", path.display());
-                self.db = db;
-                self.company_file = Some(path.clone());
-                self.read_only = false;
-                self.company_open = true;
+        match Self::load_company_file(&path) {
+            Ok((db, info)) => {
+                self.activate_company(db, Some(path.clone()), false, info);
                 self.remember_company(&path);
-                for window in self.windows.iter_mut() {
-                    window.open = false;
-                }
+                self.status.message = format!("Opened {}", path.display());
             }
             Err(error) => {
                 if let Body::OpenCompany(window) = &mut self.windows[index].body {
-                    window.message = Some(error.to_string());
+                    window.message = Some(error);
                 }
             }
         }
+    }
+
+    fn load_company_file(
+        path: &std::path::Path,
+    ) -> Result<(figtree_store::CompanyDb, figtree_store::CompanyInfo), String> {
+        // Check the selected file still contains a company before opening it
+        // for writing: the writable store opener also creates missing files.
+        std::fs::metadata(path).map_err(|error| error.to_string())?;
+        figtree_store::CompanyDb::open_read_only(path)
+            .and_then(|db| db.info())
+            .map_err(|error| error.to_string())?;
+        let db = figtree_store::CompanyDb::open(path).map_err(|error| error.to_string())?;
+        let info = db.info().map_err(|error| error.to_string())?;
+        Ok((db, info))
+    }
+
+    fn activate_company(
+        &mut self,
+        db: figtree_store::CompanyDb,
+        path: Option<PathBuf>,
+        read_only: bool,
+        info: figtree_store::CompanyInfo,
+    ) {
+        let saved = db.setting("system.date").ok().flatten();
+        figtree_core::arap::set_system_date(
+            saved.and_then(|text| figtree_core::arap::Date::parse(&text).ok()),
+        );
+        self.status.company = info.name;
+        self.status.period = period_label(figtree_core::period::Period::new(
+            info.current_year,
+            info.current_month,
+        ));
+        self.status.mode = if info.accrual {
+            "Accounting"
+        } else {
+            "Cash basis"
+        }
+        .into();
+        self.db = db;
+        self.company_file = path;
+        self.read_only = read_only;
+        self.company_open = true;
+        self.centre = 0;
+        self.pending_tile = None;
+        self.pending_defaults = None;
+        self.windows.clear();
+        let _ = take_link_click();
+    }
+
+    fn close_company(&mut self) {
+        self.windows.clear();
+        self.pending_tile = None;
+        self.pending_defaults = None;
+        self.company_open = false;
+        self.status.message = "Company closed".to_string();
+        let _ = take_link_click();
     }
 
     /// Finishes the New Company wizard: a fresh company, its starter chart and
@@ -3815,6 +3640,9 @@ impl Shell {
             return;
         };
         wizard.create_requested = false;
+        if wizard.page != new_company::PAGES.len() - 1 {
+            return;
+        }
         let name = wizard.name.trim().to_string();
         let periods = wizard.period_settings();
         let accrual = wizard.accounting == 0;
@@ -3840,10 +3668,13 @@ impl Shell {
                 return;
             }
         }
-        self.db = db;
-        self.read_only = false;
-        self.windows[index].open = false;
-        self.status.message = format!("{name} created");
+        match db.info() {
+            Ok(info) => {
+                self.activate_company(db, None, false, info);
+                self.status.message = format!("{name} created");
+            }
+            Err(error) => wizard.message = Some(error.to_string()),
+        }
     }
 
     /// Saves the payroll formula window, reporting any refusal on it.
@@ -3893,7 +3724,7 @@ impl Shell {
         let index = self
             .windows
             .iter()
-            .position(|window| matches!(&window.body, Body::Phases(_)));
+            .position(|window| window.open && matches!(&window.body, Body::Phases(_)));
         let Some(index) = index else {
             return "no window".to_string();
         };
@@ -3902,7 +3733,7 @@ impl Shell {
             window.draft.description = description.to_string();
             window.save_requested = true;
         }
-        self.save_phases(index);
+        self.dispatch_requests();
         match &self.windows[index].body {
             Body::Phases(window) => window.message.clone().unwrap_or_default(),
             _ => "no window".to_string(),
@@ -3968,14 +3799,14 @@ impl Shell {
         let index = self
             .windows
             .iter()
-            .position(|window| matches!(&window.body, Body::SelectForPo(_)));
+            .position(|window| window.open && matches!(&window.body, Body::SelectForPo(_)));
         let Some(index) = index else {
             return "no window".to_string();
         };
         if let Body::SelectForPo(filter) = &mut self.windows[index].body {
             filter.stage = 1;
         }
-        self.fill_po_list(index);
+        self.dispatch_requests();
         match &self.windows[index].body {
             Body::SelectForPo(filter) => filter.message.clone().unwrap_or_default(),
             _ => "no window".to_string(),
@@ -4169,7 +4000,7 @@ impl Shell {
         let index = self
             .windows
             .iter()
-            .position(|window| matches!(&window.body, Body::Assemblies(_)));
+            .position(|window| window.open && matches!(&window.body, Body::Assemblies(_)));
         let Some(index) = index else {
             return "no window".to_string();
         };
@@ -4179,7 +4010,7 @@ impl Shell {
             form.action = action;
             form.save_requested = true;
         }
-        self.save_assembly(index);
+        self.dispatch_requests();
         match &self.windows[index].body {
             Body::Assemblies(form) => form.message.clone().unwrap_or_default(),
             _ => "no window".to_string(),
@@ -4203,17 +4034,33 @@ impl Shell {
                 return;
             };
             match form.reversal(original) {
-                Some(entry) => (Some(entry), format!("Check {} voided.", row.number)),
+                Some(entry)
+                    if !original.reversing
+                        && !entries
+                            .iter()
+                            .any(|prior| prior.reversing && prior.reference == entry.reference) =>
+                {
+                    (Some(entry), format!("Check {} voided.", row.number))
+                }
+                Some(_) => (None, "That check has already been voided.".to_string()),
                 None => (None, "You must enter a valid date.".to_string()),
             }
         };
         let mut message = message;
+        let mut voided = false;
         if let Some(entry) = reversal {
             if let Err(error) = self.db.save_journal(&entry) {
                 message = error.to_string();
+            } else {
+                voided = true;
             }
         }
         if let Body::VoidChecks(form) = &mut self.windows[index].body {
+            if voided {
+                if let Some(selected) = form.selected.take() {
+                    form.rows.remove(selected);
+                }
+            }
             form.message = Some(message.clone());
         }
         self.status.message = message;
@@ -4224,7 +4071,7 @@ impl Shell {
         let index = self
             .windows
             .iter()
-            .position(|window| matches!(&window.body, Body::VoidChecks(_)));
+            .position(|window| window.open && matches!(&window.body, Body::VoidChecks(_)));
         let Some(index) = index else {
             return "no window".to_string();
         };
@@ -4232,7 +4079,7 @@ impl Shell {
             form.selected = Some(0);
             form.void_requested = true;
         }
-        self.void_check(index);
+        self.dispatch_requests();
         match &self.windows[index].body {
             Body::VoidChecks(form) => form.message.clone().unwrap_or_default(),
             _ => "no window".to_string(),
@@ -4391,7 +4238,7 @@ impl Shell {
         let index = self
             .windows
             .iter()
-            .position(|window| matches!(&window.body, Body::FinanceCharge(_)));
+            .position(|window| window.open && matches!(&window.body, Body::FinanceCharge(_)));
         let Some(index) = index else {
             return "no window".to_string();
         };
@@ -4399,7 +4246,7 @@ impl Shell {
             form.date = date.to_string();
             form.run_requested = true;
         }
-        self.run_finance_charges(index);
+        self.dispatch_requests();
         match &self.windows[index].body {
             Body::FinanceCharge(form) => form.message.clone().unwrap_or_default(),
             _ => "no window".to_string(),
@@ -4517,15 +4364,17 @@ impl Shell {
     /// Runs the purge the wizard is showing: journals older than the last closed
     /// year go, and the count is reported on the window.
     pub fn run_purge(&mut self, index: usize) {
-        let (year, backed_up) = match &mut self.windows[index].body {
+        let (year, backed_up, confirmed) = match &mut self.windows[index].body {
             Body::Purge(wizard) => {
                 wizard.purge_requested = false;
-                (wizard.last_closed, wizard.backup_made)
+                (wizard.last_closed, wizard.backup_made, wizard.page == 2)
             }
             _ => return,
         };
         let message = if !backed_up {
             "You must back up the company before purging.".to_string()
+        } else if !confirmed {
+            return;
         } else {
             match self.db.purge_before(year) {
                 Ok(count) => {
@@ -4540,20 +4389,47 @@ impl Shell {
         }
     }
 
-    /// Runs the purge on the open wizard after making a backup, for tests.
+    fn back_up_before_purge(&mut self, index: usize) {
+        let dir = self.company_directory();
+        let Body::Purge(wizard) = &mut self.windows[index].body else {
+            return;
+        };
+        wizard.backup_requested = false;
+        wizard.backup_made = false;
+        if self.read_only {
+            wizard.message = Some("An archived company is read-only.".to_string());
+            return;
+        }
+        let backup = backup::BackupWindow {
+            include_name: wizard.company_in_backup_name
+                && Self::safe_company_file_name(&self.status.company),
+            ..Default::default()
+        };
+        match backup.back_up(&self.db, &dir) {
+            Ok(_) => {
+                wizard.backup_made = true;
+                wizard.message = Some("Backup written.".to_string());
+            }
+            Err(error) => {
+                wizard.message = Some(format!("The backup could not be written: {error}"))
+            }
+        }
+    }
+
+    /// Requests purge without bypassing the backup check, for tests.
     pub fn purge_for_test(&mut self) -> String {
         let index = self
             .windows
             .iter()
-            .position(|window| matches!(&window.body, Body::Purge(_)));
+            .position(|window| window.open && matches!(&window.body, Body::Purge(_)));
         let Some(index) = index else {
             return "no wizard".to_string();
         };
         if let Body::Purge(wizard) = &mut self.windows[index].body {
-            wizard.backup_made = true;
+            wizard.page = 2;
             wizard.purge_requested = true;
         }
-        self.run_purge(index);
+        self.dispatch_requests();
         match &self.windows[index].body {
             Body::Purge(wizard) => wizard.message.clone().unwrap_or_default(),
             _ => "no wizard".to_string(),
@@ -4565,7 +4441,11 @@ impl Shell {
         let year = match &mut self.windows[index].body {
             Body::YearEnd(wizard) => {
                 wizard.close_requested = false;
-                wizard.closing_year()
+                if wizard.page == 1 {
+                    wizard.closing_year()
+                } else {
+                    None
+                }
             }
             _ => None,
         };
@@ -4590,6 +4470,12 @@ impl Shell {
             }
         }
         if closed {
+            if let Ok(info) = self.db.info() {
+                self.status.period = period_label(figtree_core::period::Period::new(
+                    info.current_year,
+                    info.current_month,
+                ));
+            }
             self.status.message = format!("Closed fiscal year {}.", year.0);
         }
     }
@@ -4612,12 +4498,13 @@ impl Shell {
         let index = self
             .windows
             .iter()
-            .position(|window| matches!(&window.body, Body::YearEnd(_)));
+            .position(|window| window.open && matches!(&window.body, Body::YearEnd(_)));
         if let Some(index) = index {
             if let Body::YearEnd(wizard) = &mut self.windows[index].body {
+                wizard.page = 1;
                 wizard.close_requested = true;
             }
-            self.run_year_end(index);
+            self.dispatch_requests();
         }
     }
 
@@ -4645,7 +4532,7 @@ impl Shell {
         let index = self
             .windows
             .iter()
-            .position(|window| matches!(&window.body, Body::GlobalOptions(_)));
+            .position(|window| window.open && matches!(&window.body, Body::GlobalOptions(_)));
         let Some(index) = index else {
             return;
         };
@@ -4653,7 +4540,7 @@ impl Shell {
             options.hide_payable = true;
             options.save_requested = true;
         }
-        self.save_global_options(index);
+        self.dispatch_requests();
     }
 
     /// Saves the Job Defaults window into the company's settings.
@@ -4692,13 +4579,13 @@ impl Shell {
             .iter()
             .position(|row| row.name == name)
             .unwrap_or(0);
+        window.ok_requested = true;
         self.windows.push(OpenWindow {
             title: open_archive::TITLE.to_string(),
             body: Body::OpenArchive(Box::new(window)),
             open: true,
         });
-        let index = self.windows.len() - 1;
-        self.open_chosen_archive(index);
+        self.dispatch_requests();
     }
 
     /// The status line's read-only marker, for tests.
@@ -4708,7 +4595,7 @@ impl Shell {
 
     /// Closes the open company without storing anything, for tests.
     pub fn close_company_for_test(&mut self) {
-        self.company_open = false;
+        self.close_company();
     }
 
     /// The status line's company and period, for tests.
@@ -4726,6 +4613,10 @@ impl Shell {
         let (module, template, path) = match &mut self.windows[index].body {
             Body::ImportFile(window) => {
                 window.import_requested = false;
+                if self.read_only {
+                    window.message = Some("An archived company is read-only.".to_string());
+                    return;
+                }
                 let (module, template) = window
                     .template
                     .split_once('|')
@@ -4798,24 +4689,28 @@ impl Shell {
                 terms_known: true,
             });
         }
-        self.status.company = "Figtree Sample Company".to_string();
-        self.status.period = period_label(figtree_core::period::Period::new(2026, 12));
-        self.db = db;
-        self.read_only = false;
-        self.company_file = None;
-        self.company_open = true;
-        self.windows.clear();
-        self.status.message = "Sample company opened".to_string();
+        match db.info() {
+            Ok(info) => {
+                self.activate_company(db, None, false, info);
+                self.status.message = "Sample company opened".to_string();
+            }
+            Err(error) => self.status.message = error.to_string(),
+        }
     }
 
     /// Shows the Open Company picker, with the folder the program runs from.
     pub fn open_company_picker(&mut self) {
+        let dir = std::env::current_dir().unwrap_or_default();
+        self.open_company_picker_in(&dir);
+    }
+
+    /// Opens the company picker in the supplied directory.
+    pub fn open_company_picker_in(&mut self, dir: &std::path::Path) {
         let title = open_company::TITLE.to_string();
         if !self.windows.iter().any(|w| w.title == title && w.open) {
-            let dir = std::env::current_dir().unwrap_or_default();
             self.windows.push(OpenWindow {
                 title: title.clone(),
-                body: Body::OpenCompany(Box::new(open_company::OpenCompany::load(&dir))),
+                body: Body::OpenCompany(Box::new(open_company::OpenCompany::load(dir))),
                 open: true,
             });
         }
@@ -4836,27 +4731,20 @@ impl Shell {
         let Some(path) = path else {
             return;
         };
-        match figtree_store::CompanyDb::open_read_only(&path) {
-            Ok(db) => {
-                let info = db.info().ok();
-                self.db = db;
-                self.read_only = true;
-                self.company_file = Some(path.clone());
-                self.company_open = true;
-                for window in self.windows.iter_mut() {
-                    window.open = false;
-                }
-                if let Some(info) = info {
-                    self.status.company = info.name;
-                    self.status.period = period_label(figtree_core::period::Period::new(
-                        info.current_year,
-                        info.current_month,
-                    ));
-                }
+        let result = std::fs::metadata(&path)
+            .map_err(|error| error.to_string())
+            .and_then(|_| {
+                figtree_store::CompanyDb::open_read_only(&path)
+                    .and_then(|db| db.info().map(|info| (db, info)))
+                    .map_err(|error| error.to_string())
+            });
+        match result {
+            Ok((db, info)) => {
+                self.activate_company(db, Some(path.clone()), true, info);
                 self.status.message =
                     format!("Archived company {} opened read-only", path.display());
             }
-            Err(error) => self.status.message = error.to_string(),
+            Err(error) => self.status.message = error,
         }
     }
 
@@ -4907,12 +4795,12 @@ impl Shell {
             }
             notice::FollowUp::KeepOpen => {
                 if !yes {
-                    self.company_open = false;
+                    self.close_company();
                 }
                 self.open_company_picker();
             }
             notice::FollowUp::OpenArchive if yes => {
-                self.company_open = false;
+                self.close_company();
                 let title = open_archive::TITLE.to_string();
                 if !self.windows.iter().any(|w| w.title == title && w.open) {
                     let file = self.company_file.clone().unwrap_or_default();
@@ -4936,17 +4824,26 @@ impl Shell {
                 self.status.message = title;
             }
             notice::FollowUp::SettlementUnsaved(target) => {
-                if let Some(window) = self.windows.get_mut(target) {
-                    window.open = false;
-                }
-                if yes {
-                    // Saving from the prompt posts the payment.
-                    self.save_settlement(target);
+                if self.windows.get(target).is_some_and(|window| window.open) {
+                    if yes {
+                        self.save_settlement(target);
+                        if matches!(&self.windows[target].body, Body::Settlement(form) if form.error.is_some())
+                        {
+                            return;
+                        }
+                    }
+                    self.windows[target].open = false;
                 }
             }
             notice::FollowUp::Unsaved(target) => {
+                if !self.windows.get(target).is_some_and(|window| window.open) {
+                    return;
+                }
                 if yes {
                     self.save_draft(target);
+                    if draft_dirty(&self.windows[target].body) {
+                        return;
+                    }
                 }
                 self.discard_draft(target);
                 if let Some(window) = self.windows.get_mut(target) {
@@ -4989,21 +4886,17 @@ impl Shell {
     /// The notice text on the open window, if any, for tests.
     /// Runs the open Data Verification window, for tests. Returns its result.
     pub fn run_data_verification_for_test(&mut self) -> String {
-        let Some(index) = self
-            .windows
-            .iter()
-            .position(|window| matches!(&window.body, Body::DataVerification(_)))
-        else {
+        let Some(index) = self.requested(|body| matches!(body, Body::DataVerification(_))) else {
             return "no window".to_string();
         };
-        let mut result = String::new();
         if let Body::DataVerification(window) = &mut self.windows[index].body {
-            window.reliability_note =
-                data_verification::Verification::note(&self.db, "reliability");
-            window.access_note = data_verification::Verification::note(&self.db, "access");
-            result = window.run(&self.db);
+            window.start_requested = true;
         }
-        result
+        self.dispatch_requests();
+        match &self.windows[index].body {
+            Body::DataVerification(window) => window.result.clone().unwrap_or_default(),
+            _ => String::new(),
+        }
     }
 
     /// The form type the open selector is showing, for tests.
@@ -5022,7 +4915,7 @@ impl Shell {
         if let Some(window) = self
             .windows
             .iter_mut()
-            .find(|window| matches!(&window.body, Body::NewCompany(_)))
+            .find(|window| window.open && matches!(&window.body, Body::NewCompany(_)))
         {
             if let Body::NewCompany(wizard) = &mut window.body {
                 let outcome = wizard.advance();
@@ -5038,7 +4931,7 @@ impl Shell {
         if let Some(window) = self
             .windows
             .iter_mut()
-            .find(|window| matches!(&window.body, Body::NewCompany(_)))
+            .find(|window| window.open && matches!(&window.body, Body::NewCompany(_)))
         {
             if let Body::NewCompany(wizard) = &mut window.body {
                 wizard.name = name.to_string();
@@ -5051,12 +4944,12 @@ impl Shell {
         let index = self
             .windows
             .iter()
-            .position(|window| matches!(&window.body, Body::NewCompany(_)));
+            .position(|window| window.open && matches!(&window.body, Body::NewCompany(_)));
         if let Some(index) = index {
             if let Body::NewCompany(wizard) = &mut self.windows[index].body {
-                wizard.create_requested = true;
+                wizard.create_requested = wizard.page == new_company::PAGES.len() - 1;
             }
-            self.create_company(index);
+            self.dispatch_requests();
         }
     }
 
@@ -5094,6 +4987,7 @@ impl Shell {
     pub fn notice_text_for_test(&self, title: &str) -> String {
         self.windows
             .iter()
+            .filter(|window| window.open)
             .find(|window| window.title == title)
             .map(|window| match &window.body {
                 Body::Notice(notice) => notice.text.clone(),
@@ -5103,17 +4997,23 @@ impl Shell {
     }
 
     pub fn notice_has_tick_for_test(&self) -> bool {
-        self.windows.iter().any(|window| match &window.body {
-            Body::Notice(notice) => notice.retired && notice.show_tick,
-            _ => false,
-        })
+        self.windows
+            .iter()
+            .filter(|window| window.open)
+            .any(|window| match &window.body {
+                Body::Notice(notice) => notice.retired && notice.show_tick,
+                _ => false,
+            })
     }
 
     pub fn notice_for_test(&self) -> Option<String> {
-        self.windows.iter().find_map(|window| match &window.body {
-            Body::Notice(notice) => Some(notice.text.clone()),
-            _ => None,
-        })
+        self.windows
+            .iter()
+            .filter(|window| window.open)
+            .find_map(|window| match &window.body {
+                Body::Notice(notice) => Some(notice.text.clone()),
+                _ => None,
+            })
     }
 
     /// Answers the open notice with Yes, for tests.
@@ -5121,6 +5021,7 @@ impl Shell {
     pub fn notice_buttons_for_test(&self) -> Vec<String> {
         self.windows
             .iter()
+            .filter(|window| window.open)
             .find_map(|window| match &window.body {
                 Body::Notice(notice) => Some(notice.buttons()),
                 _ => None,
@@ -5132,12 +5033,12 @@ impl Shell {
         let index = self
             .windows
             .iter()
-            .position(|window| matches!(&window.body, Body::Notice(_)));
+            .position(|window| window.open && matches!(&window.body, Body::Notice(_)));
         if let Some(index) = index {
             if let Body::Notice(notice) = &mut self.windows[index].body {
                 notice.cancel_requested = true;
             }
-            self.answer_notice(index);
+            self.dispatch_requests();
         }
     }
 
@@ -5145,12 +5046,12 @@ impl Shell {
         let index = self
             .windows
             .iter()
-            .position(|window| matches!(&window.body, Body::Notice(_)));
+            .position(|window| window.open && matches!(&window.body, Body::Notice(_)));
         if let Some(index) = index {
             if let Body::Notice(notice) = &mut self.windows[index].body {
                 notice.no_requested = true;
             }
-            self.answer_notice(index);
+            self.dispatch_requests();
         }
     }
 
@@ -5158,12 +5059,12 @@ impl Shell {
         let index = self
             .windows
             .iter()
-            .position(|window| matches!(&window.body, Body::Notice(_)));
+            .position(|window| window.open && matches!(&window.body, Body::Notice(_)));
         if let Some(index) = index {
             if let Body::Notice(notice) = &mut self.windows[index].body {
                 notice.yes_requested = true;
             }
-            self.answer_notice(index);
+            self.dispatch_requests();
         }
     }
 
@@ -5181,25 +5082,24 @@ impl Shell {
         let job = self
             .windows
             .iter()
-            .position(|window| matches!(&window.body, Body::JobDefaults(_)));
+            .position(|window| window.open && matches!(&window.body, Body::JobDefaults(_)));
         if let Some(index) = job {
             if let Body::JobDefaults(defaults) = &mut self.windows[index].body {
                 defaults.fields[0].label = "First Contact".to_string();
                 defaults.save_requested = true;
             }
-            self.save_job_defaults(index);
         }
         let statement = self
             .windows
             .iter()
-            .position(|window| matches!(&window.body, Body::StatementDefaults(_)));
+            .position(|window| window.open && matches!(&window.body, Body::StatementDefaults(_)));
         if let Some(index) = statement {
             if let Body::StatementDefaults(defaults) = &mut self.windows[index].body {
                 defaults.past_due_days = "30".to_string();
                 defaults.save_requested = true;
             }
-            self.save_statement_defaults(index);
         }
+        self.dispatch_requests();
     }
 
     /// Saves the Inventory Item Defaults window into the company's settings.
@@ -5226,7 +5126,7 @@ impl Shell {
         let index = self
             .windows
             .iter()
-            .position(|window| matches!(&window.body, Body::InventoryDefaults(_)));
+            .position(|window| window.open && matches!(&window.body, Body::InventoryDefaults(_)));
         let Some(index) = index else {
             return;
         };
@@ -5234,7 +5134,7 @@ impl Shell {
             defaults.default_item_class = class.to_string();
             defaults.save_requested = true;
         }
-        self.save_inventory_defaults(index);
+        self.dispatch_requests();
     }
 
     /// Saves the General Ledger Defaults window, reporting any refusal there.
@@ -5265,7 +5165,7 @@ impl Shell {
         let index = self
             .windows
             .iter()
-            .position(|window| matches!(&window.body, Body::GlDefaults(_)));
+            .position(|window| window.open && matches!(&window.body, Body::GlDefaults(_)));
         let Some(index) = index else {
             return "no window".to_string();
         };
@@ -5277,7 +5177,7 @@ impl Shell {
             defaults.segments[1].length = "4".into();
             defaults.save_requested = true;
         }
-        self.save_gl_defaults(index);
+        self.dispatch_requests();
         match &self.windows[index].body {
             Body::GlDefaults(defaults) => defaults
                 .message
@@ -5319,7 +5219,7 @@ impl Shell {
         let index = self
             .windows
             .iter()
-            .position(|window| matches!(&window.body, Body::Memorized(_)));
+            .position(|window| window.open && matches!(&window.body, Body::Memorized(_)));
         let Some(index) = index else {
             return "no memorized window".to_string();
         };
@@ -5329,7 +5229,7 @@ impl Shell {
             window.draft.lines[0].amount = figtree_core::money::Cents::from_cents(cents);
             window.save_requested = true;
         }
-        self.save_memorized(index);
+        self.dispatch_requests();
         match &self.windows[index].body {
             Body::Memorized(window) => window
                 .message
@@ -5357,7 +5257,7 @@ impl Shell {
         let index = self
             .windows
             .iter()
-            .position(|window| matches!(&window.body, Body::ReportStyles(_)));
+            .position(|window| window.open && matches!(&window.body, Body::ReportStyles(_)));
         let Some(index) = index else {
             return 0;
         };
@@ -5369,7 +5269,7 @@ impl Shell {
             }
             style.save_requested = true;
         }
-        self.save_report_style(index);
+        self.dispatch_requests();
         match &self.windows[index].body {
             Body::ReportStyles(style) => style.shown().len(),
             _ => 0,
@@ -5386,9 +5286,12 @@ impl Shell {
         let index = self
             .windows
             .iter()
-            .position(|window| matches!(&window.body, Body::SelectForPayment(_)));
+            .position(|window| window.open && matches!(&window.body, Body::SelectForPayment(_)));
         if let Some(index) = index {
-            self.pay_selected(index);
+            if let Body::SelectForPayment(form) = &mut self.windows[index].body {
+                form.select_requested = true;
+            }
+            self.dispatch_requests();
         }
     }
 
@@ -5456,7 +5359,7 @@ impl Shell {
         let Some(index) = index else {
             return Vec::new();
         };
-        self.run_find(index);
+        self.dispatch_requests();
         match &self.windows[index].body {
             Body::Find(form) => form
                 .results
@@ -5545,19 +5448,19 @@ impl Shell {
     /// Saves the payroll wizard with its default settings, for tests.
     pub fn save_payroll_defaults_for_test(&mut self) {
         self.open_payroll_setup_for_test();
-        let mut index = None;
-        for (position, window) in self.windows.iter_mut().enumerate() {
+        let mut requested = false;
+        for window in &mut self.windows {
             if let Body::PayrollSetup(wizard) = &mut window.body {
                 // The gate wants a UEN, so a test wizard gets a made-up one.
                 if wizard.settings.uen.trim().is_empty() {
                     wizard.settings.uen = "S0000000A".to_string();
                 }
                 wizard.save_requested = true;
-                index = Some(position);
+                requested = true;
             }
         }
-        if let Some(index) = index {
-            self.save_payroll_setup(index);
+        if requested {
+            self.dispatch_requests();
         }
     }
 
@@ -5683,7 +5586,7 @@ impl Shell {
         let Some(index) = index else {
             return "no adjustment window".to_string();
         };
-        self.save_adjust(index);
+        self.dispatch_requests();
         match &self.windows[index].body {
             Body::Adjust(form) => form.error.clone().unwrap_or_default(),
             _ => String::new(),
@@ -5770,20 +5673,12 @@ impl Shell {
 
     /// Presses the invoice window's List button, for tests.
     pub fn press_invoice_list_for_test(&mut self) {
-        let mut index = None;
-        for (position, window) in self.windows.iter_mut().enumerate() {
-            if let Body::Invoice(form) = &mut window.body {
+        if let Some(index) = self.requested(|body| matches!(body, Body::Invoice(_))) {
+            if let Body::Invoice(form) = &mut self.windows[index].body {
                 form.list_requested = true;
-                index = Some(position);
             }
+            self.dispatch_requests();
         }
-        let Some(index) = index else {
-            return;
-        };
-        if let Body::Invoice(form) = &mut self.windows[index].body {
-            form.list_requested = false;
-        }
-        self.open_invoice_list();
     }
 
     /// Opens the Payment List the Payments window's List button shows
@@ -5835,20 +5730,12 @@ impl Shell {
 
     /// Presses the Payments window's List button, for tests.
     pub fn press_payment_list_for_test(&mut self) {
-        let mut index = None;
-        for (position, window) in self.windows.iter_mut().enumerate() {
-            if let Body::Settlement(form) = &mut window.body {
+        if let Some(index) = self.requested(|body| matches!(body, Body::Settlement(_))) {
+            if let Body::Settlement(form) = &mut self.windows[index].body {
                 form.list_requested = true;
-                index = Some(position);
             }
+            self.dispatch_requests();
         }
-        let Some(index) = index else {
-            return;
-        };
-        if let Body::Settlement(form) = &mut self.windows[index].body {
-            form.list_requested = false;
-        }
-        self.open_payment_list();
     }
 
     /// The drawn text of a list window, for tests.
@@ -5932,6 +5819,7 @@ impl Shell {
             return;
         };
         view.save_requested = false;
+        view.split_ok_requested = false;
         let Some(draft) = view.draft.clone() else {
             return;
         };
@@ -5971,13 +5859,34 @@ impl Shell {
         // line per account instead of the single offset account.
         let split = view.split.clone();
         let entry = match &split {
-            Some(split) => match split.entry(
-                &account,
-                draft.date.trim(),
-                draft.reference.trim(),
-                draft.payment,
-                period,
-            ) {
+            Some(split) => match split
+                .entry(
+                    &account,
+                    draft.date.trim(),
+                    draft.reference.trim(),
+                    draft.payment,
+                    period,
+                )
+                .and_then(|entry| {
+                    let amount = figtree_core::money::Cents::from_str_amount(draft.amount.trim())
+                        .map_err(|_| "The amount is not a valid amount.".to_string())?;
+                    if !split.ready(amount) {
+                        return Err(
+                            "The split amounts must add up to the transaction amount.".into()
+                        );
+                    }
+                    for row in &entry.rows {
+                        if !chart
+                            .get(&row.account)
+                            .is_some_and(|account| !account.inactive)
+                        {
+                            return Err(
+                                entry::EntryError::NoAccount(row.account.clone()).to_string()
+                            );
+                        }
+                    }
+                    Ok(entry)
+                }) {
                 Ok(entry) => entry,
                 Err(message) => {
                     if let Body::Register(view) = &mut self.windows[index].body {
@@ -6042,14 +5951,14 @@ impl Shell {
                         .collect(),
                     error: None,
                 });
-                view.save_requested = true;
+                view.split_ok_requested = true;
                 index = Some(position);
             }
         }
         let Some(index) = index else {
             return "no register window".to_string();
         };
-        self.save_register_row(index);
+        self.dispatch_requests();
         match &self.windows[index].body {
             Body::Register(view) => {
                 let from_draft = view.draft.as_ref().and_then(|draft| draft.error.clone());
@@ -6086,7 +5995,7 @@ impl Shell {
         let Some(index) = index else {
             return "no register window".to_string();
         };
-        self.save_register_row(index);
+        self.dispatch_requests();
         match &self.windows[index].body {
             Body::Register(view) => view
                 .draft
@@ -6172,19 +6081,30 @@ impl Shell {
 
     /// Saves one job straight into the job list, for tests.
     pub fn save_job_for_test(&mut self, code: &str, description: &str, customer: &str) -> String {
-        let mut window = jobs::JobsWindow::load(&self.db);
-        let record = jobs::JobRecord {
-            code: code.to_string(),
-            description: description.to_string(),
-            for_customer: customer.to_string(),
-            ..Default::default()
+        self.open_screen("Jobs");
+        let Some(index) = self.requested(|body| matches!(body, Body::Jobs(_))) else {
+            return "no jobs window".to_string();
         };
-        match window.upsert(record) {
-            Ok(()) => match window.store(&mut self.db) {
-                Ok(()) => String::new(),
-                Err(message) => message,
-            },
-            Err(message) => message,
+        if let Body::Jobs(window) = &mut self.windows[index].body {
+            let record = jobs::JobRecord {
+                code: code.to_string(),
+                description: description.to_string(),
+                for_customer: customer.to_string(),
+                ..Default::default()
+            };
+            if let Err(message) = window.upsert(record) {
+                return message;
+            }
+            window.save_requested = true;
+        }
+        self.dispatch_requests();
+        let Some(window) = self.windows.get_mut(index) else {
+            return String::new();
+        };
+        window.open = false;
+        match &window.body {
+            Body::Jobs(form) => form.message.clone().unwrap_or_default(),
+            _ => String::new(),
         }
     }
 
@@ -6263,7 +6183,7 @@ impl Shell {
         let Some(index) = index else {
             return "no deposit window".to_string();
         };
-        self.save_deposit(index);
+        self.dispatch_requests();
         match &self.windows[index].body {
             Body::Deposit(form) => form.message.clone().unwrap_or_default(),
             _ => String::new(),
@@ -6405,7 +6325,7 @@ impl Shell {
         let Some(index) = index else {
             return "no credit memo window".to_string();
         };
-        self.save_credit_memo(index);
+        self.dispatch_requests();
         match &self.windows[index].body {
             Body::CreditMemo(form) => form.error.clone().unwrap_or_default(),
             _ => String::new(),
@@ -6543,7 +6463,7 @@ impl Shell {
         last: &str,
         wage: &str,
     ) -> String {
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::Employee(form) = &mut window.body {
                 form.code = code.into();
                 form.first = first.into();
@@ -6554,14 +6474,14 @@ impl Shell {
         }
         let mut index = None;
         for (position, window) in self.windows.iter().enumerate() {
-            if matches!(&window.body, Body::Employee(_)) {
+            if window.open && matches!(&window.body, Body::Employee(_)) {
                 index = Some(position);
             }
         }
         let Some(index) = index else {
             return String::new();
         };
-        self.save_employee_form(index);
+        self.dispatch_requests();
         match &self.windows[index].body {
             Body::Employee(form) => form.message.clone().unwrap_or_default(),
             _ => String::new(),
@@ -6596,74 +6516,75 @@ impl Shell {
 
     /// Saves the cheque window: one balanced journal, or the refusal.
     pub fn save_check(&mut self, index: usize) {
-        let Some(Body::WriteCheck(form)) = self.windows.get(index).map(|w| &w.body) else {
+        let Some(Body::WriteCheck(form)) = self.windows.get_mut(index).map(|w| &mut w.body) else {
             return;
         };
-        let Ok(period) = self
-            .db
-            .period_for(figtree_core::arap::Date::today())
-            .or_else(|_| {
-                Ok::<_, figtree_store::StoreError>(figtree_core::period::Period::new(2026, 12))
-            })
-        else {
+        form.save_requested = false;
+        let outcome = form
+            .dated_entry(|date| self.db.period_for(date).map_err(|error| error.to_string()))
+            .and_then(|(entry, date)| {
+                let chart = self.db.chart().map_err(|error| error.to_string())?;
+                let expense = &entry.rows[0].account;
+                if !chart.get(expense).is_some_and(|account| !account.inactive) {
+                    return Err(entry::EntryError::NoAccount(expense.clone()).to_string());
+                }
+                if !chart.get(&entry.rows[1].account).is_some_and(|account| {
+                    !account.inactive && account.kind == figtree_core::account::AccountType::Cash
+                }) {
+                    return Err("Please select a cash account to use for this transaction.".into());
+                }
+                self.db
+                    .save_journal(&entry)
+                    .map_err(|error| error.to_string())?;
+                Ok((entry, date))
+            });
+        let (entry, date) = match outcome {
+            Ok(posted) => posted,
+            Err(message) => {
+                form.message = Some(message);
+                return;
+            }
+        };
+        let Body::WriteCheck(form) = &self.windows[index].body else {
             return;
         };
         let vendor_code = if form.vendor.trim().is_empty() {
-            form.payee_name.trim().to_string()
+            form.payee_name.trim()
         } else {
-            form.vendor.trim().to_string()
+            form.vendor.trim()
         };
-        let number = form.check_number.trim().to_string();
-        let amount = form.dollars.trim().to_string();
-        let cash = form.cash_account_number.clone();
-        let memo = form.memo.trim().to_string();
-        let outcome = form.entry(period).and_then(|entry| {
-            self.db
-                .save_journal(&entry)
-                .map_err(|error| error.to_string())
-        });
-        let party_id = self
+        // A written check leaves a row for the Write Checks List (p-582).
+        let party = self
             .db
             .parties()
             .unwrap_or_default()
             .into_iter()
             .find(|record| {
-                self.party_code(record, true) == vendor_code || record.party.name == vendor_code
-            })
-            .map(|record| record.party.id);
+                record.kind == figtree_store::PartyKind::Vendor
+                    && (self.party_code(record, true) == vendor_code
+                        || record.party.name == vendor_code)
+            });
+        let list_error = party.and_then(|record| {
+            self.db
+                .insert_payment(
+                    "check",
+                    record.party.id,
+                    &entry.reference,
+                    &format!("{:04}-{:02}-{:02}", date.year, date.month, date.day),
+                    i64::from(entry.period.month),
+                    entry.rows[1].credit,
+                    &entry.rows[1].account,
+                    form.memo.trim(),
+                )
+                .err()
+                .map(|error| error.to_string())
+        });
         if let Body::WriteCheck(form) = &mut self.windows[index].body {
-            form.save_requested = false;
-            match outcome {
-                Ok(_) => {
-                    // A written check leaves a row for the Write Checks List
-                    // (capture p-582).
-                    if let Some(party) = party_id {
-                        let cents = figtree_core::money::Cents::from_str_amount(&amount)
-                            .unwrap_or(figtree_core::money::Cents::ZERO);
-                        let _ = self.db.insert_payment(
-                            "check",
-                            party,
-                            &number,
-                            &format!(
-                                "{:04}-{:02}-{:02}",
-                                figtree_core::arap::Date::today().year,
-                                figtree_core::arap::Date::today().month,
-                                figtree_core::arap::Date::today().day
-                            ),
-                            i64::from(figtree_core::arap::Date::today().month),
-                            cents,
-                            &cash,
-                            &memo,
-                        );
-                    }
-                    form.message = None;
-                    form.check_number.clear();
-                    form.dollars.clear();
-                    self.status.message = "Check posted".to_string();
-                }
-                Err(message) => form.message = Some(message),
-            }
+            form.message = list_error;
+            form.check_number.clear();
+            form.dollars.clear();
         }
+        self.status.message = "Check posted".to_string();
     }
 
     /// Types into the cheque window and saves it, for tests.
@@ -6674,28 +6595,37 @@ impl Shell {
         expense: &str,
         dollars: &str,
     ) -> String {
-        for window in &mut self.windows {
-            if let Body::WriteCheck(form) = &mut window.body {
+        self.fill_check_for_test(number, payee, expense, dollars);
+        if let Some(index) = self.requested(|body| matches!(body, Body::WriteCheck(_))) {
+            if let Body::WriteCheck(form) = &mut self.windows[index].body {
+                form.save_requested = true;
+            }
+            self.dispatch_requests();
+            if let Body::WriteCheck(form) = &self.windows[index].body {
+                return form.message.clone().unwrap_or_default();
+            }
+        }
+        String::new()
+    }
+
+    /// Types into the cheque window without pressing Save.
+    pub fn fill_check_for_test(&mut self, number: &str, payee: &str, expense: &str, dollars: &str) {
+        if let Some(index) = self.requested(|body| matches!(body, Body::WriteCheck(_))) {
+            if let Body::WriteCheck(form) = &mut self.windows[index].body {
                 form.check_number = number.into();
                 form.payee_name = payee.into();
                 form.expense_account = expense.into();
                 form.dollars = dollars.into();
-                form.save_requested = true;
             }
         }
-        let mut index = None;
-        for (position, window) in self.windows.iter().enumerate() {
-            if matches!(&window.body, Body::WriteCheck(_)) {
-                index = Some(position);
+    }
+
+    /// Types a date into the open cheque window.
+    pub fn set_check_date_for_test(&mut self, date: &str) {
+        if let Some(index) = self.requested(|body| matches!(body, Body::WriteCheck(_))) {
+            if let Body::WriteCheck(form) = &mut self.windows[index].body {
+                form.date = date.into();
             }
-        }
-        let Some(index) = index else {
-            return String::new();
-        };
-        self.save_check(index);
-        match &self.windows[index].body {
-            Body::WriteCheck(form) => form.message.clone().unwrap_or_default(),
-            _ => String::new(),
         }
     }
 
@@ -6731,7 +6661,7 @@ impl Shell {
 
     /// Adds a user through the window, for tests.
     pub fn add_user_for_test(&mut self, name: &str) -> String {
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::Users(users_window) = &mut window.body {
                 users_window.new_name = name.into();
                 users_window.add_requested = true;
@@ -6739,14 +6669,14 @@ impl Shell {
         }
         let mut index = None;
         for (position, window) in self.windows.iter().enumerate() {
-            if matches!(&window.body, Body::Users(_)) {
+            if window.open && matches!(&window.body, Body::Users(_)) {
                 index = Some(position);
             }
         }
         let Some(index) = index else {
             return String::new();
         };
-        self.handle_users(index, true);
+        self.dispatch_requests();
         match &self.windows[index].body {
             Body::Users(window) => window.message.clone().unwrap_or_default(),
             _ => String::new(),
@@ -6782,7 +6712,7 @@ impl Shell {
 
     /// Builds a tax in the wizard and saves it, for tests.
     pub fn save_sales_tax_for_test(&mut self, name: &str, rate: &str) -> String {
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::SalesTax(wizard) = &mut window.body {
                 wizard.step_choice = false;
                 wizard.tax.name = name.into();
@@ -6792,14 +6722,14 @@ impl Shell {
         }
         let mut index = None;
         for (position, window) in self.windows.iter().enumerate() {
-            if matches!(&window.body, Body::SalesTax(_)) {
+            if window.open && matches!(&window.body, Body::SalesTax(_)) {
                 index = Some(position);
             }
         }
         let Some(index) = index else {
             return String::new();
         };
-        self.save_sales_tax(index);
+        self.dispatch_requests();
         match &self.windows[index].body {
             Body::SalesTax(wizard) => wizard.message.clone().unwrap_or_default(),
             _ => String::new(),
@@ -6833,7 +6763,7 @@ impl Shell {
 
     /// Types into the item window and saves it, for tests.
     pub fn save_item_for_test(&mut self, id: &str, description: &str, gl_sales: &str) -> String {
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::Item(form) = &mut window.body {
                 form.id = id.into();
                 form.description = description.into();
@@ -6843,14 +6773,14 @@ impl Shell {
         }
         let mut index = None;
         for (position, window) in self.windows.iter().enumerate() {
-            if matches!(&window.body, Body::Item(_)) {
+            if window.open && matches!(&window.body, Body::Item(_)) {
                 index = Some(position);
             }
         }
         let Some(index) = index else {
             return String::new();
         };
-        self.save_item_form(index);
+        self.dispatch_requests();
         match &self.windows[index].body {
             Body::Item(form) => form.message.clone().unwrap_or_default(),
             _ => String::new(),
@@ -6901,6 +6831,7 @@ impl Shell {
             match outcome {
                 Ok(()) => {
                     form.message = None;
+                    self.status.company = form.name.trim().to_string();
                     self.status.message = "Company information saved".to_string();
                 }
                 Err(message) => form.message = Some(message),
@@ -6910,21 +6841,17 @@ impl Shell {
 
     /// Types into the company information window, for tests.
     pub fn fill_company_info_for_test(&mut self, name: &str, address: &str) {
-        for window in &mut self.windows {
+        let mut requested = false;
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::CompanyInfo(form) = &mut window.body {
                 form.name = name.into();
                 form.address1 = address.into();
                 form.ok_requested = true;
+                requested = true;
             }
         }
-        let mut index = None;
-        for (position, window) in self.windows.iter().enumerate() {
-            if matches!(&window.body, Body::CompanyInfo(_)) {
-                index = Some(position);
-            }
-        }
-        if let Some(index) = index {
-            self.save_company_info(index);
+        if requested {
+            self.dispatch_requests();
         }
     }
 
@@ -7008,14 +6935,17 @@ impl Shell {
     pub fn save_budget_for_test(&mut self) -> String {
         let mut index = None;
         for (position, window) in self.windows.iter().enumerate() {
-            if matches!(&window.body, Body::Budget(_)) {
+            if window.open && matches!(&window.body, Body::Budget(_)) {
                 index = Some(position);
             }
         }
         let Some(index) = index else {
             return String::new();
         };
-        self.save_budget(index);
+        if let Body::Budget(form) = &mut self.windows[index].body {
+            form.save_requested = true;
+        }
+        self.dispatch_requests();
         match &self.windows[index].body {
             Body::Budget(window) => window.message.clone().unwrap_or_default(),
             _ => String::new(),
@@ -7024,15 +6954,25 @@ impl Shell {
 
     /// Posts the open receipt or payment, applying it to the oldest documents.
     pub fn save_settlement(&mut self, index: usize) {
-        let Some(Body::Settlement(form)) = self.windows.get(index).map(|w| &w.body) else {
+        let Some(Body::Settlement(form)) = self.windows.get_mut(index).map(|w| &mut w.body) else {
             return;
         };
+        form.save_requested = false;
         let kind = form.kind;
         let party_code = form.party.trim().to_string();
-        let reference = form.reference.trim().to_string();
+        let check_number = match kind {
+            settlement::Kind::Payment => form.check_number.trim(),
+            settlement::Kind::Receipt => form.receipt_number.trim(),
+        };
+        let reference = if form.reference.trim().is_empty() {
+            check_number
+        } else {
+            form.reference.trim()
+        }
+        .to_string();
+        let check_number = check_number.to_string();
         let date_text = form.date.trim().to_string();
         let cash = form.cash_account_number.clone();
-        let check_number = form.check_number.trim().to_string();
         let memo = form.memo.trim().to_string();
         // Capture p-560: Payments asks for the vendor before it looks at the
         // amount, and says "Vendor Name" even though the label reads Vendor ID.
@@ -7061,10 +7001,15 @@ impl Shell {
             }
         };
         let vendor = kind == settlement::Kind::Payment;
+        let party_kind = if vendor {
+            figtree_store::PartyKind::Vendor
+        } else {
+            figtree_store::PartyKind::Customer
+        };
         let parties = self.db.parties().unwrap_or_default();
         let Some(record) = parties
             .iter()
-            .find(|p| self.party_code(p, vendor) == party_code)
+            .find(|p| p.kind == party_kind && self.party_code(p, vendor) == party_code)
         else {
             if let Body::Settlement(form) = &mut self.windows[index].body {
                 form.error = Some(format!(
@@ -7076,8 +7021,14 @@ impl Shell {
             return;
         };
         let party_id = record.party.id;
-        let Ok(chart) = self.db.chart() else {
-            return;
+        let chart = match self.db.chart() {
+            Ok(chart) => chart,
+            Err(error) => {
+                if let Body::Settlement(form) = &mut self.windows[index].body {
+                    form.error = Some(error.to_string());
+                }
+                return;
+            }
         };
         let Ok(mut accounts) = crate::invoice::posting_accounts(&chart) else {
             if let Body::Settlement(form) = &mut self.windows[index].body {
@@ -7086,6 +7037,14 @@ impl Shell {
             return;
         };
         if !cash.is_empty() {
+            if !chart.get(&cash).is_some_and(|account| {
+                !account.inactive && account.kind == figtree_core::account::AccountType::Cash
+            }) {
+                if let Body::Settlement(form) = &mut self.windows[index].body {
+                    form.error = Some(settlement::CashPrompt::instruction().into());
+                }
+                return;
+            }
             accounts.bank = cash.clone();
         }
         match self.db.post_settlement(
@@ -7113,17 +7072,17 @@ impl Shell {
                 );
                 self.status.message = "Posted".to_string();
                 if let Body::Settlement(form) = &mut self.windows[index].body {
-                    form.save_requested = false;
                     form.error = None;
                     form.party.clear();
                     form.reference.clear();
+                    form.check_number.clear();
+                    form.receipt_number.clear();
                     form.amount.clear();
                     form.open.clear();
                 }
             }
             Err(error) => {
                 if let Body::Settlement(form) = &mut self.windows[index].body {
-                    form.save_requested = false;
                     form.error = Some(error.to_string());
                 }
             }
@@ -7134,9 +7093,11 @@ impl Shell {
     /// rest say plainly that they are not built yet.
     /// Stores what a Modify Report window was set to, then closes it.
     fn apply_modify_report(&mut self, index: usize) {
-        let Some(Body::ModifyReport(window)) = self.windows.get(index).map(|w| &w.body) else {
+        let Some(Body::ModifyReport(window)) = self.windows.get_mut(index).map(|w| &mut w.body)
+        else {
             return;
         };
+        window.ok_requested = false;
         if window.kind == modify_report::Kind::TrialBalance {
             let value = if window.zero_amounts { "Yes" } else { "No" };
             let _ = self.db.set_setting("report.gl.zero_amounts", value);
@@ -7159,9 +7120,11 @@ impl Shell {
     /// Stores what the aged report's options window was set to, then closes it
     /// so Display runs with those choices.
     fn apply_aged_options(&mut self, index: usize) {
-        let Some(Body::AgedOptions(window)) = self.windows.get(index).map(|w| &w.body) else {
+        let Some(Body::AgedOptions(window)) = self.windows.get_mut(index).map(|w| &mut w.body)
+        else {
             return;
         };
+        window.ok_requested = false;
         let (side, as_of, credit_memos) = (
             window.side,
             window.as_of.clone(),
@@ -7196,12 +7159,12 @@ impl Shell {
         let index = self
             .windows
             .iter()
-            .position(|window| matches!(&window.body, Body::Notice(_)));
+            .position(|window| window.open && matches!(&window.body, Body::Notice(_)));
         if let Some(index) = index {
             if let Body::Notice(notice) = &mut self.windows[index].body {
                 notice.ok_requested = true;
             }
-            self.answer_notice(index);
+            self.dispatch_requests();
         }
     }
 
@@ -7355,26 +7318,35 @@ impl Shell {
     /// Opens the chosen report's Options window, as the selector's Options
     /// button does (capture p-127).
     fn handle_selector_options(&mut self) {
-        let modify_ok = self.windows.iter().position(|window| match &window.body {
-            Body::ModifyReport(window) => window.ok_requested,
-            _ => false,
+        let modify_ok = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::ModifyReport(window) => window.ok_requested,
+                    _ => false,
+                }
         });
         if let Some(index) = modify_ok {
             self.apply_modify_report(index);
         }
-        let aged_ok = self.windows.iter().position(|window| match &window.body {
-            Body::AgedOptions(window) => window.ok_requested,
-            _ => false,
+        let aged_ok = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::AgedOptions(window) => window.ok_requested,
+                    _ => false,
+                }
         });
         if let Some(index) = aged_ok {
             self.apply_aged_options(index);
         }
-        let copy_requested = self.windows.iter().any(|window| match &window.body {
-            Body::Selector(state) => state.copy_requested,
-            _ => false,
+        let copy_requested = self.windows.iter().any(|window| {
+            window.open
+                && match &window.body {
+                    Body::Selector(state) => state.copy_requested,
+                    _ => false,
+                }
         });
         if copy_requested {
-            for window in &mut self.windows {
+            for window in self.windows.iter_mut().filter(|window| window.open) {
                 if let Body::Selector(state) = &mut window.body {
                     state.copy_requested = false;
                 }
@@ -7383,7 +7355,7 @@ impl Shell {
             if !self
                 .windows
                 .iter()
-                .any(|window| matches!(&window.body, Body::CopyReports(_)) && window.open)
+                .any(|window| window.open && matches!(&window.body, Body::CopyReports(_)))
             {
                 let mut form = copy_reports::CopyReports::new();
                 form.company = company;
@@ -7395,9 +7367,12 @@ impl Shell {
             }
             self.status.message = copy_reports::TITLE.to_string();
         }
-        let options_requested = self.windows.iter().position(|window| match &window.body {
-            Body::Selector(state) => state.options_requested,
-            _ => false,
+        let options_requested = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::Selector(state) => state.options_requested,
+                    _ => false,
+                }
         });
         if let Some(index) = options_requested {
             let chosen = match &mut self.windows[index].body {
@@ -7475,27 +7450,31 @@ impl Shell {
 
     /// The Columns button opens the report's Columns dialog (capture p-407).
     fn handle_selector_columns(&mut self) {
-        let wanted = self.windows.iter().find_map(|window| match &window.body {
-            Body::Selector(state) if state.columns_requested => {
-                let mut report = self
-                    .catalogue
-                    .categories()
-                    .get(state.category)
-                    .map(|name| name.to_string())
-                    .unwrap_or_default();
-                if let Some(category) = self.catalogue.categories().get(state.category) {
-                    if let Some(name) = self.catalogue.reports(category).get(state.report) {
-                        report = name.clone();
+        let wanted = self
+            .windows
+            .iter()
+            .filter(|window| window.open)
+            .find_map(|window| match &window.body {
+                Body::Selector(state) if state.columns_requested => {
+                    let mut report = self
+                        .catalogue
+                        .categories()
+                        .get(state.category)
+                        .map(|name| name.to_string())
+                        .unwrap_or_default();
+                    if let Some(category) = self.catalogue.categories().get(state.category) {
+                        if let Some(name) = self.catalogue.reports(category).get(state.report) {
+                            report = name.clone();
+                        }
                     }
+                    Some(report)
                 }
-                Some(report)
-            }
-            _ => None,
-        });
+                _ => None,
+            });
         let Some(report) = wanted else {
             return;
         };
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::Selector(state) = &mut window.body {
                 state.columns_requested = false;
             }
@@ -7503,7 +7482,7 @@ impl Shell {
         if self
             .windows
             .iter()
-            .any(|window| matches!(&window.body, Body::ColumnsEditor(_)) && window.open)
+            .any(|window| window.open && matches!(&window.body, Body::ColumnsEditor(_)))
         {
             return;
         }
@@ -7538,7 +7517,7 @@ impl Shell {
         } else if !self
             .windows
             .iter()
-            .any(|window| matches!(&window.body, Body::ColumnsEditor(_)) && window.open)
+            .any(|window| window.open && matches!(&window.body, Body::ColumnsEditor(_)))
         {
             let editor = columns_editor::ColumnsEditor::for_report(&report, &[]);
             self.windows.push(OpenWindow {
@@ -7552,22 +7531,31 @@ impl Shell {
 
     /// The Modify Report window's Columns and Fonts links (capture p-409).
     fn handle_modify_report_links(&mut self) {
-        let wanted = self.windows.iter().find_map(|window| match &window.body {
-            Body::ModifyReport(form)
-                if form.columns_requested || form.fonts_requested || form.page_setup_requested =>
-            {
-                Some((form.kind, form.fonts_requested))
-            }
-            _ => None,
-        });
+        let wanted = self
+            .windows
+            .iter()
+            .filter(|window| window.open)
+            .find_map(|window| match &window.body {
+                Body::ModifyReport(form)
+                    if form.columns_requested
+                        || form.fonts_requested
+                        || form.page_setup_requested =>
+                {
+                    Some((form.kind, form.fonts_requested))
+                }
+                _ => None,
+            });
         let Some((kind, fonts)) = wanted else {
             return;
         };
-        let page_setup = self.windows.iter().any(|window| match &window.body {
-            Body::ModifyReport(form) => form.page_setup_requested,
-            _ => false,
+        let page_setup = self.windows.iter().any(|window| {
+            window.open
+                && match &window.body {
+                    Body::ModifyReport(form) => form.page_setup_requested,
+                    _ => false,
+                }
         });
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::ModifyReport(form) = &mut window.body {
                 form.columns_requested = false;
                 form.fonts_requested = false;
@@ -7577,11 +7565,9 @@ impl Shell {
         if page_setup && !fonts {
             let mut setup = page_setup::PageSetup::ledger();
             setup.vertical_editable = false;
-            if !self
-                .windows
-                .iter()
-                .any(|window| matches!(&window.body, Body::PageSetup(_)) && window.open)
-            {
+            if !self.windows.iter().any(|window| {
+                window.open && matches!(&window.body, Body::PageSetup(_)) && window.open
+            }) {
                 self.windows.push(OpenWindow {
                     title: page_setup::TITLE.to_string(),
                     body: Body::PageSetup(Box::new(setup)),
@@ -7621,7 +7607,7 @@ impl Shell {
             .iter()
             .find(|window| window.title == title && window.open)
             .and_then(|window| match &window.body {
-                Body::Report(lines) => Some(lines.clone()),
+                Body::Report(report) => Some(&report.lines),
                 _ => None,
             })
             .ok_or_else(|| format!("{title} has no report to export"))?;
@@ -7646,9 +7632,9 @@ impl Shell {
         };
         let path = dir.join(format!("{}.{}", stem.trim(), extension));
         let written = if extension == "pdf" {
-            std::fs::write(&path, figtree_reports::output::report_pdf(title, &lines))
+            std::fs::write(&path, figtree_reports::output::report_pdf(title, lines))
         } else {
-            std::fs::write(&path, figtree_reports::output::to_csv(&lines))
+            std::fs::write(&path, figtree_reports::output::to_csv(lines))
         };
         written
             .map(|()| path.clone())
@@ -7711,21 +7697,27 @@ impl Shell {
 
     /// OK stores the report's column choices; Cancel closes without storing.
     fn handle_columns_editor(&mut self) {
-        let index = self.windows.iter().position(|window| match &window.body {
-            Body::ColumnsEditor(editor) => editor.ok_requested || editor.cancel_requested,
-            _ => false,
+        let index = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::ColumnsEditor(editor) => editor.ok_requested || editor.cancel_requested,
+                    _ => false,
+                }
         });
         let Some(index) = index else {
             return;
         };
-        let (ok, report, json) = match &self.windows[index].body {
+        let (ok, report, json) = match &mut self.windows[index].body {
             Body::ColumnsEditor(editor) => (
-                editor.ok_requested,
+                std::mem::take(&mut editor.ok_requested) && !editor.cancel_requested,
                 editor.report.clone(),
                 serde_json::to_string(editor).unwrap_or_default(),
             ),
             _ => (false, String::new(), String::new()),
         };
+        if let Body::ColumnsEditor(editor) = &mut self.windows[index].body {
+            editor.cancel_requested = false;
+        }
         self.windows[index].open = false;
         if ok {
             let _ = self
@@ -7736,17 +7728,25 @@ impl Shell {
     }
 
     fn handle_selector_display(&mut self) {
-        let picked = self.windows.iter().enumerate().find_map(|(index, w)| {
-            if let Body::Selector(state) = &w.body {
-                if state.display_requested {
-                    return Some((index, state.category, state.report));
+        let picked = self
+            .windows
+            .iter()
+            .enumerate()
+            .filter(|(_, window)| window.open)
+            .find_map(|(index, w)| {
+                if let Body::Selector(state) = &w.body {
+                    if state.display_requested {
+                        return Some((index, state.category, state.report));
+                    }
                 }
-            }
-            None
-        });
+                None
+            });
         let Some((index, category, report)) = picked else {
             return;
         };
+        if let Body::Selector(state) = &mut self.windows[index].body {
+            state.display_requested = false;
+        }
         let categories = self.catalogue.categories();
         let Some(category_name) = categories.get(category) else {
             return;
@@ -7755,9 +7755,6 @@ impl Shell {
         let Some(name) = reports.get(report).cloned() else {
             return;
         };
-        if let Body::Selector(state) = &mut self.windows[index].body {
-            state.display_requested = false;
-        }
         // The reference build refuses every Crystal 2008 report in the sandbox
         // (p-531), so Figtree answers with the same words instead of printing.
         if category_name.as_str() == "Crystal Reports" {
@@ -7920,7 +7917,7 @@ impl Shell {
             }
             Err(message) => form.error = Some(message),
         }
-        if form.close_requested {
+        if std::mem::take(&mut form.close_requested) {
             self.windows[index].open = false;
         }
     }
@@ -7936,6 +7933,13 @@ impl Shell {
             let _ = ui;
         });
         egui::Window::new("Figtree Accounting")
+            .id(egui::Id::new("figtree-startup"))
+            .enabled(
+                !self
+                    .windows
+                    .iter()
+                    .any(|window| window.open && window.body.at_startup()),
+            )
             .collapsible(false)
             .resizable(false)
             .anchor(egui::Align2::CENTER_CENTER, egui::vec2(0.0, -40.0))
@@ -7975,9 +7979,12 @@ impl Shell {
     /// The Payments window's Close: an untouched window shuts, a typed one
     /// asks first (capture p-570).
     pub fn handle_settlement_close(&mut self) {
-        let Some(index) = self.windows.iter().position(|window| match &window.body {
-            Body::Settlement(form) => form.close_requested,
-            _ => false,
+        let Some(index) = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::Settlement(form) => form.close_requested,
+                    _ => false,
+                }
         }) else {
             return;
         };
@@ -7997,7 +8004,8 @@ impl Shell {
         }
         if dirty {
             if !self.windows.iter().any(|window| {
-                matches!(&window.body, Body::Notice(notice)
+                window.open
+                    && matches!(&window.body, Body::Notice(notice)
                     if notice.follow_up == notice::FollowUp::SettlementUnsaved(index))
             }) {
                 self.windows.push(OpenWindow {
@@ -8033,31 +8041,19 @@ impl Shell {
 
     /// Presses the Payments window's Print button, for tests.
     pub fn press_payment_print_for_test(&mut self) {
-        let mut index = None;
-        for (position, window) in self.windows.iter_mut().enumerate() {
-            if let Body::Settlement(form) = &mut window.body {
+        if let Some(index) = self.requested(|body| matches!(body, Body::Settlement(_))) {
+            if let Body::Settlement(form) = &mut self.windows[index].body {
                 form.print_requested = true;
-                index = Some(position);
             }
+            self.dispatch_requests();
         }
-        let Some(index) = index else {
-            return;
-        };
-        let number = match &self.windows[index].body {
-            Body::Settlement(form) => form.check_number.trim().to_string(),
-            _ => String::new(),
-        };
-        if let Body::Settlement(form) = &mut self.windows[index].body {
-            form.print_requested = false;
-        }
-        self.open_print_form(number);
     }
 
     /// Write Checks' Print opens Print Forms (capture p-575); Cancel shuts it.
     pub fn handle_write_check_print(&mut self) {
         let mut print: Option<String> = None;
         let mut close = false;
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             match &mut window.body {
                 Body::WriteCheck(form) => {
                     if form.print_requested {
@@ -8077,7 +8073,7 @@ impl Shell {
             }
         }
         if close {
-            for window in &mut self.windows {
+            for window in self.windows.iter_mut().filter(|window| window.open) {
                 if matches!(&window.body, Body::WriteCheck(_)) {
                     window.open = false;
                 }
@@ -8101,12 +8097,12 @@ impl Shell {
 
     /// Presses Write Checks' Print button, for tests.
     pub fn press_write_check_print_for_test(&mut self) {
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::WriteCheck(form) = &mut window.body {
                 form.print_requested = true;
             }
         }
-        self.handle_write_check_print();
+        self.dispatch_requests();
     }
 
     /// The Print Forms window's drawn text, for tests.
@@ -8140,20 +8136,23 @@ impl Shell {
     }
 
     pub fn press_print_form_print_for_test(&mut self) {
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::PrintForm(form) = &mut window.body {
                 form.print();
             }
         }
-        self.handle_print_job();
+        self.dispatch_requests();
     }
 
     /// A print puts up its job window; cancelling it closes both windows and
     /// answers with the captured refusal (captures p-576 and p-578).
     pub fn handle_print_job(&mut self) {
-        let wanted = self.windows.iter().position(|window| match &window.body {
-            Body::PrintForm(form) => form.print_requested,
-            _ => false,
+        let wanted = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::PrintForm(form) => form.print_requested,
+                    _ => false,
+                }
         });
         if let Some(index) = wanted {
             let blank = match &mut self.windows[index].body {
@@ -8175,7 +8174,7 @@ impl Shell {
             if !self
                 .windows
                 .iter()
-                .any(|window| matches!(&window.body, Body::PrintJob(_)) && window.open)
+                .any(|window| window.open && matches!(&window.body, Body::PrintJob(_)))
             {
                 self.windows.push(OpenWindow {
                     title: print_form::JOB_TITLE.to_string(),
@@ -8185,13 +8184,19 @@ impl Shell {
             }
             return;
         }
-        let cancelled = self.windows.iter().position(|window| match &window.body {
-            Body::PrintJob(job) => job.cancel_requested,
-            _ => false,
+        let cancelled = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::PrintJob(job) => job.cancel_requested,
+                    _ => false,
+                }
         });
         if let Some(index) = cancelled {
+            if let Body::PrintJob(job) = &mut self.windows[index].body {
+                job.cancel_requested = false;
+            }
             self.windows[index].open = false;
-            for window in &mut self.windows {
+            for window in self.windows.iter_mut().filter(|window| window.open) {
                 if let Body::PrintForm(form) = &mut window.body {
                     form.cancel_job();
                 }
@@ -8201,12 +8206,12 @@ impl Shell {
 
     /// Cancels the open print job, for tests.
     pub fn cancel_print_job_for_test(&mut self) {
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::PrintJob(job) = &mut window.body {
                 job.cancel_requested = true;
             }
         }
-        self.handle_print_job();
+        self.dispatch_requests();
     }
 
     /// The print job window's title while it is open, for tests.
@@ -8218,9 +8223,12 @@ impl Shell {
 
     /// Write Checks' List opens the Write Checks List (capture p-582).
     pub fn handle_write_check_list(&mut self) {
-        let wanted = self.windows.iter().position(|window| match &window.body {
-            Body::WriteCheck(form) => form.list_requested,
-            _ => false,
+        let wanted = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::WriteCheck(form) => form.list_requested,
+                    _ => false,
+                }
         });
         let Some(index) = wanted else {
             return;
@@ -8285,26 +8293,35 @@ impl Shell {
 
     /// Presses Write Checks' List button, for tests.
     pub fn press_write_check_list_for_test(&mut self) {
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::WriteCheck(form) = &mut window.body {
                 form.list_requested = true;
             }
         }
-        self.handle_write_check_list();
+        self.dispatch_requests();
     }
 
     /// Write Checks' Journal opens Accounting Behind the Screens (p-584).
     pub fn handle_write_check_journal(&mut self) {
-        let wanted = self.windows.iter().position(|window| match &window.body {
-            Body::WriteCheck(form) => form.journal_requested,
-            _ => false,
+        let wanted = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::WriteCheck(form) => form.journal_requested,
+                    _ => false,
+                }
         });
         let Some(index) = wanted else {
-            let closing = self.windows.iter().position(|window| match &window.body {
-                Body::JournalBehind(window) => window.close_requested,
-                _ => false,
+            let closing = self.windows.iter().position(|window| {
+                window.open
+                    && match &window.body {
+                        Body::JournalBehind(window) => window.close_requested,
+                        _ => false,
+                    }
             });
             if let Some(index) = closing {
+                if let Body::JournalBehind(dialog) = &mut self.windows[index].body {
+                    dialog.close_requested = false;
+                }
                 self.windows[index].open = false;
             }
             return;
@@ -8312,14 +8329,14 @@ impl Shell {
         let (date, number, entry) = match &mut self.windows[index].body {
             Body::WriteCheck(form) => {
                 form.journal_requested = false;
-                let period = self
-                    .db
-                    .period_for(figtree_core::arap::Date::today())
-                    .unwrap_or(figtree_core::period::Period::new(2026, 12));
+                let entry = form
+                    .dated_entry(|date| self.db.period_for(date).map_err(|error| error.to_string()))
+                    .ok()
+                    .map(|(entry, _)| entry);
                 (
                     form.date.clone(),
                     form.check_number.trim().to_string(),
-                    form.entry(period).ok(),
+                    entry,
                 )
             }
             _ => return,
@@ -8384,12 +8401,12 @@ impl Shell {
 
     /// Presses Write Checks' Journal button, for tests.
     pub fn press_write_check_journal_for_test(&mut self) {
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::WriteCheck(form) = &mut window.body {
                 form.journal_requested = true;
             }
         }
-        self.handle_write_check_journal();
+        self.dispatch_requests();
     }
 
     /// The Accounting Behind the Screens text, for tests.
@@ -8423,9 +8440,12 @@ impl Shell {
 
     /// Write Checks' Recur opens Create Recurring Payments (capture p-583).
     pub fn handle_write_check_recur(&mut self) {
-        let wanted = self.windows.iter().position(|window| match &window.body {
-            Body::WriteCheck(form) => form.recur_requested,
-            _ => false,
+        let wanted = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::WriteCheck(form) => form.recur_requested,
+                    _ => false,
+                }
         });
         if let Some(index) = wanted {
             let date = match &mut self.windows[index].body {
@@ -8449,23 +8469,30 @@ impl Shell {
             self.status.message = recurring_dialog::TITLE.to_string();
             return;
         }
-        let closing = self.windows.iter().position(|window| match &window.body {
-            Body::Recurring(dialog) => dialog.close_requested || dialog.ok_requested,
-            _ => false,
+        let closing = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::Recurring(dialog) => dialog.close_requested || dialog.ok_requested,
+                    _ => false,
+                }
         });
         if let Some(index) = closing {
+            if let Body::Recurring(dialog) = &mut self.windows[index].body {
+                dialog.close_requested = false;
+                dialog.ok_requested = false;
+            }
             self.windows[index].open = false;
         }
     }
 
     /// Presses Write Checks' Recur button, for tests.
     pub fn press_write_check_recur_for_test(&mut self) {
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::WriteCheck(form) = &mut window.body {
                 form.recur_requested = true;
             }
         }
-        self.handle_write_check_recur();
+        self.dispatch_requests();
     }
 
     /// The recurring window's sentence, for tests.
@@ -8482,9 +8509,12 @@ impl Shell {
     /// An invoice window's Journal opens Accounting Behind the Screens
     /// (capture p-589).
     pub fn handle_invoice_journal(&mut self) {
-        let wanted = self.windows.iter().position(|window| match &window.body {
-            Body::Invoice(form) => form.journal_requested,
-            _ => false,
+        let wanted = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::Invoice(form) => form.journal_requested,
+                    _ => false,
+                }
         });
         let Some(index) = wanted else {
             return;
@@ -8590,19 +8620,22 @@ impl Shell {
 
     /// Presses the open invoice window's Journal button, for tests.
     pub fn press_invoice_journal_for_test(&mut self) {
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::Invoice(form) = &mut window.body {
                 form.journal_requested = true;
             }
         }
-        self.handle_invoice_journal();
+        self.dispatch_requests();
     }
 
     /// An invoice window's Note opens the Note window (capture p-588).
     pub fn handle_invoice_note(&mut self) {
-        let wanted = self.windows.iter().position(|window| match &window.body {
-            Body::Invoice(form) => form.note_requested,
-            _ => false,
+        let wanted = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::Invoice(form) => form.note_requested,
+                    _ => false,
+                }
         });
         if let Some(index) = wanted {
             let vendor = match &mut self.windows[index].body {
@@ -8626,9 +8659,12 @@ impl Shell {
             self.status.message = note_window::TITLE.to_string();
             return;
         }
-        let closing = self.windows.iter().position(|window| match &window.body {
-            Body::Note(window) => window.close_requested || window.ok_requested,
-            _ => false,
+        let closing = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::Note(window) => window.close_requested || window.ok_requested,
+                    _ => false,
+                }
         });
         if let Some(index) = closing {
             self.windows[index].open = false;
@@ -8637,12 +8673,12 @@ impl Shell {
 
     /// Presses the open invoice window's Note button, for tests.
     pub fn press_invoice_note_for_test(&mut self) {
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::Invoice(form) = &mut window.body {
                 form.note_requested = true;
             }
         }
-        self.handle_invoice_note();
+        self.dispatch_requests();
     }
 
     /// The Note window's drawn words, for tests.
@@ -8680,9 +8716,12 @@ impl Shell {
 
     /// An invoice or purchase window's Event opens Create Event (p-591).
     pub fn handle_invoice_event(&mut self) {
-        let wanted = self.windows.iter().position(|window| match &window.body {
-            Body::Invoice(form) => form.event_requested,
-            _ => false,
+        let wanted = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::Invoice(form) => form.event_requested,
+                    _ => false,
+                }
         });
         if let Some(index) = wanted {
             let (date, vendor) = match &mut self.windows[index].body {
@@ -8696,9 +8735,12 @@ impl Shell {
             self.status.message = event_window::TITLE.to_string();
             return;
         }
-        let closing = self.windows.iter().position(|window| match &window.body {
-            Body::Event(window) => window.close_requested || window.ok_requested,
-            _ => false,
+        let closing = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::Event(window) => window.close_requested || window.ok_requested,
+                    _ => false,
+                }
         });
         if let Some(index) = closing {
             self.windows[index].open = false;
@@ -8707,12 +8749,12 @@ impl Shell {
 
     /// Presses the open invoice window's Event button, for tests.
     pub fn press_invoice_event_for_test(&mut self) {
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::Invoice(form) = &mut window.body {
                 form.event_requested = true;
             }
         }
-        self.handle_invoice_event();
+        self.dispatch_requests();
     }
 
     /// The Event window's Type box, for tests.
@@ -8727,9 +8769,12 @@ impl Shell {
     /// Payments. A purchase window whose vendor is unknown refuses in the
     /// reference's own words first (captures p-600 and p-601).
     pub fn handle_invoice_recur(&mut self) {
-        let wanted = self.windows.iter().position(|window| match &window.body {
-            Body::Invoice(form) => form.recur_requested,
-            _ => false,
+        let wanted = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::Invoice(form) => form.recur_requested,
+                    _ => false,
+                }
         });
         let Some(index) = wanted else { return };
         let (date, vendor, id) = match &mut self.windows[index].body {
@@ -8779,20 +8824,23 @@ impl Shell {
 
     /// Presses the open invoice window's Recur button, for tests.
     pub fn press_invoice_recur_for_test(&mut self) {
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::Invoice(form) = &mut window.body {
                 form.recur_requested = true;
             }
         }
-        self.handle_invoice_recur();
+        self.dispatch_requests();
     }
 
     /// A transaction window's Serial No with no serialized line selected
     /// refuses in the reference's words (captures p-571 and p-610).
     pub fn handle_invoice_serial(&mut self) {
-        let wanted = self.windows.iter().position(|window| match &window.body {
-            Body::Invoice(form) => form.serial_requested,
-            _ => false,
+        let wanted = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::Invoice(form) => form.serial_requested,
+                    _ => false,
+                }
         });
         let Some(index) = wanted else { return };
         if let Body::Invoice(form) = &mut self.windows[index].body {
@@ -8807,12 +8855,12 @@ impl Shell {
 
     /// Presses the open invoice window's Serial No button, for tests.
     pub fn press_invoice_serial_for_test(&mut self) {
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::Invoice(form) = &mut window.body {
                 form.serial_requested = true;
             }
         }
-        self.handle_invoice_serial();
+        self.dispatch_requests();
     }
 
     /// The open invoice window's line count, for tests.
@@ -8873,9 +8921,12 @@ impl Shell {
     }
 
     pub fn handle_invoice_layout(&mut self) {
-        let wanted = self.windows.iter().position(|window| match &window.body {
-            Body::Invoice(form) => form.customize_layout_requested,
-            _ => false,
+        let wanted = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::Invoice(form) => form.customize_layout_requested,
+                    _ => false,
+                }
         });
         if let Some(index) = wanted {
             let vendor = match &mut self.windows[index].body {
@@ -8894,10 +8945,13 @@ impl Shell {
             .to_string();
             return;
         }
-        let saving = self.windows.iter().position(|window| match &window.body {
-            Body::PurchaseTemplates(templates) => templates.save_requested,
-            Body::InvoiceTemplates(templates) => templates.save_requested,
-            _ => false,
+        let saving = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::PurchaseTemplates(templates) => templates.save_requested,
+                    Body::InvoiceTemplates(templates) => templates.save_requested,
+                    _ => false,
+                }
         });
         if let Some(index) = saving {
             let (key, columns, message) = match &mut self.windows[index].body {
@@ -8926,10 +8980,13 @@ impl Shell {
             self.status.message = message.to_string();
             return;
         }
-        let closing = self.windows.iter().position(|window| match &window.body {
-            Body::PurchaseTemplates(templates) => templates.close_requested,
-            Body::InvoiceTemplates(templates) => templates.close_requested,
-            _ => false,
+        let closing = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::PurchaseTemplates(templates) => templates.close_requested,
+                    Body::InvoiceTemplates(templates) => templates.close_requested,
+                    _ => false,
+                }
         });
         if let Some(index) = closing {
             self.windows[index].open = false;
@@ -8938,24 +8995,24 @@ impl Shell {
 
     /// Presses the open invoice window's Layout > Customize, for tests.
     pub fn press_invoice_customize_layout_for_test(&mut self) {
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::Invoice(form) = &mut window.body {
                 form.customize_layout_requested = true;
             }
         }
-        self.handle_invoice_layout();
+        self.dispatch_requests();
     }
 
     /// Saves the open purchase template window, for tests.
     pub fn press_purchase_template_save_for_test(&mut self) {
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             match &mut window.body {
                 Body::PurchaseTemplates(templates) => templates.save_requested = true,
                 Body::InvoiceTemplates(templates) => templates.save_requested = true,
                 _ => {}
             }
         }
-        self.handle_invoice_layout();
+        self.dispatch_requests();
     }
 
     /// The invoice layout the table holds, for tests.
@@ -8979,9 +9036,12 @@ impl Shell {
     /// A purchase window's Reports menu opens the report it names
     /// (capture p-611).
     pub fn handle_invoice_reports(&mut self) {
-        let chosen = self.windows.iter().position(|window| match &window.body {
-            Body::Invoice(form) => form.report_chosen.is_some(),
-            _ => false,
+        let chosen = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::Invoice(form) => form.report_chosen.is_some(),
+                    _ => false,
+                }
         });
         let Some(index) = chosen else { return };
         let name = match &mut self.windows[index].body {
@@ -8996,21 +9056,24 @@ impl Shell {
 
     /// Chooses an entry from the open invoice window's Reports menu, for tests.
     pub fn press_invoice_report_for_test(&mut self, name: &str) {
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::Invoice(form) = &mut window.body {
                 form.report_chosen = Some(name.to_string());
             }
         }
-        self.handle_invoice_reports();
+        self.dispatch_requests();
     }
 
     /// A Payments window's Journal opens Accounting Behind the Screens with its
     /// one Cash Disbursements Journal tab (capture p-624). With nothing typed the
     /// grid holds the cash account row and no amounts, as the capture shows.
     pub fn handle_settlement_journal(&mut self) {
-        let wanted = self.windows.iter().position(|window| match &window.body {
-            Body::Settlement(form) => form.journal_requested,
-            _ => false,
+        let wanted = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::Settlement(form) => form.journal_requested,
+                    _ => false,
+                }
         });
         let Some(index) = wanted else { return };
         let (date, number, kind, amount, cash) = match &mut self.windows[index].body {
@@ -9135,20 +9198,23 @@ impl Shell {
 
     /// Presses the open Payments window's Journal button, for tests.
     pub fn press_settlement_journal_for_test(&mut self) {
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::Settlement(form) = &mut window.body {
                 form.journal_requested = true;
             }
         }
-        self.handle_settlement_journal();
+        self.dispatch_requests();
     }
 
     /// The Payments window's Recur and Serial No answer as the other
     /// transaction windows do (captures p-583, p-610 and p-623).
     pub fn handle_settlement_buttons(&mut self) {
-        let recur = self.windows.iter().position(|window| match &window.body {
-            Body::Settlement(form) => form.recur_requested,
-            _ => false,
+        let recur = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::Settlement(form) => form.recur_requested,
+                    _ => false,
+                }
         });
         if let Some(index) = recur {
             let date = match &mut self.windows[index].body {
@@ -9172,9 +9238,12 @@ impl Shell {
             self.status.message = recurring_dialog::TITLE.to_string();
             return;
         }
-        let serial = self.windows.iter().position(|window| match &window.body {
-            Body::Settlement(form) => form.serial_requested,
-            _ => false,
+        let serial = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::Settlement(form) => form.serial_requested,
+                    _ => false,
+                }
         });
         if let Some(index) = serial {
             if let Body::Settlement(form) = &mut self.windows[index].body {
@@ -9190,12 +9259,12 @@ impl Shell {
 
     /// Presses the open Payments window's Recur button, for tests.
     pub fn press_settlement_recur_for_test(&mut self) {
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::Settlement(form) = &mut window.body {
                 form.recur_requested = true;
             }
         }
-        self.handle_settlement_buttons();
+        self.dispatch_requests();
     }
 
     /// A transaction window's Print and E-mail want the party first: an unknown
@@ -9203,9 +9272,12 @@ impl Shell {
     /// With a known party, invoice printing and e-mailing are not built yet and
     /// say so rather than doing nothing.
     pub fn handle_invoice_print(&mut self) {
-        let wanted = self.windows.iter().position(|window| match &window.body {
-            Body::Invoice(form) => form.print_requested || form.email_requested,
-            _ => false,
+        let wanted = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::Invoice(form) => form.print_requested || form.email_requested,
+                    _ => false,
+                }
         });
         let Some(index) = wanted else { return };
         let (vendor, party, via_email) = match &mut self.windows[index].body {
@@ -9258,7 +9330,7 @@ impl Shell {
 
     /// Presses the open invoice window's Print or E-mail button, for tests.
     pub fn press_invoice_print_for_test(&mut self, via_email: bool) {
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::Invoice(form) = &mut window.body {
                 if via_email {
                     form.email_requested = true;
@@ -9267,15 +9339,18 @@ impl Shell {
                 }
             }
         }
-        self.handle_invoice_print();
+        self.dispatch_requests();
     }
 
     /// Broadcast refuses an invoice with no line items in the reference's words
     /// (capture p-629). With lines, broadcasting is not built yet and says so.
     pub fn handle_invoice_broadcast(&mut self) {
-        let wanted = self.windows.iter().position(|window| match &window.body {
-            Body::Invoice(form) => form.broadcast_requested,
-            _ => false,
+        let wanted = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::Invoice(form) => form.broadcast_requested,
+                    _ => false,
+                }
         });
         let Some(index) = wanted else { return };
         let empty = match &mut self.windows[index].body {
@@ -9298,12 +9373,12 @@ impl Shell {
 
     /// Presses the open invoice window's Broadcast button, for tests.
     pub fn press_invoice_broadcast_for_test(&mut self) {
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::Invoice(form) = &mut window.body {
                 form.broadcast_requested = true;
             }
         }
-        self.handle_invoice_broadcast();
+        self.dispatch_requests();
     }
 
     /// Opens Terms Information once, from its lookup (capture p-636).
@@ -9324,9 +9399,12 @@ impl Shell {
     /// A transaction window's Terms lookup opens Terms Information
     /// (capture p-636).
     pub fn handle_terms_lookup(&mut self) {
-        let wanted = self.windows.iter().position(|window| match &window.body {
-            Body::Invoice(form) => form.terms_lookup_requested,
-            _ => false,
+        let wanted = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::Invoice(form) => form.terms_lookup_requested,
+                    _ => false,
+                }
         });
         if let Some(index) = wanted {
             if let Body::Invoice(form) = &mut self.windows[index].body {
@@ -9336,23 +9414,30 @@ impl Shell {
             self.status.message = terms_info::TITLE.to_string();
             return;
         }
-        let closing = self.windows.iter().position(|window| match &window.body {
-            Body::TermsInfo(window) => window.close_requested || window.ok_requested,
-            _ => false,
+        let closing = self.windows.iter().position(|window| {
+            window.open
+                && match &window.body {
+                    Body::TermsInfo(window) => window.close_requested || window.ok_requested,
+                    _ => false,
+                }
         });
         if let Some(index) = closing {
+            if let Body::TermsInfo(dialog) = &mut self.windows[index].body {
+                dialog.close_requested = false;
+                dialog.ok_requested = false;
+            }
             self.windows[index].open = false;
         }
     }
 
     /// Presses the open invoice window's Terms lookup, for tests.
     pub fn press_terms_lookup_for_test(&mut self) {
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::Invoice(form) = &mut window.body {
                 form.terms_lookup_requested = true;
             }
         }
-        self.handle_terms_lookup();
+        self.dispatch_requests();
     }
 
     /// The open Terms Information window's rows, for tests.
@@ -9778,6 +9863,10 @@ impl Shell {
             self.status.message = title;
             return;
         }
+        if plain == STARTUP_NEW {
+            self.open_screen("New Company");
+            return;
+        }
         if plain == STARTUP_OPEN {
             self.open_screen("Open Company");
             return;
@@ -9794,28 +9883,19 @@ impl Shell {
                 self.status.message = "There is no previous company to open.".to_string();
                 return;
             };
-            match figtree_store::CompanyDb::open(&path) {
-                Ok(db) => {
-                    self.db = db;
-                    self.read_only = false;
-                    self.company_open = true;
-                    self.status.message = format!("Opened {path}");
+            let path = PathBuf::from(path);
+            match Self::load_company_file(&path) {
+                Ok((db, info)) => {
+                    self.activate_company(db, Some(path.clone()), false, info);
+                    self.status.message = format!("Opened {}", path.display());
                 }
-                Err(error) => self.status.message = error.to_string(),
+                Err(error) => self.status.message = error,
             }
             return;
         }
         if plain == "Close Company" {
-            for window in self.windows.iter_mut() {
-                window.open = false;
-            }
-            self.company_open = false;
-            self.status.message = "Company closed".to_string();
+            self.close_company();
             return;
-        }
-        if plain == STARTUP_NEW || plain == "New Company" || plain == "New Company..." {
-            // Creating a company leaves the startup screen behind.
-            self.company_open = true;
         }
         // The compatibility choice for a company made by another version. Its
         // three sentences are filled at run time from the two version names, so
@@ -11158,10 +11238,11 @@ impl Shell {
 
     /// Posts the draft through the store and refreshes every open report.
     fn post_entry(&mut self, index: usize) {
-        let Body::Entry(state) = &self.windows[index].body else {
+        let Body::Entry(state) = &mut self.windows[index].body else {
             return;
         };
-        let draft = state.draft.clone();
+        state.post_requested = false;
+        let draft = &state.draft;
         let chart = self.db.chart().unwrap_or_default();
         let Ok(company) = self.db.info() else {
             self.set_entry_error(index, "No company is open");
@@ -11171,7 +11252,7 @@ impl Shell {
             self.set_entry_error(index, "Unable to read the accounting periods");
             return;
         };
-        match entry::post(&draft, &chart, &company, &periods) {
+        match entry::post(draft, &chart, &company, &periods) {
             Ok(journal) => {
                 if let Err(e) = self.db.save_journal(&journal) {
                     self.set_entry_error(index, &e.to_string());
@@ -11402,17 +11483,20 @@ impl Shell {
     /// Opens the Report Groups editor when its Group button is pressed, and
     /// saves or closes it on the window's own buttons (pawlegacy.dll:155).
     fn handle_report_groups(&mut self) {
-        let requested = self
-            .windows
-            .iter()
-            .any(|window| matches!(&window.body, Body::Selector(state) if state.group_requested));
+        let requested = self.windows.iter().any(|window| {
+            window.open && matches!(&window.body, Body::Selector(state) if state.group_requested)
+        });
         if requested {
-            for window in &mut self.windows {
+            for window in self.windows.iter_mut().filter(|window| window.open) {
                 if let Body::Selector(state) = &mut window.body {
                     state.group_requested = false;
                 }
             }
-            if self.windows.iter().any(|w| w.title == report_groups::TITLE) {
+            if self
+                .windows
+                .iter()
+                .any(|w| w.title == report_groups::TITLE && w.open)
+            {
                 return;
             }
             let groups = report_groups::ReportGroups::load(&self.db);
@@ -11425,7 +11509,7 @@ impl Shell {
         }
         let mut save = false;
         let mut close = false;
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::ReportGroups(groups) = &mut window.body {
                 if groups.save_requested {
                     groups.save_requested = false;
@@ -11439,14 +11523,18 @@ impl Shell {
             }
         }
         if save {
-            for window in &mut self.windows {
+            for window in self.windows.iter_mut().filter(|window| window.open) {
                 if let Body::ReportGroups(groups) = &mut window.body {
                     let _ = groups.save(&self.db);
                 }
             }
         }
         if close {
-            self.windows.retain(|w| w.title != report_groups::TITLE);
+            for window in self.windows.iter_mut().filter(|window| window.open) {
+                if matches!(window.body, Body::ReportGroups(_)) {
+                    window.open = false;
+                }
+            }
         }
     }
 
@@ -11518,7 +11606,7 @@ impl Shell {
 
     /// Runs the void dialog's own handler, for tests that do not draw a frame.
     pub fn handle_void_invoice_for_test(&mut self) {
-        self.handle_void_invoice();
+        self.dispatch_requests();
     }
 
     /// Types the void dialog's date, for tests.
@@ -11574,23 +11662,23 @@ impl Shell {
     /// reaches (pawlegacy.dll:155).
     pub fn open_report_groups_for_test(&mut self) {
         self.open_screen_for_test("Select a Report or Form");
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::Selector(state) = &mut window.body {
                 state.group_requested = true;
             }
         }
-        self.handle_report_groups();
+        self.dispatch_requests();
     }
 
     /// Opens the invoice's Ship To editor, which has no menu entry of its own.
     pub fn open_ship_to_for_test(&mut self) {
         self.open_screen_for_test("Sales/Invoicing");
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::Invoice(form) = &mut window.body {
                 form.ship_to_requested = true;
             }
         }
-        self.handle_ship_to();
+        self.dispatch_requests();
     }
 
     /// Shows the Forms half of the Select a Report or Form window.
@@ -14342,12 +14430,24 @@ impl Shell {
         match report {
             Ok(report) => {
                 let page = report.render_text();
-                self.windows.retain(|w| w.title != title);
-                self.windows.push(OpenWindow {
-                    title,
-                    body: Body::Report(page.lines),
-                    open: true,
+                let body = Body::Report(ReportWindow {
+                    lines: page.lines,
+                    requested: None,
                 });
+                if let Some(window) = self
+                    .windows
+                    .iter_mut()
+                    .find(|window| window.title == title && matches!(window.body, Body::Report(_)))
+                {
+                    window.body = body;
+                    window.open = true;
+                } else {
+                    self.windows.push(OpenWindow {
+                        title,
+                        body,
+                        open: true,
+                    });
+                }
                 self.status.message = format!("{} from the posted journal", kind.title());
             }
             Err(e) => self.status.message = format!("{} not available: {e}", kind.title()),
@@ -16299,6 +16399,45 @@ fn draw_line_chart(ui: &mut egui::Ui, lines: &[(&str, figtree_core::money::Cents
             [egui::pos2(rect.left(), y), egui::pos2(rect.right(), y)],
             egui::Stroke::new(1.5_f32, colours[index % colours.len()]),
         );
+    }
+}
+
+#[cfg(test)]
+mod dispatcher_tests {
+    use super::*;
+
+    #[test]
+    fn switching_companies_drops_open_and_closed_requests_from_the_old_company() {
+        let dir = std::env::temp_dir().join(format!("figtree-switch-{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir(&dir).unwrap();
+        let path = dir.join("new.figtree");
+        demo_company().save_copy(&path).unwrap();
+        let mut shell = Shell::default();
+        shell.open_screen("Write Checks");
+        shell.fill_check_for_test("STALE", "Synthetic Vendor One", "5000", "10.00");
+        if let Body::WriteCheck(form) = &mut shell.windows[0].body {
+            form.save_requested = true;
+        }
+        shell.open_screen("Budgets");
+        shell.fill_budget_for_test("Closed Draft", "4000", 1, "100.00");
+        if let Body::Budget(form) = &mut shell.windows[1].body {
+            form.save_requested = true;
+        }
+        shell.windows[1].open = false;
+        shell.open_company_picker_in(&dir);
+        if let Body::OpenCompany(picker) = &mut shell.windows[2].body {
+            picker.open_requested = true;
+        }
+
+        shell.dispatch_requests();
+        shell.dispatch_requests();
+        assert_eq!(shell.db.path(), Some(path.as_path()));
+        assert!(shell.window_titles().is_empty());
+        assert_eq!(shell.journal_line_count_for_test("STALE"), 0);
+        assert!(shell.setting_for_test("budget.Closed Draft").is_none());
+        drop(shell);
+        std::fs::remove_file(path).unwrap();
+        std::fs::remove_dir(dir).unwrap();
     }
 }
 

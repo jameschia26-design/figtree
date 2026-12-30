@@ -134,6 +134,8 @@ pub struct NewCompany {
     #[serde(skip)]
     pub create_requested: bool,
     #[serde(skip)]
+    pub cancel_requested: bool,
+    #[serde(skip)]
     pub message: Option<String>,
 }
 
@@ -164,6 +166,7 @@ impl Default for NewCompany {
             fiscal_month: 0,
             fiscal_year: "2026".into(),
             create_requested: false,
+            cancel_requested: false,
             message: None,
         }
     }
@@ -423,7 +426,9 @@ pub fn draw_new_company(ui: &mut egui::Ui, wizard: &mut NewCompany) {
         if ui.button("Next >").clicked() {
             let _ = wizard.advance();
         }
-        let _ = ui.button("Cancel");
+        if ui.button("Cancel").clicked() {
+            wizard.cancel_requested = true;
+        }
         let _ = ui.button("Help");
     });
 }

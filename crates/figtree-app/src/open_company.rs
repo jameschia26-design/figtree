@@ -29,10 +29,14 @@ impl CompanyFile {
     /// Reads the company's own name out of its file, and its last-used date
     /// from the file's modification time.
     pub fn read(path: &Path) -> Option<Self> {
-        let db = figtree_store::CompanyDb::open(path).ok()?;
+        let meta = std::fs::metadata(path).ok()?;
+        if !meta.is_file() {
+            return None;
+        }
+        let db = figtree_store::CompanyDb::open_read_only(path).ok()?;
         let name = db.company_name().ok()?;
-        let modified = std::fs::metadata(path)
-            .and_then(|meta| meta.modified())
+        let modified = meta
+            .modified()
             .ok()
             .and_then(|time| time.duration_since(std::time::UNIX_EPOCH).ok())
             .map(|span| span.as_secs());
@@ -81,6 +85,8 @@ pub struct OpenCompany {
     #[serde(skip)]
     pub open_requested: bool,
     #[serde(skip)]
+    pub cancel_requested: bool,
+    #[serde(skip)]
     pub message: Option<String>,
 }
 
@@ -104,12 +110,17 @@ impl OpenCompany {
             drive: 0,
             files,
             open_requested: false,
+            cancel_requested: false,
             message,
         }
     }
 
     pub fn chosen_file(&self) -> Option<&CompanyFile> {
-        self.files.get(self.chosen)
+        if self.list_type == 0 {
+            self.files.get(self.chosen)
+        } else {
+            None
+        }
     }
 }
 
@@ -175,11 +186,19 @@ pub fn draw_open_company(ui: &mut egui::Ui, window: &mut OpenCompany) {
             });
         });
         ui.vertical(|ui| {
-            for label in BUTTONS {
-                if ui.button(label).clicked() && label == "OK" {
-                    window.open_requested = true;
-                }
+            if ui
+                .add_enabled(
+                    window.chosen_file().is_some(),
+                    egui::Button::new(BUTTONS[0]),
+                )
+                .clicked()
+            {
+                window.open_requested = true;
             }
+            if ui.button(BUTTONS[1]).clicked() {
+                window.cancel_requested = true;
+            }
+            let _ = ui.button(BUTTONS[2]);
         });
     });
 }
