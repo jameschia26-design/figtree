@@ -15,7 +15,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn a_sold_item_prints_its_cost_on_the_cost_of_goods_journal() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.set_item_last_cost_for_test("WIDGET", "30.00");
     shell.db_set_item_cost_of_sales_for_test("WIDGET", "5000");
     assert!(shell.open_menu_item(&item("Sales/Invoicing...")));
@@ -29,7 +29,7 @@ fn a_sold_item_prints_its_cost_on_the_cost_of_goods_journal() {
 
 #[test]
 fn the_find_transactions_report_prints_the_fixture_journals() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("<Standard> Find Transactions Report")));
     let text = shell.report_text_for_test("Find Transactions Report");
     assert!(text.contains("Date"), "{text}");

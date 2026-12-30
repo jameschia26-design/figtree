@@ -3,7 +3,7 @@ use figtree_app::Shell;
 
 #[test]
 fn jobs_opens_labor_distribution() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     // Payroll Entry refuses until the set-up wizard has been through once.
     shell.save_payroll_defaults_for_test();
     shell.open_payroll_entry_past_prompt_for_test();

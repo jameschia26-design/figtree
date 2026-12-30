@@ -1,5 +1,4 @@
 //! File > Back Up opens the reference's backup window.
-mod common;
 use egui_kittest::{kittest::Queryable, Harness};
 use figtree_app::Shell;
 use figtree_core::period::{Period, PeriodSettings};
@@ -7,14 +6,13 @@ use figtree_store::CompanyDb;
 
 #[test]
 fn the_backup_window_opens_with_the_captured_defaults() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_with_menu("File", "Back Up...");
     assert_eq!(shell.window_titles(), vec!["Back Up Company".to_string()]);
 }
 
 #[test]
 fn backup_and_csv_export_write_only_when_requested_and_refuse_overwrites() {
-    let _cwd = common::cwd_lock();
     let dir = std::env::temp_dir().join(format!("figtree-files-{}", uuid::Uuid::new_v4()));
     std::fs::create_dir(&dir).unwrap();
     let path = dir.join("live.figtree");
@@ -29,8 +27,7 @@ fn backup_and_csv_export_write_only_when_requested_and_refuse_overwrites() {
         .unwrap();
     }
     let mut shell = Shell::default();
-    shell.close_company_for_test();
-    common::open_company_picker_in_dir(&mut shell, &dir);
+    shell.open_company_picker_in(&dir);
     let mut harness = Harness::builder()
         .with_size(egui::vec2(1100.0, 800.0))
         .build_state(|ctx, shell: &mut Shell| shell.ui(ctx), shell);

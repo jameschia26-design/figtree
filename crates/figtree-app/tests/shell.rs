@@ -79,7 +79,7 @@ fn disabled_entries_do_not_open_windows() {
         .expect("disabled item");
     assert!(disabled.greyed);
 
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(!shell.open_menu_item(disabled));
     assert_eq!(shell.window_count(), 0);
 }
@@ -161,7 +161,7 @@ fn report_labels_map_to_the_stock_reports() {
 
 #[test]
 fn opening_a_report_creates_its_window_from_the_posted_journal() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     let before = shell.window_count();
     let item = MenuItem {
         text: "Trial Balance".into(),
@@ -179,7 +179,7 @@ fn opening_a_report_creates_its_window_from_the_posted_journal() {
 
 #[test]
 fn a_label_with_no_window_does_not_open_one() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     let before = shell.window_count();
     let item = MenuItem {
         text: "Nonexistent Thing...".into(),
@@ -204,7 +204,7 @@ fn list_windows_have_columns_for_every_registered_list() {
 
 #[test]
 fn the_demo_company_fills_the_subledger_lists() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     for label in ["Customers", "Vendors", "Employees", "Chart of Accounts"] {
         let item = MenuItem {
             text: label.into(),
@@ -263,7 +263,7 @@ fn every_navigation_centre_has_its_tiles_in_the_reference_order() {
 
 #[test]
 fn a_tile_opens_the_window_with_the_same_name() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     let before = shell.window_count();
     let item = MenuItem {
         text: "Customers".into(),
@@ -280,7 +280,7 @@ fn a_tile_opens_the_window_with_the_same_name() {
 
 #[test]
 fn maintain_customers_opens_the_reference_window() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     let item = MenuItem {
         text: "Customers/Prospects...".into(),
         greyed: false,
@@ -304,7 +304,7 @@ fn a_customer_needs_an_id_before_it_is_saved() {
     form.name = "Synthetic Buyer".into();
     form.save_requested = true;
     // Saving through the shell keeps the window open with a message.
-    let shell = Shell::default();
+    let shell = Shell::synthetic();
     assert!(shell.status_message().is_empty() || !shell.status_message().contains("Saved"));
     assert_eq!(
         figtree_app::customer::TABS[0],
@@ -329,7 +329,7 @@ fn the_vendor_window_carries_four_tabs_where_the_customer_has_six() {
     assert_eq!(vendor.fields()[0], "Contact:");
     assert!(!vendor.fields().contains(&"Bill to contact:"));
 
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     let item = MenuItem {
         text: "Vendors...".into(),
         greyed: false,
@@ -345,7 +345,7 @@ fn the_vendor_window_carries_four_tabs_where_the_customer_has_six() {
 
 #[test]
 fn reopening_a_saved_customer_fills_the_form_from_the_file() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     // The demo company seeds synthetic customers; open the first one.
     shell.open_party_form(false, 0);
     let fields = shell.open_party_form_fields().expect("customer window");
@@ -362,7 +362,7 @@ fn reopening_a_saved_customer_fills_the_form_from_the_file() {
 
 #[test]
 fn the_vendor_form_is_filled_from_the_vendor_record() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_party_form(true, 0);
     assert_eq!(shell.window_titles(), vec!["Maintain Vendors".to_string()]);
     let fields = shell.open_party_form_fields().expect("vendor window");
@@ -371,7 +371,7 @@ fn the_vendor_form_is_filled_from_the_vendor_record() {
 
 #[test]
 fn the_two_entry_windows_open_from_the_tasks_menu() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     for (label, title) in [
         ("Sales/Invoicing...", "Sales/Invoicing"),
         (
@@ -408,7 +408,7 @@ fn the_purchase_window_keeps_a_gl_account_column_and_the_invoice_a_tax_column() 
 
 #[test]
 fn the_payroll_wizard_opens_and_saves_through_the_company_file() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     let item = MenuItem {
         text: "Payroll...".into(),
         greyed: false,

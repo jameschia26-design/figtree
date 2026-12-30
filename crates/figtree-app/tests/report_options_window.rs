@@ -3,7 +3,7 @@ use figtree_app::Shell;
 
 #[test]
 fn options_opens_on_the_chosen_report() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Financial Statements"));
     shell.select_report_for_test("Financial Statements", "<Standard> Balance Sheet");
     shell.press_selector_options_for_test();
@@ -15,7 +15,7 @@ fn options_opens_on_the_chosen_report() {
 
 #[test]
 fn the_aged_report_opens_its_own_options_window() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Accounts Receivable"));
     shell.select_report_for_test("Accounts Receivable", "Aged Receivables");
     shell.press_selector_options_for_test();
@@ -26,7 +26,7 @@ fn the_aged_report_opens_its_own_options_window() {
 
 #[test]
 fn the_aged_options_as_of_date_is_remembered_for_the_report() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Accounts Receivable"));
     shell.select_report_for_test("Accounts Receivable", "Aged Receivables");
     shell.press_selector_options_for_test();
@@ -46,7 +46,7 @@ fn the_aged_options_as_of_date_is_remembered_for_the_report() {
 
 #[test]
 fn the_trial_balance_opens_the_captured_modify_report_window() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("General Ledger"));
     shell.select_report_for_test("General Ledger", "General Ledger Trial Balance");
     shell.press_selector_options_for_test();
@@ -57,7 +57,7 @@ fn the_trial_balance_opens_the_captured_modify_report_window() {
 
 #[test]
 fn the_trial_balance_zero_amount_tick_reaches_the_report() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("General Ledger"));
     shell.select_report_for_test("General Ledger", "General Ledger Trial Balance");
     shell.press_selector_options_for_test();
@@ -71,7 +71,7 @@ fn the_trial_balance_zero_amount_tick_reaches_the_report() {
 
 #[test]
 fn the_chosen_as_of_date_heads_the_trial_balance() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("General Ledger"));
     shell.select_report_for_test("General Ledger", "General Ledger Trial Balance");
     shell.press_selector_options_for_test();
@@ -94,7 +94,7 @@ fn the_chosen_as_of_date_heads_the_trial_balance() {
 
 #[test]
 fn an_account_filter_leaves_the_other_accounts_out() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("General Ledger"));
     shell.select_report_for_test("General Ledger", "General Ledger Trial Balance");
     shell.press_selector_options_for_test();
@@ -119,7 +119,7 @@ fn an_account_filter_leaves_the_other_accounts_out() {
 
 #[test]
 fn the_purchase_journal_window_opens_with_the_captured_defaults() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Accounts Payable"));
     shell.select_report_for_test("Accounts Payable", "Purchase Journal");
     shell.press_selector_options_for_test();
@@ -136,7 +136,7 @@ fn the_purchase_journal_window_opens_with_the_captured_defaults() {
 
 #[test]
 fn the_cash_disbursements_journal_opens_with_its_captured_filters() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Accounts Payable"));
     shell.select_report_for_test("Accounts Payable", "Cash Disbursements Journal");
     shell.press_selector_options_for_test();
@@ -156,7 +156,7 @@ fn the_cash_disbursements_journal_opens_with_its_captured_filters() {
 
 #[test]
 fn the_cash_receipts_journal_sorts_by_check_date() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Accounts Receivable"));
     shell.select_report_for_test("Accounts Receivable", "Cash Receipts Journal");
     shell.press_selector_options_for_test();
@@ -177,7 +177,7 @@ fn the_cash_reports_open_on_this_period() {
         ("Accounts Payable", "Cash Disbursements Journal"),
         ("Accounts Payable", "Check Register"),
     ] {
-        let mut shell = Shell::default();
+        let mut shell = Shell::synthetic();
         shell.open_report_selector(Some(category));
         shell.select_report_for_test(category, report);
         shell.press_selector_options_for_test();
@@ -195,7 +195,7 @@ fn the_cash_reports_open_on_this_period() {
 
 #[test]
 fn the_invoice_register_opens_summarised_and_sorted_by_invoice_number() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Accounts Receivable"));
     shell.select_report_for_test("Accounts Receivable", "Invoice Register");
     shell.press_selector_options_for_test();
@@ -209,7 +209,7 @@ fn the_invoice_register_opens_summarised_and_sorted_by_invoice_number() {
 
 #[test]
 fn the_customer_list_offers_no_dates_and_starts_on_customers_only() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Accounts Receivable"));
     shell.select_report_for_test("Accounts Receivable", "Customer List");
     shell.press_selector_options_for_test();
@@ -222,7 +222,7 @@ fn the_customer_list_offers_no_dates_and_starts_on_customers_only() {
 
 #[test]
 fn the_vendor_list_offers_no_dates_and_no_starting_filter() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Accounts Payable"));
     shell.select_report_for_test("Accounts Payable", "Vendor List");
     shell.press_selector_options_for_test();
@@ -232,7 +232,7 @@ fn the_vendor_list_offers_no_dates_and_no_starting_filter() {
 
 #[test]
 fn the_vendor_ledgers_open_with_the_no_activity_tick() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Accounts Payable"));
     shell.select_report_for_test("Accounts Payable", "Vendor Ledgers");
     shell.press_selector_options_for_test();
@@ -247,7 +247,7 @@ fn the_vendor_ledgers_open_with_the_no_activity_tick() {
 
 #[test]
 fn cash_requirements_opens_on_invoices_due() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Accounts Payable"));
     shell.select_report_for_test("Accounts Payable", "Cash Requirements");
     shell.press_selector_options_for_test();
@@ -263,7 +263,7 @@ fn cash_requirements_opens_on_invoices_due() {
 
 #[test]
 fn the_1099_vendor_report_asks_for_a_year_and_opens_on_lower_limits() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Accounts Payable"));
     shell.select_report_for_test("Accounts Payable", "1099 Vendor Report");
     shell.press_selector_options_for_test();
@@ -288,7 +288,7 @@ fn the_report_selector_shows_the_captured_toolbars() {
 
 #[test]
 fn the_twelve_period_income_statement_opens_with_twelve_money_columns() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Financial Statements"));
     shell.select_report_for_test("Financial Statements", "<Standard> Income - 12 Period");
     shell.display_selected_report_for_test();
@@ -311,7 +311,7 @@ fn the_twelve_period_income_statement_opens_with_twelve_money_columns() {
 
 #[test]
 fn the_budget_income_statement_prints_actual_budget_and_variance() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Financial Statements"));
     shell.select_report_for_test("Financial Statements", "<Standard> Income/Budget");
     shell.display_selected_report_for_test();
@@ -329,7 +329,7 @@ fn the_budget_income_statement_prints_actual_budget_and_variance() {
 
 #[test]
 fn the_year_to_date_budget_and_last_year_statement_prints_seven_columns() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Financial Statements"));
     shell.select_report_for_test("Financial Statements", "<Standard> Income/Budget-YTD");
     shell.display_selected_report_for_test();
@@ -357,7 +357,7 @@ fn the_year_to_date_budget_and_last_year_statement_prints_seven_columns() {
 #[test]
 fn a_crystal_report_answers_with_the_captured_security_refusal() {
     // Capture p-531: the reference refuses every v2008 report in this build.
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Crystal Reports"));
     shell.select_report_for_test("Crystal Reports", "Aged Payables v2008");
     let message = shell.display_selected_report_for_test();
@@ -370,7 +370,7 @@ fn a_crystal_report_answers_with_the_captured_security_refusal() {
 
 #[test]
 fn reports_export_to_csv_and_pdf_in_the_temporary_folder_for_memory_companies() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Financial Statements"));
     shell.select_report_for_test("Financial Statements", "<Standard> Income Stmnt");
     shell.display_selected_report_for_test();
@@ -394,7 +394,7 @@ fn reports_export_to_csv_and_pdf_in_the_temporary_folder_for_memory_companies() 
 
 #[test]
 fn the_retained_earnings_statement_prints_the_captured_lines() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Financial Statements"));
     shell.select_report_for_test("Financial Statements", "<Standard> Retained Earnings");
     shell.display_selected_report_for_test();
@@ -422,7 +422,7 @@ fn the_retained_earnings_statement_prints_the_captured_lines() {
 
 #[test]
 fn income_and_retained_earnings_ends_with_the_retained_lines() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Financial Statements"));
     shell.select_report_for_test("Financial Statements", "<Standard> Income/Earnings");
     shell.display_selected_report_for_test();
@@ -444,7 +444,7 @@ fn income_and_retained_earnings_ends_with_the_retained_lines() {
 
 #[test]
 fn the_gl_account_summary_opens_with_its_captured_columns() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Financial Statements"));
     shell.select_report_for_test("Financial Statements", "<Standard> GL Account Summary");
     shell.display_selected_report_for_test();
@@ -471,7 +471,7 @@ fn the_gl_account_summary_opens_with_its_captured_columns() {
 
 #[test]
 fn the_balance_sheet_compared_with_budget_prints_both_columns() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Financial Statements"));
     shell.select_report_for_test("Financial Statements", "<Standard> Balance Sheet/Budg.");
     shell.display_selected_report_for_test();
@@ -491,7 +491,7 @@ fn the_balance_sheet_compared_with_budget_prints_both_columns() {
 
 #[test]
 fn the_cash_flow_statement_opens_with_its_captured_sections() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Financial Statements"));
     shell.select_report_for_test("Financial Statements", "<Standard> Cash Flow");
     shell.display_selected_report_for_test();
@@ -528,7 +528,7 @@ fn the_cash_flow_statement_opens_with_its_captured_sections() {
 
 #[test]
 fn the_statement_of_changes_opens_with_its_captured_sections() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Financial Statements"));
     shell.select_report_for_test("Financial Statements", "<Standard> Stmnt Changes");
     shell.display_selected_report_for_test();
@@ -564,7 +564,7 @@ fn the_statement_of_changes_opens_with_its_captured_sections() {
 
 #[test]
 fn the_general_journal_report_opens_with_its_captured_columns() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("General Ledger"));
     shell.select_report_for_test("General Ledger", "General Journal");
     shell.display_selected_report_for_test();
@@ -582,7 +582,7 @@ fn the_general_journal_report_opens_with_its_captured_columns() {
 
 #[test]
 fn the_chart_of_accounts_report_dates_itself_from_the_period() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("General Ledger"));
     shell.select_report_for_test("General Ledger", "Chart of Accounts");
     shell.display_selected_report_for_test();
@@ -608,7 +608,7 @@ fn the_master_file_lists_open_with_their_own_titles() {
         ("Accounts Receivable", "Prospect List"),
         ("Accounts Receivable", "Contact List"),
     ] {
-        let mut shell = Shell::default();
+        let mut shell = Shell::synthetic();
         shell.open_report_selector(Some(category));
         shell.select_report_for_test(category, name);
         shell.display_selected_report_for_test();
@@ -637,7 +637,7 @@ fn the_item_job_and_employee_lists_open() {
         ("Job Reports", "Cost Code List"),
         ("Payroll", "Employee List"),
     ] {
-        let mut shell = Shell::default();
+        let mut shell = Shell::synthetic();
         shell.open_report_selector(Some(category));
         shell.select_report_for_test(category, name);
         shell.display_selected_report_for_test();
@@ -657,7 +657,7 @@ fn the_item_job_and_employee_lists_open() {
 
 #[test]
 fn the_selector_shows_each_reports_description() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Time/Expense Reports"));
     let descriptions = shell.report_descriptions_for_test();
     assert!(
@@ -672,7 +672,7 @@ fn the_selector_shows_each_reports_description() {
 #[test]
 fn the_columns_button_opens_the_report_s_columns_dialog() {
     use figtree_app::columns_editor::ColumnsEditor;
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Payroll"));
     shell.request_columns_for_test();
     let ctx = egui::Context::default();
@@ -687,7 +687,7 @@ fn the_columns_button_opens_the_report_s_columns_dialog() {
 
 #[test]
 fn the_payroll_journal_columns_button_opens_modify_report_and_its_links_open_the_dialog() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Payroll"));
     // The payroll category opens on its first report; choose the journal.
     shell.select_report_for_test("Payroll", "Payroll Journal");
@@ -722,7 +722,7 @@ fn the_crystal_reports_list_warns_once_and_swaps_its_toolbar() {
         selector::FINANCIAL_STATEMENTS_TOOLBAR.to_vec()
     );
     assert!(selector::toolbar_for("Accounts Receivable").contains(&"Columns"));
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Crystal Reports"));
     let ctx = egui::Context::default();
     let _ = ctx.run(egui::RawInput::default(), |ctx| shell.ui(ctx));
@@ -734,7 +734,7 @@ fn the_crystal_reports_list_warns_once_and_swaps_its_toolbar() {
 
 #[test]
 fn every_report_carries_the_reference_description() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Financial Statements"));
     let descriptions = shell.report_descriptions_for_test();
     let find = |name: &str| {

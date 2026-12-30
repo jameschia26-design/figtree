@@ -15,7 +15,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn printing_without_a_check_number_asks_for_one_and_opens_no_job() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Write Checks...")));
     shell.set_write_check_for_test("SYN-V1", "100.00", "5000");
     shell.press_write_check_print_for_test();

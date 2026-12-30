@@ -3,7 +3,7 @@ use figtree_app::Shell;
 
 #[test]
 fn the_setup_window_opens_on_not_connected() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_with_menu("Options", "Define Internet Connection...");
     assert_eq!(
         shell.window_titles(),

@@ -105,7 +105,7 @@ fn a_file_that_is_not_a_backup_is_refused_with_a_reason() {
 
 #[test]
 fn the_file_menu_offers_restore_and_it_opens_a_window() {
-    let mut shell = figtree_app::Shell::default();
+    let mut shell = figtree_app::Shell::synthetic();
     let item = figtree_app::MenuItem {
         text: "Restore...".into(),
         greyed: false,

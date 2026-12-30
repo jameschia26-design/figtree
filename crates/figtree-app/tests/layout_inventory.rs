@@ -405,7 +405,7 @@ const TABS: [(&str, usize); 5] = [
 ];
 
 fn captions_of(screen: &str) -> Placed {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     if screen == "Payroll Entry" {
         // Payroll asks for its tax service acknowledgement and a cash account
         // before the window opens (see the Phase 5 note in PLAN.md).
@@ -507,7 +507,7 @@ fn the_memorized_template_windows_draw_their_captions() {
         ("Sales Invoices", "pawlegacy.dll:801"),
         ("Purchase Orders", "pawlegacy.dll:804"),
     ] {
-        let mut shell = Shell::default();
+        let mut shell = Shell::synthetic();
         shell.open_memorized(leaf);
         let placed = drawn(&mut shell);
         assert!(!placed.is_empty(), "{leaf}: nothing drawn");
@@ -545,7 +545,7 @@ fn dump_which_screens_are_wired() {
 #[test]
 #[ignore]
 fn dump_global_options_labels() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_for_test("Maintain Global Options");
     let count = TABS
         .iter()
@@ -608,7 +608,7 @@ fn dump_terms_labels() {
 #[test]
 #[ignore]
 fn dump_custom_fields_labels() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_for_test("Customer Defaults");
     shell.set_defaults_tab_for_test(2);
     for (label, _) in drawn(&mut shell) {

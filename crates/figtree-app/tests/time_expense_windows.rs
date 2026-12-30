@@ -3,7 +3,7 @@ use figtree_app::Shell;
 
 #[test]
 fn the_three_windows_open_with_their_captured_titles() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_with_menu("Tasks", "Time/Expense/Time Tickets...");
     shell.open_screen_with_menu("Tasks", "Time/Expense/Expense Tickets...");
     shell.open_screen_with_menu("Tasks", "Time/Expense/Weekly Timesheet...");

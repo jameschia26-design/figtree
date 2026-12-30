@@ -12,7 +12,7 @@ fn every_navigation_centre_and_the_maintain_windows_draw_without_panicking() {
         });
     warm.run();
 
-    let mut shell = figtree_app::Shell::default();
+    let mut shell = figtree_app::Shell::synthetic();
     for centre in 0..7 {
         shell.centre_for_test(centre);
         let ctx = egui::Context::default();
@@ -48,7 +48,7 @@ fn every_new_window_draws_without_panicking() {
         ("File", "Open Archived Company..."),
     ];
     for (menu, label) in opens {
-        let mut shell = figtree_app::Shell::default();
+        let mut shell = figtree_app::Shell::synthetic();
         shell.open_screen_with_menu(menu, label);
         let ctx = egui::Context::default();
         let _ = ctx.run(egui::RawInput::default(), |ctx| shell.ui(ctx));
@@ -57,9 +57,11 @@ fn every_new_window_draws_without_panicking() {
 
 #[test]
 fn the_startup_screen_draws_without_panicking() {
-    let mut shell = figtree_app::Shell::default();
-    shell.open_screen_with_menu("File", "Close Company");
-    let ctx = egui::Context::default();
-    let _ = ctx.run(egui::RawInput::default(), |ctx| shell.ui(ctx));
-    assert!(!shell.company_open);
+    let mut closed = figtree_app::Shell::synthetic();
+    closed.open_screen_with_menu("File", "Close Company");
+    for mut shell in [figtree_app::Shell::default(), closed] {
+        let ctx = egui::Context::default();
+        let _ = ctx.run(egui::RawInput::default(), |ctx| shell.ui(ctx));
+        assert!(!shell.company_open);
+    }
 }

@@ -16,7 +16,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn payments_asks_for_the_vendor_name_before_the_amount() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Payments...")));
     shell.choose_cash_account_for_test("1020");
     let message = shell.save_settlement_for_test();

@@ -15,7 +15,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn a_sold_item_carries_its_last_unit_cost_into_the_profitability_report() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.set_item_last_cost_for_test("WIDGET", "30.00");
     assert!(shell.open_menu_item(&item("Sales/Invoicing...")));
     shell.fill_invoice_for_test("Synthetic Customer One", "12/7/26", "4", "50.00");

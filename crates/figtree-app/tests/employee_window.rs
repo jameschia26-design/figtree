@@ -15,7 +15,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn the_window_opens_from_the_maintain_menu() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Employees/Sales Reps...")));
     assert_eq!(
         shell.window_titles(),
@@ -25,7 +25,7 @@ fn the_window_opens_from_the_maintain_menu() {
 
 #[test]
 fn a_saved_employee_keeps_the_name_the_register_prints_and_the_wage() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Employees/Sales Reps...")));
     assert_eq!(
         shell.save_employee_for_test("E010", "Synthetic", "Worker", "3,000.00"),

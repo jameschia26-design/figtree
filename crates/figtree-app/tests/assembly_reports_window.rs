@@ -15,7 +15,7 @@ fn item(text: &str) -> MenuItem {
 }
 
 fn fixture() -> Shell {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Inventory Items...")));
     shell.save_item_for_test("WIDGET", "Synthetic widget", "4050");
     shell.set_item_last_cost_for_test("WIDGET", "5.00");
@@ -57,7 +57,7 @@ fn the_component_use_list_prints_the_component_over_its_assembly() {
 
 #[test]
 fn an_assembly_with_no_bill_of_materials_prints_the_empty_notice() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("<Standard> Assembly List")));
     let text = shell.report_text_for_test("Assembly List");
     assert!(text.contains("This report contains no data."), "{text}");

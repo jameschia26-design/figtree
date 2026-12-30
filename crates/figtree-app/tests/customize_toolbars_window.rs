@@ -5,7 +5,7 @@ use figtree_app::Shell;
 
 #[test]
 fn the_leaf_opens_the_window() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_for_test("Customize Toolbar");
     assert!(
         shell.has_window_for_test("Customize Toolbars"),

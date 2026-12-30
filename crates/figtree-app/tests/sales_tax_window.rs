@@ -15,7 +15,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn the_wizard_opens_from_the_maintain_menu() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Sales Taxes...")));
     assert_eq!(
         shell.window_titles(),
@@ -25,7 +25,7 @@ fn the_wizard_opens_from_the_maintain_menu() {
 
 #[test]
 fn a_built_tax_is_saved_under_its_name() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Sales Taxes...")));
     assert_eq!(
         shell.save_sales_tax_for_test("Synthetic Sales Tax", "7.25"),

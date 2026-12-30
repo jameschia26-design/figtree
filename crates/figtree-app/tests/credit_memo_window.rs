@@ -15,7 +15,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn the_window_opens_from_the_tasks_menu() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Credit Memos")));
     assert_eq!(shell.window_titles(), vec!["Credit Memos".to_string()]);
 }
@@ -26,7 +26,7 @@ fn amount(text: &str) -> figtree_core::money::Cents {
 
 #[test]
 fn a_saved_credit_memo_credits_the_customer_and_closes_the_window() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Credit Memos")));
     let before = amount(&shell.account_balance_for_test("1100"));
     let message = shell.save_credit_memo_for_test("SYN-C1", "CM-1", "1", "250.00");
@@ -42,7 +42,7 @@ fn a_saved_credit_memo_credits_the_customer_and_closes_the_window() {
 
 #[test]
 fn an_unknown_customer_is_refused_in_the_reference_wording() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Credit Memos")));
     assert_eq!(
         shell.save_credit_memo_for_test("NOBODY", "CM-2", "1", "10.00"),
@@ -53,7 +53,7 @@ fn an_unknown_customer_is_refused_in_the_reference_wording() {
 #[test]
 fn unknown_terms_block_both_credits_until_they_are_typed_on_the_record() {
     for (vendor, menu) in [(false, "Credit Memos"), (true, "Vendor Credit Memos")] {
-        let mut shell = Shell::default();
+        let mut shell = Shell::synthetic();
         shell.set_item_last_cost_for_test("WIDGET", "40.00");
         shell.add_party_for_test("Restored Party", vendor, false, 0, 0, 0);
         assert!(shell.open_menu_item(&item(menu)));
@@ -79,7 +79,7 @@ fn unknown_terms_block_both_credits_until_they_are_typed_on_the_record() {
 
 #[test]
 fn a_vendor_credit_memo_reduces_what_we_owe_that_vendor() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Vendor Credit Memos")));
     assert_eq!(
         shell.window_titles(),

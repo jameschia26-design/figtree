@@ -15,7 +15,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn a_posted_adjustment_prints_on_its_journal() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Inventory Adjustments")));
     assert_eq!(
         shell.adjust_for_test("WIDGET", "5900", "12.50", "10.00", "-2.00"),
@@ -30,7 +30,7 @@ fn a_posted_adjustment_prints_on_its_journal() {
 
 #[test]
 fn the_journal_prints_the_no_data_message_before_any_adjustment() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("<Standard> Inventory Adjustment Journal")));
     let text = shell.report_text_for_test("Inventory Adjustment Journal");
     assert!(text.contains("This report contains no data."), "{text}");

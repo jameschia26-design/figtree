@@ -15,7 +15,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn an_empty_company_is_refused_in_the_reference_words() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Item Prices")));
     assert_eq!(shell.window_titles(), vec!["Item Prices".to_string()]);
     assert_eq!(

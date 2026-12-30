@@ -15,7 +15,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn pay_employees_refuses_until_the_wizard_is_finished() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Pay Employees...")));
     assert_eq!(shell.status_message(), PAYROLL_SETUP_REFUSAL);
     // The sentence comes first; OK is what opens the wizard (capture p-326).

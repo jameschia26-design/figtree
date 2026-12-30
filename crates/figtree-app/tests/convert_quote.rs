@@ -3,7 +3,7 @@ use figtree_app::Shell;
 
 #[test]
 fn convert_opens_the_convert_quote_dialog() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_for_test("Quotes");
     // A new document, as the window opens with (capture p-211).
     shell.press_order_toolbar_for_test("New");

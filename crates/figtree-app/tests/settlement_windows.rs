@@ -17,7 +17,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn receipts_asks_which_cash_account_first_when_the_company_keeps_two() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Receipts...")));
     assert_eq!(
         shell.window_titles(),
@@ -30,7 +30,7 @@ fn receipts_asks_which_cash_account_first_when_the_company_keeps_two() {
 
 #[test]
 fn a_receipt_clears_the_fixture_invoice() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Receipts...")));
     shell.choose_cash_account_for_test("1020");
     shell.fill_settlement_for_test("SYN-C1", "RCPT-1", "12/20/26", "1,000.00");
@@ -44,7 +44,7 @@ fn a_receipt_clears_the_fixture_invoice() {
 
 #[test]
 fn a_payment_clears_the_fixture_bill() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Payments...")));
     shell.choose_cash_account_for_test("1020");
     shell.fill_settlement_for_test("SYN-V1", "CHK-1", "12/20/26", "500.00");
@@ -54,7 +54,7 @@ fn a_payment_clears_the_fixture_bill() {
 
 #[test]
 fn payment_save_button_settles_the_bill_once() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Payments...")));
     shell.choose_cash_account_for_test("1020");
     shell.fill_settlement_for_test("SYN-V1", "PAY-BUTTON", "12/20/26", "500.00");
@@ -77,7 +77,7 @@ fn payment_save_button_settles_the_bill_once() {
 
 #[test]
 fn an_unknown_customer_is_refused_in_the_window() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Receipts...")));
     shell.choose_cash_account_for_test("1020");
     shell.fill_settlement_for_test("NOPE", "RCPT-9", "12/20/26", "10.00");

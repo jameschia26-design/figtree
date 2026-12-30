@@ -3,7 +3,7 @@ use figtree_app::Shell;
 
 #[test]
 fn the_window_opens_on_the_checking_account() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_with_menu("Tasks", "Void Checks...");
     assert_eq!(
         shell.window_titles(),

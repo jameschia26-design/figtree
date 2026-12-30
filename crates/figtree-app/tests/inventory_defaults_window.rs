@@ -3,7 +3,7 @@ use figtree_app::Shell;
 
 #[test]
 fn the_window_opens_with_the_captured_defaults_and_saves_them() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_with_menu("Maintain", "Default Information/Inventory Items...");
     assert_eq!(
         shell.window_titles(),

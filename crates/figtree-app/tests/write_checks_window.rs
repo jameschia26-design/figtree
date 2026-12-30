@@ -1,5 +1,4 @@
 //! Write Checks: the window posts one balanced cheque.
-mod common;
 use egui_kittest::{kittest::Queryable, Harness};
 use figtree_app::{MenuItem, Shell};
 use figtree_core::account::{AccountType, Chart};
@@ -21,14 +20,14 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn the_window_opens_from_the_tasks_menu() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Write Checks...")));
     assert_eq!(shell.window_titles(), vec!["Write Checks".to_string()]);
 }
 
 #[test]
 fn a_saved_cheque_moves_cash_out_of_the_bank_account() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Write Checks...")));
     assert_eq!(
         shell.save_check_for_test("1001", "Synthetic Vendor One", "5000", "500.00"),
@@ -44,7 +43,7 @@ fn a_saved_cheque_moves_cash_out_of_the_bank_account() {
 
 #[test]
 fn a_cheque_to_a_missing_expense_account_is_refused() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Write Checks...")));
     assert_eq!(
         shell.save_check_for_test("1002", "Synthetic Vendor One", "", "10.00"),
@@ -54,7 +53,6 @@ fn a_cheque_to_a_missing_expense_account_is_refused() {
 
 #[test]
 fn save_button_refuses_an_invalid_check_and_posts_the_repaired_check_once() {
-    let _cwd = common::cwd_lock();
     let dir = std::env::temp_dir().join(format!("figtree-check-{}", uuid::Uuid::new_v4()));
     std::fs::create_dir(&dir).unwrap();
     let path = dir.join("check.figtree");
@@ -77,8 +75,7 @@ fn save_button_refuses_an_invalid_check_and_posts_the_repaired_check_once() {
     }
 
     let mut shell = Shell::default();
-    shell.close_company_for_test();
-    common::open_company_picker_in_dir(&mut shell, &dir);
+    shell.open_company_picker_in(&dir);
     let mut harness = Harness::builder()
         .with_size(egui::vec2(1200.0, 900.0))
         .build_state(|ctx, shell: &mut Shell| shell.ui(ctx), shell);

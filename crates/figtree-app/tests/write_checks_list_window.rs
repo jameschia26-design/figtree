@@ -15,7 +15,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn a_written_check_appears_on_its_list() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Write Checks...")));
     assert_eq!(
         shell.save_check_for_test("1001", "Synthetic Vendor One", "5000", "500.00"),
@@ -31,7 +31,7 @@ fn a_written_check_appears_on_its_list() {
 
 #[test]
 fn the_journal_button_shows_the_posted_lines() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Write Checks...")));
     assert_eq!(
         shell.save_check_for_test("1001", "Synthetic Vendor One", "5000", "500.00"),
@@ -52,7 +52,7 @@ fn the_journal_button_shows_the_posted_lines() {
 
 #[test]
 fn the_recur_button_asks_how_often_in_the_captured_words() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Write Checks...")));
     shell.press_write_check_recur_for_test();
     assert!(shell

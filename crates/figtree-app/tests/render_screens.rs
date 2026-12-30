@@ -98,7 +98,7 @@ fn render_every_screen() {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../out/screens");
     std::fs::create_dir_all(&root).unwrap();
     for (label, name) in SCREENS {
-        let mut shell = Shell::default();
+        let mut shell = Shell::synthetic();
         if name == "payroll-entry" {
             shell.save_payroll_defaults_for_test();
             let _ = shell.save_employee_for_test("E010", "Synthetic", "Worker", "3,000.00");
@@ -174,7 +174,7 @@ fn render_every_screen() {
             harness.run();
         }
         if name == "reports" {
-            let mut columns = Shell::default();
+            let mut columns = Shell::synthetic();
             columns.open_report_selector(Some("Payroll"));
             columns.request_columns_for_test();
             {
@@ -194,7 +194,7 @@ fn render_every_screen() {
                     .save(root.join("reports-columns.png"))
                     .expect("save png");
             }
-            let mut modify = Shell::default();
+            let mut modify = Shell::synthetic();
             modify.open_report_selector(Some("Payroll"));
             modify.select_report_for_test("Payroll", "Payroll Journal");
             modify.request_columns_for_test();
@@ -224,7 +224,7 @@ fn render_every_screen() {
                 let image = harness.render().expect("render");
                 image.save(root.join("report-fonts.png")).expect("save png");
             }
-            let mut groups = Shell::default();
+            let mut groups = Shell::synthetic();
             groups.open_screen_for_test(label);
             assert!(groups.open_report_category_for_test("Report Groups"));
             {
@@ -238,7 +238,7 @@ fn render_every_screen() {
                     .expect("save png");
             }
             // The Forms tab has its own list and toolbar (capture p-49).
-            let mut forms = Shell::default();
+            let mut forms = Shell::synthetic();
             forms.open_screen_for_test(label);
             forms.show_forms_tab_for_test();
             {
@@ -273,7 +273,6 @@ fn render_startup_screen() {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../out/screens");
     std::fs::create_dir_all(&root).unwrap();
     let mut shell = Shell::default();
-    shell.close_company_for_test();
     let mut harness = egui_kittest::Harness::builder()
         .with_size(egui::vec2(1024.0, 768.0))
         .build_ui(|ui| shell.ui(ui.ctx()));
@@ -288,7 +287,7 @@ fn render_startup_screen() {
 fn render_business_status() {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../out/screens");
     std::fs::create_dir_all(&root).unwrap();
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     let mut harness = egui_kittest::Harness::builder()
         .with_size(egui::vec2(1024.0, 768.0))
         .build_ui(|ui| shell.ui(ui.ctx()));
@@ -315,7 +314,7 @@ fn render_every_navigation_centre() {
         (6, "company"),
     ];
     for (centre, name) in centres {
-        let mut shell = Shell::default();
+        let mut shell = Shell::synthetic();
         shell.centre_for_test(centre);
         let mut harness = egui_kittest::Harness::builder()
             .with_size(egui::vec2(1024.0, 768.0))

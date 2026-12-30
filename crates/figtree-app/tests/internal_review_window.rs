@@ -3,7 +3,7 @@ use figtree_app::Shell;
 
 #[test]
 fn the_review_opens_and_counts_its_checks() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_with_menu("Reports & Forms", "Internal Accounting Review");
     assert_eq!(
         shell.window_titles(),

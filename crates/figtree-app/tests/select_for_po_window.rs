@@ -4,7 +4,7 @@ use figtree_app::Shell;
 
 #[test]
 fn the_filter_window_opens_on_its_captured_defaults() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_with_menu("Tasks", "Select for Purchase Orders...");
     assert_eq!(
         shell.window_titles(),
@@ -17,7 +17,7 @@ fn the_filter_window_opens_on_its_captured_defaults() {
 
 #[test]
 fn an_empty_company_says_no_items_meet_the_filter() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_with_menu("Tasks", "Select for Purchase Orders...");
     assert_eq!(
         shell.po_filter_ok_for_test(),

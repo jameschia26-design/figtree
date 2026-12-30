@@ -15,7 +15,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn a_kept_check_shows_on_the_outstanding_checks_report() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.save_reconciliation_for_test("Check 1001", "12/7/2026", -50_000);
     assert!(shell.open_menu_item(&item("<Standard> Outstanding Checks")));
     let text = shell.report_text_for_test("Outstanding Checks");
@@ -26,7 +26,7 @@ fn a_kept_check_shows_on_the_outstanding_checks_report() {
 
 #[test]
 fn the_other_outstanding_items_report_does_not_print_a_check() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.save_reconciliation_for_test("Check 1001", "12/7/2026", -50_000);
     assert!(shell.open_menu_item(&item("<Standard> Other Outstanding Items")));
     let text = shell.report_text_for_test("Other Outstanding Items");

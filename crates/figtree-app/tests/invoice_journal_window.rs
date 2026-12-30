@@ -15,7 +15,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn the_invoice_journal_shows_the_postings_with_account_names() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Sales/Invoicing...")));
     shell.fill_invoice_for_test("Synthetic Customer One", "12/6/26", "1", "1,000.00");
     shell.set_invoice_number_for_test("INV-9");
@@ -32,7 +32,7 @@ fn the_invoice_journal_shows_the_postings_with_account_names() {
 
 #[test]
 fn a_purchase_journal_previews_the_bill_that_save_posts() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Purchases/Receive Inventory...")));
     shell.fill_invoice_for_test("Synthetic Vendor One", "12/18/26", "4", "125.00");
     shell.set_invoice_account_for_test("5000");
@@ -88,7 +88,7 @@ fn a_purchase_journal_previews_the_bill_that_save_posts() {
 
 #[test]
 fn a_blank_purchase_journal_shows_the_blank_payable_line() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Purchases/Receive Inventory...")));
     let before = shell.general_journal_rows().len();
     shell.press_invoice_journal_for_test();
@@ -112,7 +112,7 @@ fn an_invalid_purchase_draft_clears_the_preview_and_says_why() {
         ("99/99/26", "5000", "is not a valid M/D/YY date"),
         ("12/18/26", "9999", "GL Account ID [9999] does not exist"),
     ] {
-        let mut shell = Shell::default();
+        let mut shell = Shell::synthetic();
         assert!(shell.open_menu_item(&item("Purchases/Receive Inventory...")));
         shell.fill_invoice_for_test("Synthetic Vendor One", "12/18/26", "4", "125.00");
         shell.press_invoice_journal_for_test();
@@ -142,7 +142,7 @@ fn a_purchase_draft_save_refuses_previews_no_postings_and_the_same_reason() {
         ("Synthetic Vendor Nowhere", "12/18/26", "Vendor ID field"),
         ("Synthetic Vendor One", "", "Date field"),
     ] {
-        let mut shell = Shell::default();
+        let mut shell = Shell::synthetic();
         assert!(shell.open_menu_item(&item("Purchases/Receive Inventory...")));
         shell.fill_invoice_for_test("Synthetic Vendor One", "12/18/26", "4", "125.00");
         shell.press_invoice_journal_for_test();
@@ -168,7 +168,7 @@ fn a_purchase_draft_save_refuses_previews_no_postings_and_the_same_reason() {
 
 #[test]
 fn the_note_button_opens_the_note_window_as_captured() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Sales/Invoicing...")));
     shell.press_invoice_note_for_test();
     let text = shell.note_window_text_for_test();
@@ -183,13 +183,13 @@ fn the_note_button_opens_the_note_window_as_captured() {
 
 #[test]
 fn the_event_button_opens_create_event_on_the_right_type() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Sales/Invoicing...")));
     shell.press_invoice_event_for_test();
     let (kind, _date) = shell.event_window_for_test().expect("event window");
     assert_eq!(kind, "Customer/Prospect");
 
-    let mut purchase = Shell::default();
+    let mut purchase = Shell::synthetic();
     assert!(purchase.open_menu_item(&item("Purchases/Receive Inventory...")));
     purchase.press_invoice_event_for_test();
     let (kind, _date) = purchase.event_window_for_test().expect("event window");
@@ -198,12 +198,12 @@ fn the_event_button_opens_create_event_on_the_right_type() {
 
 #[test]
 fn the_note_button_carries_the_window_s_own_tabs() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Sales/Invoicing...")));
     shell.press_invoice_note_for_test();
     assert!(shell.note_window_text_for_test().contains("Customer Note"));
 
-    let mut purchase = Shell::default();
+    let mut purchase = Shell::synthetic();
     assert!(purchase.open_menu_item(&item("Purchases/Receive Inventory...")));
     purchase.press_invoice_note_for_test();
     let text = purchase.note_window_text_for_test();
@@ -213,7 +213,7 @@ fn the_note_button_carries_the_window_s_own_tabs() {
 
 #[test]
 fn a_purchase_recur_with_no_vendor_refuses_in_the_captured_words() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Purchases/Receive Inventory...")));
     shell.press_invoice_recur_for_test();
     let text = shell.notice_text_for_test("Invalid ID");
@@ -230,7 +230,7 @@ fn a_purchase_recur_with_no_vendor_refuses_in_the_captured_words() {
 
 #[test]
 fn a_sales_recur_opens_the_payments_window() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Sales/Invoicing...")));
     shell.press_invoice_recur_for_test();
     assert!(shell
@@ -240,7 +240,7 @@ fn a_sales_recur_opens_the_payments_window() {
 
 #[test]
 fn the_serial_button_refuses_without_a_serialized_line() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Purchases/Receive Inventory...")));
     shell.press_invoice_serial_for_test();
     let text = shell.notice_text_for_test("Figtree Accounting");
@@ -253,7 +253,7 @@ fn the_serial_button_refuses_without_a_serialized_line() {
 
 #[test]
 fn the_row_menu_adds_and_removes_lines() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Sales/Invoicing...")));
     let before = shell.invoice_row_count_for_test();
     shell.press_invoice_row_add_for_test();
@@ -264,7 +264,7 @@ fn the_row_menu_adds_and_removes_lines() {
 
 #[test]
 fn customize_purchase_layout_opens_the_templates_and_saves_its_columns() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Purchases/Receive Inventory...")));
     shell.press_invoice_customize_layout_for_test();
     shell.press_purchase_template_save_for_test();
@@ -286,7 +286,7 @@ fn the_purchase_reports_menu_names_the_captured_reports() {
             "Vendor Transaction History"
         ]
     );
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Purchases/Receive Inventory...")));
     shell.press_invoice_report_for_test("Vendor Ledgers");
     assert!(!shell.report_text_for_test("Vendor Ledgers").is_empty());
@@ -294,7 +294,7 @@ fn the_purchase_reports_menu_names_the_captured_reports() {
 
 #[test]
 fn customize_invoice_layout_saves_the_entry_screen_columns() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Sales/Invoicing...")));
     shell.press_invoice_customize_layout_for_test();
     shell.press_purchase_template_save_for_test();
@@ -316,7 +316,7 @@ fn the_sales_reports_menu_names_the_captured_reports() {
             "Unbilled Job Expense"
         ]
     );
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Sales/Invoicing...")));
     shell.press_invoice_report_for_test("Customer Ledgers");
     assert!(!shell.report_text_for_test("Customer Ledgers").is_empty());
@@ -325,7 +325,7 @@ fn the_sales_reports_menu_names_the_captured_reports() {
 #[test]
 fn print_and_email_refuse_an_unknown_customer_in_the_captured_words() {
     for via_email in [false, true] {
-        let mut shell = Shell::default();
+        let mut shell = Shell::synthetic();
         assert!(shell.open_menu_item(&item("Sales/Invoicing...")));
         shell.press_invoice_print_for_test(via_email);
         let text = shell.notice_text_for_test("Invalid ID");
@@ -342,7 +342,7 @@ fn print_and_email_refuse_an_unknown_customer_in_the_captured_words() {
 
 #[test]
 fn broadcast_refuses_an_invoice_with_no_lines() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Sales/Invoicing...")));
     shell.press_invoice_broadcast_for_test();
     assert_eq!(
@@ -354,7 +354,7 @@ fn broadcast_refuses_an_invoice_with_no_lines() {
 
 #[test]
 fn the_terms_lookup_opens_terms_information() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Sales/Invoicing...")));
     shell.press_terms_lookup_for_test();
     assert_eq!(shell.terms_info_text_for_test(), "|0.00||");
@@ -362,7 +362,7 @@ fn the_terms_lookup_opens_terms_information() {
 
 #[test]
 fn printing_for_a_known_customer_opens_the_invoice_forms() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Sales/Invoicing...")));
     shell.fill_invoice_for_test("Synthetic Customer One", "12/6/26", "1", "1,000.00");
     shell.press_invoice_print_for_test(false);

@@ -1,18 +1,24 @@
-use figtree_app::Shell;
-use std::path::Path;
-use std::sync::{Mutex, MutexGuard};
+//! A folder of its own for one test, removed when the test ends, even badly.
+use std::path::{Path, PathBuf};
 
-static CWD_LOCK: Mutex<()> = Mutex::new(());
+pub struct TempDir(PathBuf);
 
-pub fn cwd_lock() -> MutexGuard<'static, ()> {
-    CWD_LOCK.lock().unwrap_or_else(|error| error.into_inner())
+pub fn temp_dir() -> TempDir {
+    let dir = std::env::temp_dir().join(format!("figtree-test-{}", uuid::Uuid::new_v4()));
+    std::fs::create_dir(&dir).expect("temporary directory");
+    TempDir(dir)
 }
 
-/// Opens the folder picker at a temporary directory without leaving the
-/// process working directory moved for other tests in the binary.
-pub fn open_company_picker_in_dir(shell: &mut Shell, dir: &Path) {
-    let previous = std::env::current_dir().expect("current directory");
-    std::env::set_current_dir(dir).expect("temporary directory");
-    shell.open_company_picker();
-    std::env::set_current_dir(previous).expect("restore directory");
+impl std::ops::Deref for TempDir {
+    type Target = Path;
+
+    fn deref(&self) -> &Path {
+        &self.0
+    }
+}
+
+impl Drop for TempDir {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
 }
