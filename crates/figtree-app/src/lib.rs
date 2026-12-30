@@ -1782,6 +1782,10 @@ impl Shell {
             form.error = Some(message);
             return;
         }
+        if !record.terms_known {
+            form.error = Some(unknown_terms_message(&record.party.name, vendor));
+            return;
+        }
         let chart = self.db.chart().unwrap_or_default();
         if let Some(message) = invoice::unknown_account(&chart, &form.lines) {
             form.error = Some(message);
@@ -1801,6 +1805,9 @@ impl Shell {
                 return;
             }
         };
+        // The grid's lines belong to the document, so they are built before
+        // posting and written in the same transaction for the item reports.
+        let lines = document_lines_for(&self.db, &form.lines, document.document.id, false);
         let result = if vendor {
             self.db
                 .post_vendor_bill(
@@ -1809,6 +1816,7 @@ impl Shell {
                     form.net_for_posting(),
                     &form.tax_breakdown(),
                     false,
+                    &lines,
                 )
                 .map(|_| ())
         } else {
@@ -1818,55 +1826,12 @@ impl Shell {
                     &accounts,
                     form.net_for_posting(),
                     &form.tax_breakdown(),
+                    &lines,
                 )
                 .map(|_| ())
         };
         match result {
             Ok(()) => {
-                // The grid's lines belong to the document, so they are stored
-                // with it for the item reports.
-                let lines: Vec<figtree_store::subledger::DocumentLineRecord> = form
-                    .lines
-                    .iter()
-                    .filter(|line| !line.is_blank())
-                    .enumerate()
-                    .map(|(index, line)| {
-                        let item = line.item.trim().to_string();
-                        // The item's own cost, from the last unit cost the item
-                        // window keeps, so cost of sales is real.
-                        let cost = self
-                            .db
-                            .setting(&format!("item.{item}.last_unit_cost"))
-                            .ok()
-                            .flatten()
-                            .and_then(|text| {
-                                figtree_core::money::Cents::from_str_amount(&text).ok()
-                            })
-                            .map(|unit| {
-                                figtree_core::money::Cents::from_cents(
-                                    unit.cents()
-                                        .saturating_mul(quantity_thousandths(&line.quantity))
-                                        / 1000,
-                                )
-                            })
-                            .unwrap_or(figtree_core::money::Cents::ZERO);
-                        figtree_store::subledger::DocumentLineRecord {
-                            document_id: document.document.id,
-                            line_no: index as i64 + 1,
-                            item,
-                            description: line.description.trim().to_string(),
-                            quantity: line.quantity.trim().to_string(),
-                            unit_price: line.unit_price.trim().to_string(),
-                            amount: line.amount(),
-                            cost,
-                            account: line.third.trim().to_string(),
-                        }
-                    })
-                    .collect();
-                if let Err(error) = self.db.save_document_lines(document.document.id, &lines) {
-                    form.error = Some(error.to_string());
-                    return;
-                }
                 self.status.message = format!(
                     "Posted {} {} for {}",
                     form.kind.caption(),
@@ -2192,6 +2157,14 @@ impl Shell {
         for window in &mut self.windows {
             if let Body::Settlement(form) = &mut window.body {
                 form.check_number = number.to_string();
+            }
+        }
+    }
+
+    pub fn set_settlement_memo_for_test(&mut self, memo: &str) {
+        for window in &mut self.windows {
+            if let Body::Settlement(form) = &mut window.body {
+                form.memo = memo.to_string();
             }
         }
     }
@@ -3104,7 +3077,10 @@ impl Shell {
                             .and_then(|mut file| {
                                 std::io::Write::write_all(&mut file, csv.as_bytes())
                             }) {
-                            Ok(()) => format!("Exported to {}", path.display()),
+                            Ok(()) => {
+                                let note = import_export::export_note(&template);
+                                format!("Exported to {}{note}", path.display())
+                            }
                             Err(error) => format!("The file could not be written: {error}"),
                         }
                     }
@@ -6213,81 +6189,52 @@ impl Shell {
                 self.customer_matching(&wanted)
             };
             if let Some(record) = record {
-                let chart = self.db.chart().unwrap_or_default();
-                let outcome = match credit_memo::unknown_account(&chart, &form.lines) {
-                    Some(message) => Err(message),
-                    None => match credit_memo::accounts(&chart) {
-                        Err(message) => Err(message),
-                        Ok(accounts) => form
-                            .to_document(record.party.id, &record.party.terms)
-                            .and_then(|document| {
-                                let posted = if form.vendor {
-                                    self.db.post_vendor_credit_memo(
-                                        &document,
-                                        &accounts,
-                                        form.net_for_posting(),
-                                        &form.tax_breakdown(),
-                                    )
-                                } else {
-                                    self.db.post_credit_memo(
-                                        &document,
-                                        &accounts,
-                                        form.net_for_posting(),
-                                        &form.tax_breakdown(),
-                                    )
-                                };
-                                posted.map(|_| document).map_err(|error| error.to_string())
-                            }),
-                    },
-                };
-                match outcome {
-                    Ok(document) => {
-                        // A credit memo's lines take away from what was sold, so
-                        // they are kept with their signs reversed.
-                        let lines: Vec<figtree_store::subledger::DocumentLineRecord> = form
-                            .lines
-                            .iter()
-                            .filter(|line| !line.is_blank())
-                            .enumerate()
-                            .map(|(index, line)| {
-                                let item = line.item.trim().to_string();
-                                let cost = self
-                                    .db
-                                    .setting(&format!("item.{item}.last_unit_cost"))
-                                    .ok()
-                                    .flatten()
-                                    .and_then(|text| {
-                                        figtree_core::money::Cents::from_str_amount(&text).ok()
-                                    })
-                                    .map(|unit| {
-                                        figtree_core::money::Cents::from_cents(
-                                            unit.cents().saturating_mul(quantity_thousandths(
-                                                &line.quantity,
-                                            )) / 1000,
+                if !record.terms_known {
+                    form.error = Some(unknown_terms_message(&record.party.name, form.vendor));
+                } else {
+                    let chart = self.db.chart().unwrap_or_default();
+                    let outcome = match credit_memo::unknown_account(&chart, &form.lines) {
+                        Some(message) => Err(message),
+                        None => match credit_memo::accounts(&chart) {
+                            Err(message) => Err(message),
+                            Ok(accounts) => form
+                                .to_document(record.party.id, &record.party.terms)
+                                .and_then(|document| {
+                                    // A credit memo's lines take away from what
+                                    // was sold, so they are kept with their
+                                    // signs reversed, written in the posting's
+                                    // own transaction.
+                                    let lines = document_lines_for(
+                                        &self.db,
+                                        &form.lines,
+                                        document.document.id,
+                                        true,
+                                    );
+                                    let posted = if form.vendor {
+                                        self.db.post_vendor_credit_memo(
+                                            &document,
+                                            &accounts,
+                                            form.net_for_posting(),
+                                            &form.tax_breakdown(),
+                                            &lines,
                                         )
-                                    })
-                                    .unwrap_or(figtree_core::money::Cents::ZERO);
-                                figtree_store::subledger::DocumentLineRecord {
-                                    document_id: document.document.id,
-                                    line_no: index as i64 + 1,
-                                    item,
-                                    description: line.description.trim().to_string(),
-                                    quantity: line.quantity.trim().to_string(),
-                                    unit_price: line.unit_price.trim().to_string(),
-                                    amount: figtree_core::money::Cents::from_cents(
-                                        -line.amount().cents(),
-                                    ),
-                                    cost: figtree_core::money::Cents::from_cents(-cost.cents()),
-                                    account: line.third.trim().to_string(),
-                                }
-                            })
-                            .collect();
-                        match self.db.save_document_lines(document.document.id, &lines) {
-                            Ok(()) => form.error = None,
-                            Err(message) => form.error = Some(message.to_string()),
-                        }
+                                    } else {
+                                        self.db.post_credit_memo(
+                                            &document,
+                                            &accounts,
+                                            form.net_for_posting(),
+                                            &form.tax_breakdown(),
+                                            &lines,
+                                        )
+                                    };
+                                    posted.map(|_| document).map_err(|error| error.to_string())
+                                }),
+                        },
+                    };
+                    match outcome {
+                        Ok(_) => form.error = None,
+                        Err(message) => form.error = Some(message),
                     }
-                    Err(message) => form.error = Some(message),
                 }
             }
         }
@@ -7047,6 +6994,18 @@ impl Shell {
             }
             accounts.bank = cash.clone();
         }
+        let details = figtree_store::subledger::PaymentDetails {
+            kind: if kind == settlement::Kind::Payment {
+                "payment"
+            } else {
+                "receipt"
+            }
+            .to_string(),
+            number: check_number,
+            period: i64::from(date.month),
+            cash_account: cash,
+            memo,
+        };
         match self.db.post_settlement(
             kind.settlement(),
             party_id,
@@ -7054,22 +7013,9 @@ impl Shell {
             &reference,
             amount,
             &accounts,
+            &details,
         ) {
             Ok(_) => {
-                let _ = self.db.annotate_payment(
-                    party_id,
-                    &format!("{:04}-{:02}-{:02}", date.year, date.month, date.day),
-                    amount,
-                    if kind == settlement::Kind::Payment {
-                        "payment"
-                    } else {
-                        "receipt"
-                    },
-                    &check_number,
-                    i64::from(date.month),
-                    &cash,
-                    &memo,
-                );
                 self.status.message = "Posted".to_string();
                 if let Body::Settlement(form) = &mut self.windows[index].body {
                     form.error = None;
@@ -7852,6 +7798,7 @@ impl Shell {
         };
         let id = record.party.id;
         let mut form = customer::CustomerForm {
+            record_id: Some(id),
             vendor,
             id: record.party.name.chars().take(8).collect(),
             name: record.party.name.clone(),
@@ -7862,6 +7809,16 @@ impl Shell {
         form.set_field("Bill to contact:", record.party.name.clone());
         form.fields
             .extend(self.db.party_fields(id).unwrap_or_default());
+        // A party whose terms are known carries them into the form; one whose
+        // terms came from an unreadable backup leaves them blank, so merely
+        // reopening and saving does not confirm a value nobody typed.
+        if record.terms_known {
+            let terms = &record.party.terms;
+            let values = [terms.net_days, terms.discount_days, terms.discount_percent];
+            for (field, value) in customer::TERMS_FIELDS.into_iter().zip(values) {
+                form.set_field(field, value.to_string());
+            }
+        }
         if self.windows.iter().any(|w| w.title == title && w.open) {
             return;
         }
@@ -7881,45 +7838,224 @@ impl Shell {
         })
     }
 
+    /// Adds a customer or vendor record with the given terms state, as a
+    /// restore would leave it, for tests. The ID field is the party's name.
+    pub fn add_party_for_test(
+        &mut self,
+        name: &str,
+        vendor: bool,
+        terms_known: bool,
+        net_days: i64,
+        discount_days: i64,
+        discount_percent: i64,
+    ) {
+        let kind = if vendor {
+            figtree_store::subledger::PartyKind::Vendor
+        } else {
+            figtree_store::subledger::PartyKind::Customer
+        };
+        let party = figtree_core::arap::Party::new(
+            name,
+            figtree_core::arap::Terms::with_discount(discount_days, discount_percent, net_days),
+        );
+        let id = party.id;
+        let _ = self.db.save_party(&figtree_store::subledger::PartyRecord {
+            party,
+            kind,
+            inactive: false,
+            terms_known,
+        });
+        let label = if vendor { "Vendor ID" } else { "Customer ID" };
+        let mut fields = std::collections::BTreeMap::new();
+        fields.insert(label.to_string(), name.to_string());
+        let _ = self.db.save_party_fields(id, &fields);
+    }
+
+    /// Opens the maintain window for the named customer or vendor, for tests.
+    pub fn open_party_form_by_name_for_test(&mut self, name: &str, vendor: bool) -> bool {
+        let parties: Vec<figtree_store::subledger::PartyRecord> = self
+            .db
+            .parties()
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|p| (p.kind == figtree_store::subledger::PartyKind::Vendor) == vendor)
+            .collect();
+        let Some(index) = parties.iter().position(|record| record.party.name == name) else {
+            return false;
+        };
+        self.open_party_form(vendor, index);
+        true
+    }
+
+    /// Types one field into the open customer/vendor window, for tests.
+    pub fn set_party_form_field_for_test(&mut self, label: &str, value: &str) {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
+            if let Body::Customer(form) = &mut window.body {
+                form.set_field(label, value);
+            }
+        }
+    }
+
+    /// Activates Save in the open customer/vendor window and returns its error
+    /// or the status it produced, for tests.
+    pub fn save_party_form_for_test(&mut self) -> String {
+        let Some(index) = self
+            .windows
+            .iter()
+            .position(|window| window.open && matches!(&window.body, Body::Customer(_)))
+        else {
+            return "no customer window".to_string();
+        };
+        if let Body::Customer(form) = &mut self.windows[index].body {
+            form.save_requested = true;
+        }
+        self.dispatch_requests();
+        let error = match self.windows.get(index).map(|window| &window.body) {
+            Some(Body::Customer(form)) => form.error.clone(),
+            _ => None,
+        };
+        error.unwrap_or_else(|| self.status.message.clone())
+    }
+
+    /// Every stored party with this name, for tests.
+    pub fn parties_named_for_test(&self, name: &str) -> Vec<figtree_store::subledger::PartyRecord> {
+        let mut parties = self.db.parties().expect("parties");
+        parties.retain(|record| record.party.name == name);
+        parties
+    }
+
+    /// The stored document with this number, for tests.
+    pub fn document_for_test(
+        &self,
+        number: &str,
+    ) -> Option<figtree_store::subledger::DocumentRecord> {
+        let documents = self.db.documents().expect("documents");
+        documents.into_iter().find(|record| record.number == number)
+    }
+
+    /// One document's stored item lines, for tests.
+    pub fn document_lines_for_test(
+        &self,
+        id: uuid::Uuid,
+    ) -> Vec<figtree_store::subledger::DocumentLineRecord> {
+        let mut lines = self.db.document_lines().expect("lines");
+        lines.retain(|line| line.document_id == id);
+        lines
+    }
+
+    /// Every stored payment, receipt and written check, for tests.
+    pub fn payments_for_test(&self) -> Vec<figtree_store::subledger::PaymentRecord> {
+        self.db.payments().expect("payments")
+    }
+
+    /// How many documents, journals, item lines, audit rows and change rows the
+    /// company holds, so a test can prove a refusal wrote nothing.
+    pub fn record_counts_for_test(&self) -> [i64; 5] {
+        [
+            self.db.documents().expect("documents").len() as i64,
+            self.db.journals().expect("journals").len() as i64,
+            self.db.document_lines().expect("lines").len() as i64,
+            self.db.audit_count().expect("audit"),
+            self.db.change_count().expect("changes"),
+        ]
+    }
+
+    /// The open invoice or bill as it is typed, for tests.
+    pub fn invoice_draft_for_test(&self) -> Option<invoice::InvoiceForm> {
+        self.windows
+            .iter()
+            .filter(|window| window.open)
+            .find_map(|window| match &window.body {
+                Body::Invoice(form) => Some((**form).clone()),
+                _ => None,
+            })
+    }
+
     /// Saves the customer window's form. A refusal keeps the window open with
     /// the reference's message instead of discarding what was typed.
     fn save_customer(&mut self, index: usize) {
-        let Body::Customer(form) = &mut self.windows[index].body else {
+        let Body::Customer(open) = &mut self.windows[index].body else {
             return;
         };
-        form.save_requested = false;
-        match form.validate() {
+        open.save_requested = false;
+        let form = open.clone();
+        let outcome = form.validate().and_then(|()| self.store_party_form(&form));
+        let Body::Customer(open) = &mut self.windows[index].body else {
+            return;
+        };
+        match outcome {
             Ok(()) => {
-                let record = figtree_store::subledger::PartyRecord {
-                    party: form.to_party(),
-                    kind: if form.vendor {
-                        figtree_store::subledger::PartyKind::Vendor
-                    } else {
-                        figtree_store::subledger::PartyKind::Customer
-                    },
-                    inactive: form.inactive,
-                    terms_known: true,
-                };
-                let party_id = record.party.id;
-                let fields = form.fields.clone();
-                match self
-                    .db
-                    .save_party(&record)
-                    .and_then(|()| self.db.save_party_fields(party_id, &fields))
-                {
-                    Ok(()) => {
-                        self.status.message = format!("Saved customer {}", form.id.trim());
-                        form.error = None;
-                        form.close_requested = true;
-                    }
-                    Err(e) => form.error = Some(e.to_string()),
-                }
+                self.status.message = format!("Saved customer {}", form.id.trim());
+                open.error = None;
+                open.close_requested = true;
             }
-            Err(message) => form.error = Some(message),
+            Err(message) => open.error = Some(message),
         }
-        if std::mem::take(&mut form.close_requested) {
+        if std::mem::take(&mut open.close_requested) {
             self.windows[index].open = false;
         }
+    }
+
+    /// Writes a maintain window onto the record it was opened from, or onto the
+    /// one its ID names; only an ID the company does not hold makes a new one.
+    /// Terms left blank keep the stored terms and whether they are known.
+    fn store_party_form(&mut self, form: &customer::CustomerForm) -> Result<(), String> {
+        use figtree_store::subledger::{PartyKind, PartyRecord};
+        let (kind, id_label) = if form.vendor {
+            (PartyKind::Vendor, "Vendor ID")
+        } else {
+            (PartyKind::Customer, "Customer ID")
+        };
+        let typed_terms = form.typed_terms()?;
+        let existing = match form.record_id {
+            Some(id) => Some(self.db.party(id).map_err(|error| error.to_string())?),
+            None => {
+                let (id, name) = (form.id.trim(), form.name.trim());
+                let parties = self.db.parties().map_err(|error| error.to_string())?;
+                parties.into_iter().find(|record| {
+                    // A name only identifies a record that carries no ID of its
+                    // own, so two parties sharing a name stay two parties.
+                    let code = self.party_code(record, form.vendor);
+                    record.kind == kind
+                        && (code == id || (code == name && record.party.name == name))
+                })
+            }
+        };
+        let mut fields = match &existing {
+            Some(record) => self
+                .db
+                .party_fields(record.party.id)
+                .map_err(|error| error.to_string())?,
+            None => [(id_label.to_string(), form.id.trim().to_string())].into(),
+        };
+        fields.extend(form.fields.clone());
+        // The terms live on the party row, not beside it.
+        for field in customer::TERMS_FIELDS {
+            fields.remove(field);
+        }
+        let typed = form.to_party();
+        let record = match existing {
+            Some(mut record) => {
+                record.party.name = typed.name;
+                record.party.credit_limit = typed.credit_limit.or(record.party.credit_limit);
+                record.inactive = form.inactive;
+                if let Some(terms) = typed_terms {
+                    record.party.terms = terms;
+                    record.terms_known = true;
+                }
+                record
+            }
+            None => PartyRecord {
+                party: typed,
+                kind,
+                inactive: form.inactive,
+                terms_known: true,
+            },
+        };
+        self.db
+            .save_party(&record)
+            .and_then(|()| self.db.save_party_fields(record.party.id, &fields))
+            .map_err(|error| error.to_string())
     }
 
     /// The startup screen the shell shows with no company open: its own four
@@ -14825,6 +14961,7 @@ fn demo_company() -> figtree_store::CompanyDb {
             by_jurisdiction: Vec::new(),
             total: Cents::ZERO,
         },
+        &[],
     )
     .expect("invoice");
     //  The fixture bill the captures show: B-1 for 500.00 to Cost of Sales.
@@ -14856,6 +14993,7 @@ fn demo_company() -> figtree_store::CompanyDb {
             total: Cents::ZERO,
         },
         false,
+        &[],
     )
     .expect("bill");
     for (code, name, wage) in [
@@ -14877,6 +15015,59 @@ fn demo_company() -> figtree_store::CompanyDb {
         .expect("employee");
     }
     db
+}
+
+/// What a bill or invoice says when its party's terms came from a backup this
+/// build has not read: the operator must enter and save them on the record
+/// first, so no due date is invented.
+fn unknown_terms_message(name: &str, vendor: bool) -> String {
+    format!(
+        "The payment terms for {name} are not known. Enter and save the terms on the {} record before posting.",
+        if vendor { "vendor" } else { "customer" }
+    )
+}
+
+/// The nonblank grid lines of an invoice, bill or credit memo, with the item's
+/// last unit cost and, for a credit, the negative amount and cost signs.
+fn document_lines_for(
+    db: &figtree_store::CompanyDb,
+    lines: &[invoice::Line],
+    document_id: uuid::Uuid,
+    credit: bool,
+) -> Vec<figtree_store::subledger::DocumentLineRecord> {
+    let sign = if credit { -1 } else { 1 };
+    lines
+        .iter()
+        .filter(|line| !line.is_blank())
+        .enumerate()
+        .map(|(index, line)| {
+            let item = line.item.trim().to_string();
+            let cost = db
+                .setting(&format!("item.{item}.last_unit_cost"))
+                .ok()
+                .flatten()
+                .and_then(|text| figtree_core::money::Cents::from_str_amount(&text).ok())
+                .map(|unit| {
+                    figtree_core::money::Cents::from_cents(
+                        unit.cents()
+                            .saturating_mul(quantity_thousandths(&line.quantity))
+                            / 1000,
+                    )
+                })
+                .unwrap_or(figtree_core::money::Cents::ZERO);
+            figtree_store::subledger::DocumentLineRecord {
+                document_id,
+                line_no: index as i64 + 1,
+                item,
+                description: line.description.trim().to_string(),
+                quantity: line.quantity.trim().to_string(),
+                unit_price: line.unit_price.trim().to_string(),
+                amount: figtree_core::money::Cents::from_cents(sign * line.amount().cents()),
+                cost: figtree_core::money::Cents::from_cents(sign * cost.cents()),
+                account: line.third.trim().to_string(),
+            }
+        })
+        .collect()
 }
 
 /// Returns the label the user clicked, if any.
@@ -16461,6 +16652,57 @@ mod report_date_tests {
         assert_eq!(days_in_month(2000, 2), 29);
         assert_eq!(days_in_month(1900, 2), 28);
         assert_eq!(days_in_month(2026, 12), 31);
+    }
+}
+
+#[cfg(test)]
+mod party_form_tests {
+    use super::*;
+
+    #[test]
+    fn a_new_form_updates_the_id_it_names_and_never_a_mere_namesake() {
+        for (vendor, id_label) in [(false, "Customer ID"), (true, "Vendor ID")] {
+            let mut shell = Shell::default();
+            let save = |shell: &mut Shell, id: &str, name: &str, net_days: &str| {
+                let mut form = customer::CustomerForm {
+                    vendor,
+                    id: id.into(),
+                    name: name.into(),
+                    ..customer::CustomerForm::empty()
+                };
+                form.set_field("Net days:", net_days);
+                shell.store_party_form(&form).expect("saved");
+            };
+            save(&mut shell, "NEW-1", "Same Name", "15");
+            save(&mut shell, "NEW-2", "Same Name", "20");
+            assert_eq!(shell.parties_named_for_test("Same Name").len(), 2);
+
+            // The same ID is the same record, whose untyped terms stay put.
+            save(&mut shell, "NEW-1", "Renamed", "");
+            assert_eq!(shell.parties_named_for_test("Same Name").len(), 1);
+            let renamed = shell.parties_named_for_test("Renamed");
+            assert_eq!(renamed.len(), 1);
+            assert_eq!(renamed[0].party.terms.net_days, 15);
+            let fields = shell.db.party_fields(renamed[0].party.id).expect("fields");
+            assert_eq!(fields.get(id_label).map(String::as_str), Some("NEW-1"));
+
+            // A record with no ID of its own is still found by its name.
+            let restored = figtree_store::PartyRecord {
+                party: figtree_core::arap::Party::new(
+                    "Restored",
+                    figtree_core::arap::Terms::net(0),
+                ),
+                kind: renamed[0].kind,
+                inactive: false,
+                terms_known: false,
+            };
+            shell.db.save_party(&restored).expect("restored");
+            save(&mut shell, "RESTORED", "Restored", "45");
+            let found = shell.parties_named_for_test("Restored");
+            assert_eq!(found.len(), 1);
+            assert_eq!(found[0].party.id, restored.party.id);
+            assert!(found[0].terms_known);
+        }
     }
 }
 

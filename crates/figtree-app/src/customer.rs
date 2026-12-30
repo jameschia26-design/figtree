@@ -174,10 +174,16 @@ pub const ADDRESS_COLUMNS: [&str; 8] = [
 /// The History tab's period grid, newest first (capture p-151).
 pub const HISTORY_COLUMNS: [&str; 3] = ["Period", "Sales", "Receipts"];
 
+/// The field keys the Terms and Credit block edits: net days, discount days,
+/// discount percent.
+pub const TERMS_FIELDS: [&str; 3] = ["Net days:", "Discount days:", "Discount percent:"];
+
 /// The customer being edited. Text is kept as typed so nothing is lost while a
 /// figure is still being entered.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct CustomerForm {
+    /// The stored record this window edits; none while a new one is typed.
+    pub record_id: Option<uuid::Uuid>,
     /// The Addresses tab offers eleven numbered rows (capture p-639).
     pub address_rows: usize,
     /// Form Options on Sales Info: paper form first (capture p-641).
@@ -222,6 +228,7 @@ impl CustomerForm {
         if self.name.trim().is_empty() {
             self.err("You must enter a Customer Name.")?;
         }
+        self.typed_terms()?;
         Ok(())
     }
 
@@ -255,14 +262,43 @@ impl CustomerForm {
         self.fields.insert(label.to_string(), value.into());
     }
 
-    /// Net terms, defaulting to 30 days as the reference's default terms do.
-    pub fn terms_days(&self) -> i64 {
-        self.field("Net days:").trim().parse().unwrap_or(30)
+    /// The terms in the Terms and Credit block, or none when it is blank. A
+    /// typed zero is an answer; a blank never is.
+    pub fn typed_terms(&self) -> Result<Option<Terms>, String> {
+        let texts = TERMS_FIELDS.map(|label| self.field(label).trim().trim_end_matches('%').trim());
+        if texts.iter().all(|text| text.is_empty()) {
+            return Ok(None);
+        }
+        let number = |index: usize, max: i64| {
+            texts[index]
+                .parse::<i64>()
+                .ok()
+                .filter(|value| (0..=max).contains(value))
+                .ok_or_else(|| {
+                    let label = TERMS_FIELDS[index].trim_end_matches(':');
+                    format!("{label} must be a whole number from 0 to {max}.")
+                })
+        };
+        let discount = |index: usize, max: i64| {
+            if texts[index].is_empty() {
+                Ok(0)
+            } else {
+                number(index, max)
+            }
+        };
+        let net_days = number(0, 9999)?;
+        Ok(Some(Terms::with_discount(
+            discount(1, 9999)?,
+            discount(2, 100)?,
+            net_days,
+        )))
     }
 
-    /// The record our store keeps for this customer.
+    /// The record our store keeps for this customer. Blank terms on a new
+    /// record are the reference's default, net 30.
     pub fn to_party(&self) -> Party {
-        let mut party = Party::new(self.name.trim(), Terms::net(self.terms_days()));
+        let terms = self.typed_terms().ok().flatten().unwrap_or(Terms::net(30));
+        let mut party = Party::new(self.name.trim(), terms);
         if let Ok(limit) = Cents::from_str_amount(self.field("Credit limit:")) {
             party.credit_limit = Some(limit);
         }
@@ -286,6 +322,42 @@ fn labeled_field(ui: &mut egui::Ui, form: &mut CustomerForm, label: &str, width:
             ui.label(label);
         });
     });
+}
+
+/// The three editable terms lines of the Terms and Credit block. A stored
+/// record whose terms are unknown shows them blank, with no default hinted.
+fn draw_terms(ui: &mut egui::Ui, form: &mut CustomerForm) {
+    let lines = if form.vendor {
+        [
+            ("Net due in", "days"),
+            ("Discount in", "days"),
+            ("Discount Percent:", "%"),
+        ]
+    } else {
+        [
+            ("Net due in", "days"),
+            ("Discount:", "days"),
+            ("Discount percent:", "%"),
+        ]
+    };
+    let hints = if form.record_id.is_none() {
+        ["30", "0", "0"]
+    } else {
+        [""; 3]
+    };
+    for ((field, hint), (before, after)) in TERMS_FIELDS.into_iter().zip(hints).zip(lines) {
+        ui.horizontal(|ui| {
+            let label = ui.label(before);
+            let mut value = form.field(field).to_string();
+            let edit = egui::TextEdit::singleline(&mut value)
+                .desired_width(40.0)
+                .hint_text(hint);
+            if ui.add(edit).labelled_by(label.id).changed() {
+                form.set_field(field, value);
+            }
+            ui.label(after);
+        });
+    }
 }
 
 /// The vendor form's Address Defaults box (capture p-157).
@@ -695,9 +767,7 @@ pub fn draw_customer(ui: &mut egui::Ui, form: &mut CustomerForm) {
         egui::Frame::group(ui.style()).show(ui, |ui| {
             ui.label("Terms and Credit");
             ui.label("Use default terms");
-            ui.label("Net due in 30 days");
-            ui.label("Discount in 0 days");
-            ui.label("Discount Percent: 0.00 %");
+            draw_terms(ui, form);
             ui.label("Credit Limit: $5,000.00");
         });
     }
@@ -809,10 +879,8 @@ pub fn draw_customer(ui: &mut egui::Ui, form: &mut CustomerForm) {
         }
         if !form.vendor && form.tab == 5 {
             ui.separator();
+            draw_terms(ui, form);
             for line in [
-                "Net due in 30 days",
-                "Discount: 0 days",
-                "Discount percent: 0.00%",
                 "Credit limit: $2,500.00",
                 "Credit status: Notify over limit",
             ] {
@@ -900,6 +968,47 @@ mod tests {
         let party = form.to_party();
         assert_eq!(party.name, "Synthetic Buyer");
         assert_eq!(party.terms.net_days, 30);
+    }
+
+    #[test]
+    fn terms_are_typed_not_guessed() {
+        let mut form = CustomerForm::empty();
+        assert_eq!(form.typed_terms(), Ok(None));
+        form.set_field("Net days:", "0");
+        assert_eq!(form.typed_terms(), Ok(Some(Terms::net(0))));
+        form.set_field("Discount days:", "10");
+        form.set_field("Discount percent:", "2%");
+        form.set_field("Net days:", "45");
+        assert_eq!(
+            form.typed_terms(),
+            Ok(Some(Terms::with_discount(10, 2, 45)))
+        );
+        for bad in ["", "soon", "-1", "1.5"] {
+            form.set_field("Net days:", bad);
+            assert!(form.typed_terms().is_err(), "{bad:?} was accepted");
+        }
+    }
+
+    #[test]
+    fn the_terms_block_can_be_typed_into_for_customers_and_vendors() {
+        use egui_kittest::{kittest::Queryable, Harness};
+        for (vendor, tab) in [(false, 5), (true, 3)] {
+            let form = CustomerForm {
+                vendor,
+                tab,
+                record_id: Some(uuid::Uuid::new_v4()),
+                ..CustomerForm::empty()
+            };
+            let mut harness = Harness::builder()
+                .with_size(egui::vec2(900.0, 900.0))
+                .build_ui_state(|ui, form: &mut CustomerForm| draw_customer(ui, form), form);
+            harness.run();
+            harness.get_by_label("Net due in").focus();
+            harness.run();
+            harness.get_by_label("Net due in").type_text("45");
+            harness.run();
+            assert_eq!(harness.state().field("Net days:"), "45");
+        }
     }
 
     #[test]

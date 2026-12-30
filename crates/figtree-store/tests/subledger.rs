@@ -472,7 +472,7 @@ fn posting_an_invoice_writes_the_document_and_the_journal_together() {
         total: Cents::from_cents(700),
     };
     let journal = db
-        .post_sales_invoice(&record, &accounts, Cents::from_cents(100_000), &tax)
+        .post_sales_invoice(&record, &accounts, Cents::from_cents(100_000), &tax, &[])
         .unwrap();
 
     // 2026-08-15 with an April fiscal start is period 5 of 2026.
@@ -539,7 +539,7 @@ fn a_failed_posting_writes_nothing() {
         total: Cents::ZERO,
     };
     assert!(db
-        .post_sales_invoice(&record, &accounts, Cents::ZERO, &tax)
+        .post_sales_invoice(&record, &accounts, Cents::ZERO, &tax, &[])
         .is_err());
     assert!(db.documents().unwrap().is_empty());
     assert!(db.journals().unwrap().is_empty());

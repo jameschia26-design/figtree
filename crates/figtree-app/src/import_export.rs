@@ -99,7 +99,23 @@ impl ImportExport {
     }
 }
 
+/// What an export must add for the operator: a party list carries no terms.
+pub fn export_note(template: &str) -> &'static str {
+    match template {
+        "Customer List" | "Vendor List" => {
+            ". This list holds IDs and names only; it is not a backup of payment terms. \
+             Importing it into this company keeps the stored terms; a new record gets Net 30."
+        }
+        _ => "",
+    }
+}
+
 /// Writes the template's rows as comma-separated text, header first.
+///
+/// The party lists are two columns, ID and name, and are deliberately not a
+/// full terms backup: re-importing the same file into the same company keeps
+/// each matched party's stored terms, while a new row takes the normal new-row
+/// default. Export the company through the exchange document for terms.
 pub fn export_csv(
     db: &figtree_store::CompanyDb,
     module: &str,
@@ -170,22 +186,56 @@ pub fn import_csv(
                 let [id, name] = fields.as_slice() else {
                     return Err(format!("Line {line_number}: expected two columns."));
                 };
-                let party = figtree_core::arap::Party {
-                    id: uuid::Uuid::parse_str(id).unwrap_or_else(|_| uuid::Uuid::new_v4()),
-                    ..figtree_core::arap::Party::new(name, figtree_core::arap::Terms::net(30))
-                };
                 let kind = if module == "Accounts Payable" {
                     figtree_store::PartyKind::Vendor
                 } else {
                     figtree_store::PartyKind::Customer
                 };
-                db.save_party(&figtree_store::PartyRecord {
-                    party,
-                    kind,
-                    inactive: false,
-                    terms_known: true,
-                })
-                .map_err(|error| error.to_string())?;
+                let parsed_id = uuid::Uuid::parse_str(id).ok();
+                let existing = match parsed_id {
+                    Some(party_id) => match db.party(party_id) {
+                        Ok(record) => Some(record),
+                        Err(figtree_store::StoreError::NoParty(_)) => None,
+                        Err(error) => return Err(error.to_string()),
+                    },
+                    None => None,
+                };
+                let record = match existing {
+                    Some(existing) => {
+                        if existing.kind != kind {
+                            let name_of = |kind: figtree_store::PartyKind| match kind {
+                                figtree_store::PartyKind::Vendor => "vendor",
+                                figtree_store::PartyKind::Customer => "customer",
+                            };
+                            return Err(format!(
+                                "Line {line_number}: {id} is a {} record, not a {}.",
+                                name_of(existing.kind),
+                                name_of(kind)
+                            ));
+                        }
+                        // A party-list CSV carries only the name. The terms,
+                        // flag, state and unrepresented fields stay as stored.
+                        let mut record = existing;
+                        record.party.name = name.to_string();
+                        record
+                    }
+                    None => {
+                        let party = figtree_core::arap::Party {
+                            id: parsed_id.unwrap_or_else(uuid::Uuid::new_v4),
+                            ..figtree_core::arap::Party::new(
+                                name,
+                                figtree_core::arap::Terms::net(30),
+                            )
+                        };
+                        figtree_store::PartyRecord {
+                            party,
+                            kind,
+                            inactive: false,
+                            terms_known: true,
+                        }
+                    }
+                };
+                db.save_party(&record).map_err(|error| error.to_string())?;
                 imported += 1;
             }
             _ => return Err(format!("{template} cannot be imported yet.")),
@@ -327,6 +377,66 @@ mod tests {
         let before = source.parties().expect("parties").len();
         assert_eq!(count, before);
         assert_eq!(target.parties().expect("parties").len(), before);
+    }
+
+    #[test]
+    fn a_party_list_changes_only_the_name_of_a_record_the_company_holds() {
+        use figtree_core::arap::{Party, Terms};
+        use figtree_store::{PartyKind, PartyRecord};
+        for (module, template, kind, other) in [
+            (
+                "Accounts Receivable",
+                "Customer List",
+                PartyKind::Customer,
+                PartyKind::Vendor,
+            ),
+            (
+                "Accounts Payable",
+                "Vendor List",
+                PartyKind::Vendor,
+                PartyKind::Customer,
+            ),
+        ] {
+            let mut db = company();
+            let mut unknown = PartyRecord {
+                party: Party::new("Restored", Terms::net(0)),
+                kind,
+                inactive: true,
+                terms_known: false,
+            };
+            let mut known = PartyRecord {
+                party: Party::new("Discounted", Terms::with_discount(10, 2, 45)),
+                kind,
+                inactive: false,
+                terms_known: true,
+            };
+            known.party.credit_limit = Some(figtree_core::money::Cents::from_cents(500_000));
+            db.save_party(&unknown).expect("unknown");
+            db.save_party(&known).expect("known");
+            let new_id = uuid::Uuid::new_v4();
+            let text = format!(
+                "Customer ID,Name\n{},Restored Two\n{},Discounted Two\n{new_id},Brand New\n",
+                unknown.party.id, known.party.id
+            );
+            assert_eq!(import_csv(&mut db, module, template, &text), Ok(3));
+            unknown.party.name = "Restored Two".into();
+            known.party.name = "Discounted Two".into();
+            assert_eq!(db.party(unknown.party.id).expect("unknown"), unknown);
+            assert_eq!(db.party(known.party.id).expect("known"), known);
+            let new = db.party(new_id).expect("new");
+            assert_eq!(new.party.terms, Terms::net(30));
+            assert!(new.terms_known && !new.inactive);
+
+            // An ID that belongs to the other kind is refused, not converted.
+            let mut stranger = known.clone();
+            stranger.party.id = uuid::Uuid::new_v4();
+            stranger.kind = other;
+            db.save_party(&stranger).expect("stranger");
+            let text = format!("Customer ID,Name\n\n{},Taken Over\n", stranger.party.id);
+            let error = import_csv(&mut db, module, template, &text).expect_err("refused");
+            assert!(error.starts_with("Line 3:"), "{error}");
+            assert_eq!(db.party(stranger.party.id).expect("stranger"), stranger);
+        }
     }
 
     #[test]

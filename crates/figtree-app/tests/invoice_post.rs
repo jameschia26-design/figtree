@@ -75,6 +75,7 @@ fn a_posted_invoice_reaches_the_trial_balance() {
         &accounts,
         form.net_for_posting(),
         &form.tax_breakdown(),
+        &[],
     )
     .unwrap();
 
@@ -209,6 +210,7 @@ fn a_posted_bill_credits_payables_and_debits_purchases() {
         form.net_for_posting(),
         &form.tax_breakdown(),
         false,
+        &[],
     )
     .unwrap();
 
@@ -343,6 +345,7 @@ fn the_whole_fixture_reproduces_the_captured_trial_balance() {
             total: Cents::ZERO,
         },
         false,
+        &[],
     )
     .unwrap();
 
@@ -376,6 +379,151 @@ fn the_whole_fixture_reproduces_the_captured_trial_balance() {
         .find(|l| l.contains("Total:"))
         .expect("total");
     assert_eq!(total.matches("6,750.00").count(), 2, "{total}");
+}
+
+fn entry_item(vendor: bool) -> figtree_app::MenuItem {
+    figtree_app::MenuItem {
+        text: if vendor {
+            "Purchases/Receive Inventory..."
+        } else {
+            "Sales/Invoicing..."
+        }
+        .into(),
+        greyed: false,
+        popup: false,
+        kind: "item".into(),
+        items: Vec::new(),
+        captured: true,
+        source: String::new(),
+    }
+}
+
+#[test]
+fn unknown_terms_block_the_draft_until_they_are_typed_on_the_record() {
+    for vendor in [false, true] {
+        let mut shell = figtree_app::Shell::default();
+        shell.add_party_for_test("Restored Party", vendor, false, 0, 0, 0);
+        assert!(shell.open_menu_item(&entry_item(vendor)));
+        shell.fill_invoice_for_test("Restored Party", "12/10/26", "2", "625.00");
+        shell.set_invoice_number_for_test("DRAFT-1");
+
+        let before = shell.record_counts_for_test();
+        shell.save_open_invoice_for_test();
+        let message = shell.invoice_error_for_test().expect("a refusal");
+        assert!(message.contains("payment terms"), "{message}");
+        assert_eq!(shell.record_counts_for_test(), before);
+
+        // Reopening and saving the record untouched confirms nothing.
+        assert!(shell.open_party_form_by_name_for_test("Restored Party", vendor));
+        shell.save_party_form_for_test();
+        let parties = shell.parties_named_for_test("Restored Party");
+        assert_eq!(parties.len(), 1, "saving made a duplicate");
+        assert!(!parties[0].terms_known);
+        let id = parties[0].party.id;
+        let before = shell.record_counts_for_test();
+        shell.save_open_invoice_for_test();
+        assert!(shell.invoice_error_for_test().is_some());
+        assert_eq!(shell.record_counts_for_test(), before);
+
+        // Typing the terms updates that same record, and the draft then posts.
+        assert!(shell.open_party_form_by_name_for_test("Restored Party", vendor));
+        shell.set_party_form_field_for_test("Net days:", "45");
+        shell.set_party_form_field_for_test("Discount days:", "10");
+        shell.set_party_form_field_for_test("Discount percent:", "2");
+        shell.save_party_form_for_test();
+        let parties = shell.parties_named_for_test("Restored Party");
+        assert_eq!(parties.len(), 1, "saving made a duplicate");
+        assert_eq!(parties[0].party.id, id);
+        assert!(parties[0].terms_known);
+        shell.save_open_invoice_for_test();
+        let posted = shell.document_for_test("DRAFT-1").expect("posted draft");
+        assert_eq!(
+            posted.document.due_date,
+            figtree_core::arap::Date::parse("2027-01-24").unwrap()
+        );
+        assert_eq!(posted.terms, Terms::with_discount(10, 2, 45));
+        assert_eq!(shell.document_lines_for_test(posted.document.id).len(), 1);
+    }
+}
+
+#[test]
+fn known_zero_day_terms_still_post_due_the_same_day() {
+    for vendor in [false, true] {
+        let mut shell = figtree_app::Shell::default();
+        shell.add_party_for_test("Cash Party", vendor, true, 0, 0, 0);
+        assert!(shell.open_menu_item(&entry_item(vendor)));
+        shell.fill_invoice_for_test("Cash Party", "12/10/26", "1", "10.00");
+        shell.set_invoice_number_for_test("CASH-1");
+        shell.save_open_invoice_for_test();
+        let posted = shell.document_for_test("CASH-1").expect("posted");
+        assert_eq!(posted.document.due_date, posted.document.date);
+    }
+}
+
+#[test]
+fn a_failed_write_keeps_the_draft_open_and_as_typed() {
+    let dir = std::env::temp_dir().join(format!("figtree-draft-{}", uuid::Uuid::new_v4()));
+    std::fs::create_dir_all(&dir).unwrap();
+    {
+        let mut db = CompanyDb::open(dir.join("live.figtree")).unwrap();
+        db.create_company(
+            "Synthetic Archive",
+            &figtree_core::period::PeriodSettings::new(
+                1,
+                figtree_core::period::Period::new(2026, 12),
+            ),
+            true,
+            true,
+        )
+        .unwrap();
+        use figtree_core::account::{AccountType, Chart};
+        for (number, kind) in [
+            ("1010", AccountType::Cash),
+            ("1100", AccountType::AccountsReceivable),
+            ("1200", AccountType::Inventory),
+            ("2000", AccountType::AccountsPayable),
+            ("2310", AccountType::OtherCurrentLiabilities),
+            ("4000", AccountType::Income),
+            ("5000", AccountType::CostOfSales),
+        ] {
+            db.add_account(&Chart::new_account(number, number, kind))
+                .unwrap();
+        }
+        for (name, kind) in [
+            ("Synthetic Buyer", PartyKind::Customer),
+            ("Synthetic Seller", PartyKind::Vendor),
+        ] {
+            db.save_party(&PartyRecord {
+                party: Party::new(name, Terms::net(30)),
+                kind,
+                inactive: false,
+                terms_known: true,
+            })
+            .unwrap();
+        }
+        db.save_copy(dir.join("Archive-121026.figtree")).unwrap();
+    }
+    // An archive refuses every write, so posting fails inside the store.
+    for (vendor, party) in [(false, "Synthetic Buyer"), (true, "Synthetic Seller")] {
+        let mut shell = figtree_app::Shell::default();
+        shell.open_archive_file_for_test(&dir, "Archive-121026");
+        assert!(shell.read_only_for_test());
+        assert!(shell.open_menu_item(&entry_item(vendor)));
+        shell.fill_invoice_for_test(party, "12/10/26", "2", "625.00");
+        let typed = shell.invoice_draft_for_test().expect("draft");
+        let before = shell.record_counts_for_test();
+        shell.save_open_invoice_for_test();
+        let kept = shell
+            .invoice_draft_for_test()
+            .expect("the window stays open");
+        assert!(kept.error.is_some());
+        assert_eq!(
+            (kept.party, kept.date, kept.lines),
+            (typed.party, typed.date, typed.lines)
+        );
+        assert_eq!(shell.record_counts_for_test(), before);
+    }
+    std::fs::remove_dir_all(&dir).ok();
 }
 
 #[test]
