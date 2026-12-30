@@ -77,9 +77,8 @@ fn date(s: &str) -> Date {
     Date::parse(s).expect("date")
 }
 
-fn details(kind: &str, number: &str, memo: &str) -> PaymentDetails {
+fn details(number: &str, memo: &str) -> PaymentDetails {
     PaymentDetails {
-        kind: kind.into(),
         number: number.into(),
         period: 12,
         cash_account: "1020".into(),
@@ -137,7 +136,7 @@ fn a_receipt_applies_the_oldest_invoice_and_clears_it() {
         "RCPT-1",
         Cents::from_cents(100_000),
         &accounts,
-        &details("receipt", "RCPT-1", "Synthetic receipt"),
+        &details("RCPT-1", "Synthetic receipt"),
     )
     .expect("receipt");
 
@@ -178,7 +177,7 @@ fn a_receipt_larger_than_the_invoice_leaves_the_rest_on_account() {
             "RCPT-2",
             Cents::from_cents(120_000),
             &accounts,
-            &details("receipt", "RCPT-2", "Synthetic receipt two"),
+            &details("RCPT-2", "Synthetic receipt two"),
         )
         .expect("receipt");
     assert_eq!(payment.amount, Cents::from_cents(120_000));
@@ -224,7 +223,7 @@ fn a_payment_settles_a_bill_and_posts_a_balanced_journal() {
         "CHK-1",
         Cents::from_cents(50_000),
         &accounts,
-        &details("payment", "CHK-1", "Synthetic payment"),
+        &details("CHK-1", "Synthetic payment"),
     )
     .expect("payment");
     assert_eq!(
@@ -283,7 +282,7 @@ fn same_day_equal_payments_keep_their_own_details_and_leave_a_written_check_alon
             "PAY-1",
             Cents::from_cents(25_000),
             &accounts,
-            &details("payment", "1042", "First payment"),
+            &details("1042", "First payment"),
         )
         .expect("first payment");
     let second = db
@@ -294,7 +293,7 @@ fn same_day_equal_payments_keep_their_own_details_and_leave_a_written_check_alon
             "PAY-2",
             Cents::from_cents(25_000),
             &accounts,
-            &details("payment", "1043", "Second payment"),
+            &details("1043", "Second payment"),
         )
         .expect("second payment");
     assert_ne!(first.id, second.id);
@@ -365,7 +364,7 @@ fn same_day_equal_receipts_keep_their_own_details_and_leave_a_written_check_alon
             "RCPT-1",
             Cents::from_cents(30_000),
             &accounts,
-            &details("receipt", "R-1", "First receipt"),
+            &details("R-1", "First receipt"),
         )
         .expect("first receipt");
     let second = db
@@ -376,7 +375,7 @@ fn same_day_equal_receipts_keep_their_own_details_and_leave_a_written_check_alon
             "RCPT-2",
             Cents::from_cents(30_000),
             &accounts,
-            &details("receipt", "R-2", "Second receipt"),
+            &details("R-2", "Second receipt"),
         )
         .expect("second receipt");
     assert_ne!(first.id, second.id);
@@ -487,7 +486,7 @@ fn a_failed_journal_write_leaves_no_part_of_a_settlement() {
             "FAIL-1",
             Cents::from_cents(50_000),
             &accounts,
-            &details("receipt", "R-1", "Must not survive"),
+            &details("R-1", "Must not survive"),
         )
         .expect_err("journal failure");
     assert!(
@@ -511,7 +510,7 @@ fn a_failed_journal_write_leaves_no_part_of_a_settlement() {
         "RCPT-OK",
         Cents::from_cents(50_000),
         &accounts,
-        &details("receipt", "R-1", "Synthetic receipt"),
+        &details("R-1", "Synthetic receipt"),
     )
     .expect("retry");
     assert_eq!(db.payments().expect("payments").len(), 1);
@@ -568,10 +567,10 @@ fn every_cash_source_is_found_with_the_journal_it_posted() {
         "RCPT-1",
         Cents::from_cents(100),
         &accounts,
-        &details("receipt", "R-1", ""),
+        &details("R-1", ""),
     )
     .expect("receipt");
-    let mut paid = details("payment", "2001", "");
+    let mut paid = details("2001", "");
     paid.payee = "Typed Payee".into();
     for _ in 0..2 {
         db.post_settlement(
@@ -667,7 +666,7 @@ fn a_file_from_before_the_link_lists_only_what_its_records_prove() {
             "RCPT-1",
             Cents::from_cents(100),
             &accounts,
-            &details("receipt", "R-1", ""),
+            &details("R-1", ""),
         )
         .expect("receipt");
         // Equal payments: 2001 and 2002 are told apart by number; the pair
@@ -680,7 +679,7 @@ fn a_file_from_before_the_link_lists_only_what_its_records_prove() {
                 number,
                 Cents::from_cents(cents),
                 &accounts,
-                &details("payment", number, ""),
+                &details(number, ""),
             )
             .expect("payment");
         }

@@ -72,6 +72,91 @@ fn saving_again_replaces_the_previous_fields() {
     assert_eq!(stored.len(), 1);
 }
 
+/// A company file whose database refuses the write `trigger` names.
+fn company_refusing(trigger: &str) -> (std::path::PathBuf, CompanyDb) {
+    let dir = std::env::temp_dir().join(format!("figtree-refuse-{}", uuid::Uuid::new_v4()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("company.db");
+    let mut db = CompanyDb::open(&path).unwrap();
+    db.create_company(
+        "SYNTHETIC PARITY FIXTURE",
+        &figtree_core::period::PeriodSettings::new(1, figtree_core::period::Period::new(2026, 12)),
+        true,
+        true,
+    )
+    .unwrap();
+    rusqlite::Connection::open(&path)
+        .unwrap()
+        .execute_batch(trigger)
+        .unwrap();
+    (dir, db)
+}
+
+fn customer(name: &str) -> PartyRecord {
+    PartyRecord {
+        party: Party::new(name, Terms::net(30)),
+        kind: PartyKind::Customer,
+        inactive: false,
+        terms_known: true,
+    }
+}
+
+#[test]
+fn a_failed_field_leaves_neither_the_party_nor_its_fields_changed() {
+    let (dir, mut db) = company_refusing(
+        "CREATE TRIGGER refuse_field BEFORE INSERT ON party_field WHEN NEW.value = 'REFUSED'
+         BEGIN SELECT RAISE(ABORT, 'forced field failure'); END;",
+    );
+    let stored = customer("Synthetic Buyer");
+    let id = stored.party.id;
+    let good = BTreeMap::from([("Customer ID".to_string(), "SYN-1".to_string())]);
+    db.save_party_with_fields(&stored, &good).unwrap();
+    assert_eq!(db.party(id).unwrap(), stored);
+    assert_eq!(db.party_fields(id).unwrap(), good);
+
+    let before = (db.audit_count().unwrap(), db.change_count().unwrap());
+    let mut renamed = stored.clone();
+    renamed.party.name = "Renamed".into();
+    renamed.inactive = true;
+    // The ID sorts first, so one field is written before the refusal.
+    let bad = BTreeMap::from([
+        ("Customer ID".to_string(), "SYN-2".to_string()),
+        ("Telephone 1:".to_string(), "REFUSED".to_string()),
+    ]);
+    for record in [&renamed, &customer("Brand New")] {
+        let error = db.save_party_with_fields(record, &bad).unwrap_err();
+        assert!(error.to_string().contains("forced field failure"));
+        assert_eq!(db.parties().unwrap(), std::slice::from_ref(&stored));
+        assert_eq!(db.party_fields(id).unwrap(), good);
+        assert_eq!(
+            (db.audit_count().unwrap(), db.change_count().unwrap()),
+            before
+        );
+    }
+    drop(db);
+    std::fs::remove_dir_all(&dir).ok();
+}
+
+#[test]
+fn a_failed_party_leaves_none_of_the_batch() {
+    let (dir, mut db) = company_refusing(
+        "CREATE TRIGGER refuse_party BEFORE INSERT ON party WHEN NEW.name = 'REFUSED'
+         BEGIN SELECT RAISE(ABORT, 'forced party failure'); END;",
+    );
+    let before = (db.audit_count().unwrap(), db.change_count().unwrap());
+    let error = db
+        .save_parties(&[customer("Synthetic Buyer"), customer("REFUSED")])
+        .unwrap_err();
+    assert!(error.to_string().contains("forced party failure"));
+    assert!(db.parties().unwrap().is_empty());
+    assert_eq!(
+        (db.audit_count().unwrap(), db.change_count().unwrap()),
+        before
+    );
+    drop(db);
+    std::fs::remove_dir_all(&dir).ok();
+}
+
 #[test]
 fn terms_this_build_has_not_read_survive_a_round_trip_as_unknown() {
     let mut db = CompanyDb::open_memory().unwrap();
