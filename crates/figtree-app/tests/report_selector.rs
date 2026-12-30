@@ -45,6 +45,212 @@ fn a_report_with_an_empty_result_opens_with_the_reference_empty_message() {
         .contains("This report contains no data."));
 }
 
+/// The demo company, whose own journals move cash through the general journal
+/// only, with receipts, payments and checks saved through their windows on, in
+/// and either side of December 2026.
+fn shell_with_cash_activity() -> Shell {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Receipts...")));
+    shell.choose_cash_account_for_test("1020");
+    for (reference, date, amount) in [
+        ("RCPT-OLD", "11/30/26", "5.00"),
+        ("RCPT-1", "12/1/26", "400.00"),
+        ("RCPT-NEW", "1/1/27", "6.00"),
+    ] {
+        shell.fill_settlement_for_test("SYN-C1", reference, date, amount);
+        assert_eq!(shell.save_settlement_for_test(), "Posted");
+    }
+    assert!(shell.open_menu_item(&item("Payments...")));
+    shell.choose_cash_account_for_test("1020");
+    // Two payments alike in every detail stay two.
+    for _ in 0..2 {
+        shell.fill_settlement_for_test("SYN-V1", "", "12/20/26", "200.00");
+        shell.set_settlement_check_number_for_test("2001");
+        assert_eq!(shell.save_settlement_for_test(), "Posted");
+    }
+    assert!(shell.open_menu_item(&item("Write Checks...")));
+    for (number, payee, account, date, dollars) in [
+        ("1002", "SYN-V1", "1020", "12/31/26", "75.00"),
+        ("1001", "Corner Cafe", "1010", "12/5/26", "45.00"),
+        ("1003", "Corner Cafe", "1010", "11/30/26", "10.00"),
+        ("1004", "Corner Cafe", "1020", "1/1/27", "20.00"),
+    ] {
+        shell.set_check_date_for_test(date);
+        shell.set_check_cash_account_for_test(account);
+        assert_eq!(
+            shell.save_check_for_test(number, payee, "5000", dollars),
+            ""
+        );
+    }
+    shell
+}
+
+fn display(shell: &mut Shell, category: &str, report: &str) -> String {
+    shell.open_report_selector(Some(category));
+    shell.select_report_for_test(category, report);
+    assert_eq!(
+        shell.display_selected_report_for_test(),
+        format!("Displaying {report}")
+    );
+    shell.report_text_for_test(report)
+}
+
+/// The report's lines under the column headings, single spaced.
+fn body(text: &str) -> Vec<String> {
+    text.lines()
+        .skip_while(|line| !line.starts_with("--"))
+        .skip(1)
+        .map(|line| line.split_whitespace().collect::<Vec<_>>().join(" "))
+        .collect()
+}
+
+#[test]
+fn the_cash_receipts_journal_prints_the_receipts_of_the_period() {
+    let mut shell = shell_with_cash_activity();
+    let text = display(&mut shell, "Accounts Receivable", "Cash Receipts Journal");
+    assert!(
+        text.contains("For the Period From Dec 1, 2026 to Dec 31, 2026"),
+        "{text}"
+    );
+    assert!(text.contains("Report order is by Check Date."), "{text}");
+    assert_eq!(
+        body(&text),
+        [
+            "12/1/26 1020 RCPT-1 Synthetic Customer One 400.00",
+            "Checking Account",
+            "1100 Synthetic Customer One 400.00",
+            "Accounts Receivable",
+            "400.00 400.00",
+        ],
+        "{text}"
+    );
+}
+
+#[test]
+fn the_cash_disbursements_journal_prints_payments_and_written_checks_only() {
+    let mut shell = shell_with_cash_activity();
+    let report = "Cash Disbursements Journal";
+    let text = display(&mut shell, "Accounts Payable", report);
+    let body = body(&text);
+    let heads: Vec<&str> = body
+        .iter()
+        .filter(|line| line.starts_with("12/"))
+        .map(String::as_str)
+        .collect();
+    assert_eq!(
+        heads,
+        [
+            "12/5/26 1001 5000 Corner Cafe 45.00",
+            "12/20/26 2001 2000 Synthetic Vendor One 200.00",
+            "12/20/26 2001 2000 Synthetic Vendor One 200.00",
+            "12/31/26 1002 5000 Synthetic Vendor One 75.00",
+        ],
+        "{text}"
+    );
+    assert_eq!(body.last().unwrap(), "520.00 520.00", "{text}");
+    // The general journal's own cash purchase is not a disbursement.
+    assert!(!text.contains("Equipment"), "{text}");
+}
+
+#[test]
+fn the_check_register_prints_one_line_per_check_with_its_own_columns() {
+    let mut shell = shell_with_cash_activity();
+    let text = display(&mut shell, "Accounts Payable", "Check Register");
+    assert!(
+        text.lines().any(|line| {
+            line.split_whitespace().collect::<Vec<_>>().join(" ")
+                == "Check # Date Payee Cash Account Amount"
+        }),
+        "{text}"
+    );
+    assert!(
+        text.contains("Filter Criteria includes: Report order is by Date."),
+        "{text}"
+    );
+    assert_eq!(
+        body(&text),
+        [
+            "1001 12/5/26 Corner Cafe 1010 45.00",
+            "2001 12/20/26 Synthetic Vendor One 1020 200.00",
+            "2001 12/20/26 Synthetic Vendor One 1020 200.00",
+            "1002 12/31/26 Synthetic Vendor One 1020 75.00",
+        ],
+        "{text}"
+    );
+}
+
+#[test]
+fn the_check_register_follows_the_dates_sort_and_filter_in_its_options() {
+    let mut shell = shell_with_cash_activity();
+    let options = |shell: &mut Shell| {
+        shell.open_report_selector(Some("Accounts Payable"));
+        shell.select_report_for_test("Accounts Payable", "Check Register");
+        shell.press_selector_options_for_test();
+    };
+    options(&mut shell);
+    shell.set_modify_range_for_test("Nov 30, 2026", "1/1/27");
+    shell.set_modify_sort_for_test("Check Number");
+    shell.add_modify_filter_for_test("Cash Account ID", "1020");
+    shell.press_modify_options_ok_for_test();
+    let text = display(&mut shell, "Accounts Payable", "Check Register");
+    assert!(
+        text.contains("For the Period From Nov 30, 2026 to Jan 1, 2027"),
+        "{text}"
+    );
+    assert!(
+        text.contains("1) Cash Account ID: 1020. Report order is by Check Number."),
+        "{text}"
+    );
+    assert_eq!(
+        body(&text),
+        [
+            "1002 12/31/26 Synthetic Vendor One 1020 75.00",
+            "1004 1/1/27 Corner Cafe 1020 20.00",
+            "2001 12/20/26 Synthetic Vendor One 1020 200.00",
+            "2001 12/20/26 Synthetic Vendor One 1020 200.00",
+        ],
+        "{text}"
+    );
+
+    // The window reopens on what the report is using, and refuses dates that
+    // cannot select anything.
+    options(&mut shell);
+    assert_eq!(
+        shell.modify_dates_for_test(),
+        (
+            "Specific Period".to_string(),
+            "Nov 30, 2026".to_string(),
+            "1/1/27".to_string()
+        )
+    );
+    shell.set_modify_range_for_test("not a date", "1/1/27");
+    shell.press_modify_options_ok_for_test();
+    assert_eq!(shell.modify_message_for_test(), "Invalid date");
+    shell.set_modify_range_for_test("1/1/27", "Nov 30, 2026");
+    shell.press_modify_options_ok_for_test();
+    assert_eq!(
+        shell.modify_message_for_test(),
+        "The From date must not be after the To date."
+    );
+
+    // A filter the company file cannot answer is named, not silently accepted.
+    shell.choose_modify_dates_for_test("This Period");
+    shell.add_modify_filter_for_test("Printed", "Yes");
+    shell.press_modify_options_ok_for_test();
+    assert!(
+        shell.status_message().contains("Not applied: Printed"),
+        "{}",
+        shell.status_message()
+    );
+    let text = display(&mut shell, "Accounts Payable", "Check Register");
+    assert!(
+        text.contains("For the Period From Dec 1, 2026 to Dec 31, 2026"),
+        "{text}"
+    );
+    assert_eq!(body(&text).len(), 3, "{text}");
+    assert!(!text.contains("Printed"), "{text}");
+}
+
 #[test]
 fn the_vendor_list_lists_the_vendors_in_the_demo_file() {
     let mut shell = Shell::default();

@@ -1,15 +1,21 @@
 //! Receipts and payments: one journal, one payment, the open documents applied.
 use figtree_core::account::{AccountType, Chart};
 use figtree_core::arap::{Date, Party, Terms};
+use figtree_core::journal::{JournalEntry, JournalRow};
 use figtree_core::money::Cents;
 use figtree_core::period::{Period, PeriodSettings};
+use figtree_store::payroll::{Employee, Payslip};
 use figtree_store::subledger::{
-    DocumentKind, DocumentRecord, PartyKind, PartyRecord, PaymentDetails, Settlement,
+    CashSource, CashTransactions, DocumentKind, DocumentRecord, PartyKind, PartyRecord,
+    PaymentDetails, Settlement,
 };
 use figtree_store::CompanyDb;
 
 fn company() -> (CompanyDb, figtree_core::posting::PostingAccounts) {
-    let mut db = CompanyDb::open_memory().expect("company");
+    set_up(CompanyDb::open_memory().expect("company"))
+}
+
+fn set_up(mut db: CompanyDb) -> (CompanyDb, figtree_core::posting::PostingAccounts) {
     db.create_company(
         "SYNTHETIC PARITY FIXTURE",
         &PeriodSettings::new(1, Period::new(2026, 12)),
@@ -78,6 +84,25 @@ fn details(kind: &str, number: &str, memo: &str) -> PaymentDetails {
         period: 12,
         cash_account: "1020".into(),
         memo: memo.into(),
+        payee: String::new(),
+    }
+}
+
+/// A two-line journal out of the checking account, as Write Checks posts one.
+fn written_check(number: &str, day: &str, payee: &str, cents: i64) -> JournalEntry {
+    let amount = Cents::from_cents(cents);
+    JournalEntry {
+        id: uuid::Uuid::new_v4(),
+        date: day.into(),
+        period: Period::new(2026, 12),
+        reference: number.into(),
+        description: format!("Check {number}"),
+        reversing: false,
+        rows: vec![
+            JournalRow::debit("5000", payee, amount),
+            JournalRow::credit("1020", payee, amount),
+        ],
+        posted: true,
     }
 }
 
@@ -240,17 +265,15 @@ fn same_day_equal_payments_keep_their_own_details_and_leave_a_written_check_alon
     .expect("bill");
     // A written check on the same party, date and amount stays its own row.
     let check = db
-        .insert_payment(
-            "check",
-            vendor.id,
-            "CHK-77",
-            "2026-12-20",
-            12,
-            Cents::from_cents(25_000),
-            "1020",
+        .post_check(
+            &written_check("CHK-77", "12/20/26", "Synthetic Party", 25_000),
+            date("2026-12-20"),
+            "Synthetic Party",
+            Some(vendor.id),
             "Written check",
         )
-        .expect("check");
+        .expect("check")
+        .expect("payment row");
 
     let first = db
         .post_settlement(
@@ -324,17 +347,15 @@ fn same_day_equal_receipts_keep_their_own_details_and_leave_a_written_check_alon
     )
     .expect("invoice");
     let check = db
-        .insert_payment(
-            "check",
-            customer.id,
-            "CHK-88",
-            "2026-12-20",
-            12,
-            Cents::from_cents(30_000),
-            "1020",
+        .post_check(
+            &written_check("CHK-88", "12/20/26", "Synthetic Party", 30_000),
+            date("2026-12-20"),
+            "Synthetic Party",
+            Some(customer.id),
             "Written check",
         )
-        .expect("check");
+        .expect("check")
+        .expect("payment row");
 
     let first = db
         .post_settlement(
@@ -494,6 +515,228 @@ fn a_failed_journal_write_leaves_no_part_of_a_settlement() {
     )
     .expect("retry");
     assert_eq!(db.payments().expect("payments").len(), 1);
+    drop(db);
+    std::fs::remove_dir_all(&dir).ok();
+}
+
+/// Source, number, date, payee and cents.
+type Summary = (String, String, String, String, i64);
+
+/// Everything found, in a fixed order.
+fn summary(recorded: &CashTransactions) -> Vec<Summary> {
+    let mut rows: Vec<_> = recorded
+        .found
+        .iter()
+        .map(|row| {
+            (
+                format!("{:?}", row.source),
+                row.number.clone(),
+                row.date.us_short(),
+                row.payee.clone(),
+                row.amount.cents(),
+            )
+        })
+        .collect();
+    rows.sort();
+    rows
+}
+
+fn expected(rows: &[(&str, &str, &str, &str, i64)]) -> Vec<Summary> {
+    rows.iter()
+        .map(|(source, number, day, payee, cents)| {
+            (
+                source.to_string(),
+                number.to_string(),
+                day.to_string(),
+                payee.to_string(),
+                *cents,
+            )
+        })
+        .collect()
+}
+
+#[test]
+fn every_cash_source_is_found_with_the_journal_it_posted() {
+    let (mut db, accounts) = company();
+    let customer = party(&mut db, PartyKind::Customer);
+    let vendor = party(&mut db, PartyKind::Vendor);
+    let twentieth = date("2026-12-20");
+    db.post_settlement(
+        Settlement::Receipt,
+        customer.id,
+        twentieth,
+        "RCPT-1",
+        Cents::from_cents(100),
+        &accounts,
+        &details("receipt", "R-1", ""),
+    )
+    .expect("receipt");
+    let mut paid = details("payment", "2001", "");
+    paid.payee = "Typed Payee".into();
+    for _ in 0..2 {
+        db.post_settlement(
+            Settlement::Payment,
+            vendor.id,
+            twentieth,
+            "PAY",
+            Cents::from_cents(200),
+            &accounts,
+            &paid,
+        )
+        .expect("payment");
+    }
+    let audit_before = db.audit_count().expect("audit");
+    let row = db
+        .post_check(
+            &written_check("1001", "12/05/26", "Corner Cafe", 300),
+            date("2026-12-05"),
+            "Corner Cafe",
+            None,
+            "",
+        )
+        .expect("check");
+    assert_eq!(row, None, "no vendor, so nothing for the list");
+    assert_eq!(db.audit_count().expect("audit"), audit_before + 1);
+
+    let employee = Employee {
+        id: uuid::Uuid::new_v4(),
+        code: "E001".into(),
+        name: "Synthetic Employee".into(),
+        birth_year: 1990,
+        residency: "SC".into(),
+        base_wage: Cents::from_cents(400),
+        active: true,
+        race: String::new(),
+        religion: String::new(),
+        shg_override: "Auto".into(),
+    };
+    db.save_employee(&employee).expect("employee");
+    let pay = written_check("PR-1", "12/31/26", "Net pay", 400);
+    db.save_journal(&pay).expect("pay journal");
+    db.save_payslip(&Payslip {
+        id: uuid::Uuid::new_v4(),
+        employee_id: employee.id,
+        run_date: "12/31/26".into(),
+        gross: Cents::from_cents(400),
+        employee_cpf: Cents::ZERO,
+        employer_cpf: Cents::ZERO,
+        sdl: Cents::ZERO,
+        employee_shg: Cents::ZERO,
+        employer_shg: Cents::ZERO,
+        other_deductions: Cents::ZERO,
+        net_pay: Cents::from_cents(400),
+        journal_id: Some(pay.id),
+    })
+    .expect("payslip");
+    // Cash moved by hand in the general journal is none of these.
+    db.save_journal(&written_check("GJ-1", "12/20/26", "By hand", 500))
+        .expect("general journal");
+
+    let recorded = db.cash_transactions().expect("cash");
+    assert!(recorded.unmatched.is_empty(), "{:?}", recorded.unmatched);
+    assert_eq!(
+        summary(&recorded),
+        expected(&[
+            ("Check", "1001", "12/5/26", "Corner Cafe", 300),
+            ("Payment", "2001", "12/20/26", "Typed Payee", 200),
+            ("Payment", "2001", "12/20/26", "Typed Payee", 200),
+            ("Payroll", "PR-1", "12/31/26", "Synthetic Employee", 400),
+            ("Receipt", "RCPT-1", "12/20/26", "Synthetic Party", 100),
+        ])
+    );
+    let mut journals: Vec<_> = recorded.found.iter().map(|row| row.entry.id).collect();
+    journals.sort();
+    journals.dedup();
+    assert_eq!(journals.len(), 5, "each keeps its own journal");
+}
+
+#[test]
+fn a_file_from_before_the_link_lists_only_what_its_records_prove() {
+    let dir = std::env::temp_dir().join(format!("figtree-legacy-{}", uuid::Uuid::new_v4()));
+    std::fs::create_dir_all(&dir).expect("dir");
+    let path = dir.join("company.db");
+    let journals = {
+        let (mut db, accounts) = set_up(CompanyDb::open(&path).expect("company"));
+        let customer = party(&mut db, PartyKind::Customer);
+        let vendor = party(&mut db, PartyKind::Vendor);
+        let twentieth = date("2026-12-20");
+        db.post_settlement(
+            Settlement::Receipt,
+            customer.id,
+            twentieth,
+            "RCPT-1",
+            Cents::from_cents(100),
+            &accounts,
+            &details("receipt", "R-1", ""),
+        )
+        .expect("receipt");
+        // Equal payments: 2001 and 2002 are told apart by number; the pair
+        // numbered 3001 cannot be.
+        for (number, cents) in [("2001", 200), ("2002", 200), ("3001", 250), ("3001", 250)] {
+            db.post_settlement(
+                Settlement::Payment,
+                vendor.id,
+                twentieth,
+                number,
+                Cents::from_cents(cents),
+                &accounts,
+                &details("payment", number, ""),
+            )
+            .expect("payment");
+        }
+        for (number, vendor) in [("1001", Some(vendor.id)), ("1002", None)] {
+            db.post_check(
+                &written_check(number, "12/05/26", "Synthetic Party", 300),
+                date("2026-12-05"),
+                "Synthetic Party",
+                vendor,
+                "",
+            )
+            .expect("check");
+        }
+        let mut reversal = written_check("VOID-1001", "12/06/26", "Synthetic Party", 300);
+        reversal.reversing = true;
+        db.save_journal(&reversal).expect("reversal");
+        db.save_journal(&written_check("GJ-1", "12/20/26", "By hand", 200))
+            .expect("general journal");
+        db.journals().expect("journals")
+    };
+    // What an older build left: no links, every settlement marked a payment,
+    // and the check's row carrying the system date.
+    let conn = rusqlite::Connection::open(&path).expect("raw");
+    conn.execute_batch(
+        "DROP TABLE cash_transaction;
+         UPDATE meta SET value='10' WHERE key='schema_version';
+         UPDATE payment SET kind='payment' WHERE kind='receipt';
+         UPDATE payment SET date='2027-02-03' WHERE kind='check';",
+    )
+    .expect("age the file");
+    drop(conn);
+
+    let proven = expected(&[
+        ("Check", "1001", "12/5/26", "Synthetic Party", 300),
+        ("Payment", "2001", "12/20/26", "Synthetic Party", 200),
+        ("Payment", "2002", "12/20/26", "Synthetic Party", 200),
+        ("Receipt", "RCPT-1", "12/20/26", "Synthetic Party", 100),
+    ]);
+    // An archive is read as it stands; a company file is upgraded first.
+    let archive = CompanyDb::open_read_only(&path).expect("archive");
+    assert_eq!(summary(&archive.cash_transactions().expect("cash")), proven);
+    drop(archive);
+    let db = CompanyDb::open(&path).expect("upgrade");
+    let recorded = db.cash_transactions().expect("cash");
+    assert_eq!(summary(&recorded), proven);
+    let unmatched: Vec<_> = recorded
+        .unmatched
+        .iter()
+        .map(|(source, payment)| (*source, payment.number.as_str()))
+        .collect();
+    assert_eq!(
+        unmatched,
+        [(CashSource::Payment, "3001"), (CashSource::Payment, "3001")],
+        "the pair is reported, not guessed at"
+    );
+    assert_eq!(db.journals().expect("journals"), journals, "nothing moved");
     drop(db);
     std::fs::remove_dir_all(&dir).ok();
 }

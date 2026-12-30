@@ -9,6 +9,7 @@
 //! Other Options carries the three links the captures show: Columns, Fonts and
 //! Page Setup (p-409, p-648, p-652).
 
+use figtree_core::arap::Date;
 use serde::{Deserialize, Serialize};
 
 pub const DATE_LABEL: &str = "Date:";
@@ -42,6 +43,15 @@ pub const HIDE_SUBTOTALS: &str = "Hide period subtotals on multiple period repor
 pub const SHORTEN_DESCRIPTION: &str = "Shorten description";
 pub const SUMMARISE: &str = "Summarize report";
 pub const BUTTONS: [&str; 3] = ["OK", "Cancel", "Help"];
+
+/// False for the captured filters a cash report cannot honour, because the
+/// company file does not record what they ask about.
+pub fn cash_filter_works(name: &str) -> bool {
+    !matches!(
+        name,
+        "Source" | "Printed" | "Payment Method" | "Approval Status"
+    )
+}
 
 /// The report the window is showing.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -252,6 +262,21 @@ impl Kind {
         )
     }
 
+    /// The reports whose dates, sort and filters choose recorded cash
+    /// transactions.
+    pub fn is_cash(self) -> bool {
+        matches!(
+            self,
+            Self::CheckRegister | Self::CashDisbursementsJournal | Self::CashReceiptsJournal
+        )
+    }
+
+    /// The settings key a cash report's dates and sort live under.
+    pub fn options_key(self) -> String {
+        self.filter_key()
+            .replace("report.filters", "report.options")
+    }
+
     /// The settings key each window's filters live under.
     pub fn filter_key(self) -> &'static str {
         match self {
@@ -304,8 +329,9 @@ impl Kind {
         self == Self::TrialBalance
     }
 
+    /// The check register's window has no Summarize report tick (capture p-223).
     pub fn shows_summarise(self) -> bool {
-        self != Self::TrialBalance
+        !matches!(self, Self::TrialBalance | Self::CheckRegister)
     }
 
     /// The invoice register opens with Summarize report already ticked.
@@ -351,6 +377,15 @@ impl Kind {
     }
 }
 
+/// What OK keeps of a cash report's dates and sort, by the names on screen.
+#[derive(Serialize, Deserialize)]
+struct CashOptions {
+    dates: String,
+    from: String,
+    to: String,
+    sort: String,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ModifyReport {
     pub kind: Kind,
@@ -387,6 +422,12 @@ pub struct ModifyReport {
     /// The third link, Page Setup (capture p-652).
     #[serde(skip)]
     pub page_setup_requested: bool,
+    /// The From and To behind each Date choice after the first, for the reports
+    /// that select by them.
+    #[serde(skip)]
+    pub ranges: Vec<(String, String)>,
+    #[serde(skip)]
+    pub message: Option<String>,
 }
 
 impl ModifyReport {
@@ -403,8 +444,9 @@ impl ModifyReport {
             as_of_date: as_of_date.to_string(),
             from: from.to_string(),
             to: to.to_string(),
-            // The payroll journal opens on This Period (capture p-409).
-            date_choice: usize::from(kind == Kind::PayrollJournal),
+            // The payroll journal and the cash reports open on This Period
+            // (captures p-409, p-223, p-229 and p-247).
+            date_choice: usize::from(kind == Kind::PayrollJournal || kind.is_cash()),
             as_of_choice: 0,
             sort: 0,
             zero_amounts: false,
@@ -428,6 +470,110 @@ impl ModifyReport {
             columns_requested: false,
             fonts_requested: false,
             page_setup_requested: false,
+            ranges: Vec::new(),
+            message: None,
+        }
+    }
+
+    /// Picks a Date choice and shows the range it stands for.
+    pub fn choose_dates(&mut self, index: usize) {
+        self.date_choice = index;
+        let range = index.checked_sub(1).and_then(|at| self.ranges.get(at));
+        if let Some((from, to)) = range {
+            self.from.clone_from(from);
+            self.to.clone_from(to);
+        }
+    }
+
+    /// Typed dates are a range of their own, not the period or year picked
+    /// before.
+    pub fn dates_typed(&mut self) {
+        if self.kind.is_cash() {
+            self.date_choice = 0;
+        }
+    }
+
+    /// The inclusive range the report covers.
+    pub fn range(&self) -> Result<(Date, Date), String> {
+        let read = |text: &str| Date::parse(text.trim()).map_err(|_| "Invalid date".to_string());
+        let (from, to) = (read(&self.from)?, read(&self.to)?);
+        if from > to {
+            return Err("The From date must not be after the To date.".into());
+        }
+        Ok((from, to))
+    }
+
+    pub fn sort_name(&self) -> &'static str {
+        let choices = self.kind.sort_choices();
+        choices[self.sort.min(choices.len() - 1)]
+    }
+
+    /// The dates and sort to keep, or why the range cannot be used.
+    pub fn cash_options(&self) -> Result<String, String> {
+        self.range()?;
+        serde_json::to_string(&CashOptions {
+            dates: DATE_CHOICES[self.date_choice.min(DATE_CHOICES.len() - 1)].to_string(),
+            from: self.from.clone(),
+            to: self.to.clone(),
+            sort: self.sort_name().to_string(),
+        })
+        .map_err(|error| error.to_string())
+    }
+
+    /// Puts kept choices back. Anything unreadable is said in `message`, so a
+    /// report never runs on a wider choice than the one that was saved.
+    pub fn restore(&mut self, options: Option<String>, filters: Option<String>) {
+        let mut readable = true;
+        if let Some(text) = options {
+            let kept = serde_json::from_str::<CashOptions>(&text).ok();
+            let kept = kept.and_then(|kept| {
+                let dates = DATE_CHOICES.iter().position(|name| *name == kept.dates)?;
+                let sorts = self.kind.sort_choices();
+                let sort = sorts.iter().position(|name| *name == kept.sort)?;
+                Some((kept, dates, sort))
+            });
+            match kept {
+                Some((kept, dates, sort)) => {
+                    self.from = kept.from;
+                    self.to = kept.to;
+                    self.sort = sort;
+                    // A named period follows the company, not the day it was
+                    // saved.
+                    self.choose_dates(dates);
+                }
+                None => readable = false,
+            }
+        }
+        if let Some(text) = filters {
+            match serde_json::from_str(&text) {
+                Ok(filters) => self.filters = filters,
+                Err(_) => readable = false,
+            }
+        }
+        if !readable {
+            self.message = Some("The saved options for this report cannot be read.".into());
+        }
+    }
+
+    /// Names what is set here that the cash reports cannot honour, for the
+    /// status line; empty when everything set takes effect.
+    pub fn not_applied(&self) -> String {
+        if !self.kind.is_cash() {
+            return String::new();
+        }
+        let mut names: Vec<&str> = self
+            .filters
+            .iter()
+            .map(|(name, _)| name.as_str())
+            .filter(|name| !cash_filter_works(name))
+            .collect();
+        if self.summarise {
+            names.push(SUMMARISE);
+        }
+        if names.is_empty() {
+            String::new()
+        } else {
+            format!(". Not applied: {}", names.join(", "))
         }
     }
 }
@@ -453,16 +599,24 @@ pub fn draw_modify_report(ui: &mut egui::Ui, window: &mut ModifyReport) {
                     .selected_text(DATE_CHOICES[window.date_choice.min(DATE_CHOICES.len() - 1)])
                     .show_ui(ui, |ui| {
                         for (index, choice) in DATE_CHOICES.iter().enumerate() {
-                            ui.selectable_value(&mut window.date_choice, index, *choice);
+                            if ui
+                                .selectable_label(window.date_choice == index, *choice)
+                                .clicked()
+                            {
+                                window.choose_dates(index);
+                            }
                         }
                     });
             });
             if window.kind.shows_range() {
                 ui.horizontal(|ui| {
                     ui.label("From:");
-                    ui.text_edit_singleline(&mut window.from);
+                    let from = ui.text_edit_singleline(&mut window.from).changed();
                     ui.label("To:");
-                    ui.text_edit_singleline(&mut window.to);
+                    let to = ui.text_edit_singleline(&mut window.to).changed();
+                    if from || to {
+                        window.dates_typed();
+                    }
                 });
             } else {
                 ui.horizontal(|ui| {
@@ -578,6 +732,9 @@ pub fn draw_modify_report(ui: &mut egui::Ui, window: &mut ModifyReport) {
             }
         });
     });
+    if let Some(message) = &window.message {
+        ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), message.clone());
+    }
     ui.horizontal(|ui| {
         if ui.button(BUTTONS[0]).clicked() {
             window.ok_requested = true;

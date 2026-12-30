@@ -40,11 +40,12 @@
  },
  "built_here": [
   "the window with the captured range, filter names, shorten-description tick and Check Date sort",
-  "OK stores the filters under report.filters.cash-receipts"
+  "OK stores the filters under report.filters.cash-receipts and the dates and sort under report.options.cash-receipts, and the journal is selected by them"
  ],
  "gaps": [
   "the filter list scrolls in the reference; the later names are not captured, so the seven shown here are all we copy",
-  "the journal output is the shared one",
+  "the reference has only been captured empty, so the wording of a set filter is not confirmed",
+  "Payment Method and Approval Status are not recorded in the company file, and Summarize report changes nothing yet; the status line says they are not applied",
   "Columns and Fonts open nothing"
  ]
 }

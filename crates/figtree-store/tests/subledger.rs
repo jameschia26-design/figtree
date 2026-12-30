@@ -123,7 +123,7 @@ fn v1_to_v2_migration_preserves_a_journal() {
 }
 
 #[test]
-fn v9_company_file_upgrades_to_v10_with_payment_and_party_data_intact() {
+fn v9_company_file_upgrades_to_v11_with_payment_and_party_data_intact() {
     let path = std::env::temp_dir().join(format!("figtree-v9-{}.db", Uuid::new_v4()));
     let party_id = Uuid::new_v4();
     let payment_id = Uuid::new_v4();
@@ -199,16 +199,16 @@ fn v9_company_file_upgrades_to_v10_with_payment_and_party_data_intact() {
         assert_eq!(db.party_fields(party_id).unwrap(), expected_fields);
         drop(db);
         let conn = Connection::open(&path).unwrap();
-        assert_eq!(stored_version(&conn), 10);
+        assert_eq!(stored_version(&conn), 11);
     }
     std::fs::remove_file(&path).unwrap();
 }
 
 #[test]
-fn fresh_company_file_is_v10_and_reopens_idempotently() {
+fn fresh_company_file_is_v11_and_reopens_idempotently() {
     use figtree_core::period::{Period, PeriodSettings};
 
-    let path = std::env::temp_dir().join(format!("figtree-v10-{}.db", Uuid::new_v4()));
+    let path = std::env::temp_dir().join(format!("figtree-v11-{}.db", Uuid::new_v4()));
     let record = party_record("Synthetic Fresh Customer", PartyKind::Customer);
     {
         let mut db = CompanyDb::open(&path).unwrap();
@@ -223,8 +223,9 @@ fn fresh_company_file_is_v10_and_reopens_idempotently() {
     }
     {
         let conn = Connection::open(&path).unwrap();
-        assert_eq!(stored_version(&conn), 10);
+        assert_eq!(stored_version(&conn), 11);
         assert!(has_column(&conn, "party", "terms_known"));
+        assert!(has_column(&conn, "cash_transaction", "journal_id"));
     }
 
     let db = CompanyDb::open(&path).unwrap();

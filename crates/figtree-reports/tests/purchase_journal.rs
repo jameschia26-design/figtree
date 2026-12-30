@@ -1,7 +1,9 @@
 //! The purchase journal reproduces the reference's own capture
 //! (p-224-purchase-journal.png) from the fixture bill B-1.
 use figtree_core::money::Cents;
-use figtree_reports::{journal_report, JournalLineRow};
+use figtree_reports::{
+    check_register, filter_criteria, journal_report, CheckRegisterRow, JournalLineRow,
+};
 
 fn cents(n: i64) -> Cents {
     Cents::from_cents(n)
@@ -56,6 +58,40 @@ fn the_purchase_journal_shows_both_sides_of_bill_b1_and_totals_them() {
     assert!(text.contains("B-1"), "{text}");
     assert!(text.contains("Synthetic supplies"), "{text}");
     assert_eq!(text.matches("500.00").count(), 4, "{text}");
+}
+
+#[test]
+fn the_check_register_has_its_own_columns_and_the_reference_empty_sentence() {
+    let filter = filter_criteria(&[], "Date", false);
+    let period = "For the Period From Dec 1, 2026 to Dec 31, 2026";
+    let empty = check_register("SYNTHETIC PARITY FIXTURE", period, &filter, &[]);
+    let heads: Vec<&str> = empty.columns.iter().map(|c| c.title.as_str()).collect();
+    assert_eq!(
+        heads,
+        ["Check #", "Date", "Payee", "Cash Account", "Amount"]
+    );
+    let text = empty.render_text().lines.join("\n");
+    assert!(text.contains("This report contains no data."), "{text}");
+    assert!(
+        text.contains("Filter Criteria includes: Report order is by Date."),
+        "{text}"
+    );
+
+    let check = CheckRegisterRow {
+        number: "1001".into(),
+        date: "12/5/26".into(),
+        payee: "Synthetic Payee".into(),
+        cash_account: "1020".into(),
+        amount: cents(4_500),
+    };
+    let out = check_register(
+        "SYNTHETIC PARITY FIXTURE",
+        period,
+        &filter,
+        &[check.clone(), check],
+    );
+    assert_eq!(out.lines.len(), 2, "one line per check, equal or not");
+    assert!(out.note.is_none());
 }
 
 #[test]
