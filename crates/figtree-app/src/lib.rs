@@ -6476,71 +6476,67 @@ impl Shell {
             return;
         };
         form.save_requested = false;
-        let outcome = form
-            .dated_entry(|date| self.db.period_for(date).map_err(|error| error.to_string()))
-            .and_then(|(entry, date)| {
-                let chart = self.db.chart().map_err(|error| error.to_string())?;
-                let expense = &entry.rows[0].account;
-                if !chart.get(expense).is_some_and(|account| !account.inactive) {
-                    return Err(entry::EntryError::NoAccount(expense.clone()).to_string());
-                }
-                if !chart.get(&entry.rows[1].account).is_some_and(|account| {
-                    !account.inactive && account.kind == figtree_core::account::AccountType::Cash
-                }) {
-                    return Err("Please select a cash account to use for this transaction.".into());
-                }
-                self.db
-                    .save_journal(&entry)
-                    .map_err(|error| error.to_string())?;
-                Ok((entry, date))
-            });
-        let (entry, date) = match outcome {
-            Ok(posted) => posted,
-            Err(message) => {
-                form.message = Some(message);
-                return;
-            }
-        };
-        let Body::WriteCheck(form) = &self.windows[index].body else {
+        let form = form.clone();
+        let refusal = self.post_check(&form).err();
+        let Body::WriteCheck(form) = &mut self.windows[index].body else {
             return;
         };
+        if refusal.is_none() {
+            form.check_number.clear();
+            form.dollars.clear();
+            self.status.message = "Check posted".to_string();
+        }
+        form.message = refusal;
+    }
+
+    /// Posts a cheque with its vendor, when the payee is one, and the date and
+    /// payee that were typed.
+    fn post_check(&mut self, form: &write_checks::CheckForm) -> Result<(), String> {
+        let (entry, date) =
+            form.dated_entry(|date| self.db.period_for(date).map_err(|error| error.to_string()))?;
+        let chart = self.db.chart().map_err(|error| error.to_string())?;
+        let expense = &entry.rows[0].account;
+        if !chart.get(expense).is_some_and(|account| !account.inactive) {
+            return Err(entry::EntryError::NoAccount(expense.clone()).to_string());
+        }
+        if !chart.get(&entry.rows[1].account).is_some_and(|account| {
+            !account.inactive && account.kind == figtree_core::account::AccountType::Cash
+        }) {
+            return Err("Please select a cash account to use for this transaction.".into());
+        }
+        let typed = form.payee_name.trim();
         let vendor_code = if form.vendor.trim().is_empty() {
-            form.payee_name.trim()
+            typed
         } else {
             form.vendor.trim()
         };
-        // A written check leaves a row for the Write Checks List (p-582).
-        let party = self
+        // A check to a vendor also shows on the Write Checks List (p-582).
+        let vendor = self
             .db
             .parties()
-            .unwrap_or_default()
+            .map_err(|error| error.to_string())?
             .into_iter()
             .find(|record| {
                 record.kind == figtree_store::PartyKind::Vendor
                     && (self.party_code(record, true) == vendor_code
                         || record.party.name == vendor_code)
             });
-        let list_error = party.and_then(|record| {
-            self.db
-                .insert_payment(
-                    "check",
-                    record.party.id,
-                    &entry.reference,
-                    &format!("{:04}-{:02}-{:02}", date.year, date.month, date.day),
-                    i64::from(entry.period.month),
-                    entry.rows[1].credit,
-                    &entry.rows[1].account,
-                    form.memo.trim(),
-                )
-                .err()
-                .map(|error| error.to_string())
-        });
-        if let Body::WriteCheck(form) = &mut self.windows[index].body {
-            form.message = list_error;
-            form.check_number.clear();
-            form.dollars.clear();
-        }
-        self.status.message = "Check posted".to_string();
+        // The check names the payee typed on it, else the vendor chosen.
+        let payee = match &vendor {
+            Some(record) if typed.is_empty() || typed == vendor_code => record.party.name.as_str(),
+            _ if typed.is_empty() => vendor_code,
+            _ => typed,
+        };
+        self.db
+            .post_check(
+                &entry,
+                date,
+                payee,
+                vendor.as_ref().map(|record| record.party.id),
+                form.memo.trim(),
+            )
+            .map(|_| ())
+            .map_err(|error| error.to_string())
     }
 
     /// Types into the cheque window and saves it, for tests.
@@ -6581,6 +6577,15 @@ impl Shell {
         if let Some(index) = self.requested(|body| matches!(body, Body::WriteCheck(_))) {
             if let Body::WriteCheck(form) = &mut self.windows[index].body {
                 form.date = date.into();
+            }
+        }
+    }
+
+    /// Types a cash account into the open cheque window.
+    pub fn set_check_cash_account_for_test(&mut self, number: &str) {
+        if let Some(index) = self.requested(|body| matches!(body, Body::WriteCheck(_))) {
+            if let Body::WriteCheck(form) = &mut self.windows[index].body {
+                form.cash_account_number = number.into();
             }
         }
     }
@@ -6930,6 +6935,11 @@ impl Shell {
         let date_text = form.date.trim().to_string();
         let cash = form.cash_account_number.clone();
         let memo = form.memo.trim().to_string();
+        // Only a payment prints a payee; a receipt is from its customer.
+        let payee = match kind {
+            settlement::Kind::Payment => form.payee_name.trim().to_string(),
+            settlement::Kind::Receipt => String::new(),
+        };
         // Capture p-560: Payments asks for the vendor before it looks at the
         // amount, and says "Vendor Name" even though the label reads Vendor ID.
         if kind == settlement::Kind::Payment && party_code.is_empty() {
@@ -7014,6 +7024,7 @@ impl Shell {
             period: i64::from(date.month),
             cash_account: cash,
             memo,
+            payee,
         };
         match self.db.post_settlement(
             kind.settlement(),
@@ -7029,6 +7040,7 @@ impl Shell {
                 if let Body::Settlement(form) = &mut self.windows[index].body {
                     form.error = None;
                     form.party.clear();
+                    form.payee_name.clear();
                     form.reference.clear();
                     form.check_number.clear();
                     form.receipt_number.clear();
@@ -7053,6 +7065,22 @@ impl Shell {
             return;
         };
         window.ok_requested = false;
+        // The cash reports take their dates and sort from here, so a range that
+        // cannot be used, or a choice that will not save, keeps the window open.
+        if window.kind.is_cash() {
+            window.message = window
+                .cash_options()
+                .and_then(|json| {
+                    self.db
+                        .set_setting(&window.kind.options_key(), &json)
+                        .map_err(|error| error.to_string())
+                })
+                .err();
+            if window.message.is_some() {
+                return;
+            }
+        }
+        let ignored = window.not_applied();
         if window.kind == modify_report::Kind::TrialBalance {
             let value = if window.zero_amounts { "Yes" } else { "No" };
             let _ = self.db.set_setting("report.gl.zero_amounts", value);
@@ -7069,7 +7097,249 @@ impl Shell {
             .get(index)
             .map(|window| window.title.clone())
             .unwrap_or_default();
-        self.status.message = format!("{title} options saved");
+        self.status.message = format!("{title} options saved{ignored}");
+    }
+
+    /// The Modify Report window for a report, on the open period. The cash
+    /// reports reopen on the choices their last OK kept.
+    fn modify_report_window(&self, kind: modify_report::Kind) -> modify_report::ModifyReport {
+        let (year, month, start) = self
+            .db
+            .info()
+            .map(|info| {
+                (
+                    info.current_year,
+                    info.current_month,
+                    info.fiscal_start_month.clamp(1, 12),
+                )
+            })
+            .unwrap_or((2026, 12, 1));
+        let first = month_first(year, month);
+        let last = report_dates(year, month).3;
+        let mut window =
+            modify_report::ModifyReport::with_year(kind, &last, &first, &last, &year.to_string());
+        if kind.is_cash() {
+            // The company's current month is a calendar month; its year runs
+            // from the first fiscal month.
+            let start_year = if month >= start { year } else { year - 1 };
+            let (end_year, end_month) = if start == 1 {
+                (start_year, 12)
+            } else {
+                (start_year + 1, start - 1)
+            };
+            let year_first = month_first(start_year, start);
+            window.ranges = vec![
+                (first, last.clone()),
+                (year_first.clone(), report_dates(end_year, end_month).3),
+                (year_first, last),
+            ];
+            let stored = |key: &str| self.db.setting(key).ok().flatten();
+            window.restore(stored(&kind.options_key()), stored(kind.filter_key()));
+        }
+        window
+    }
+
+    /// The Cash Receipts Journal, Cash Disbursements Journal or Check Register,
+    /// from the recorded transactions its options choose, and a note naming
+    /// anything that was left out.
+    ///
+    /// ponytail: a voided check still prints as it was written and its reversal
+    /// is not listed; add the reference's own treatment once a populated VM
+    /// capture shows it.
+    fn cash_report(
+        &self,
+        kind: modify_report::Kind,
+        company: &str,
+        chart: &figtree_core::account::Chart,
+    ) -> Result<(figtree_reports::Report, String), String> {
+        use figtree_store::subledger::{CashSource, CashTransaction};
+        let sources: &[CashSource] = match kind {
+            modify_report::Kind::CashReceiptsJournal => &[CashSource::Receipt],
+            modify_report::Kind::CashDisbursementsJournal => {
+                &[CashSource::Payment, CashSource::Check]
+            }
+            // The reference describes this report as "Checks that are printed
+            // and unprinted (including payroll checks)" (spec/reports.json).
+            _ => &[CashSource::Payment, CashSource::Check, CashSource::Payroll],
+        };
+        let options = self.modify_report_window(kind);
+        if let Some(message) = &options.message {
+            return Err(message.clone());
+        }
+        let (from, to) = options.range()?;
+        let recorded = self
+            .db
+            .cash_transactions()
+            .map_err(|error| error.to_string())?;
+        let parties = self.db.parties().map_err(|error| error.to_string())?;
+        let employees = self.db.employees().map_err(|error| error.to_string())?;
+        let party_of = |row: &CashTransaction| {
+            parties
+                .iter()
+                .find(|record| Some(record.party.id) == row.party)
+        };
+        let code_of = |row: &CashTransaction| {
+            let vendor = row.source != CashSource::Receipt;
+            let code = if row.source == CashSource::Payroll {
+                employees
+                    .iter()
+                    .find(|employee| Some(employee.id) == row.party)
+                    .map(|employee| employee.code.clone())
+            } else {
+                party_of(row).map(|record| self.party_code(record, vendor))
+            };
+            code.unwrap_or_default()
+        };
+        let passes = |code: &str, row: &CashTransaction| {
+            options.filters.iter().all(|(name, value)| {
+                let party = party_of(row);
+                match name.as_str() {
+                    "Cash Account ID" => row.cash_account == *value,
+                    "Check Number" | "Reference Number" => row.number == *value,
+                    "Customer ID" | "Vendor ID" | "Cust., Vend., or Emp. ID" => code == value,
+                    "Customer Name" | "Vendor Name" => party.is_some_and(|record| {
+                        record
+                            .party
+                            .name
+                            .to_lowercase()
+                            .contains(&value.to_lowercase())
+                    }),
+                    "Customer Type" | "Vendor Type" | "1099 Type" => party.is_some_and(|record| {
+                        self.db
+                            .party_fields(record.party.id)
+                            .unwrap_or_default()
+                            .iter()
+                            .any(|(label, held)| {
+                                label.trim_end_matches(':').eq_ignore_ascii_case(name)
+                                    && held.eq_ignore_ascii_case(value)
+                            })
+                    }),
+                    // The whole transaction prints, so the totals still balance.
+                    "GL Account ID" => row.entry.rows.iter().any(|line| line.account == *value),
+                    // `not_applied` names the rest on the status line.
+                    _ => true,
+                }
+            })
+        };
+        let mut rows: Vec<(String, CashTransaction)> = recorded
+            .found
+            .into_iter()
+            .filter(|row| sources.contains(&row.source) && (from..=to).contains(&row.date))
+            .map(|row| (code_of(&row), row))
+            .filter(|(code, row)| passes(code, row))
+            .collect();
+        let sort = options.sort_name();
+        // Check 999 comes before check 1000; numbers with letters follow.
+        let by_number = |number: &str| {
+            (
+                number.parse::<u64>().unwrap_or(u64::MAX),
+                number.to_string(),
+            )
+        };
+        // The sort is stable, so equal rows keep the order they were entered in.
+        rows.sort_by_cached_key(|(code, row)| {
+            let lead = match sort {
+                "Check Number" | "Reference Number" => by_number(&row.number),
+                "Cash Account ID" => (0, row.cash_account.clone()),
+                "Customer ID" => (0, code.clone()),
+                _ => (0, String::new()),
+            };
+            (lead, row.date, by_number(&row.number))
+        });
+
+        let left_out = recorded
+            .unmatched
+            .iter()
+            .filter(|(source, payment)| {
+                // One whose date cannot be read may belong here, so it counts.
+                let elsewhere = figtree_core::arap::Date::parse(&payment.date)
+                    .is_ok_and(|date| !(from..=to).contains(&date));
+                sources.contains(source) && !elsewhere
+            })
+            .count();
+        let mut note = options.not_applied();
+        if left_out > 0 {
+            note.push_str(&format!(
+                ". Left out {left_out} older record(s) with no single matching posting"
+            ));
+        }
+
+        let period = format!(
+            "For the Period From {} to {}",
+            long_date(from),
+            long_date(to)
+        );
+        let applied: Vec<(&str, &str)> = options
+            .filters
+            .iter()
+            .filter(|(name, _)| modify_report::cash_filter_works(name))
+            .map(|(name, value)| (name.as_str(), value.as_str()))
+            .collect();
+        if kind == modify_report::Kind::CheckRegister {
+            let rows: Vec<figtree_reports::CheckRegisterRow> = rows
+                .into_iter()
+                .map(|(_, row)| figtree_reports::CheckRegisterRow {
+                    number: row.number,
+                    date: row.date.us_short(),
+                    payee: row.payee,
+                    cash_account: row.cash_account,
+                    amount: row.amount,
+                })
+                .collect();
+            let filter = figtree_reports::filter_criteria(&applied, sort, false);
+            let report = figtree_reports::check_register(company, &period, &filter, &rows);
+            return Ok((report, note));
+        }
+        let mut lines = Vec::new();
+        for (code, row) in rows {
+            // A settlement's lines hold a shortened internal id for the party,
+            // and a check's may hold the vendor's ID; both print as the name.
+            let internal_id = row.party.map(|id| id.to_string()[..8].to_string());
+            for (at, line) in row.entry.rows.into_iter().enumerate() {
+                // Only a transaction's first line carries its date and number,
+                // so two that share both still print as two.
+                let (date, number) = if at == 0 {
+                    (row.date.us_short(), row.number.clone())
+                } else {
+                    Default::default()
+                };
+                lines.push(figtree_reports::JournalLineRow {
+                    date,
+                    account_description: chart
+                        .get(&line.account)
+                        .map(|account| account.description.clone())
+                        .unwrap_or_default(),
+                    account_id: line.account,
+                    number,
+                    line_description: if line.description.is_empty()
+                        || line.description == code
+                        || internal_id.as_ref() == Some(&line.description)
+                    {
+                        row.payee.clone()
+                    } else {
+                        line.description
+                    },
+                    debit: line.debit,
+                    credit: line.credit,
+                });
+            }
+        }
+        let receipts = kind == modify_report::Kind::CashReceiptsJournal;
+        let (title, number_heading) = if receipts {
+            ("Cash Receipts Journal", "Transaction Ref")
+        } else {
+            ("Cash Disbursements Journal", "Check #")
+        };
+        let mut report = figtree_reports::journal_report(
+            company,
+            title,
+            &period,
+            number_heading,
+            !receipts,
+            &lines,
+        );
+        report.titles[3] = figtree_reports::filter_criteria(&applied, sort, true);
+        Ok((report, note))
     }
 
     /// Stores what the aged report's options window was set to, then closes it
@@ -7230,6 +7500,72 @@ impl Shell {
         }
     }
 
+    /// Types From and To into the open Modify Report, for tests.
+    pub fn set_modify_range_for_test(&mut self, from: &str, to: &str) {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
+            if let Body::ModifyReport(options) = &mut window.body {
+                options.from = from.to_string();
+                options.to = to.to_string();
+                options.dates_typed();
+            }
+        }
+    }
+
+    /// Picks from the Date list in the open Modify Report, for tests.
+    pub fn choose_modify_dates_for_test(&mut self, choice: &str) {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
+            if let Body::ModifyReport(options) = &mut window.body {
+                let index = modify_report::DATE_CHOICES
+                    .iter()
+                    .position(|name| *name == choice)
+                    .expect("date choice");
+                options.choose_dates(index);
+            }
+        }
+    }
+
+    /// Picks from the Sort by list in the open Modify Report, for tests.
+    pub fn set_modify_sort_for_test(&mut self, choice: &str) {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
+            if let Body::ModifyReport(options) = &mut window.body {
+                options.sort = options
+                    .kind
+                    .sort_choices()
+                    .iter()
+                    .position(|name| *name == choice)
+                    .expect("sort choice");
+            }
+        }
+    }
+
+    /// The Date choice, From and To in the open Modify Report, for tests.
+    pub fn modify_dates_for_test(&self) -> (String, String, String) {
+        self.windows
+            .iter()
+            .filter(|window| window.open)
+            .find_map(|window| match &window.body {
+                Body::ModifyReport(options) => Some((
+                    modify_report::DATE_CHOICES[options.date_choice].to_string(),
+                    options.from.clone(),
+                    options.to.clone(),
+                )),
+                _ => None,
+            })
+            .unwrap_or_default()
+    }
+
+    /// The refusal in the open Modify Report, for tests.
+    pub fn modify_message_for_test(&self) -> String {
+        self.windows
+            .iter()
+            .filter(|window| window.open)
+            .find_map(|window| match &window.body {
+                Body::ModifyReport(options) => options.message.clone(),
+                _ => None,
+            })
+            .unwrap_or_default()
+    }
+
     /// Ticks or clears the zero-amount tick in the open Modify Report, for tests.
     pub fn set_modify_zero_amounts_for_test(&mut self, ticked: bool) {
         for window in &mut self.windows {
@@ -7362,28 +7698,10 @@ impl Shell {
                             Body::AgedOptions(Box::new(window)),
                         )
                     }
-                    (None, Some(kind)) => {
-                        let (year, month) = self
-                            .db
-                            .info()
-                            .map(|info| (info.current_year, info.current_month))
-                            .unwrap_or((2026, 12));
-                        let (from_label, day) = {
-                            let dates = report_dates(year, month);
-                            (dates.2, dates.3)
-                        };
-                        let report_year = year.to_string();
-                        (
-                            kind.title().to_string(),
-                            Body::ModifyReport(Box::new(modify_report::ModifyReport::with_year(
-                                kind,
-                                &day,
-                                &from_label,
-                                &day,
-                                &report_year,
-                            ))),
-                        )
-                    }
+                    (None, Some(kind)) => (
+                        kind.title().to_string(),
+                        Body::ModifyReport(Box::new(self.modify_report_window(kind))),
+                    ),
                     _ => (
                         report.clone(),
                         Body::ReportOptions(Box::new(report_options::ReportOptions::for_report(
@@ -7450,19 +7768,7 @@ impl Shell {
                 .iter()
                 .any(|window| window.title == kind.title() && window.open)
             {
-                let (year, month) = self
-                    .db
-                    .info()
-                    .map(|info| (info.current_year, info.current_month))
-                    .unwrap_or((2026, 12));
-                let dates = report_dates(year, month);
-                let window = modify_report::ModifyReport::with_year(
-                    kind,
-                    &dates.3,
-                    &month_first(year, month),
-                    &dates.3,
-                    &year.to_string(),
-                );
+                let window = self.modify_report_window(kind);
                 self.windows.push(OpenWindow {
                     title: kind.title().to_string(),
                     body: Body::ModifyReport(Box::new(window)),
@@ -12668,7 +12974,29 @@ impl Shell {
                 )
             })
             .unwrap_or(period);
+        let mut note = String::new();
         let report = match kind {
+            ReportKind::CashReceiptsJournal
+            | ReportKind::CashDisbursementsJournal
+            | ReportKind::CheckRegister => {
+                let options = match kind {
+                    ReportKind::CashReceiptsJournal => modify_report::Kind::CashReceiptsJournal,
+                    ReportKind::CashDisbursementsJournal => {
+                        modify_report::Kind::CashDisbursementsJournal
+                    }
+                    _ => modify_report::Kind::CheckRegister,
+                };
+                match self.cash_report(options, &company, &chart) {
+                    Ok((report, left_out)) => {
+                        note = left_out;
+                        Ok(report)
+                    }
+                    Err(message) => {
+                        self.status.message = format!("{} not available: {message}", kind.title());
+                        return;
+                    }
+                }
+            }
             ReportKind::TrialBalance => {
                 // The window's zero-amount tick decides whether quiet accounts
                 // are printed (capture p-146).
@@ -14505,14 +14833,6 @@ impl Shell {
                 &company,
                 &self.party_list_rows(false),
             )),
-            ReportKind::CashReceiptsJournal => Ok(figtree_reports::journal_report(
-                &company,
-                "Cash Receipts Journal",
-                for_period.as_str(),
-                "Transaction Ref",
-                false,
-                &[],
-            )),
             ReportKind::PayrollJournal => Ok(figtree_reports::payroll_journal(
                 &company,
                 &period_label,
@@ -14547,14 +14867,6 @@ impl Shell {
                 &format!("As of {}", figtree_core::arap::Date::today().us_long()),
                 &self.cash_requirement_rows(),
             )),
-            ReportKind::CashDisbursementsJournal => Ok(figtree_reports::journal_report(
-                &company,
-                "Cash Disbursements Journal",
-                for_period.as_str(),
-                "Check #",
-                true,
-                &[],
-            )),
             ReportKind::VendorLedgers => Ok(figtree_reports::party_ledger(
                 &company,
                 for_period.as_str(),
@@ -14576,14 +14888,6 @@ impl Shell {
                 "Invoice/CM #",
                 false,
                 &self.purchase_journal_rows(),
-            )),
-            ReportKind::CheckRegister => Ok(figtree_reports::journal_report(
-                &company,
-                "Check Register",
-                for_period.as_str(),
-                "Check #",
-                true,
-                &[],
             )),
             ReportKind::GeneralLedger => Ok(figtree_reports::general_ledger(
                 figtree_reports::LedgerHeading {
@@ -14620,7 +14924,7 @@ impl Shell {
                         open: true,
                     });
                 }
-                self.status.message = format!("{} from the posted journal", kind.title());
+                self.status.message = format!("{} from the posted journal{note}", kind.title());
             }
             Err(e) => self.status.message = format!("{} not available: {e}", kind.title()),
         }
@@ -15306,6 +15610,12 @@ fn days_in_month(year: i32, month: u8) -> u8 {
 fn month_first(year: i32, month: u8) -> String {
     let name = MONTH_NAMES[(month.clamp(1, 12) - 1) as usize];
     format!("{name} 1, {year}")
+}
+
+/// "Dec 31, 2026", as the report headings print a date.
+fn long_date(date: figtree_core::arap::Date) -> String {
+    let name = MONTH_NAMES[(date.month.clamp(1, 12) - 1) as usize];
+    format!("{name} {}, {}", date.day, date.year)
 }
 
 /// The month names as the statements spell them out.

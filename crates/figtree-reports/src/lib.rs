@@ -2323,8 +2323,8 @@ fn filter_line(title: &str) -> String {
     if title.contains("Purchase Order") {
         "Filter Criteria includes: 1) Includes Drop Shipments. Report order is by Date.          Report is printed in Detail Format."
             .to_string()
-    } else if title == "Payroll Journal" {
-        // The payroll journal orders by check date (capture p-408).
+    } else if title == "Payroll Journal" || title == "Cash Receipts Journal" {
+        // Both order by check date (captures p-408 and p-236).
         "Filter Criteria includes: Report order is by Check Date. Report is printed in Detail Format."
             .to_string()
     } else if title == "General Journal" {
@@ -2505,6 +2505,75 @@ pub fn journal_report(
         money_cell(debit),
         money_cell(credit),
     ]);
+    out
+}
+
+/// The filter sentence for the options a cash report was run with. With no
+/// filter it is the captured sentence (p-228, p-236, p-453); the wording of a
+/// set filter has not been seen in the reference.
+pub fn filter_criteria(filters: &[(&str, &str)], sort: &str, detail: bool) -> String {
+    let mut out = "Filter Criteria includes: ".to_string();
+    if !filters.is_empty() {
+        let set: Vec<String> = filters
+            .iter()
+            .enumerate()
+            .map(|(at, (name, value))| format!("{}) {name}: {value}", at + 1))
+            .collect();
+        out.push_str(&set.join("; "));
+        out.push_str(". ");
+    }
+    out.push_str(&format!("Report order is by {sort}."));
+    if detail {
+        out.push_str(" Report is printed in Detail Format.");
+    }
+    out
+}
+
+/// One check on the Check Register.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CheckRegisterRow {
+    pub number: String,
+    pub date: String,
+    pub payee: String,
+    pub cash_account: String,
+    pub amount: Cents,
+}
+
+/// `Check Register` (capture p-453): one line per check. The capture holds no
+/// checks, so no total line has been seen and none is printed.
+pub fn check_register(
+    company: &str,
+    period: &str,
+    filter: &str,
+    rows: &[CheckRegisterRow],
+) -> Report {
+    let mut out = Report::new(
+        vec![
+            company.to_string(),
+            "Check Register".to_string(),
+            period.to_string(),
+            filter.to_string(),
+        ],
+        vec![
+            money_column("Check #", 14, Align::Left, false),
+            money_column("Date", 10, Align::Left, false),
+            money_column("Payee", 32, Align::Left, false),
+            money_column("Cash Account", 16, Align::Left, false),
+            money_column("Amount", 14, Align::Right, true),
+        ],
+    );
+    if rows.is_empty() {
+        out.note = Some("This report contains no data.".to_string());
+    }
+    for row in rows {
+        out.row(vec![
+            Cell::text(row.number.clone()),
+            Cell::text(row.date.clone()),
+            Cell::text(row.payee.clone()),
+            Cell::text(row.cash_account.clone()),
+            Cell::amount(row.amount),
+        ]);
+    }
     out
 }
 

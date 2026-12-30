@@ -5,8 +5,10 @@
 use crate::{audit, CompanyDb, StoreError};
 use figtree_core::arap::{self, Date, Document, Party, Payment, Terms};
 use figtree_core::inventory::{CostingMethod, Inventory, Item, Qty};
+use figtree_core::journal::JournalEntry;
 use figtree_core::money::Cents;
 use rusqlite::{params, Connection, Row};
+use std::collections::{HashMap, HashSet};
 use uuid::Uuid;
 
 /// One payment or receipt as the reference's Payment List and Check Register
@@ -34,6 +36,54 @@ pub struct PaymentDetails {
     pub period: i64,
     pub cash_account: String,
     pub memo: String,
+    /// The name typed on the check; blank means the party's own name.
+    pub payee: String,
+}
+
+/// The window a cash transaction came from.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CashSource {
+    Receipt,
+    Payment,
+    Check,
+    Payroll,
+}
+
+impl CashSource {
+    /// Payroll is linked through its payslip, so it is never stored here.
+    fn parse(s: &str) -> Result<Self, StoreError> {
+        match s {
+            "receipt" => Ok(Self::Receipt),
+            "payment" => Ok(Self::Payment),
+            "check" => Ok(Self::Check),
+            other => Err(StoreError::BadValue("cash source", other.into())),
+        }
+    }
+}
+
+/// One recorded receipt, payment, written check or payroll check, with the
+/// journal it posted.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CashTransaction {
+    pub source: CashSource,
+    /// The customer, the vendor or the employee; a check to a typed-in payee
+    /// has none.
+    pub party: Option<Uuid>,
+    pub payee: String,
+    pub number: String,
+    pub date: Date,
+    pub cash_account: String,
+    /// What moved through `cash_account`.
+    pub amount: Cents,
+    pub entry: JournalEntry,
+}
+
+/// What `cash_transactions` could and could not stand behind.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct CashTransactions {
+    pub found: Vec<CashTransaction>,
+    /// Older payment rows with no journal, or more than one, that fits them.
+    pub unmatched: Vec<(CashSource, PaymentRecord)>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -322,38 +372,227 @@ impl CompanyDb {
         self.post_document(record, lines, &entry)
     }
 
-    /// Writes one payment row where the posting does not write its own, as a
-    /// written check does (capture p-582 lists them).
-    #[allow(clippy::too_many_arguments)]
-    pub fn insert_payment(
-        &self,
-        kind: &str,
-        party: Uuid,
-        number: &str,
-        date: &str,
-        period: i64,
-        amount: Cents,
-        cash_account: &str,
+    /// Posts a written check: its journal, the payment row the Write Checks
+    /// List shows when the payee is a vendor (capture p-582), and the link that
+    /// tells the cash reports what it is, in one transaction. Returns the
+    /// payment row's id.
+    pub fn post_check(
+        &mut self,
+        entry: &JournalEntry,
+        date: Date,
+        payee: &str,
+        vendor: Option<Uuid>,
         memo: &str,
-    ) -> Result<Uuid, StoreError> {
-        let id = Uuid::new_v4();
-        self.conn.execute(
-            "INSERT INTO payment
-             (id,kind,party_id,number,date,period,amount,cash_account,memo)
-             VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9)",
-            params![
-                id.to_string(),
-                kind,
-                party.to_string(),
-                number,
-                date,
-                period,
-                amount.cents(),
-                cash_account,
-                memo
-            ],
+    ) -> Result<Option<Uuid>, StoreError> {
+        let cash = entry
+            .rows
+            .iter()
+            .find(|row| row.credit > Cents::ZERO)
+            .ok_or_else(|| StoreError::BadValue("check cash line", entry.reference.clone()))?;
+        let tx = self.conn.transaction()?;
+        let payment = vendor.map(|party| Payment::new(party, date, cash.credit));
+        if let Some(payment) = &payment {
+            insert_payment_in(
+                &tx,
+                payment,
+                &PaymentDetails {
+                    kind: "check".into(),
+                    number: entry.reference.clone(),
+                    period: i64::from(entry.period.month),
+                    cash_account: cash.account.clone(),
+                    memo: memo.into(),
+                    payee: payee.into(),
+                },
+            )?;
+            audit(&tx, "save", "payment", &payment.id.to_string())?;
+            change(&tx, "payment", &payment.id.to_string())?;
+        }
+        crate::insert_journal(&tx, entry)?;
+        let payment = payment.map(|payment| payment.id);
+        link_cash_in(
+            &tx,
+            "check",
+            entry,
+            payment,
+            &entry.reference,
+            date,
+            payee,
+            &cash.account,
         )?;
-        Ok(id)
+        tx.commit()?;
+        Ok(payment)
+    }
+
+    /// Every receipt, payment, written check and payroll check on file, each
+    /// with the journal it posted. An ordinary cash journal is never one of
+    /// them.
+    ///
+    /// New saves are read through their stored link. Payments saved before the
+    /// link existed are matched to a journal only when exactly one fits; the
+    /// rest come back as `unmatched`. An older check to a payee with no vendor
+    /// record left nothing but a plain journal, so it cannot be told apart and
+    /// is not listed.
+    pub fn cash_transactions(&self) -> Result<CashTransactions, StoreError> {
+        let mut journals: HashMap<Uuid, JournalEntry> = self
+            .journals()?
+            .into_iter()
+            .filter(|entry| entry.posted)
+            .map(|entry| (entry.id, entry))
+            .collect();
+        let cash_accounts: HashSet<String> = self
+            .chart()?
+            .accounts()
+            .iter()
+            .filter(|account| account.kind == figtree_core::account::AccountType::Cash)
+            .map(|account| account.number.clone())
+            .collect();
+        let mut out = CashTransactions::default();
+        let mut linked = HashSet::new();
+        // An archive opens read-only and is never migrated, so an older one has
+        // no link table.
+        let has_links: bool = self.conn.query_row(
+            "SELECT EXISTS(SELECT 1 FROM sqlite_master
+                           WHERE type='table' AND name='cash_transaction')",
+            [],
+            |row| row.get(0),
+        )?;
+        if has_links {
+            let id = |value: String| {
+                Uuid::parse_str(&value).map_err(|_| StoreError::BadValue("cash link id", value))
+            };
+            let mut stmt = self.conn.prepare(
+                "SELECT c.journal_id,c.payment_id,c.source,c.number,c.date,c.payee,
+                        c.cash_account,p.party_id
+                 FROM cash_transaction c LEFT JOIN payment p ON p.id=c.payment_id
+                 ORDER BY c.id",
+            )?;
+            let mut rows = stmt.query([])?;
+            while let Some(row) = rows.next()? {
+                if let Some(payment) = row.get::<_, Option<String>>(1)? {
+                    linked.insert(id(payment)?);
+                }
+                let Some(entry) = journals.remove(&id(text(row, 0)?)?) else {
+                    continue;
+                };
+                let cash_account = text(row, 6)?;
+                out.found.push(CashTransaction {
+                    source: CashSource::parse(&text(row, 2)?)?,
+                    party: row.get::<_, Option<String>>(7)?.map(id).transpose()?,
+                    payee: text(row, 5)?,
+                    number: text(row, 3)?,
+                    date: parse_date(&text(row, 4)?)?,
+                    amount: moved_through(&entry, &cash_account),
+                    cash_account,
+                    entry,
+                });
+            }
+        }
+
+        // A payslip already names its own journal. One that did not credit a
+        // cash account was not a check.
+        let names: HashMap<Uuid, String> = self
+            .employees()?
+            .into_iter()
+            .map(|employee| (employee.id, employee.name))
+            .collect();
+        for slip in self.all_payslips()? {
+            let Some(entry) = slip.journal_id.and_then(|id| journals.remove(&id)) else {
+                continue;
+            };
+            let Some(cash) = entry.rows.iter().find(|row| {
+                row.credit > Cents::ZERO
+                    && row.credit == slip.net_pay
+                    && cash_accounts.contains(&row.account)
+            }) else {
+                continue;
+            };
+            out.found.push(CashTransaction {
+                source: CashSource::Payroll,
+                party: Some(slip.employee_id),
+                payee: names.get(&slip.employee_id).cloned().unwrap_or_default(),
+                number: entry.reference.clone(),
+                date: parse_date(&slip.run_date)?,
+                cash_account: cash.account.clone(),
+                amount: slip.net_pay,
+                entry,
+            });
+        }
+
+        // Payments from before the link existed.
+        let parties: HashMap<Uuid, PartyRecord> = self
+            .parties()?
+            .into_iter()
+            .map(|record| (record.party.id, record))
+            .collect();
+        let mut legacy = Vec::new();
+        for payment in self.payments()? {
+            if linked.contains(&payment.id) {
+                continue;
+            }
+            // Rows from before the kind column all read "payment", so the party
+            // decides whether the money came in or went out.
+            let source = match CashSource::parse(&payment.kind)? {
+                CashSource::Payment
+                    if parties
+                        .get(&payment.party)
+                        .is_some_and(|record| record.kind == PartyKind::Customer) =>
+                {
+                    CashSource::Receipt
+                }
+                source => source,
+            };
+            let journal = legacy_journal(&payment, source, &journals, &cash_accounts);
+            legacy.push((source, payment, journal));
+        }
+        let mut claims: HashMap<Uuid, usize> = HashMap::new();
+        for journal in legacy.iter().filter_map(|(_, _, journal)| *journal) {
+            *claims.entry(journal).or_default() += 1;
+        }
+        for (source, payment, journal) in legacy {
+            let matched = journal
+                .filter(|id| claims[id] == 1)
+                .and_then(|id| journals.remove(&id))
+                .and_then(|entry| Some((Date::parse(&entry.date).ok()?, entry)));
+            let Some((date, entry)) = matched else {
+                out.unmatched.push((source, payment));
+                continue;
+            };
+            let cash = entry
+                .rows
+                .iter()
+                .find(|row| is_cash_side(row, &payment, source, &cash_accounts));
+            let (cash_account, written) = cash
+                .map(|row| (row.account.clone(), row.description.clone()))
+                .unwrap_or_default();
+            let name = parties
+                .get(&payment.party)
+                .map(|record| record.party.name.clone())
+                .unwrap_or_default();
+            // A check's lines carry the payee as typed, which may be the
+            // vendor's ID; a settlement's carry a shortened internal id.
+            let payee = if source == CashSource::Check
+                && !written.is_empty()
+                && self.party_fields(payment.party)?.get("Vendor ID") != Some(&written)
+            {
+                written
+            } else {
+                name
+            };
+            out.found.push(CashTransaction {
+                source,
+                party: Some(payment.party),
+                payee,
+                number: match source {
+                    CashSource::Receipt => first_filled(&entry.reference, &payment.number),
+                    _ => first_filled(&payment.number, &entry.reference),
+                },
+                date,
+                cash_account,
+                amount: payment.amount,
+                entry,
+            });
+        }
+        Ok(out)
     }
 
     pub fn payments(&self) -> Result<Vec<PaymentRecord>, StoreError> {
@@ -442,6 +681,31 @@ impl CompanyDb {
         }
         apply_payment_in(&tx, &payment, Some(details))?;
         crate::insert_journal(&tx, &entry)?;
+        let payee = if details.payee.trim().is_empty() {
+            tx.query_row(
+                "SELECT name FROM party WHERE id=?1",
+                params![party.to_string()],
+                |row| row.get(0),
+            )?
+        } else {
+            details.payee.trim().to_string()
+        };
+        // The receipts journal prints the customer's reference; a payment is
+        // known by its check number.
+        let (source, number) = match kind {
+            Settlement::Receipt => ("receipt", first_filled(reference, &details.number)),
+            Settlement::Payment => ("payment", first_filled(&details.number, reference)),
+        };
+        link_cash_in(
+            &tx,
+            source,
+            &entry,
+            Some(payment.id),
+            &number,
+            date,
+            &payee,
+            &accounts.bank,
+        )?;
         tx.commit()?;
         Ok(payment)
     }
@@ -747,6 +1011,150 @@ fn write_document_lines_in(
     Ok(())
 }
 
+fn first_filled(first: &str, second: &str) -> String {
+    if first.trim().is_empty() {
+        second.trim().to_string()
+    } else {
+        first.trim().to_string()
+    }
+}
+
+/// The net amount an entry moved through one account, whichever way it went.
+fn moved_through(entry: &JournalEntry, account: &str) -> Cents {
+    let net = entry
+        .rows
+        .iter()
+        .filter(|row| row.account == account)
+        .fold(Cents::ZERO, |sum, row| sum + row.credit - row.debit);
+    if net < Cents::ZERO {
+        Cents::ZERO - net
+    } else {
+        net
+    }
+}
+
+/// Records what a cash journal is, inside the transaction that posts it. The
+/// journal's own audit and change rows cover the link.
+#[allow(clippy::too_many_arguments)]
+fn link_cash_in(
+    tx: &Connection,
+    source: &str,
+    entry: &JournalEntry,
+    payment: Option<Uuid>,
+    number: &str,
+    date: Date,
+    payee: &str,
+    cash_account: &str,
+) -> Result<(), StoreError> {
+    tx.execute(
+        "INSERT INTO cash_transaction(journal_id,payment_id,source,number,date,payee,cash_account)
+         VALUES(?1,?2,?3,?4,?5,?6,?7)",
+        params![
+            entry.id.to_string(),
+            payment.map(|id| id.to_string()),
+            source,
+            number,
+            date_string(date),
+            payee,
+            cash_account
+        ],
+    )?;
+    Ok(())
+}
+
+/// Whether a journal line is the cash side of an older payment row.
+fn is_cash_side(
+    row: &figtree_core::journal::JournalRow,
+    payment: &PaymentRecord,
+    source: CashSource,
+    cash_accounts: &HashSet<String>,
+) -> bool {
+    let moved = if source == CashSource::Receipt {
+        row.debit
+    } else {
+        row.credit
+    };
+    moved == payment.amount
+        && cash_accounts.contains(&row.account)
+        && (payment.cash_account.is_empty() || payment.cash_account == row.account)
+}
+
+/// The one journal an unlinked payment can have posted, or none when nothing
+/// fits or several do.
+fn legacy_journal(
+    payment: &PaymentRecord,
+    source: CashSource,
+    journals: &HashMap<Uuid, JournalEntry>,
+    cash_accounts: &HashSet<String>,
+) -> Option<Uuid> {
+    let paid_on = Date::parse(&payment.date).ok();
+    let party = payment.party.to_string();
+    let mut fits: Vec<&JournalEntry> = journals
+        .values()
+        .filter(|entry| {
+            let Some(cash) = entry
+                .rows
+                .iter()
+                .find(|row| is_cash_side(row, payment, source, cash_accounts))
+            else {
+                return false;
+            };
+            let same_day = paid_on.is_some() && Date::parse(&entry.date).ok() == paid_on;
+            // The wording and line text the posting code itself writes.
+            let settled = |word: &str| {
+                same_day
+                    && entry.description == format!("{word} {}", entry.reference)
+                    && cash.description == party[..8]
+            };
+            !entry.reversing
+                && match source {
+                    CashSource::Receipt => settled("Receipt"),
+                    CashSource::Payment => settled("Payment"),
+                    // Older builds stamped the row with the system date, so a
+                    // numbered check is known by its number instead.
+                    CashSource::Check => {
+                        entry.reference == payment.number
+                            && (same_day || !payment.number.is_empty())
+                            && entry.rows.len() == 2
+                            && entry.rows[0].description == entry.rows[1].description
+                    }
+                    CashSource::Payroll => false,
+                }
+        })
+        .collect();
+    if fits.len() > 1 && !payment.number.is_empty() {
+        fits.retain(|entry| entry.reference == payment.number);
+    }
+    match fits.as_slice() {
+        [entry] => Some(entry.id),
+        _ => None,
+    }
+}
+
+/// Writes one payment row inside the caller's transaction.
+fn insert_payment_in(
+    tx: &Connection,
+    payment: &Payment,
+    details: &PaymentDetails,
+) -> Result<(), StoreError> {
+    tx.execute(
+        "INSERT INTO payment(id,kind,party_id,number,date,period,amount,cash_account,memo)
+         VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9)",
+        params![
+            payment.id.to_string(),
+            details.kind,
+            payment.party.to_string(),
+            details.number,
+            date_string(payment.date),
+            details.period,
+            payment.amount.cents(),
+            details.cash_account,
+            details.memo
+        ],
+    )?;
+    Ok(())
+}
+
 /// Validates a payment against the documents stored in `conn` and writes the
 /// payment, its applications, the paid totals and the audit/change rows inside
 /// the caller's transaction. `details` fills the Payment List columns; a direct
@@ -772,23 +1180,7 @@ fn apply_payment_in(
         }
     }
     match details {
-        Some(details) => {
-            tx.execute(
-                "INSERT INTO payment(id,kind,party_id,number,date,period,amount,cash_account,memo)
-                 VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9)",
-                params![
-                    payment.id.to_string(),
-                    details.kind,
-                    payment.party.to_string(),
-                    details.number,
-                    date_string(payment.date),
-                    details.period,
-                    payment.amount.cents(),
-                    details.cash_account,
-                    details.memo
-                ],
-            )?;
-        }
+        Some(details) => insert_payment_in(tx, payment, details)?,
         None => {
             tx.execute(
                 "INSERT INTO payment(id,party_id,date,amount) VALUES(?1,?2,?3,?4)",

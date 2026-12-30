@@ -131,6 +131,18 @@ fn save_button_refuses_an_invalid_check_and_posts_the_repaired_check_once() {
         .unwrap()
         .iter()
         .any(|row| { row.action == "create" && row.subject == "journal" && row.detail == detail }));
+    // A payee with no vendor record leaves no payment row, but the check is
+    // still known for what it is.
+    assert!(db.payments().unwrap().is_empty());
+    let recorded = db.cash_transactions().unwrap().found;
+    let [check] = recorded.as_slice() else {
+        panic!("expected one check, got {recorded:?}");
+    };
+    assert_eq!(check.source, figtree_store::subledger::CashSource::Check);
+    assert_eq!(check.party, None);
+    assert_eq!(check.payee, "Synthetic Payee");
+    assert_eq!(check.date, figtree_core::arap::Date::today());
+    assert_eq!(check.entry.id, entry.id);
     drop(db);
     drop(harness);
     std::fs::remove_file(path).unwrap();

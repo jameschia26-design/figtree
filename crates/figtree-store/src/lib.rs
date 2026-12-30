@@ -15,7 +15,7 @@ pub mod payroll;
 pub mod subledger;
 pub use subledger::{DocumentKind, DocumentRecord, ItemMove, MoveKind, PartyKind, PartyRecord};
 
-const SCHEMA_VERSION: i64 = 10;
+const SCHEMA_VERSION: i64 = 11;
 
 pub const MIGRATIONS: &[&str] = &[
     // v1
@@ -186,6 +186,19 @@ pub const MIGRATIONS: &[&str] = &[
     // v10: a party restored from a backup whose terms this build does not read
     // yet must say so, rather than pass off zero days as the company's terms.
     "ALTER TABLE party ADD COLUMN terms_known INTEGER NOT NULL DEFAULT 1",
+    // v11: which window posted a cash journal, linked by id, so the cash
+    // journals and the Check Register never guess from amounts and dates. A
+    // check to a payee with no vendor record has no payment row.
+    "CREATE TABLE cash_transaction (
+       id INTEGER PRIMARY KEY AUTOINCREMENT,
+       journal_id TEXT NOT NULL UNIQUE REFERENCES journal(id) ON DELETE CASCADE,
+       payment_id TEXT UNIQUE REFERENCES payment(id) ON DELETE SET NULL,
+       source TEXT NOT NULL,
+       number TEXT NOT NULL,
+       date TEXT NOT NULL,
+       payee TEXT NOT NULL,
+       cash_account TEXT NOT NULL
+     )",
 ];
 
 #[derive(Debug, thiserror::Error)]

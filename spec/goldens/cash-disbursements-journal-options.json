@@ -40,10 +40,11 @@
  },
  "built_here": [
   "the window with the captured range, filter names and shorten-description tick",
-  "OK stores the filters under report.filters.cash-disbursements"
+  "OK stores the filters under report.filters.cash-disbursements and the dates and sort under report.options.cash-disbursements, and the journal is selected by them"
  ],
  "gaps": [
-  "the journal output is the shared one",
+  "the reference has only been captured empty, so voided checks and the wording of a set filter are not confirmed",
+  "Summarize report changes nothing yet; the status line says it is not applied",
   "Columns and Fonts open nothing"
  ]
 }

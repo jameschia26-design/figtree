@@ -171,6 +171,29 @@ fn the_cash_receipts_journal_sorts_by_check_date() {
 }
 
 #[test]
+fn the_cash_reports_open_on_this_period() {
+    for (category, report) in [
+        ("Accounts Receivable", "Cash Receipts Journal"),
+        ("Accounts Payable", "Cash Disbursements Journal"),
+        ("Accounts Payable", "Check Register"),
+    ] {
+        let mut shell = Shell::default();
+        shell.open_report_selector(Some(category));
+        shell.select_report_for_test(category, report);
+        shell.press_selector_options_for_test();
+        assert_eq!(
+            shell.modify_dates_for_test(),
+            (
+                "This Period".to_string(),
+                "Dec 1, 2026".to_string(),
+                "Dec 31, 2026".to_string()
+            ),
+            "{report}"
+        );
+    }
+}
+
+#[test]
 fn the_invoice_register_opens_summarised_and_sorted_by_invoice_number() {
     let mut shell = Shell::default();
     shell.open_report_selector(Some("Accounts Receivable"));
