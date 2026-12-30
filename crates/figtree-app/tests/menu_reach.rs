@@ -13,7 +13,7 @@ fn every_menu_leaf_opens_something_or_explains_itself() {
                 if leaf.greyed {
                     continue;
                 }
-                let mut shell = Shell::default();
+                let mut shell = Shell::synthetic();
                 shell.open_screen_with_menu(&menu.text, &leaf.text);
                 let opened = !shell.window_titles().is_empty();
                 let said = !shell.status_message().trim().is_empty();

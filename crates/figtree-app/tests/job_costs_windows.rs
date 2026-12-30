@@ -3,7 +3,7 @@ use figtree_app::Shell;
 
 #[test]
 fn the_phase_window_opens_and_saves_a_phase() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_with_menu("Maintain", "Job Costs/Phases...");
     assert_eq!(shell.window_titles(), vec!["Maintain Phases".to_string()]);
     assert_eq!(shell.save_phase_for_test("P1", "Rough-in"), "");
@@ -16,7 +16,7 @@ fn the_phase_window_opens_and_saves_a_phase() {
 
 #[test]
 fn the_cost_code_window_opens() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_with_menu("Maintain", "Job Costs/Cost Codes...");
     assert_eq!(
         shell.window_titles(),

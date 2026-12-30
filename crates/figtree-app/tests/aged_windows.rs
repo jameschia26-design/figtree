@@ -16,7 +16,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn aged_payables_prints_the_bill_the_fixture_holds() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     // the demo company already holds bill B-1 for 500.00 from SYN-V1
     assert!(shell.open_menu_item(&item("<Standard> Aged Payables")));
     let text = shell.report_text_for_test("Aged Payables");
@@ -28,7 +28,7 @@ fn aged_payables_prints_the_bill_the_fixture_holds() {
 
 #[test]
 fn the_vendor_ledger_shows_the_bill_as_a_purchase_journal_credit() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Vendor Ledgers")));
     let text = shell.report_text_for_test("Vendor Ledgers");
     assert!(text.contains("Synthetic Vendor One"), "{text}");
@@ -38,7 +38,7 @@ fn the_vendor_ledger_shows_the_bill_as_a_purchase_journal_credit() {
 
 #[test]
 fn the_audit_trail_report_prints_the_reference_columns() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Audit Trail Report")));
     let text = shell.report_text_for_test("Audit Trail Report");
     assert!(text.contains("Audit Trail Report"), "{text}");
@@ -54,7 +54,7 @@ fn the_audit_trail_report_prints_the_reference_columns() {
 
 #[test]
 fn the_payroll_journal_prints_the_pay_run_lines() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Payroll Journal")));
     let text = shell.report_text_for_test("Payroll Journal");
     assert!(text.contains("Payroll Journal"), "{text}");
@@ -74,7 +74,7 @@ fn the_payroll_journal_prints_the_pay_run_lines() {
 
 #[test]
 fn a_posted_pay_run_shows_up_in_the_payroll_journal() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     // Save the payroll wizard's settings, then run a pay run for the fixture employee.
     shell.save_payroll_defaults_for_test();
     assert!(shell.open_menu_item(&item("Employees/Sales Reps...")));

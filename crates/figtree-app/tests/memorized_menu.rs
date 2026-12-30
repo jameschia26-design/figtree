@@ -14,7 +14,7 @@ fn each_memorized_leaf_opens_its_own_window() {
             "Maintain Memorized General Journal Entries",
         ),
     ] {
-        let mut shell = Shell::default();
+        let mut shell = Shell::synthetic();
         shell.open_screen_with_menu("Maintain", &format!("Memorized Transactions/{leaf}"));
         assert_eq!(shell.window_titles(), vec![title.to_string()], "{leaf}");
     }
@@ -22,7 +22,7 @@ fn each_memorized_leaf_opens_its_own_window() {
 
 #[test]
 fn a_memorized_leaf_the_menu_does_not_list_opens_nothing() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_with_menu(
         "Maintain",
         "Memorized Transactions/Inventory Transactions...",
@@ -34,7 +34,7 @@ fn a_memorized_leaf_the_menu_does_not_list_opens_nothing() {
 fn pay_bills_still_asks_for_a_cash_account() {
     // "Payments" is a memorized leaf and also a transaction window; the menu
     // path decides, not the label alone.
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_with_menu("Tasks", "Bills/Pay Bills...");
     assert_eq!(
         shell.window_titles(),

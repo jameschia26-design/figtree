@@ -15,7 +15,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn the_window_opens_on_the_first_cash_account_and_no_rows() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Select for Deposit")));
     assert_eq!(
         shell.window_titles(),
@@ -26,7 +26,7 @@ fn the_window_opens_on_the_first_cash_account_and_no_rows() {
 
 #[test]
 fn a_receipt_taken_through_receipts_shows_on_the_ticket() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     // Post a receipt against the fixture customer, then open the deposit window.
     assert!(shell.open_menu_item(&item("Receipts")));
     shell.choose_cash_account_for_test("1020");
@@ -45,7 +45,7 @@ fn a_receipt_taken_through_receipts_shows_on_the_ticket() {
 
 #[test]
 fn ticking_and_saving_records_the_ticket_and_clears_the_rows() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Receipts")));
     shell.choose_cash_account_for_test("1020");
     shell.fill_settlement_for_test("SYN-C1", "RCPT-9", "12/20/26", "100.00");

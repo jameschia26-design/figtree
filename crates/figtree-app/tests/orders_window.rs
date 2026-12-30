@@ -22,7 +22,7 @@ fn each_of_the_four_opens_its_own_window() {
         ("Proposals", "Proposals"),
         ("Purchase Orders", "Purchase Orders"),
     ] {
-        let mut shell = Shell::default();
+        let mut shell = Shell::synthetic();
         assert!(shell.open_menu_item(&item(word)), "{word}");
         assert!(shell.window_titles().contains(&title.to_string()), "{word}");
     }

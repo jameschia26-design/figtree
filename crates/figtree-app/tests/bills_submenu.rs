@@ -3,7 +3,7 @@ use figtree_app::Shell;
 
 #[test]
 fn enter_bills_opens_the_purchases_window() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_with_menu("Tasks", "Bills/Enter Bills...");
     assert_eq!(
         shell.window_titles(),
@@ -13,7 +13,7 @@ fn enter_bills_opens_the_purchases_window() {
 
 #[test]
 fn pay_bills_asks_for_a_cash_account_first() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_with_menu("Tasks", "Bills/Pay Bills...");
     assert_eq!(
         shell.window_titles(),

@@ -15,7 +15,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn the_window_opens_from_the_maintain_menu() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Inventory Items...")));
     assert_eq!(
         shell.window_titles(),
@@ -25,7 +25,7 @@ fn the_window_opens_from_the_maintain_menu() {
 
 #[test]
 fn a_saved_item_keeps_its_description_and_sales_account() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Inventory Items...")));
     assert_eq!(
         shell.save_item_for_test("SYN-1", "Synthetic Widget", "4000"),

@@ -3,7 +3,7 @@ use figtree_app::{open_archive, Shell};
 
 #[test]
 fn the_archive_picker_asks_before_it_closes_the_company() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_with_menu("File", "Open Archived Company...");
     let titles = shell.window_titles();
     assert!(
@@ -56,7 +56,7 @@ fn opening_an_archive_puts_the_shell_in_read_only() {
         db.save_copy(dir.join("Archive-121026.figtree"))
             .expect("copy");
     }
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(!shell.read_only_for_test());
     shell.open_archive_file_for_test(&dir, "Archive-121026");
     assert!(shell.read_only_for_test(), "an archive opens read-only");
@@ -73,7 +73,7 @@ fn opening_an_archive_puts_the_shell_in_read_only() {
 
 #[test]
 fn an_open_archive_is_marked_read_only_on_the_status_line() {
-    let shell = Shell::default();
+    let shell = Shell::synthetic();
     assert_eq!(shell.read_only_marker(), None);
     assert!(!shell.read_only_for_test());
 }

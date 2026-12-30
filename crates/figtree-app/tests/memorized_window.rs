@@ -3,7 +3,7 @@ use figtree_app::Shell;
 
 #[test]
 fn the_memorized_sales_invoice_window_opens() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_with_menu("Maintain", "Memorized Transactions/Sales Invoices...");
     assert_eq!(
         shell.window_titles(),
@@ -19,7 +19,7 @@ fn the_memorized_sales_invoice_window_opens() {
 
 #[test]
 fn a_memorized_transaction_without_an_id_is_refused() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_with_menu("Maintain", "Memorized Transactions/Payments...");
     assert_eq!(
         shell.window_titles(),

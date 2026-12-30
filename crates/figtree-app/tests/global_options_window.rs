@@ -3,7 +3,7 @@ use figtree_app::{global_options::HideKind, Shell};
 
 #[test]
 fn the_window_opens_on_the_accounting_tab_and_saves() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_with_menu("Options", "Global...");
     assert_eq!(
         shell.window_titles(),

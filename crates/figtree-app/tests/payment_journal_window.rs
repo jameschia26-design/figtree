@@ -15,7 +15,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn the_payment_journal_has_one_tab_and_the_check_number_label() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Payments...")));
     shell.choose_cash_account_for_test("1020");
     shell.press_settlement_journal_for_test();
@@ -31,7 +31,7 @@ fn the_payment_journal_has_one_tab_and_the_check_number_label() {
 
 #[test]
 fn the_payments_recur_opens_create_recurring_payments() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Payments...")));
     shell.choose_cash_account_for_test("1020");
     shell.press_settlement_recur_for_test();

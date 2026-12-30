@@ -15,7 +15,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn a_saved_payment_appears_on_the_payment_list() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Payments...")));
     shell.choose_cash_account_for_test("1020");
     shell.set_settlement_party_for_test("SYN-V1");
@@ -32,7 +32,7 @@ fn a_saved_payment_appears_on_the_payment_list() {
 
 #[test]
 fn equal_same_day_payments_and_a_written_check_each_keep_their_details() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Write Checks...")));
     assert_eq!(
         shell.save_check_for_test("1001", "Synthetic Vendor One", "5000", "100.00"),
@@ -78,7 +78,7 @@ fn equal_same_day_payments_and_a_written_check_each_keep_their_details() {
 
 #[test]
 fn a_receipt_is_not_a_payment_on_this_list() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Receipts...")));
     shell.choose_cash_account_for_test("1020");
     shell.set_settlement_party_for_test("SYN-C1");

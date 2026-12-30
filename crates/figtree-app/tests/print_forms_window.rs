@@ -16,7 +16,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn the_print_button_opens_print_forms_with_the_captured_defaults() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Write Checks...")));
     shell.choose_cash_account_for_test("1020");
     shell.set_write_check_for_test("SYN-V1", "500.00", "5000");
@@ -30,7 +30,7 @@ fn the_print_button_opens_print_forms_with_the_captured_defaults() {
 
 #[test]
 fn printing_with_no_printer_answers_in_the_captured_words() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Write Checks...")));
     shell.choose_cash_account_for_test("1020");
     shell.press_write_check_print_for_test();
@@ -48,7 +48,7 @@ fn printing_with_no_printer_answers_in_the_captured_words() {
 
 #[test]
 fn the_payments_print_button_opens_the_same_window() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Payments...")));
     shell.choose_cash_account_for_test("1020");
     shell.set_settlement_party_for_test("SYN-V1");

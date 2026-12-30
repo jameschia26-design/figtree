@@ -15,7 +15,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn a_saved_job_shows_on_the_job_list_and_the_master_file_list() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert_eq!(
         shell.save_job_for_test("JOB-001", "Synthetic job", "SYN-C1"),
         ""

@@ -16,14 +16,14 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn the_selector_opens_from_the_reports_menu() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Select a Report or Form...")));
     assert_eq!(shell.window_titles(), vec!["Select a Report or Form"]);
 }
 
 #[test]
 fn selecting_a_report_with_a_builder_opens_that_report() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Select a Report or Form...")));
     shell.select_report_for_test("Accounts Payable", "Aged Payables");
     let message = shell.display_selected_report_for_test();
@@ -33,7 +33,7 @@ fn selecting_a_report_with_a_builder_opens_that_report() {
 
 #[test]
 fn a_report_with_an_empty_result_opens_with_the_reference_empty_message() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Select a Report or Form...")));
     shell.select_report_for_test("Accounts Payable", "Check Register");
     assert_eq!(
@@ -49,7 +49,7 @@ fn a_report_with_an_empty_result_opens_with_the_reference_empty_message() {
 /// only, with receipts, payments and checks saved through their windows on, in
 /// and either side of December 2026.
 fn shell_with_cash_activity() -> Shell {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Receipts...")));
     shell.choose_cash_account_for_test("1020");
     for (reference, date, amount) in [
@@ -253,7 +253,7 @@ fn the_check_register_follows_the_dates_sort_and_filter_in_its_options() {
 
 #[test]
 fn the_vendor_list_lists_the_vendors_in_the_demo_file() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Select a Report or Form...")));
     shell.select_report_for_test("Accounts Payable", "Vendor List");
     assert_eq!(
@@ -270,7 +270,7 @@ fn the_vendor_list_lists_the_vendors_in_the_demo_file() {
 
 #[test]
 fn cash_requirements_shows_the_outstanding_bill_with_its_due_date() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Select a Report or Form...")));
     shell.select_report_for_test("Accounts Payable", "Cash Requirements");
     assert_eq!(
@@ -285,7 +285,7 @@ fn cash_requirements_shows_the_outstanding_bill_with_its_due_date() {
 
 #[test]
 fn the_customer_list_and_ledgers_open_with_the_reference_empty_sentence() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Select a Report or Form...")));
     shell.select_report_for_test("Accounts Receivable", "Customer List");
     assert_eq!(
@@ -311,7 +311,7 @@ fn the_customer_list_and_ledgers_open_with_the_reference_empty_sentence() {
 
 #[test]
 fn the_invoice_register_matches_the_reference_fixture_invoice() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Select a Report or Form...")));
     shell.select_report_for_test("Accounts Receivable", "Invoice Register");
     assert_eq!(
@@ -326,7 +326,7 @@ fn the_invoice_register_matches_the_reference_fixture_invoice() {
 
 #[test]
 fn aged_receivables_shows_the_fixture_invoice_in_the_first_bucket() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Select a Report or Form...")));
     shell.select_report_for_test("Accounts Receivable", "Aged Receivables");
     assert_eq!(
@@ -343,7 +343,7 @@ fn aged_receivables_shows_the_fixture_invoice_in_the_first_bucket() {
 
 #[test]
 fn the_chart_of_accounts_report_prints_the_reference_chart() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Select a Report or Form...")));
     shell.select_report_for_test("General Ledger", "Chart of Accounts");
     assert_eq!(
@@ -358,7 +358,7 @@ fn the_chart_of_accounts_report_prints_the_reference_chart() {
 
 #[test]
 fn the_cash_account_register_runs_a_balance_from_the_general_journal() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Select a Report or Form...")));
     shell.select_report_for_test("General Ledger", "Cash Account Register");
     assert_eq!(
@@ -441,7 +441,7 @@ fn a_non_january_income_statement_splits_the_month_from_the_fiscal_year_to_date(
         }
     }
 
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.close_company_for_test();
     shell.open_company_picker_in(&dir);
     shell.open_chosen_company(0);
@@ -491,7 +491,7 @@ fn a_non_january_income_statement_splits_the_month_from_the_fiscal_year_to_date(
 
 #[test]
 fn the_trial_balance_reproduces_the_reference_figures_to_the_cent() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Select a Report or Form...")));
     shell.select_report_for_test("General Ledger", "General Ledger Trial Balance");
     assert_eq!(

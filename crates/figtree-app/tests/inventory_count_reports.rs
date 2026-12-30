@@ -16,7 +16,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn the_physical_inventory_list_prints_the_captured_headers_and_empty_notice() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("<Standard> Physical Inventory List")));
     let text = shell.report_text_for_test("Physical Inventory List");
     assert!(text.contains("Stocking UM"), "{text}");
@@ -25,7 +25,7 @@ fn the_physical_inventory_list_prints_the_captured_headers_and_empty_notice() {
 
 #[test]
 fn the_serial_number_history_prints_its_stacked_item_column() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("<Standard> Serial Number History Report")));
     let text = shell.report_text_for_test("Serial Number History Report");
     assert!(text.contains("Serial Number Status"), "{text}");
@@ -34,7 +34,7 @@ fn the_serial_number_history_prints_its_stacked_item_column() {
 
 #[test]
 fn the_shipment_register_prints_no_empty_notice() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("<Standard> Shipment Register")));
     let text = shell.report_text_for_test("Shipment Register");
     assert!(text.contains("Shipment Status"), "{text}");
@@ -43,7 +43,7 @@ fn the_shipment_register_prints_no_empty_notice() {
 
 #[test]
 fn the_job_estimate_reports_print_the_captured_columns_and_their_empty_notice() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("<Standard> Job Estimates")));
     let text = shell.report_text_for_test("Job Estimates");
     assert!(text.contains("Est. Expenses"), "{text}");
@@ -62,7 +62,7 @@ fn the_job_estimate_reports_print_the_captured_columns_and_their_empty_notice() 
 
 #[test]
 fn the_electronic_payment_register_prints_its_captured_columns() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("<Standard> Electronic Payment Register")));
     let text = shell.report_text_for_test("Electronic Payment Register");
     assert!(text.contains("Check Status"), "{text}");

@@ -5,7 +5,7 @@ use figtree_app::Shell;
 
 #[test]
 fn the_void_invoice_leaf_opens_the_dialog() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_for_test("Void Invoice");
     assert!(
         shell.has_window_for_test("Void Existing Invoice"),
@@ -16,7 +16,7 @@ fn the_void_invoice_leaf_opens_the_dialog() {
 
 #[test]
 fn with_no_invoice_open_the_dialog_refuses() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_for_test("Void Invoice");
     shell.set_void_invoice_date_for_test("not a date");
     shell.press_void_invoice_ok_for_test();

@@ -3,7 +3,7 @@ use figtree_app::Shell;
 
 #[test]
 fn the_window_opens_and_refuses_a_build_with_no_components() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_with_menu("Tasks", "Assemblies...");
     assert_eq!(
         shell.window_titles(),

@@ -9,6 +9,8 @@ pub enum FollowUp {
     PayrollSetup,
     /// The window index whose unsaved record is being asked about.
     Unsaved(usize),
+    /// The budget window whose unsaved figures another budget would replace.
+    UnsavedBudget(usize),
     /// The Payments or Receipts window whose typed transaction is unsaved
     /// (capture p-570).
     SettlementUnsaved(usize),

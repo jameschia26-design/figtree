@@ -3,7 +3,7 @@ use figtree_app::Shell;
 
 #[test]
 fn the_window_saves_a_rounding_account_and_its_structure() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_with_menu("Maintain", "Default Information/General Ledger...");
     assert_eq!(
         shell.window_titles(),

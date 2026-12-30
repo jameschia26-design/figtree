@@ -7,6 +7,10 @@
 use figtree_core::account::{AccountType, Chart};
 use figtree_core::money::Cents;
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
+
+/// The settings key a budget is stored under, ahead of its name.
+const KEY: &str = "budget.";
 
 /// Which accounts the window lists, as the Type box does.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -53,6 +57,10 @@ impl BudgetRow {
             .iter()
             .fold(Cents::ZERO, |sum, text| sum + parse(text))
     }
+
+    fn has_figures(&self) -> bool {
+        self.months.iter().any(|text| !text.trim().is_empty())
+    }
 }
 
 fn parse(text: &str) -> Cents {
@@ -73,6 +81,17 @@ pub struct BudgetWindow {
     pub save_requested: bool,
     #[serde(skip)]
     pub message: Option<String>,
+    /// The names of the company's saved budgets, for the lookup and the arrows.
+    #[serde(skip)]
+    pub saved: Vec<String>,
+    /// The saved budget this window is editing; none on a fresh window.
+    #[serde(skip)]
+    pub loaded: Option<String>,
+    /// The saved budget the lookup or an arrow chose.
+    #[serde(skip)]
+    pub wanted: Option<String>,
+    #[serde(skip)]
+    pub open_requested: bool,
 }
 
 impl Default for BudgetWindow {
@@ -92,17 +111,34 @@ impl BudgetWindow {
             rows: Vec::new(),
             save_requested: false,
             message: None,
+            saved: Vec::new(),
+            loaded: None,
+            wanted: None,
+            open_requested: false,
         }
+    }
+
+    /// The company's saved budgets, in name order.
+    pub fn saved_names(db: &figtree_store::CompanyDb) -> Vec<String> {
+        let prefix = format!("setting.{KEY}");
+        db.settings_with_prefix(KEY)
+            .unwrap_or_default()
+            .iter()
+            .filter_map(|(key, _)| key.strip_prefix(&prefix).map(str::to_string))
+            .collect()
     }
 
     /// Loads a budget by name from the company's settings.
     pub fn load(db: &figtree_store::CompanyDb, name: &str) -> Self {
-        let mut window = db
-            .setting(&format!("budget.{name}"))
+        let stored = db
+            .setting(&format!("{KEY}{name}"))
             .ok()
             .flatten()
-            .and_then(|text| serde_json::from_str::<Self>(&text).ok())
-            .unwrap_or_default();
+            .and_then(|text| serde_json::from_str::<Self>(&text).ok());
+        let loaded = stored.is_some().then(|| name.to_string());
+        let mut window = stored.unwrap_or_default();
+        window.loaded = loaded;
+        window.saved = Self::saved_names(db);
         window.name = name.to_string();
         if window.year == 0 {
             window.year = db.info().map(|info| info.current_year).unwrap_or(2026);
@@ -112,39 +148,87 @@ impl BudgetWindow {
         window
     }
 
-    pub fn store(&self, db: &mut figtree_store::CompanyDb) -> Result<(), String> {
-        if self.name.trim().is_empty() {
+    /// Saves the budget under its name. A name that belongs to a saved budget
+    /// this window did not load is refused rather than written over.
+    pub fn store(&mut self, db: &mut figtree_store::CompanyDb) -> Result<(), String> {
+        let name = self.name.trim().to_string();
+        if name.is_empty() {
             return Err(
                 "You must enter a value in the Budget Name field before continuing.".into(),
             );
         }
+        let key = format!("{KEY}{name}");
+        let taken = db.setting(&key).map_err(|error| error.to_string())?;
+        if taken.is_some() && self.loaded.as_ref() != Some(&name) {
+            return Err("This Budget Name already exists in the company database.".into());
+        }
         let text = serde_json::to_string(self).map_err(|error| error.to_string())?;
-        db.set_setting(&format!("budget.{}", self.name.trim()), &text)
-            .map_err(|error| error.to_string())
+        db.set_setting(&key, &text)
+            .map_err(|error| error.to_string())?;
+        self.loaded = Some(name);
+        self.saved = Self::saved_names(db);
+        Ok(())
     }
 
-    /// Fills one row per account the filter keeps, keeping figures already typed.
+    /// The typed figures by account, leaving out the rows with none.
+    fn figures(&self) -> BTreeMap<&str, &[String]> {
+        self.rows
+            .iter()
+            .filter(|row| row.has_figures())
+            .map(|row| (row.account.as_str(), row.months.as_slice()))
+            .collect()
+    }
+
+    /// True when the description or a figure differs from what is stored.
+    pub fn unsaved(&self, db: &figtree_store::CompanyDb) -> bool {
+        let stored = match &self.loaded {
+            Some(name) => Self::load(db, name),
+            None => Self::new(),
+        };
+        self.description != stored.description || self.figures() != stored.figures()
+    }
+
+    /// Asks the shell to show the saved budget next to this one. A window with
+    /// no saved budget on it starts from the nearer end of the list.
+    fn step(&mut self, forward: bool) {
+        let at = self
+            .loaded
+            .as_ref()
+            .and_then(|name| self.saved.iter().position(|saved| saved == name));
+        let to = match (at, forward) {
+            (Some(at), true) => Some(at + 1),
+            (Some(at), false) => at.checked_sub(1),
+            (None, true) => Some(0),
+            (None, false) => self.saved.len().checked_sub(1),
+        };
+        self.wanted = to.and_then(|to| self.saved.get(to)).cloned();
+        self.open_requested = self.wanted.is_some();
+    }
+
+    /// Fills one row per account the filter keeps, keeping figures already
+    /// typed: a row that holds any stays even when the filter, or the chart,
+    /// no longer has its account, so saving again cannot lose it.
     pub fn fill_from_chart(&mut self, chart: &Chart) {
-        let mut rows = Vec::new();
+        let mut typed = std::mem::take(&mut self.rows);
         for account in chart.accounts() {
-            if !self.filter.keeps(account.kind) {
-                continue;
-            }
-            if account.inactive && !self.show_inactive {
-                continue;
-            }
-            let existing = self
-                .rows
+            let shown =
+                self.filter.keeps(account.kind) && (self.show_inactive || !account.inactive);
+            let existing = typed
                 .iter()
-                .find(|row| row.account == account.number)
-                .cloned();
-            rows.push(existing.unwrap_or_else(|| BudgetRow {
-                account: account.number.clone(),
-                description: account.description.clone(),
-                months: vec![String::new(); 12],
-            }));
+                .position(|row| row.account == account.number)
+                .map(|at| typed.remove(at));
+            match existing {
+                Some(row) if shown || row.has_figures() => self.rows.push(row),
+                None if shown => self.rows.push(BudgetRow {
+                    account: account.number.clone(),
+                    description: account.description.clone(),
+                    months: vec![String::new(); 12],
+                }),
+                _ => {}
+            }
         }
-        self.rows = rows;
+        self.rows
+            .extend(typed.into_iter().filter(BudgetRow::has_figures));
     }
 
     pub fn total(&self) -> Cents {
@@ -202,9 +286,24 @@ pub fn draw_budget(ui: &mut egui::Ui, window: &mut BudgetWindow) {
     ui.horizontal(|ui| {
         ui.label("Budget Name:");
         ui.add(egui::TextEdit::singleline(&mut window.name).desired_width(190.0));
-        let _ = ui.small_button("..");
-        let _ = ui.small_button("<");
-        let _ = ui.small_button(">");
+        let lookup = ui.small_button("..");
+        egui::Popup::menu(&lookup).show(|ui| {
+            if window.saved.is_empty() {
+                ui.label("No budgets are saved.");
+            }
+            for name in &window.saved {
+                if ui.button(name.as_str()).clicked() {
+                    window.wanted = Some(name.clone());
+                    window.open_requested = true;
+                }
+            }
+        });
+        if ui.small_button("<").clicked() {
+            window.step(false);
+        }
+        if ui.small_button(">").clicked() {
+            window.step(true);
+        }
     });
     ui.horizontal(|ui| {
         ui.label("Description:");
@@ -304,6 +403,20 @@ mod tests {
     }
 
     #[test]
+    fn a_row_with_figures_survives_the_filter_and_a_smaller_chart() {
+        let mut window = BudgetWindow::new();
+        window.fill_from_chart(&chart());
+        window.rows[0].months[0] = "100.00".into();
+        window.filter = BudgetFilter::BalanceSheet;
+        window.fill_from_chart(&chart());
+        let numbers: Vec<&str> = window.rows.iter().map(|row| row.account.as_str()).collect();
+        assert_eq!(numbers, ["1010", "4000"]);
+        window.fill_from_chart(&Chart::default());
+        assert_eq!(window.rows.len(), 1);
+        assert_eq!(window.total(), Cents::from_cents(10_000));
+    }
+
+    #[test]
     fn a_rows_total_is_the_sum_of_its_months() {
         let row = BudgetRow {
             account: "4000".into(),
@@ -364,7 +477,7 @@ mod tests {
             true,
         )
         .expect("create");
-        let window = BudgetWindow::new();
+        let mut window = BudgetWindow::new();
         assert_eq!(
             window.store(&mut db),
             Err("You must enter a value in the Budget Name field before continuing.".to_string())

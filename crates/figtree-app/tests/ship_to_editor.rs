@@ -8,7 +8,7 @@ fn run(shell: &mut Shell) {
 }
 
 fn open_ship_editor() -> Shell {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_ship_to_for_test();
     shell
 }

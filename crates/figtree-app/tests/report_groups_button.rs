@@ -5,7 +5,7 @@ use figtree_app::Shell;
 
 #[test]
 fn the_group_button_opens_the_editor() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_for_test("Select a Report or Form");
     {
         let mut harness = egui_kittest::Harness::builder()

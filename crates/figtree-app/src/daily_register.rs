@@ -175,6 +175,8 @@ mod tests {
     fn the_heading_reads_like_the_reference() {
         let day = figtree_core::arap::Date::parse("2026-12-07").expect("date");
         assert_eq!(weekday_heading(day), "Monday, December 07, 2026");
+        let day = figtree_core::arap::Date::parse("12/6/26").expect("date");
+        assert_eq!(weekday_heading(day), "Sunday, December 06, 2026");
     }
 
     #[test]

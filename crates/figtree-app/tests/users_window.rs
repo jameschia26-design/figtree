@@ -15,7 +15,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn a_user_added_in_the_window_is_kept() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Users")));
     assert_eq!(
         shell.window_titles(),
@@ -27,7 +27,7 @@ fn a_user_added_in_the_window_is_kept() {
 
 #[test]
 fn a_repeated_user_is_refused() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Users")));
     assert_eq!(shell.add_user_for_test("Synthetic User"), "");
     let message = shell.add_user_for_test("Synthetic User");

@@ -15,7 +15,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn the_register_opens_on_the_first_cash_account() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Account Register...")));
     assert_eq!(
         shell.window_titles(),
@@ -32,7 +32,7 @@ fn the_register_opens_on_the_first_cash_account() {
 
 #[test]
 fn a_row_typed_into_the_register_posts_and_shows_in_the_grid() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Account Register")));
     let before = shell.register_text_for_test();
     assert_eq!(
@@ -48,7 +48,7 @@ fn a_row_typed_into_the_register_posts_and_shows_in_the_grid() {
 
 #[test]
 fn a_row_naming_an_account_the_chart_lacks_is_refused() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Account Register")));
     let message = shell.register_row_for_test("CHK-901", "9999", "10.00", true);
     assert!(message.contains("9999"), "{message}");

@@ -4,7 +4,7 @@ use figtree_app::Shell;
 
 #[test]
 fn a_split_posts_one_entry_with_a_line_for_each_account() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_with_menu("Tasks", "Account Register...");
     let message = shell.split_register_for_test(
         "SPL-1",
@@ -22,7 +22,7 @@ fn a_split_posts_one_entry_with_a_line_for_each_account() {
 
 #[test]
 fn a_split_that_does_not_add_up_leaves_the_register_unchanged() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_with_menu("Tasks", "Account Register...");
     let message =
         shell.split_register_for_test("SPL-2", "300.00", true, &[("6100", "Rent", "200.00")]);
@@ -35,7 +35,7 @@ fn a_split_that_does_not_add_up_leaves_the_register_unchanged() {
 
 #[test]
 fn a_split_line_with_no_account_asks_for_one() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_with_menu("Tasks", "Account Register...");
     let message = shell.split_register_for_test("SPL-3", "10.00", true, &[("", "Rent", "10.00")]);
     assert_eq!(message, "You must enter a GL account.");

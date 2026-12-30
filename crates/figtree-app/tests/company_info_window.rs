@@ -15,7 +15,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn the_window_opens_filled_from_the_company() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Company Information...")));
     assert_eq!(
         shell.window_titles(),
@@ -26,7 +26,7 @@ fn the_window_opens_filled_from_the_company() {
 
 #[test]
 fn a_saved_address_sticks_and_the_company_name_can_change() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Company Information...")));
     shell.fill_company_info_for_test("SYNTHETIC PARITY FIXTURE", "1 Synthetic Way");
     let (name, address) = shell.company_info_for_test();

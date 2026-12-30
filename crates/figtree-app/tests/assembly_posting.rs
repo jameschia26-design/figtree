@@ -15,7 +15,7 @@ fn item(text: &str) -> MenuItem {
 }
 
 fn fixture() -> Shell {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Inventory Items...")));
     shell.save_item_for_test("WIDGET", "Synthetic widget", "4050");
     shell.set_item_inventory_account_for_test("WIDGET", "1200");

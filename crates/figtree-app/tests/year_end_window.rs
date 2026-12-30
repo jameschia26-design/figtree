@@ -4,7 +4,7 @@ use figtree_app::Shell;
 
 #[test]
 fn the_wizard_lists_the_two_open_years_and_closes_the_oldest() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_with_menu("Tasks", "System/Year-End Wizard");
     assert_eq!(
         shell.window_titles(),

@@ -109,7 +109,7 @@ fn a_posted_invoice_reaches_the_trial_balance() {
 
 #[test]
 fn the_window_refuses_a_customer_it_does_not_know() {
-    let mut shell = figtree_app::Shell::default();
+    let mut shell = figtree_app::Shell::synthetic();
     let item = figtree_app::MenuItem {
         text: "Sales/Invoicing...".into(),
         greyed: false,
@@ -127,7 +127,7 @@ fn the_window_refuses_a_customer_it_does_not_know() {
 
 #[test]
 fn posting_through_the_window_moves_the_ledger() {
-    let mut shell = figtree_app::Shell::default();
+    let mut shell = figtree_app::Shell::synthetic();
     let before = shell.trial_balance_totals_for_test();
     let item = figtree_app::MenuItem {
         text: "Sales/Invoicing...".into(),
@@ -401,7 +401,7 @@ fn entry_item(vendor: bool) -> figtree_app::MenuItem {
 #[test]
 fn unknown_terms_block_the_draft_until_they_are_typed_on_the_record() {
     for vendor in [false, true] {
-        let mut shell = figtree_app::Shell::default();
+        let mut shell = figtree_app::Shell::synthetic();
         shell.add_party_for_test("Restored Party", vendor, false, 0, 0, 0);
         assert!(shell.open_menu_item(&entry_item(vendor)));
         shell.fill_invoice_for_test("Restored Party", "12/10/26", "2", "625.00");
@@ -449,7 +449,7 @@ fn unknown_terms_block_the_draft_until_they_are_typed_on_the_record() {
 #[test]
 fn known_zero_day_terms_still_post_due_the_same_day() {
     for vendor in [false, true] {
-        let mut shell = figtree_app::Shell::default();
+        let mut shell = figtree_app::Shell::synthetic();
         shell.add_party_for_test("Cash Party", vendor, true, 0, 0, 0);
         assert!(shell.open_menu_item(&entry_item(vendor)));
         shell.fill_invoice_for_test("Cash Party", "12/10/26", "1", "10.00");
@@ -505,7 +505,7 @@ fn a_failed_write_keeps_the_draft_open_and_as_typed() {
     }
     // An archive refuses every write, so posting fails inside the store.
     for (vendor, party) in [(false, "Synthetic Buyer"), (true, "Synthetic Seller")] {
-        let mut shell = figtree_app::Shell::default();
+        let mut shell = figtree_app::Shell::synthetic();
         shell.open_archive_file_for_test(&dir, "Archive-121026");
         assert!(shell.read_only_for_test());
         assert!(shell.open_menu_item(&entry_item(vendor)));
@@ -528,7 +528,7 @@ fn a_failed_write_keeps_the_draft_open_and_as_typed() {
 
 #[test]
 fn the_purchase_window_refuses_an_account_the_chart_does_not_hold() {
-    let mut shell = figtree_app::Shell::default();
+    let mut shell = figtree_app::Shell::synthetic();
     let item = figtree_app::MenuItem {
         text: "Purchases/Receive Inventory...".into(),
         greyed: false,

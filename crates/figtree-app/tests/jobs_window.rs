@@ -15,7 +15,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn the_window_opens_from_the_maintain_menu() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Job Costs")));
     assert_eq!(shell.window_titles(), vec!["Maintain Jobs".to_string()]);
 }

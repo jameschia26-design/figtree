@@ -245,7 +245,7 @@ fn the_register_lists_every_payslip_and_totals_them() {
 
 #[test]
 fn payroll_entry_asks_for_the_cash_account_before_it_opens() {
-    let mut shell = figtree_app::Shell::default();
+    let mut shell = figtree_app::Shell::synthetic();
     shell.open_payroll_setup_for_test();
     shell.set_payroll_uen_for_test("202612345K");
     shell.save_payroll_for_test();
@@ -275,7 +275,7 @@ fn payroll_entry_asks_for_the_cash_account_before_it_opens() {
 
 #[test]
 fn the_pay_employees_window_pays_the_ticked_employees() {
-    let mut shell = figtree_app::Shell::default();
+    let mut shell = figtree_app::Shell::synthetic();
     let item = figtree_app::MenuItem {
         text: "Pay Employees...".into(),
         greyed: false,

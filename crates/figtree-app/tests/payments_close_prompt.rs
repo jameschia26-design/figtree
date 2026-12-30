@@ -15,7 +15,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn closing_a_typed_payment_asks_before_it_is_dropped() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Payments...")));
     shell.choose_cash_account_for_test("1020");
     shell.set_settlement_party_for_test("SYN-V1");
@@ -32,7 +32,7 @@ fn closing_a_typed_payment_asks_before_it_is_dropped() {
 
 #[test]
 fn answering_yes_on_the_prompt_posts_the_payment() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Payments...")));
     shell.choose_cash_account_for_test("1020");
     shell.set_settlement_party_for_test("SYN-V1");
@@ -44,7 +44,7 @@ fn answering_yes_on_the_prompt_posts_the_payment() {
 
 #[test]
 fn closing_an_untouched_payment_asks_nothing() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Payments...")));
     shell.choose_cash_account_for_test("1020");
     shell.press_settlement_close_for_test();
@@ -54,7 +54,7 @@ fn closing_an_untouched_payment_asks_nothing() {
 
 #[test]
 fn cancel_on_the_prompt_returns_to_the_payment() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Payments...")));
     shell.choose_cash_account_for_test("1020");
     shell.set_settlement_party_for_test("SYN-V1");
@@ -67,7 +67,7 @@ fn cancel_on_the_prompt_returns_to_the_payment() {
 
 #[test]
 fn the_prompt_carries_yes_no_and_cancel_with_no_tick() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Payments...")));
     shell.choose_cash_account_for_test("1020");
     shell.set_settlement_party_for_test("SYN-V1");

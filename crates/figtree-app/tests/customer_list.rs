@@ -4,7 +4,7 @@ use figtree_app::Shell;
 
 #[test]
 fn the_list_prints_the_contact_and_telephone_the_customer_holds() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     let name = shell
         .customer_list_rows_for_test()
         .first()
@@ -27,7 +27,7 @@ fn the_list_prints_the_contact_and_telephone_the_customer_holds() {
 
 #[test]
 fn a_customer_without_stored_fields_leaves_those_cells_blank() {
-    let shell = Shell::default();
+    let shell = Shell::synthetic();
     let row = shell.customer_list_rows_for_test().remove(0);
     assert_eq!(row[2], "");
     assert_eq!(row[3], "");

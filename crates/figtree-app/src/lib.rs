@@ -306,7 +306,6 @@ enum Body {
     YearEnd(Box<year_end::YearEndWizard>),
     Purge(Box<purge_wizard::PurgeWizard>),
     Review(Box<InternalReview>),
-    Daily(Box<figtree_reports::daily::Register>),
     TicketList(Box<time_expense::TicketList>),
     FinanceCharge(Box<finance_charges::FinanceChargeForm>),
     VoidChecks(Box<void_checks::VoidChecksForm>),
@@ -941,6 +940,9 @@ pub struct Shell {
     db: figtree_store::CompanyDb,
     /// The open company's own file, so the archive picker can look beside it.
     company_file: Option<std::path::PathBuf>,
+    /// Where New Company writes its file and Open Company looks: the folder the
+    /// program was started from.
+    companies_dir: PathBuf,
     /// True while an archived company is open, which refuses every write.
     read_only: bool,
     /// A task tile pressed on a centre page, opened after the frame is drawn.
@@ -948,21 +950,16 @@ pub struct Shell {
 }
 
 impl Default for Shell {
+    /// The program as it starts: no company open, on the startup screen
+    /// (capture p-361).
     fn default() -> Self {
-        let db = demo_company();
-        // A company that was left on a system date keeps opening on it; a fresh
-        // company goes back to the machine's own date.
-        let saved = db.setting("system.date").ok().flatten();
-        figtree_core::arap::set_system_date(
-            saved.and_then(|text| figtree_core::arap::Date::parse(&text).ok()),
-        );
-        let info = db.info().expect("company row");
         Self {
             exit_requested: false,
-            company_open: true,
+            company_open: false,
             pending_defaults: None,
             pending_tile: None,
             company_file: None,
+            companies_dir: std::env::current_dir().unwrap_or_default(),
             read_only: false,
             catalogue: selector::ReportCatalogue::from_json(
                 &std::fs::read_to_string(spec_path("spec/reports.json")).unwrap_or_default(),
@@ -974,20 +971,12 @@ impl Default for Shell {
             centre: 0,
             windows: Vec::new(),
             status: Status {
-                company: info.name,
-                period: period_label(figtree_core::period::Period::new(
-                    info.current_year,
-                    info.current_month,
-                )),
-                mode: if info.accrual {
-                    "Accounting"
-                } else {
-                    "Cash basis"
-                }
-                .into(),
+                company: String::new(),
+                period: String::new(),
+                mode: String::new(),
                 message: "Ready".into(),
             },
-            db,
+            db: figtree_store::CompanyDb::open_memory().expect("in-memory store"),
         }
     }
 }
@@ -1241,6 +1230,23 @@ fn target_exists(label: &str) -> bool {
     let plain = trim_label(label);
     LISTS.iter().any(|(l, _)| plain == trim_label(l))
         || SCREENS.iter().any(|(l, _)| plain == trim_label(l))
+}
+
+impl Shell {
+    /// A test and render fixture: the shell with the synthetic parity company
+    /// already open. The program itself starts with `Shell::default()`.
+    pub fn synthetic() -> Self {
+        let db = demo_company();
+        let info = db.info().expect("company row");
+        let mut shell = Self::default();
+        shell.activate_company(db, None, false, info);
+        shell
+    }
+
+    /// Points New Company and Open Company at another folder, for tests.
+    pub fn set_companies_dir_for_test(&mut self, dir: &Path) {
+        self.companies_dir = dir.to_path_buf();
+    }
 }
 
 impl eframe::App for Shell {
@@ -1584,7 +1590,6 @@ impl Shell {
                     Body::YearEnd(wizard) => year_end::draw_year_end(ui, wizard),
                     Body::Purge(wizard) => purge_wizard::draw_purge_wizard(ui, wizard),
                     Body::Review(review) => draw_internal_review(ui, review),
-                    Body::Daily(register) => draw_daily_register(ui, register),
                     Body::TicketList(list) => time_expense::draw_ticket_list(ui, list),
                     Body::FinanceCharge(form) => finance_charges::draw_finance_charges(ui, form),
                     Body::VoidChecks(form) => void_checks::draw_void_checks(ui, form),
@@ -2928,6 +2933,7 @@ impl Shell {
         request!(Item, save_requested, save_item_form);
         request!(CompanyInfo, ok_requested, save_company_info);
         request!(Budget, save_requested, save_budget);
+        request!(Budget, open_requested, open_wanted_budget);
         request!(Settlement, save_requested, save_settlement);
     }
 
@@ -2938,10 +2944,11 @@ impl Shell {
     }
 
     fn company_directory(&self) -> PathBuf {
-        self.db.path().and_then(|path| path.parent()).map_or_else(
-            || std::env::current_dir().unwrap_or_default(),
-            std::path::Path::to_path_buf,
-        )
+        self.db
+            .path()
+            .and_then(|path| path.parent())
+            .unwrap_or(&self.companies_dir)
+            .to_path_buf()
     }
 
     fn safe_company_file_name(name: &str) -> bool {
@@ -3605,8 +3612,9 @@ impl Shell {
         let _ = take_link_click();
     }
 
-    /// Finishes the New Company wizard: a fresh company, its starter chart and
-    /// the wishes the wizard collected, in one step.
+    /// Finishes the New Company wizard: a company file with its starter chart
+    /// and the wishes the wizard collected. A refusal stays on the wizard and
+    /// leaves the company that was open, if any, as it was.
     pub fn create_company(&mut self, index: usize) {
         let Body::NewCompany(wizard) = &mut self.windows[index].body else {
             return;
@@ -3616,37 +3624,62 @@ impl Shell {
             return;
         }
         let name = wizard.name.trim().to_string();
-        let periods = wizard.period_settings();
-        let accrual = wizard.accounting == 0;
-        let realtime = wizard.posting == 0;
-        let mut db = match figtree_store::CompanyDb::open_memory() {
-            Ok(db) => db,
-            Err(error) => {
-                wizard.message = Some(error.to_string());
-                return;
-            }
+        let path = self.companies_dir.join(format!("{name}.figtree"));
+        let created = if Self::safe_company_file_name(&name) {
+            Self::write_company_file(&path, &name, wizard)
+        } else {
+            Err("The company name cannot be used in a file name.".to_string())
         };
-        if let Err(error) = db.create_company(&name, &periods, accrual, realtime) {
-            wizard.message = Some(error.to_string());
-            return;
-        }
-        for (number, description, kind) in new_company::starter_chart() {
-            let account = figtree_core::account::Chart::new_account(number, description, kind);
-            if let Err(error) = db.add_account(&account) {
-                self.windows[index].body = Body::NewCompany(Box::new(new_company::NewCompany {
-                    message: Some(error.to_string()),
-                    ..new_company::NewCompany::default()
-                }));
-                return;
-            }
-        }
-        match db.info() {
-            Ok(info) => {
-                self.activate_company(db, None, false, info);
+        match created {
+            Ok((db, info)) => {
+                self.activate_company(db, Some(path.clone()), false, info);
+                self.remember_company(&path);
                 self.status.message = format!("{name} created");
             }
-            Err(error) => wizard.message = Some(error.to_string()),
+            Err(error) => wizard.message = Some(error),
         }
+    }
+
+    /// Writes a new company file. A file already there is never opened, and a
+    /// failed attempt removes the file it started.
+    fn write_company_file(
+        path: &Path,
+        name: &str,
+        wizard: &new_company::NewCompany,
+    ) -> Result<(figtree_store::CompanyDb, figtree_store::CompanyInfo), String> {
+        std::fs::OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(path)
+            .map_err(|error| {
+                if error.kind() == std::io::ErrorKind::AlreadyExists {
+                    format!("A company file named {name}.figtree already exists.")
+                } else {
+                    format!("The company file could not be written: {error}")
+                }
+            })?;
+        let fill = || -> Result<_, figtree_store::StoreError> {
+            let mut db = figtree_store::CompanyDb::open(path)?;
+            db.create_company(
+                name,
+                &wizard.period_settings(),
+                wizard.accounting == 0,
+                wizard.posting == 0,
+            )?;
+            let accounts: Vec<_> = new_company::starter_chart()
+                .into_iter()
+                .map(|(number, description, kind)| {
+                    figtree_core::account::Chart::new_account(number, description, kind)
+                })
+                .collect();
+            db.add_accounts(&accounts)?;
+            let info = db.info()?;
+            Ok((db, info))
+        };
+        fill().map_err(|error| {
+            let _ = std::fs::remove_file(path);
+            format!("The company file could not be written: {error}")
+        })
     }
 
     /// Saves the payroll formula window, reporting any refusal on it.
@@ -4300,26 +4333,15 @@ impl Shell {
         self.status.message = "Internal Accounting Review".to_string();
     }
 
-    /// The daily register row labels, for tests.
-    pub fn daily_rows_for_test(&self) -> Vec<&'static str> {
+    /// The open Daily Register window, for tests.
+    pub fn daily_register_for_test(&self) -> Option<&daily_register::DailyRegister> {
         self.windows
             .iter()
+            .filter(|window| window.open)
             .find_map(|window| match &window.body {
-                Body::Daily(register) => Some(register.rows.iter().map(|row| row.kind).collect()),
+                Body::DailyRegister(register) => Some(register.as_ref()),
                 _ => None,
             })
-            .unwrap_or_default()
-    }
-
-    /// The daily register totals (day count, period count), for tests.
-    pub fn daily_register_for_test(&self) -> (usize, usize) {
-        self.windows
-            .iter()
-            .find_map(|window| match &window.body {
-                Body::Daily(register) => Some((register.day_count, register.period_count)),
-                _ => None,
-            })
-            .unwrap_or((0, 0))
     }
 
     /// The review's summary counts, for tests.
@@ -4672,7 +4694,7 @@ impl Shell {
 
     /// Shows the Open Company picker, with the folder the program runs from.
     pub fn open_company_picker(&mut self) {
-        let dir = std::env::current_dir().unwrap_or_default();
+        let dir = self.companies_dir.clone();
         self.open_company_picker_in(&dir);
     }
 
@@ -4806,6 +4828,17 @@ impl Shell {
                     }
                     self.windows[target].open = false;
                 }
+            }
+            notice::FollowUp::UnsavedBudget(target) => {
+                if yes {
+                    self.save_budget(target);
+                    if matches!(self.windows.get(target).map(|window| &window.body),
+                        Some(Body::Budget(budget)) if budget.message.is_some())
+                    {
+                        return;
+                    }
+                }
+                self.show_wanted_budget(target);
             }
             notice::FollowUp::Unsaved(target) => {
                 if !self.windows.get(target).is_some_and(|window| window.open) {
@@ -6817,54 +6850,85 @@ impl Shell {
 
     /// Saves the open budget under its name.
     pub fn save_budget(&mut self, index: usize) {
-        let Some(Body::Budget(window)) = self.windows.get(index).map(|w| &w.body) else {
+        let Some(Body::Budget(window)) = self.windows.get_mut(index).map(|w| &mut w.body) else {
             return;
         };
-        let outcome = window.store(&mut self.db);
-        if let Body::Budget(window) = &mut self.windows[index].body {
-            window.save_requested = false;
-            match outcome {
-                Ok(()) => {
-                    window.message = None;
-                    self.status.message = "Budget saved".to_string();
-                }
-                Err(message) => window.message = Some(message),
+        window.save_requested = false;
+        match window.store(&mut self.db) {
+            Ok(()) => {
+                window.message = None;
+                self.status.message = "Budget saved".to_string();
             }
+            Err(message) => window.message = Some(message),
         }
+    }
+
+    /// The lookup or an arrow chose a saved budget. Typed figures that are not
+    /// saved yet are asked about first (the question is capture p-340's).
+    fn open_wanted_budget(&mut self, index: usize) {
+        let Body::Budget(window) = &mut self.windows[index].body else {
+            return;
+        };
+        window.open_requested = false;
+        if self.read_only || !window.unsaved(&self.db) {
+            self.show_wanted_budget(index);
+            return;
+        }
+        let mut notice = notice::Notice::unsaved_record(index);
+        notice.follow_up = notice::FollowUp::UnsavedBudget(index);
+        self.windows.push(OpenWindow {
+            title: "Figtree Accounting".to_string(),
+            body: Body::Notice(Box::new(notice)),
+            open: true,
+        });
+    }
+
+    fn show_wanted_budget(&mut self, index: usize) {
+        let Some(Body::Budget(window)) = self.windows.get_mut(index).map(|w| &mut w.body) else {
+            return;
+        };
+        let Some(name) = window.wanted.take() else {
+            return;
+        };
+        **window = budgets::BudgetWindow::load(&self.db, &name);
+        window.fill_from_chart(&self.db.chart().unwrap_or_default());
+    }
+
+    /// The open budget window, for tests.
+    pub fn budget_for_test(&self) -> Option<&budgets::BudgetWindow> {
+        self.windows
+            .iter()
+            .filter(|window| window.open)
+            .find_map(|window| match &window.body {
+                Body::Budget(budget) => Some(budget.as_ref()),
+                _ => None,
+            })
     }
 
     /// The budget window's rows, for tests.
     pub fn budget_text_for_test(&self) -> String {
-        self.windows
-            .iter()
-            .find_map(|window| match &window.body {
-                Body::Budget(budget) => Some(
-                    budget
-                        .rows
-                        .iter()
-                        .map(|row| format!("{} {}", row.account, row.description))
-                        .collect::<Vec<_>>()
-                        .join("\n"),
-                ),
-                _ => None,
+        self.budget_for_test()
+            .map(|budget| {
+                budget
+                    .rows
+                    .iter()
+                    .map(|row| format!("{} {}", row.account, row.description))
+                    .collect::<Vec<_>>()
+                    .join("\n")
             })
             .unwrap_or_default()
     }
 
     /// The budget window's grand total, for tests.
     pub fn budget_total_for_test(&self) -> String {
-        self.windows
-            .iter()
-            .find_map(|window| match &window.body {
-                Body::Budget(budget) => Some(budget.total().display()),
-                _ => None,
-            })
+        self.budget_for_test()
+            .map(|budget| budget.total().display())
             .unwrap_or_default()
     }
 
     /// Fills the budget window's rows from the chart, for tests.
     pub fn fill_budget_for_test(&mut self, name: &str, account: &str, month: usize, amount: &str) {
-        for window in &mut self.windows {
+        for window in self.windows.iter_mut().filter(|window| window.open) {
             if let Body::Budget(budget) = &mut window.body {
                 budget.name = name.into();
                 if budget.rows.is_empty() {
@@ -10751,22 +10815,6 @@ impl Shell {
             self.status.message = finance_charges::TITLE.to_string();
             return;
         }
-        if plain == "Daily Register" {
-            let today = figtree_core::arap::Date::today();
-            let entries = self.db.journals().unwrap_or_default();
-            let register =
-                figtree_reports::daily::daily_register(today, (today.year, today.month), &entries);
-            let title = "Daily Register".to_string();
-            if !self.windows.iter().any(|w| w.title == title && w.open) {
-                self.windows.push(OpenWindow {
-                    title,
-                    body: Body::Daily(Box::new(register)),
-                    open: true,
-                });
-            }
-            self.status.message = "Daily Register".to_string();
-            return;
-        }
         if plain == "Internal Accounting Review" {
             self.open_internal_review();
             return;
@@ -11152,16 +11200,17 @@ impl Shell {
             self.status.message = "Maintain Company Information".to_string();
             return;
         }
-        if plain == "Budgets" {
-            let mut window = budgets::BudgetWindow::new();
-            if let Ok(chart) = self.db.chart() {
-                window.fill_from_chart(&chart);
-            }
+        if plain == "Budgets" || plain == "Maintain Budgets" {
             if !self
                 .windows
                 .iter()
                 .any(|w| w.title == "Maintain Budgets" && w.open)
             {
+                // A fresh window is blank (capture p-217); its lookup and
+                // arrows bring up the budgets already saved.
+                let mut window = budgets::BudgetWindow::new();
+                window.saved = budgets::BudgetWindow::saved_names(&self.db);
+                window.fill_from_chart(&self.db.chart().unwrap_or_default());
                 self.windows.push(OpenWindow {
                     title: "Maintain Budgets".to_string(),
                     body: Body::Budget(Box::new(window)),
@@ -11483,17 +11532,6 @@ impl Shell {
                 open: true,
             });
             self.status.message = title.to_string();
-            return;
-        }
-        if plain == "Budgets" || plain == "Maintain Budgets" {
-            let mut window = budgets::BudgetWindow::load(&self.db, "Budget");
-            window.fill_from_chart(&self.db.chart().unwrap_or_default());
-            self.windows.push(OpenWindow {
-                title: "Maintain Budgets".to_string(),
-                body: Body::Budget(Box::new(window)),
-                open: true,
-            });
-            self.status.message = "Maintain Budgets".to_string();
             return;
         }
         if plain == "General Journal" {
@@ -15439,43 +15477,6 @@ fn document_lines_for(
         .collect()
 }
 
-/// Returns the label the user clicked, if any.
-/// The Daily Register window: one line per transaction type with the day and the
-/// period side by side, and the total row at the foot (capture p-308).
-fn draw_daily_register(ui: &mut egui::Ui, register: &mut figtree_reports::daily::Register) {
-    ui.horizontal(|ui| {
-        ui.label(figtree_reports::daily::heading(
-            figtree_core::arap::Date::today(),
-        ));
-        ui.heading("Daily Register");
-    });
-    egui::Grid::new("daily-register")
-        .num_columns(5)
-        .striped(true)
-        .show(ui, |ui| {
-            ui.strong(figtree_reports::daily::COLUMNS[0]);
-            ui.strong("Daily Register Totals");
-            ui.label("");
-            ui.strong("Current Period Totals");
-            ui.label("");
-            ui.end_row();
-            for row in &register.rows {
-                ui.label(row.kind);
-                ui.monospace(row.day_count.to_string());
-                ui.monospace(row.day_amount.display());
-                ui.monospace(row.period_count.to_string());
-                ui.monospace(row.period_amount.display());
-                ui.end_row();
-            }
-            ui.strong("Print Daily Register");
-            ui.monospace(register.day_count.to_string());
-            ui.monospace(register.day_amount.display());
-            ui.monospace(register.period_count.to_string());
-            ui.monospace(register.period_amount.display());
-            ui.end_row();
-        });
-}
-
 /// The Internal Accounting Review window: the summary lines, then every check
 /// with its rows or its "nothing found" line, and the disclaimer at the foot.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -16978,7 +16979,7 @@ mod dispatcher_tests {
         std::fs::create_dir(&dir).unwrap();
         let path = dir.join("new.figtree");
         demo_company().save_copy(&path).unwrap();
-        let mut shell = Shell::default();
+        let mut shell = Shell::synthetic();
         shell.open_screen("Write Checks");
         shell.fill_check_for_test("STALE", "Synthetic Vendor One", "5000", "10.00");
         if let Body::WriteCheck(form) = &mut shell.windows[0].body {
@@ -17037,7 +17038,7 @@ mod party_form_tests {
     #[test]
     fn a_new_form_never_overwrites_the_party_that_holds_its_id() {
         for (vendor, id_label) in [(false, "Customer ID"), (true, "Vendor ID")] {
-            let mut shell = Shell::default();
+            let mut shell = Shell::synthetic();
             let typed = |id: &str, name: &str, net_days: &str| {
                 let mut form = customer::CustomerForm {
                     vendor,
@@ -17161,7 +17162,7 @@ mod hub_tests {
             ]
         );
         for (label, target) in SHORTCUTS {
-            let mut shell = Shell::default();
+            let mut shell = Shell::synthetic();
             shell.open_screen(target);
             assert!(
                 !shell.window_titles().is_empty() || !shell.status_message().trim().is_empty(),

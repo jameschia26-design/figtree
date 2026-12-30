@@ -26,14 +26,6 @@ pub const TYPES: [&str; 15] = [
     "Job Register",
 ];
 
-pub const COLUMNS: [&str; 5] = [
-    "Type",
-    "Total Transactions",
-    "Amount",
-    "Total Transactions",
-    "Amount",
-];
-
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Row {
     pub kind: &'static str,
@@ -121,40 +113,6 @@ pub fn daily_register(day: Date, period: (i32, u8), entries: &[JournalEntry]) ->
     register
 }
 
-/// The window's heading line: "Sunday, December 06, 2026".
-pub fn heading(day: Date) -> String {
-    const WEEKDAYS: [&str; 7] = [
-        "Sunday",
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-    ];
-    const MONTHS: [&str; 12] = [
-        "January",
-        "February",
-        "March",
-        "April",
-        "May",
-        "June",
-        "July",
-        "August",
-        "September",
-        "October",
-        "November",
-        "December",
-    ];
-    format!(
-        "{}, {} {:02}, {}",
-        WEEKDAYS[day.weekday_sun0() as usize],
-        MONTHS[(day.month as usize).clamp(1, 12) - 1],
-        day.day,
-        day.year
-    )
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -207,13 +165,5 @@ mod tests {
             .expect("row");
         assert_eq!(receipts.period_count, 1);
         assert_eq!(receipts.period_amount, Cents::from_cents(100_000));
-    }
-
-    #[test]
-    fn the_heading_reads_sunday_december_06_2026() {
-        assert_eq!(
-            heading(Date::parse("12/6/26").expect("date")),
-            "Sunday, December 06, 2026"
-        );
     }
 }

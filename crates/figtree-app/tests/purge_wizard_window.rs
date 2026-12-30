@@ -1,5 +1,4 @@
 //! Tasks > System > Purge Wizard: welcome, back up, then purge.
-mod common;
 use egui_kittest::{kittest::Queryable, Harness};
 use figtree_app::Shell;
 use figtree_core::period::{Period, PeriodSettings};
@@ -7,7 +6,7 @@ use figtree_store::CompanyDb;
 
 #[test]
 fn the_wizard_opens_on_welcome_and_refuses_to_purge_without_a_backup() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_with_menu("Tasks", "System/Purge Wizard");
     assert_eq!(
         shell.window_titles(),
@@ -21,7 +20,6 @@ fn the_wizard_opens_on_welcome_and_refuses_to_purge_without_a_backup() {
 
 #[test]
 fn the_backup_button_writes_a_company_copy_before_purge() {
-    let _cwd = common::cwd_lock();
     let dir = std::env::temp_dir().join(format!("figtree-purge-{}", uuid::Uuid::new_v4()));
     std::fs::create_dir(&dir).unwrap();
     let path = dir.join("live.figtree");
@@ -36,8 +34,7 @@ fn the_backup_button_writes_a_company_copy_before_purge() {
         .unwrap();
     }
     let mut shell = Shell::default();
-    shell.close_company_for_test();
-    common::open_company_picker_in_dir(&mut shell, &dir);
+    shell.open_company_picker_in(&dir);
     let mut harness = Harness::builder()
         .with_size(egui::vec2(1100.0, 800.0))
         .build_state(|ctx, shell: &mut Shell| shell.ui(ctx), shell);

@@ -3,7 +3,7 @@ use figtree_app::Shell;
 
 #[test]
 fn the_dialog_refuses_a_blank_customer() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert_eq!(
         shell.open_change_id("Customer", ""),
         "You must enter a value in the Customer ID field before continuing."
@@ -12,7 +12,7 @@ fn the_dialog_refuses_a_blank_customer() {
 
 #[test]
 fn renaming_a_customer_changes_the_id_the_reports_print() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert_eq!(shell.open_change_id("Customer", "SYN-C1"), "");
     assert!(shell
         .window_titles()
@@ -26,7 +26,7 @@ fn renaming_a_customer_changes_the_id_the_reports_print() {
 
 #[test]
 fn renaming_to_the_same_id_is_refused() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert_eq!(shell.open_change_id("Customer", "SYN-C1"), "");
     let refusal = shell.change_id_for_test("SYN-C1");
     assert!(refusal.contains("same as the current one"), "{refusal}");

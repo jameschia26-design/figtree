@@ -3,7 +3,7 @@ use figtree_app::Shell;
 
 #[test]
 fn employee_defaults_refuses_and_offers_the_payroll_wizard() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_with_menu("Maintain", "Default Information/Employees...");
     assert_eq!(
         shell.notice_for_test(),
@@ -20,7 +20,7 @@ fn employee_defaults_refuses_and_offers_the_payroll_wizard() {
 
 #[test]
 fn job_and_statement_defaults_open_and_save() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_with_menu("Maintain", "Default Information/Jobs...");
     shell.open_screen_with_menu("Maintain", "Default Information/Statements/Invoices...");
     assert!(shell.window_titles().contains(&"Job Defaults".to_string()));

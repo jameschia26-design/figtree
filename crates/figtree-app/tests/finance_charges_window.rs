@@ -3,7 +3,7 @@ use figtree_app::Shell;
 
 #[test]
 fn the_dialog_opens_on_today_and_posts_a_charge_for_an_overdue_invoice() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_screen_with_menu("Tasks", "Finance Charge...");
     assert_eq!(
         shell.window_titles(),

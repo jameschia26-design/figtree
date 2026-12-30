@@ -15,7 +15,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn the_window_opens_on_the_first_cash_account_and_lists_its_lines() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Account Reconciliation...")));
     assert_eq!(
         shell.window_titles(),

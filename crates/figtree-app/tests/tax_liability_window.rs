@@ -3,7 +3,7 @@ use figtree_app::Shell;
 
 #[test]
 fn the_tax_liability_report_opens_with_its_columns() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     shell.open_report_selector(Some("Payroll"));
     shell.select_report_for_test("Payroll", "Tax Liability Report");
     shell.display_selected_report_for_test();

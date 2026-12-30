@@ -15,7 +15,7 @@ fn item(text: &str) -> MenuItem {
 
 #[test]
 fn the_list_button_opens_the_sales_invoice_list_with_its_rows() {
-    let mut shell = Shell::default();
+    let mut shell = Shell::synthetic();
     assert!(shell.open_menu_item(&item("Sales/Invoicing...")));
     shell.fill_invoice_for_test("Synthetic Customer One", "12/7/26", "4", "250.00");
     shell.save_open_invoice_for_test();

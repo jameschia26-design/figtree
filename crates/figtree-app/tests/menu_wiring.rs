@@ -35,7 +35,7 @@ fn every_menu_leaf_opens_a_window() {
     }
     let visited = paths.len();
     for (top, path) in paths {
-        let mut shell = Shell::default();
+        let mut shell = Shell::synthetic();
         shell.open_screen_with_menu(&top, &path);
         let status = shell.status_message().to_string();
         if status.ends_with("is not wired to a window yet") {
@@ -61,7 +61,7 @@ fn every_captured_shortcut_is_shown() {
     let spec = std::fs::read_to_string("../../spec/menus/shortcuts.json").expect("shortcuts");
     let doc: serde_json::Value = serde_json::from_str(&spec).expect("json");
     let map = doc["shortcuts"].as_object().expect("shortcuts map");
-    let shell = Shell::default();
+    let shell = Shell::synthetic();
 
     // Walk the bar the same way the shortcut map is keyed.
     let mut missing = Vec::new();
