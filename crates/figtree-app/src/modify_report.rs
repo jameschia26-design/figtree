@@ -71,6 +71,7 @@ pub enum Kind {
     CashRequirements,
     Vendor1099,
     PayrollJournal,
+    TransactionDetail,
 }
 
 impl Kind {
@@ -92,6 +93,7 @@ impl Kind {
             Self::CashRequirements => "Modify Report - Cash Requirements",
             Self::Vendor1099 => "Modify Report - 1099 Vendor Report",
             Self::PayrollJournal => "Modify Report - Payroll Journal",
+            Self::TransactionDetail => "Modify Report - Transaction Detail Report",
         }
     }
 
@@ -125,6 +127,8 @@ impl Kind {
             // Only Check Date is observed (capture p-409); the rest is the
             // reference's own ordering for a payroll journal.
             Self::PayrollJournal => &["Check Date", "Employee ID", "Employee Name"],
+            // The report prints "Report order is by Date" (capture p-431).
+            Self::TransactionDetail => &["Date"],
         }
     }
 
@@ -225,6 +229,9 @@ impl Kind {
                 "Employee ID",
                 "Employee Name",
             ],
+            // The report always covers all transaction types, so the window
+            // offers no filter it would not honour.
+            Self::TransactionDetail => &[],
         }
     }
 
@@ -259,6 +266,7 @@ impl Kind {
                 | Self::VendorLedgers
                 | Self::CustomerLedgers
                 | Self::PayrollJournal
+                | Self::TransactionDetail
         )
     }
 
@@ -271,7 +279,13 @@ impl Kind {
         )
     }
 
-    /// The settings key a cash report's dates and sort live under.
+    /// The reports whose dates and sort OK keeps, and which cover the range
+    /// they name.
+    pub fn keeps_range(self) -> bool {
+        self.is_cash() || self == Self::TransactionDetail
+    }
+
+    /// The settings key a report's kept dates and sort live under.
     pub fn options_key(self) -> String {
         self.filter_key()
             .replace("report.filters", "report.options")
@@ -293,6 +307,7 @@ impl Kind {
             Self::CashRequirements => "report.filters.cash-requirements",
             Self::Vendor1099 => "report.filters.vendor-1099",
             Self::PayrollJournal => "report.filters.payroll-journal",
+            Self::TransactionDetail => "report.filters.transaction-detail",
         }
     }
 
@@ -330,8 +345,12 @@ impl Kind {
     }
 
     /// The check register's window has no Summarize report tick (capture p-223).
+    /// The transaction detail prints in summary format only.
     pub fn shows_summarise(self) -> bool {
-        !matches!(self, Self::TrialBalance | Self::CheckRegister)
+        !matches!(
+            self,
+            Self::TrialBalance | Self::CheckRegister | Self::TransactionDetail
+        )
     }
 
     /// The invoice register opens with Summarize report already ticked.
@@ -369,6 +388,8 @@ impl Kind {
             Some(Self::PayrollJournal)
         } else if name.contains("Check Register") {
             Some(Self::CheckRegister)
+        } else if name.contains("Transaction Detail Report") {
+            Some(Self::TransactionDetail)
         } else if name.contains("General Ledger") && !name.contains("Summary") {
             Some(Self::GeneralLedger)
         } else {
@@ -377,9 +398,9 @@ impl Kind {
     }
 }
 
-/// What OK keeps of a cash report's dates and sort, by the names on screen.
+/// What OK keeps of a report's dates and sort, by the names on screen.
 #[derive(Serialize, Deserialize)]
-struct CashOptions {
+struct KeptOptions {
     dates: String,
     from: String,
     to: String,
@@ -414,6 +435,8 @@ pub struct ModifyReport {
     pub filter_value: String,
     #[serde(skip)]
     pub ok_requested: bool,
+    #[serde(skip)]
+    pub cancel_requested: bool,
     /// The Other Options group's two links (capture p-409).
     #[serde(skip)]
     pub columns_requested: bool,
@@ -467,6 +490,7 @@ impl ModifyReport {
                 .collect(),
             filter_value: String::new(),
             ok_requested: false,
+            cancel_requested: false,
             columns_requested: false,
             fonts_requested: false,
             page_setup_requested: false,
@@ -488,7 +512,7 @@ impl ModifyReport {
     /// Typed dates are a range of their own, not the period or year picked
     /// before.
     pub fn dates_typed(&mut self) {
-        if self.kind.is_cash() {
+        if self.kind.keeps_range() {
             self.date_choice = 0;
         }
     }
@@ -509,9 +533,9 @@ impl ModifyReport {
     }
 
     /// The dates and sort to keep, or why the range cannot be used.
-    pub fn cash_options(&self) -> Result<String, String> {
+    pub fn kept_options(&self) -> Result<String, String> {
         self.range()?;
-        serde_json::to_string(&CashOptions {
+        serde_json::to_string(&KeptOptions {
             dates: DATE_CHOICES[self.date_choice.min(DATE_CHOICES.len() - 1)].to_string(),
             from: self.from.clone(),
             to: self.to.clone(),
@@ -525,7 +549,7 @@ impl ModifyReport {
     pub fn restore(&mut self, options: Option<String>, filters: Option<String>) {
         let mut readable = true;
         if let Some(text) = options {
-            let kept = serde_json::from_str::<CashOptions>(&text).ok();
+            let kept = serde_json::from_str::<KeptOptions>(&text).ok();
             let kept = kept.and_then(|kept| {
                 let dates = DATE_CHOICES.iter().position(|name| *name == kept.dates)?;
                 let sorts = self.kind.sort_choices();
@@ -674,7 +698,8 @@ pub fn draw_modify_report(ui: &mut egui::Ui, window: &mut ModifyReport) {
             window.page_setup_requested = true;
         }
     });
-    ui.group(|ui| {
+    let has_filters = !window.kind.filter_names().is_empty();
+    let draw_filters = |ui: &mut egui::Ui| {
         ui.label(FILTERS);
         ui.horizontal_top(|ui| {
             ui.vertical(|ui| {
@@ -731,7 +756,10 @@ pub fn draw_modify_report(ui: &mut egui::Ui, window: &mut ModifyReport) {
                 window.filters.clear();
             }
         });
-    });
+    };
+    if has_filters {
+        ui.group(draw_filters);
+    }
     if let Some(message) = &window.message {
         ui.colored_label(egui::Color32::from_rgb(0x99, 0x00, 0x00), message.clone());
     }
@@ -739,7 +767,11 @@ pub fn draw_modify_report(ui: &mut egui::Ui, window: &mut ModifyReport) {
         if ui.button(BUTTONS[0]).clicked() {
             window.ok_requested = true;
         }
-        let _ = ui.button(BUTTONS[1]);
+        // ponytail: Cancel answers for the Transaction Detail only; drop the
+        // kind check when the other reports' Cancel is taken up.
+        if ui.button(BUTTONS[1]).clicked() && window.kind == Kind::TransactionDetail {
+            window.cancel_requested = true;
+        }
         let _ = ui.button(BUTTONS[2]);
     });
 }
@@ -821,6 +853,32 @@ mod tests {
     }
 
     #[test]
+    fn the_transaction_detail_window_answers_ok_and_cancel() {
+        use egui_kittest::{kittest::Queryable, Harness};
+        for (button, answer) in [("OK", (true, false)), ("Cancel", (false, true))] {
+            let window = ModifyReport::new(
+                Kind::TransactionDetail,
+                "Dec 31, 2026",
+                "Dec 7, 2026",
+                "Dec 7, 2026",
+            );
+            assert_eq!(DATE_CHOICES[window.date_choice], "Specific Period");
+            let mut harness = Harness::builder()
+                .with_size(egui::vec2(900.0, 900.0))
+                .build_ui_state(
+                    |ui, window: &mut ModifyReport| draw_modify_report(ui, window),
+                    window,
+                );
+            harness.run();
+            assert!(harness.query_by_label(FILTERS).is_none());
+            harness.get_by_label(button).click();
+            harness.run();
+            let window = harness.state();
+            assert_eq!((window.ok_requested, window.cancel_requested), answer);
+        }
+    }
+
+    #[test]
     fn report_names_choose_the_right_kind() {
         assert_eq!(
             Kind::from_report_name("<Standard> Trial Balance"),
@@ -833,6 +891,10 @@ mod tests {
         assert_eq!(
             Kind::from_report_name("<Standard> GL Account Summary"),
             None
+        );
+        assert_eq!(
+            Kind::from_report_name("Transaction Detail Report"),
+            Some(Kind::TransactionDetail)
         );
     }
 }

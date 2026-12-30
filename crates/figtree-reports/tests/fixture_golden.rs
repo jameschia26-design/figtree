@@ -1018,17 +1018,24 @@ fn the_account_variance_prints_the_captured_columns_and_sub_totals() {
     }
 }
 
-/// Capture p-431: one line per posted transaction.
+fn day(text: &str) -> figtree_core::arap::Date {
+    figtree_core::arap::Date::parse(text).expect("date")
+}
+
+/// Capture p-431: nothing was posted on the one day the report covers.
 #[test]
-fn the_transaction_detail_prints_one_line_per_posted_transaction() {
+fn the_transaction_detail_is_empty_on_a_day_without_postings() {
     let report = figtree_reports::transaction_detail(
         "SYNTHETIC PARITY FIXTURE",
-        "For the Period From Dec 7, 2026 to Dec 7, 2026",
+        day("2026-12-07"),
+        day("2026-12-07"),
         &fixture_entries(),
     );
     let page = report.render_text();
     let text = page.lines.join("\n");
     for title in [
+        "For the Period From Dec 7, 2026 to Dec 7, 2026",
+        "This report contains no data.",
         "Transaction Detail Report",
         "Transaction Type",
         "Reference",
@@ -1037,13 +1044,76 @@ fn the_transaction_detail_prints_one_line_per_posted_transaction() {
     ] {
         assert!(text.contains(title), "{title} missing:\n{text}");
     }
-    let posted = fixture_entries().iter().filter(|e| e.posted).count();
-    let lines = page
-        .lines
-        .iter()
-        .filter(|line| line.contains("General Journal"))
-        .count();
-    assert_eq!(lines, posted);
+    assert!(!text.contains("General Journal"), "{text}");
+}
+
+/// The rows are the posted transactions of the range the heading names, both
+/// ends included, in date order however each date was written.
+#[test]
+fn the_transaction_detail_lists_each_posted_transaction_of_its_range_once() {
+    let entry = |date: &str, reference: &str, dollars: &str| {
+        posted(
+            date,
+            reference,
+            vec![
+                JournalRow::debit("1010", "", amount(dollars)),
+                JournalRow::credit("4000", "", amount(dollars)),
+            ],
+        )
+    };
+    let mut draft = entry("12/20/26", "UNPOSTED", "99.00");
+    draft.posted = false;
+    let entries = [
+        entry("1/2/2027", "LAST", "6.00"),
+        entry("2027-01-03", "AFTER", "99.00"),
+        entry("12/9/26", "NINTH", "2.00"),
+        entry("not a date", "UNREADABLE", "99.00"),
+        entry("13/40/26", "IMPOSSIBLE", "99.00"),
+        draft,
+        entry("2026-12-10", "TENTH-B", "4.00"),
+        entry("12/10/26", "TENTH-A", "3.00"),
+        entry("Dec 31, 2026", "YEAR-END", "5.00"),
+        entry("11/30/26", "FIRST", "1.00"),
+        entry("11/29/2026", "BEFORE", "99.00"),
+    ];
+    let rows = |from: &str, to: &str| -> (String, Vec<String>) {
+        let report = figtree_reports::transaction_detail(
+            "SYNTHETIC PARITY FIXTURE",
+            day(from),
+            day(to),
+            &entries,
+        );
+        let lines = report.render_text().lines;
+        let rows = lines
+            .iter()
+            .filter(|line| line.contains("General Journal"))
+            .map(|line| line.split_whitespace().collect::<Vec<_>>().join(" "))
+            .collect();
+        (lines.join("\n"), rows)
+    };
+
+    let (text, listed) = rows("2026-11-30", "2027-01-02");
+    assert!(
+        text.contains("For the Period From Nov 30, 2026 to Jan 2, 2027"),
+        "{text}"
+    );
+    assert!(!text.contains("This report contains no data."), "{text}");
+    assert_eq!(
+        listed,
+        [
+            "11/30/26 General Journal FIRST 1.00",
+            "12/9/26 General Journal NINTH 2.00",
+            "12/10/26 General Journal TENTH-A 3.00",
+            "12/10/26 General Journal TENTH-B 4.00",
+            "12/31/26 General Journal YEAR-END 5.00",
+            "1/2/27 General Journal LAST 6.00",
+        ],
+        "{text}"
+    );
+
+    // A one-day range covers that day.
+    let (text, listed) = rows("2026-12-09", "2026-12-09");
+    assert_eq!(listed, ["12/9/26 General Journal NINTH 2.00"], "{text}");
 }
 
 /// Capture p-437: the customer's documents with the remaining amount and the
