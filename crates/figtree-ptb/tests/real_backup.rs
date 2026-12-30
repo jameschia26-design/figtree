@@ -62,21 +62,43 @@ fn a_real_backup_reads_without_changing_a_byte_and_refuses_to_become_a_company()
         "every account the chart yields carries a number"
     );
 
-    // The journals are not fully decoded in this file, and that must show up as
-    // a refusal rather than as a company with money missing.
-    use figtree_ptb::PtbError;
+    assert_eq!(accounts.len(), 142);
+
+    // Both journal tables read whole: as many records as the file counts.
+    for (name, count) in [("JRNLHDR.DAT", 4980), ("JRNLROW.DAT", 23_110)] {
+        let table = summaries.iter().find(|s| s.name == name).expect("table");
+        assert_eq!((table.records, table.bad_records), (count, 0), "{name}");
+    }
+    let Ok(journals) = backup.journals() else {
+        panic!("the legacy journals could not be read");
+    };
+    assert_eq!(journals.len(), 4980);
+    let postings: usize = journals.iter().map(|j| j.rows.len()).sum();
+    assert_eq!(postings, 18_951);
+    let Ok(rows) = backup.journal_rows() else {
+        panic!("the legacy rows could not be read");
+    };
+    assert_eq!(rows.len(), postings, "every posting has its header");
+    let unbalanced = journals
+        .iter()
+        .map(|j| j.totals())
+        .filter(|(debit, credit)| debit != credit)
+        .count();
+    assert_eq!(unbalanced, 0, "every journal balances to the cent");
+
+    // One header has no row in the file at all. What it moved is not known, so
+    // the file must not become a company, and that must be the reason given.
+    let without_rows = journals
+        .iter()
+        .filter(|j| j.rows.is_empty() && !j.figure_absent)
+        .count();
+    assert_eq!(without_rows, 1);
     assert!(
         matches!(
             backup.read_company(),
-            Err(PtbError::MalformedJournal(_)
-                | PtbError::MissingJournal(_)
-                | PtbError::InvalidHeaderKey
-                | PtbError::AmbiguousHeader
-                | PtbError::OrphanJournalRows
-                | PtbError::MissingAmounts(_)
-                | PtbError::NoFigures)
+            Err(figtree_ptb::PtbError::MissingAmounts(_))
         ),
-        "the legacy journals must be refused rather than restored with money missing"
+        "the legacy backup must be refused for the document without rows"
     );
 
     assert_eq!(

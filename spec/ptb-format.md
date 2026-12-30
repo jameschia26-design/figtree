@@ -14,6 +14,13 @@ outside the repository; no company content is recorded, only structure.
 | A record starts `<number u16><flags u16><key id u16><key length u16><key bytes>` | every slot whose key length stays inside the page parses |
 | Data fields follow `<tag u16><flags u8><length u16><bytes>` | the pattern `08 00 00 11 00` + 16-byte GUID occurs throughout |
 | Page 0 is the file header page, not a data page | its slot table never validates |
+| The file header has a second copy at byte 8192; the one with the higher `u32` at offset 6 is current, and its `u32` at 28 is the exact record count | both journal tables of ten backups |
+| A data page starts with its logical id (`u32`) and has a `u16` version at offset 6; a lower version of the same id is a superseded copy | leaving those out gives exactly the recorded count |
+| A record starts with a 6-byte pointer to its next part, `<logical page u32><slot u16>`, or six `ff` bytes; slot 0 is the last word of the page | every split journal record joins to its full length |
+| Journal records are run-length coded: `<literal length u16><literal>` then `<run length u16><fill u8>`, in turn. A journal "tag" is a run length, not a field code | every record expands to 6207 (`JrnlHdr`) or 461 (`JrnlRow`) bytes, the extents in `spec/schema.json` |
+| The fields of those two records sit at the offsets in `spec/schema.json` | every transaction balances and every row finds its header |
+| The allocation map (`00 50 50 00` at offset 2) takes 8192 bytes, so with 4096-byte pages its second half has no header | words such as `0222`, `09a8` and `fffe` at offset 4 there are map entries |
+| An index root page holds another page's number at offset 14 | other index pages hold 0 or `ffff` there |
 | Index pages use a different header layout | count is not at offset 14 on those pages |
 
 ## Dictionary members

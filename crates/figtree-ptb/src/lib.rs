@@ -8,6 +8,7 @@
 //! The importer never writes to the source file: everything is read into
 //! memory, and only counts and mapped fields leave this crate.
 
+use std::borrow::Cow;
 use std::cell::Cell;
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::fmt;
@@ -53,6 +54,8 @@ pub enum PtbError {
     NoFigures,
     /// The chart yielded no account, so the file cannot become a company.
     EmptyChart,
+    /// A ledger row posts to an account the readable chart does not hold.
+    UnknownAccount(String),
 }
 
 impl fmt::Display for PtbError {
@@ -88,6 +91,10 @@ impl fmt::Display for PtbError {
                  so the file cannot be imported"
             ),
             Self::EmptyChart => write!(f, "the chart holds no account that could be read"),
+            Self::UnknownAccount(number) => write!(
+                f,
+                "a journal row posts to account {number}, which could not be read from the chart"
+            ),
         }
     }
 }
@@ -354,23 +361,19 @@ pub struct Record {
 }
 
 impl Dat<'_> {
-    /// The account id each account number carries in the ledger rows.
+    /// Account number by the id the ledger rows carry.
     ///
-    /// The chart keeps a number-keyed index page whose entries are the four
-    /// digits of the number and then a word that reads as `0x6ff + id`. The
-    /// same file proves the reading: 1010 carries id 1, 1100 id 3, 1500 id 7,
-    /// 4000 id 21, 5000 id 27 and 3920 id 51, and every one of those is the
-    /// byte the posted journal rows carry for that account.
+    /// The chart keeps a number-keyed index page whose entries are the account
+    /// number in sixteen NUL-padded bytes and then a word that reads as
+    /// `0x6ff + id`. The same file proves the reading: 1010 carries id 1, 1100
+    /// id 3, 1500 id 7, 4000 id 21, 5000 id 27 and 3920 id 51, and every one of
+    /// those is the id the posted journal rows carry for that account.
     ///
     /// Entries that do not read as a number and an id are left out rather than
     /// guessed at; a caller that finds an account missing keeps its rows
-    /// unattached.
-    /// Account number by id, the inverse of [`Dat::account_ids`] and kept by
-    /// id rather than by number.
-    ///
-    /// The index can list the same number twice — a real company's chart does,
-    /// six times — and building the map the other way round silently drops one
-    /// of the two ids, which costs every row that names it its account.
+    /// unattached. The map is kept by id because two ids that name the same
+    /// number must both stay readable. The whole field is read: cut to four
+    /// digits, a real chart's longer numbers pass for other accounts.
     pub fn account_numbers(&self) -> std::collections::BTreeMap<u16, String> {
         let mut numbers = std::collections::BTreeMap::new();
         let pages = self.raw.len() / self.page_size;
@@ -382,62 +385,30 @@ impl Dat<'_> {
             }
             let mut at = base + INDEX_HEADER_LEN;
             while at + INDEX_ENTRY_LEN <= base + self.page_size {
-                let key = &self.raw[at..at + 4];
-                if !key.iter().all(u8::is_ascii_digit) {
+                let number = trim_text(&self.raw[at..at + INDEX_ID_AT]);
+                if !looks_like_text(&number) {
                     break;
                 }
-                let word = u32::from_le_bytes([
-                    self.raw[at + INDEX_ID_AT],
-                    self.raw[at + INDEX_ID_AT + 1],
-                    self.raw[at + INDEX_ID_AT + 2],
-                    self.raw[at + INDEX_ID_AT + 3],
-                ]);
-                let Some(id) = word.checked_sub(INDEX_ID_BIAS) else {
+                let Some(id) = dword(self.raw, at + INDEX_ID_AT).checked_sub(INDEX_ID_BIAS) else {
                     break;
                 };
                 if !(1..=0x1ff).contains(&id) {
                     break;
                 }
-                numbers.insert(id as u16, String::from_utf8_lossy(key).to_string());
+                numbers.insert(id as u16, number);
                 at += INDEX_ENTRY_LEN;
             }
         }
         numbers
     }
 
+    /// The id each account number carries, the inverse of
+    /// [`Dat::account_numbers`].
     pub fn account_ids(&self) -> std::collections::BTreeMap<String, u16> {
-        let mut ids = std::collections::BTreeMap::new();
-        let pages = self.raw.len() / self.page_size;
-        for page in 0..pages {
-            let base = page * self.page_size;
-            let kind = u16::from_le_bytes([self.raw[base + 4], self.raw[base + 5]]);
-            if kind != CHART_NUMBER_INDEX {
-                continue;
-            }
-            let mut at = base + INDEX_HEADER_LEN;
-            while at + INDEX_ENTRY_LEN <= base + self.page_size {
-                let key = &self.raw[at..at + 4];
-                if !key.iter().all(u8::is_ascii_digit) {
-                    break;
-                }
-                let word = u32::from_le_bytes([
-                    self.raw[at + INDEX_ID_AT],
-                    self.raw[at + INDEX_ID_AT + 1],
-                    self.raw[at + INDEX_ID_AT + 2],
-                    self.raw[at + INDEX_ID_AT + 3],
-                ]);
-                let Some(id) = word.checked_sub(INDEX_ID_BIAS) else {
-                    break;
-                };
-                if !(1..=0x1ff).contains(&id) {
-                    break;
-                }
-                let number = String::from_utf8_lossy(key).to_string();
-                ids.insert(number, id as u16);
-                at += INDEX_ENTRY_LEN;
-            }
-        }
-        ids
+        self.account_numbers()
+            .into_iter()
+            .map(|(id, number)| (number, id))
+            .collect()
     }
 }
 
@@ -464,6 +435,31 @@ impl Record {
     pub fn int(&self, tag: u16) -> Option<i64> {
         let f = self.field(tag)?;
         Some(signed_le(&f.data))
+    }
+
+    /// Length of the record once its runs are filled back in.
+    fn size(&self) -> usize {
+        self.key.len()
+            + self
+                .fields
+                .iter()
+                .map(|f| usize::from(f.tag) + f.data.len())
+                .sum::<usize>()
+    }
+
+    /// The bytes at a fixed offset of the filled-in record. The file stores a
+    /// record as literal bytes with runs between them, so what reads as an
+    /// entry is `<run length><fill byte><literal length><literal>`.
+    fn window<const N: usize>(&self, at: usize) -> [u8; N] {
+        let mut bytes = self
+            .key
+            .iter()
+            .copied()
+            .chain(self.fields.iter().flat_map(|f| {
+                std::iter::repeat_n(f.flags, usize::from(f.tag)).chain(f.data.iter().copied())
+            }))
+            .skip(at);
+        std::array::from_fn(|_| bytes.next().unwrap_or(0))
     }
 }
 
@@ -516,12 +512,17 @@ impl<'a> Dat<'a> {
             return Err(PtbError::UnknownPageSize(page_size as u16));
         }
         let pages = raw.len() / page_size;
+        let journal = matches!(name, JOURNAL_HEADERS | JOURNAL_ROWS);
+        if journal {
+            if let Some(dat) = Self::journal(name, raw, page_size) {
+                return Ok(dat);
+            }
+        }
         let mut records = Vec::new();
         let mut data_pages = 0;
         let mut skipped_pages = 0;
         let mut bad_records = 0;
         let mut invalid_pages = 0;
-        let journal = matches!(name, JOURNAL_HEADERS | JOURNAL_ROWS);
         for (index, page) in raw.chunks_exact(page_size).enumerate() {
             match page_records(page, journal) {
                 Some((mut recs, bad)) => {
@@ -600,6 +601,121 @@ impl<'a> Dat<'a> {
         })
     }
 
+    /// A journal table as the reference writes it: superseded page copies left
+    /// out, records split between pages joined, and the result held against the
+    /// file's own record count. Every loss counts as a bad record or an invalid
+    /// page, which refuses the restore.
+    ///
+    /// `None` when the data pages carry no logical id. The reference numbers
+    /// every data page; only hand-built tables have none, and their records
+    /// stand alone.
+    fn journal(name: &str, raw: &'a [u8], page_size: usize) -> Option<Self> {
+        let total = raw.len() / page_size;
+        let mut pages = Vec::with_capacity(total);
+        let mut map_continues = false;
+        for page in raw.chunks_exact(page_size).skip(1) {
+            // An allocation map takes 8192 bytes. With 4096-byte pages its
+            // second half has no header, so nothing there is a page type.
+            if !std::mem::take(&mut map_continues) {
+                map_continues = page_size == 4096 && allocation_map(page);
+                pages.push(page);
+            }
+        }
+        let mut newest: HashMap<u32, u16> = HashMap::new();
+        for page in &pages {
+            if word(page, PAGE_TYPE_AT) == PAGE_TYPE_DATA {
+                let version = newest.entry(dword(page, 0)).or_default();
+                *version = (*version).max(word(page, VERSION_AT));
+            }
+        }
+        if newest.len() == 1 && newest.contains_key(&0) {
+            return None;
+        }
+
+        let header = live_header(raw, page_size);
+        // ponytail: past 65535 updates the 16-bit page versions could wrap and
+        // no longer say which copy is newest, so such a file is refused. Read
+        // the allocation map instead if one ever turns up.
+        let mut invalid_pages = usize::from(dword(header, VERSION_AT) > u32::from(u16::MAX));
+        let mut data_pages = 0;
+        let mut bad_records = 0usize;
+        let mut order = Vec::new();
+        let mut fragments = HashMap::new();
+        for page in pages {
+            if word(page, PAGE_TYPE_AT) != PAGE_TYPE_DATA {
+                invalid_pages += usize::from(!journal_metadata_page(page));
+                continue;
+            }
+            let id = dword(page, 0);
+            if newest[&id] != word(page, VERSION_AT) {
+                continue;
+            }
+            let Some((slots, end)) = slot_offsets(page).filter(|_| id != 0) else {
+                invalid_pages += 1;
+                continue;
+            };
+            data_pages += 1;
+            for (i, &(start, slot)) in slots.iter().enumerate() {
+                let end = slots.get(i + 1).map_or(end, |next| next.0);
+                let fragment = &page[start..end];
+                if fragment.len() < FRAGMENT_PREFIX_LEN
+                    || fragments.insert((id, slot), fragment).is_some()
+                {
+                    bad_records += 1;
+                }
+                order.push((id, slot));
+            }
+        }
+
+        let continued: HashSet<_> = fragments
+            .values()
+            .filter_map(|f| next_fragment(f))
+            .collect();
+        let whole = if name == JOURNAL_HEADERS {
+            HEADER_LEN
+        } else {
+            ROW_LEN
+        };
+        let mut records = Vec::new();
+        for at in order {
+            if continued.contains(&at) {
+                continue;
+            }
+            let Some(head) = fragments.remove(&at) else {
+                continue;
+            };
+            let mut next = next_fragment(head);
+            let mut record = Cow::Borrowed(head);
+            // Each fragment is taken once, so a pointer loop cannot run on.
+            while let Some(part) = next.and_then(|at| fragments.remove(&at)) {
+                record
+                    .to_mut()
+                    .extend_from_slice(&part[FRAGMENT_PREFIX_LEN..]);
+                next = next_fragment(part);
+            }
+            match parse_record(&record, true) {
+                Ok(record) if next.is_none() && !record.truncated && record.size() == whole => {
+                    records.push(record);
+                }
+                _ => bad_records += 1,
+            }
+        }
+        bad_records += fragments.len();
+        let recorded = dword(header, RECORD_COUNT_AT) as usize;
+        Some(Self {
+            name: name.to_string(),
+            page_size,
+            pages: total,
+            data_pages,
+            skipped_pages: total - data_pages,
+            bad_records: bad_records.max(recorded.abs_diff(records.len())),
+            duplicate_records: 0,
+            records,
+            raw,
+            invalid_pages,
+        })
+    }
+
     /// Bytes past the last record in each allocated record area, as a diagnostic
     /// for unknown layouts. Free space and slot words are not padding.
     pub fn trailing_padding(&self) -> Vec<usize> {
@@ -608,7 +724,7 @@ impl<'a> Dat<'a> {
             let Some((slots, end)) = slot_offsets(page) else {
                 continue;
             };
-            if let Some(&last) = slots.last() {
+            if let Some(&(last, _)) = slots.last() {
                 let record = &page[last..end];
                 if let Some(used) = record_end(record) {
                     out.push(record.len() - used);
@@ -624,11 +740,41 @@ impl<'a> Dat<'a> {
 /// why the journal tables looked empty while the walker read them as data.
 const PAGE_TYPE_AT: usize = 4;
 const PAGE_TYPE_DATA: u16 = 0x0056;
+const PAGE_TYPE_FILE_HEADER: u16 = 0x0043;
+/// The update count of a page or file-header copy; the highest one is current.
+const VERSION_AT: usize = 6;
+/// The file header's record count.
+const RECORD_COUNT_AT: usize = 28;
+/// A stored fragment starts with the page id and slot its record continues at,
+/// or with six `ff` bytes when the record ends in it.
+const FRAGMENT_PREFIX_LEN: usize = 6;
+
+/// Where a fragment's record continues, as `(logical page id, slot)`.
+fn next_fragment(fragment: &[u8]) -> Option<(u32, u16)> {
+    (fragment[..FRAGMENT_PREFIX_LEN] != [0xff; FRAGMENT_PREFIX_LEN])
+        .then(|| (dword(fragment, 0), word(fragment, 4)))
+}
+
+/// The current file header. Btrieve keeps two copies and rewrites them in turn,
+/// so the count on page 0 can be one update behind.
+fn live_header(raw: &[u8], page_size: usize) -> &[u8] {
+    raw.chunks_exact(page_size)
+        .filter(|page| {
+            page.starts_with(&FILE_MAGIC) && word(page, PAGE_TYPE_AT) == PAGE_TYPE_FILE_HEADER
+        })
+        .max_by_key(|page| dword(page, VERSION_AT))
+        .unwrap_or(raw)
+}
+
+/// An allocation map ("PP"), which lists where each logical page is stored.
+fn allocation_map(page: &[u8]) -> bool {
+    page[2..6] == [0, 0x50, 0x50, 0]
+}
 
 fn journal_metadata_page(page: &[u8]) -> bool {
     // File copies, allocation maps, directory and index pages from the VM.
     match word(page, PAGE_TYPE_AT) {
-        0x0043 => page.starts_with(&FILE_MAGIC),
+        PAGE_TYPE_FILE_HEADER => page.starts_with(&FILE_MAGIC),
         0x0000 => {
             // Reserved 4096-byte pages carry a 32-byte block at 3686 in the
             // empty and posted VM row tables; other zero pages are blank.
@@ -637,15 +783,18 @@ fn journal_metadata_page(page: &[u8]) -> bool {
                     && page[..3686].iter().all(|&byte| byte == 0)
                     && page[3718..].iter().all(|&byte| byte == 0))
         }
-        0x0050 | 0xfffe => word(page, 14) == 0,
-        0x0044 => true,
-        0x8000..=0x8015 => matches!(word(page, 14), 0 | FREE_SLOT),
+        0x0050 => allocation_map(page) && word(page, 14) == 0,
+        // The root page of a populated index names another page at offset 14,
+        // where its other pages hold 0 or 0xffff. A page mistaken for one of
+        // these cannot hide its records: the file's record count would not meet.
+        0x0044 | 0x8000..=0x8015 => true,
         _ => false,
     }
 }
 
-/// Record starts in ascending order and the end of the allocated record area.
-fn slot_offsets(page: &[u8]) -> Option<(Vec<usize>, usize)> {
+/// Record starts in ascending order, each with its slot number, and the end of
+/// the allocated record area. Slots are numbered from the end of the page.
+fn slot_offsets(page: &[u8]) -> Option<(Vec<(usize, u16)>, usize)> {
     if word(page, PAGE_TYPE_AT) != PAGE_TYPE_DATA {
         return None;
     }
@@ -662,8 +811,8 @@ fn slot_offsets(page: &[u8]) -> Option<(Vec<usize>, usize)> {
         return None;
     }
     let mut slots = Vec::new();
-    for &slot in page[table_at + 2..].as_chunks::<2>().0 {
-        let start = u16::from_le_bytes(slot);
+    for (slot, &start) in (0u16..).zip(page[table_at + 2..].as_chunks::<2>().0.iter().rev()) {
+        let start = u16::from_le_bytes(start);
         if start == FREE_SLOT {
             continue;
         }
@@ -671,10 +820,10 @@ fn slot_offsets(page: &[u8]) -> Option<(Vec<usize>, usize)> {
         if !(PAGE_HEADER_LEN..end).contains(&start) {
             return None;
         }
-        slots.push(start);
+        slots.push((start, slot));
     }
     slots.sort_unstable();
-    if slots.windows(2).any(|pair| pair[0] == pair[1]) {
+    if slots.windows(2).any(|pair| pair[0].0 == pair[1].0) {
         return None;
     }
     Some((slots, end))
@@ -685,8 +834,8 @@ fn page_records(page: &[u8], journal: bool) -> Option<(Vec<Record>, usize)> {
     let (slots, end) = slot_offsets(page)?;
     let mut records = Vec::with_capacity(slots.len());
     let mut bad = 0;
-    for (i, &start) in slots.iter().enumerate() {
-        let end = slots.get(i + 1).copied().unwrap_or(end);
+    for (i, &(start, _)) in slots.iter().enumerate() {
+        let end = slots.get(i + 1).map_or(end, |next| next.0);
         match parse_record(&page[start..end], journal) {
             Ok(record) => {
                 if record.truncated {
@@ -724,6 +873,16 @@ fn parse_record(record: &[u8], journal: bool) -> Result<Record, PtbError> {
             data: field[5..].to_vec(),
         });
         rest = next;
+    }
+    // A record whose last bytes are all alike ends in a run with no literal
+    // after it, which is not a damaged entry.
+    if let (true, &[low, high, fill]) = (journal, rest) {
+        fields.push(Field {
+            tag: u16::from_le_bytes([low, high]),
+            flags: fill,
+            data: Vec::new(),
+        });
+        rest = &[];
     }
     Ok(Record {
         number: word(record, 0),
@@ -783,6 +942,17 @@ const INDEX_ID_BIAS: u32 = 0x6ff;
 const JOURNAL_HEADERS: &str = "JRNLHDR.DAT";
 const JOURNAL_ROWS: &str = "JRNLROW.DAT";
 
+/// Record lengths and field offsets of `JrnlHdr` and `JrnlRow`, as
+/// `spec/schema.json` lists them.
+const HEADER_LEN: usize = 6207;
+const HEADER_REFERENCE_AT: usize = 82;
+const HEADER_REFERENCE_LEN: usize = 21;
+const ROW_LEN: usize = 461;
+const ROW_TRANSACTION_AT: usize = 4;
+const ROW_AMOUNT_AT: usize = 53;
+const ROW_DESCRIPTION_AT: usize = 139;
+const ROW_DESCRIPTION_LEN: usize = 161;
+
 #[derive(Default)]
 struct TransactionRows {
     lines: Vec<String>,
@@ -799,9 +969,8 @@ impl Ptb {
         let dat = Dat::parse(name, raw).map_err(|_| bad())?;
         // The unposted VM backup has both tables, with zero records and only
         // metadata pages. Missing members are not an observed unposted shape.
-        // The file count can lag stale copies (16 vs 18 row
-        // keys in synth-parity), but a shortfall means records went missing.
-        let recorded = u64::from(dword(raw, 28));
+        // Fewer records than the file counts means some went missing.
+        let recorded = u64::from(dword(live_header(raw, dat.page_size), RECORD_COUNT_AT));
         if !raw.len().is_multiple_of(dat.page_size)
             || dat.pages < 2
             || raw[..4] != [0x46, 0x43, 0, 0]
@@ -824,7 +993,8 @@ impl Ptb {
     ///
     /// Fails closed: a chart that yields nothing, or journals that name
     /// transactions but carry no figure, are refused rather than imported with
-    /// zeroes in place of the money.
+    /// zeroes in place of the money. So is a header the file holds no row for,
+    /// and a row posting to an account the chart did not yield.
     pub fn read_company(&self) -> Result<BackupCompany, PtbError> {
         let accounts = self.accounts()?;
         if accounts.is_empty() {
@@ -833,7 +1003,7 @@ impl Ptb {
         let journals = self.journals()?;
         if let Some(journal) = journals
             .iter()
-            .find(|j| !j.lines.is_empty() && j.rows.is_empty() && !j.figure_absent)
+            .find(|j| j.rows.is_empty() && !j.figure_absent)
         {
             return Err(PtbError::MissingAmounts(journal.reference.clone()));
         }
@@ -842,6 +1012,15 @@ impl Ptb {
         // build cannot read at all, and says so.
         if !journals.is_empty() && journals.iter().all(|j| j.rows.is_empty()) {
             return Err(PtbError::NoFigures);
+        }
+        let known: HashSet<&str> = accounts.iter().map(|a| a.number.as_str()).collect();
+        if let Some(number) = journals
+            .iter()
+            .flat_map(|j| &j.rows)
+            .filter_map(|row| row.account.as_deref())
+            .find(|number| !known.contains(number))
+        {
+            return Err(PtbError::UnknownAccount(number.to_string()));
         }
         let parties = self.parties()?;
         Ok(BackupCompany {
@@ -860,7 +1039,8 @@ impl Ptb {
     /// trial balance to the cent.
     ///
     /// Diagnostic view only: readable amounts, whether or not the complete
-    /// journals can be restored. Account IDs absent from the chart stay unset.
+    /// journals can be restored. Account IDs absent from the chart stay unset,
+    /// and a row of zero moves no money, so it is not a ledger line.
     pub fn journal_rows(&self) -> Result<Vec<BackupRow>, PtbError> {
         if self.member(JOURNAL_ROWS).is_none() {
             return Ok(Vec::new());
@@ -871,11 +1051,10 @@ impl Ptb {
             .records
             .iter()
             .filter_map(|record| {
-                let transaction = row_transaction(record)?;
-                let amount = row_amount(record)?;
+                let ids = row_ids(record)?;
+                let amount = row_amount(record).filter(|&(cents, _)| cents != 0)?;
                 Some(backup_row(
-                    record,
-                    transaction,
+                    ids,
                     amount,
                     row_description(record).unwrap_or_default(),
                     &by_id,
@@ -939,10 +1118,10 @@ impl Ptb {
 
     /// Journal headers: date and reference, nothing invented.
     ///
-    /// The date lives in the record key at byte 15 and is repeated elsewhere;
-    /// the reference is the text after a length byte in one of
-    /// [`REFERENCE_ENTRIES`]. Both are checked against the golden journal
-    /// report in `spec/compat/expected.json`.
+    /// The date sits at byte 15 of the record and the reference at byte 82.
+    /// Both are checked against the golden journal report in
+    /// `spec/compat/expected.json`. A header the file holds no row for comes
+    /// back with no lines and no rows; [`Ptb::read_company`] refuses it.
     pub fn journals(&self) -> Result<Vec<BackupJournal>, PtbError> {
         let headers = self.journal_table(JOURNAL_HEADERS)?;
         let rows = self.journal_table(JOURNAL_ROWS)?;
@@ -971,43 +1150,47 @@ impl Ptb {
         if let Some(rows) = rows.filter(|dat| !dat.records.is_empty()) {
             let by_id = self.row_account_numbers();
             for record in rows.records {
-                let Some(transaction) = row_transaction(&record) else {
+                let Some(ids) = row_ids(&record) else {
                     if strict {
                         return Err(PtbError::MalformedJournal(JOURNAL_ROWS));
                     }
                     continue;
                 };
-                let group = grouped.entry(transaction).or_default();
+                let group = grouped.entry(ids.1).or_default();
                 let line = row_description(&record);
-                if let Some(amount) = row_amount(&record) {
-                    group.rows.push(backup_row(
-                        &record,
-                        transaction,
+                match row_amount(&record) {
+                    // A row of zero is a note on the document, not a posting.
+                    Some((0, _)) => {}
+                    Some(amount) => group.rows.push(backup_row(
+                        ids,
                         amount,
                         line.clone().unwrap_or_default(),
                         &by_id,
-                    ));
-                } else if record.field(ROW_AMOUNT_ENTRY).is_some()
-                    || record.key.len() != SUBLEDGER_ROW_KEY_LEN
-                    || !record
-                        .fields
-                        .iter()
-                        .any(|field| field.tag == ROW_NOTE_ENTRY && field.data.as_slice() == [0x0f])
-                    || line.is_none()
-                {
+                    )),
                     // The VM's amountless rows are described subledger notes,
                     // not damaged amounts or general-ledger records.
-                    group.unreadable_amount = true;
+                    None if record.size() == ROW_LEN
+                        || record.field(ROW_AMOUNT_ENTRY).is_some()
+                        || record.key.len() != SUBLEDGER_ROW_KEY_LEN
+                        || !record.fields.iter().any(|field| {
+                            field.tag == ROW_NOTE_ENTRY && field.data.as_slice() == [0x0f]
+                        })
+                        || line.is_none() =>
+                    {
+                        group.unreadable_amount = true;
+                    }
+                    None => {}
                 }
                 group.lines.extend(line);
             }
         }
         let mut journals = Vec::new();
         let mut owners = HashSet::new();
-        let mut unmatched_header = false;
         for record in headers.into_iter().flat_map(|dat| dat.records) {
-            let date = record.key.get(15..19).and_then(packed_date);
-            let (Some(date), Some(transaction)) = (date, header_transaction(&record.key)) else {
+            let image = (record.size() == HEADER_LEN).then(|| record.window::<39>(0));
+            let key = image.as_ref().map_or(record.key.as_slice(), |i| &i[..]);
+            let date = key.get(15..19).and_then(packed_date);
+            let (Some(date), Some(transaction)) = (date, header_transaction(key)) else {
                 if strict {
                     return Err(PtbError::InvalidHeaderKey);
                 }
@@ -1020,13 +1203,11 @@ impl Ptb {
                 continue;
             }
             let reference = reference_of(&record).unwrap_or_default();
-            let group = grouped.remove(&transaction);
-            unmatched_header |= group.is_none();
             let TransactionRows {
                 lines,
                 rows,
                 unreadable_amount,
-            } = group.unwrap_or_default();
+            } = grouped.remove(&transaction).unwrap_or_default();
             if strict && unreadable_amount && (!rows.is_empty() || lines.is_empty()) {
                 return Err(PtbError::MissingAmounts(reference));
             }
@@ -1048,9 +1229,6 @@ impl Ptb {
             }
             if rows_missing {
                 return Err(PtbError::MissingJournal(JOURNAL_ROWS));
-            }
-            if unmatched_header {
-                return Err(PtbError::MalformedJournal(JOURNAL_ROWS));
             }
         }
         Ok(journals)
@@ -1170,12 +1348,12 @@ impl BackupJournal {
 /// One general-ledger journal row with its figure attached.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct BackupRow {
-    /// The transaction number the row belongs to, big-endian in the key.
+    /// The transaction number the row belongs to.
     pub transaction: u32,
-    /// The byte that selects the row's account, and the account it names when
+    /// The id that selects the row's account, and the account it names when
     /// the chart's number index holds that id. A row whose id the chart does
     /// not list keeps `None` and stays unattached rather than guessed.
-    pub account_id: u8,
+    pub account_id: u32,
     pub account: Option<String>,
     /// The amount in cents, always positive; [`Self::credit`] says the side.
     pub cents: i64,
@@ -1183,6 +1361,11 @@ pub struct BackupRow {
     pub description: String,
 }
 
+// ponytail: the entry and key constants below read records that are not a whole
+// `JrnlRow`, which the reference never writes; only hand-built tables hold
+// them. An entry code there is really a run length, so it fits amounts from
+// 100.00 to 9999.99 and transactions below 256 alone. Drop this reading once
+// those tables are built at full length.
 /// A general-ledger row's amount sits in entry `0x0010` as packed binary coded
 /// decimal, two digits a byte, twelve digits, scaled by 10^8: the twelve-digit
 /// integer divided by 10^6 is the amount in cents.
@@ -1218,15 +1401,31 @@ const ROW_DESCRIPTION_ENTRY: u16 = 0x0b;
 // subledger rows do not. A missing amount alone does not prove a note.
 const ROW_NOTE_ENTRY: u16 = 0x16;
 
-fn row_transaction(record: &Record) -> Option<u32> {
-    if !matches!(record.key.len(), GL_ROW_KEY_LEN | SUBLEDGER_ROW_KEY_LEN) {
+/// The account id and transaction number a row carries.
+fn row_ids(record: &Record) -> Option<(u32, u32)> {
+    let (account, transaction) = if record.size() == ROW_LEN {
+        (
+            u32::from_le_bytes(record.window(0)),
+            u32::from_le_bytes(record.window(ROW_TRANSACTION_AT)),
+        )
+    } else if matches!(record.key.len(), GL_ROW_KEY_LEN | SUBLEDGER_ROW_KEY_LEN) {
+        (
+            u32::from(record.key[0]),
+            u32::from_be_bytes(record.key[1..5].try_into().ok()?),
+        )
+    } else {
         return None;
-    }
-    let id = u32::from_be_bytes(record.key[1..5].try_into().ok()?);
-    (1..999_999).contains(&id).then_some(id)
+    };
+    (1..999_999)
+        .contains(&transaction)
+        .then_some((account, transaction))
 }
 
 fn row_description(record: &Record) -> Option<String> {
+    if record.size() == ROW_LEN {
+        let text = trim_text(&record.window::<ROW_DESCRIPTION_LEN>(ROW_DESCRIPTION_AT));
+        return (!text.is_empty()).then_some(text);
+    }
     // One-byte copies of entry 0x0b are filler, not descriptions.
     record
         .fields
@@ -1238,17 +1437,18 @@ fn row_description(record: &Record) -> Option<String> {
 }
 
 fn backup_row(
-    record: &Record,
-    transaction: u32,
+    (account_id, transaction): (u32, u32),
     (cents, credit): (i64, bool),
     description: String,
     by_id: &BTreeMap<u16, String>,
 ) -> BackupRow {
-    let account_id = record.key[0];
     BackupRow {
         transaction,
         account_id,
-        account: by_id.get(&u16::from(account_id)).cloned(),
+        account: u16::try_from(account_id)
+            .ok()
+            .and_then(|id| by_id.get(&id))
+            .cloned(),
         cents,
         credit,
         description,
@@ -1264,10 +1464,32 @@ fn side_byte(byte: u8) -> Option<bool> {
     }
 }
 
+/// Packed decimal, two digits a byte; `None` when a nibble is not a digit.
+fn bcd(bytes: impl IntoIterator<Item = u8>) -> Option<i64> {
+    bytes.into_iter().try_fold(0, |value, byte| {
+        let (high, low) = (byte >> 4, byte & 0x0f);
+        (high <= 9 && low <= 9).then(|| 100 * value + i64::from(10 * high + low))
+    })
+}
+
+/// A whole amount field: 23 packed digits, nine of them decimals, and the side
+/// in the last nibble. A fraction of a cent is refused. So is ten thousand
+/// million or more, which keeps every sum of a bounded file inside an `i64`.
+fn packed_amount(field: [u8; 12]) -> Option<(i64, bool)> {
+    let credit = side_byte(field[11])?;
+    if field[..2] != [0; 2] || field[8..11] != [0; 3] {
+        return None;
+    }
+    Some((bcd(field[2..8].iter().copied())?, credit))
+}
+
 /// Amount and side of one row, or `None` when the bytes are not the proven
 /// shape. Refusing beats guessing: a wrong figure would be indistinguishable
 /// from a right one downstream.
 fn row_amount(record: &Record) -> Option<(i64, bool)> {
+    if record.size() == ROW_LEN {
+        return packed_amount(record.window(ROW_AMOUNT_AT));
+    }
     if !matches!(record.key.len(), GL_ROW_KEY_LEN | SUBLEDGER_ROW_KEY_LEN) {
         return None;
     }
@@ -1305,15 +1527,7 @@ fn row_amount(record: &Record) -> Option<(i64, bool)> {
         return None;
     }
     // The first six decimal digits are cents; any later digits must be zero.
-    let mut cents = 0;
-    for i in 0..3 {
-        let byte = digits.get(i).copied().unwrap_or(0);
-        let (high, low) = (byte >> 4, byte & 0x0f);
-        if high > 9 || low > 9 {
-            return None;
-        }
-        cents = 100 * cents + i64::from(10 * high + low);
-    }
+    let cents = bcd((0..3).map(|i| digits.get(i).copied().unwrap_or(0)))?;
     if digits
         .get(3..)
         .is_some_and(|rest| rest.iter().any(|&b| b != 0))
@@ -1325,11 +1539,15 @@ fn row_amount(record: &Record) -> Option<(i64, bool)> {
 
 /// The document reference on a journal header, or `None` when it has none.
 ///
-/// Older headers keep it after a length byte in one of
-/// [`REFERENCE_ENTRIES`]; the ones written now put the amount first, then the
-/// side byte, then the reference — `07 77 77 00 00 00 0d` followed by
-/// `PROBE777` — because a posted bill records its own total there.
+/// A whole header holds it at a fixed offset. In a hand-built one it follows a
+/// length byte in one of [`REFERENCE_ENTRIES`], or the amount and side byte:
+/// `07 77 77 00 00 00 0d` and then `PROBE777`.
 fn reference_of(record: &Record) -> Option<String> {
+    if record.size() == HEADER_LEN {
+        return Some(trim_text(
+            &record.window::<HEADER_REFERENCE_LEN>(HEADER_REFERENCE_AT),
+        ));
+    }
     let carried = REFERENCE_ENTRIES
         .iter()
         .filter_map(|&code| record.field(code).map(|f| &f.data))
@@ -2072,7 +2290,7 @@ mod tests {
             .copy_from_slice(&CHART_NUMBER_INDEX.to_le_bytes());
         let mut at = base + INDEX_HEADER_LEN;
         for (number, id) in entries {
-            file[at..at + 4].copy_from_slice(number.as_bytes());
+            file[at..at + number.len()].copy_from_slice(number.as_bytes());
             let word = INDEX_ID_BIAS + u32::from(*id);
             file[at + INDEX_ID_AT..at + INDEX_ID_AT + 4].copy_from_slice(&word.to_le_bytes());
             file[at + INDEX_ENTRY_LEN - 4..at + INDEX_ENTRY_LEN].copy_from_slice(&[0xff; 4]);
@@ -2093,9 +2311,9 @@ mod tests {
 
     #[test]
     fn a_number_the_index_lists_twice_keeps_both_ids() {
-        // A real company's chart repeats six numbers in its index. Building the
-        // number-to-id map collapses them and costs every row on the id it
-        // dropped its account; the id-to-number map keeps both.
+        // Building the number-to-id map collapses a repeated number and costs
+        // every row on the id it dropped its account; the id-to-number map
+        // keeps both.
         let dat = chart_index(&[("1010", 1), ("1010", 2), ("1100", 3)]);
         let table = Dat::parse("CHART.DAT", &dat).expect("parses");
         assert_eq!(table.account_ids().len(), 2);
@@ -2103,6 +2321,291 @@ mod tests {
         assert_eq!(numbers.get(&1).map(String::as_str), Some("1010"));
         assert_eq!(numbers.get(&2).map(String::as_str), Some("1010"));
         assert_eq!(numbers.get(&3).map(String::as_str), Some("1100"));
+    }
+
+    #[test]
+    fn a_longer_account_number_is_not_cut_to_another_account() {
+        let index = chart_index(&[("1010", 1), ("1010-01", 2), ("10105", 3)]);
+        let numbers = Dat::parse("CHART.DAT", &index).unwrap().account_numbers();
+        assert_eq!(numbers.get(&1).map(String::as_str), Some("1010"));
+        assert_eq!(numbers.get(&2).map(String::as_str), Some("1010-01"));
+        assert_eq!(numbers.get(&3).map(String::as_str), Some("10105"));
+
+        // The readable chart holds 1010 alone, so a row on 1010-01 has no home.
+        let mut chart = dat_with_key(b"1010", &[(CHART_DESCRIPTION_ENTRY, b"Cash")]);
+        chart.extend_from_slice(&index[512..]);
+        let mut backup = genuine_backup(
+            &[header_image(300, "GJ1")],
+            &[
+                row_image(300, 0, 1, 5_000, SIDE_DEBIT),
+                row_image(300, 1, 2, 5_000, SIDE_CREDIT),
+            ],
+        );
+        backup.members.insert("CHART.DAT".into(), chart);
+        assert!(matches!(
+            backup.read_company(),
+            Err(PtbError::UnknownAccount(number)) if number == "1010-01"
+        ));
+    }
+
+    /// A record as the file stores it: literal bytes, then a run of zeros, in
+    /// turn. An image that ends in zeros ends in a run with no literal.
+    fn packed(image: &[u8]) -> Vec<u8> {
+        let mut out = Vec::new();
+        let mut rest = image;
+        loop {
+            let literal = rest
+                .windows(4)
+                .position(|part| part == [0; 4])
+                .unwrap_or(rest.len());
+            out.extend_from_slice(&(literal as u16).to_le_bytes());
+            out.extend_from_slice(&rest[..literal]);
+            rest = &rest[literal..];
+            if rest.is_empty() {
+                return out;
+            }
+            let run = rest.iter().take_while(|&&byte| byte == 0).count();
+            out.extend_from_slice(&(run as u16).to_le_bytes());
+            out.push(0);
+            rest = &rest[run..];
+            if rest.is_empty() {
+                return out;
+            }
+        }
+    }
+
+    /// One stored fragment: where the record continues, then its bytes.
+    fn fragment(next: Option<(u32, u16)>, payload: &[u8]) -> Vec<u8> {
+        let mut out = vec![0xff; FRAGMENT_PREFIX_LEN];
+        if let Some((page, slot)) = next {
+            out[..4].copy_from_slice(&page.to_le_bytes());
+            out[4..].copy_from_slice(&slot.to_le_bytes());
+        }
+        out.extend_from_slice(payload);
+        out
+    }
+
+    fn header_image(transaction: u32, reference: &str) -> Vec<u8> {
+        let mut image = vec![0; HEADER_LEN];
+        image[15..19].copy_from_slice(&[5, 12, 0xea, 7]);
+        image[19..35].fill(0xaa);
+        image[35..39].copy_from_slice(&transaction.to_le_bytes());
+        image[82..82 + reference.len()].copy_from_slice(reference.as_bytes());
+        image
+    }
+
+    fn row_image(transaction: u32, row: u16, account: u32, cents: i64, side: u8) -> Vec<u8> {
+        let mut image = vec![0; ROW_LEN];
+        image[..4].copy_from_slice(&account.to_le_bytes());
+        image[4..8].copy_from_slice(&transaction.to_le_bytes());
+        image[8..10].copy_from_slice(&row.to_le_bytes());
+        let digits = format!("{cents:016}");
+        for (byte, pair) in image[53..61].iter_mut().zip(digits.as_bytes().chunks(2)) {
+            *byte = 16 * (pair[0] - b'0') + (pair[1] - b'0');
+        }
+        image[64] = side;
+        image[139..143].copy_from_slice(b"Line");
+        image[312..328].fill(0xbb);
+        image[ROW_LEN - 1] = 1;
+        image
+    }
+
+    fn page_of(kind: u16) -> Vec<u8> {
+        let mut page = vec![0; 4096];
+        page[4..6].copy_from_slice(&kind.to_le_bytes());
+        page
+    }
+
+    fn data_page(id: u32, version: u16, fragments: &[Vec<u8>]) -> Vec<u8> {
+        let mut page = page_of(PAGE_TYPE_DATA);
+        page[..4].copy_from_slice(&id.to_le_bytes());
+        page[6..8].copy_from_slice(&version.to_le_bytes());
+        page[14..16].copy_from_slice(&(fragments.len() as u16).to_le_bytes());
+        let mut at = PAGE_HEADER_LEN;
+        let mut entry = page.len();
+        for fragment in fragments {
+            entry -= 2;
+            page[entry..entry + 2].copy_from_slice(&(at as u16).to_le_bytes());
+            page[at..at + fragment.len()].copy_from_slice(fragment);
+            at += fragment.len();
+        }
+        page[entry - 2..entry].copy_from_slice(&(at as u16).to_le_bytes());
+        page
+    }
+
+    /// Where [`genuine_table`] puts the first page passed to it.
+    const DATA_AT: usize = 8 * 4096;
+
+    /// A populated table with the page kinds the reference writes around its
+    /// records: two file headers, the older one with an older count, an
+    /// allocation map whose second half has no header, a fixed-part page, and
+    /// an index whose root names another page at offset 14.
+    fn genuine_table(recorded: u32, data: &[Vec<u8>]) -> Vec<u8> {
+        let mut older = page_of(PAGE_TYPE_FILE_HEADER);
+        older[..2].copy_from_slice(&FILE_MAGIC);
+        older[6] = 1;
+        older[28] = 99;
+        older[42..44].copy_from_slice(&4096u16.to_le_bytes());
+        let mut current = older.clone();
+        current[6] = 2;
+        current[28..32].copy_from_slice(&recorded.to_le_bytes());
+        let mut map = page_of(0x0050);
+        map[0] = 1;
+        map[3] = 0x50;
+        // The first entry names physical page 0x56, which is no page type.
+        let mut map_rest = page_of(PAGE_TYPE_DATA);
+        map_rest[2..4].copy_from_slice(&0x8008u16.to_le_bytes());
+        let mut fixed = page_of(0x0044);
+        fixed[14..16].copy_from_slice(&0x0101u16.to_le_bytes());
+        let mut index = page_of(0x8003);
+        index[14..16].copy_from_slice(&FREE_SLOT.to_le_bytes());
+        let mut root = page_of(0x8003);
+        root[14..16].copy_from_slice(&0x02abu16.to_le_bytes());
+        let mut file = [older, current, map, map_rest, fixed, index, root].concat();
+        file.extend_from_slice(&[0; 4096]);
+        assert_eq!(file.len(), DATA_AT);
+        file.extend(data.concat());
+        file
+    }
+
+    fn genuine_backup(headers: &[Vec<u8>], rows: &[Vec<u8>]) -> Ptb {
+        let table = |images: &[Vec<u8>]| {
+            let whole: Vec<_> = images
+                .iter()
+                .map(|image| fragment(None, &packed(image)))
+                .collect();
+            genuine_table(images.len() as u32, &[data_page(24, 1, &whole)])
+        };
+        ptb_with_journals(Some(table(headers)), Some(table(rows)))
+    }
+
+    /// Row pages in which one record is split over two pages, partway through a
+    /// run, and an older copy of the first page still holds another figure.
+    fn split_rows() -> Vec<Vec<u8>> {
+        let whole = |image: &[u8]| fragment(None, &packed(image));
+        let split = packed(&row_image(44, 1, 2, 1_234_567, SIDE_CREDIT));
+        let (head, tail) = split.split_at(split.len() - 5);
+        vec![
+            data_page(18, 3, &[whole(&row_image(300, 0, 1, 99_900, SIDE_DEBIT))]),
+            data_page(
+                18,
+                4,
+                &[
+                    whole(&row_image(300, 0, 1, 5_000, SIDE_DEBIT)),
+                    whole(&row_image(300, 1, 2, 5_000, SIDE_CREDIT)),
+                    whole(&row_image(300, 2, 2, 0, SIDE_DEBIT)),
+                    fragment(Some((19, 1)), head),
+                ],
+            ),
+            data_page(
+                19,
+                1,
+                &[
+                    whole(&row_image(44, 0, 1, 1_234_567, SIDE_DEBIT)),
+                    fragment(None, tail),
+                ],
+            ),
+        ]
+    }
+
+    fn split_backup(rows: Vec<u8>) -> Ptb {
+        let mut backup = genuine_backup(&[header_image(300, "GJ1"), header_image(44, "GJ2")], &[]);
+        backup.members.insert(JOURNAL_ROWS.into(), rows);
+        backup
+    }
+
+    #[test]
+    fn a_populated_table_reads_past_its_index_roots_maps_and_split_records() {
+        let backup = split_backup(genuine_table(5, &split_rows()));
+        let rows = backup.table(JOURNAL_ROWS).unwrap();
+        assert_eq!((rows.records.len(), rows.bad_records), (5, 0));
+        // 300 and 44 share their low byte, and neither 50.00 nor 12345.67 has
+        // its first digits where an amount of hundreds has them.
+        let company = backup.read_company().unwrap();
+        let read: Vec<_> = company
+            .journals
+            .iter()
+            .map(|j| (j.reference.as_str(), j.date.as_str(), j.totals()))
+            .collect();
+        assert_eq!(
+            read,
+            [
+                ("GJ1", "2026-12-05", (5_000, 5_000)),
+                ("GJ2", "2026-12-05", (1_234_567, 1_234_567)),
+            ]
+        );
+        // The row of zero stays a line of its document, not a posting.
+        assert_eq!(company.journals[0].lines.len(), 3);
+        assert_eq!(company.journals[0].rows.len(), 2);
+        assert_eq!(backup.journal_rows().unwrap().len(), 4);
+    }
+
+    #[test]
+    fn a_populated_table_that_lost_anything_is_refused() {
+        let refused = |rows: Vec<u8>| {
+            assert!(matches!(
+                split_backup(rows).journals(),
+                Err(PtbError::MalformedJournal(JOURNAL_ROWS))
+            ));
+        };
+        let pages = split_rows();
+        // A page gone, and with it the end of the split record.
+        refused(genuine_table(5, &pages[..2]));
+        // Only the end of the split record left behind.
+        refused(genuine_table(1, &pages[2..]));
+        // Every page there, but the file counts one record more or one fewer.
+        refused(genuine_table(6, &pages));
+        refused(genuine_table(4, &pages));
+        // A data page passing for an index page, and a page of no known kind.
+        for kind in [0x8003u16, 0x0057] {
+            let mut rows = genuine_table(5, &pages);
+            let at = DATA_AT + 2 * 4096 + PAGE_TYPE_AT;
+            rows[at..at + 2].copy_from_slice(&kind.to_le_bytes());
+            refused(rows);
+        }
+        // Two current copies of one page.
+        let mut rows = genuine_table(5, &pages);
+        rows[DATA_AT + VERSION_AT] = 4;
+        refused(rows);
+        // A record that continues at itself.
+        let looped = fragment(Some((18, 0)), &packed(&row_image(300, 0, 1, 1, SIDE_DEBIT)));
+        refused(genuine_table(1, &[data_page(18, 1, &[looped])]));
+    }
+
+    #[test]
+    fn a_whole_row_with_a_damaged_amount_is_refused() {
+        // A nibble that is no digit, a fraction of a cent, no side.
+        for (at, byte) in [(58, 0x4f), (61, 0x01), (64, 0)] {
+            let mut broken = row_image(300, 0, 1, 50_000, SIDE_DEBIT);
+            broken[at] = byte;
+            let backup = genuine_backup(
+                &[header_image(300, "GJ1")],
+                &[broken, row_image(300, 1, 2, 50_000, SIDE_CREDIT)],
+            );
+            assert_eq!(backup.journal_rows().unwrap().len(), 1);
+            assert!(matches!(
+                backup.journals(),
+                Err(PtbError::MissingAmounts(_))
+            ));
+        }
+    }
+
+    #[test]
+    fn a_header_without_rows_is_read_but_never_restored() {
+        let backup = genuine_backup(
+            &[header_image(300, "GJ1"), header_image(301, "GJ2")],
+            &[
+                row_image(300, 0, 1, 5_000, SIDE_DEBIT),
+                row_image(300, 1, 2, 5_000, SIDE_CREDIT),
+            ],
+        );
+        let journals = backup.journals().unwrap();
+        assert_eq!(journals.len(), 2);
+        assert!(journals[1].rows.is_empty() && !journals[1].figure_absent);
+        assert!(matches!(
+            backup.read_company(),
+            Err(PtbError::MissingAmounts(reference)) if reference == "GJ2"
+        ));
     }
 
     #[test]
