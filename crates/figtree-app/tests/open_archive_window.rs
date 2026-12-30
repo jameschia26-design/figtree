@@ -42,7 +42,17 @@ fn opening_an_archive_puts_the_shell_in_read_only() {
     let dir = std::env::temp_dir().join(format!("figtree-archive-{}", std::process::id()));
     std::fs::create_dir_all(&dir).expect("dir");
     {
-        let db = figtree_store::CompanyDb::open(dir.join("live.figtree")).expect("live");
+        let mut db = figtree_store::CompanyDb::open(dir.join("live.figtree")).expect("live");
+        db.create_company(
+            "Synthetic Archive",
+            &figtree_core::period::PeriodSettings::new(
+                1,
+                figtree_core::period::Period::new(2026, 12),
+            ),
+            true,
+            true,
+        )
+        .expect("create");
         db.save_copy(dir.join("Archive-121026.figtree"))
             .expect("copy");
     }
@@ -52,6 +62,12 @@ fn opening_an_archive_puts_the_shell_in_read_only() {
     assert!(shell.read_only_for_test(), "an archive opens read-only");
     assert_eq!(shell.read_only_marker(), Some("read-only archive"));
     assert!(shell.company_open);
+    shell.open_screen_for_test("Budgets");
+    assert!(shell.has_window_for_test("Maintain Budgets"));
+    shell.fill_budget_for_test("Archived Budget", "4000", 1, "100.00");
+    assert!(!shell.save_budget_for_test().is_empty());
+    assert!(shell.setting_for_test("budget.Archived Budget").is_none());
+    drop(shell);
     let _ = std::fs::remove_dir_all(&dir);
 }
 

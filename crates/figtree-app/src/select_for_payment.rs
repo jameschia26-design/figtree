@@ -105,6 +105,8 @@ pub struct SelectForPaymentWindow {
     pub lines: Vec<PayableLine>,
     pub message: Option<String>,
     pub filter_open: bool,
+    pub filter_ok_requested: bool,
+    pub filter_cancel_requested: bool,
     /// Set by the list's Select box, read by the shell.
     pub select_requested: bool,
     /// The bank account the checks will come out of, and the account discounts
@@ -124,6 +126,8 @@ impl Default for SelectForPaymentWindow {
             lines: Vec::new(),
             message: None,
             filter_open: true,
+            filter_ok_requested: false,
+            filter_cancel_requested: false,
             select_requested: false,
             cash_account: String::new(),
             discount_account: String::new(),
@@ -181,11 +185,12 @@ impl SelectForPaymentWindow {
     }
 }
 
-pub fn draw_filter(ui: &mut egui::Ui, form: &mut PaymentFilter) {
+pub fn draw_filter(ui: &mut egui::Ui, window: &mut SelectForPaymentWindow) {
+    let form = &mut window.filter;
     ui.horizontal(|ui| {
         ui.vertical(|ui| {
-            let _ = ui.button("OK");
-            let _ = ui.button("Cancel");
+            window.filter_ok_requested |= ui.button("OK").clicked();
+            window.filter_cancel_requested |= ui.button("Cancel").clicked();
             let _ = ui.button("Help");
         });
         egui::Grid::new("payment-filter-head")

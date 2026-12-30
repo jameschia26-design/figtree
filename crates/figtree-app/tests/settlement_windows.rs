@@ -1,5 +1,7 @@
 //! Receipts and Payments: the windows settle a real fixture document.
+use egui_kittest::{kittest::Queryable, Harness};
 use figtree_app::{MenuItem, Shell};
+use figtree_core::money::Cents;
 
 fn item(text: &str) -> MenuItem {
     MenuItem {
@@ -48,6 +50,29 @@ fn a_payment_clears_the_fixture_bill() {
     shell.fill_settlement_for_test("SYN-V1", "CHK-1", "12/20/26", "500.00");
     assert_eq!(shell.save_settlement_for_test(), "Posted");
     assert_eq!(shell.outstanding_for_test("B-1"), "0.00");
+}
+
+#[test]
+fn payment_save_button_settles_the_bill_once() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Payments...")));
+    shell.choose_cash_account_for_test("1020");
+    shell.fill_settlement_for_test("SYN-V1", "PAY-BUTTON", "12/20/26", "500.00");
+    let mut harness = Harness::builder()
+        .with_size(egui::vec2(1200.0, 900.0))
+        .build_state(|ctx, shell: &mut Shell| shell.ui(ctx), shell);
+    harness.run();
+    assert_eq!(harness.state().outstanding_for_test("B-1"), "500.00");
+    let before = harness.state().account_balance_for_test("1020");
+    harness.get_all_by_label("Save").next().unwrap().click();
+    harness.run();
+    harness.step();
+    harness.step();
+    assert_eq!(harness.state().outstanding_for_test("B-1"), "0.00");
+    assert_eq!(harness.state().journal_line_count_for_test("PAY-BUTTON"), 2);
+    let before = Cents::from_str_amount(&before).unwrap();
+    let after = Cents::from_str_amount(&harness.state().account_balance_for_test("1020")).unwrap();
+    assert_eq!(before - after, Cents::from_cents(50_000));
 }
 
 #[test]

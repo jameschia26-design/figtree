@@ -87,6 +87,13 @@ impl CheckForm {
 
     /// The journal a saved cheque posts, or the refusal that stops it.
     pub fn entry(&self, period: figtree_core::period::Period) -> Result<JournalEntry, String> {
+        self.dated_entry(|_| Ok(period)).map(|(entry, _)| entry)
+    }
+
+    pub(crate) fn dated_entry(
+        &self,
+        period_for: impl FnOnce(Date) -> Result<figtree_core::period::Period, String>,
+    ) -> Result<(JournalEntry, Date), String> {
         let amount = self.amount()?;
         if self.expense_account.trim().is_empty() {
             return Err(
@@ -108,10 +115,10 @@ impl CheckForm {
         } else {
             self.description.trim().to_string()
         };
-        Ok(JournalEntry {
+        let entry = JournalEntry {
             id: uuid::Uuid::new_v4(),
             date: format!("{:02}/{:02}/{:02}", date.month, date.day, date.year % 100),
-            period,
+            period: period_for(date)?,
             reference: self.check_number.trim().to_string(),
             description: if description.is_empty() {
                 format!("Check {}", self.check_number.trim())
@@ -124,7 +131,8 @@ impl CheckForm {
                 JournalRow::credit(&self.cash_account_number, &payee, amount),
             ],
             posted: true,
-        })
+        };
+        Ok((entry, date))
     }
 }
 
