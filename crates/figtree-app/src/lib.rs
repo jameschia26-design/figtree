@@ -2424,6 +2424,15 @@ impl Shell {
         }
     }
 
+    /// Sets the tax box of the open invoice or purchase window, for tests.
+    pub fn set_invoice_tax_for_test(&mut self, value: &str) {
+        for w in &mut self.windows {
+            if let Body::Invoice(form) = &mut w.body {
+                form.tax = value.into();
+            }
+        }
+    }
+
     /// The open invoice window's refusal or error, for tests.
     pub fn invoice_error_for_test(&self) -> Option<String> {
         self.windows.iter().find_map(|w| match &w.body {
@@ -8519,23 +8528,11 @@ impl Shell {
         let Some(index) = wanted else {
             return;
         };
-        let vendor = match &self.windows[index].body {
-            Body::Invoice(form) => form.kind == invoice::Kind::Purchase,
-            _ => return,
-        };
-        let (date, number, net, tax) = match &mut self.windows[index].body {
-            Body::Invoice(form) => {
-                form.journal_requested = false;
-                (
-                    form.date.clone(),
-                    form.number.trim().to_string(),
-                    form.net_for_posting(),
-                    form.tax_breakdown(),
-                )
-            }
-            _ => return,
-        };
         let chart = self.db.chart().unwrap_or_default();
+        let Body::Invoice(form) = &mut self.windows[index].body else {
+            return;
+        };
+        form.journal_requested = false;
         let accounts = match invoice::posting_accounts(&chart) {
             Ok(accounts) => accounts,
             Err(message) => {
@@ -8543,39 +8540,67 @@ impl Shell {
                 return;
             }
         };
-        let period = self
-            .db
-            .period_for(figtree_core::arap::Date::today())
-            .unwrap_or(figtree_core::period::Period::new(2026, 12));
-        let entry =
-            figtree_core::posting::ar_invoice(&accounts, &date, period, &number, "", net, &tax);
-        let rows = entry
-            .map(|entry| {
-                entry
-                    .rows
-                    .iter()
-                    .map(|line| journal_behind::BehindRow {
-                        account: line.account.clone(),
-                        description: chart
-                            .accounts()
-                            .iter()
-                            .find(|account| account.number == line.account)
-                            .map(|account| account.description.clone())
-                            .unwrap_or_else(|| line.description.clone()),
-                        debit: if line.debit.cents() == 0 {
-                            String::new()
-                        } else {
-                            line.debit.display()
-                        },
-                        credit: if line.credit.cents() == 0 {
-                            String::new()
-                        } else {
-                            line.credit.display()
-                        },
-                    })
-                    .collect()
-            })
-            .unwrap_or_default();
+        let vendor = form.kind == invoice::Kind::Purchase;
+        let date = form.date.clone();
+        let number = form.number.trim().to_string();
+        let blank = form.lines.iter().all(invoice::Line::is_blank);
+        let unknown = if vendor {
+            invoice::unknown_account(&chart, &form.lines)
+        } else {
+            None
+        };
+        let (net, tax) = (form.net_for_posting(), form.tax_breakdown());
+        let name = |number: &str| chart.get(number).map(|a| a.description.clone());
+        let shown = |amount: figtree_core::money::Cents| {
+            if amount.is_zero() {
+                String::new()
+            } else {
+                amount.display()
+            }
+        };
+        let rows = if vendor && blank {
+            // Capture p-592: an empty purchase lists its payable line blank.
+            Ok(vec![journal_behind::BehindRow {
+                description: name(&accounts.accounts_payable).unwrap_or_default(),
+                account: accounts.accounts_payable.clone(),
+                ..Default::default()
+            }])
+        } else if let Some(message) = unknown {
+            Err(message)
+        } else {
+            invoice::parse_window_date(date.trim())
+                .ok_or_else(|| format!("{:?} is not a valid M/D/YY date", date.trim()))
+                .and_then(|day| {
+                    let period = self.db.period_for(day).map_err(|e| e.to_string())?;
+                    let day = format!("{:04}-{:02}-{:02}", day.year, day.month, day.day);
+                    // The constructors Save posts through; it sends every bill
+                    // to purchases, not inventory.
+                    let entry = if vendor {
+                        figtree_core::posting::ap_bill(
+                            &accounts, &day, period, &number, "", net, &tax, false,
+                        )
+                    } else {
+                        figtree_core::posting::ar_invoice(
+                            &accounts, &day, period, &number, "", net, &tax,
+                        )
+                    };
+                    entry.map_err(|e| e.to_string())
+                })
+                .map(|entry| {
+                    entry
+                        .rows
+                        .iter()
+                        .map(|line| journal_behind::BehindRow {
+                            account: line.account.clone(),
+                            description: name(&line.account)
+                                .unwrap_or_else(|| line.description.clone()),
+                            debit: shown(line.debit),
+                            credit: shown(line.credit),
+                        })
+                        .collect()
+                })
+        };
+        let refusal = rows.as_ref().err().filter(|_| !blank).cloned();
         let (labels, label) = if vendor {
             // Capture p-592: a purchase window's journal carries the Purchases
             // Journal and Cash Disbursements Journal tabs and the same
@@ -8596,26 +8621,29 @@ impl Shell {
                 "Invoice #:",
             )
         };
-        if !self
+        let body = Body::JournalBehind(Box::new(journal_behind::BehindWindow {
+            date,
+            number_label: label.to_string(),
+            number,
+            tabs: labels,
+            active_tab: 0,
+            rows: rows.unwrap_or_default(),
+            close_requested: false,
+        }));
+        // A journal left open shows this draft, not the one it was opened on.
+        match self
             .windows
-            .iter()
-            .any(|window| window.title == journal_behind::TITLE && window.open)
+            .iter_mut()
+            .find(|window| window.title == journal_behind::TITLE && window.open)
         {
-            self.windows.push(OpenWindow {
+            Some(window) => window.body = body,
+            None => self.windows.push(OpenWindow {
                 title: journal_behind::TITLE.to_string(),
-                body: Body::JournalBehind(Box::new(journal_behind::BehindWindow {
-                    date,
-                    number_label: label.to_string(),
-                    number,
-                    tabs: labels,
-                    active_tab: 0,
-                    rows,
-                    close_requested: false,
-                })),
+                body,
                 open: true,
-            });
+            }),
         }
-        self.status.message = journal_behind::TITLE.to_string();
+        self.status.message = refusal.unwrap_or_else(|| journal_behind::TITLE.to_string());
     }
 
     /// Presses the open invoice window's Journal button, for tests.
@@ -12492,6 +12520,18 @@ impl Shell {
         let (_, for_period, _, _) = report_dates(year, month);
         let as_of = as_of_label.as_str();
         let period = figtree_core::period::Period::new(year, month);
+        // Company current year/month are calendar coordinates; journal periods
+        // use fiscal years and period numbers. Map the selected month once.
+        let income_period = info
+            .as_ref()
+            .map(|info| {
+                entry::period_for(
+                    info.current_year,
+                    info.current_month,
+                    info.fiscal_start_month,
+                )
+            })
+            .unwrap_or(period);
         let report = match kind {
             ReportKind::TrialBalance => {
                 // The window's zero-amount tick decides whether quiet accounts
@@ -13477,11 +13517,7 @@ impl Shell {
             ReportKind::IncomeEarnings => {
                 let label = format!("For the Twelve Months Ending {day}");
                 Ok(figtree_reports::income_and_retained_earnings(
-                    &company,
-                    &label,
-                    &chart,
-                    &entries,
-                    figtree_core::period::Period::new(year, month),
+                    &company, &label, &chart, &entries, income_period,
                 ))
             }
             ReportKind::GlAccountSummary => {
@@ -13524,7 +13560,7 @@ impl Shell {
                 // Capture p-131 heads the page "For the Twelve Months Ending".
                 let label = format!("For the Twelve Months Ending {day}");
                 Ok(figtree_reports::income_statement(
-                    &company, &label, &chart, &entries,
+                    &company, &label, &chart, &entries, income_period,
                 ))
             }
             ReportKind::AgedPayables => Ok(figtree_reports::aged_report_detail(

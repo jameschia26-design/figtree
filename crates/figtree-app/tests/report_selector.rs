@@ -166,6 +166,124 @@ fn the_cash_account_register_runs_a_balance_from_the_general_journal() {
 }
 
 #[test]
+fn a_non_january_income_statement_splits_the_month_from_the_fiscal_year_to_date() {
+    use figtree_core::account::{AccountType, Chart};
+    use figtree_core::journal::{JournalEntry, JournalRow};
+    use figtree_core::money::Cents;
+    use figtree_core::period::{Period, PeriodSettings};
+    use figtree_store::CompanyDb;
+    use uuid::Uuid;
+
+    let dir = std::env::temp_dir().join(format!("figtree-income-{}", Uuid::new_v4()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("fiscal.figtree");
+    {
+        let mut db = CompanyDb::open(&path).unwrap();
+        db.create_company(
+            "Synthetic Fiscal Year",
+            &PeriodSettings::new(4, Period::new(2027, 1)),
+            true,
+            true,
+        )
+        .unwrap();
+        for (number, description, kind) in [
+            ("1010", "Cash on Hand", AccountType::Cash),
+            (
+                "1100",
+                "Accounts Receivable",
+                AccountType::AccountsReceivable,
+            ),
+            ("2000", "Accounts Payable", AccountType::AccountsPayable),
+            (
+                "3100",
+                "Retained Earnings",
+                AccountType::EquityRetainedEarnings,
+            ),
+            ("4000", "Sales", AccountType::Income),
+            ("5000", "Cost of Sales", AccountType::CostOfSales),
+            ("6000", "Rent", AccountType::Expenses),
+        ] {
+            db.add_account(&Chart::new_account(number, description, kind))
+                .unwrap();
+        }
+        // Fiscal 2026 runs April 2026 to March 2027, so January 2027 is its
+        // tenth period.
+        for (date, period, posted, debit, credit, text) in [
+            ("03/10/26", (2025, 12), true, "1100", "4000", "888.00"),
+            ("05/10/26", (2026, 2), true, "1100", "4000", "1,000.00"),
+            ("01/15/27", (2026, 10), true, "1100", "4000", "400.00"),
+            ("01/16/27", (2026, 10), true, "5000", "2000", "100.00"),
+            ("01/17/27", (2026, 10), true, "6000", "2000", "50.00"),
+            ("01/18/27", (2026, 10), false, "1100", "4000", "999.00"),
+            ("02/10/27", (2026, 11), true, "1100", "4000", "700.00"),
+        ] {
+            let amount = Cents::from_str_amount(text).unwrap();
+            db.save_journal(&JournalEntry {
+                id: Uuid::new_v4(),
+                date: date.into(),
+                period: Period::new(period.0, period.1),
+                reference: String::new(),
+                description: String::new(),
+                reversing: false,
+                rows: vec![
+                    JournalRow::debit(debit, "", amount),
+                    JournalRow::credit(credit, "", amount),
+                ],
+                posted,
+            })
+            .unwrap();
+        }
+    }
+
+    let mut shell = Shell::default();
+    shell.close_company_for_test();
+    shell.open_company_picker_in(&dir);
+    shell.open_chosen_company(0);
+    assert_eq!(shell.company_name_for_test(), "Synthetic Fiscal Year");
+
+    shell.open_report_selector(Some("Financial Statements"));
+    shell.select_report_for_test("Financial Statements", "<Standard> Income Stmnt");
+    shell.display_selected_report_for_test();
+    let text = shell.report_text_for_test("Income Statement");
+    assert!(
+        text.contains("For the Twelve Months Ending Jan 31, 2027"),
+        "{text}"
+    );
+    assert!(text.contains("Current Month"), "{text}");
+    assert!(text.contains("Year to Date"), "{text}");
+    let cell = |line: &str, index: usize| {
+        let (start, width) = [(0, 34), (35, 13), (49, 8), (58, 13), (72, 8)][index];
+        line.chars()
+            .skip(start)
+            .take(width)
+            .collect::<String>()
+            .trim()
+            .to_string()
+    };
+    let line = |label: &str| {
+        text.lines()
+            .find(|line| line.trim_start().starts_with(label))
+            .unwrap_or_else(|| panic!("no {label} row in\n{text}"))
+    };
+    for (label, current, current_pct, ytd, ytd_pct) in [
+        ("Total Revenues", "400.00", "100.00", "1,400.00", "100.00"),
+        ("Total Cost of Sales", "100.00", "25.00", "100.00", "7.14"),
+        ("Gross Profit", "300.00", "75.00", "1,300.00", "92.85"),
+        ("Total Expenses", "50.00", "12.50", "50.00", "3.57"),
+        ("Net Income", "250.00", "62.50", "1,250.00", "89.28"),
+    ] {
+        let row = line(label);
+        assert_eq!(cell(row, 1), current, "{label} current month");
+        assert_eq!(cell(row, 2), current_pct, "{label} current percent");
+        assert_eq!(cell(row, 3), ytd, "{label} year to date");
+        assert_eq!(cell(row, 4), ytd_pct, "{label} year to date percent");
+    }
+    drop(shell);
+    std::fs::remove_file(&path).unwrap();
+    std::fs::remove_dir(&dir).unwrap();
+}
+
+#[test]
 fn the_trial_balance_reproduces_the_reference_figures_to_the_cent() {
     let mut shell = Shell::default();
     assert!(shell.open_menu_item(&item("Select a Report or Form...")));

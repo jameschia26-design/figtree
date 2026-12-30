@@ -31,6 +31,111 @@ fn the_invoice_journal_shows_the_postings_with_account_names() {
 }
 
 #[test]
+fn a_purchase_journal_previews_the_bill_that_save_posts() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Purchases/Receive Inventory...")));
+    shell.fill_invoice_for_test("Synthetic Vendor One", "12/18/26", "4", "125.00");
+    shell.set_invoice_account_for_test("5000");
+    shell.set_invoice_tax_for_test("25.00");
+    shell.set_invoice_number_for_test("BILL-9");
+    let before = shell.general_journal_rows().len();
+    shell.press_invoice_journal_for_test();
+    let text = shell.journal_behind_text_for_test();
+    assert!(
+        text.contains("Purchases Journal|Cash Disbursements Journal"),
+        "{text}"
+    );
+    assert!(text.contains("BILL-9"), "{text}");
+    assert!(text.contains("5000|Cost of Sales|500.00|"), "{text}");
+    assert!(text.contains("2000|Accounts Payable||525.00"), "{text}");
+    assert!(text.contains("2310|Sales Tax Payable|25.00|"), "{text}");
+    assert!(!text.contains("1100|Accounts Receivable"), "{text}");
+    assert!(!text.contains("4000|Professional Fees"), "{text}");
+    assert!(text.contains("totals 525.00 525.00"), "{text}");
+    assert_eq!(
+        shell.general_journal_rows().len(),
+        before,
+        "preview wrote a journal"
+    );
+    let preview: Vec<String> = text
+        .lines()
+        .filter(|line| line.split('|').count() == 4)
+        .map(str::to_string)
+        .collect();
+
+    let _ = shell.save_open_invoice_for_test();
+    let shown = |cents: figtree_core::money::Cents| {
+        if cents.is_zero() {
+            String::new()
+        } else {
+            cents.display()
+        }
+    };
+    let posted = shell.general_journal_rows();
+    let saved: Vec<String> = posted[before..]
+        .iter()
+        .map(|row| {
+            let (debit, credit) = (shown(row.debit), shown(row.credit));
+            format!(
+                "{}|{}|{debit}|{credit}",
+                row.account_id, row.account_description
+            )
+        })
+        .collect();
+    assert_eq!(saved.len(), 3, "the bill posts once");
+    assert_eq!(preview, saved);
+}
+
+#[test]
+fn a_blank_purchase_journal_shows_the_blank_payable_line() {
+    let mut shell = Shell::default();
+    assert!(shell.open_menu_item(&item("Purchases/Receive Inventory...")));
+    let before = shell.general_journal_rows().len();
+    shell.press_invoice_journal_for_test();
+    let text = shell.journal_behind_text_for_test();
+    assert!(
+        text.contains("Purchases Journal|Cash Disbursements Journal"),
+        "{text}"
+    );
+    assert!(
+        text.ends_with("\n2000|Accounts Payable||\ntotals 0.00 0.00"),
+        "{text}"
+    );
+    assert!(!text.contains("4000|"), "{text}");
+    assert!(!text.contains("1100|"), "{text}");
+    assert_eq!(shell.general_journal_rows().len(), before);
+}
+
+#[test]
+fn an_invalid_purchase_draft_clears_the_preview_and_says_why() {
+    for (date, account, reason) in [
+        ("99/99/26", "5000", "is not a valid M/D/YY date"),
+        ("12/18/26", "9999", "GL Account ID [9999] does not exist"),
+    ] {
+        let mut shell = Shell::default();
+        assert!(shell.open_menu_item(&item("Purchases/Receive Inventory...")));
+        shell.fill_invoice_for_test("Synthetic Vendor One", "12/18/26", "4", "125.00");
+        shell.press_invoice_journal_for_test();
+        let text = shell.journal_behind_text_for_test();
+        assert!(text.contains("totals 500.00 500.00"), "{text}");
+        // The journal window is still open: it must not keep the old figures.
+        shell.fill_invoice_for_test("Synthetic Vendor One", date, "4", "125.00");
+        shell.set_invoice_account_for_test(account);
+        shell.press_invoice_journal_for_test();
+        let text = shell.journal_behind_text_for_test();
+        assert!(
+            text.ends_with("Cash Disbursements Journal\ntotals 0.00 0.00"),
+            "{text}"
+        );
+        assert!(
+            shell.status_message().contains(reason),
+            "{}",
+            shell.status_message()
+        );
+    }
+}
+
+#[test]
 fn the_note_button_opens_the_note_window_as_captured() {
     let mut shell = Shell::default();
     assert!(shell.open_menu_item(&item("Sales/Invoicing...")));
