@@ -579,8 +579,17 @@ pub fn draw_invoice(ui: &mut egui::Ui, form: &mut InvoiceForm) {
                 ui.add(egui::TextEdit::singleline(&mut line.quantity).desired_width(50.0));
                 ui.add(egui::TextEdit::singleline(&mut line.item).desired_width(70.0));
                 ui.add(egui::TextEdit::singleline(&mut line.description).desired_width(180.0));
-                ui.add(egui::TextEdit::singleline(&mut line.third).desired_width(50.0));
-                ui.add(egui::TextEdit::singleline(&mut line.unit_price).desired_width(70.0));
+                // Unit Price comes before Tax on a sale, but after GL Account on
+                // a purchase, as `Kind::columns` heads them.
+                let price = (&mut line.unit_price, 70.0);
+                let third = (&mut line.third, 50.0);
+                let fields = match form.kind {
+                    Kind::Sales => [price, third],
+                    Kind::Purchase => [third, price],
+                };
+                for (field, width) in fields {
+                    ui.add(egui::TextEdit::singleline(field).desired_width(width));
+                }
                 ui.label(line.amount().display());
                 ui.label("");
                 ui.end_row();
@@ -802,6 +811,32 @@ mod tests {
         assert_eq!(form_defaults().ship_via, "Airborne");
         assert!(!form_defaults().waiting_on_bill);
         assert!(form_defaults().customer_so.is_empty());
+    }
+
+    #[test]
+    fn each_line_field_is_drawn_under_its_own_heading() {
+        use egui::accesskit::Role;
+        use egui_kittest::{kittest::Queryable, Harness};
+        for (kind, third) in [(Kind::Sales, "Tax"), (Kind::Purchase, "GL Account")] {
+            let mut form = InvoiceForm::new(kind);
+            form.lines[0].unit_price = "625.00".into();
+            form.lines[0].third = "4000".into();
+            let mut harness = Harness::builder()
+                .with_size(egui::vec2(1600.0, 1200.0))
+                .build_ui_state(|ui, form: &mut InvoiceForm| draw_invoice(ui, form), form);
+            harness.run();
+            for (heading, value) in [("Unit Price", "625.00"), (third, "4000")] {
+                let heading_rect = harness.get_by_label(heading).rect();
+                let field_rect = harness
+                    .get_all_by_role(Role::TextInput)
+                    .find(|field| field.value().as_deref() == Some(value))
+                    .expect("line field")
+                    .rect();
+                assert!(field_rect.top() >= heading_rect.center().y, "{heading}");
+                let x = heading_rect.left() + 4.0;
+                assert!(field_rect.x_range().contains(x), "{kind:?} {heading}");
+            }
+        }
     }
 
     #[test]
