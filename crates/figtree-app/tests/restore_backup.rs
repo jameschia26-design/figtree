@@ -31,16 +31,29 @@ fn synthetic_dat(page_size: usize) -> Vec<u8> {
     file[name + 3..name + 5].copy_from_slice(&4u16.to_le_bytes());
     file[name + 5..name + 9].copy_from_slice(b"Cash");
     file[base + 14..base + 16].copy_from_slice(&1u16.to_le_bytes());
+    file[table_at - 2..table_at].copy_from_slice(&((name + 9 - base) as u16).to_le_bytes());
     file
 }
 
-fn write_backup(path: &std::path::Path, with_table: bool) {
+fn empty_journal() -> Vec<u8> {
+    let mut file = vec![0; 1024];
+    file[..2].copy_from_slice(b"FC");
+    file[42..44].copy_from_slice(&512u16.to_le_bytes());
+    file[516..518].copy_from_slice(&0x8000u16.to_le_bytes());
+    file
+}
+
+fn write_backup(path: &std::path::Path, with_table: bool, journals: &[(&str, &[u8])]) {
     let file = std::fs::File::create(path).unwrap();
     let mut zip = zip::ZipWriter::new(file);
     let options: zip::write::SimpleFileOptions = Default::default();
     if with_table {
         zip.start_file("CHART.DAT", options).unwrap();
         std::io::Write::write_all(&mut zip, &synthetic_dat(512)).unwrap();
+    }
+    for (name, data) in journals {
+        zip.start_file(*name, options).unwrap();
+        std::io::Write::write_all(&mut zip, data).unwrap();
     }
     zip.start_file("ATTRIB.DDF", options).unwrap();
     std::io::Write::write_all(&mut zip, b"synthetic").unwrap();
@@ -52,7 +65,7 @@ fn a_backup_opens_read_only_and_reports_its_tables() {
     let dir = std::env::temp_dir().join(format!("figtree-ptb-{}", uuid::Uuid::new_v4()));
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("Synthetic Company.ptb");
-    write_backup(&path, true);
+    write_backup(&path, true, &[]);
     let before = std::fs::read(&path).unwrap();
 
     let companies = read_backup(&path).unwrap();
@@ -70,7 +83,7 @@ fn the_company_is_named_after_the_file_until_the_decoder_proves_the_real_name() 
     let dir = std::env::temp_dir().join(format!("figtree-ptb-{}", uuid::Uuid::new_v4()));
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("Archive.ptb");
-    write_backup(&path, false);
+    write_backup(&path, false, &[]);
     let companies = read_backup(&path).unwrap();
     assert_eq!(companies[0].name, "Archive");
     assert_eq!(companies[0].tables, 0, "no data table decodes here");
@@ -115,16 +128,27 @@ fn a_backup_becomes_a_company_only_when_its_chart_reads() {
         figtree_core::period::PeriodSettings::new(1, figtree_core::period::Period::new(2026, 12));
 
     let good = dir.join("Good.ptb");
-    write_backup(&good, true);
+    let journals = empty_journal();
+    write_backup(
+        &good,
+        true,
+        &[("JRNLHDR.DAT", &journals), ("JRNLROW.DAT", &journals)],
+    );
     let (db, written) = figtree_app::restore::company_from_backup(&good, "Restored", &periods)
         .expect("a readable chart restores");
     assert_eq!(written, 1);
     let chart = db.chart().unwrap();
     assert_eq!(chart.accounts().len(), 1, "the account was written");
     assert_eq!(chart.accounts()[0].number, "1000");
+    assert!(db.journals().unwrap().is_empty());
+    assert!(db
+        .audit_rows()
+        .unwrap()
+        .iter()
+        .any(|row| { row.subject == "opening balances" && row.detail.contains("not imported") }));
 
     let empty = dir.join("Empty.ptb");
-    write_backup(&empty, false);
+    write_backup(&empty, false, &[]);
     let refusal = match figtree_app::restore::company_from_backup(&empty, "Restored", &periods) {
         Ok(_) => panic!("an empty chart must not become a company"),
         Err(e) => e,
@@ -136,12 +160,62 @@ fn a_backup_becomes_a_company_only_when_its_chart_reads() {
     std::fs::remove_dir_all(&dir).ok();
 }
 
+#[test]
+fn unreadable_journals_cannot_replace_an_existing_company() {
+    let dir = std::env::temp_dir().join(format!("figtree-ptb-{}", uuid::Uuid::new_v4()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("Damaged.ptb");
+    write_backup(&path, true, &[("JRNLHDR.DAT", b"corrupt journal")]);
+    let before = std::fs::read(&path).unwrap();
+    let periods =
+        figtree_core::period::PeriodSettings::new(1, figtree_core::period::Period::new(2026, 12));
+    let mut current = figtree_store::CompanyDb::open_memory().unwrap();
+    current
+        .create_company("Original", &periods, true, true)
+        .unwrap();
+    current
+        .import_chart(&[("2000".into(), "Existing account".into(), 0)])
+        .unwrap();
+    let audit_count = current.audit_rows().unwrap().len();
+
+    let refusal = match figtree_app::restore::company_from_backup(&path, "Replacement", &periods) {
+        Ok((replacement, _)) => {
+            current = replacement;
+            None
+        }
+        Err(error) => Some(error),
+    };
+    assert!(
+        matches!(refusal, Some(WizardError::Unreadable(reason)) if reason.contains("JRNLHDR.DAT"))
+    );
+    assert_eq!(current.company_name().unwrap(), "Original");
+    assert_eq!(current.chart().unwrap().accounts()[0].number, "2000");
+    assert_eq!(current.audit_rows().unwrap().len(), audit_count);
+    assert_eq!(std::fs::read(&path).unwrap(), before);
+    assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 1);
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
 fn cached(name: &str) -> Option<std::path::PathBuf> {
     let home = std::env::var("HOME").ok()?;
     let path = std::path::PathBuf::from(home)
         .join(".cache/figtree-ptb-local")
         .join(name);
     path.is_file().then_some(path)
+}
+
+#[test]
+fn the_unposted_reference_backup_has_a_chart_but_no_journals() {
+    let Some(path) = cached("fixture.ptb") else {
+        eprintln!("unposted fixture not in the cache; nothing checked");
+        return;
+    };
+    let periods =
+        figtree_core::period::PeriodSettings::new(1, figtree_core::period::Period::new(2026, 12));
+    let (db, written) = figtree_app::restore::company_from_backup(&path, "Restored", &periods)
+        .expect("the reference's empty journal tables restore");
+    assert_eq!(written, 53);
+    assert!(db.journals().unwrap().is_empty());
 }
 
 #[test]

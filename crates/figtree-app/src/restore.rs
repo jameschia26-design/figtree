@@ -192,8 +192,13 @@ impl RestoreWizard {
             RestoreMode::InspectOnly => "will be opened read-only; nothing is written",
         };
         format!(
-            "{company} {action}.\nBackup: {}\nThe backup file itself is never modified.",
-            self.path
+            "{company} {action}.\nBackup: {}\nThe backup file itself is never modified.{}",
+            self.path,
+            if self.mode == RestoreMode::CopyToNewCompany {
+                "\nOpening balances are not imported."
+            } else {
+                ""
+            },
         )
     }
 }
@@ -224,7 +229,8 @@ pub fn read_backup(path: &std::path::Path) -> Result<Vec<BackupCompany>, WizardE
 /// and figure the decoder proves. It does not refuse on undecoded documents —
 /// a reader comparing two programs wants to see the gap, not a silence — but it
 /// never invents a figure: an account or an amount the file does not state is
-/// simply absent from the totals.
+/// simply absent from the totals. Readable rows without matching headers
+/// contribute to totals and are counted separately, not shown as journals.
 pub fn backup_comparison(path: &std::path::Path) -> Result<serde_json::Value, WizardError> {
     use serde_json::json;
     let backup =
@@ -235,6 +241,8 @@ pub fn backup_comparison(path: &std::path::Path) -> Result<serde_json::Value, Wi
     let rows = backup
         .journal_rows()
         .map_err(|e| WizardError::Unreadable(e.to_string()))?;
+    let journals = backup.diagnostic_journals();
+    let ungrouped = rows.len() - journals.iter().map(|j| j.rows.len()).sum::<usize>();
 
     let mut totals: std::collections::BTreeMap<String, (i64, i64)> = Default::default();
     for row in &rows {
@@ -273,10 +281,7 @@ pub fn backup_comparison(path: &std::path::Path) -> Result<serde_json::Value, Wi
     // document whose rows the decoder cannot read contributes nothing here,
     // and the totals above show that as a gap rather than a zero.
     let mut entries: Vec<serde_json::Value> = Vec::new();
-    for journal in backup
-        .journals()
-        .map_err(|e| WizardError::Unreadable(e.to_string()))?
-    {
+    for journal in &journals {
         if journal.rows.is_empty() {
             continue;
         }
@@ -311,15 +316,13 @@ pub fn backup_comparison(path: &std::path::Path) -> Result<serde_json::Value, Wi
         "journals": entries,
         "journal_totals": { "debit": amount(debit), "credit": amount(credit) },
         "rows_without_account": rows.iter().filter(|r| r.account.is_none()).count(),
-        "documents_without_ledger_lines": backup
-            .journals()
-            .map(|all| {
-                all.iter()
-                    .filter(|j| j.figure_absent && !j.lines.is_empty())
-                    .map(|j| j.reference.clone())
-                    .collect::<Vec<String>>()
-            })
-            .unwrap_or_default(),
+        "rows_without_header": ungrouped,
+        "opening_balances_imported": false,
+        "documents_without_ledger_lines": journals
+            .iter()
+            .filter(|j| j.figure_absent && !j.lines.is_empty())
+            .map(|j| &j.reference)
+            .collect::<Vec<_>>(),
     }))
 }
 
@@ -345,10 +348,12 @@ pub fn company_from_backup(
     let company = backup
         .read_company()
         .map_err(|e| WizardError::Unreadable(e.to_string()))?;
+    let entries = journal_entries(&company.journals)?;
+    drop(backup);
     let rows: Vec<(String, String, u16)> = company
         .accounts
-        .iter()
-        .map(|a| (a.number.clone(), a.description.clone(), a.kind))
+        .into_iter()
+        .map(|a| (a.number, a.description, a.kind))
         .collect();
     let mut db = figtree_store::CompanyDb::open_memory()
         .map_err(|e| WizardError::Unreadable(e.to_string()))?;
@@ -357,10 +362,7 @@ pub fn company_from_backup(
     let written = db
         .import_chart(&rows)
         .map_err(|e| WizardError::Unreadable(e.to_string()))?;
-    let journals = backup
-        .journals()
-        .map_err(|e| WizardError::Unreadable(e.to_string()))?;
-    for journal in &journals {
+    for journal in &company.journals {
         if journal.rows.is_empty() && journal.figure_absent && !journal.lines.is_empty() {
             // Nothing is written for it, but the file did hold the document, so
             // the trail says so rather than leaving it to be discovered later.
@@ -375,10 +377,16 @@ pub fn company_from_backup(
             .map_err(|e| WizardError::Unreadable(e.to_string()))?;
         }
     }
-    for entry in journal_entries(&journals)? {
+    for entry in entries {
         db.save_journal(&entry)
             .map_err(|e| WizardError::Unreadable(e.to_string()))?;
     }
+    db.record_note(
+        "skip",
+        "opening balances",
+        "Opening balances are not imported from Peachtree backups.",
+    )
+    .map_err(|e| WizardError::Unreadable(e.to_string()))?;
     // The parties come across with the names and kinds the file states. Their
     // credit terms are not decoded yet, so they are written as unknown rather
     // than as zero days, which a screen would present as the company's terms.
@@ -667,6 +675,7 @@ mod tests {
         assert!(text.contains("Synthetic A"));
         assert!(text.contains("/tmp/synthetic.ptb"));
         assert!(text.contains("never modified"));
+        assert!(text.contains("Opening balances are not imported"));
     }
 
     #[test]

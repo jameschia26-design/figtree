@@ -35,7 +35,9 @@ fn a_real_backup_reads_without_changing_a_byte_and_refuses_to_become_a_company()
     };
     let before = fingerprint(&path);
 
-    let backup = figtree_ptb::Ptb::open(&path).expect("the container opens");
+    let Ok(backup) = figtree_ptb::Ptb::open(&path) else {
+        panic!("the legacy container did not open");
+    };
     let members = backup.names().count();
     assert!(members > 0, "a backup has members");
 
@@ -46,7 +48,9 @@ fn a_real_backup_reads_without_changing_a_byte_and_refuses_to_become_a_company()
 
     // The chart is the one table this build reads in full; a real company has
     // one, and every account it yields is either a number or nothing.
-    let accounts = backup.accounts().expect("the chart reads");
+    let Ok(accounts) = backup.accounts() else {
+        panic!("the legacy chart could not be read");
+    };
     assert!(!accounts.is_empty(), "a real company has a chart");
     let numbered = accounts
         .iter()
@@ -60,18 +64,19 @@ fn a_real_backup_reads_without_changing_a_byte_and_refuses_to_become_a_company()
 
     // The journals are not fully decoded in this file, and that must show up as
     // a refusal rather than as a company with money missing.
-    let refusal = match backup.read_company() {
-        Ok(company) => panic!(
-            "a sheet this build cannot read must refuse, not import {} accounts and {} journals",
-            company.accounts.len(),
-            company.journals.len()
-        ),
-        Err(error) => error,
-    };
-    let message = refusal.to_string();
+    use figtree_ptb::PtbError;
     assert!(
-        message.contains("amount") || message.contains("figure") || message.contains("read"),
-        "the refusal names what stopped it: {message}"
+        matches!(
+            backup.read_company(),
+            Err(PtbError::MalformedJournal(_)
+                | PtbError::MissingJournal(_)
+                | PtbError::InvalidHeaderKey
+                | PtbError::AmbiguousHeader
+                | PtbError::OrphanJournalRows
+                | PtbError::MissingAmounts(_)
+                | PtbError::NoFigures)
+        ),
+        "the legacy journals must be refused rather than restored with money missing"
     );
 
     assert_eq!(
